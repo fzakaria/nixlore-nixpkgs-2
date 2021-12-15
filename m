@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghdorker: init at 0.3.2
-Date: Wed, 15 Dec 2021 14:39:01 +0000
-Message-ID: <150277.merged.1639579141@nixpkgs.nixlore.dev>
-In-Reply-To: <150277@nixpkgs.nixlore.dev>
-References: <150277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: switch to tmpDir during rebuilds
+Date: Wed, 15 Dec 2021 14:47:40 +0000
+Message-ID: <150065.c994861660@nixpkgs.nixlore.dev>
+In-Reply-To: <150065@nixpkgs.nixlore.dev>
+References: <150065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150277
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150065#issuecomment-994861660
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56231f24810a85a36bdf1e60133e2a4778a3fe96.
+I really would like one more review here to make sure I am not breaking anything.
+
+CC @rnhmjoj @nrdxp @regnat @domenkozar
