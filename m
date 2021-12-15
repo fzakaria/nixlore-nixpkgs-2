@@ -1,15 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add ylecornec
-Date: Wed, 15 Dec 2021 15:11:27 +0000
-Message-ID: <150824.merged.1639581087@nixpkgs.nixlore.dev>
-In-Reply-To: <150824@nixpkgs.nixlore.dev>
-References: <150824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] qscintilla: fix build on darwin
+Date: Wed, 15 Dec 2021 15:15:53 +0000
+Message-ID: <150595.rc769723703@nixpkgs.nixlore.dev>
+In-Reply-To: <150595.rc768239209@nixpkgs.nixlore.dev>
+References: <150595@nixpkgs.nixlore.dev> <150595.rc768239209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150824
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595#discussion_r769723703
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9cf5729cf63b2e1b45b8a40833fb18cb8d4b8af.
+> diff --git a/pkgs/development/python-modules/qscintilla-qt5/default.nix b/pkgs/development/python-modules/qscintilla-qt5/default.nix
+> @@ -5,47 +5,51 @@
+> [...]
+> +  format = "pyproject";
+>  
+>    disabled = !isPy3k;
+>  
+> -  nativeBuildInputs = [ sip_4 qtbase ];
+> -  buildInputs = [ qscintilla ];
+> -  propagatedBuildInputs = [ pyqt5 ];
+> +  nativeBuildInputs = [ sip ];
+
+Was just a hint. Good work on this PR!
