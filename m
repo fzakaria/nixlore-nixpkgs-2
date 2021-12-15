@@ -1,22 +1,21 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/10]_rocm_and_hip:_4.3.1_=E2=86=92_4.5.2?=
-Date: Wed, 15 Dec 2021 17:09:05 +0000
-Message-ID: <150767.c994990878@nixpkgs.nixlore.dev>
-In-Reply-To: <150767@nixpkgs.nixlore.dev>
-References: <150767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] qscintilla: fix build on darwin
+Date: Wed, 15 Dec 2021 17:09:13 +0000
+Message-ID: <150595.rc769824826@nixpkgs.nixlore.dev>
+In-Reply-To: <150595.rc769727517@nixpkgs.nixlore.dev>
+References: <150595@nixpkgs.nixlore.dev> <150595.rc769727517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150767#issuecomment-994990878
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595#discussion_r769824826
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One issue I'm having now is that when I try to build something with the `hipcc` from this PR, I get,
+> diff --git a/pkgs/development/libraries/qscintilla-qt4/default.nix b/pkgs/development/libraries/qscintilla-qt4/default.nix
+> @@ -0,0 +1,70 @@
+> +{ stdenv, lib, fetchurl, unzip
+> +, qt4 ? null, qmake4Hook ? null
+> +, withQt5 ? false, qtbase ? null, qtmacextras ? null, qmake ? null
 
-```
-/nix/store/lbxfixyw1yk099pjyaiy3xj5dl7kxm1g-binutils-2.35.2/bin/ld: cannot find -lamdhip64
-clang-13: error: linker command failed with exit code 1 (use -v to see invocation)
-```
-
-So it's missing something like a `-L $out/lib`. Can you see where that might be missing?
+I originally left this in to avoid breakage, but I think it's addressed by modifying all affected derivations still on Qt4.
