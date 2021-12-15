@@ -1,19 +1,15 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Rootless Docker service
-Date: Wed, 15 Dec 2021 15:52:29 +0000
-Message-ID: <150774.r833007255@nixpkgs.nixlore.dev>
-In-Reply-To: <150774@nixpkgs.nixlore.dev>
-References: <150774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.aiostream: 0.4.3 -> 0.4.4
+Date: Wed, 15 Dec 2021 15:53:45 +0000
+Message-ID: <150839.merged.1639583625@nixpkgs.nixlore.dev>
+In-Reply-To: <150839@nixpkgs.nixlore.dev>
+References: <150839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150774#pullrequestreview-833007255
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150839
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Overall LGTM.
-
-Reviewed-by: mikroskeem <mikroskeem@users.noreply.github.com>
+Merged into master as 3253c2c9636d4213df47e94fd19b259fba43f323.
