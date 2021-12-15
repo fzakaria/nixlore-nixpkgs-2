@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xdg-portals: add portals to systemPackages
-Date: Wed, 15 Dec 2021 02:36:57 +0000
-Message-ID: <148344.rc769198008@nixpkgs.nixlore.dev>
-In-Reply-To: <148344.patch.e9c491052479@nixpkgs.nixlore.dev>
-References: <148344@nixpkgs.nixlore.dev> <148344.patch.e9c491052479@nixpkgs.nixlore.dev>
+Date: Wed, 15 Dec 2021 02:38:13 +0000
+Message-ID: <148344.rc769198408@nixpkgs.nixlore.dev>
+In-Reply-To: <148344.rc769198008@nixpkgs.nixlore.dev>
+References: <148344@nixpkgs.nixlore.dev> <148344.rc769198008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#discussion_r769198008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#discussion_r769198408
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        systemd.packages = packages;
 > +      environment.systemPackages= packages;
 
-What is the point of this? The D-Bus and systemd services should already be handled by the options above?
+Also, looks like the space preceding the equal sign got teleported after the one next to the `assertion` :stuck_out_tongue_winking_eye:
