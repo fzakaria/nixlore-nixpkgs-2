@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pamix: fix pending upstream inclusion for ncurses-6.3
-Date: Wed, 15 Dec 2021 10:02:18 +0000
-Message-ID: <148945.merged.1639562538@nixpkgs.nixlore.dev>
-In-Reply-To: <148945@nixpkgs.nixlore.dev>
-References: <148945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensnitch, opensnitch-ui: 1.3.6 > 1.4.3
+Date: Wed, 15 Dec 2021 11:35:46 +0000
+Message-ID: <148612.rc769543607@nixpkgs.nixlore.dev>
+In-Reply-To: <148612.patch.08ff63587b58@nixpkgs.nixlore.dev>
+References: <148612@nixpkgs.nixlore.dev> <148612.patch.08ff63587b58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148945
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148612#discussion_r769543607
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0158ec89004c218a88d8b2f8082a430c7ee19580.
+> diff --git a/pkgs/tools/networking/opensnitch/go-mod.patch b/pkgs/tools/networking/opensnitch/go-mod.patch
+> @@ -0,0 +1,24 @@
+> [...]
+> +-	golang.org/x/sync v0.0.0-20200625203802-6e8e738ad208 // indirect
+> +-	golang.org/x/sys v0.0.0-20190606203320-7fc4e5ec1444 // indirect
+> +-	golang.org/x/text v0.3.0 // indirect
+> ++	golang.org/x/net v0.0.0-20191028085509-fe3aa8a45271
+> ++	golang.org/x/sys v0.0.0-20191029155521-f43be2a4598c
+> + 	google.golang.org/grpc v1.27.0
+> + 	google.golang.org/protobuf v1.26.0
+> + )
+
+Should we (also) propose such a change upstream, or is it no longer a problem on the main branch?
