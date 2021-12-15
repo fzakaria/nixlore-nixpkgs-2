@@ -1,19 +1,18 @@
-From: "simonchatts" <simonchatts@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: SSL peer certificate or SSH remote key was not OK (60)
-Date: Wed, 15 Dec 2021 20:35:40 +0000
-Message-ID: <147992.c995193642@nixpkgs.nixlore.dev>
-In-Reply-To: <147992@nixpkgs.nixlore.dev>
-References: <147992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matplotlib: 3.4.3 -> 3.5.0
+Date: Wed, 15 Dec 2021 20:50:59 +0000
+Message-ID: <147742.c995203507@nixpkgs.nixlore.dev>
+In-Reply-To: <147742@nixpkgs.nixlore.dev>
+References: <147742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147992#issuecomment-995193642
-X-GitHub-Login: simonchatts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147742#issuecomment-995203507
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok - to be clear, setting `NIX_SSL_CERT_FILE=/etc/ssl/cert.pem` [as you install nix](https://nixos.org/manual/nix/stable/installation/env-variables.html#nix_ssl_cert_file) is probably best.
+I couldn't get it to work. But it would seem like poetry2nix upstream already supports your case: https://github.com/nix-community/poetry2nix/blob/2ab5f606d30b042228241f400314067aa9a609af/overrides.nix#L784
 
-(Note that at least on my version of macOS, you want the `/etc/ssl/cert.pem` path in my example, not the dummy cert path `/etc/ssl/my-certificate-bundle.crt` in the linked documentation, but you can check that file exists for you.)
-
-If you've already tried that, then you could try [modifying the running install](https://nixos.org/manual/nix/stable/installation/env-variables.html#nix_ssl_cert_file-with-macos-and-the-nix-daemon) but I've never done that myself.
+I do appreciate the compatibility concern myself when it comes to reasonable overrides. The upstream claims to have a reason for not writing to setup.cfg anymore:
+https://github.com/matplotlib/matplotlib/commit/93b5c0fb08b5426623fa3927a515eaec0aac0c36
