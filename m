@@ -1,33 +1,27 @@
-From: "cw789" <789@c-w.li>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beamPackages.hex: add comment how to obtain hash
-Date: Wed, 15 Dec 2021 15:46:29 +0000
-Message-ID: <150861.patch.574598547c03@nixpkgs.nixlore.dev>
-In-Reply-To: <150861@nixpkgs.nixlore.dev>
-References: <150861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers/scripts/haskell/test-configuration.nix: usability improvements
+Date: Wed, 15 Dec 2021 15:48:30 +0000
+Message-ID: <150822.rc769754095@nixpkgs.nixlore.dev>
+In-Reply-To: <150822.patch.eac2c813309b@nixpkgs.nixlore.dev>
+References: <150822@nixpkgs.nixlore.dev> <150822.patch.eac2c813309b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150861/commits/574598547c03ebecfe14930174da1160725b4f52
-X-GitHub-Login: cw789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150822#discussion_r769754095
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/hex/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/maintainers/scripts/haskell/test-configurations.nix b/maintainers/scripts/haskell/test-configurations.nix
+> @@ -96,12 +96,22 @@ let
+> [...]
+> +  availableHaskellPackages = builtins.listToAttrs (
+> +    builtins.map (attr: lib.nameValuePair attr null) (
+> +      builtins.attrNames pkgs.haskellPackages
+> +    )
+> +  );
+> +
+> +  # evaluate a configuration and only return the attributes changed by it,
+> +  # pass availableHaskellPackages as super in case insectAttrs is used
 
-diff --git a/pkgs/development/beam-modules/hex/default.nix b/pkgs/development/beam-modules/hex/default.nix
-index c9e45c480610..6db362359f71 100644
---- a/pkgs/development/beam-modules/hex/default.nix
-+++ b/pkgs/development/beam-modules/hex/default.nix
-@@ -10,6 +10,10 @@ let
-     pname = "hex";
-     version = "1.0.1";
- 
-+    # How to obtain `sha256`:
-+    # nix-prefetch-url --unpack https://github.com/hexpm/hex/archive/v${version}.tar.gz
-+    # Optional convert to SRI hash:
-+    # nix hash to-sri --type sha256 <hash>
-     src = fetchFromGitHub {
-       owner = "hexpm";
-       repo = "hex";
+Big fan of `insectAttrs`. :laughing:
