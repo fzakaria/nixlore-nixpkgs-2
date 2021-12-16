@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.robotframework: 4.1.2 -> 4.1.3
-Date: Thu, 16 Dec 2021 13:10:46 +0000
-Message-ID: <150936.merged.1639660246@nixpkgs.nixlore.dev>
-In-Reply-To: <150936@nixpkgs.nixlore.dev>
-References: <150936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] haskellPackages.{github,nix-thunk}: Fix
+Date: Thu, 16 Dec 2021 13:18:16 +0000
+Message-ID: <150915.c995808520@nixpkgs.nixlore.dev>
+In-Reply-To: <150915@nixpkgs.nixlore.dev>
+References: <150915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150936
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150915#issuecomment-995808520
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9610ee748781bf466099c7a03ff404ca6251a78.
+Ugh, because <https://github.com/NixOS/nixpkgs/pull/146398> bypassed the `haskell-updates` cycle we now can't regenerate the set on stable.
