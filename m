@@ -1,17 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] unifi6: 6.5.54 -> 6.5.55
-Date: Thu, 16 Dec 2021 06:13:43 +0000
-Message-ID: <150931.r833680984@nixpkgs.nixlore.dev>
-In-Reply-To: <150931@nixpkgs.nixlore.dev>
-References: <150931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: remove ensime-vim (404)
+Date: Thu, 16 Dec 2021 06:25:59 +0000
+Message-ID: <150823.c995477617@nixpkgs.nixlore.dev>
+In-Reply-To: <150823@nixpkgs.nixlore.dev>
+References: <150823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150931#pullrequestreview-833680984
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150823#issuecomment-995477617
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+@teto For whatever reason it was removed from GitHub and breaks the update script.
