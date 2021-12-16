@@ -1,42 +1,66 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.osmpythontools: 0.3.2 -> 0.3.3
-Date: Thu, 16 Dec 2021 22:23:01 +0000
-Message-ID: <151028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.osmpythontools: 0.3.2 -> 0.3.3
+Date: Thu, 16 Dec 2021 22:23:02 +0000
+Message-ID: <151028.patch.92b6dfa44f47@nixpkgs.nixlore.dev>
+In-Reply-To: <151028@nixpkgs.nixlore.dev>
+References: <151028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151028/commits/92b6dfa44f47cf89c61e42fb1cae1cdc4ce65d1d
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream release 0.3.3 ([PyPI](https://pypi.org/project/OSMPythonTools/0.3.3/), [Git tag `v.0.3.3`](https://github.com/mocnik-science/osm-python-tools/releases/tag/v.0.3.3) (sic!))
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - (there are no executable files, as this is a library)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151028
-base-commit: fb0091f0947e206845b226f03f99f7a1d9dbb407
+ .../python-modules/osmpythontools/default.nix       | 10 +++-------
+ .../remove-test-only-dependencies.patch             | 13 -------------
+ 2 files changed, 3 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/osmpythontools/remove-test-only-dependencies.patch
+
+diff --git a/pkgs/development/python-modules/osmpythontools/default.nix b/pkgs/development/python-modules/osmpythontools/default.nix
+index 3821ecb132af..23755583470a 100644
+--- a/pkgs/development/python-modules/osmpythontools/default.nix
++++ b/pkgs/development/python-modules/osmpythontools/default.nix
+@@ -13,19 +13,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "osmpythontools";
+-  version = "0.3.2";
++  version = "0.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mocnik-science";
+     repo = "osm-python-tools";
+-    rev = "v${version}";
+-    sha256 = "1m5ai9h1zbp79x0vb138fmyh2hg8lqp859s7j33lra9hds6wb40a";
++    rev = "v.${version}";
++    sha256 = "sha256-335zo/kOX4OpUwHas2aaPibY6zNmDaaHJpolbTQWqKk=";
+   };
+ 
+-  # Upstream setup.py has test dependencies in `install_requires` argument.
+-  # Remove them, as we don't run the tests.
+-  patches = [ ./remove-test-only-dependencies.patch ];
+-
+   propagatedBuildInputs = [
+     beautifulsoup4
+     geojson
+diff --git a/pkgs/development/python-modules/osmpythontools/remove-test-only-dependencies.patch b/pkgs/development/python-modules/osmpythontools/remove-test-only-dependencies.patch
+deleted file mode 100644
+index c12a96622ebd..000000000000
+--- a/pkgs/development/python-modules/osmpythontools/remove-test-only-dependencies.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/setup.py b/setup.py
+-index 801d081..6d93128 100644
+---- a/setup.py
+-+++ b/setup.py
+-@@ -19,8 +19,6 @@ setup(
+-         'matplotlib',
+-         'numpy',
+-         'pandas',
+--        'pytest',
+--        'pytest-sugar',
+-         'ujson',
+-         'xarray',
+-     ],
