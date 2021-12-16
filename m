@@ -1,43 +1,34 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delta: 0.11.2 -> 0.11.3
-Date: Thu, 16 Dec 2021 01:03:33 +0000
-Message-ID: <150918.patch.421a62671e0e@nixpkgs.nixlore.dev>
-In-Reply-To: <150918@nixpkgs.nixlore.dev>
-References: <150918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.{github,nix-thunk}: Fix
+Date: Thu, 16 Dec 2021 01:09:16 +0000
+Message-ID: <150635.rc770152144@nixpkgs.nixlore.dev>
+In-Reply-To: <150635.patch.eef30d9132c9@nixpkgs.nixlore.dev>
+References: <150635@nixpkgs.nixlore.dev> <150635.patch.eef30d9132c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150918/commits/421a62671e0e47f734412916b21667e0411b6ca0
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150635#discussion_r770152144
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dandavison/delta/releases/tag/0.11.3
----
- .../version-management/git-and-tools/delta/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1695,12 +1695,16 @@ self: super: {
+> [...]
+> +    (pkgs.fetchpatch {
+> +      url = "https://github.com/obsidiansystems/nix-thunk/commit/49d27a85dd39cd9413c99958c67e596756a502b5.patch";
+> +      sha256 = "1p1n0123yrbdqyfk4kx3gq6bdv65l1bxgbsg51ckcwclg54xp2p5";
+> +    })
+> +    (pkgs.fetchpatch {
+> +      url = "https://github.com/obsidiansystems/nix-thunk/commit/512867c651977265d5d8f456b538f7a364ec8a8b.patch";
+> +      sha256 = "121yg26y4g28k8xv7y1j6c3pxm17vsjn3vi62kkc8g928c47yd02";
+> +    })
 
-diff --git a/pkgs/applications/version-management/git-and-tools/delta/default.nix b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-index 3b1c648144d3..ed01e9259f7a 100644
---- a/pkgs/applications/version-management/git-and-tools/delta/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "delta";
--  version = "0.11.2";
-+  version = "0.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "dandavison";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-GboG7Ia27CTisY0YCFiAhzoCMxMAXlCeAPll19+JoxM=";
-+    sha256 = "sha256-qpoXUzXRcsUi1WHZAYGgnEaNxBYEQAdkXAz7YPiPae8=";
-   };
- 
--  cargoSha256 = "sha256-JEIMZFDEWaKXfe4OzaAxMop0XYQAcz8L7hcTBD8DJio=";
-+  cargoSha256 = "sha256-eds2W47+lOwO/HHKR+IjXOJOD8p1OYkk5qilDYTOUyk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+@Ericson2314 I guess I'm a little late to this, but in the future could you make sure to include comments when you add patches like this?
+
+If I'm a maintainer and I happen to be browsing through this file, I'll want to know the following things:
+
+- What does the patch do?
+- Why is it needed?
+- When can it be deleted?
+- Since you're upstream, is there some reason you can't just fix it upstream?
