@@ -1,42 +1,64 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neo: init at 0.6
-Date: Thu, 16 Dec 2021 16:03:57 +0000
-Message-ID: <150981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neo: init at 0.6
+Date: Thu, 16 Dec 2021 16:03:58 +0000
+Message-ID: <150981.patch.16f9d42ea318@nixpkgs.nixlore.dev>
+In-Reply-To: <150981@nixpkgs.nixlore.dev>
+References: <150981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150981/commits/16f9d42ea3182d3a6bab165ca7b4948f9a8ca0e2
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-neo recreates the digital rain effect from "The Matrix". Streams of random characters will endlessly scroll down your terminal screen.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150981
-base-commit: 98626616424ae33aa67c279aeb177ad5ac6a1c2b
+ pkgs/applications/misc/neo/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/misc/neo/default.nix
+
+diff --git a/pkgs/applications/misc/neo/default.nix b/pkgs/applications/misc/neo/default.nix
+new file mode 100644
+index 000000000000..fda086c49d57
+--- /dev/null
++++ b/pkgs/applications/misc/neo/default.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchurl, ncurses }:
++
++stdenv.mkDerivation rec {
++  pname = "neo";
++  version = "0.6";
++
++  src = fetchurl {
++    url = "https://github.com/st3w/neo/releases/download/v${version}/neo-${version}.tar.gz";
++    sha256 = "sha256-skXLT1td4dGdsu+wbX44Z2u5sDEOKXYVVys4Q6RayIk=";
++  };
++
++  buildInputs = [ ncurses ];
++
++  meta = with lib; {
++    description = ''Simulates the digital rain from "The Matrix"'';
++    license = licenses.gpl3Plus;
++    longDescription = ''
++      neo recreates the digital rain effect from "The Matrix". Streams of random
++      characters will endlessly scroll down your terminal screen.
++    '';
++    homepage = "https://github.com/st3w/neo";
++    platforms = ncurses.meta.platforms;
++    maintainers = [ maintainers.abbe ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b66badd5f85e..20c4555d3cc7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32729,6 +32729,8 @@ with pkgs;
+ 
+   nar-serve = callPackage ../tools/nix/nar-serve { };
+ 
++  neo = callPackage ../applications/misc/neo { };
++
+   inherit (callPackage ../tools/package-management/nix {
+       storeDir = config.nix.storeDir or "/nix/store";
+       stateDir = config.nix.stateDir or "/nix/var";
