@@ -1,43 +1,28 @@
-From: "Francesco Ceccon" <francesco@ceccon.me>
+From: "codyps" <codyps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-upstream: 0.2.10 -> 0.2.12
-Date: Thu, 16 Dec 2021 21:53:19 +0000
-Message-ID: <151020.patch.dd69fef63e03@nixpkgs.nixlore.dev>
-In-Reply-To: <151020@nixpkgs.nixlore.dev>
-References: <151020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system-tray-extensions: init at 0.1
+Date: Thu, 16 Dec 2021 21:55:11 +0000
+Message-ID: <150945.rc770947008@nixpkgs.nixlore.dev>
+In-Reply-To: <150945.rc770724891@nixpkgs.nixlore.dev>
+References: <150945@nixpkgs.nixlore.dev> <150945.rc770724891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151020/commits/dd69fef63e03e5bb5441722e12ee1d6b3bd645d0
-X-GitHub-Login: franceccon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150945#discussion_r770947008
+X-GitHub-Login: codyps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/radicle-upstream/default.nix              | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch b/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch
+> @@ -0,0 +1,11 @@
+> +--- a/modules/Core/main.py     2021-12-14 23:16:06.182256726 +0100
+> ++++ b/modules/Core/main.py     2021-12-15 22:43:37.415008227 +0100
+> +@@ -178,7 +178,7 @@
+> +         self.exit_code = 0
+> + 
+> +         # init state manager
+> +-        self.state_manager = StateManager(filename=self.project_path + "/state.json")
+> ++        self.state_manager = StateManager(filename=os.path.expanduser("~") + "/.local/ste/state.json")
 
-diff --git a/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix b/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix
-index 6d521151bd82..87d92e72a8fe 100644
---- a/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix
-@@ -2,17 +2,17 @@
- 
- let
-   pname = "radicle-upstream";
--  version = "0.2.10";
-+  version = "0.2.12";
-   name = "${pname}-${version}";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://releases.radicle.xyz/radicle-upstream-${version}.AppImage";
--      sha256 = "sha256-iZC7FzYaQsCoAq/soi5g2oo/Xd2PtZgO/wR8zDgN4Fk=";
-+      sha256 = "7520c7feb94234df6f8523689d098e0d19510e2ac0122e482d1e01086c9b02fe";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://releases.radicle.xyz/radicle-upstream-${version}.dmg";
--      sha256 = "sha256-gc5OrNu7t0VJrjLQO7+7TWvEj7D51WmMJfL/KQDMgvA=";
-+      sha256 = "8bbff051f169f029044e4c4965cad88f48e939b945fd5c253f0c39665a19ce44";
-     };
-   };
-   src = srcs.${stdenv.hostPlatform.system};
+`XDG_STATE_HOME` is expected to be used by various packages. See https://specifications.freedesktop.org/basedir-spec/latest/ar01s03.html for the xdg spec with respect to env vars.
+
+Using `~/.local/ste` doesn't fit with XDG. XDG doesn't have applications place files/dirs directly into `.local`, but instead wants them to use subdirs in `.local` (like `state`) depending on the use case of files/dirs.
