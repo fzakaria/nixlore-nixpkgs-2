@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tdlib: 1.7.9 -> 1.7.10
-Date: Thu, 16 Dec 2021 09:16:59 +0000
-Message-ID: <150385.merged.1639646219@nixpkgs.nixlore.dev>
+Date: Thu, 16 Dec 2021 09:17:04 +0000
+Message-ID: <150385.c995583931@nixpkgs.nixlore.dev>
 In-Reply-To: <150385@nixpkgs.nixlore.dev>
 References: <150385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150385#issuecomment-995583931
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f1a335b9a015e26106d7d9dfd413726c93292a3.
+Thanks!
