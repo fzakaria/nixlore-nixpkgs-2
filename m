@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mednaffe: 0.9.1 -> 0.9.2
-Date: Thu, 16 Dec 2021 15:10:57 +0000
-Message-ID: <150976.patch.f4f67d4efaaf@nixpkgs.nixlore.dev>
-In-Reply-To: <150976@nixpkgs.nixlore.dev>
-References: <150976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] vimPlugins.mini-nvim: init at 2021-12-16
+Date: Thu, 16 Dec 2021 15:19:09 +0000
+Message-ID: <150977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150976/commits/f4f67d4efaafb1564bff42682964d7dfd016dcfd
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150977
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fd354779e3e7fe9a876df48a9ac065f53a4de9cc)
 ---
- pkgs/misc/emulators/mednaffe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/emulators/mednaffe/default.nix b/pkgs/misc/emulators/mednaffe/default.nix
-index 8a11b633d28e..e92836ae34d5 100644
---- a/pkgs/misc/emulators/mednaffe/default.nix
-+++ b/pkgs/misc/emulators/mednaffe/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mednaffe";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "AmatCoder";
-     repo = "mednaffe";
-     rev = version;
--    sha256 = "sha256-YU8PHnQHAsY90LN/WDugi4WhsuZGBj/z3BS4o69qMS4=";
-+    sha256 = "sha256-zvSAt6CMcgdoPpTTA5sPlQaWUw9LUMsR2Xg9jM2UaWY=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config wrapGAppsHook ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/150977
+base-commit: 79c0393baf75d5f9871eed0b89642e1d2e5ad5e9
