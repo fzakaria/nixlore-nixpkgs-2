@@ -1,45 +1,42 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos-rebuild: switch to tmpDir during rebuilds"
-Date: Thu, 16 Dec 2021 22:19:48 +0000
-Message-ID: <151027.patch.169c7173a570@nixpkgs.nixlore.dev>
-In-Reply-To: <151027@nixpkgs.nixlore.dev>
-References: <151027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.osmpythontools: 0.3.2 -> 0.3.3
+Date: Thu, 16 Dec 2021 22:23:01 +0000
+Message-ID: <151028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151027/commits/169c7173a57069ad231c57418dbb29015018a879
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151028
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to break
-`boot.kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackages`
-causing it to use `linuxPackages`.
+###### Motivation for this change
 
-(cherry picked from commit e6ca3fc97641974be0810fbbba1ca1cc7b4d5396)
+Upstream release 0.3.3 ([PyPI](https://pypi.org/project/OSMPythonTools/0.3.3/), [Git tag `v.0.3.3`](https://github.com/mocnik-science/osm-python-tools/releases/tag/v.0.3.3) (sic!))
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - (there are no executable files, as this is a library)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-index 5874487a3d2d..244e1c1d52b1 100755
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-@@ -362,16 +362,14 @@ if [ "$action" = edit ]; then
-     exit 1
- fi
- 
--ORIGIN_PWD="$PWD"
-+
- tmpDir=$(mktemp -t -d nixos-rebuild.XXXXXX)
- SSHOPTS="$NIX_SSHOPTS -o ControlMaster=auto -o ControlPath=$tmpDir/ssh-%n -o ControlPersist=60"
--cd "$tmpDir"
- 
- cleanup() {
-     for ctrl in "$tmpDir"/ssh-*; do
-         ssh -o ControlPath="$ctrl" -O exit dummyhost 2>/dev/null || true
-     done
--    cd "$ORIGIN_PWD"
-     rm -rf "$tmpDir"
- }
- trap cleanup EXIT
+GitHub: https://github.com/NixOS/nixpkgs/pull/151028
+base-commit: fb0091f0947e206845b226f03f99f7a1d9dbb407
