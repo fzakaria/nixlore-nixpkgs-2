@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "peterwilli" <peterwilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.cyclonedx-python-lib: 0.12.2 -> 0.12.3
-Date: Thu, 16 Dec 2021 21:58:46 +0000
-Message-ID: <151021.patch.963a24dceac2@nixpkgs.nixlore.dev>
-In-Reply-To: <151021@nixpkgs.nixlore.dev>
-References: <151021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system-tray-extensions: init at 0.1
+Date: Thu, 16 Dec 2021 22:03:03 +0000
+Message-ID: <150945.rc770951031@nixpkgs.nixlore.dev>
+In-Reply-To: <150945.rc770724891@nixpkgs.nixlore.dev>
+References: <150945@nixpkgs.nixlore.dev> <150945.rc770724891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151021/commits/963a24dceac2ab00de950c85c2734674a3a3d22b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150945#discussion_r770951031
+X-GitHub-Login: peterwilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cyclonedx-python-lib/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch b/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch
+> @@ -0,0 +1,11 @@
+> +--- a/modules/Core/main.py     2021-12-14 23:16:06.182256726 +0100
+> ++++ b/modules/Core/main.py     2021-12-15 22:43:37.415008227 +0100
+> +@@ -178,7 +178,7 @@
+> +         self.exit_code = 0
+> + 
+> +         # init state manager
+> +-        self.state_manager = StateManager(filename=self.project_path + "/state.json")
+> ++        self.state_manager = StateManager(filename=os.path.expanduser("~") + "/.local/ste/state.json")
 
-diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-index e4f007cf8393..75f9c29607da 100644
---- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-+++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "cyclonedx-python-lib";
--  version = "0.12.2";
-+  version = "0.12.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "CycloneDX";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-+NIC+dxajG5wffIFUC5MqRAiodh8ynO1fp1XTOxaR1g=";
-+    sha256 = "1404wcwjglq025n8ncsrl2h64g1sly83cs9sc6jpiw1g5ay4a1vi";
-   };
- 
-   nativeBuildInputs = [
+> `XDG_STATE_HOME` is expected to be used by various packages. See https://specifications.freedesktop.org/basedir-spec/latest/ar01s03.html for the xdg spec with respect to env vars.
+> 
+> Using `~/.local/ste` doesn't fit with XDG. XDG doesn't have applications place files/dirs directly into `.local`, but instead wants them to use subdirs in `.local` (like `state`) depending on the use case of files/dirs.
+
+Thanks a lot for clarifying, the "_STATE_" part confused as I thought it was named after the "state" folder in this package.
+
+**Edit**: holy f*ck it's worse than I thought, apparently `$HOME/.local/state` is a thing reserved by XDG already. That's quite a coincidence. I think in this case we might go a little further than just having a conditional env var. It's getting late here, will check back tomorrow!
