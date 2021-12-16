@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.40 -> 0.3.42
-Date: Thu, 16 Dec 2021 18:04:00 +0000
-Message-ID: <150999.c996053739@nixpkgs.nixlore.dev>
-In-Reply-To: <150999@nixpkgs.nixlore.dev>
-References: <150999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] elk7: 7.11.1 -> 7.16.1, 6.8.3 -> 6.8.21 + add filebeat module and tests
+Date: Thu, 16 Dec 2021 18:05:31 +0000
+Message-ID: <150879.c996054851@nixpkgs.nixlore.dev>
+In-Reply-To: <150879@nixpkgs.nixlore.dev>
+References: <150879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150999#issuecomment-996053739
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150879#issuecomment-996054851
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should probably do future PRs for this against staging in the first place, it's starting to trigger quite a few rebuilds.
+Ah, no worries. That's a pretty strange default action, but github does weird stuff sometimes :shrug:
