@@ -1,19 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ipfs:_0.10.0_=E2=86=92_0.11.0?=
-Date: Thu, 16 Dec 2021 01:59:37 +0000
-Message-ID: <150072.r833577192@nixpkgs.nixlore.dev>
-In-Reply-To: <150072@nixpkgs.nixlore.dev>
-References: <150072@nixpkgs.nixlore.dev>
+Subject: Re: ZFS broken on latest linux (>5.10)
+Date: Thu, 16 Dec 2021 04:44:49 +0000
+Message-ID: <150517.c995435062@nixpkgs.nixlore.dev>
+In-Reply-To: <150517@nixpkgs.nixlore.dev>
+References: <150517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150072#pullrequestreview-833577192
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150517#issuecomment-995435062
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/150923
