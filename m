@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [staging-next] gdm / gnome-shell hang on startup
-Date: Thu, 16 Dec 2021 22:49:21 +0000
-Message-ID: <150985.c996253424@nixpkgs.nixlore.dev>
-In-Reply-To: <150985@nixpkgs.nixlore.dev>
-References: <150985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapserver: use the correct bind address arguments
+Date: Thu, 16 Dec 2021 22:52:05 +0000
+Message-ID: <151029.merged.1639695125@nixpkgs.nixlore.dev>
+In-Reply-To: <151029@nixpkgs.nixlore.dev>
+References: <151029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150985#issuecomment-996253424
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151029
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, it seems to work on nixos-unstable. Anything weird in journal?
+Merged into master as 8086f8658e1ad806c821519632393535992acc8d.
