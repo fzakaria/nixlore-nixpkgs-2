@@ -1,41 +1,44 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/gnome: make it possible to remove core packages
-Date: Thu, 16 Dec 2021 19:38:42 +0000
-Message-ID: <151005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/gnome: drop shared-mime-info
+Date: Thu, 16 Dec 2021 19:38:43 +0000
+Message-ID: <151005.patch.aad39fe41a3c@nixpkgs.nixlore.dev>
+In-Reply-To: <151005@nixpkgs.nixlore.dev>
+References: <151005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151005/commits/aad39fe41a3c9d7fb0dd438748c02f29e08fa15b
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+It is already installed by xdg.mime.enable.
 
-Make it possible to remove all packages which are default installed for gnome, for example `pkgs.gnome-tour` or `pkgs.gnome-user-docs`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Let’s also enable that option explicitly to prevent users from accidentally
+disabling it since GNOME will be severely broken without it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151005
-base-commit: 7eb78c6d040df835a754d2abed7760c4da0d5cf0
+ nixos/modules/services/x11/desktop-managers/gnome.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+index e7e626c66f02..a3602ddac6c7 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
+@@ -367,6 +367,9 @@ in
+       services.upower.enable = config.powerManagement.enable;
+       services.xserver.libinput.enable = mkDefault true; # for controlling touchpad settings via gnome control center
+ 
++      # Explicitly enabled since GNOME will be severely broken without it.
++      xdg.mime.enable = true;
++
+       xdg.portal.enable = true;
+       xdg.portal.extraPortals = [
+         pkgs.xdg-desktop-portal-gnome
+@@ -469,7 +472,6 @@ in
+         pkgs.gnome-menus
+         pkgs.gtk3.out # for gtk-launch
+         pkgs.hicolor-icon-theme
+-        pkgs.shared-mime-info # for update-mime-database
+         pkgs.xdg-user-dirs # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
+       ];
+     })
