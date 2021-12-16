@@ -1,38 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.0.660 -> 2.0.664
-Date: Thu, 16 Dec 2021 07:45:15 +0000
-Message-ID: <150934.patch.05766e24ad9b@nixpkgs.nixlore.dev>
-In-Reply-To: <150934@nixpkgs.nixlore.dev>
-References: <150934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-*: 1.9.6 -> 1.9.7
+Date: Thu, 16 Dec 2021 07:45:30 +0000
+Message-ID: <150558.c995520031@nixpkgs.nixlore.dev>
+In-Reply-To: <150558@nixpkgs.nixlore.dev>
+References: <150558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150934/commits/05766e24ad9bfd514fcf760a58cceae072014992
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150558#issuecomment-995520031
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index db12b5caf3ce..4e621abc533b 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -46,13 +46,13 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.660";
-+  version = "2.0.664";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-ebVOEtJTlYaj9sYJsJ8BBxx+2PSyzbwivQIph3slaho=";
-+    sha256 = "sha256-t7u47gkUtn9EwBWtz97GkiM8tyGCFk4S5UTQ+OosI2o=";
-   };
- 
-   nativeBuildInputs = with py.pkgs; [
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-150558-to-release-21.05 origin/release-21.05
+cd .worktree/backport-150558-to-release-21.05
+git checkout -b backport-150558-to-release-21.05
+ancref=$(git merge-base fe9611259761e7d0f5d58ab66518991b5f39860a 691111d99ff41e0e1bf70d4199302fe305919b73)
+git cherry-pick -x $ancref..691111d99ff41e0e1bf70d4199302fe305919b73
+```
