@@ -1,17 +1,19 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] unifi6: 6.5.54 -> 6.5.55
-Date: Thu, 16 Dec 2021 06:46:51 +0000
-Message-ID: <150931.r833698896@nixpkgs.nixlore.dev>
-In-Reply-To: <150931@nixpkgs.nixlore.dev>
-References: <150931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archivy: 1.4.0 -> 1.6.0
+Date: Thu, 16 Dec 2021 06:56:31 +0000
+Message-ID: <150919.c995494063@nixpkgs.nixlore.dev>
+In-Reply-To: <150919@nixpkgs.nixlore.dev>
+References: <150919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150931#pullrequestreview-833698896
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150919#issuecomment-995494063
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 150919` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+  1 package built:
+
+- archivy
