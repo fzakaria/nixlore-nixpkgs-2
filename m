@@ -1,17 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: 7.3.2 -> 8.0.6
-Date: Wed, 15 Dec 2021 18:55:27 +0000
-Message-ID: <149085.c995089626@nixpkgs.nixlore.dev>
-In-Reply-To: <149085@nixpkgs.nixlore.dev>
-References: <149085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scyther: remove since it only supports Python 2
+Date: Thu, 16 Dec 2021 00:56:39 +0000
+Message-ID: <149404.merged.1639616199@nixpkgs.nixlore.dev>
+In-Reply-To: <149404@nixpkgs.nixlore.dev>
+References: <149404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149085#issuecomment-995089626
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149404
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> JFYI #150717
-
-@ymatsiuk Thanks for the ping, I sort of forgot about this PR. Updated it to 8.0.6, should basically superseed your PR. Hope you don't mind.
+Merged into master as e30a4fa4bd0cd04068d9d6d0714c370bfda0c7fa.
