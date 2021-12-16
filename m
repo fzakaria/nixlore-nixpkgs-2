@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can Systemd 247 "credentials" logic solve secret management for us?
-Date: Thu, 16 Dec 2021 15:09:57 +0000
-Message-ID: <102397.c995905301@nixpkgs.nixlore.dev>
-In-Reply-To: <102397@nixpkgs.nixlore.dev>
-References: <102397@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire status tracking issue
+Date: Thu, 16 Dec 2021 18:45:01 +0000
+Message-ID: <102547.c996082604@nixpkgs.nixlore.dev>
+In-Reply-To: <102547@nixpkgs.nixlore.dev>
+References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102397#issuecomment-995905301
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-996082604
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Non-NixOS hosts are not affected by this. We render systemd units only for NixOS machines. The systemd credentials system simply exposes files in a `$CREDENTIALS_DIRECTORY`, which the service is able to access.
+For the curious ones watching, there is a PR for a basic wireplumber module: #150548
+
+There is also #150999 which bumps pipewire to the last release it will see this year, 0.3.42. As usual, please do help out with testing.
