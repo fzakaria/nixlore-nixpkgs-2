@@ -1,12 +1,12 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: 1.37.0 -> 1.37.1
-Date: Thu, 16 Dec 2021 23:32:56 +0000
-Message-ID: <150953.r834701446@nixpkgs.nixlore.dev>
-In-Reply-To: <150953@nixpkgs.nixlore.dev>
-References: <150953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] libtoxcore: 0.2.12 -> 0.2.13
+Date: Thu, 16 Dec 2021 23:35:54 +0000
+Message-ID: <151012.r834702841@nixpkgs.nixlore.dev>
+In-Reply-To: <151012@nixpkgs.nixlore.dev>
+References: <151012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150953#pullrequestreview-834701446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151012#pullrequestreview-834702841
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64. `nixosTests.mediawiki` passes x86_64
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64
 
 Reviewed-by: risicle <risicle@users.noreply.github.com>
