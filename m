@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] Revert "nixos-rebuild: switch to tmpDir during rebuilds"
-Date: Thu, 16 Dec 2021 22:42:39 +0000
-Message-ID: <151026.merged.1639694559@nixpkgs.nixlore.dev>
-In-Reply-To: <151026@nixpkgs.nixlore.dev>
-References: <151026@nixpkgs.nixlore.dev>
+Subject: Re: Finally handle wrappers correctly to make them invisible to applications
+Date: Thu, 16 Dec 2021 22:43:13 +0000
+Message-ID: <150841.c996250419@nixpkgs.nixlore.dev>
+In-Reply-To: <150841@nixpkgs.nixlore.dev>
+References: <150841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151026
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150841#issuecomment-996250419
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as ffc620372d76293063e1826ba2a9430ba913e0a2.
+Another failure mode we're _not_ currently experiencing is where the wrapper behavior should _not_ be repeated. Some changes to environment variables would be redundant and potentially harmful if they pile up after multiple self-execs. The same could apply to args, depending on how the wrapped program performs the self-exec.
