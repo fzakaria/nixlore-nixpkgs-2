@@ -1,16 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/snapserver: use the correct bind address arguments
-Date: Thu, 16 Dec 2021 22:30:07 +0000
-Message-ID: <151029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/snapserver: use the correct bind address arguments
+Date: Thu, 16 Dec 2021 22:30:08 +0000
+Message-ID: <151029.patch.c9c93b0add8a@nixpkgs.nixlore.dev>
+In-Reply-To: <151029@nixpkgs.nixlore.dev>
+References: <151029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151029/commits/c9c93b0add8ab0ff054c83ba34174249564a8f3f
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Snapserver expects the arguments `--tcp.bind_to_address` and
 `--http.bind_to_address` instead of the `--tcp.address` (and http
@@ -23,29 +23,53 @@ the IPv6 address `::` as our module system made the user believe.
 This commit fixes the above issue and ensures that (at least for the TCP
 socket) that our default `::` does indeed allow connections via IPv6
 (to localhost aka ::1).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151029
-base-commit: a13a95c2cbb935c3675966bca66cf9b50ba6cdbc
+ nixos/modules/services/audio/snapserver.nix | 4 ++--
+ nixos/tests/snapcast.nix                    | 8 ++++++++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
+index d3e97719f357..b82aca3976f0 100644
+--- a/nixos/modules/services/audio/snapserver.nix
++++ b/nixos/modules/services/audio/snapserver.nix
+@@ -54,12 +54,12 @@ let
+     # tcp json rpc
+     ++ [ "--tcp.enabled ${toString cfg.tcp.enable}" ]
+     ++ optionals cfg.tcp.enable [
+-      "--tcp.address ${cfg.tcp.listenAddress}"
++      "--tcp.bind_to_address ${cfg.tcp.listenAddress}"
+       "--tcp.port ${toString cfg.tcp.port}" ]
+      # http json rpc
+     ++ [ "--http.enabled ${toString cfg.http.enable}" ]
+     ++ optionals cfg.http.enable [
+-      "--http.address ${cfg.http.listenAddress}"
++      "--http.bind_to_address ${cfg.http.listenAddress}"
+       "--http.port ${toString cfg.http.port}"
+     ] ++ optional (cfg.http.docRoot != null) "--http.doc_root \"${toString cfg.http.docRoot}\"");
+ 
+diff --git a/nixos/tests/snapcast.nix b/nixos/tests/snapcast.nix
+index 8d960b4cc069..30b8343e2ffe 100644
+--- a/nixos/tests/snapcast.nix
++++ b/nixos/tests/snapcast.nix
+@@ -40,6 +40,7 @@ in {
+           };
+         };
+       };
++      environment.systemPackages = [ pkgs.snapcast ];
+     };
+     client = {
+       environment.systemPackages = [ pkgs.snapcast ];
+@@ -71,6 +72,13 @@ in {
+             "curl --fail http://localhost:${toString httpPort}/jsonrpc -d '{json.dumps(get_rpc_version)}'"
+         )
+ 
++    with subtest("test a ipv6 connection"):
++        server.execute("systemd-run --unit=snapcast-local-client snapclient -h ::1 -p ${toString port}")
++        server.wait_until_succeeds(
++            "journalctl -o cat -u snapserver.service | grep -q 'Hello from'"
++        )
++        server.wait_until_succeeds("journalctl -o cat -u snapcast-local-client | grep -q 'buffer: ${toString bufferSize}'")
++
+     with subtest("test a connection"):
+         client.execute("systemd-run --unit=snapcast-client snapclient -h server -p ${toString port}")
+         server.wait_until_succeeds(
