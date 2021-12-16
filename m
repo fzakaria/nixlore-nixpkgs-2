@@ -1,95 +1,39 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "mucaho" <mucaho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/gnome: make it possible to remove core packages
-Date: Thu, 16 Dec 2021 19:38:47 +0000
-Message-ID: <151005.patch.42ceb20d291c@nixpkgs.nixlore.dev>
-In-Reply-To: <151005@nixpkgs.nixlore.dev>
-References: <151005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clingcon: 3.3.0 -> 5.0.0
+Date: Thu, 16 Dec 2021 19:40:21 +0000
+Message-ID: <151006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151005/commits/42ceb20d291c9a63dcdb28a6b127850030b2b457
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151006
+X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jan Tojnar <jtojnar@gmail.com>
----
- .../services/x11/desktop-managers/gnome.nix   | 58 ++++++++++++-------
- 1 file changed, 36 insertions(+), 22 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index 766e1d5ab202..ff9d08ea9970 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -403,10 +403,17 @@ in
-     })
- 
-     (mkIf serviceCfg.core-shell.enable {
--      services.xserver.desktopManager.gnome.sessionPath = [
--        pkgs.gnome.gnome-shell
--        pkgs.gnome.gnome-shell-extensions
--      ];
-+      services.xserver.desktopManager.gnome.sessionPath =
-+        let
-+          mandatoryPackages = [
-+            pkgs.gnome.gnome-shell
-+          ];
-+          optionalPackages = [
-+            pkgs.gnome.gnome-shell-extensions
-+          ];
-+        in
-+        mandatoryPackages
-+        ++ utils.removePackagesByName optionalPackages config.environment.gnome.excludePackages;
- 
-       services.colord.enable = mkDefault true;
-       services.gnome.chrome-gnome-shell.enable = mkDefault true;
-@@ -460,24 +467,31 @@ in
-       ];
- 
-       # Adapt from https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/gnome-3-38/elements/core/meta-gnome-core-shell.bst
--      environment.systemPackages = with pkgs.gnome; [
--        adwaita-icon-theme
--        nixos-background-info
--        gnome-backgrounds
--        gnome-bluetooth
--        gnome-color-manager
--        gnome-control-center
--        gnome-shell
--        gnome-shell-extensions
--        gnome-themes-extra
--        pkgs.gnome-tour # GNOME Shell detects the .desktop file on first log-in.
--        pkgs.gnome-user-docs
--        pkgs.orca
--        pkgs.glib # for gsettings
--        pkgs.gnome-menus
--        pkgs.gtk3.out # for gtk-launch
--        pkgs.xdg-user-dirs # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
--      ];
-+      environment.systemPackages =
-+        let
-+          mandatoryPackages = with pkgs.gnome; [
-+            gnome-shell
-+          ];
-+          optionalPackages = with pkgs.gnome; [
-+            adwaita-icon-theme
-+            nixos-background-info
-+            gnome-backgrounds
-+            gnome-bluetooth
-+            gnome-color-manager
-+            gnome-control-center
-+            gnome-shell-extensions
-+            gnome-themes-extra
-+            pkgs.gnome-tour # GNOME Shell detects the .desktop file on first log-in.
-+            pkgs.gnome-user-docs
-+            pkgs.orca
-+            pkgs.glib # for gsettings program
-+            pkgs.gnome-menus
-+            pkgs.gtk3.out # for gtk-launch program
-+            pkgs.xdg-user-dirs # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
-+          ];
-+        in
-+        mandatoryPackages
-+        ++ utils.removePackagesByName optionalPackages config.environment.gnome.excludePackages;
-     })
- 
-     # Adapt from https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/gnome-3-38/elements/core/meta-gnome-core-utilities.bst
+Package update
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Is `sandbox = true` set in `nix.conf`?
+- [x] Tested, as applicable:
+  - enabled cmake tests
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+  - no packages depend on this package
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+    No changes need to be documented here, simple package update
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+pinging previous version reviewer's @doronbehar @7c6f434c in case they are interested
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151006
+base-commit: 3b15136f7473478d140b0b7622e7cfbe1b1705cf
