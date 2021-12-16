@@ -1,15 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: wxwidgets: fix build on darwin
-Date: Thu, 16 Dec 2021 14:52:52 +0000
-Message-ID: <150908.c995890212@nixpkgs.nixlore.dev>
-In-Reply-To: <150908@nixpkgs.nixlore.dev>
-References: <150908@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_zfs:_2.1.1_=E2=86=92_2.1.2?=
+Date: Thu, 16 Dec 2021 14:57:50 +0000
+Message-ID: <150923.c995894654@nixpkgs.nixlore.dev>
+In-Reply-To: <150923@nixpkgs.nixlore.dev>
+References: <150923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150908#issuecomment-995890212
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150923#issuecomment-995894654
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg while in some sense the `wxGTK30: You cannot enable withWebKit when using withGtk2.` failure is irrelevant to darwin and this particular PR since webkit has to be entirely disabled, should webkit be disabled by default for all while #73145 is pending?
+FYI: https://github.com/NixOS/nixpkgs/pull/150065#issuecomment-995894022
