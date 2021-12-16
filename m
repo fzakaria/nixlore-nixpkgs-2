@@ -1,40 +1,38 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Finn Behrens" <me@kloenk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mold: 0.9.6 -> 1.0.0
-Date: Thu, 16 Dec 2021 09:41:10 +0000
-Message-ID: <150940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mold: 0.9.6 -> 1.0.0
+Date: Thu, 16 Dec 2021 09:41:11 +0000
+Message-ID: <150940.patch.ea39401fd7b0@nixpkgs.nixlore.dev>
+In-Reply-To: <150940@nixpkgs.nixlore.dev>
+References: <150940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150940/commits/ea39401fd7b0b0cac8de54d4162cbab36a17bb45
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/rui314/mold/releases/tag/v1.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150940
-base-commit: 7f1a335b9a015e26106d7d9dfd413726c93292a3
+ pkgs/development/tools/mold/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
+index 0a39f47c0cc0..3613b18e7286 100644
+--- a/pkgs/development/tools/mold/default.nix
++++ b/pkgs/development/tools/mold/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mold";
+-  version = "0.9.6";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rui314";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0mj258fy8l4i23jd6ail0xrrq3das7lmrf1brrr1591ahx4vjj14";
++    sha256 = "sha256-89Dh4qly70Jzyo/KPlRte58hbN5HNnzZpi32tFd8fXU=";
+   };
+ 
+   buildInputs = [ zlib openssl ];
