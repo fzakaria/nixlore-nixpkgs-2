@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-esr-91-unwrapped: 91.4.0esr -> 91.4.1esr
-Date: Thu, 16 Dec 2021 21:30:58 +0000
-Message-ID: <151009.c996209209@nixpkgs.nixlore.dev>
-In-Reply-To: <151009@nixpkgs.nixlore.dev>
-References: <151009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morsel: init at 0.1.0
+Date: Thu, 16 Dec 2021 21:31:09 +0000
+Message-ID: <151015.rc770933930@nixpkgs.nixlore.dev>
+In-Reply-To: <151015.patch.054ca1dbb91e@nixpkgs.nixlore.dev>
+References: <151015@nixpkgs.nixlore.dev> <151015.patch.054ca1dbb91e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151009#issuecomment-996209209
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151015#discussion_r770933930
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/91.4.1/releasenotes/
+> diff --git a/pkgs/tools/text/morsel/default.nix b/pkgs/tools/text/morsel/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "morsel";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "SamLee514";
+> +    repo = "morsel";
+> +    rev = "237fef779999718c2f7d1d93f89f7cdc885e0092";
 
-Probably no security fixes, above and also on https://www.mozilla.org/en-US/security/known-vulnerabilities/firefox/
+Why don't you use the tag instead of a hash?
