@@ -1,71 +1,41 @@
-From: "mucaho" <mucaho@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clingcon: 3.3.0 -> 5.0.0
-Date: Thu, 16 Dec 2021 19:40:22 +0000
-Message-ID: <151006.patch.1509f463a074@nixpkgs.nixlore.dev>
-In-Reply-To: <151006@nixpkgs.nixlore.dev>
-References: <151006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita: 11.3 -> 12.0
+Date: Thu, 16 Dec 2021 19:45:44 +0000
+Message-ID: <151007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151006/commits/1509f463a074e682b062fe0f7caf9137de4833cd
-X-GitHub-Login: mucaho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151007
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/potassco/clingcon.nix       | 24 +++++++------------
- 1 file changed, 9 insertions(+), 15 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/logic/potassco/clingcon.nix b/pkgs/applications/science/logic/potassco/clingcon.nix
-index 0f3218b76736..1614adf45537 100644
---- a/pkgs/applications/science/logic/potassco/clingcon.nix
-+++ b/pkgs/applications/science/logic/potassco/clingcon.nix
-@@ -1,39 +1,33 @@
- { lib, stdenv
- , fetchFromGitHub
- , cmake
--, bison
--, re2c
-+, clingo
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "clingcon";
--  version = "3.3.0";
-+  version = "5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "potassco";
-     repo = pname;
-     rev = "v${version}";
--    fetchSubmodules = true;
--    sha256 = "1q7517h10jfvjdk2czq8d6y57r8kr1j1jj2k2ip2qxkpyfigk4rs";
-+    sha256 = "1g2xkz9nsgqnrw3fdf5jchl16f0skj5mm32va61scc2yrchll166";
-    };
- 
--  # deal with clingcon through git submodules recursively importing
--  # an outdated version of libpotassco which uses deprecated <xlocale.h> header in .cpp files
--  postPatch = ''
--    find ./ -type f -exec sed -i 's/<xlocale.h>/<locale.h>/g' {} \;
--  '';
--
--  nativeBuildInputs = [ cmake bison re2c ];
-+  nativeBuildInputs = [ cmake clingo ];
- 
-   cmakeFlags = [
-     "-DCLINGCON_MANAGE_RPATH=ON"
--    "-DCLINGO_BUILD_WITH_PYTHON=OFF"
--    "-DCLINGO_BUILD_WITH_LUA=OFF"
-+    "-DPYCLINGCON_ENABLE=OFF"
-+    "-DCLINGCON_BUILD_TESTS=ON"
-   ];
- 
-+  doCheck = true;
-+
-   meta = {
-     description = "Extension of clingo to handle constraints over integers";
--    license = lib.licenses.gpl3; # for now GPL3, next version MIT!
-+    license = lib.licenses.mit;
-     platforms = lib.platforms.unix;
-     homepage = "https://potassco.org/";
-     downloadPage = "https://github.com/potassco/clingcon/releases/";
+Update to version [12.0](https://github.com/darkomarko42/Marwaita/releases/tag/12.0)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151007
+base-commit: 3b15136f7473478d140b0b7622e7cfbe1b1705cf
