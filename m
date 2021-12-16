@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.openai: init at 0.11.4
-Date: Thu, 16 Dec 2021 11:46:44 +0000
-Message-ID: <147185.rc770466904@nixpkgs.nixlore.dev>
-In-Reply-To: <147185.patch.33e53578f1eb@nixpkgs.nixlore.dev>
-References: <147185@nixpkgs.nixlore.dev> <147185.patch.33e53578f1eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squirrel-sql: Add jtds as a driver.
+Date: Thu, 16 Dec 2021 12:14:56 +0000
+Message-ID: <147191.rc770485833@nixpkgs.nixlore.dev>
+In-Reply-To: <147191.patch.b0404e6696d0@nixpkgs.nixlore.dev>
+References: <147191@nixpkgs.nixlore.dev> <147191.patch.b0404e6696d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147185#discussion_r770466904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147191#discussion_r770485833
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/servers/sql/mssql/jdbc/jtds.nix b/pkgs/servers/sql/mssql/jdbc/jtds.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +    rev = "v${version}";
-> +    sha256 = "O2O4+GkyMyAxJqMNgiyPKoSXeJk0HGAst02QV6c9mJs=";
-> +  };
 > +
-> +  propagatedBuildInputs = [
-> +    openpyxl
-> +    pandas
-> +    pandas-stubs
+> +  nativeBuildInputs = [ unzip ];
+> +
+> +  meta = with lib; {
+> +    description = "Pure Java (type 4) JDBC 3.0 driver for Microsoft SQL Server";
+> +    homepage = "http://jtds.sourceforge.net/";
+> +    license = licenses.lgpl21;
+> +    platforms = lib.platforms.unix;
 
-You are sure this is required at runtime?
+```suggestion
+    platforms = platforms.unix;
+```
+not required with line 21.
