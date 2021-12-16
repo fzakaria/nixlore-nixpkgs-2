@@ -1,35 +1,40 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ipfshttpclient: disable more failing tests
-Date: Thu, 16 Dec 2021 16:55:23 +0000
-Message-ID: <150991.patch.eefa3b6d4a84@nixpkgs.nixlore.dev>
-In-Reply-To: <150991@nixpkgs.nixlore.dev>
-References: <150991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] log4shell-detector: unstable-2021-12-15 -> unstable-2021-12-16
+Date: Thu, 16 Dec 2021 16:55:52 +0000
+Message-ID: <150992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150991/commits/eefa3b6d4a8424e6b14fae370e41ed41a9ade61b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150992
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22fc83bfd6df84f00c8126787c6fdaddc18067b0)
----
- pkgs/development/python-modules/ipfshttpclient/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
+Update to later code base.
 
-diff --git a/pkgs/development/python-modules/ipfshttpclient/default.nix b/pkgs/development/python-modules/ipfshttpclient/default.nix
-index 4db07509984b..271cd85a8195 100644
---- a/pkgs/development/python-modules/ipfshttpclient/default.nix
-+++ b/pkgs/development/python-modules/ipfshttpclient/default.nix
-@@ -64,6 +64,11 @@ buildPythonPackage rec {
-     substituteInPlace test/functional/test_pubsub.py \
-       --replace '# the message that will be published' 'pytest.skip("This test fails because of an incompatibility with the experimental PubSub feature in IPFS>=0.11.0")' \
-       --replace '# subscribe to the topic testing'     'pytest.skip("This test fails because of an incompatibility with the experimental PubSub feature in IPFS>=0.11.0")'
-+    substituteInPlace test/functional/test_other.py \
-+      --replace 'import ipfshttpclient' 'import ipfshttpclient; import pytest' \
-+      --replace 'assert ipfs_is_available' 'pytest.skip("Unknown test failure with IPFS >=0.11.0"); assert ipfs_is_available'
-+    substituteInPlace test/run-tests.py \
-+      --replace '--cov-fail-under=90' '--cov-fail-under=75'
-   '';
- 
-   checkPhase = ''
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150992
+base-commit: 933b1b73de61c924a1f7802eda01201d8c91dada
