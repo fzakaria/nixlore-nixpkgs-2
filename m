@@ -1,42 +1,41 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_super-slicer:_2.3.56.9_=E2=86=92_2.3.57.7?=
-Date: Thu, 16 Dec 2021 18:28:25 +0000
-Message-ID: <151004@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_super-slicer:_2.3.56.9_=E2=86=92_2.3.57.7?=
+Date: Thu, 16 Dec 2021 18:28:26 +0000
+Message-ID: <151004.patch.a457e2d8a267@nixpkgs.nixlore.dev>
+In-Reply-To: <151004@nixpkgs.nixlore.dev>
+References: <151004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151004/commits/a457e2d8a2674fd86170bcf50bff313784853b43
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update super-slicer and also add some metadata so it works properly with `nix
-run`. As far as I can tell, currently, `stable` and `latest` coincide.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151004
-base-commit: 79818b0b5ba820f204fad2ffb5670b93b142ca64
+ pkgs/applications/misc/prusa-slicer/super-slicer.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+index 976292716611..99f1f79ce7cb 100644
+--- a/pkgs/applications/misc/prusa-slicer/super-slicer.nix
++++ b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+@@ -5,8 +5,8 @@ let
+   description = "PrusaSlicer fork with more features and faster development cycle";
+ 
+   versions = {
+-    stable = { version = "2.3.56.9"; sha256 = "sha256-vv01wGQkrasKKjpGSDeDqZbd1X5/iTfGXYN5Jwz+FKE="; };
+-    latest = { version = "2.3.57.6"; sha256 = "sha256-ZCOtVmvNXDWLo9UMzxARCp+iyRTcy/ogd5sV0k86JG8="; };
++    stable = { version = "2.3.57.7"; sha256 = "sha256-qYvHNGuA2YDatrY/K2g5PE2gD53VXNptCaa7TpWGV7g="; };
++    latest = { version = "2.3.57.7"; sha256 = "sha256-qYvHNGuA2YDatrY/K2g5PE2gD53VXNptCaa7TpWGV7g="; };
+   };
+ 
+   override = { version, sha256 }: super: {
+@@ -46,6 +46,7 @@ let
+       homepage = "https://github.com/supermerili/SuperSlicer";
+       license = licenses.agpl3;
+       maintainers = with maintainers; [ cab404 moredread ];
++      mainProgram = "superslicer";
+     };
+ 
+     passthru = allVersions;
