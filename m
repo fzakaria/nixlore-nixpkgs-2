@@ -1,31 +1,15 @@
-From: "Phillip Seeber" <phillip.seeber@googlemail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qcelemental: disabled pubchem tests (trying network on darwin)
-Date: Thu, 16 Dec 2021 10:09:56 +0000
-Message-ID: <150946.patch.e0c586a033d1@nixpkgs.nixlore.dev>
-In-Reply-To: <150946@nixpkgs.nixlore.dev>
-References: <150946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] log4j-vuln-scanner: 0.7.1 -> 0.8.1
+Date: Thu, 16 Dec 2021 10:11:03 +0000
+Message-ID: <150935.merged.1639649463@nixpkgs.nixlore.dev>
+In-Reply-To: <150935@nixpkgs.nixlore.dev>
+References: <150935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150946/commits/e0c586a033d1897cdcf4a35692899def4ce3a8aa
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150935
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qcelemental/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/qcelemental/default.nix b/pkgs/development/python-modules/qcelemental/default.nix
-index 0f1aa5cee7a2..1808cba6a99b 100644
---- a/pkgs/development/python-modules/qcelemental/default.nix
-+++ b/pkgs/development/python-modules/qcelemental/default.nix
-@@ -26,6 +26,8 @@ buildPythonPackage rec {
- 
-   doCheck = true;
- 
-+  disabledTestPaths = [ "qcelemental/tests/test_molparse_pubchem.py" ];
-+
-   meta = with lib; {
-     description = "Periodic table, physical constants, and molecule parsing for quantum chemistry";
-     homepage = "http://docs.qcarchive.molssi.org/projects/qcelemental/en/latest/";
+Merged into master as 9297e2d90c5a26f7350b4f9f1ff7504b71b2a440.
