@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/3]_ipfs:_0.10.0_=E2=86=92_0.11.0?=
-Date: Thu, 16 Dec 2021 16:50:06 +0000
-Message-ID: <150072.merged.1639673406@nixpkgs.nixlore.dev>
+Date: Thu, 16 Dec 2021 16:55:23 +0000
+Message-ID: <150072.c995999816@nixpkgs.nixlore.dev>
 In-Reply-To: <150072@nixpkgs.nixlore.dev>
 References: <150072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150072
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150072#issuecomment-995999816
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ad7d1a40bb236eb0bdb68eacabd84f520b75a54.
+Successfully created backport PR #150991 for `release-21.11`.
