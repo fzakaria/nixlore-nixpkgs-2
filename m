@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cambalache: init at 0.8.0
-Date: Mon, 13 Dec 2021 19:30:55 +0000
-Message-ID: <138940.c992801038@nixpkgs.nixlore.dev>
-In-Reply-To: <138940@nixpkgs.nixlore.dev>
-References: <138940@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: vim-8.2.2567: 1 advisory [7.8]
+Date: Thu, 16 Dec 2021 11:20:17 +0000
+Message-ID: <138698.c995699144@nixpkgs.nixlore.dev>
+In-Reply-To: <138698@nixpkgs.nixlore.dev>
+References: <138698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138940#issuecomment-992801038
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138698#issuecomment-995699144
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if it is makes sense to merge this since it is still not very usable at the moment.
+Fixed in #142355
