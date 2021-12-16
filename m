@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/snapserver: use the correct bind address arguments
-Date: Thu, 16 Dec 2021 23:55:07 +0000
-Message-ID: <151033.merged.1639698907@nixpkgs.nixlore.dev>
-In-Reply-To: <151033@nixpkgs.nixlore.dev>
-References: <151033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cage: log to journal
+Date: Thu, 16 Dec 2021 23:55:15 +0000
+Message-ID: <151000.merged.1639698915@nixpkgs.nixlore.dev>
+In-Reply-To: <151000@nixpkgs.nixlore.dev>
+References: <151000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151033
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151000
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as cf92ba460c5aa3947052ccfc51c488632180c785.
+Merged into master as de27156be068d0f0b54c546e76f19ae714fa13f0.
