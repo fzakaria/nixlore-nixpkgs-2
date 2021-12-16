@@ -1,15 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgadmin: can't install, depends on outdated openssl version
-Date: Thu, 16 Dec 2021 04:31:56 +0000
-Message-ID: <150842.c995430699@nixpkgs.nixlore.dev>
-In-Reply-To: <150842@nixpkgs.nixlore.dev>
-References: <150842@nixpkgs.nixlore.dev>
+Subject: Package Request: NASA FRET - Formal Requirements Elicitation Tool
+Date: Thu, 16 Dec 2021 04:36:13 +0000
+Message-ID: <150926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150842#issuecomment-995430699
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150926
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pgadmin3 itself is outdated and unmaintained. Unfortunately, pgadmin 4 is completely different software even harder to package, see https://github.com/NixOS/nixpkgs/issues/33103
+**Project description**
+
+FRET is a framework for the elicitation, specification, formalization and understanding of requirements. Users enter system requirements in a specialized natural language. FRET helps understanding and review of semantics by utilizing a variety of forms for each requirement: natural language description, formal mathematical logics, and diagrams. Requirements can be defined in a hierarchical fashion and can be exported in a variety of forms to be used by analysis tools.
+
+**Metadata**
+
+* homepage URL:  https://github.com/NASA-SW-VnV/fret
+* source URL:  https://github.com/NASA-SW-VnV/fret
+* license: NASA Open Source Agreement version 1.3
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150926
