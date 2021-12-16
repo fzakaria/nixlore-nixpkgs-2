@@ -1,32 +1,40 @@
-From: "Peter Willemsen" <peter@codebuffet.co>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch
-Date: Thu, 16 Dec 2021 10:05:25 +0000
-Message-ID: <150945.patch.6f4663ef70a7@nixpkgs.nixlore.dev>
-In-Reply-To: <150945@nixpkgs.nixlore.dev>
-References: <150945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport 21.11] qcelemental: 0.23.0 -> 0.24.0
+Date: Thu, 16 Dec 2021 10:09:54 +0000
+Message-ID: <150946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150945/commits/6f4663ef70a7e1290f43b940f8236f8cf0622bea
-X-GitHub-Login: peterwilli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150946
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Alexander Bantyev <balsoft@balsoft.ru>
----
- .../linux/linux-laptop-system-tray-extensions/state.patch       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Non-breaking update of QCelemental, see [changelog](https://github.com/MolSSI/QCElemental/blob/master/docs/source/changelog.rst) and https://github.com/markuskowa/NixOS-QChem/issues/128
 
-diff --git a/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch b/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch
-index c19d463ef164..d881b38a54a1 100644
---- a/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch
-+++ b/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch
-@@ -5,7 +5,7 @@
-  
-          # init state manager
- -        self.state_manager = StateManager(filename=self.project_path + "/state.json")
--+        self.state_manager = StateManager(filename=os.path.expanduser("~") + "/.local/ste/state.json")
-++        self.state_manager = StateManager(filename=os.getenv("XDG_STATE_HOME", os.path.expanduser("~") + "/.local/state") + "/ste/state.json")
-  
-          # init event manager and extras
-          self.core_event_queue = queue.Queue()
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150946
+base-commit: 432864f33c84af53192d4b23ee5871697e57f094
