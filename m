@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos-rebuild: switch to tmpDir during rebuilds"
-Date: Thu, 16 Dec 2021 15:08:14 +0000
-Message-ID: <150975.c995903869@nixpkgs.nixlore.dev>
-In-Reply-To: <150975@nixpkgs.nixlore.dev>
-References: <150975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] mednaffe: 0.9.1 -> 0.9.2
+Date: Thu, 16 Dec 2021 15:10:56 +0000
+Message-ID: <150976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150975#issuecomment-995903869
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150976
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @TredwellGit.
+Bot-based backport to `release-21.11`, triggered by a label in #149374.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150976
+base-commit: 6cc6270a4f708c6252301ffadb931e298c9c2ede
