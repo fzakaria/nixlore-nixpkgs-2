@@ -1,27 +1,15 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] invidious: unstable-2021-11-08 -> unstable-2022-03-16
-Date: Thu, 16 Dec 2021 13:39:28 +0000
-Message-ID: <150898.rc770545984@nixpkgs.nixlore.dev>
-In-Reply-To: <150898.rc770255510@nixpkgs.nixlore.dev>
-References: <150898@nixpkgs.nixlore.dev> <150898.rc770255510@nixpkgs.nixlore.dev>
+Subject: Re: Finally handle wrappers correctly to make them invisible to applications
+Date: Thu, 16 Dec 2021 13:40:51 +0000
+Message-ID: <150841.c995828675@nixpkgs.nixlore.dev>
+In-Reply-To: <150841@nixpkgs.nixlore.dev>
+References: <150841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150898#discussion_r770545984
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150841#issuecomment-995828675
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/invidious/lsquic.nix b/pkgs/servers/invidious/lsquic.nix
-> @@ -2,23 +2,23 @@
-> [...]
-> +      sha256 = "1m58rqnw8mp0219672qlw9iv16wz38rdfa29h4whxmrs1brqbc17";
->      };
->    });
->  in
->  stdenv.mkDerivation rec {
->    pname = "lsquic";
-> -  version = "2.18.1";
-> +  version = "3.0.3";
-
-You are probably right, so the update script should pick the lsquic version from *shard.lock*.
+@ncfavier For elf files, your solution could work, but I'm not enough experimented to say more. But the advantage may be less clear for binaries since as far as I know `exec -a` correctly propagates `$0`. I also thought to patch directly the interpreter for the binaries `ld`, but there is no interpreter for statistically linked ld.
