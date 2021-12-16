@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport 21.11] qcelemental: 0.23.0 -> 0.24.0
-Date: Thu, 16 Dec 2021 13:32:24 +0000
-Message-ID: <150946.merged.1639661544@nixpkgs.nixlore.dev>
-In-Reply-To: <150946@nixpkgs.nixlore.dev>
-References: <150946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megapixels: 1.4.2 -> 1.4.3
+Date: Thu, 16 Dec 2021 13:33:35 +0000
+Message-ID: <150925.r834093326@nixpkgs.nixlore.dev>
+In-Reply-To: <150925@nixpkgs.nixlore.dev>
+References: <150925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150946
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150925#pullrequestreview-834093326
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as cc7a78b2b836312c54d7eacab0f0ff8be2764607.
+Approved.
+
+Builds on ofborg, mostly bugfixes. LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
