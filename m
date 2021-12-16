@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kn: 0.27.0 -> 1.1.0
-Date: Thu, 16 Dec 2021 19:00:46 +0000
-Message-ID: <151001.merged.1639681246@nixpkgs.nixlore.dev>
-In-Reply-To: <151001@nixpkgs.nixlore.dev>
-References: <151001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-geoip: 202112090029 -> 202112160030
+Date: Thu, 16 Dec 2021 19:12:04 +0000
+Message-ID: <150987.merged.1639681924@nixpkgs.nixlore.dev>
+In-Reply-To: <150987@nixpkgs.nixlore.dev>
+References: <150987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151001
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150987
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b20b4b0d7ec7ec545c9156ae5bd1d315e1cd78f9.
+Merged into master as 3b15136f7473478d140b0b7622e7cfbe1b1705cf.
