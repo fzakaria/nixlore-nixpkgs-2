@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.libthai: 0.1.4 -> 0.1.5
-Date: Thu, 16 Dec 2021 12:18:51 +0000
-Message-ID: <150096.merged.1639657131@nixpkgs.nixlore.dev>
-In-Reply-To: <150096@nixpkgs.nixlore.dev>
-References: <150096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 1.9.2 -> 1.9.3
+Date: Thu, 16 Dec 2021 12:50:31 +0000
+Message-ID: <150512.r834047618@nixpkgs.nixlore.dev>
+In-Reply-To: <150512@nixpkgs.nixlore.dev>
+References: <150512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150096
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150512#pullrequestreview-834047618
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a856f355f70b3108072127be4b9c905c09162a73.
+Approved.
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
