@@ -1,43 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazelisk: 1.10.1 -> 1.11.0
-Date: Thu, 16 Dec 2021 11:47:38 +0000
-Message-ID: <150962.patch.73eafa463dd2@nixpkgs.nixlore.dev>
-In-Reply-To: <150962@nixpkgs.nixlore.dev>
-References: <150962@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.shellFor creates invalid NIX_GHC_DOCDIR
+Date: Thu, 16 Dec 2021 11:53:05 +0000
+Message-ID: <150666.c995725944@nixpkgs.nixlore.dev>
+In-Reply-To: <150666@nixpkgs.nixlore.dev>
+References: <150666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150962/commits/73eafa463dd2d5212184507a77ef4b89b76221f6
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150666#issuecomment-995725944
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bazelbuild/bazelisk/releases/tag/v1.11.0
----
- pkgs/development/tools/bazelisk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`NIX_GHC_DOCDIR` is relatively inconsequential in the grand scheme of things, because it is only used by `ghc-paths`, not GHC itself. In principle this would probably point to the current GHC's documentation directory where in a Nix sense only the documentation of `base` etc. would be located, downstream packages likely expect all documentation there.
 
-diff --git a/pkgs/development/tools/bazelisk/default.nix b/pkgs/development/tools/bazelisk/default.nix
-index 00852a4c90f1..2ba077fa9439 100644
---- a/pkgs/development/tools/bazelisk/default.nix
-+++ b/pkgs/development/tools/bazelisk/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "bazelisk";
--  version = "1.10.1";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "bazelbuild";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-MpAYJSDAbyh4aGW+hRrny5+bXZ96cNcUhqJkgY8bdD8=";
-+    sha256 = "sha256-9J49+1fI3wmHQqYgdoGgaAuVMA9eG7wrFe7dQEectvI=";
-   };
- 
--  vendorSha256 = "sha256-5qpeAD4VFsR8iJlRiNTncOdq39lq3MU6gSLu3G/BcPU=";
-+  vendorSha256 = "sha256-+zJEB9FyVvxHdwR/dAn56jrMbgVBhlbziVFe2WCQFfE=";
- 
-   doCheck = false;
- 
+We could create such a directory using `buildEnv`, although I'm a bit worried it could be slow. `ghcWithHoogle` doesn't have such a directory, instead the hoogle db knows where the different packages' documentation is located (which is much neater).
