@@ -1,49 +1,67 @@
-From: "sir4ur0n" <sir4ur0n@users.noreply.github.com>
+From: "Julien Debon" <julien.debon@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] liquibase: add support for Amazon Redshift
-Date: Thu, 16 Dec 2021 13:05:30 +0000
-Message-ID: <150966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] redshift_jdbc: init at 2.1.0.3
+Date: Thu, 16 Dec 2021 13:05:31 +0000
+Message-ID: <150966.patch.e5b0ba7750d1@nixpkgs.nixlore.dev>
+In-Reply-To: <150966@nixpkgs.nixlore.dev>
+References: <150966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150966/commits/e5b0ba7750d1883f4db96ec80b808a49ac4480a2
 X-GitHub-Login: sir4ur0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Prerequisite: https://github.com/NixOS/nixpkgs/pull/168177 is merged
-
-The Liquibase package already provided PostgreSQL and MySQL support, this commit
-also adds support for Amazon Redshift.
-
-As per Liquibase Redshift documentation, 2 JARs must be added to the classpath:
-* Redshift JDBC
-* Liquibase Redshift extension JAR
-
-###### Motivation for this change
-Without this, using Nixpkgs `liquibase` to interact with a Redshift database is inconvenient: manually download the JARs, copy and update the `liquibase` script to add those to the classpath, etc.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150966
-base-commit: 258637b9699e4316345f812050d6d64ef52051b1
+ .../java-modules/redshift_jdbc/default.nix    | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/java-modules/redshift_jdbc/default.nix
+
+diff --git a/pkgs/development/java-modules/redshift_jdbc/default.nix b/pkgs/development/java-modules/redshift_jdbc/default.nix
+new file mode 100644
+index 000000000000..ab15b136e14c
+--- /dev/null
++++ b/pkgs/development/java-modules/redshift_jdbc/default.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchMavenArtifact }:
++
++stdenv.mkDerivation rec {
++  pname = "redshift-jdbc";
++  version = "2.1.0.3";
++
++  src = fetchMavenArtifact {
++    artifactId = "redshift-jdbc42";
++    groupId = "com.amazon.redshift";
++    sha256 = "sha256-TO/JXh/pZ7tUZGfHqkzgZx18gLnISvnPVyGavzFv6vo=";
++    inherit version;
++  };
++
++  installPhase = ''
++    runHook preInstall
++    install -m444 -D $src/share/java/redshift-jdbc42-${version}.jar $out/share/java/redshift-jdbc42.jar
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/aws/amazon-redshift-jdbc-driver/";
++    description =
++      "JDBC 4.2 driver for Amazon Redshift allowing Java programs to connect to a Redshift database";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ sir4ur0n ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8372577fb5fd..03196d54ceca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22281,6 +22281,8 @@ with pkgs;
+ 
+   postgresqlTestHook = callPackage ../build-support/setup-hooks/postgresql-test-hook { };
+ 
++  redshift_jdbc = callPackage ../development/java-modules/redshift_jdbc { };
++
+   prom2json = callPackage ../servers/monitoring/prometheus/prom2json.nix { };
+   prometheus = callPackage ../servers/monitoring/prometheus { };
+   prometheus-alertmanager = callPackage ../servers/monitoring/prometheus/alertmanager.nix { };
