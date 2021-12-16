@@ -1,27 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.{github,nix-thunk}: Fix
-Date: Thu, 16 Dec 2021 15:48:34 +0000
-Message-ID: <150635.rc770666332@nixpkgs.nixlore.dev>
-In-Reply-To: <150635.rc770152144@nixpkgs.nixlore.dev>
-References: <150635@nixpkgs.nixlore.dev> <150635.rc770152144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.gnome: add autologin delay to catch GDM failures
+Date: Thu, 16 Dec 2021 15:51:53 +0000
+Message-ID: <150980.c995944698@nixpkgs.nixlore.dev>
+In-Reply-To: <150980@nixpkgs.nixlore.dev>
+References: <150980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150635#discussion_r770666332
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150980#issuecomment-995944698
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1695,12 +1695,16 @@ self: super: {
-> [...]
-> +    (pkgs.fetchpatch {
-> +      url = "https://github.com/obsidiansystems/nix-thunk/commit/49d27a85dd39cd9413c99958c67e596756a502b5.patch";
-> +      sha256 = "1p1n0123yrbdqyfk4kx3gq6bdv65l1bxgbsg51ckcwclg54xp2p5";
-> +    })
-> +    (pkgs.fetchpatch {
-> +      url = "https://github.com/obsidiansystems/nix-thunk/commit/512867c651977265d5d8f456b538f7a364ec8a8b.patch";
-> +      sha256 = "121yg26y4g28k8xv7y1j6c3pxm17vsjn3vi62kkc8g928c47yd02";
-> +    })
-
-Sorry. Those are just changing version bounds. Hopefully we make a Hackage revision soon, and then it goes away.
+@ofborg test gnome
