@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrussian-cli: force lua 5.3
-Date: Thu, 16 Dec 2021 10:03:31 +0000
-Message-ID: <148842.c995620087@nixpkgs.nixlore.dev>
-In-Reply-To: <148842@nixpkgs.nixlore.dev>
-References: <148842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shticker-book-unwritten: add libpulseaudio
+Date: Thu, 16 Dec 2021 12:24:11 +0000
+Message-ID: <148622.merged.1639657451@nixpkgs.nixlore.dev>
+In-Reply-To: <148622@nixpkgs.nixlore.dev>
+References: <148622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148842#issuecomment-995620087
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148622
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #150944 for `release-21.11`.
+Merged into master as 3c8833b03da2844c262575ebde69e5127987fdc4.
