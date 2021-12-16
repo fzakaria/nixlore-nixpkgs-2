@@ -1,27 +1,20 @@
-From: "MalteT" <MalteT@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: radicale_infcloud out of date
-Date: Thu, 16 Dec 2021 16:16:44 +0000
-Message-ID: <150983.c995966809@nixpkgs.nixlore.dev>
-In-Reply-To: <150983@nixpkgs.nixlore.dev>
-References: <150983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] opensnitch: fix daemon cant find iptables in PATH
+Date: Thu, 16 Dec 2021 16:17:11 +0000
+Message-ID: <150984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150983#issuecomment-995966809
-X-GitHub-Login: MalteT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150984
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They've added a dependency on Radicale which I just removed in my overlay, but there might be a better way:
-```diff
-diff --git a/setup.py b/setup.py
-index 0e1bf2a..c3bae30 100755
---- a/setup.py
-+++ b/setup.py
-@@ -23,4 +23,4 @@ setup(
-     platforms="Any",
-     packages=["radicale_infcloud"],
-     package_data={"radicale_infcloud": web_data},
--    install_requires=["radicale>=3.0.0"])
-+    install_requires=[])
-```
+Bot-based backport to `release-21.11`, triggered by a label in #150023.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150984
+base-commit: 6cc6270a4f708c6252301ffadb931e298c9c2ede
