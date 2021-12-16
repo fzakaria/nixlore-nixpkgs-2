@@ -1,15 +1,16 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skate: 0.1.0 -> 0.1.2
-Date: Thu, 16 Dec 2021 00:47:25 +0000
-Message-ID: <150870.merged.1639615645@nixpkgs.nixlore.dev>
-In-Reply-To: <150870@nixpkgs.nixlore.dev>
-References: <150870@nixpkgs.nixlore.dev>
+Subject: Re: No longer able to download Nvidia Video Codec SDK
+Date: Thu, 16 Dec 2021 00:50:13 +0000
+Message-ID: <150830.c995337077@nixpkgs.nixlore.dev>
+In-Reply-To: <150830@nixpkgs.nixlore.dev>
+References: <150830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150870
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150830#issuecomment-995337077
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d35c9fb1694a482b4b248a1f252057f916e76e33.
+The expr has to be changed to use requireFile 
+https://github.com/NixOS/nixpkgs/search?q=requirefile&type=
