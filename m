@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Staging cleanup
-Date: Thu, 16 Dec 2021 05:39:46 +0000
-Message-ID: <145405.rc770238319@nixpkgs.nixlore.dev>
-In-Reply-To: <145405.patch.77fd299feb01@nixpkgs.nixlore.dev>
-References: <145405@nixpkgs.nixlore.dev> <145405.patch.77fd299feb01@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnupg: 2.2.27 -> 2.3.3
+Date: Thu, 16 Dec 2021 12:33:23 +0000
+Message-ID: <145434.r834030491@nixpkgs.nixlore.dev>
+In-Reply-To: <145434@nixpkgs.nixlore.dev>
+References: <145434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145405#discussion_r770238319
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145434#pullrequestreview-834030491
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gss/default.nix b/pkgs/development/libraries/gss/default.nix
-> @@ -1,21 +1,20 @@
-> [...]
->      sha256 = "1syyvh3k659xf1hdv9pilnnhbbhs6vfapayp4xgdcc8mfgf9v4gz";
->    };
->  
->    buildInputs = lib.optional withShishi shishi;
->  
->    configureFlags = [
-> -    "--${if withShishi != null then "enable" else "disable"}-kereberos5"
-> +    "--${if withShishi then "enable" else "disable"}-kereberos5"
+Approved.
 
-This is all kinds of weird. In addition to the null check you noticed, there is also a typo in `kerberos5`. Not sure how it ever worked.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
