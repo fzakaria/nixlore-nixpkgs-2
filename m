@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: switch to tmpDir during rebuilds
-Date: Thu, 16 Dec 2021 14:57:06 +0000
-Message-ID: <150065.c995894022@nixpkgs.nixlore.dev>
-In-Reply-To: <150065@nixpkgs.nixlore.dev>
-References: <150065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idris2: use `DYLD_LIBRARY_PATH` instead of `LD_LIBRARY_PATH` on macOS
+Date: Thu, 16 Dec 2021 15:00:04 +0000
+Message-ID: <150521.c995896594@nixpkgs.nixlore.dev>
+In-Reply-To: <150521@nixpkgs.nixlore.dev>
+References: <150521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150065#issuecomment-995894022
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150521#issuecomment-995896594
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to break `boot.kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackages` causing it to use `linuxPackages`.
+@GrahamcOfBorg build idris2
