@@ -2,14 +2,14 @@ From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cypress: 8.3.1 -> 9.0.0
 Date: Thu, 16 Dec 2021 17:34:56 +0000
-Message-ID: <145609.c996032088@nixpkgs.nixlore.dev>
+Message-ID: <145609.closed.1639676096@nixpkgs.nixlore.dev>
 In-Reply-To: <145609@nixpkgs.nixlore.dev>
 References: <145609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145609#issuecomment-996032088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145609
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #148826
+Closed without merging.
