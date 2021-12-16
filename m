@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pypandoc: 1.6.4 -> 1.7.0
-Date: Thu, 16 Dec 2021 05:03:23 +0000
-Message-ID: <150929.patch.3300d7cf3b3f@nixpkgs.nixlore.dev>
-In-Reply-To: <150929@nixpkgs.nixlore.dev>
-References: <150929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtoxcore: 0.2.12 -> 0.2.13
+Date: Thu, 16 Dec 2021 05:13:00 +0000
+Message-ID: <150614.r833653022@nixpkgs.nixlore.dev>
+In-Reply-To: <150614@nixpkgs.nixlore.dev>
+References: <150614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150929/commits/3300d7cf3b3fd827f8a775274993663d37dc386e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150614#pullrequestreview-833653022
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypandoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pypandoc/default.nix b/pkgs/development/python-modules/pypandoc/default.nix
-index ecb87d951b31..a5d0ea849bb3 100644
---- a/pkgs/development/python-modules/pypandoc/default.nix
-+++ b/pkgs/development/python-modules/pypandoc/default.nix
-@@ -4,13 +4,13 @@
- 
- buildPythonPackage rec {
-   pname = "pypandoc";
--  version = "1.6.4";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "NicklasTegner";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0rssjig3nwdi4qvsjq7v7k8jyv6l9szfl5dp1a8s54c4j4dw37nh";
-+    sha256 = "00r88qcvc9jpi8jvd6rpizz9gm33aq8hc3mf8lrarrjiq2fsxmk9";
-   };
- 
-   patches = [
+Reviewed-by: kurnevsky <kurnevsky@users.noreply.github.com>
