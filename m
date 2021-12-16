@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg-portals: add portals to systemPackages
-Date: Wed, 15 Dec 2021 21:09:59 +0000
-Message-ID: <148344.rc770041581@nixpkgs.nixlore.dev>
-In-Reply-To: <148344.rc769198008@nixpkgs.nixlore.dev>
-References: <148344@nixpkgs.nixlore.dev> <148344.rc769198008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] standardnotes: 3.8.18 -> 3.9.5
+Date: Thu, 16 Dec 2021 11:51:36 +0000
+Message-ID: <148518.merged.1639655496@nixpkgs.nixlore.dev>
+In-Reply-To: <148518@nixpkgs.nixlore.dev>
+References: <148518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#discussion_r770041581
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148518
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
-> @@ -54,13 +54,14 @@ with lib;
-> [...]
-> +        { assertion =  cfg.extraPortals != [];
-> +          message = "Setting xdg.portal.enable to true requires a portal implementation in xdg.portal.extraPortals such as xdg-desktop-portal-gtk or xdg-desktop-portal-kde.";
->          }
->        ];
->  
->        services.dbus.packages  = packages;
->        systemd.packages = packages;
-> +      environment.systemPackages= packages;
-
-No, those are still necessary (at least one of them is but I prefer to be explicit). I would just add a comment explaining why `systemPackages` is needed since it is a catch-all.
+Merged into master as f069a6d3a1b6a2fcc87033c7984bfe65746bc706.
