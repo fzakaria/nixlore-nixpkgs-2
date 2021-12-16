@@ -1,17 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM failing to start on boot: white screen, "Please contact a system administrator"
-Date: Thu, 16 Dec 2021 14:49:23 +0000
-Message-ID: <149539.c995887156@nixpkgs.nixlore.dev>
-In-Reply-To: <149539@nixpkgs.nixlore.dev>
-References: <149539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mednaffe: 0.9.1 -> 0.9.2
+Date: Thu, 16 Dec 2021 15:10:57 +0000
+Message-ID: <149374.c995906204@nixpkgs.nixlore.dev>
+In-Reply-To: <149374@nixpkgs.nixlore.dev>
+References: <149374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149539#issuecomment-995887156
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149374#issuecomment-995906204
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened an issue upstream with all the information I have: https://gitlab.gnome.org/GNOME/gdm/-/issues/756
-
-It turns out the crash doesn't happen if autologin is enabled without a delay, which is why the tests didn't catch it. Adding `gdm.autoLogin.delay = 1;` to the `gnome` test seems to make it hang when it should fail (and succeed when it should succeed), I'll see if I can fix that.
+Successfully created backport PR #150976 for `release-21.11`.
