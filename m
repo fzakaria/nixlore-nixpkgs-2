@@ -1,46 +1,39 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "zeta-00" <zeta-00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_libosmium:_2.17.1_=E2=86=92_2.17.2?=
-Date: Thu, 16 Dec 2021 10:16:19 +0000
-Message-ID: <150950.patch.775314a7dc36@nixpkgs.nixlore.dev>
-In-Reply-To: <150950@nixpkgs.nixlore.dev>
-References: <150950@nixpkgs.nixlore.dev>
+Subject: Need to resolve the issue of WordPress migration/backup/restore/caching plugins not working with services.wordpress nixos option?
+Date: Thu, 16 Dec 2021 10:16:27 +0000
+Message-ID: <150951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150950/commits/775314a7dc36b6aa71fb30df83dbe807c9bbb762
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150951
+X-GitHub-Login: zeta-00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libosmium/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/libosmium/default.nix b/pkgs/development/libraries/libosmium/default.nix
-index 546d89449dea..917a64f40e94 100644
---- a/pkgs/development/libraries/libosmium/default.nix
-+++ b/pkgs/development/libraries/libosmium/default.nix
-@@ -1,19 +1,19 @@
--{ lib, stdenv, fetchFromGitHub, cmake, protozero, expat, zlib, bzip2, boost }:
-+{ lib, stdenv, fetchFromGitHub, cmake, protozero, expat, zlib, bzip2, boost, lz4 }:
- 
- stdenv.mkDerivation rec {
-   pname = "libosmium";
--  version = "2.17.1";
-+  version = "2.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "osmcode";
-     repo = "libosmium";
-     rev = "v${version}";
--    sha256 = "sha256-riNcIC60gw9qxF8UmPjq03XuD3of0BxKbZpgwjMNh3c=";
-+    sha256 = "sha256-+WeEK7rWoUPAiAsgd5qT2bwDf+5IlP4uuyh7+i2L/HU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ protozero zlib bzip2 expat boost ];
-+  buildInputs = [ protozero zlib bzip2 expat boost lz4 ];
- 
-   cmakeFlags = [ "-DINSTALL_GDALCPP:BOOL=ON" ];
- 
+When I activate a migration/backup/restore/caching plugin, it throws an error saying that the /nix/store/plugin/path cannot change and that file permissions are required. I'm guess this is because these folders and files are set to be immutable by nix to preserve reproducibility and to keep the software from breaking, but some plugins do not work with the way nix sets the filesystem.
+
+Anyways, is there anything on your end that you can do to fix this issue?
+Thanks in advance for the help!
+
+### Steps to reproduce
+
+Activate a migration/backup/restore/caching plugin installed with nix using services.wordpress nixos option.
+
+## Technical details
+
+Some plugins are unable to change the folders and files when activated, thus breaking in the process.
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.10.52, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"nixos-21.11.334247.573095944e7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150951
