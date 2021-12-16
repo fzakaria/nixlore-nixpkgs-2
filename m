@@ -1,35 +1,19 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 97.0.4692.45 -> 97.0.4692.56
-Date: Thu, 16 Dec 2021 22:08:00 +0000
-Message-ID: <151024.patch.afb8f63d90a9@nixpkgs.nixlore.dev>
-In-Reply-To: <151024@nixpkgs.nixlore.dev>
-References: <151024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_super-slicer:_2.3.56.9_=E2=86=92_2.3.57.7?=
+Date: Thu, 16 Dec 2021 22:13:13 +0000
+Message-ID: <151004.r834654260@nixpkgs.nixlore.dev>
+In-Reply-To: <151004@nixpkgs.nixlore.dev>
+References: <151004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151024/commits/afb8f63d90a9520b929bd9a6db8cc80b131e246c
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151004#pullrequestreview-834654260
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 7f1be9b303f8..248352015a36 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
-     }
-   },
-   "beta": {
--    "version": "97.0.4692.45",
--    "sha256": "1x55hys3340inrwwp4lzw5vq3vrg56288m746d4p2ligvsy19byp",
--    "sha256bin64": "1jyhq27fb4pzbxlg0ssfz66hza9g8cbsqyx70ydkjqs9sf4yqqcw",
-+    "version": "97.0.4692.56",
-+    "sha256": "19i572z02hp7n7j7k5i38jr60jfli5jk5qnydfzxavwx9vjqjwgf",
-+    "sha256bin64": "1im2dq2p5cdy6hj6n2lvn2nzwb5mgy57hyskhwhfm1fz5xzjzc3g",
-     "deps": {
-       "gn": {
-         "version": "2021-11-03",
+LGTM
+
+Reviewed-by: cab404 <cab404@users.noreply.github.com>
