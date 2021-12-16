@@ -1,17 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems.supported: remove aarch64-darwin from Tier 3 list
-Date: Thu, 16 Dec 2021 14:13:32 +0000
-Message-ID: <150626.r834141119@nixpkgs.nixlore.dev>
-In-Reply-To: <150626@nixpkgs.nixlore.dev>
-References: <150626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] gnonograms: 1.4.5 -> 2.0.0
+Date: Thu, 16 Dec 2021 14:16:10 +0000
+Message-ID: <150971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150626#pullrequestreview-834141119
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150971
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #149814.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150971
+base-commit: cc7a78b2b836312c54d7eacab0f0ff8be2764607
