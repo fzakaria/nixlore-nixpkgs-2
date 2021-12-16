@@ -1,15 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] non: 2018-02-15 -> unstable-2021-01-28
-Date: Thu, 16 Dec 2021 02:06:40 +0000
-Message-ID: <149745.merged.1639620400@nixpkgs.nixlore.dev>
-In-Reply-To: <149745@nixpkgs.nixlore.dev>
-References: <149745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution-data-server: propagate libgdata
+Date: Thu, 16 Dec 2021 04:29:16 +0000
+Message-ID: <150044.rc770216284@nixpkgs.nixlore.dev>
+In-Reply-To: <150044.patch.47a8b15664f4@nixpkgs.nixlore.dev>
+References: <150044@nixpkgs.nixlore.dev> <150044.patch.47a8b15664f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149745
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150044#discussion_r770216284
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 988b006652156f21a0dfd47833ba3610e6200d55.
+> diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+> @@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+>      libcanberra-gtk3 pcre libphonenumber boost protobuf
+>    ];
+>  
+> -  propagatedBuildInputs = [ libsecret nss nspr libical db libsoup ];
+> +  propagatedBuildInputs = [ libsecret nss nspr libical db libsoup libgdata ];
+
+Could you please move it onto a separate line and add the explanation into the source code? It will be more easily visible than trying `git blame` on a single line that somewhat often changes.
