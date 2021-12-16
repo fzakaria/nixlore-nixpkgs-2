@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/invoiceplane: Init module and package for InvoicePlane at 1.5.11
-Date: Thu, 16 Dec 2021 14:15:30 +0000
-Message-ID: <146909.c995856217@nixpkgs.nixlore.dev>
-In-Reply-To: <146909@nixpkgs.nixlore.dev>
-References: <146909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icon-library: init at 0.0.8
+Date: Thu, 16 Dec 2021 16:09:16 +0000
+Message-ID: <146752.merged.1639670956@nixpkgs.nixlore.dev>
+In-Reply-To: <146752@nixpkgs.nixlore.dev>
+References: <146752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146909#issuecomment-995856217
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146752
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone give me a hint on how to merge the commit history into one single commit? Especially because there are some code rebases in the commit log.
+Merged into master as 8d63b3ddb39dd2135a3bd3651a766a8cdcafa0d2.
