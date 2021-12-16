@@ -1,54 +1,67 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "peterwilli" <peterwilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openrussian-cli: force lua 5.3
-Date: Thu, 16 Dec 2021 10:03:30 +0000
-Message-ID: <150944.patch.6626bc544d2d@nixpkgs.nixlore.dev>
-In-Reply-To: <150944@nixpkgs.nixlore.dev>
-References: <150944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] system-tray-extensions: init at 0.1
+Date: Thu, 16 Dec 2021 10:05:23 +0000
+Message-ID: <150945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150944/commits/6626bc544d2d66d0c348de98ce9649e750b6477e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150945
+X-GitHub-Login: peterwilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And some cleanups.
+###### Motivation for this change
 
-(cherry picked from commit 57e7a01eb362489d764af75806b469d69614b11b)
+I really like https://github.com/salihmarangoz/system_tray_extensions which is a project that allows you to set different visuals for RGB keyboards if you have a Linux laptop like Tuxedo.
+
+This is my first "new" package to NixPkgs. Feedback is appreciated. Love to all!
+
+**Tested on:**
+
+ - Tuxedo Stellaris 15 (AMD Ryzen 9 5900HX - 32GB RAM - RTX 3080 16GB)
+
+**How to use it:**
+
+- Add this to your configuration.nix: `hardware.tuxedo-keyboard.enable = true;`
+  - This loads the `ite8291r3` driver
+- Add `linux-laptop-system-tray-extensions` to your packages in configuration.nix.
+- Also set:
+    ```nix
+    services.udev.packages = with pkgs; [
+        linux-laptop-system-tray-extensions
+    ];
+    ```
+- To allow a non-root user to control the RGB, add them to the `leds` group:
+    ```nix
+    users.groups.leds = { };
+    users.users.foo = {
+        isNormalUser = true;
+        description = "Foo";
+        extraGroups = [ "leds" ];
+    };
+    ```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/misc/openrussian-cli/default.nix | 6 ------
- pkgs/top-level/all-packages.nix       | 4 +++-
- 2 files changed, 3 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/misc/openrussian-cli/default.nix b/pkgs/misc/openrussian-cli/default.nix
-index ce9a9e49c4ca..24c0b6bece78 100644
---- a/pkgs/misc/openrussian-cli/default.nix
-+++ b/pkgs/misc/openrussian-cli/default.nix
-@@ -25,12 +25,6 @@ stdenv.mkDerivation rec {
- 
-   dontConfigure = true;
- 
--  # Disable check as it's too slow.
--  # doCheck = true;
--
--  #This is needed even though it's the default for some reason.
--  checkTarget = "check";
--
-   # Can't use "make install" here
-   installPhase = ''
-     runHook preInstall
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13de9124e882..edc5491fecca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8227,7 +8227,9 @@ with pkgs;
- 
-   openrgb = libsForQt5.callPackage ../applications/misc/openrgb { };
- 
--  openrussian-cli = callPackage ../misc/openrussian-cli { };
-+  openrussian-cli = callPackage ../misc/openrussian-cli {
-+    luaPackages = lua53Packages;
-+  };
- 
-   opensc = callPackage ../tools/security/opensc {
-     inherit (darwin.apple_sdk.frameworks) Carbon PCSC;
+GitHub: https://github.com/NixOS/nixpkgs/pull/150945
+base-commit: 74be5c280f1c2996a4a60a0b9f0439af7c11e438
