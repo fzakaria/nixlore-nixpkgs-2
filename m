@@ -1,21 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: wxwidgets: fix build on darwin
-Date: Thu, 16 Dec 2021 20:12:08 +0000
-Message-ID: <150908.c996160772@nixpkgs.nixlore.dev>
-In-Reply-To: <150908@nixpkgs.nixlore.dev>
-References: <150908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] libtoxcore: 0.2.12 -> 0.2.13
+Date: Thu, 16 Dec 2021 20:12:55 +0000
+Message-ID: <151011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150908#issuecomment-996160772
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151011
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> configure: error: unrecognized options: --enable-universal-binaries
+Bot-based backport to `release-21.05`, triggered by a label in #150614.
 
-Well, then this option should not passed.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-> I think I may have missed this very obvious solution before embarking on this workaround. I'm not actually sure that GTK is necessary for the use cases I'm envisioning.
-
-To avoid such confusion, we probably need to add a generic `wxWidgets` attribute that would point to the one most proliferent implementation on the current platform.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151011
+base-commit: 7da8092d46ef68dca91979fa0d922d4bcf74b4f0
