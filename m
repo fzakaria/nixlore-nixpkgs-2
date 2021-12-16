@@ -1,66 +1,65 @@
 From: "Julien Debon" <julien.debon@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] redshift_jdbc: init at 2.1.0.3
-Date: Thu, 16 Dec 2021 13:05:31 +0000
-Message-ID: <150966.patch.e5b0ba7750d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] liquibase_redshift_extension: init at 4.8.0
+Date: Thu, 16 Dec 2021 13:05:32 +0000
+Message-ID: <150966.patch.a7c93695a525@nixpkgs.nixlore.dev>
 In-Reply-To: <150966@nixpkgs.nixlore.dev>
 References: <150966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150966/commits/e5b0ba7750d1883f4db96ec80b808a49ac4480a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150966/commits/a7c93695a5254a0d9fa73c6f9e7628791a9c31a9
 X-GitHub-Login: sir4ur0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../java-modules/redshift_jdbc/default.nix    | 28 +++++++++++++++++++
+ .../liquibase_redshift_extension/default.nix  | 27 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/java-modules/redshift_jdbc/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/java-modules/liquibase_redshift_extension/default.nix
 
-diff --git a/pkgs/development/java-modules/redshift_jdbc/default.nix b/pkgs/development/java-modules/redshift_jdbc/default.nix
+diff --git a/pkgs/development/java-modules/liquibase_redshift_extension/default.nix b/pkgs/development/java-modules/liquibase_redshift_extension/default.nix
 new file mode 100644
-index 000000000000..ab15b136e14c
+index 000000000000..ba15086ae0ab
 --- /dev/null
-+++ b/pkgs/development/java-modules/redshift_jdbc/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/java-modules/liquibase_redshift_extension/default.nix
+@@ -0,0 +1,27 @@
 +{ lib, stdenv, fetchMavenArtifact }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "redshift-jdbc";
-+  version = "2.1.0.3";
++  pname = "liquibase-redshift-extension";
++  version = "4.8.0";
 +
 +  src = fetchMavenArtifact {
-+    artifactId = "redshift-jdbc42";
-+    groupId = "com.amazon.redshift";
-+    sha256 = "sha256-TO/JXh/pZ7tUZGfHqkzgZx18gLnISvnPVyGavzFv6vo=";
++    artifactId = "liquibase-redshift";
++    groupId = "org.liquibase.ext";
++    sha256 = "sha256-jZdDKAC4Cvmkih8VH84Z3Q8BzsqGO55Uefr8vOlbDAk=";
 +    inherit version;
 +  };
 +
 +  installPhase = ''
 +    runHook preInstall
-+    install -m444 -D $src/share/java/redshift-jdbc42-${version}.jar $out/share/java/redshift-jdbc42.jar
++    install -m444 -D $src/share/java/liquibase-redshift-${version}.jar $out/share/java/liquibase-redshift.jar
 +    runHook postInstall
 +  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/aws/amazon-redshift-jdbc-driver/";
-+    description =
-+      "JDBC 4.2 driver for Amazon Redshift allowing Java programs to connect to a Redshift database";
++    homepage = "https://github.com/liquibase/liquibase-redshift/";
++    description = "Amazon Redshift extension for Liquibase";
 +    license = licenses.asl20;
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ sir4ur0n ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8372577fb5fd..03196d54ceca 100644
+index 03196d54ceca..b0c4907e3e23 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22281,6 +22281,8 @@ with pkgs;
+@@ -22283,6 +22283,8 @@ with pkgs;
  
-   postgresqlTestHook = callPackage ../build-support/setup-hooks/postgresql-test-hook { };
+   redshift_jdbc = callPackage ../development/java-modules/redshift_jdbc { };
  
-+  redshift_jdbc = callPackage ../development/java-modules/redshift_jdbc { };
++  liquibase_redshift_extension = callPackage ../development/java-modules/liquibase_redshift_extension { };
 +
    prom2json = callPackage ../servers/monitoring/prometheus/prom2json.nix { };
    prometheus = callPackage ../servers/monitoring/prometheus { };
