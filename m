@@ -1,29 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sysdig: 0.27.1 -> 0.28.0
-Date: Thu, 16 Dec 2021 17:37:12 +0000
-Message-ID: <150996.rc770769873@nixpkgs.nixlore.dev>
-In-Reply-To: <150996.patch.9235ba713203@nixpkgs.nixlore.dev>
-References: <150996@nixpkgs.nixlore.dev> <150996.patch.9235ba713203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] fcft: 2.5.0 -> 2.5.1
+Date: Thu, 16 Dec 2021 17:38:40 +0000
+Message-ID: <150998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150996#discussion_r770769873
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150998
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-> @@ -1,39 +1,41 @@
-> -{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, kernel, installShellFiles
-> +{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, kernel, installShellFiles, pkg-config
->  , luajit, ncurses, perl, jsoncpp, libb64, openssl, curl, jq, gcc, elfutils, tbb, protobuf, grpc
->  }:
->  
->  with lib;
-> +let
-> +  libsRev = "2160111cd088aea9ae2235d3385ecb0b1ab6623c";
+Bot-based backport to `release-21.11`, triggered by a label in #150528.
 
-```suggestion
-  # Compare with https://github.com/draios/sysdig/blob/dev/cmake/modules/falcosecurity-libs.cmake
-  libsRev = "2160111cd088aea9ae2235d3385ecb0b1ab6623c";
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150998
+base-commit: d5422ba44752175e3e1746253ee8a6a6446c906e
