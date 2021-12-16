@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cresh" <cresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.openai: init at 0.11.4
-Date: Thu, 16 Dec 2021 12:34:38 +0000
-Message-ID: <147185.c995776259@nixpkgs.nixlore.dev>
-In-Reply-To: <147185@nixpkgs.nixlore.dev>
-References: <147185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squirrel-sql: Add jtds as a driver.
+Date: Thu, 16 Dec 2021 13:10:51 +0000
+Message-ID: <147191.rc770524779@nixpkgs.nixlore.dev>
+In-Reply-To: <147191.rc770485833@nixpkgs.nixlore.dev>
+References: <147191@nixpkgs.nixlore.dev> <147191.rc770485833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147185#issuecomment-995776259
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147191#discussion_r770524779
+X-GitHub-Login: cresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/servers/sql/mssql/jdbc/jtds.nix b/pkgs/servers/sql/mssql/jdbc/jtds.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ unzip ];
+> +
+> +  meta = with lib; {
+> +    description = "Pure Java (type 4) JDBC 3.0 driver for Microsoft SQL Server";
+> +    homepage = "http://jtds.sourceforge.net/";
+> +    license = licenses.lgpl21;
+> +    platforms = lib.platforms.unix;
 
-Result of `nixpkgs-review pr 147185` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-4 packages built:
-
-- openai (python39Packages.openai)
-- python38Packages.openai
-- python38Packages.pandas-stubs
-- python39Packages.pandas-stubs
+Thanks!
