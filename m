@@ -1,15 +1,20 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] elk7: 7.11.1 -> 7.16.1, 6.8.3 -> 6.8.21 + add filebeat module and tests
-Date: Thu, 16 Dec 2021 16:39:43 +0000
-Message-ID: <150879.c995987038@nixpkgs.nixlore.dev>
-In-Reply-To: <150879@nixpkgs.nixlore.dev>
-References: <150879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] s6-man-pages: 2.11.0.0.2 -> 2.11.0.0.5
+Date: Thu, 16 Dec 2021 16:40:46 +0000
+Message-ID: <150988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150879#issuecomment-995987038
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150988
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada Did you do a "squash and merge"? All the commits were squashed, PGP signatures removed and author replaced. This messes up the history, makes backporting harder and, in this case, combined unrelated changes into one commit. I fixed it in #150979, so no worries, but if you want stuff squashed in other PRs, just tell the author :)
+Bot-based backport to `release-21.11`, triggered by a label in #150535.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150988
+base-commit: 6cc6270a4f708c6252301ffadb931e298c9c2ede
