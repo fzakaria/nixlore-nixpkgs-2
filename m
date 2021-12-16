@@ -1,21 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] doc: add systemd chapter
-Date: Thu, 16 Dec 2021 13:47:44 +0000
-Message-ID: <142282.c995833655@nixpkgs.nixlore.dev>
-In-Reply-To: <142282@nixpkgs.nixlore.dev>
-References: <142282@nixpkgs.nixlore.dev>
+Date: Thu, 16 Dec 2021 23:05:34 +0000
+Message-ID: <142282.rc770981404@nixpkgs.nixlore.dev>
+In-Reply-To: <142282.patch.f871c0428256@nixpkgs.nixlore.dev>
+References: <142282@nixpkgs.nixlore.dev> <142282.patch.f871c0428256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282#issuecomment-995833655
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282#discussion_r770981404
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for commenting to both of you!
+> diff --git a/nixos/doc/manual/development/systemd-state-management.section.md b/nixos/doc/manual/development/systemd-state-management.section.md
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +TODO: section on RuntimeDir, StateDir, WorkingDir
+> +
+> +### Database connection {#sec-systemd-state-management-database-connection}
+> +
+> +Most databases have 2 modes of connection, over TCP or over Unix socket. Connecting over a unix socket can provide 2 advantages
+> +- 30% performance improvement as packets don't need to be encoder over TCP
+> +- The default authentication mode postgres on unix sockets is just with the user name. This will remove the need to manage the password secret
 
-I have this task for the holidays to finish this PR.
-- I need to replace the links with the actual code block 
-- I need to add 2 examples of 
-  - How to pass an environment file
-  - How to use genJqSecretsReplacementSnippet (an alternative to replace a secret. There is an example in es7 (in a PR currently https://github.com/NixOS/nixpkgs/pull/150879).
+```suggestion
+- The default authentication mode postgres on unix sockets relies on the client's uid provided by the kernel, rather than a password that you need to be care for. 
+```
