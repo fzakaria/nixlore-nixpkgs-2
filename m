@@ -1,41 +1,68 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mednaffe: remove gtk2
-Date: Thu, 16 Dec 2021 15:05:31 +0000
-Message-ID: <150974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mednaffe: remove gtk2
+Date: Thu, 16 Dec 2021 15:05:32 +0000
+Message-ID: <150974.patch.c061809b07fd@nixpkgs.nixlore.dev>
+In-Reply-To: <150974@nixpkgs.nixlore.dev>
+References: <150974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150974/commits/c061809b07fdddd5db20ff789adf95e62f6f947a
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Upstream has removed support for it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150974
-base-commit: 1a3873c93d9c2136fd58986cc73469a2deef0789
+ pkgs/misc/emulators/mednaffe/default.nix | 12 +++---------
+ pkgs/top-level/all-packages.nix          |  4 +---
+ 2 files changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/misc/emulators/mednaffe/default.nix b/pkgs/misc/emulators/mednaffe/default.nix
+index e92836ae34d5..c8363b8d6041 100644
+--- a/pkgs/misc/emulators/mednaffe/default.nix
++++ b/pkgs/misc/emulators/mednaffe/default.nix
+@@ -4,8 +4,7 @@
+ , autoreconfHook
+ , pkg-config
+ , mednafen
+-, gtk2 ? null
+-, gtk3 ? null
++, gtk3
+ , wrapGAppsHook
+ }:
+ 
+@@ -21,16 +20,11 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config wrapGAppsHook ];
+-  buildInputs = [ gtk2 gtk3 mednafen ];
+-
+-  configureFlags = [ (lib.enableFeature (gtk3 != null) "gtk3") ];
+-
+-  dontWrapGApps = true;
++  buildInputs = [ gtk3 mednafen ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/mednaffe \
+-      --prefix PATH ':' "${mednafen}/bin" \
+-      "''${gappsWrapperArgs[@]}"
++      --prefix PATH ':' "${mednafen}/bin"
+    '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d98f53a3318..4fb57377469f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7664,9 +7664,7 @@ with pkgs;
+ 
+   mednafen-server = callPackage ../misc/emulators/mednafen/server.nix { };
+ 
+-  mednaffe = callPackage ../misc/emulators/mednaffe {
+-    gtk2 = null;
+-  };
++  mednaffe = callPackage ../misc/emulators/mednaffe { };
+ 
+   megacli = callPackage ../tools/misc/megacli { };
+ 
