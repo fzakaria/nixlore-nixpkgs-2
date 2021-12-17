@@ -1,39 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/65] python3Packages.django_2: 2.2.24 -> 2.2.25
-Date: Fri, 17 Dec 2021 23:17:33 +0000
-Message-ID: <151141.patch.9ed6c1598546@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/65] Merge pull request #149571 from mweinelt/21.05/python/django3
+Date: Fri, 17 Dec 2021 23:17:34 +0000
+Message-ID: <151141.patch.2531be91f1f3@nixpkgs.nixlore.dev>
 In-Reply-To: <151141@nixpkgs.nixlore.dev>
 References: <151141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151141/commits/9ed6c159854614b82f3d9507526735d55bf30b45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151141/commits/2531be91f1f38c79281bc195dcc0c58ec0627388
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bd080376d333d0d883eca06002e23b3884c22606)
----
- pkgs/development/python-modules/django/2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/2.nix b/pkgs/development/python-modules/django/2.nix
-index 67946ab0d725..7d659991d739 100644
---- a/pkgs/development/python-modules/django/2.nix
-+++ b/pkgs/development/python-modules/django/2.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "2.2.24";
-+  version = "2.2.25";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1dvx3x85lggm91x7mpvaf9nmpxyz7r97pbpnmr2k1qfy0c7gyf9k";
-+    sha256 = "sha256-seZerzcTR9SxPrfgYbCXhslzBh3pU5DDJ8hcHiqiNJw=";
-   };
- 
-   patches = lib.optional withGdal
+[nixlore: commit 2531be91f1f38c79281bc195dcc0c58ec0627388 is a merge and has no patch of its own.]
