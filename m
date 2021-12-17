@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] jmeter: 5.4.1 -> 5.4.2
-Date: Fri, 17 Dec 2021 12:46:05 +0000
-Message-ID: <151087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jmeter: 5.4.1 -> 5.4.2
+Date: Fri, 17 Dec 2021 12:46:06 +0000
+Message-ID: <151087.patch.331dbd20434c@nixpkgs.nixlore.dev>
+In-Reply-To: <151087@nixpkgs.nixlore.dev>
+References: <151087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151087/commits/331dbd20434cf9d3680cfbb280f6b3c340aba116
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #151080.
+fix for CVE-2021-44228
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit f582f65ad4933c984f4869523a5b9b92e8e528ee)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151087
-base-commit: 6cc821232830e770c807e16dc6af1d513256b8f6
+ pkgs/applications/networking/jmeter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/jmeter/default.nix b/pkgs/applications/networking/jmeter/default.nix
+index d52d00f9a056..100a26692da0 100644
+--- a/pkgs/applications/networking/jmeter/default.nix
++++ b/pkgs/applications/networking/jmeter/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jmeter";
+-  version = "5.4.1";
++  version = "5.4.2";
+   src = fetchurl {
+     url = "https://archive.apache.org/dist/jmeter/binaries/apache-${pname}-${version}.tgz";
+-    sha256 = "sha256-TtrpmIHRzbUEiYesy9ArPzza3qShCNFtB/sVJe9hLPM=";
++    sha256 = "sha256-rtv68ACqLRnjU0zEBirLn5cwhxGy03upZWQyIqeECxA=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper jre ];
