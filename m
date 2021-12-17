@@ -1,40 +1,61 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shtns: init at 3.5.1
-Date: Fri, 17 Dec 2021 08:11:35 +0000
-Message-ID: <151061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shtns: init at 3.5.1
+Date: Fri, 17 Dec 2021 08:11:36 +0000
+Message-ID: <151061.patch.ca888b3ac093@nixpkgs.nixlore.dev>
+In-Reply-To: <151061@nixpkgs.nixlore.dev>
+References: <151061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151061/commits/ca888b3ac093067349125d3d321040138215fcb7
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Library necessary for the Xshells tool (https://nschaeff.bitbucket.io/xshells/manual.html)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151061
-base-commit: e67d26b0f0fad23a9a5b844b4dad4dfae1769fe9
+ .../science/physics/shtns/default.nix         | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/science/physics/shtns/default.nix
+
+diff --git a/pkgs/applications/science/physics/shtns/default.nix b/pkgs/applications/science/physics/shtns/default.nix
+new file mode 100644
+index 000000000000..a720213b3913
+--- /dev/null
++++ b/pkgs/applications/science/physics/shtns/default.nix
+@@ -0,0 +1,22 @@
++{ lib, stdenv, fetchgit, fftw }:
++
++stdenv.mkDerivation rec {
++  pname = "shtns";
++  version = "3.5.1";
++
++  src = fetchgit {
++    url = "https://bitbucket.org/nschaeff/shtns";
++    rev = "v${version}";
++    sha256 = "1ajrplhv7a2dvb3cn3n638281w0bzdcydvvwbg64awbjg622mdpd";
++  };
++
++  buildInputs = [ fftw ];
++
++  meta = with lib; {
++    description = "High performance library for Spherical Harmonic Transform";
++    homepage = "https://nschaeff.bitbucket.io/shtns/";
++    license = licenses.cecill21;
++    maintainers = [ maintainers.bzizou ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9c117ca4d712..7c83082af726 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31673,6 +31673,8 @@ with pkgs;
+ 
+   sherpa = callPackage ../applications/science/physics/sherpa {};
+ 
++  shtns = callPackage ../applications/science/physics/shtns { };
++
+   xfitter = callPackage ../applications/science/physics/xfitter {};
+ 
+   xflr5 = libsForQt5.callPackage ../applications/science/physics/xflr5 { };
