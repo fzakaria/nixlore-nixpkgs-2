@@ -1,35 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferdi: 5.6.3 -> 5.6.4
-Date: Fri, 17 Dec 2021 12:52:23 +0000
-Message-ID: <151089.patch.2a0e5bdfcf4b@nixpkgs.nixlore.dev>
-In-Reply-To: <151089@nixpkgs.nixlore.dev>
-References: <151089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos: turn vmWithBootLoader into option (`nixos-rebuild build-vm`)
+Date: Fri, 17 Dec 2021 12:54:04 +0000
+Message-ID: <151082.rc771372398@nixpkgs.nixlore.dev>
+In-Reply-To: <151082.patch.6510ec5acdd4@nixpkgs.nixlore.dev>
+References: <151082@nixpkgs.nixlore.dev> <151082.patch.6510ec5acdd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151089/commits/2a0e5bdfcf4bac3498a3b086eab10c4049316852
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151082#discussion_r771372398
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/ferdi/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/default.nix b/nixos/default.nix
+> @@ -9,35 +9,14 @@ let
+> [...]
+>  
+>    system = eval.config.system.build.toplevel;
+>  
+> -  vm = vmConfig.system.build.vm;
+> +  vm = eval.config.virtualisation.vmVariant.system.build.vm;
+>  
+> -  vmWithBootLoader = vmWithBootLoaderConfig.system.build.vm;
+> +  vmWithBootLoader = eval.config.virtualisation.vmVariantWithBootLoader.system.build.vm;
 
-diff --git a/pkgs/applications/networking/instant-messengers/ferdi/default.nix b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-index a1c63cc9837f..a34d2c5d928a 100644
---- a/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-@@ -17,10 +17,10 @@ in
- mkFranzDerivation' rec {
-   pname = "ferdi";
-   name = "Ferdi";
--  version = "5.6.3";
-+  version = "5.6.4";
-   src = fetchurl {
-     url = "https://github.com/getferdi/ferdi/releases/download/v${version}/ferdi_${version}_amd64.deb";
--    sha256 = "sha256-cfX3x0ZRxT6sxMm20uL8lKhMbrI/yiCHVrBTPKIlDSE=";
-+    sha256 = "sha256-y3kuhSWoGysGkvDTV+bze6LSXVO4uDfDOos64eSYFf0=";
-   };
-   extraBuildInputs = [ xorg.libxshmfence ];
-   meta = with lib; {
+Maybe we should deprecate those and use the `vmVariant`s directly in `nixos-rebuild`?
