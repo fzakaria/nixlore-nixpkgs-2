@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swtpm: 0.6.1 -> 0.7.0
-Date: Fri, 17 Dec 2021 07:15:55 +0000
-Message-ID: <146124.merged.1639725355@nixpkgs.nixlore.dev>
-In-Reply-To: <146124@nixpkgs.nixlore.dev>
-References: <146124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Consistent PATH between ctx.actions.run and ctx.actions.run_shell
+Date: Fri, 17 Dec 2021 11:23:57 +0000
+Message-ID: <146389.r835128169@nixpkgs.nixlore.dev>
+In-Reply-To: <146389@nixpkgs.nixlore.dev>
+References: <146389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146124
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146389#pullrequestreview-835128169
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31ecc61abbeea589e09795cb2741ae2547a87ed1.
+Approved.
+
+Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
