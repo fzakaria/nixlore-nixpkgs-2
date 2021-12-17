@@ -1,15 +1,20 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos: turn vmWithBootLoader into option (`nixos-rebuild build-vm`)
-Date: Fri, 17 Dec 2021 12:47:55 +0000
-Message-ID: <151082.c996696795@nixpkgs.nixlore.dev>
-In-Reply-To: <151082@nixpkgs.nixlore.dev>
-References: <151082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] graylog: 3.3.15 -> 3.3.16
+Date: Fri, 17 Dec 2021 12:51:42 +0000
+Message-ID: <151088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151082#issuecomment-996696795
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151088
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `nixos-rebuild` would have to be updated to handle `build-vm*` with flakes correctly.
+Bot-based backport to `release-21.11`, triggered by a label in #151063.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151088
+base-commit: 6cc821232830e770c807e16dc6af1d513256b8f6
