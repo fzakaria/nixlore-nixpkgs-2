@@ -1,22 +1,15 @@
-From: "maydayv7" <maydayv7@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systembus-notify: introduce module
-Date: Fri, 17 Dec 2021 09:50:35 +0000
-Message-ID: <130003.c996580755@nixpkgs.nixlore.dev>
-In-Reply-To: <130003@nixpkgs.nixlore.dev>
-References: <130003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake/lib.nixosSystem: add `_file`-keys for error-location if needed
+Date: Fri, 17 Dec 2021 10:40:38 +0000
+Message-ID: <129924.c996617241@nixpkgs.nixlore.dev>
+In-Reply-To: <129924@nixpkgs.nixlore.dev>
+References: <129924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130003#issuecomment-996580755
-X-GitHub-Login: maydayv7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129924#issuecomment-996617241
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have an issue: The `systembus-notify` service does not start on user login when `services.earlyoom.enableNotifications = true` using this PR
-
-```shellsession
-$ systemctl status --user systembus-notify
-○ systembus-notify.service - system bus notification daemon
-     Loaded: loaded (/run/current-system/sw/share/systemd/user/systembus-notify.service; linked-runtime; vendor preset: enabled)
-     Active: inactive (dead)
-```
+I don't recall the details anymore, but I *think* this was a flake-specific issue. Can you reproduce the overall problem with a non-flake NixOS configuration? If that's the case, please share your code with me and if needed, we should move the change to `nixos/lib/eval-config.nix` indeed.
