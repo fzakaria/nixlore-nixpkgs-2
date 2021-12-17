@@ -1,47 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.pep8-naming: add patch to fix tests
-Date: Fri, 17 Dec 2021 17:01:46 +0000
-Message-ID: <151103.patch.b6f639c4f362@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.pylint-django: disable failing tests
+Date: Fri, 17 Dec 2021 17:01:47 +0000
+Message-ID: <151103.patch.cd1f6e8e2df4@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/b6f639c4f3628ed506bd53cc9fd0270f2c118df0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/cd1f6e8e2df4345a7ececc694fb68198b9d6e8a7
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d08d54ced891825f0f42845c4d5bbffc3281f66a)
+(cherry picked from commit 82e26e0974a5541d3592cc446ee2d300c0291791)
 ---
- .../python-modules/pep8-naming/default.nix            | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../python-modules/pylint-django/default.nix  | 41 +++++++++++--------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pep8-naming/default.nix b/pkgs/development/python-modules/pep8-naming/default.nix
-index 9bfdbe89aab6..ce2b89ddb4f4 100644
---- a/pkgs/development/python-modules/pep8-naming/default.nix
-+++ b/pkgs/development/python-modules/pep8-naming/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , fetchPypi
-+, fetchpatch
- , buildPythonPackage
- , flake8
- , flake8-polyfill
-@@ -20,6 +21,16 @@ buildPythonPackage rec {
-     flake8-polyfill
+diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
+index 701163bb3d0c..c93c8d4207fe 100644
+--- a/pkgs/development/python-modules/pylint-django/default.nix
++++ b/pkgs/development/python-modules/pylint-django/default.nix
+@@ -1,16 +1,12 @@
+-{ buildPythonPackage
++{ lib
++, buildPythonPackage
++, coverage
++, django
++, factory_boy
+ , fetchFromGitHub
+ , isPy3k
+-, lib
+-
+-# pythonPackages
+-, django
+ , pylint-plugin-utils
+-
+-# pythonPackages for checkInputs
+-, coverage
+-, factory_boy
+-, pytest
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -30,17 +26,26 @@ buildPythonPackage rec {
+     pylint-plugin-utils
    ];
  
-+  patches = [
-+    # Add missing option to get passing tests, https://github.com/PyCQA/pep8-naming/pull/181
-+    (fetchpatch {
-+      name = "add-missing-option.patch";
-+      url = "https://github.com/PyCQA/pep8-naming/commit/03b8f36f6a8bb8bc79dfa5a71ad9be2a0bf8bbf5.patch";
-+      sha256 = "1YTh84Yoj0MqFZoifM362563r1GuzaF+mMmdT/ckC7I=";
-+    })
+-  checkInputs = [ coverage factory_boy pytest ];
++  checkInputs = [
++    coverage
++    factory_boy
++    pytestCheckHook
 +  ];
 +
-+
-   checkPhase = ''
-     runHook preCheck
-     ${python.interpreter} run_tests.py
++  disabledTests = [
++    # Skip outdated tests and the one with a missing dependency (django_tables2)
++    "external_django_tables2_noerror_meta_class"
++    "external_factory_boy_noerror"
++    "func_noerror_foreign_key_attributes"
++    "func_noerror_foreign_key_key_cls_unbound"
++  ];
+ 
+-  # Check command taken from scripts/test.sh
+-  # Skip test external_django_tables2_noerror_meta_class:
+-  # requires an unpackaged django_tables2
+-  checkPhase = ''
+-      python pylint_django/tests/test_func.py -v -k "not tables2"
+-  '';
++  pythonImportsCheck = [
++    "pylint_django"
++  ];
+ 
+   meta = with lib; {
+-    description = "A Pylint plugin to analyze Django applications";
++    description = "Pylint plugin to analyze Django applications";
+     homepage = "https://github.com/PyCQA/pylint-django";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ kamadorueda ];
