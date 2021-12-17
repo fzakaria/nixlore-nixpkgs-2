@@ -1,46 +1,36 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] SC2043
-Date: Fri, 17 Dec 2021 23:53:27 +0000
-Message-ID: <151143.patch.7c3739681932@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] SC2155
+Date: Fri, 17 Dec 2021 23:53:28 +0000
+Message-ID: <151143.patch.7f58f54b5eaa@nixpkgs.nixlore.dev>
 In-Reply-To: <151143@nixpkgs.nixlore.dev>
 References: <151143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151143/commits/7c3739681932329cba7ab77e408f2d3a1abd8cc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151143/commits/7f58f54b5eaaa695c37418181bdbaabe90e6a31d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/stage-1-init.sh | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/modules/system/boot/stage-1-init.sh | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index a83e32d4c869..054b3689add3 100644
+index 054b3689add3..44e0c097d15c 100644
 --- a/nixos/modules/system/boot/stage-1-init.sh
 +++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -19,6 +19,7 @@ ln -s @extraUtils@/bin /bin
+@@ -377,10 +377,11 @@ mountFS() {
+         if [ -z "$fsType" ]; then fsType=auto; fi
+     fi
  
- # Copy the secrets to their needed location
- if [ -d "@extraUtils@/secrets" ]; then
-+    # shellcheck disable=SC2043
-     for secret in $(cd "@extraUtils@/secrets"; find . -type f); do
-         mkdir -p "$(dirname "/$secret")"
-         ln -s "@extraUtils@/secrets/$secret" "$secret"
-@@ -239,6 +240,7 @@ mkdir -p /lib
- ln -s @modulesClosure@/lib/modules /lib/modules
- ln -s @modulesClosure@/lib/firmware /lib/firmware
- echo @extraUtils@/bin/modprobe > /proc/sys/kernel/modprobe
-+# shellcheck disable=SC2043
- for i in @kernelModules@; do
-     info "loading module $(basename $i)..."
-     modprobe $i
-@@ -472,6 +474,7 @@ lustrateRoot () {
++    local optionsFiltered optionsPrefixed
+     # Filter out x- options, which busybox doesn't do yet. https://www.mail-archive.com/busybox@busybox.net/msg27642.html
+-    local optionsFiltered="$(IFS=,; for i in $options; do if [ "${i:0:2}" != "x-" ]; then echo -n "$i,"; fi; done)"
++    optionsFiltered="$(IFS=,; for i in $options; do if [ "${i:0:2}" != "x-" ]; then echo -n "$i,"; fi; done)"
+     # Prefix (lower|upper|work)dir with /mnt-root (overlayfs)
+-    local optionsPrefixed="$( echo "$optionsFiltered" | sed -E 's#\<(lowerdir|upperdir|workdir)=#\1=/mnt-root#g' )"
++    optionsPrefixed="$( echo "$optionsFiltered" | sed -E 's#\<(lowerdir|upperdir|workdir)=#\1=/mnt-root#g' )"
  
+     echo "$device /mnt-root$mountPoint $fsType $optionsPrefixed" >> /etc/fstab
  
- if test -e /sys/power/resume -a -e /sys/power/disk; then
-+    # shellcheck disable=SC2043
-     if test -n "@resumeDevice@" && waitDevice "@resumeDevice@"; then
-         resumeDev="@resumeDevice@"
-         resumeInfo="$(udevadm info -q property "$resumeDev" )"
