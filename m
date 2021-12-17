@@ -1,106 +1,78 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] SC2046
-Date: Fri, 17 Dec 2021 23:53:21 +0000
-Message-ID: <151143.patch.b4c4235aab53@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] SC2086
+Date: Fri, 17 Dec 2021 23:53:22 +0000
+Message-ID: <151143.patch.346f31a62f80@nixpkgs.nixlore.dev>
 In-Reply-To: <151143@nixpkgs.nixlore.dev>
 References: <151143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151143/commits/b4c4235aab53575328bc6d5a8f9e79e55837e4e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151143/commits/346f31a62f80422844e13cf595e8a8d44e714635
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/stage-1-init.sh | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ nixos/modules/system/boot/stage-1-init.sh | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index 7dbdede848dc..7f5e684ea345 100644
+index 7f5e684ea345..2df3265b2316 100644
 --- a/nixos/modules/system/boot/stage-1-init.sh
 +++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -19,7 +19,7 @@ ln -s @extraUtils@/bin /bin
- # Copy the secrets to their needed location
- if [ -d "@extraUtils@/secrets" ]; then
-     for secret in $(cd "@extraUtils@/secrets"; find . -type f); do
--        mkdir -p $(dirname "/$secret")
-+        mkdir -p "$(dirname "/$secret")"
-         ln -s "@extraUtils@/secrets/$secret" "$secret"
-     done
- fi
-@@ -127,7 +127,7 @@ if [ -d "/.initrd-secrets" ]; then
-     # under /.initrd-secrets/
-     #
-     for secret in $(cd "/.initrd-secrets"; find . -type f); do
--        mkdir -p $(dirname "/$secret")
-+        mkdir -p "$(dirname "/$secret")"
-         cp "/.initrd-secrets/$secret" "$secret"
-     done
- fi
-@@ -153,22 +153,29 @@ exec > /tmp/stage-1-init.log.fifo 2>&1
- # Process the kernel command line.
- export stage2Init=/init
- for o in $(cat /proc/cmdline); do
-+    # fixing SC2046/SC2086 (quote vars) breaks with
-+    # switch_root: can't execute '': No such file or directory
-     case $o in
-         console=*)
-+            # shellcheck disable=SC2046,SC2086
-             set -- $(IFS==; echo $o)
-             params=$2
-+            # shellcheck disable=SC2046,SC2086
-             set -- $(IFS=,; echo $params)
-             console=$1
-             ;;
-         init=*)
-+            # shellcheck disable=SC2046,SC2086
-             set -- $(IFS==; echo $o)
-             stage2Init=$2
-             ;;
-         boot.persistence=*)
-+            # shellcheck disable=SC2046,SC2086
-             set -- $(IFS==; echo $o)
-             persistence=$2
-             ;;
-         boot.persistence.opt=*)
-+            # shellcheck disable=SC2046,SC2086
-             set -- $(IFS==; echo $o)
-             persistence_opt=$2
-             ;;
-@@ -198,6 +205,7 @@ for o in $(cat /proc/cmdline); do
-             # If a root device is specified on the kernel command
-             # line, make it available through the symlink /dev/root.
+@@ -90,7 +90,7 @@ waitDevice() {
+     # great if we had a way to synchronously wait for them, but
+     # alas...  So just wait for a few seconds for the device to
+     # appear.
+-    if test ! -e $device; then
++    if test ! -e "$device"; then
+         echo -n "waiting for device $device to appear..."
+         try=20
+         while [ $try -gt 0 ]; do
+@@ -99,7 +99,7 @@ waitDevice() {
+             lvm vgchange -ay
+             # and tell udev to create nodes for the new LVs
+             udevadm trigger --action=add
+-            if test -e $device; then break; fi
++            if test -e "$device"; then break; fi
+             echo -n "."
+             try=$((try - 1))
+         done
+@@ -207,9 +207,9 @@ for o in $(cat /proc/cmdline); do
              # Recognise LABEL= and UUID= to support UNetbootin.
-+            # shellcheck disable=SC2046,SC2086
+             # shellcheck disable=SC2046,SC2086
              set -- $(IFS==; echo $o)
-             if [ $2 = "LABEL" ]; then
+-            if [ $2 = "LABEL" ]; then
++            if [ "$2" = "LABEL" ]; then
                  root="/dev/disk/by-label/$3"
-@@ -214,6 +222,7 @@ for o in $(cat /proc/cmdline); do
-         findiso=*)
-             # if an iso name is supplied, try to find the device where
-             # the iso resides on
-+            # shellcheck disable=SC2046,SC2086
-             set -- $(IFS==; echo $o)
-             isoPath=$2
-             ;;
-@@ -587,9 +596,9 @@ exec 3>&-
+-            elif [ $2 = "UUID" ]; then
++            elif [ "$2" = "UUID" ]; then
+                 root="/dev/disk/by-uuid/$3"
+             else
+                 root=$2
+@@ -375,7 +375,7 @@ mountFS() {
+     fi
  
- # Emit a udev rule for /dev/root to prevent systemd from complaining.
- if [ -e /mnt-root/iso ]; then
--    eval $(udevadm info --export --export-prefix=ROOT_ --device-id-of-file=/mnt-root/iso)
-+    eval "$(udevadm info --export --export-prefix=ROOT_ --device-id-of-file=/mnt-root/iso)"
- else
--    eval $(udevadm info --export --export-prefix=ROOT_ --device-id-of-file=$targetRoot)
-+    eval "$(udevadm info --export --export-prefix=ROOT_ --device-id-of-file=$targetRoot)"
+     # Filter out x- options, which busybox doesn't do yet.
+-    local optionsFiltered="$(IFS=,; for i in $options; do if [ "${i:0:2}" != "x-" ]; then echo -n $i,; fi; done)"
++    local optionsFiltered="$(IFS=,; for i in $options; do if [ "${i:0:2}" != "x-" ]; then echo -n "$i,"; fi; done)"
+     # Prefix (lower|upper|work)dir with /mnt-root (overlayfs)
+     local optionsPrefixed="$( echo "$optionsFiltered" | sed -E 's#\<(lowerdir|upperdir|workdir)=#\1=/mnt-root#g' )"
+ 
+@@ -602,6 +602,7 @@ else
  fi
  if [ "$ROOT_MAJOR" -a "$ROOT_MINOR" -a "$ROOT_MAJOR" != 0 ]; then
      mkdir -p /run/udev/rules.d
-@@ -646,6 +655,6 @@ mount --move /sys $targetRoot/sys
- mount --move /dev $targetRoot/dev
- mount --move /run $targetRoot/run
++    # shellcheck disable=SC2086
+     echo 'ACTION=="add|change", SUBSYSTEM=="block", ENV{MAJOR}=="'$ROOT_MAJOR'", ENV{MINOR}=="'$ROOT_MINOR'", SYMLINK+="root"' > /run/udev/rules.d/61-dev-root-link.rules
+ fi
  
--exec env -i $(type -P switch_root) "$targetRoot" "$stage2Init"
-+exec env -i "$(type -P switch_root)" "$targetRoot" "$stage2Init"
+@@ -624,7 +625,7 @@ for pid in $(pgrep -v -f '^@'); do
+     # http://stackoverflow.com/questions/12213445/identifying-kernel-threads
+     readlink "/proc/$pid/exe" &> /dev/null || continue
+     # Try to avoid killing ourselves.
+-    [ $pid -eq $$ ] && continue
++    [ "$pid" -eq $$ ] && continue
+     kill -9 "$pid"
+ done
  
- fail # should never be reached
