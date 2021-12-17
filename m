@@ -1,41 +1,34 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_011/100]_coqPackages.equations:_1.2.4_=E2=86=92_1.3_(for?= =?utf-8?q?_Coq_8.13)?=
-Date: Fri, 17 Dec 2021 17:01:43 +0000
-Message-ID: <151103.patch.7897c4a1eeeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] nixos/lxd-image-server: fix logrotate
+Date: Fri, 17 Dec 2021 17:01:44 +0000
+Message-ID: <151103.patch.b74ba65a70ce@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/7897c4a1eeebf528fbf0441cc768819a790529e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/b74ba65a70cea38978cb4efa8e6792a23e81856b
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad50413d542d63713778aa2202bcb70dfae91ad9)
+(cherry picked from commit 7a89ee617150801bed9699b3febf8ede88977552)
 ---
- pkgs/development/coq-modules/equations/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/lxd-image-server.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/equations/default.nix b/pkgs/development/coq-modules/equations/default.nix
-index e6d5e11fcc5f..f563d1728744 100644
---- a/pkgs/development/coq-modules/equations/default.nix
-+++ b/pkgs/development/coq-modules/equations/default.nix
-@@ -7,7 +7,7 @@ with lib; mkCoqDerivation {
-   inherit version;
-   defaultVersion = switch coq.coq-version [
-     { case = "8.14"; out = "1.3-8.14"; }
--    { case = "8.13"; out = "1.2.4+coq8.13"; }
-+    { case = "8.13"; out = "1.3-8.13"; }
-     { case = "8.12"; out = "1.2.4+coq8.12"; }
-     { case = "8.11"; out = "1.2.4+coq8.11"; }
-     { case = "8.10"; out = "1.2.1+coq8.10-2"; }
-@@ -44,6 +44,8 @@ with lib; mkCoqDerivation {
-     release."1.2.4+coq8.12".sha256    = "1n0w8is464qcq8mk2mv7amaf0khbjz5mpc9phf0rhpjm0lb22cb3";
-     release."1.2.4+coq8.13".rev       = "v1.2.4-8.13";
-     release."1.2.4+coq8.13".sha256    = "0i014lshsdflzw6h0qxra9d2f0q82vffxv2f29awbb9ad0p4rq4q";
-+    release."1.3-8.13".rev            = "v1.3-8.13";
-+    release."1.3-8.13".sha256         = "1jwjbkkkk4bwf6pz4zzz8fy5bb17aqyf4smkja59rgj9ya6nrdhg";
-     release."1.3-8.14".rev            = "v1.3-8.14";
-     release."1.3-8.14".sha256         = "19bj9nncd1r9g4273h5qx35gs3i4bw5z9bhjni24b413hyj55hkv";
- 
+diff --git a/nixos/modules/services/networking/lxd-image-server.nix b/nixos/modules/services/networking/lxd-image-server.nix
+index 5ec6cacffa49..b119ba8acf63 100644
+--- a/nixos/modules/services/networking/lxd-image-server.nix
++++ b/nixos/modules/services/networking/lxd-image-server.nix
+@@ -55,9 +55,8 @@ in
+         path = "/var/log/lxd-image-server/lxd-image-server.log";
+         frequency = "daily";
+         keep = 21;
+-        user = "lxd-image-server";
+-        group = cfg.group;
+         extraConfig = ''
++          create 755 lxd-image-server ${cfg.group}
+           missingok
+           compress
+           delaycompress
