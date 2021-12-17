@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graylog: 3.3.15 -> 3.3.16
-Date: Fri, 17 Dec 2021 12:46:56 +0000
-Message-ID: <151063.merged.1639745216@nixpkgs.nixlore.dev>
-In-Reply-To: <151063@nixpkgs.nixlore.dev>
-References: <151063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos: turn vmWithBootLoader into option (`nixos-rebuild build-vm`)
+Date: Fri, 17 Dec 2021 12:47:55 +0000
+Message-ID: <151082.c996696795@nixpkgs.nixlore.dev>
+In-Reply-To: <151082@nixpkgs.nixlore.dev>
+References: <151082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151063
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151082#issuecomment-996696795
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e939c2929d29e773dbc33ae7f0457634bf8f10f.
+I think `nixos-rebuild` would have to be updated to handle `build-vm*` with flakes correctly.
