@@ -1,15 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: todoist-electron had been broken recently on 21.11-beta
-Date: Wed, 15 Dec 2021 16:54:19 +0000
-Message-ID: <147319.c994977928@nixpkgs.nixlore.dev>
-In-Reply-To: <147319@nixpkgs.nixlore.dev>
-References: <147319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.paco: 4.0.2 -> 4.1.1
+Date: Fri, 17 Dec 2021 07:13:26 +0000
+Message-ID: <147386.merged.1639725206@nixpkgs.nixlore.dev>
+In-Reply-To: <147386@nixpkgs.nixlore.dev>
+References: <147386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147319#issuecomment-994977928
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147386
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 16->15 monkeypatch works fine.
+Merged into master as 281e50cad883f90c9c313ebbae2ce9024bcae25b.
