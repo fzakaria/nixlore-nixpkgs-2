@@ -1,16 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: add usbutils to runtime path
-Date: Fri, 17 Dec 2021 00:59:21 +0000
-Message-ID: <151038.c996329666@nixpkgs.nixlore.dev>
-In-Reply-To: <151038@nixpkgs.nixlore.dev>
-References: <151038@nixpkgs.nixlore.dev>
+Subject: Re: Finally handle wrappers correctly to make them invisible to applications
+Date: Fri, 17 Dec 2021 01:10:20 +0000
+Message-ID: <150841.c996340933@nixpkgs.nixlore.dev>
+In-Reply-To: <150841@nixpkgs.nixlore.dev>
+References: <150841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151038#issuecomment-996329666
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150841#issuecomment-996340933
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+If we're airing out all things wrappers, which we probably shouldn't, environmental pollution is antithetical to the encapsulation and hermeticity promises of Nix.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Executing the result of a build from another result of a build may (will) give different results.
+
+E.g. running a KDE app in the Plasma desktop vs. a "non-DE" WM setup.
