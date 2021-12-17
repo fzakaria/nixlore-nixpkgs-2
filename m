@@ -1,20 +1,15 @@
-From: "teu5us" <teu5us@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reusing quicklisp-to-nix
-Date: Fri, 17 Dec 2021 09:33:12 +0000
-Message-ID: <150941.c996569668@nixpkgs.nixlore.dev>
-In-Reply-To: <150941@nixpkgs.nixlore.dev>
-References: <150941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-unwrapped: 95.0 -> 95.0.1
+Date: Fri, 17 Dec 2021 09:33:42 +0000
+Message-ID: <151013.merged.1639733622@nixpkgs.nixlore.dev>
+In-Reply-To: <151013@nixpkgs.nixlore.dev>
+References: <151013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150941#issuecomment-996569668
-X-GitHub-Login: teu5us
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151013
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a shell for this [here](https://github.com/teu5us/ql-to-nix-shell).
-
-`ql-to-nix.lisp` is edited to check if the requested package exists in the nixpkgs tree and skip it when called with argument `--local`.
-`top-package.emb` is edited to accept `buildLispPackage` as an argument.
-
-Seems to work, but I have not tested it with something requiring overrides like in `quicklisp-to-nix-overrides.nix`.
+Merged into master as b2446add80d6a18efa5cecdce6bfb0308c1e1173.
