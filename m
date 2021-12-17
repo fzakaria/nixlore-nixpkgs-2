@@ -1,42 +1,29 @@
-From: "Patrick Chilton" <chpatrick@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gnome.gnome-flashback:_3.42.0_=E2=86=92_3.42.1?=
-Date: Fri, 17 Dec 2021 13:09:27 +0000
-Message-ID: <151091.patch.bb3a47dd337d@nixpkgs.nixlore.dev>
-In-Reply-To: <151091@nixpkgs.nixlore.dev>
-References: <151091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos: turn vmWithBootLoader into option (`nixos-rebuild build-vm`)
+Date: Fri, 17 Dec 2021 13:11:21 +0000
+Message-ID: <151082.rc771383209@nixpkgs.nixlore.dev>
+In-Reply-To: <151082.rc771380776@nixpkgs.nixlore.dev>
+References: <151082@nixpkgs.nixlore.dev> <151082.rc771380776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151091/commits/bb3a47dd337dcc354028c13ad1fc6fefc366ea9a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151082#discussion_r771383209
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnome.org/pub/GNOME/sources/gnome-flashback/3.42/gnome-flashback-3.42.1.news
-(cherry picked from commit 2fde20d45c5e40c837b89c60a2232eac58da40bd)
----
- pkgs/desktops/gnome/misc/gnome-flashback/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/flake.nix b/flake.nix
+> @@ -59,16 +41,16 @@
+> [...]
+>                      ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified or "19700101")}.${self.shortRev or "dirty"}";
+>                    system.nixos.revision = final.mkIf (self ? rev) self.rev;
+>  
+>                    system.build = {
+> -                    vm = vmConfig.system.build.vm;
+> -                    vmWithBootLoader = vmWithBootLoaderConfig.system.build.vm;
+> +                    vm = config.virtualisation.vmVariant.system.build.vm;
+> +                    vmWithBootLoader = config.virtualisation.vmVariantWithBootLoader.system.build.vm;
 
-diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
-index bd4bbbae13a4..9e796670aa02 100644
---- a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
-+++ b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
-@@ -30,7 +30,7 @@
- }:
- let
-   pname = "gnome-flashback";
--  version = "3.42.0";
-+  version = "3.42.1";
- 
-   # From data/sessions/Makefile.am
-   requiredComponentsCommon = enableGnomePanel:
-@@ -61,7 +61,7 @@ let
- 
-     src = fetchurl {
-       url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${name}.tar.xz";
--      sha256 = "1CcdwHrHOyceS07cgfMfZPVzGqbUSOehXX2TOXbc3Us=";
-+      sha256 = "sha256:0kl4m05whm03m2v0y3jd69lghkggn8s0hxdhvchcas7jmhh940n8";
-     };
- 
-     # make .desktop Execs absolute
+No, `extendModules` produces a new config.
+
+I am concerned about this attr colliding though. What if someone invokes `nixosSystem` for the purpose of creating an image with the `qemu-vm.nix` module that they imported themselves.
