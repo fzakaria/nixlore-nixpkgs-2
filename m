@@ -1,42 +1,56 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_029/100]_fwupd:_1.7.1_=E2=86=92_1.7.2?=
-Date: Fri, 17 Dec 2021 17:02:01 +0000
-Message-ID: <151103.patch.4968b5ad7b3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] fwupd: fix EFI capsule path
+Date: Fri, 17 Dec 2021 17:02:02 +0000
+Message-ID: <151103.patch.887feb52f7a9@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/4968b5ad7b3e47b917929426b53bf678b4c00875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/887feb52f7a9826da04b1d784675341ca8a5e72f
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fwupd/fwupd/releases/tag/1.7.2
-(cherry picked from commit 1f2da44fcea0b54512de9f3d807c481dcbd4aaee)
+This was omitted in 1.7.1 update
+
+(cherry picked from commit 47f11b5c01e4b9e3e4f2d8c6b20531d77b46b157)
 ---
- pkgs/os-specific/linux/firmware/fwupd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/firmware/fwupd/default.nix   |  3 +++
+ .../linux/firmware/fwupd/efi-app-path.patch         | 13 +++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/firmware/fwupd/efi-app-path.patch
 
 diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-index e6c43c0aa6e4..547e16fba49e 100644
+index 547e16fba49e..71f6da0d13b1 100644
 --- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
 +++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-@@ -112,7 +112,7 @@ let
+@@ -142,6 +142,9 @@ let
  
-   self = stdenv.mkDerivation rec {
-     pname = "fwupd";
--    version = "1.7.1";
-+    version = "1.7.2";
+       # Tests detect fwupd is installed when prefix is /usr.
+       ./fix-install-detection.patch
++
++      # EFI capsule is located in fwupd-efi now.
++      ./efi-app-path.patch
+     ];
  
-     # libfwupd goes to lib
-     # daemon, plug-ins and libfwupdplugin go to out
-@@ -121,7 +121,7 @@ let
- 
-     src = fetchurl {
-       url = "https://people.freedesktop.org/~hughsient/releases/fwupd-${version}.tar.xz";
--      sha256 = "sha256-rlbOtEt4byH1TRM6xwvF2cuM1L2gFnM5xmmiKNpn+jw=";
-+      sha256 = "sha256-hjLfacO6/Fk4fNy1F8POMaWXoJAm5E9ZB9g4RnG5+DQ=";
-     };
- 
-     patches = [
+     nativeBuildInputs = [
+diff --git a/pkgs/os-specific/linux/firmware/fwupd/efi-app-path.patch b/pkgs/os-specific/linux/firmware/fwupd/efi-app-path.patch
+new file mode 100644
+index 000000000000..c2502502a40c
+--- /dev/null
++++ b/pkgs/os-specific/linux/firmware/fwupd/efi-app-path.patch
+@@ -0,0 +1,13 @@
++diff --git a/meson.build b/meson.build
++index 4330512e..e53b70ab 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -403,7 +403,7 @@ endif
++ if build_standalone and get_option('plugin_uefi_capsule')
++   efiboot = dependency('efiboot')
++ 
++-  efi_app_location = join_paths(libexecdir, 'fwupd', 'efi')
+++  efi_app_location = join_paths(dependency('fwupd-efi').get_pkgconfig_variable('prefix'), 'libexec', 'fwupd', 'efi')
++   conf.set_quoted('EFI_APP_LOCATION', efi_app_location)
++ 
++   if host_cpu == 'x86'
