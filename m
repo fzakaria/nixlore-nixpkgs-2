@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "peterwilli" <peterwilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.cyclonedx-python-lib: 0.12.2 -> 0.12.3
-Date: Fri, 17 Dec 2021 08:08:33 +0000
-Message-ID: <151021.merged.1639728513@nixpkgs.nixlore.dev>
-In-Reply-To: <151021@nixpkgs.nixlore.dev>
-References: <151021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system-tray-extensions: init at 0.1
+Date: Fri, 17 Dec 2021 08:44:14 +0000
+Message-ID: <150945.rc771203328@nixpkgs.nixlore.dev>
+In-Reply-To: <150945.rc770724891@nixpkgs.nixlore.dev>
+References: <150945@nixpkgs.nixlore.dev> <150945.rc770724891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151021
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150945#discussion_r771203328
+X-GitHub-Login: peterwilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a753e5f1ae5ab295c2bf739c6005bc3104a57ac.
+> diff --git a/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch b/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch
+> @@ -0,0 +1,11 @@
+> +--- a/modules/Core/main.py     2021-12-14 23:16:06.182256726 +0100
+> ++++ b/modules/Core/main.py     2021-12-15 22:43:37.415008227 +0100
+> +@@ -178,7 +178,7 @@
+> +         self.exit_code = 0
+> + 
+> +         # init state manager
+> +-        self.state_manager = StateManager(filename=self.project_path + "/state.json")
+> ++        self.state_manager = StateManager(filename=os.path.expanduser("~") + "/.local/ste/state.json")
+
+Alright I'll change it like this, if everyone is ok with it. Thanks very much!
