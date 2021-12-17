@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] graylog: 3.3.15 -> 3.3.16
-Date: Fri, 17 Dec 2021 12:51:42 +0000
-Message-ID: <151088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: 3.3.15 -> 3.3.16
+Date: Fri, 17 Dec 2021 12:51:43 +0000
+Message-ID: <151063.c996699060@nixpkgs.nixlore.dev>
+In-Reply-To: <151063@nixpkgs.nixlore.dev>
+References: <151063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151063#issuecomment-996699060
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #151063.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/151088
-base-commit: 6cc821232830e770c807e16dc6af1d513256b8f6
+Successfully created backport PR #151088 for `release-21.11`.
