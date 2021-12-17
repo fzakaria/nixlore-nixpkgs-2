@@ -1,96 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.flake8-polyfill: disable failing tests
-Date: Fri, 17 Dec 2021 17:01:48 +0000
-Message-ID: <151103.patch.b892d2ae7cee@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] llvmPackages_13.libcxx: require gcc >=10 on gcc platforms
+Date: Fri, 17 Dec 2021 17:01:49 +0000
+Message-ID: <151103.patch.7f09672a2029@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/b892d2ae7ceefcb78889eb8d4a18bcb6a0940084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/7f09672a202975bcfce323fe1d0af4e745d370a1
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8959f7b2110972fce5f5025517399f7297dad040)
----
- .../flake8-polyfill/default.nix               | 37 +++++++++++++------
- .../python-modules/pep8-naming/default.nix    |  1 -
- 2 files changed, 26 insertions(+), 12 deletions(-)
+specifically aarch64. as of version 13 libcxx does not build on gcc9.
 
-diff --git a/pkgs/development/python-modules/flake8-polyfill/default.nix b/pkgs/development/python-modules/flake8-polyfill/default.nix
-index 050a6d4f9c8a..60ee3558d1d4 100644
---- a/pkgs/development/python-modules/flake8-polyfill/default.nix
-+++ b/pkgs/development/python-modules/flake8-polyfill/default.nix
-@@ -1,6 +1,12 @@
--{ lib, fetchPypi, buildPythonPackage
-+{ lib
-+, buildPythonPackage
-+, fetchpatch
-+, fetchPypi
- , flake8
--, mock, pep8, pytest }:
-+, mock
-+, pep8
-+, pytestCheckHook
-+}:
+(cherry picked from commit 54a487505a9c14fa4271ac6858a2af8c23eecbd0)
+---
+ pkgs/development/compilers/llvm/13/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
+index 13be73967143..6c87366ea315 100644
+--- a/pkgs/development/compilers/llvm/13/default.nix
++++ b/pkgs/development/compilers/llvm/13/default.nix
+@@ -244,7 +244,12 @@ let
+       inherit llvm_meta;
+       stdenv = if stdenv.hostPlatform.useLLVM or false
+                then overrideCC stdenv buildLlvmTools.clangNoLibcxx
+-               else stdenv;
++               else (
++                 # libcxx >= 13 does not build on gcc9
++                 if stdenv.cc.isGNU && lib.versionOlder stdenv.cc.version "10"
++                 then pkgs.gcc10Stdenv
++                 else stdenv
++               );
+     };
  
- buildPythonPackage rec {
-   pname = "flake8-polyfill";
-@@ -11,12 +17,6 @@ buildPythonPackage rec {
-     sha256 = "1nlf1mkqw856vi6782qcglqhaacb23khk9wkcgn55npnjxshhjz4";
-   };
- 
--  postPatch = ''
--    # Failed: [pytest] section in setup.cfg files is no longer supported, change to [tool:pytest] instead.
--    substituteInPlace setup.cfg \
--      --replace pytest 'tool:pytest'
--  '';
--
-   propagatedBuildInputs = [
-     flake8
-   ];
-@@ -24,13 +24,28 @@ buildPythonPackage rec {
-   checkInputs = [
-     mock
-     pep8
--    pytest
-+    pytestCheckHook
-+  ];
-+
-+  patches = [
-+    # Skip unnecessary tests on Flake8, https://github.com/PyCQA/pep8-naming/pull/181
-+    (fetchpatch {
-+      name = "skip-tests.patch";
-+      url = "https://github.com/PyCQA/flake8-polyfill/commit/3cf414350e82ceb835ca2edbd5d5967d33e9ff35.patch";
-+      sha256 = "mElZafodq8dF3wLO/LOqwFb7eLMsPLlEjNSu5AWqets=";
-+    })
-   ];
- 
--  checkPhase = ''
--    pytest tests
-+  postPatch = ''
-+    # Failed: [pytest] section in setup.cfg files is no longer supported, change to [tool:pytest] instead.
-+    substituteInPlace setup.cfg \
-+      --replace pytest 'tool:pytest'
-   '';
- 
-+  pythonImportsCheck = [
-+    "flake8_polyfill"
-+  ];
-+
-   meta = with lib; {
-     homepage = "https://gitlab.com/pycqa/flake8-polyfill";
-     description = "Polyfill package for Flake8 plugins";
-diff --git a/pkgs/development/python-modules/pep8-naming/default.nix b/pkgs/development/python-modules/pep8-naming/default.nix
-index ce2b89ddb4f4..ee8535d089aa 100644
---- a/pkgs/development/python-modules/pep8-naming/default.nix
-+++ b/pkgs/development/python-modules/pep8-naming/default.nix
-@@ -30,7 +30,6 @@ buildPythonPackage rec {
-     })
-   ];
- 
--
-   checkPhase = ''
-     runHook preCheck
-     ${python.interpreter} run_tests.py
+     libcxxabi = callPackage ./libcxxabi {
