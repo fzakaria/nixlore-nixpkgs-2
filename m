@@ -1,15 +1,19 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 109: tightvnc-1.3.10: 1 advisory [9.8]
-Date: Fri, 17 Dec 2021 21:56:41 +0000
-Message-ID: <150704.closed.1639778201@nixpkgs.nixlore.dev>
-In-Reply-To: <150704@nixpkgs.nixlore.dev>
-References: <150704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.ipympl: 0.8.2 -> 0.8.4
+Date: Fri, 17 Dec 2021 22:27:15 +0000
+Message-ID: <150895.r835681167@nixpkgs.nixlore.dev>
+In-Reply-To: <150895@nixpkgs.nixlore.dev>
+References: <150895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150895#pullrequestreview-835681167
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
