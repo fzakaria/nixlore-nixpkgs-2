@@ -1,15 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] solo5: 0.6.8 -> 0.6.9
-Date: Fri, 17 Dec 2021 11:26:02 +0000
-Message-ID: <150602.c996648747@nixpkgs.nixlore.dev>
-In-Reply-To: <150602@nixpkgs.nixlore.dev>
-References: <150602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: create symlinks for blas and lapack static archives
+Date: Fri, 17 Dec 2021 11:27:22 +0000
+Message-ID: <151049.rc771323619@nixpkgs.nixlore.dev>
+In-Reply-To: <151049.patch.72ed5e84e9f6@nixpkgs.nixlore.dev>
+References: <151049@nixpkgs.nixlore.dev> <151049.patch.72ed5e84e9f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150602#issuecomment-996648747
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151049#discussion_r771323619
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Solo5 in nixpkgs is experimental and I do not think it appropriate for a backport.
+> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+> @@ -208,15 +208,21 @@ EOF
+>      done
+>  
+>      # Setup symlinks for blas / lapack
+
+I think you can avoid the rebuild by adding a newline after this comment in the string. I think it should be possible to make this change without changing the string content here for `isLinux && enableShared`.
