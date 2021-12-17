@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2: 202102 -> 202108
-Date: Tue, 14 Dec 2021 14:32:25 +0000
-Message-ID: <139673.c993600635@nixpkgs.nixlore.dev>
-In-Reply-To: <139673@nixpkgs.nixlore.dev>
-References: <139673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/systemd-boot: Fix installed version regexp
+Date: Fri, 17 Dec 2021 18:06:57 +0000
+Message-ID: <140046.c996918433@nixpkgs.nixlore.dev>
+In-Reply-To: <140046@nixpkgs.nixlore.dev>
+References: <140046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139673#issuecomment-993600635
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140046#issuecomment-996918433
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #150716 for `release-21.05`.
+WHY IS THIS PARSED ANYWAY
+
+I’m sorry but why the heck are we parsing display output of bootctl? Is there no machine-readable output format?
