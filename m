@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Improvements to qgis and grass packaging, introduce qgis-ltr derivation
-Date: Fri, 17 Dec 2021 12:14:21 +0000
-Message-ID: <150286.rc771349587@nixpkgs.nixlore.dev>
-In-Reply-To: <150286.patch.ca2311b625c6@nixpkgs.nixlore.dev>
-References: <150286@nixpkgs.nixlore.dev> <150286.patch.ca2311b625c6@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2021-44228 (Apache log4j) tracking issue
+Date: Fri, 17 Dec 2021 12:15:55 +0000
+Message-ID: <150288.c996678449@nixpkgs.nixlore.dev>
+In-Reply-To: <150288@nixpkgs.nixlore.dev>
+References: <150288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150286#discussion_r771349587
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150288#issuecomment-996678449
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-> @@ -50,20 +55,20 @@ let
-> [...]
-> +    pyqt5_with_qtlocation
->      sip_4
->      owslib
->      six
->    ];
->  in mkDerivation rec {
-> -  version = "3.16.14";
-> +  version = "3.22.1";
+PR for Jmeter already submitted (#151080).
 
-3.22.2 is out
+It will probably fix  [CVE-2021-45046](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-45046) too, since log4j is running [2.16.0](https://github.com/apache/jmeter/compare/rel/v5.4.1...rel/v5.4.2) version.
