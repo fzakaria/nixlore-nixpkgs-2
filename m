@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmeter: 5.4.1 -> 5.4.2
-Date: Fri, 17 Dec 2021 12:46:07 +0000
-Message-ID: <151080.c996695732@nixpkgs.nixlore.dev>
-In-Reply-To: <151080@nixpkgs.nixlore.dev>
-References: <151080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: 3.3.15 -> 3.3.16
+Date: Fri, 17 Dec 2021 12:46:56 +0000
+Message-ID: <151063.merged.1639745216@nixpkgs.nixlore.dev>
+In-Reply-To: <151063@nixpkgs.nixlore.dev>
+References: <151063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151080#issuecomment-996695732
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151063
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #151087 for `release-21.11`.
+Merged into master as 5e939c2929d29e773dbc33ae7f0457634bf8f10f.
