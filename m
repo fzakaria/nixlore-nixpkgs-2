@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.gnome-flashback:_3.42.0_=E2=86=92_3.42.1?=
-Date: Fri, 17 Dec 2021 13:09:28 +0000
-Message-ID: <148736.c996710076@nixpkgs.nixlore.dev>
-In-Reply-To: <148736@nixpkgs.nixlore.dev>
-References: <148736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: update
+Date: Fri, 17 Dec 2021 13:20:59 +0000
+Message-ID: <148825.merged.1639747259@nixpkgs.nixlore.dev>
+In-Reply-To: <148825@nixpkgs.nixlore.dev>
+References: <148825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148736#issuecomment-996710076
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148825
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #151091 for `release-21.11`.
+Merged into master as 8e281b660953b64efbc1843dc0e7182a18dd8b8b.
