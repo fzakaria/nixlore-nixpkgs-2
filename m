@@ -1,57 +1,32 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] etcher: switch to electron_14
-Date: Fri, 17 Dec 2021 17:02:28 +0000
-Message-ID: <151103.patch.872183bd080b@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] thedesk: switch to electron-14
+Date: Fri, 17 Dec 2021 17:02:29 +0000
+Message-ID: <151103.patch.2e91fd086237@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/872183bd080b205804ecbbd7e197888f35a2f838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/2e91fd086237b2a46e05e7720645d3073e9fd014
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53ded9e4caff98ec61f95ed88ccf1d6ff4c3ed6d)
+(cherry picked from commit 58546a5f78f5a4dd90d08b4a3a09a70bec15158a)
 ---
- pkgs/tools/misc/etcher/default.nix | 4 +---
- pkgs/top-level/all-packages.nix    | 4 +++-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/etcher/default.nix b/pkgs/tools/misc/etcher/default.nix
-index 51123f55b60b..7f746b9a49bb 100644
---- a/pkgs/tools/misc/etcher/default.nix
-+++ b/pkgs/tools/misc/etcher/default.nix
-@@ -5,7 +5,7 @@
- , util-linux
- , bash
- , makeWrapper
--, electron_12
-+, electron
- }:
- 
- let
-@@ -23,8 +23,6 @@ let
-     "i686-linux" = "i386";
-   }."${system}" or throwSystem;
- 
--  electron = electron_12;
--
- in
- 
- stdenv.mkDerivation rec {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 54d5e4e23cc0..364d47ef0943 100644
+index 364d47ef0943..3854734c1081 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4992,7 +4992,9 @@ with pkgs;
+@@ -9963,7 +9963,7 @@ with pkgs;
+   thc-ipv6 = callPackage ../tools/security/thc-ipv6 { };
  
-   escrotum = callPackage ../tools/graphics/escrotum { };
- 
--  etcher = callPackage ../tools/misc/etcher { };
-+  etcher = callPackage ../tools/misc/etcher {
+   thedesk = callPackage ../applications/misc/thedesk {
+-    electron = electron_12;
 +    electron = electron_14;
-+  };
+   };
  
-   ethtool = callPackage ../tools/misc/ethtool { };
- 
+   theharvester = callPackage ../tools/security/theharvester { };
