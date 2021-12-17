@@ -1,26 +1,29 @@
-From: "peterwilli" <peterwilli@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] system-tray-extensions: init at 0.1
-Date: Fri, 17 Dec 2021 08:44:14 +0000
-Message-ID: <150945.rc771203328@nixpkgs.nixlore.dev>
-In-Reply-To: <150945.rc770724891@nixpkgs.nixlore.dev>
-References: <150945@nixpkgs.nixlore.dev> <150945.rc770724891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: 7.3.1 -> 7.3.2
+Date: Fri, 17 Dec 2021 09:23:18 +0000
+Message-ID: <150866.c996562817@nixpkgs.nixlore.dev>
+In-Reply-To: <150866@nixpkgs.nixlore.dev>
+References: <150866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150945#discussion_r771203328
-X-GitHub-Login: peterwilli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150866#issuecomment-996562817
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch b/pkgs/os-specific/linux/linux-laptop-system-tray-extensions/state.patch
-> @@ -0,0 +1,11 @@
-> +--- a/modules/Core/main.py     2021-12-14 23:16:06.182256726 +0100
-> ++++ b/modules/Core/main.py     2021-12-15 22:43:37.415008227 +0100
-> +@@ -178,7 +178,7 @@
-> +         self.exit_code = 0
-> + 
-> +         # init state manager
-> +-        self.state_manager = StateManager(filename=self.project_path + "/state.json")
-> ++        self.state_manager = StateManager(filename=os.path.expanduser("~") + "/.local/ste/state.json")
+Bisect says `gradle: 7.3.1 -> 7.3.2` 5fed9ba8e867cbd5a59255f49abefffdf612cf45 broke `pdftk` on `master` (a `diffoscope` dependency):
 
-Alright I'll change it like this, if everyone is ok with it. Thanks very much!
+```
+$ nix build -f. pdftk -L
+...
+pdftk> FAILURE: Build failed with an exception.
+pdftk> * What went wrong:
+pdftk> A problem occurred configuring root project 'pdftk'.
+pdftk> > Could not resolve all files for configuration ':classpath'.
+pdftk>    > Could not find org.apache.logging.log4j:log4j-core:2.16.0.
+pdftk>      Searched in the following locations:
+...
+```
+
+https://hydra.nixos.org/log/1bpzawlbqs0jv09axavb8zg1ym74b3ig-pdftk-3.2.1.drv
