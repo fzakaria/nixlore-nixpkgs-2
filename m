@@ -1,17 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Consistent PATH between ctx.actions.run and ctx.actions.run_shell
-Date: Fri, 17 Dec 2021 11:23:57 +0000
-Message-ID: <146389.r835128169@nixpkgs.nixlore.dev>
-In-Reply-To: <146389@nixpkgs.nixlore.dev>
-References: <146389@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin segmentation fault
+Date: Fri, 17 Dec 2021 17:59:23 +0000
+Message-ID: <146401.c996914023@nixpkgs.nixlore.dev>
+In-Reply-To: <146401@nixpkgs.nixlore.dev>
+References: <146401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146389#pullrequestreview-835128169
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146401#issuecomment-996914023
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
+https://discourse.nixos.org/t/tor-browser-crashing-on-startup/16413/3
