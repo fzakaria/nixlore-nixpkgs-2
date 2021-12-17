@@ -1,41 +1,62 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] nixos/stage1: shellcheck fixes
-Date: Fri, 17 Dec 2021 23:53:19 +0000
-Message-ID: <151143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixos/stage1: shellcheck fixes
+Date: Fri, 17 Dec 2021 23:53:20 +0000
+Message-ID: <151143.patch.60a20f90c691@nixpkgs.nixlore.dev>
+In-Reply-To: <151143@nixpkgs.nixlore.dev>
+References: <151143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151143/commits/60a20f90c691072a58343c1871fdc28916372af9
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-@l0b0
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+SC2162
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151143
-base-commit: eeef6e1341273588ba724819be35e937b7c66165
+ nixos/modules/system/boot/stage-1-init.sh | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+index e8e32bab6e3c..7dbdede848dc 100644
+--- a/nixos/modules/system/boot/stage-1-init.sh
++++ b/nixos/modules/system/boot/stage-1-init.sh
+@@ -1,4 +1,5 @@
+ #! @shell@
++# shellcheck shell=bash
+ 
+ targetRoot=/mnt-root
+ console=tty1
+@@ -51,7 +52,7 @@ EOF
+   *) to ignore the error and continue
+ EOF
+ 
+-    read -n 1 reply
++    read -r -n 1 reply
+ 
+     if [ -n "$allowShell" -a "$reply" = f ]; then
+         exec setsid @shell@ -c "exec @shell@ < /dev/$console >/dev/$console 2>/dev/$console"
+@@ -449,7 +450,7 @@ lustrateRoot () {
+ 
+     echo
+     echo "Restoring selected impurities:"
+-    while read -u 4 keeper; do
++    while read -r -u 4 keeper; do
+         dirname="$(dirname "$keeper")"
+         mkdir -m 0755 -p "$root/$dirname"
+         cp -av "$root/old-root/$keeper" "$root/$keeper"
+@@ -513,10 +514,10 @@ mkdir -p $targetRoot
+ 
+ exec 3< @fsInfo@
+ 
+-while read -u 3 mountPoint; do
+-    read -u 3 device
+-    read -u 3 fsType
+-    read -u 3 options
++while read  -r -u 3 mountPoint; do
++    read -r -u 3 device
++    read -r -u 3 fsType
++    read -r -u 3 options
+ 
+     # !!! Really quick hack to support bind mounts, i.e., where the
+     # "device" should be taken relative to /mnt-root, not /.  Assume
