@@ -1,13 +1,13 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dhcpcd: 8.1.4 -> 9.4.1, module updates, enable privsep
-Date: Fri, 17 Dec 2021 17:48:40 +0000
-Message-ID: <147516.rc771578912@nixpkgs.nixlore.dev>
-In-Reply-To: <147516.patch.971adf24eb81@nixpkgs.nixlore.dev>
-References: <147516@nixpkgs.nixlore.dev> <147516.patch.971adf24eb81@nixpkgs.nixlore.dev>
+Date: Fri, 17 Dec 2021 17:50:48 +0000
+Message-ID: <147516.rc771580193@nixpkgs.nixlore.dev>
+In-Reply-To: <147516.rc771578912@nixpkgs.nixlore.dev>
+References: <147516@nixpkgs.nixlore.dev> <147516.rc771578912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147516#discussion_r771578912
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147516#discussion_r771580193
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +    users.groups._dhcpcd = {};
 
-Why the leading underscore for the user and the group?
+that's just the default dhcpcd uses. we have to explicitly set it in the derivation anyway though, so anything would be fine.
