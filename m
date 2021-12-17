@@ -1,39 +1,70 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libffi: Run test suite
-Date: Fri, 17 Dec 2021 08:53:31 +0000
-Message-ID: <151066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libffi: Run test suite
+Date: Fri, 17 Dec 2021 08:53:32 +0000
+Message-ID: <151066.patch.cb955555df9b@nixpkgs.nixlore.dev>
+In-Reply-To: <151066@nixpkgs.nixlore.dev>
+References: <151066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151066/commits/cb955555df9bfff95f8a417927f6aca265da37ee
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR enables the test suite for `libffi` when we are not bootstrapping stdenv.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] armv5tel-linux on aarch64-linux
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151066
-base-commit: 17388f356f78adedda45841abd9517a3e843d8c5
+ pkgs/development/interpreters/python/default.nix | 1 +
+ pkgs/development/libraries/libffi/default.nix    | 6 ++++++
+ pkgs/top-level/all-packages.nix                  | 3 +++
+ 3 files changed, 10 insertions(+)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 1931867d14f9..4fd53eac6bcf 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -219,6 +219,7 @@ in {
+     sqlite = null;
+     configd = null;
+     tzdata = null;
++    libffi = pkgs.libffiBoot; # without test suite
+     stripConfig = true;
+     stripIdlelib = true;
+     stripTests = true;
+diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
+index 4332f43c5afb..6a22d585fbc8 100644
+--- a/pkgs/development/libraries/libffi/default.nix
++++ b/pkgs/development/libraries/libffi/default.nix
+@@ -1,6 +1,8 @@
+ { lib, stdenv, fetchurl, fetchpatch
+ , autoreconfHook
+ 
++, doCheck ? true # test suite depends on dejagnu which cannot be used during bootstrapping
++, dejagnu
+ }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -39,6 +41,10 @@ stdenv.mkDerivation rec {
+ 
+   dontStrip = stdenv.hostPlatform != stdenv.buildPlatform; # Don't run the native `strip' when cross-compiling.
+ 
++  inherit doCheck;
++
++  checkInputs = [ dejagnu ];
++
+   meta = with lib; {
+     description = "A foreign function call interface library";
+     longDescription = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 012fda8f9eb4..1ef63911d1e1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17805,6 +17805,9 @@ with pkgs;
+   libffcall = callPackage ../development/libraries/libffcall { };
+ 
+   libffi = callPackage ../development/libraries/libffi { };
++  libffiBoot = libffi.override {
++    doCheck = false;
++  };
+ 
+   libfreeaptx = callPackage ../development/libraries/libfreeaptx { };
+ 
