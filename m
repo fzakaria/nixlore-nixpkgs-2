@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nim: downloading packages.json with nimble fails with "Illegal storage access"
-Date: Fri, 17 Dec 2021 12:01:47 +0000
-Message-ID: <150982.c996669881@nixpkgs.nixlore.dev>
-In-Reply-To: <150982@nixpkgs.nixlore.dev>
-References: <150982@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_zfs:_2.1.1_=E2=86=92_2.1.2?=
+Date: Fri, 17 Dec 2021 12:23:14 +0000
+Message-ID: <150923.merged.1639743794@nixpkgs.nixlore.dev>
+In-Reply-To: <150923@nixpkgs.nixlore.dev>
+References: <150923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150982#issuecomment-996669881
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150923
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will take a look at the issue, but are you working a Nix library? I started one a few years ago but never did anything serious with it: https://github.com/nix-community/flake-nimble/blob/master/src/private/nix.nim
+Merged into master as 318c9f88604f55e4bf0b0f39a16b85732236bac2.
