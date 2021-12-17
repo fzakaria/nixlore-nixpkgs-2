@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4shell-detector: unstable-2021-12-15 -> unstable-2021-12-16
-Date: Fri, 17 Dec 2021 08:05:32 +0000
-Message-ID: <150992.reopened.1639728332@nixpkgs.nixlore.dev>
-In-Reply-To: <150992@nixpkgs.nixlore.dev>
-References: <150992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: remove dashboard
+Date: Fri, 17 Dec 2021 08:07:26 +0000
+Message-ID: <150622.r834937706@nixpkgs.nixlore.dev>
+In-Reply-To: <150622@nixpkgs.nixlore.dev>
+References: <150622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150992
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150622#pullrequestreview-834937706
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
