@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] audacity: fix for darwin
-Date: Fri, 17 Dec 2021 00:08:54 +0000
-Message-ID: <150910.merged.1639699734@nixpkgs.nixlore.dev>
-In-Reply-To: <150910@nixpkgs.nixlore.dev>
-References: <150910@nixpkgs.nixlore.dev>
+Subject: Re: [staging-next] gdm / gnome-shell hang on startup
+Date: Fri, 17 Dec 2021 00:18:50 +0000
+Message-ID: <150985.c996300173@nixpkgs.nixlore.dev>
+In-Reply-To: <150985@nixpkgs.nixlore.dev>
+References: <150985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150910
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150985#issuecomment-996300173
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03ec468b14067729a285c2c7cfa7b9434a04816c.
+Nothing, afaik it gets stuck and doesn't crash since I can change TTYs and when I go back to TTY 7 it retains whatever was getting displayed from the other 1-6 TTY (TTY8 is a blank screen)
