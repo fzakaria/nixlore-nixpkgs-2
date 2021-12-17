@@ -1,41 +1,30 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.iter:_1.2.1_=E2=86=92_1.3?=
-Date: Fri, 17 Dec 2021 05:57:52 +0000
-Message-ID: <151053.patch.2b38c5c549dd@nixpkgs.nixlore.dev>
-In-Reply-To: <151053@nixpkgs.nixlore.dev>
-References: <151053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nVidia Updates
+Date: Fri, 17 Dec 2021 06:00:26 +0000
+Message-ID: <150978.c996459889@nixpkgs.nixlore.dev>
+In-Reply-To: <150978@nixpkgs.nixlore.dev>
+References: <150978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151053/commits/2b38c5c549dd810009b8d1ba7926ca003d001129
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150978#issuecomment-996459889
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/iter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Just seeing a lot of this:
+```
+       last 10 log lines:
+       > tar: ./nvidia-installer.1.gz: Cannot write: No space left on device
+       > ./nvidia-settings.desktop
+       > tar: ./nvidia-settings.desktop: Cannot write: No space left on device
+       > ./mkprecompiled
+       > tar: ./mkprecompiled: Cannot write: No space left on device
+       > ./libnvidia-encode.so.470.94
+       > tar: ./libnvidia-encode.so.470.94: Cannot write: No space left on device
+       > ./libGLESv2_nvidia.so.470.94
+       > tar: ./libGLESv2_nvidia.so.470.94: Cannot write: No space left on device
+       > tar: Exiting with failure status due to previous errors
+```
 
-diff --git a/pkgs/development/ocaml-modules/iter/default.nix b/pkgs/development/ocaml-modules/iter/default.nix
-index 34e14baea7c9..4fa7e42c5d51 100644
---- a/pkgs/development/ocaml-modules/iter/default.nix
-+++ b/pkgs/development/ocaml-modules/iter/default.nix
-@@ -4,15 +4,15 @@
- 
- buildDunePackage rec {
-   pname = "iter";
--  version = "1.2.1";
-+  version = "1.3";
- 
-   useDune2 = true;
- 
-   src = fetchFromGitHub {
-     owner = "c-cube";
-     repo = pname;
--    rev = version;
--    sha256 = "0j2sg50byn0ppmf6l36ksip7zx1d3gv7sc4hbbxs2rmx39jr7vxh";
-+    rev = "v${version}";
-+    sha256 = "sha256:0xgkplpbi41sw0yv1wfd12cfbybls6cal8qxddmd9x8khgk5s3vx";
-   };
- 
-   buildInputs = [ dune-configurator ];
+Looks like I was pretty high in ram usage due to the arc, and I usually run all my builds in a tmpfs so I think I ran out of space during this run. Sorry for false negative.
