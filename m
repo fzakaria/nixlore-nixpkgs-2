@@ -1,35 +1,35 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] flake.nix: lib.nixosSystem: Set system.build.vm* with lib.mkDefault
-Date: Fri, 17 Dec 2021 12:24:03 +0000
-Message-ID: <151082.patch.a0ad8dcd354c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] nixos: Make system.build a lazyAttrsOf unspecified
+Date: Fri, 17 Dec 2021 12:24:04 +0000
+Message-ID: <151082.patch.4014fb6a64bc@nixpkgs.nixlore.dev>
 In-Reply-To: <151082@nixpkgs.nixlore.dev>
 References: <151082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151082/commits/a0ad8dcd354c67f084511e4ae78a27af83df95fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151082/commits/4014fb6a64bc5f68326fc08cbaa83475db1fae8e
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will help anyone who imports the qemu module themselves, to
-avoid a collision.
----
- flake.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Legacy types.attrs has really bad merging behavior and does not
+support priorities.
 
-diff --git a/flake.nix b/flake.nix
-index d1ec53f59315..3060ffdd649e 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -47,8 +47,8 @@
-                   system.nixos.revision = final.mkIf (self ? rev) self.rev;
- 
-                   system.build = {
--                    vm = config.virtualisation.vmVariant.system.build.vm;
--                    vmWithBootLoader = config.virtualisation.vmVariantWithBootLoader.system.build.vm;
-+                    vm = lib.mkDefault config.virtualisation.vmVariant.system.build.vm;
-+                    vmWithBootLoader = lib.mkDefault config.virtualisation.vmVariantWithBootLoader.system.build.vm;
-                   };
-                 })
-               ];
+f build
+---
+ nixos/modules/system/activation/top-level.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index 501998fa399e..42e6dd689f93 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -148,7 +148,7 @@ in
+     system.build = mkOption {
+       internal = true;
+       default = {};
+-      type = types.attrs;
++      type = types.lazyAttrsOf types.unspecified;
+       description = ''
+         Attribute set of derivations used to setup the system.
+       '';
