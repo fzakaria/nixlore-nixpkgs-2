@@ -1,15 +1,15 @@
-From: "maydayv7" <maydayv7@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systembus-notify: introduce module
-Date: Tue, 14 Dec 2021 16:22:49 +0000
-Message-ID: <130003.c993710787@nixpkgs.nixlore.dev>
-In-Reply-To: <130003@nixpkgs.nixlore.dev>
-References: <130003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake/lib.nixosSystem: add `_file`-keys for error-location if needed
+Date: Fri, 17 Dec 2021 08:54:12 +0000
+Message-ID: <129924.c996543883@nixpkgs.nixlore.dev>
+In-Reply-To: <129924@nixpkgs.nixlore.dev>
+References: <129924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130003#issuecomment-993710787
-X-GitHub-Login: maydayv7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129924#issuecomment-996543883
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this also be backported to 21.11 if possible
+Is there a reason for having this in `flake.nix` rather than `nixos/lib/eval-config.nix`? It seems to work the same.
