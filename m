@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.azure-mgmt-eventgrid: 10.0.0 -> 10.1.0
-Date: Fri, 17 Dec 2021 01:55:33 +0000
-Message-ID: <151044.patch.7977a39f7bd1@nixpkgs.nixlore.dev>
-In-Reply-To: <151044@nixpkgs.nixlore.dev>
-References: <151044@nixpkgs.nixlore.dev>
+Subject: Re: postgresql tests fail in pkgsMusl
+Date: Fri, 17 Dec 2021 01:57:26 +0000
+Message-ID: <150930.c996372053@nixpkgs.nixlore.dev>
+In-Reply-To: <150930@nixpkgs.nixlore.dev>
+References: <150930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151044/commits/7977a39f7bd1e83f5b3f40976b750f754e7c90c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150930#issuecomment-996372053
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-eventgrid/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@sternenseemann Oh, that's smart looking for alpine patches!
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-eventgrid/default.nix b/pkgs/development/python-modules/azure-mgmt-eventgrid/default.nix
-index 2023eb0ab567..e61cd221db9b 100644
---- a/pkgs/development/python-modules/azure-mgmt-eventgrid/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-eventgrid/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-eventgrid";
--  version = "10.0.0";
-+  version = "10.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "582e314ca05a9be0cd391c64689e6a5332d5bbad76c2ea751b727cfe99a2a3d2";
-+    sha256 = "4da3bf142d31bc25d80ee26641b95b7f52eb1baf4f326b9954e9f0613944ef3c";
-   };
- 
-   propagatedBuildInputs = [
+It looks like they have another patch file that is disabling some tests, but it doesn't appear to disable the `foreign_data` test that is failing above as far as I can tell: https://github.com/alpinelinux/aports/blob/4a58f6fd7ede68b1541d6d577ba5ea0517386e4c/main/postgresql13/disable-broken-tests.patch
