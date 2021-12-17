@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: 1.22.2 -> 1.26.0
-Date: Fri, 17 Dec 2021 21:36:36 +0000
-Message-ID: <151043.merged.1639776996@nixpkgs.nixlore.dev>
-In-Reply-To: <151043@nixpkgs.nixlore.dev>
-References: <151043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morsel: init at 0.1.0
+Date: Fri, 17 Dec 2021 21:46:47 +0000
+Message-ID: <151015.rc771709936@nixpkgs.nixlore.dev>
+In-Reply-To: <151015.rc770933930@nixpkgs.nixlore.dev>
+References: <151015@nixpkgs.nixlore.dev> <151015.rc770933930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151043
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151015#discussion_r771709936
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as facfb5b12913d99307adceb9baab16d8b545b653.
+> diff --git a/pkgs/tools/text/morsel/default.nix b/pkgs/tools/text/morsel/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "morsel";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "SamLee514";
+> +    repo = "morsel";
+> +    rev = "237fef779999718c2f7d1d93f89f7cdc885e0092";
+
+Switched to tag.
