@@ -1,23 +1,29 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "j-steinbach" <j-steinbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] powerdns-admin: 0.2.3 -> 0.2.4
-Date: Fri, 17 Dec 2021 22:59:55 +0000
-Message-ID: <151116.rc771734589@nixpkgs.nixlore.dev>
-In-Reply-To: <151116.rc771733423@nixpkgs.nixlore.dev>
-References: <151116@nixpkgs.nixlore.dev> <151116.rc771733423@nixpkgs.nixlore.dev>
+Subject: Package request: nb
+Date: Fri, 17 Dec 2021 23:00:59 +0000
+Message-ID: <151138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151116#discussion_r771734589
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151138
+X-GitHub-Login: j-steinbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
-> @@ -125,6 +125,6 @@ in stdenv.mkDerivation rec {
->      description = "A PowerDNS web interface with advanced features";
->      homepage = "https://github.com/ngoduykhanh/PowerDNS-Admin";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ zhaofengli ];
-> +    maintainers = with maintainers; [ flakebi zhaofengli ];
+**Project description**
+_from the repo:_ CLI and local web plain text note‑taking, bookmarking, and archiving with linking, tagging, filtering, search, Git versioning & syncing, Pandoc conversion, + more
 
-Oops, thanks!
+_mine:_ This appears to be the most advanced cli-note-taking-utility available. It allows maintaining a personal wiki/zettelkasten from the cli, without needing an abstraction like Dendron, Obsidian, Roam, Org-Roam, TiddlyWiki, VimWiki, etc.
+
+
+Building: _nb_ is on NPM and can also be built from a make file
+
+**Metadata**
+
+* homepage URL: https://xwmx.github.io/nb/
+* source URL: [xwmx/nb](https://github.com/xwmx/nb)
+* license: AGPL-3.0 License 
+* platforms: no idea what you want to know, so I guess _linux_?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/151138
