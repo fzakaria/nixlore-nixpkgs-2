@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3Packages.nexia: 0.9.11 -> 0.9.12
-Date: Fri, 17 Dec 2021 14:21:14 +0000
-Message-ID: <151094.patch.624fd5a9d4ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.google-nest-sdm: 0.4.8 -> 0.4.9
+Date: Fri, 17 Dec 2021 14:21:15 +0000
+Message-ID: <151094.patch.e9b6f32a3aee@nixpkgs.nixlore.dev>
 In-Reply-To: <151094@nixpkgs.nixlore.dev>
 References: <151094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151094/commits/624fd5a9d4ef04d278bc031c2634d99884fdf1c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151094/commits/e9b6f32a3aee2ad9997ce23181004c42a1df79ee
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nexia/default.nix | 4 ++--
+ pkgs/development/python-modules/google-nest-sdm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nexia/default.nix b/pkgs/development/python-modules/nexia/default.nix
-index 22dbea2cd517..5bb8b15f6834 100644
---- a/pkgs/development/python-modules/nexia/default.nix
-+++ b/pkgs/development/python-modules/nexia/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/google-nest-sdm/default.nix b/pkgs/development/python-modules/google-nest-sdm/default.nix
+index a4520a6847d2..4a35812a19da 100644
+--- a/pkgs/development/python-modules/google-nest-sdm/default.nix
++++ b/pkgs/development/python-modules/google-nest-sdm/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "nexia";
--  version = "0.9.11";
-+  version = "0.9.12";
-   disabled = pythonOlder "3.5";
+   pname = "google-nest-sdm";
+-  version = "0.4.8";
++  version = "0.4.9";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "bdraco";
-     repo = pname;
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "allenporter";
+     repo = "python-google-nest-sdm";
      rev = version;
--    sha256 = "0ql08nfvh6rjhjdh78gzih7az95m0fc9wxc22yqmlc9grifnp9i5";
-+    sha256 = "sha256-YZHAWRTYquUm3Ymi/3mSQqxYZuoxsH5Q/LZOPDftEzU=";
+-    sha256 = "sha256-HHjCML/55jthqZ5WjNNsldr+8nul8bd8N9aNAoe/iBw=";
++    sha256 = "sha256-Y0p1Hu3hcJQzbHmwMaIC8l5W4GXuuX8LBLCOvQ1N0So=";
    };
  
    propagatedBuildInputs = [
