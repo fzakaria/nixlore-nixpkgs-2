@@ -1,32 +1,37 @@
-From: "tapayne88" <tapayne88@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] [Backport release-21.11] neovim: prepend `extraMakeWrapperArgs` in wrapper with a space (#148455)
-Date: Fri, 17 Dec 2021 17:01:58 +0000
-Message-ID: <151103.patch.7eab4b23da74@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] pythonPackages.awkward: 1.5.1 -> 1.7.0
+Date: Fri, 17 Dec 2021 17:01:59 +0000
+Message-ID: <151103.patch.159d5def72f8@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/7eab4b23da748d533734c09d4e44c9e6f3166360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/159d5def72f8a3c793d7c3dbbc45cd87fa2cba6c
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Maximilian Bosch <maximilian@mbosch.me>
+(cherry picked from commit cdf88255ce8258df744110c630fd15b7b8be99eb)
 ---
- pkgs/applications/editors/neovim/utils.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/awkward/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-index bf0d80d1f07d..e721457f2df0 100644
---- a/pkgs/applications/editors/neovim/utils.nix
-+++ b/pkgs/applications/editors/neovim/utils.nix
-@@ -177,7 +177,7 @@ let
-     assert withPython -> throw "Python2 support has been removed from neovim, please remove withPython and extraPythonPackages.";
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+index c60122ff1802..f1152da2d1d4 100644
+--- a/pkgs/development/python-modules/awkward/default.nix
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -11,11 +11,11 @@
  
-     wrapNeovimUnstable neovim (res // {
--      wrapperArgs = lib.escapeShellArgs res.wrapperArgs + extraMakeWrapperArgs;
-+      wrapperArgs = lib.escapeShellArgs res.wrapperArgs + " " + extraMakeWrapperArgs;
-       wrapRc = (configure != {});
-   });
- in
+ buildPythonPackage rec {
+   pname = "awkward";
+-  version = "1.5.1";
++  version = "1.7.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c0357c62223fefcfc7a7565389dbd4db900623bf10eccf2bc8e87586ec59b38d";
++    sha256 = "e4e642dfe496d2acb245c90e37dc18028e25d5e936421e7371ea6ba0fde6435a";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
