@@ -1,15 +1,15 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "TheSirC" <TheSirC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A single bad generation prevents systemd-boot-builder.py from building later generations
-Date: Fri, 10 Dec 2021 05:42:16 +0000
-Message-ID: <93694.c990634725@nixpkgs.nixlore.dev>
-In-Reply-To: <93694@nixpkgs.nixlore.dev>
-References: <93694@nixpkgs.nixlore.dev>
+Subject: Re: Package DaVinci Resolve
+Date: Fri, 17 Dec 2021 12:20:02 +0000
+Message-ID: <94032.c996680856@nixpkgs.nixlore.dev>
+In-Reply-To: <94032@nixpkgs.nixlore.dev>
+References: <94032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93694#issuecomment-990634725
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94032#issuecomment-996680856
+X-GitHub-Login: TheSirC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just had to help another person get around this issue. It's a really ugly newbie trap.
+I can confirm the findings of @garrett-hopper ! Exactly the same behavior. At least it is reproducible :wink:
