@@ -1,37 +1,31 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] pythonPackages.awkward: 1.5.1 -> 1.7.0
-Date: Fri, 17 Dec 2021 17:01:59 +0000
-Message-ID: <151103.patch.159d5def72f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] quake3e: fix libcurl.so.4 location
+Date: Fri, 17 Dec 2021 17:02:00 +0000
+Message-ID: <151103.patch.36fffe80cc17@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/159d5def72f8a3c793d7c3dbbc45cd87fa2cba6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/36fffe80cc170c59fe84b82a027637ee77f936fd
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cdf88255ce8258df744110c630fd15b7b8be99eb)
+(cherry picked from commit 863ef0dd47c0870c4772675aef18ca8f491880c6)
 ---
- pkgs/development/python-modules/awkward/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/quake3/quake3e/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-index c60122ff1802..f1152da2d1d4 100644
---- a/pkgs/development/python-modules/awkward/default.nix
-+++ b/pkgs/development/python-modules/awkward/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/games/quake3/quake3e/default.nix b/pkgs/games/quake3/quake3e/default.nix
+index 25c6b4ddec09..7a1da6f6398c 100644
+--- a/pkgs/games/quake3/quake3e/default.nix
++++ b/pkgs/games/quake3/quake3e/default.nix
+@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+     sed -i -e 's#Sys_LoadLibrary( "libXrandr.so.2" )#Sys_LoadLibrary( "${libXrandr}/lib/libXrandr.so.2" )#' code/unix/x11_randr.c
+     sed -i -e 's#Sys_LoadLibrary( "libXxf86vm.so.1" )#Sys_LoadLibrary( "${libXxf86vm}/lib/libXxf86vm.so.1" )#' code/unix/x11_randr.c
+     sed -i -e 's#Sys_LoadLibrary( "libXxf86dga.so.1" )#Sys_LoadLibrary( "${libXxf86dga}/lib/libXxf86dga.so.1" )#' code/unix/x11_dga.c
++    sed -i -e 's#"libcurl.so.4"#"${curl.out}/lib/libcurl.so.4"#' code/client/cl_curl.h
+   '';
  
- buildPythonPackage rec {
-   pname = "awkward";
--  version = "1.5.1";
-+  version = "1.7.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c0357c62223fefcfc7a7565389dbd4db900623bf10eccf2bc8e87586ec59b38d";
-+    sha256 = "e4e642dfe496d2acb245c90e37dc18028e25d5e936421e7371ea6ba0fde6435a";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+   installPhase = ''
