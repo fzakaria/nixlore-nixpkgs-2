@@ -1,64 +1,36 @@
-From: "Anund" <anundm@gmail.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] autorandr: install zsh completions
-Date: Fri, 17 Dec 2021 17:03:04 +0000
-Message-ID: <151103.patch.15b630b0e265@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Revert "nixos/borgbackup: specify systemd WorkingDirectory"
+Date: Fri, 17 Dec 2021 17:03:05 +0000
+Message-ID: <151103.patch.bc550e43c8eb@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/15b630b0e2654151db37270b1ead71221803253b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/bc550e43c8ebc78f81d071a09ea3e36686731613
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-autorandr includes functional zsh completions upstream they just lack
-a make target to install the relevant file. For some consistency use the
-direct file for both zsh and bash rather than just zsh. Note this
-changes the resulting bash completion filename from just 'autorandr' to
-'autorandr.bash'
+This reverts commit 62ab77a322514cfcd24d7cfd41c7e00c9a20f0b8.
 
-See https://github.com/phillipberndt/autorandr/issues/197
+This broke nixosTests.borgbackup:
+https://github.com/NixOS/nixpkgs/pull/143995#issuecomment-985136152
 
-(cherry picked from commit bdda2cca74af24138fce810216d1f4c91e6eb13e)
+(cherry picked from commit ac8a9c3f03e11faba46d75a3b52a63a74ea725cc)
 ---
- pkgs/tools/misc/autorandr/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ nixos/modules/services/backup/borgbackup.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
-index 793204014541..7b044fd0dd99 100644
---- a/pkgs/tools/misc/autorandr/default.nix
-+++ b/pkgs/tools/misc/autorandr/default.nix
-@@ -2,7 +2,8 @@
- , python3Packages
- , fetchFromGitHub
- , systemd
--, xrandr }:
-+, xrandr
-+, installShellFiles }:
- 
- stdenv.mkDerivation rec {
-   pname = "autorandr";
-@@ -10,6 +11,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ python3Packages.python ];
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   # no wrapper, as autorandr --batch does os.environ.clear()
-   buildPhase = ''
-     substituteInPlace autorandr.py \
-@@ -23,7 +26,12 @@ stdenv.mkDerivation rec {
-     runHook preInstall
-     make install TARGETS='autorandr' PREFIX=$out
- 
--    make install TARGETS='bash_completion' DESTDIR=$out/share/bash-completion/completions
-+    # zsh completions exist but currently have no make target, use
-+    # installShellCompletions for both
-+    # see https://github.com/phillipberndt/autorandr/issues/197
-+    installShellCompletion --cmd autorandr \
-+        --bash contrib/bash_completion/autorandr \
-+        --zsh contrib/zsh_completion/_autorandr
- 
-     make install TARGETS='autostart_config' PREFIX=$out DESTDIR=$out
- 
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+index b2147c1bbfc9..220c571b927e 100644
+--- a/nixos/modules/services/backup/borgbackup.nix
++++ b/nixos/modules/services/backup/borgbackup.nix
+@@ -152,7 +152,6 @@ let
+       serviceConfig = {
+         # The service's only task is to ensure that the specified path exists
+         Type = "oneshot";
+-        WorkingDirectory = cfg.path;
+       };
+       wantedBy = [ "multi-user.target" ];
+     };
