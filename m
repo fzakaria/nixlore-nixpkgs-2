@@ -1,40 +1,43 @@
-From: "sequencer" <sequencer@users.noreply.github.com>
+From: "Jiuyang Liu" <liu@jiuyang.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnupg23: fix on mac.
-Date: Fri, 17 Dec 2021 11:24:58 +0000
-Message-ID: <151078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix gnupg23 on mac.
+Date: Fri, 17 Dec 2021 11:24:59 +0000
+Message-ID: <151078.patch.6e7b02f94855@nixpkgs.nixlore.dev>
+In-Reply-To: <151078@nixpkgs.nixlore.dev>
+References: <151078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151078/commits/6e7b02f94855320714734552b67a447b81da435e
 X-GitHub-Login: sequencer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-tpm2-tss doesn't build on Darwin, while gnupg23 depends on which.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151078
-base-commit: 17388f356f78adedda45841abd9517a3e843d8c5
+ pkgs/tools/security/gnupg/23.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
+index d423c3fe848e..f818dc7f11b0 100644
+--- a/pkgs/tools/security/gnupg/23.nix
++++ b/pkgs/tools/security/gnupg/23.nix
+@@ -26,8 +26,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config texinfo ];
+   buildInputs = [
+     libgcrypt libassuan libksba libiconv npth gettext
+-    readline libusb1 gnutls adns openldap zlib bzip2 sqlite tpm2-tss
+-  ];
++    readline libusb1 gnutls adns openldap zlib bzip2 sqlite
++  ] ++ optional (!stdenv.isDarwin) tpm2-tss ;
+ 
+   patches = [
+     ./fix-libusb-include-path.patch
+@@ -52,8 +52,7 @@ stdenv.mkDerivation rec {
+     "--with-ksba-prefix=${libksba.dev}"
+     "--with-npth-prefix=${npth}"
+   ] ++ optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}"
+-  ++ optional (tpm2-tss != null) "--with-tss=intel";
+-
++  ++ optional ( (!stdenv.isDarwin) && (tpm2-tss != null) ) "--with-tss=intel";
+   postInstall = if enableMinimal
+   then ''
+     rm -r $out/{libexec,sbin,share}
