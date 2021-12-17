@@ -1,73 +1,20 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nVidia Updates
-Date: Fri, 17 Dec 2021 03:00:11 +0000
-Message-ID: <150978.c996396313@nixpkgs.nixlore.dev>
-In-Reply-To: <150978@nixpkgs.nixlore.dev>
-References: <150978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] pythonPackages.tokenizers: fix darwin build
+Date: Fri, 17 Dec 2021 03:41:37 +0000
+Message-ID: <151047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150978#issuecomment-996396313
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151047
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 150978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #147807.
 
-  4 packages marked as broken and skipped:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- linuxKernel.packages.hardkernel_4_14.nvidia_x11
-- linuxKernel.packages.hardkernel_4_14.nvidia_x11_legacy470
-- linuxPackages_hardkernel_latest.nvidia_x11
-- linuxPackages_hardkernel_latest.nvidia_x11_legacy470
-
-  44 packages failed to build:
-
-- bumblebee
-- geekbench
-- gl-gsync-demo
-- gwe
-- linuxKernel.packages.linux_4_14.nvidia_x11
-- linuxKernel.packages.linux_4_14.nvidia_x11_legacy470
-- linuxPackages_4_14_hardened.nvidia_x11 (linuxKernel.packages.linux_4_14_hardened.nvidia_x11)
-- linuxPackages_4_14_hardened.nvidia_x11_legacy470 (linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy470)
-- linuxKernel.packages.linux_4_19.nvidia_x11
-- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470
-- linuxPackages_4_19_hardened.nvidia_x11 (linuxKernel.packages.linux_4_19_hardened.nvidia_x11)
-- linuxPackages_4_19_hardened.nvidia_x11_legacy470 (linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470)
-- linuxKernel.packages.linux_4_4.nvidia_x11
-- linuxKernel.packages.linux_4_4.nvidia_x11_legacy470
-- linuxKernel.packages.linux_4_9.nvidia_x11_legacy470
-- linuxPackages.nvidia_x11 (linuxKernel.packages.linux_5_10.nvidia_x11)
-- linuxPackages.nvidia_x11_legacy470 (linuxKernel.packages.linux_5_10.nvidia_x11_legacy470)
-- linuxPackages_hardened.nvidia_x11 (linuxPackages_5_10_hardened.nvidia_x11)
-- linuxPackages_hardened.nvidia_x11_legacy470 (linuxPackages_5_10_hardened.nvidia_x11_legacy470)
-- linuxPackages_latest.nvidia_x11 (linuxKernel.packages.linux_5_15.nvidia_x11)
-- linuxPackages_latest.nvidia_x11_legacy470 (linuxKernel.packages.linux_5_15.nvidia_x11_legacy470)
-- linuxPackages_5_15_hardened.nvidia_x11 (linuxKernel.packages.linux_5_15_hardened.nvidia_x11)
-- linuxPackages_5_15_hardened.nvidia_x11_legacy470 (linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470)
-- linuxKernel.packages.linux_5_4.nvidia_x11
-- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470
-- linuxPackages_5_4_hardened.nvidia_x11 (linuxKernel.packages.linux_5_4_hardened.nvidia_x11)
-- linuxPackages_5_4_hardened.nvidia_x11_legacy470 (linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470)
-- linuxPackages_latest-libre.nvidia_x11 (linuxKernel.packages.linux_latest_libre.nvidia_x11)
-- linuxPackages_latest-libre.nvidia_x11_legacy470 (linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470)
-- linuxPackages-libre.nvidia_x11 (linuxKernel.packages.linux_libre.nvidia_x11)
-- linuxPackages-libre.nvidia_x11_legacy470 (linuxKernel.packages.linux_libre.nvidia_x11_legacy470)
-- linuxPackages_lqx.nvidia_x11 (linuxKernel.packages.linux_lqx.nvidia_x11)
-- linuxPackages_lqx.nvidia_x11_legacy470 (linuxKernel.packages.linux_lqx.nvidia_x11_legacy470)
-- linuxPackages_testing_bcachefs.nvidia_x11 (linuxKernel.packages.linux_testing_bcachefs.nvidia_x11)
-- linuxPackages_testing_bcachefs.nvidia_x11_legacy470 (linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470)
-- linuxPackages_xanmod.nvidia_x11 (linuxKernel.packages.linux_xanmod.nvidia_x11)
-- linuxPackages_xanmod.nvidia_x11_legacy470 (linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470)
-- linuxPackages_zen.nvidia_x11 (linuxKernel.packages.linux_zen.nvidia_x11)
-- linuxPackages_zen.nvidia_x11_legacy470 (linuxKernel.packages.linux_zen.nvidia_x11_legacy470)
-- mangohud
-- nvfancontrol
-- primus
-- psensor
-- xpraWithNvenc
-
-  1 package built:
-
-- linuxKernel.packages.linux_4_9.nvidia_x11
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151047
+base-commit: 71f906f1cf7b2d674d2e178076ccf1b86c5b95a2
