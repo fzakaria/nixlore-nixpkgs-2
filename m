@@ -1,15 +1,20 @@
-From: "robert-elles" <robert-elles@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulkan disabled in chromium: Couldn't open libvulkan.so.1
-Date: Fri, 17 Dec 2021 07:07:36 +0000
-Message-ID: <150398.c996487106@nixpkgs.nixlore.dev>
-In-Reply-To: <150398@nixpkgs.nixlore.dev>
-References: <150398@nixpkgs.nixlore.dev>
+Subject: Re: mousai: Missing icons
+Date: Fri, 17 Dec 2021 07:45:11 +0000
+Message-ID: <150516.c996505585@nixpkgs.nixlore.dev>
+In-Reply-To: <150516@nixpkgs.nixlore.dev>
+References: <150516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150398#issuecomment-996487106
-X-GitHub-Login: robert-elles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150516#issuecomment-996505585
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos great thanks for looking into it! will definitely try to test it over the weekend
+Oh thanks for the note, dark mode does indeed work with Gtk4 and libadwaita by creating the file `~/.config/gtk-4.0/settings.ini` with following content:
+```
+[Settings]
+gtk-application-prefer-dark-theme=true
+```
+Putting `gnome.adwaita-icon-theme` into `buildInputs` didn't solve the problem with the missing icons :,(
