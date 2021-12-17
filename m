@@ -1,46 +1,42 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firmwareLinuxNonfree: 20211027 -> 20211216
-Date: Fri, 17 Dec 2021 23:05:02 +0000
-Message-ID: <151139.patch.f1edf331dfef@nixpkgs.nixlore.dev>
-In-Reply-To: <151139@nixpkgs.nixlore.dev>
-References: <151139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: enable FSL_MC_UAPI_SUPPORT
+Date: Fri, 17 Dec 2021 23:07:31 +0000
+Message-ID: <151140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151139/commits/f1edf331dfef08d0e142fd7720af12f7fbaaee8e
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151140
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/firmware/firmware-linux-nonfree/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Enable use of the SFP+ ports on the HoneyComb LX2.
 
-diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-index c94ad67d2015..ebe9b733e3d0 100644
---- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-+++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "firmware-linux-nonfree";
--  version = "20211027";
-+  version = "20211216";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
-     rev = "refs/tags/${version}";
--    sha256 = "00vv617ngr8rfrm1rw98xxgc453zb8cb5p8ssz5s3khynpqqg08x";
-+    sha256 = "sha256-Q5TPtSbETDDRVKFfwQOp+GGsTGpTpGU5PQ5QkJCtWcM=";
-   };
- 
-   installFlags = [ "DESTDIR=$(out)" ];
-@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
- 
-   outputHashMode = "recursive";
-   outputHashAlgo = "sha256";
--  outputHash = "1bll1drjp2y8grcxwh1mynxa6qaj1n58mh51ialm7pbryrvsla1c";
-+  outputHash = "sha256-nyhxyDVO7tWkCD7fMjwiFNuMSh5e/z5w71CIZw3SJH8=";
- 
-   meta = with lib; {
-     description = "Binary firmware collection packaged by kernel.org";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @delroth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151140
+base-commit: 7cb82ec6149236f3655bd0fb269c41b55e4892fc
