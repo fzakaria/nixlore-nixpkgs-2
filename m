@@ -1,43 +1,15 @@
-From: "gardspirito" <guardspirit@protonmail.com>
+From: "tapayne88" <tapayne88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] nixos/mx-puppet-discord: provide registration file & fix typo in settings example
-Date: Fri, 17 Dec 2021 17:02:35 +0000
-Message-ID: <151103.patch.fb258cc84f24@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Merge pull request #148635 from NixOS/backport-145732-to-release-21.11
+Date: Fri, 17 Dec 2021 17:02:36 +0000
+Message-ID: <151103.patch.f60bdc3a3428@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/fb258cc84f24d48adb6dc3481dfd0a1fea9cb912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/f60bdc3a34280ab8a86c348cbbf29ea5a1296681
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3358146dff95aacfaf727555843a08cbfe91cdc)
----
- nixos/modules/services/misc/mx-puppet-discord.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/misc/mx-puppet-discord.nix b/nixos/modules/services/misc/mx-puppet-discord.nix
-index c34803f97223..fb7592458295 100644
---- a/nixos/modules/services/misc/mx-puppet-discord.nix
-+++ b/nixos/modules/services/misc/mx-puppet-discord.nix
-@@ -39,7 +39,7 @@ in {
- 
-           #defaults to sqlite but can be configured to use postgresql with
-           #connstring
--          database.filename = "${dataDir}/mx-puppet-discord/database.db";
-+          database.filename = "${dataDir}/database.db";
-           logging = {
-             console = "info";
-             lineDateFormat = "MMM-D HH:mm:ss.SSS";
-@@ -110,7 +110,9 @@ in {
-         UMask = 0027;
- 
-         ExecStart = ''
--          ${pkgs.mx-puppet-discord}/bin/mx-puppet-discord -c ${settingsFile}
-+          ${pkgs.mx-puppet-discord}/bin/mx-puppet-discord \
-+            -c ${settingsFile} \
-+            -f ${registrationFile}
-         '';
-       };
-     };
+[nixlore: commit f60bdc3a34280ab8a86c348cbbf29ea5a1296681 is a merge and has no patch of its own.]
