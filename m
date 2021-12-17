@@ -1,41 +1,35 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos/lib/eval-config.nix: Return all of evalModules return attrs
-Date: Fri, 17 Dec 2021 12:24:02 +0000
-Message-ID: <151082.patch.9fd9c617a9c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] flake.nix: lib.nixosSystem: Set system.build.vm* with lib.mkDefault
+Date: Fri, 17 Dec 2021 12:24:03 +0000
+Message-ID: <151082.patch.a0ad8dcd354c@nixpkgs.nixlore.dev>
 In-Reply-To: <151082@nixpkgs.nixlore.dev>
 References: <151082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151082/commits/9fd9c617a9c84293b67b2a43ca752b30565f2b88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151082/commits/a0ad8dcd354c67f084511e4ae78a27af83df95fd
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We were exposing everything pointwise anyway.
-If any new attrs are added, there's a good chance we'll want to
-expose them anyway.
+This will help anyone who imports the qemu module themselves, to
+avoid a collision.
 ---
- nixos/lib/eval-config.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ flake.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
-index 89fb93ba70ad..00e58e24e926 100644
---- a/nixos/lib/eval-config.nix
-+++ b/nixos/lib/eval-config.nix
-@@ -88,13 +88,8 @@ let
+diff --git a/flake.nix b/flake.nix
+index d1ec53f59315..3060ffdd649e 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -47,8 +47,8 @@
+                   system.nixos.revision = final.mkIf (self ? rev) self.rev;
  
-   nixosWithUserModules = noUserModules.extendModules { modules = allUserModules; };
- 
--in withWarnings {
--
--  # Merge the option definitions in all modules, forming the full
--  # system configuration.
--  inherit (nixosWithUserModules) config options _module type extendModules;
--
-+in
-+withWarnings nixosWithUserModules // {
-   inherit extraArgs;
--
-   inherit (nixosWithUserModules._module.args) pkgs;
- }
+                   system.build = {
+-                    vm = config.virtualisation.vmVariant.system.build.vm;
+-                    vmWithBootLoader = config.virtualisation.vmVariantWithBootLoader.system.build.vm;
++                    vm = lib.mkDefault config.virtualisation.vmVariant.system.build.vm;
++                    vmWithBootLoader = lib.mkDefault config.virtualisation.vmVariantWithBootLoader.system.build.vm;
+                   };
+                 })
+               ];
