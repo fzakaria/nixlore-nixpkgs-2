@@ -1,39 +1,41 @@
-From: "execat" <execat@users.noreply.github.com>
+From: "Anuj More" <anujmorex@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubyPackages.pry-nav: init at 1.0.0
-Date: Fri, 17 Dec 2021 18:21:24 +0000
-Message-ID: <151111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages.pry-nav: init at 1.0.0
+Date: Fri, 17 Dec 2021 18:21:25 +0000
+Message-ID: <151111.patch.b81a00681f07@nixpkgs.nixlore.dev>
+In-Reply-To: <151111@nixpkgs.nixlore.dev>
+References: <151111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151111/commits/b81a00681f071519e25f665bb0ae6aae068eef3d
 X-GitHub-Login: execat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds more features to `pry` gem for debugging
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`pry-nav` adds more features to `pry` gem for debugging
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151111
-base-commit: dd2d0191a046bc79f36d3682e8532e0e729608d1
+ pkgs/top-level/ruby-packages.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index 3a7c16c08714..105abf8f5174 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -2061,6 +2061,17 @@
+     };
+     version = "1.2.0";
+   };
++  pry-nav = {
++    dependencies = ["pry"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0m4km5qq3ibg7j88dsnxhn482cnw331bn14by83fcy549kw5fsv1";
++      type = "gem";
++    };
++    version = "1.0.0";
++  };
+   public_suffix = {
+     groups = ["default"];
+     platforms = [];
