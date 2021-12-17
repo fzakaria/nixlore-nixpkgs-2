@@ -1,21 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vlc: fix headphones mode; libspatialaudio: init at 0.3.0
-Date: Fri, 17 Dec 2021 15:31:31 +0000
-Message-ID: <150864.r835324690@nixpkgs.nixlore.dev>
-In-Reply-To: <150864@nixpkgs.nixlore.dev>
-References: <150864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/mutable-users: Check no uid is reused
+Date: Fri, 17 Dec 2021 15:39:03 +0000
+Message-ID: <151010.c996819313@nixpkgs.nixlore.dev>
+In-Reply-To: <151010@nixpkgs.nixlore.dev>
+References: <151010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150864#pullrequestreview-835324690
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151010#issuecomment-996819313
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-There are some trivial suggestions.
-
-I successfully built `vlc` but not sure how to test it. I only have these modes in `Audio -> Stereo Mode`.
-
-![Screenshot_20211217_232906](https://user-images.githubusercontent.com/14816024/146568237-1586d144-8275-4ab9-bf1c-70b20668933a.png)
+Should be done with force pushes for now :)
