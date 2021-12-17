@@ -1,15 +1,26 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetch-kde-qt.sh: get sha256 from server
-Date: Fri, 17 Dec 2021 10:20:37 +0000
-Message-ID: <148121.c996604111@nixpkgs.nixlore.dev>
-In-Reply-To: <148121@nixpkgs.nixlore.dev>
-References: <148121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Easier avahi/geoclue/libsecret disabling
+Date: Fri, 17 Dec 2021 10:25:02 +0000
+Message-ID: <148257.rc771279480@nixpkgs.nixlore.dev>
+In-Reply-To: <148257.patch.72957a2dc0c0@nixpkgs.nixlore.dev>
+References: <148257@nixpkgs.nixlore.dev> <148257.patch.72957a2dc0c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148121#issuecomment-996604111
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148257#discussion_r771279480
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-recursion is missing in my script. these packages are hidden in the subfolder [portingAids](https://download.kde.org/stable/frameworks/5.89/portingAids/)
+> diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+> @@ -104,7 +110,11 @@ mkYarnPackage rec {
+>      '';
+>    };
+>  
+> -  passthru.updateScript = ./update.sh;
+> +  passthru = {
+> +    updateScript = ./update.sh;
+> +    # keytar is optional while seshat isn't
+> +    inherit keytar;
+
+That does not explain why we need to passthru it and not the other.
