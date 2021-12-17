@@ -1,15 +1,27 @@
-From: "jsravn" <jsravn@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.pop-shell: init
-Date: Fri, 17 Dec 2021 13:51:58 +0000
-Message-ID: <147542.c996738473@nixpkgs.nixlore.dev>
-In-Reply-To: <147542@nixpkgs.nixlore.dev>
-References: <147542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dhcpcd: 8.1.4 -> 9.4.1, module updates, enable privsep
+Date: Fri, 17 Dec 2021 17:48:40 +0000
+Message-ID: <147516.rc771578912@nixpkgs.nixlore.dev>
+In-Reply-To: <147516.patch.971adf24eb81@nixpkgs.nixlore.dev>
+References: <147516@nixpkgs.nixlore.dev> <147516.patch.971adf24eb81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147542#issuecomment-996738473
-X-GitHub-Login: jsravn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147516#discussion_r771578912
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this! Testing it out, it all seems to work, however the default keybindings seem to be missing for a bunch of things (like super-m for maximize). Seems like scripts/configure.sh needs to be run as well, or something like it.
+> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+> @@ -207,13 +207,19 @@ in
+> [...]
+>            };
+>        };
+>  
+> +    users.users._dhcpcd = {
+> +      isSystemUser = true;
+> +      group = "_dhcpcd";
+> +    };
+> +    users.groups._dhcpcd = {};
+
+Why the leading underscore for the user and the group?
