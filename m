@@ -1,30 +1,23 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vlc: fix headphones mode; libspatialaudio: init at 0.3.0
-Date: Fri, 17 Dec 2021 14:58:19 +0000
-Message-ID: <150864.rc771458583@nixpkgs.nixlore.dev>
-In-Reply-To: <150864.patch.8c0b67f6c11f@nixpkgs.nixlore.dev>
-References: <150864@nixpkgs.nixlore.dev> <150864.patch.8c0b67f6c11f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.teleport: 7.3.0 -> 8.0.6
+Date: Fri, 17 Dec 2021 15:04:41 +0000
+Message-ID: <150964.c996791171@nixpkgs.nixlore.dev>
+In-Reply-To: <150964@nixpkgs.nixlore.dev>
+References: <150964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150864#discussion_r771458583
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150964#issuecomment-996791171
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libspatialaudio/default.nix b/pkgs/development/libraries/libspatialaudio/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib, stdenv, cmake, fetchFromGitHub, libmysofa, zlib }:
-> +
-> +let version = "0.3.0";
-> +in stdenv.mkDerivation {
-> +  pname = "libspatialaudio";
-> +  inherit version;
+Result of `nixpkgs-review pr 150964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-stdenv.mkDerivation rec {
-  pname = "libspatialaudio";
-  version = "0.3.0";
-```
+  1 package marked as broken and skipped:
 
-Keys of `rec` attrset can be referenced in other values, just like binds in `let`.
+- terraform-full
+
+  1 package built:
+
+- terraform-providers.teleport
