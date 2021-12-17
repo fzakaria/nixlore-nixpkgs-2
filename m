@@ -1,35 +1,64 @@
-From: "Enno Richter" <enno@nerdworks.de>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] writers.makePythonWriter: drop flake8 checks for Python 2 scripts
-Date: Fri, 17 Dec 2021 17:03:03 +0000
-Message-ID: <151103.patch.47862786b25b@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] autorandr: install zsh completions
+Date: Fri, 17 Dec 2021 17:03:04 +0000
+Message-ID: <151103.patch.15b630b0e265@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/47862786b25be878bde370afe8244b6996175e81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/15b630b0e2654151db37270b1ead71221803253b
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10c725dc6bc28859870fd7c54d0d6399fcaecd7c)
----
- pkgs/build-support/writers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+autorandr includes functional zsh completions upstream they just lack
+a make target to install the relevant file. For some consistency use the
+direct file for both zsh and bash rather than just zsh. Note this
+changes the resulting bash completion filename from just 'autorandr' to
+'autorandr.bash'
 
-diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-index 4b4d4bb203e0..3797df56afa5 100644
---- a/pkgs/build-support/writers/default.nix
-+++ b/pkgs/build-support/writers/default.nix
-@@ -240,9 +240,9 @@ rec {
-       then "${python}/bin/python"
-       else "${python.withPackages (ps: libraries)}/bin/python"
-     ;
--    check = writeDash "python2check.sh" ''
-+    check = optionalString python.isPy3k (writeDash "pythoncheck.sh" ''
-       exec ${pythonPackages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
--    '';
-+    '');
-   } name;
+See https://github.com/phillipberndt/autorandr/issues/197
+
+(cherry picked from commit bdda2cca74af24138fce810216d1f4c91e6eb13e)
+---
+ pkgs/tools/misc/autorandr/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
+index 793204014541..7b044fd0dd99 100644
+--- a/pkgs/tools/misc/autorandr/default.nix
++++ b/pkgs/tools/misc/autorandr/default.nix
+@@ -2,7 +2,8 @@
+ , python3Packages
+ , fetchFromGitHub
+ , systemd
+-, xrandr }:
++, xrandr
++, installShellFiles }:
  
-   # writePython2 takes a name an attributeset with libraries and some python2 sourcecode and
+ stdenv.mkDerivation rec {
+   pname = "autorandr";
+@@ -10,6 +11,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ python3Packages.python ];
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   # no wrapper, as autorandr --batch does os.environ.clear()
+   buildPhase = ''
+     substituteInPlace autorandr.py \
+@@ -23,7 +26,12 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+     make install TARGETS='autorandr' PREFIX=$out
+ 
+-    make install TARGETS='bash_completion' DESTDIR=$out/share/bash-completion/completions
++    # zsh completions exist but currently have no make target, use
++    # installShellCompletions for both
++    # see https://github.com/phillipberndt/autorandr/issues/197
++    installShellCompletion --cmd autorandr \
++        --bash contrib/bash_completion/autorandr \
++        --zsh contrib/zsh_completion/_autorandr
+ 
+     make install TARGETS='autostart_config' PREFIX=$out DESTDIR=$out
+ 
