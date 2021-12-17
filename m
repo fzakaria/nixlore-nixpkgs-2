@@ -1,39 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "tapayne88" <tapayne88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] gitea: 1.15.6 -> 1.15.7
-Date: Fri, 17 Dec 2021 17:02:51 +0000
-Message-ID: <151103.patch.295ccf87393b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_080/100]_Merge_pull_request_#148665_from_felixsinger/pkg?= =?utf-8?q?s/coreboot-toolchain/b=E2=80=A6?=
+Date: Fri, 17 Dec 2021 17:02:52 +0000
+Message-ID: <151103.patch.cdd6fd92ee23@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/295ccf87393b3b9c5fa9603a28669fc5ea38c650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/cdd6fd92ee2334fe49483bec7b9b64920ba1403a
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.15.7
-(cherry picked from commit da4ca766df3d7f45eb867edf437fd86d7b209519)
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index ab84a5143d28..68cf76153707 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -16,12 +16,12 @@ with lib;
- 
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.15.6";
-+  version = "1.15.7";
- 
-   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
-   src = fetchurl {
-     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
--    sha256 = "sha256-FMM/iQAxJcymv4jYBzaBXG0Uy8UxHh9gFWB5gzV9cn0=";
-+    sha256 = "sha256-Ckg8XKCPnyp4a0kXJrqju2jAJvD4tzjomaeJxlFwYzg=";
-   };
- 
-   unpackPhase = ''
+[nixlore: commit cdd6fd92ee2334fe49483bec7b9b64920ba1403a is a merge and has no patch of its own.]
