@@ -1,19 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TarunavBA" <TarunavBA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.664 -> 2.0.668
-Date: Fri, 17 Dec 2021 08:12:01 +0000
-Message-ID: <151060.c996519353@nixpkgs.nixlore.dev>
-In-Reply-To: <151060@nixpkgs.nixlore.dev>
-References: <151060@nixpkgs.nixlore.dev>
+Subject: Title not visible properly
+Date: Fri, 17 Dec 2021 08:41:16 +0000
+Message-ID: <151062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151060#issuecomment-996519353
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151062
+X-GitHub-Login: TarunavBA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151060` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+The NixOS Logo is not clearly visible in dark mode in GitHub
 
-  1 package built:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Go to appearance in GitHub 
+2. change it to dark mode
+3. see the bug
 
-- checkov
+### Expected behavior
+I expect the logo to be seen more clearly. 
+
+### Screenshots
+Not needed since it can be reproduced by anyone just follow the steps I have above. 
+
+### Additional context
+Add a sticker like effect to make it support dark mode too
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/151062
