@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdr-plus: unstable-2020-10-29 -> unstable-2021-12-10
-Date: Fri, 17 Dec 2021 08:34:07 +0000
-Message-ID: <150147.merged.1639730047@nixpkgs.nixlore.dev>
-In-Reply-To: <150147@nixpkgs.nixlore.dev>
-References: <150147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] coqPackages.serapi: init at 8.14.0+0.14.0 for Coq 8.14 & OCaml < 4.12
+Date: Fri, 17 Dec 2021 09:30:59 +0000
+Message-ID: <150468.merged.1639733459@nixpkgs.nixlore.dev>
+In-Reply-To: <150468@nixpkgs.nixlore.dev>
+References: <150468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150147
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150468
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 040d6eb51ac6357517558e343b7db8b9b5bf8d98.
+Merged into release-21.11 as 2809f818bd10240415f937f94e3e63214eb7620e.
