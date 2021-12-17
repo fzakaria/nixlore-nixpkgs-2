@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-21.11]_zfs:_2.1.1_=E2=86=92_2.1.2?=
-Date: Fri, 17 Dec 2021 12:27:09 +0000
-Message-ID: <151084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zfs: Update repository
+Date: Fri, 17 Dec 2021 12:27:10 +0000
+Message-ID: <151084.patch.bc946968eb48@nixpkgs.nixlore.dev>
+In-Reply-To: <151084@nixpkgs.nixlore.dev>
+References: <151084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151084/commits/bc946968eb48422fd68bb30a43db81b13366d095
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #150923.
+zfsonlinux/zfs redirects to openzfs/zfs.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 9339e8e093c76e8764e5baf3fad887d8140a9146)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151084
-base-commit: fa12c60d17c03b2d25e92d4c36c15314d45660c7
+ pkgs/os-specific/linux/zfs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 29e7f3e9b942..361c5fcb6207 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -46,7 +46,7 @@ let
+       name = "zfs-${configFile}-${version}${optionalString buildKernel "-${kernel.version}"}";
+ 
+       src = fetchFromGitHub {
+-        owner = "zfsonlinux";
++        owner = "openzfs";
+         repo = "zfs";
+         inherit rev sha256;
+       };
