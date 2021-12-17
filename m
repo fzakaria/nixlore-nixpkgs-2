@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] log4shell-detector: unstable-2021-12-15 -> unstable-2021-12-16
-Date: Fri, 17 Dec 2021 08:04:49 +0000
-Message-ID: <150992.closed.1639728289@nixpkgs.nixlore.dev>
+Date: Fri, 17 Dec 2021 08:05:32 +0000
+Message-ID: <150992.reopened.1639728332@nixpkgs.nixlore.dev>
 In-Reply-To: <150992@nixpkgs.nixlore.dev>
 References: <150992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
