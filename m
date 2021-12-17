@@ -1,21 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/65] staging-next: 21.05 2021-12-18
-Date: Fri, 17 Dec 2021 23:16:50 +0000
-Message-ID: <151141@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/65] Merge staging-next-21.05 into staging-21.05
+Date: Fri, 17 Dec 2021 23:16:51 +0000
+Message-ID: <151141.patch.6404e3b13c1a@nixpkgs.nixlore.dev>
+In-Reply-To: <151141@nixpkgs.nixlore.dev>
+References: <151141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151141/commits/6404e3b13c1a71a51865588a11c0eec9f0cda345
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/job/nixpkgs/staging-next-21.05/unstable#tabs-constituents
-
-Possibly the last staging-next run for NixOS 21.05.
-
-Previous run: #146260
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/151141
-base-commit: 2949ed36539dcc6cd08e95b25d42e19ffab3d027
+[nixlore: commit 6404e3b13c1a71a51865588a11c0eec9f0cda345 is a merge and has no patch of its own.]
