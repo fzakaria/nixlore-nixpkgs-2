@@ -1,36 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] python3Packages.aiohue: 3.0.5 -> 3.0.7
-Date: Fri, 17 Dec 2021 14:21:11 +0000
-Message-ID: <151094.patch.33016c88710b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] python3Packages.python-didl-lite: 1.3.1 -> 1.3.2
+Date: Fri, 17 Dec 2021 14:21:12 +0000
+Message-ID: <151094.patch.7bdfb7f84c7f@nixpkgs.nixlore.dev>
 In-Reply-To: <151094@nixpkgs.nixlore.dev>
 References: <151094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151094/commits/33016c88710b47658eafe249ac1930b5a114051b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151094/commits/7bdfb7f84c7f16b4aa8e542ec2d5abc62f9aa254
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiohue/default.nix | 4 ++--
+ pkgs/development/python-modules/python-didl-lite/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
-index b0f748e77d60..6b791b32e724 100644
---- a/pkgs/development/python-modules/aiohue/default.nix
-+++ b/pkgs/development/python-modules/aiohue/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/python-didl-lite/default.nix b/pkgs/development/python-modules/python-didl-lite/default.nix
+index a564968f4924..f58da984f8c9 100644
+--- a/pkgs/development/python-modules/python-didl-lite/default.nix
++++ b/pkgs/development/python-modules/python-didl-lite/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "aiohue";
--  version = "3.0.5";
-+  version = "3.0.7";
+   pname = "python-didl-lite";
+-  version = "1.3.1";
++  version = "1.3.2";
+   disabled = pythonOlder "3.5.3";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-qOtfr6rrV+E/vdY3AprJ5G7p+VzYDVk1aq9/F0O0mLE=";
-+    sha256 = "sha256-Q01giQZytOQ+Ko7kvL0OfdDPysfvtKhW7fYmHmAv5Go=";
+   src = fetchFromGitHub {
+     owner = "StevenLooman";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-qOhpS53isHP0IuM0E0oh2pm2naQjVU6MPHVUcI3vKo8=";
++    sha256 = "sha256-laKmWGDEzlBVJCUSKxekjPEXVlAz4MIzM7dNJfta/ek=";
    };
  
    propagatedBuildInputs = [
