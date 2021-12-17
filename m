@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nano: 5.9 -> 6.0
-Date: Fri, 17 Dec 2021 00:35:03 +0000
-Message-ID: <151039.patch.b6da8c4d4904@nixpkgs.nixlore.dev>
-In-Reply-To: <151039@nixpkgs.nixlore.dev>
-References: <151039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Added maintainers for Red Code Labs packages
+Date: Fri, 17 Dec 2021 00:38:50 +0000
+Message-ID: <151030.rc771015415@nixpkgs.nixlore.dev>
+In-Reply-To: <151030.patch.5bf0d091e11d@nixpkgs.nixlore.dev>
+References: <151030@nixpkgs.nixlore.dev> <151030.patch.5bf0d091e11d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151039/commits/b6da8c4d49046417f38e060cfb9a31effc896c28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151030#discussion_r771015415
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/nano/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -13414,4 +13414,22 @@
+>      github = "jpagex";
+>      githubId = 635768;
+>    };
+> +  unrooted = {
 
-diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
-index f7fb1b5bfc6a..ffef9c5988bc 100644
---- a/pkgs/applications/editors/nano/default.nix
-+++ b/pkgs/applications/editors/nano/default.nix
-@@ -16,11 +16,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "nano";
--  version = "5.9";
-+  version = "6.0";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
--    sha256 = "dX24zaS7KHNZnkd4OvRj47VHpiewyrsw6nv3H7TCSTc=";
-+    sha256 = "k6yMtotK0Q4KrrgKLdFcW7ietmWkhE960Bxn78sWnqI=";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ optional enableNls gettext;
+Yeah this list is not sorted currently, but I think most of the entries are alphabetically sorted, would you like to move your entries to the right place following the alphabetical order?
