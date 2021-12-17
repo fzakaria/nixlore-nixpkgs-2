@@ -1,83 +1,41 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextpnr: 2021.11.24 -> 2021.15.21; update trellis
-Date: Fri, 17 Dec 2021 07:20:35 +0000
-Message-ID: <151056.patch.ff0833cc9ac9@nixpkgs.nixlore.dev>
-In-Reply-To: <151056@nixpkgs.nixlore.dev>
-References: <151056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.trezor: use pytestCheckHook
+Date: Fri, 17 Dec 2021 07:50:08 +0000
+Message-ID: <151057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151056/commits/ff0833cc9ac9e2cc1faaaad9ea2ae3df37b2e276
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151057
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
----
- pkgs/development/compilers/nextpnr/default.nix     | 12 ++++++------
- pkgs/development/embedded/fpga/trellis/default.nix | 11 +++++++----
- 2 files changed, 13 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
-index ed64d9e6a66d..16f0a8348d1c 100644
---- a/pkgs/development/compilers/nextpnr/default.nix
-+++ b/pkgs/development/compilers/nextpnr/default.nix
-@@ -14,15 +14,15 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nextpnr";
--  version = "2021.11.24"; # tagged as 0.1, but we'll keep tracking HEAD
-+  version = "2021.15.21";
- 
-   srcs = [
-     (fetchFromGitHub {
--      owner  = "YosysHQ";
--      repo   = "nextpnr";
--      rev    = "fd2d4a8f999947ece42f791e19ddc4c2d8b823f2";
--      sha256 = "sha256-bGh3svJeVRJO0rTnSYoTndeQrTENx6j9t+GCGX4RX4k=";
--      name   = "nextpnr";
-+      owner = "YosysHQ";
-+      repo  = "nextpnr";
-+      rev   = "d04cfd5f0f6da184f5b8a03f0ce18fbd1d98eca3";
-+      hash  = "sha256-gm/+kwIZ/m10+KuCJoK45F56nKZD3tM0myHwbFKIKAs=";
-+      name  = "nextpnr";
-     })
-     (fetchFromGitHub {
-       owner  = "YosysHQ";
-diff --git a/pkgs/development/embedded/fpga/trellis/default.nix b/pkgs/development/embedded/fpga/trellis/default.nix
-index 2289b6fb6398..32a4bcdac073 100644
---- a/pkgs/development/embedded/fpga/trellis/default.nix
-+++ b/pkgs/development/embedded/fpga/trellis/default.nix
-@@ -1,25 +1,28 @@
- { lib, stdenv, fetchFromGitHub, python3, boost, cmake }:
- 
- let
--  rev = "03e0070f263fbe31c247de61d259544722786210";
-+  rev = "2f06397673bbca3da11928d538b8ab7d01c944c6";
-   # git describe --tags
--  realVersion = "1.0-532-g${builtins.substring 0 7 rev}";
-+  realVersion = "1.0-534-g${builtins.substring 0 7 rev}";
- in stdenv.mkDerivation rec {
-   pname = "trellis";
--  version = "2021-09-01";
-+  version = "2021-12-14";
- 
-   srcs = [
-     (fetchFromGitHub {
-        owner  = "YosysHQ";
-        repo   = "prjtrellis";
-        inherit rev;
--       sha256 = "joQMsjVj8d3M3IaqOkfVQ1I5qPDM8HHJiye+Ak8f3dg=";
-+       hash   = "sha256-m5CalAIbzY2bhOvpBbPBeLZeDp+itk1HlRsSmtiddaA=";
-        name   = "trellis";
-      })
- 
-     (fetchFromGitHub {
-       owner  = "YosysHQ";
-       repo   = "prjtrellis-db";
-+      # note: the upstream submodule points to revision 0ee729d20eaf,
-+      # but that's just the tip of the branch that was merged into master.
-+      # fdf4bf275a is the merge commit itself
-       rev    = "fdf4bf275a7402654bc643db537173e2fbc86103";
-       sha256 = "eDq2wU2pnfK9bOkEVZ07NQPv02Dc6iB+p5GTtVBiyQA=";
-       name   = "trellis-database";
+- use pytestCheckHook
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151057
+base-commit: a50973ddaed24e865a28dce6dbc6dd3277b6baa0
