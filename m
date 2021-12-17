@@ -1,162 +1,36 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] nixos/tests: fix nix-serve path
-Date: Fri, 17 Dec 2021 17:02:05 +0000
-Message-ID: <151103.patch.fdbcb5192b4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] agate: fix meta
+Date: Fri, 17 Dec 2021 17:02:06 +0000
+Message-ID: <151103.patch.f543cb732912@nixpkgs.nixlore.dev>
 In-Reply-To: <151103@nixpkgs.nixlore.dev>
 References: <151103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/fdbcb5192b4b8b1682f1470be1d0a84597f92012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151103/commits/f543cb732912c512a8df300c6ee67df2b8a2fe9a
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos/tests: rename nix-ssh-serve to nix-serve-ssh
+old link is dead
 
-nixos/tests/nix-serve-ssh: add --experimental-features
-
-nixos-serve: add nix-serve-ssh to passthru.tests
-(cherry picked from commit d87d5731d5bcd495d7a4087949b0fbec4841b972)
+(cherry picked from commit 161d757a3a4bf40a722816c814481353f4be18be)
 ---
- nixos/tests/all-tests.nix                     |  4 +-
- nixos/tests/nix-serve-ssh.nix                 | 45 +++++++++++++++++++
- nixos/tests/nix-ssh-serve.nix                 | 45 -------------------
- .../package-management/nix-serve/default.nix  |  5 ++-
- 4 files changed, 51 insertions(+), 48 deletions(-)
- create mode 100644 nixos/tests/nix-serve-ssh.nix
- delete mode 100644 nixos/tests/nix-ssh-serve.nix
+ pkgs/servers/gemini/agate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index ab107dfdcff7..9172a7996434 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -315,8 +315,8 @@ in
-   nginx-sso = handleTest ./nginx-sso.nix {};
-   nginx-variants = handleTest ./nginx-variants.nix {};
-   nitter = handleTest ./nitter.nix {};
--  nix-serve = handleTest ./nix-ssh-serve.nix {};
--  nix-ssh-serve = handleTest ./nix-ssh-serve.nix {};
-+  nix-serve = handleTest ./nix-serve.nix {};
-+  nix-serve-ssh = handleTest ./nix-serve-ssh.nix {};
-   nixops = handleTest ./nixops/default.nix {};
-   nixos-generate-config = handleTest ./nixos-generate-config.nix {};
-   node-red = handleTest ./node-red.nix {};
-diff --git a/nixos/tests/nix-serve-ssh.nix b/nixos/tests/nix-serve-ssh.nix
-new file mode 100644
-index 000000000000..03f83542c7c1
---- /dev/null
-+++ b/nixos/tests/nix-serve-ssh.nix
-@@ -0,0 +1,45 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }:
-+let inherit (import ./ssh-keys.nix pkgs)
-+      snakeOilPrivateKey snakeOilPublicKey;
-+    ssh-config = builtins.toFile "ssh.conf" ''
-+      UserKnownHostsFile=/dev/null
-+      StrictHostKeyChecking=no
-+    '';
-+in
-+   { name = "nix-ssh-serve";
-+     meta.maintainers = [ lib.maintainers.shlevy ];
-+     nodes =
-+       { server.nix.sshServe =
-+           { enable = true;
-+             keys = [ snakeOilPublicKey ];
-+             protocol = "ssh-ng";
-+           };
-+         server.nix.package = pkgs.nix;
-+         client.nix.package = pkgs.nix;
-+       };
-+     testScript = ''
-+       start_all()
-+
-+       client.succeed("mkdir -m 700 /root/.ssh")
-+       client.succeed(
-+           "cat ${ssh-config} > /root/.ssh/config"
-+       )
-+       client.succeed(
-+           "cat ${snakeOilPrivateKey} > /root/.ssh/id_ecdsa"
-+       )
-+       client.succeed("chmod 600 /root/.ssh/id_ecdsa")
-+
-+       client.succeed("nix-store --add /etc/machine-id > mach-id-path")
-+
-+       server.wait_for_unit("sshd")
-+
-+       client.fail("diff /root/other-store$(cat mach-id-path) /etc/machine-id")
-+       # Currently due to shared store this is a noop :(
-+       client.succeed("nix copy --to ssh-ng://nix-ssh@server $(cat mach-id-path)")
-+       client.succeed(
-+           "nix-store --realise $(cat mach-id-path) --store /root/other-store --substituters ssh-ng://nix-ssh@server"
-+       )
-+       client.succeed("diff /root/other-store$(cat mach-id-path) /etc/machine-id")
-+     '';
-+   }
-+)
-diff --git a/nixos/tests/nix-ssh-serve.nix b/nixos/tests/nix-ssh-serve.nix
-deleted file mode 100644
-index 03f83542c7c1..000000000000
---- a/nixos/tests/nix-ssh-serve.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--import ./make-test-python.nix ({ pkgs, lib, ... }:
--let inherit (import ./ssh-keys.nix pkgs)
--      snakeOilPrivateKey snakeOilPublicKey;
--    ssh-config = builtins.toFile "ssh.conf" ''
--      UserKnownHostsFile=/dev/null
--      StrictHostKeyChecking=no
--    '';
--in
--   { name = "nix-ssh-serve";
--     meta.maintainers = [ lib.maintainers.shlevy ];
--     nodes =
--       { server.nix.sshServe =
--           { enable = true;
--             keys = [ snakeOilPublicKey ];
--             protocol = "ssh-ng";
--           };
--         server.nix.package = pkgs.nix;
--         client.nix.package = pkgs.nix;
--       };
--     testScript = ''
--       start_all()
--
--       client.succeed("mkdir -m 700 /root/.ssh")
--       client.succeed(
--           "cat ${ssh-config} > /root/.ssh/config"
--       )
--       client.succeed(
--           "cat ${snakeOilPrivateKey} > /root/.ssh/id_ecdsa"
--       )
--       client.succeed("chmod 600 /root/.ssh/id_ecdsa")
--
--       client.succeed("nix-store --add /etc/machine-id > mach-id-path")
--
--       server.wait_for_unit("sshd")
--
--       client.fail("diff /root/other-store$(cat mach-id-path) /etc/machine-id")
--       # Currently due to shared store this is a noop :(
--       client.succeed("nix copy --to ssh-ng://nix-ssh@server $(cat mach-id-path)")
--       client.succeed(
--           "nix-store --realise $(cat mach-id-path) --store /root/other-store --substituters ssh-ng://nix-ssh@server"
--       )
--       client.succeed("diff /root/other-store$(cat mach-id-path) /etc/machine-id")
--     '';
--   }
--)
-diff --git a/pkgs/tools/package-management/nix-serve/default.nix b/pkgs/tools/package-management/nix-serve/default.nix
-index 93e240ad3463..d9faea9cea4d 100644
---- a/pkgs/tools/package-management/nix-serve/default.nix
-+++ b/pkgs/tools/package-management/nix-serve/default.nix
-@@ -37,7 +37,10 @@ stdenv.mkDerivation {
-                 --add-flags $out/libexec/nix-serve/nix-serve.psgi
+diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
+index faaef53f164e..2c45d7c75a4c 100644
+--- a/pkgs/servers/gemini/agate/default.nix
++++ b/pkgs/servers/gemini/agate/default.nix
+@@ -24,8 +24,8 @@ rustPlatform.buildRustPackage rec {
    '';
  
--  passthru.tests.nix-serve = nixosTests.nix-serve;
-+  passthru.tests = {
-+    nix-serve = nixosTests.nix-serve;
-+    nix-serve-ssh = nixosTests.nix-serve-ssh;
-+  };
- 
-   meta = {
-     homepage = "https://github.com/edolstra/nix-serve";
+   meta = with lib; {
+-    homepage = "https://proxy.vulpes.one/gemini/qwertqwefsday.eu/agate.gmi";
+-    changelog = "https://proxy.vulpes.one/gemini/qwertqwefsday.eu/agate.gmi";
++    homepage = "https://github.com/mbrubeck/agate";
++    changelog = "https://github.com/mbrubeck/agate/blob/master/CHANGELOG.md";
+     description = "Very simple server for the Gemini hypertext protocol";
+     longDescription = ''
+       Agate is a server for the Gemini network protocol, built with the Rust
