@@ -1,30 +1,20 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nVidia Updates
-Date: Fri, 17 Dec 2021 06:00:26 +0000
-Message-ID: <150978.c996459889@nixpkgs.nixlore.dev>
-In-Reply-To: <150978@nixpkgs.nixlore.dev>
-References: <150978@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-21.11]_ocamlPackages.mdx:_1.11.0_?= =?utf-8?q?=E2=86=92_1.11.1?=
+Date: Fri, 17 Dec 2021 06:03:40 +0000
+Message-ID: <151054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150978#issuecomment-996459889
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151054
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just seeing a lot of this:
-```
-       last 10 log lines:
-       > tar: ./nvidia-installer.1.gz: Cannot write: No space left on device
-       > ./nvidia-settings.desktop
-       > tar: ./nvidia-settings.desktop: Cannot write: No space left on device
-       > ./mkprecompiled
-       > tar: ./mkprecompiled: Cannot write: No space left on device
-       > ./libnvidia-encode.so.470.94
-       > tar: ./libnvidia-encode.so.470.94: Cannot write: No space left on device
-       > ./libGLESv2_nvidia.so.470.94
-       > tar: ./libGLESv2_nvidia.so.470.94: Cannot write: No space left on device
-       > tar: Exiting with failure status due to previous errors
-```
+Bot-based backport to `release-21.11`, triggered by a label in #150665.
 
-Looks like I was pretty high in ram usage due to the arc, and I usually run all my builds in a tmpfs so I think I ran out of space during this run. Sorry for false negative.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151054
+base-commit: 71f906f1cf7b2d674d2e178076ccf1b86c5b95a2
