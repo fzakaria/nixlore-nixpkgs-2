@@ -1,15 +1,26 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cypress: 8.3.1 -> 9.1.1
-Date: Thu, 16 Dec 2021 17:34:26 +0000
-Message-ID: <148826.merged.1639676066@nixpkgs.nixlore.dev>
-In-Reply-To: <148826@nixpkgs.nixlore.dev>
-References: <148826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-browser: set meta.broken = false
+Date: Fri, 17 Dec 2021 07:59:26 +0000
+Message-ID: <148970.rc771177848@nixpkgs.nixlore.dev>
+In-Reply-To: <148970.patch.3a5f41cedd0b@nixpkgs.nixlore.dev>
+References: <148970@nixpkgs.nixlore.dev> <148970.patch.3a5f41cedd0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148826
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148970#discussion_r771177848
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08adacb68fa477453fdd038803730a8e90b6d489.
+> diff --git a/pkgs/applications/networking/browsers/yandex-browser/default.nix b/pkgs/applications/networking/browsers/yandex-browser/default.nix
+> @@ -50,11 +50,11 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "yandex-browser";
+> -  version = "21.6.2.817-1";
+> +  version = "21.9.1.600-1";
+>  
+>    src = fetchurl {
+>      url = "http://repo.yandex.ru/yandex-browser/deb/pool/main/y/${pname}-beta/${pname}-beta_${version}_amd64.deb";
+
+Returns a 404. Shall we upload this to web.archive.org?
