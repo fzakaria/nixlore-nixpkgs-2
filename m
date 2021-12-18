@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tightvnc: mark as insecure (fixes #150704)
-Date: Sat, 18 Dec 2021 12:55:53 +0000
-Message-ID: <151124.c997198875@nixpkgs.nixlore.dev>
+Date: Sat, 18 Dec 2021 12:55:57 +0000
+Message-ID: <151124.c997198889@nixpkgs.nixlore.dev>
 In-Reply-To: <151124@nixpkgs.nixlore.dev>
 References: <151124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151124#issuecomment-997198875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151124#issuecomment-997198889
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
