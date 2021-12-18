@@ -1,31 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Added maintainers for Red Code Labs packages
-Date: Fri, 17 Dec 2021 23:48:38 +0000
-Message-ID: <151030.rc771746937@nixpkgs.nixlore.dev>
-In-Reply-To: <151030.patch.28fc85f229cf@nixpkgs.nixlore.dev>
-References: <151030@nixpkgs.nixlore.dev> <151030.patch.28fc85f229cf@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_postgresqlPackages.plv8:_2.3.15_=E2=86=92_3.0.0?=
+Date: Sat, 18 Dec 2021 00:47:18 +0000
+Message-ID: <150751.r835722721@nixpkgs.nixlore.dev>
+In-Reply-To: <150751@nixpkgs.nixlore.dev>
+References: <150751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151030#discussion_r771746937
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150751#pullrequestreview-835722721
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -247,6 +247,15 @@ with lib.maintainers; {
-> [...]
->  
-> +  redcodelabs = {
-> +    members = [
-> +      unrooted
-> +      wr0belj
-> +      wintrmvte
-> +    ];
-> +    scope = "Maintain Red Code Labs related packages and modules."
+Approved.
 
-```suggestion
-    scope = "Maintain Red Code Labs related packages and modules.";
-```
+`nixpkgs-review` happy, nixos x86_64.
 
-It will always be nice to check whether the CI is failing and try to figure out the reason :-)
+I don't really have a good way of testing this though.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
