@@ -1,20 +1,70 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] mednaffe: remove gtk2
-Date: Sat, 18 Dec 2021 10:20:11 +0000
-Message-ID: <151175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mednaffe: remove gtk2
+Date: Sat, 18 Dec 2021 10:20:12 +0000
+Message-ID: <151175.patch.1a4ec50e7dd1@nixpkgs.nixlore.dev>
+In-Reply-To: <151175@nixpkgs.nixlore.dev>
+References: <151175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151175/commits/1a4ec50e7dd136fe2affb46cfa4436d171129130
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #150974.
+Upstream has removed support for it.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit c061809b07fdddd5db20ff789adf95e62f6f947a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151175
-base-commit: 842f42399c711de0732e6d43459ce065bb1b37a5
+ pkgs/misc/emulators/mednaffe/default.nix | 12 +++---------
+ pkgs/top-level/all-packages.nix          |  4 +---
+ 2 files changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/misc/emulators/mednaffe/default.nix b/pkgs/misc/emulators/mednaffe/default.nix
+index e92836ae34d5..c8363b8d6041 100644
+--- a/pkgs/misc/emulators/mednaffe/default.nix
++++ b/pkgs/misc/emulators/mednaffe/default.nix
+@@ -4,8 +4,7 @@
+ , autoreconfHook
+ , pkg-config
+ , mednafen
+-, gtk2 ? null
+-, gtk3 ? null
++, gtk3
+ , wrapGAppsHook
+ }:
+ 
+@@ -21,16 +20,11 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config wrapGAppsHook ];
+-  buildInputs = [ gtk2 gtk3 mednafen ];
+-
+-  configureFlags = [ (lib.enableFeature (gtk3 != null) "gtk3") ];
+-
+-  dontWrapGApps = true;
++  buildInputs = [ gtk3 mednafen ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/mednaffe \
+-      --prefix PATH ':' "${mednafen}/bin" \
+-      "''${gappsWrapperArgs[@]}"
++      --prefix PATH ':' "${mednafen}/bin"
+    '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 254052c0838c..01f9bdcef9fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7548,9 +7548,7 @@ with pkgs;
+ 
+   mednafen-server = callPackage ../misc/emulators/mednafen/server.nix { };
+ 
+-  mednaffe = callPackage ../misc/emulators/mednaffe {
+-    gtk2 = null;
+-  };
++  mednaffe = callPackage ../misc/emulators/mednaffe { };
+ 
+   megacli = callPackage ../tools/misc/megacli { };
+ 
