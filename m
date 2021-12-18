@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: 0.4.6.8 -> 0.4.6.9
-Date: Sat, 18 Dec 2021 09:48:47 +0000
-Message-ID: <151160.merged.1639820927@nixpkgs.nixlore.dev>
-In-Reply-To: <151160@nixpkgs.nixlore.dev>
-References: <151160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.63.1 -> 1.63.2
+Date: Sat, 18 Dec 2021 09:49:44 +0000
+Message-ID: <151162.c997178111@nixpkgs.nixlore.dev>
+In-Reply-To: <151162@nixpkgs.nixlore.dev>
+References: <151162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151160
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151162#issuecomment-997178111
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c86b6a1dd2b2fd4a74dfdbe3a615311a791bc45.
+Cherry-picked and pushed to #149858.
