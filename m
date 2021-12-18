@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dataset: init at 1.5.2
-Date: Thu, 16 Dec 2021 11:44:36 +0000
-Message-ID: <125144.rc770465394@nixpkgs.nixlore.dev>
-In-Reply-To: <125144.patch.c125daf8a21f@nixpkgs.nixlore.dev>
-References: <125144@nixpkgs.nixlore.dev> <125144.patch.c125daf8a21f@nixpkgs.nixlore.dev>
+Subject: Re: Logic for configuring the WordPress service appears to be missing password-propagation to MySQL
+Date: Sat, 18 Dec 2021 15:32:40 +0000
+Message-ID: <125318.c997218591@nixpkgs.nixlore.dev>
+In-Reply-To: <125318@nixpkgs.nixlore.dev>
+References: <125318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125144#discussion_r770465394
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125318#issuecomment-997218591
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dataset/default.nix b/pkgs/development/python-modules/dataset/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    sqlalchemy alembic banal
-> +  ];
-> +
-> +  # checks attempt to import nonexistent module 'test.test' and fail
-> +  doCheck = false;
-
-Please add a pythonImportsCheck.
+Close? @maratbn
