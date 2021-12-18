@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbcat: small refactor, fix fbgrab dependencies
-Date: Sat, 18 Dec 2021 10:52:23 +0000
-Message-ID: <150536.c997184843@nixpkgs.nixlore.dev>
-In-Reply-To: <150536@nixpkgs.nixlore.dev>
-References: <150536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golden-cheetah: 3.6-DEV2107 -> 3.6-DEV2111
+Date: Sat, 18 Dec 2021 11:12:13 +0000
+Message-ID: <150473.merged.1639825933@nixpkgs.nixlore.dev>
+In-Reply-To: <150473@nixpkgs.nixlore.dev>
+References: <150473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150536#issuecomment-997184843
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150473
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #151176 for `release-21.11`.
+Merged into master as 49cc4cfc98348a59a1a97c33d5ea7313bb1ce5b9.
