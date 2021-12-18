@@ -1,23 +1,17 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librime: add support for plugins
-Date: Sat, 18 Dec 2021 18:38:08 +0000
-Message-ID: <151155.r835794049@nixpkgs.nixlore.dev>
-In-Reply-To: <151155@nixpkgs.nixlore.dev>
-References: <151155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vscode-with-extensions: allow extensions from user home
+Date: Sat, 18 Dec 2021 18:40:13 +0000
+Message-ID: <151219.c997266185@nixpkgs.nixlore.dev>
+In-Reply-To: <151219@nixpkgs.nixlore.dev>
+References: <151219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151155#pullrequestreview-835794049
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151219#issuecomment-997266185
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO it would be better to just let `librime` accepts a list of plugin for it to build together with, which should make things simpler
+> @roberth On nixos I can install and remove extensions with it. My biggest doubt would be MacOS, as I've heard that it does not have fuse. Could you ping some Mac users to chech if it works on them too?
 
-> which will cause mass rebuilding for referrers if new plugins are added
-
-Only `fcitx5-rime`/`ibus-rime` and `brise` depends on it so it is probably acceptable?
-
-However, nowadays I use chewing and basically don't use rime anymore, so it would be better to find some rime user to do the review.
-
-Also please feel free to remove me and add you folks as maintainer if you would like. Thanks!
+I think there's [macFUSE](https://osxfuse.github.io/) but I'd have to delegate to the awesome @NixOS/darwin-maintainers
