@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4j-sniffer: init at 0.4.0
-Date: Sat, 18 Dec 2021 09:59:54 +0000
-Message-ID: <151169.c997179234@nixpkgs.nixlore.dev>
-In-Reply-To: <151169@nixpkgs.nixlore.dev>
-References: <151169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.casbin: 1.15.1 -> 1.15.2
+Date: Sat, 18 Dec 2021 10:00:55 +0000
+Message-ID: <151163.r835761894@nixpkgs.nixlore.dev>
+In-Reply-To: <151163@nixpkgs.nixlore.dev>
+References: <151163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151169#issuecomment-997179234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151163#pullrequestreview-835761894
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- log4j-sniffer
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
