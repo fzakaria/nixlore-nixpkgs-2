@@ -1,21 +1,21 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "krav" <krav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: add passthru.fetch-deps
-Date: Sat, 18 Dec 2021 13:00:11 +0000
-Message-ID: <150587.c997199345@nixpkgs.nixlore.dev>
-In-Reply-To: <150587@nixpkgs.nixlore.dev>
-References: <150587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vlc: fix headphones mode; libspatialaudio: init at 0.3.0
+Date: Sat, 18 Dec 2021 13:05:42 +0000
+Message-ID: <150864.c997200032@nixpkgs.nixlore.dev>
+In-Reply-To: <150864@nixpkgs.nixlore.dev>
+References: <150864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150587#issuecomment-997199345
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150864#issuecomment-997200032
+X-GitHub-Login: krav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> There are some trivial suggestions.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+Thanks, I'll fix it.
 
----
+> I successfully built `vlc` but not sure how to test it. I only have these modes in `Audio -> Stereo Mode`.
 
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Seems that's what the menu looks like if you don't open material with surround sound. You should see all the available modes in Settings under `Audio -> Stereo audio output mode` after selecting showing `All` settings. [Here are some files to test with](https://www2.iis.fraunhofer.de/AAC/multichannel.html).
