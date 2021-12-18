@@ -1,27 +1,27 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/systemd-boot: Add `extraEntries` and `extraFiles` options
-Date: Sat, 18 Dec 2021 14:18:09 +0000
-Message-ID: <150408.rc771829931@nixpkgs.nixlore.dev>
-In-Reply-To: <150408.patch.96690c5b6620@nixpkgs.nixlore.dev>
-References: <150408@nixpkgs.nixlore.dev> <150408.patch.96690c5b6620@nixpkgs.nixlore.dev>
+Date: Sat, 18 Dec 2021 14:28:29 +0000
+Message-ID: <150408.rc771830915@nixpkgs.nixlore.dev>
+In-Reply-To: <150408.patch.13903fef2de2@nixpkgs.nixlore.dev>
+References: <150408@nixpkgs.nixlore.dev> <150408.patch.13903fef2de2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150408#discussion_r771829931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150408#discussion_r771830915
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/netbootxyz-efi/default.nix b/pkgs/tools/misc/netbootxyz-efi/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -125,6 +141,74 @@ in {
 > [...]
-> +, fetchurl
-> +}:
+> +        <literal>systemd-boot</literal> orders the menu entries by the config file names,
+> +        so if you want something to appear after all the NixOS entries,
+> +        it should start with <filename>o</filename> or onwards.
+> +      '';
+> +    };
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "netboot.xyz-efi";
-> +  version = "2.0.53";
-> +
-> +  src = fetchurl {
+> +    extraFiles = mkOption {
+> +      type = types.attrsOf types.path;
 
-this could probably be the entire derivation, doesn't look like there's a need for a mkDerivation wrapper around the fetch
+might be a good idea to add a safety net against path traversals in the keys of this set (eg disallow `/` prefix and `..` infix)
