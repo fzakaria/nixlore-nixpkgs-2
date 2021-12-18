@@ -1,32 +1,71 @@
-From: "Andrew Brooks" <andrew.brooks@flightaware.com>
+From: "Andrew Brooks" <andrewgrantbrooks@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dockerTools.buildImage: unpack base image layers in correct order
-Date: Sat, 18 Dec 2021 10:08:20 +0000
-Message-ID: <151172.patch.f75a48ba1b46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/docker-tools: add test for pre-runAsRoot layer unpack order
+Date: Sat, 18 Dec 2021 10:08:21 +0000
+Message-ID: <151172.patch.6488267d3192@nixpkgs.nixlore.dev>
 In-Reply-To: <151172@nixpkgs.nixlore.dev>
 References: <151172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151172/commits/f75a48ba1b465ef24720b74ffae2cd2000852d1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151172/commits/6488267d3192bb7b2806e141d973c6361fea51a4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 69ffb0004a2f447c6452c33483465e454504960a)
+(cherry picked from commit 57718902e34486288f63760faddda49ce2eecbdb)
 ---
- pkgs/build-support/docker/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/docker-tools.nix           |  6 ++++++
+ pkgs/build-support/docker/examples.nix | 23 +++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index dcfa5ec593d1..2d8a29366670 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -235,7 +235,7 @@ rec {
-           # Unpack all of the parent layers into the image.
-           lowerdir=""
-           extractionID=0
--          for layerTar in $(tac layer-list); do
-+          for layerTar in $(cat layer-list); do
-             echo "Unpacking layer $layerTar"
-             extractionID=$((extractionID + 1))
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index 7110187e8d76..ac1555a8847f 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -215,6 +215,12 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+                 f"docker run --rm  ${examples.layersOrder.imageName} cat /tmp/layer{index}"
+             )
  
++    with subtest("Ensure layers unpacked in correct order before runAsRoot runs"):
++        assert "abc" in docker.succeed(
++            "docker load --input='${examples.layersUnpackOrder}'",
++            "docker run --rm ${examples.layersUnpackOrder.imageName} cat /layer-order"
++        )
++
+     with subtest("Ensure environment variables are correctly inherited"):
+         docker.succeed(
+             "docker load --input='${examples.environmentVariables}'"
+diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
+index 141c2ba0ea45..01e0ee5225c2 100644
+--- a/pkgs/build-support/docker/examples.nix
++++ b/pkgs/build-support/docker/examples.nix
+@@ -402,6 +402,29 @@ rec {
+     created = "now";
+   };
+ 
++  # 23. Ensure that layers are unpacked in the correct order before the
++  # runAsRoot script is executed.
++  layersUnpackOrder =
++  let
++    layerOnTopOf = parent: layerName:
++      pkgs.dockerTools.buildImage {
++        name = "layers-unpack-order-${layerName}";
++        tag = "latest";
++        fromImage = parent;
++        contents = [ pkgs.coreutils ];
++        runAsRoot = ''
++          #!${pkgs.runtimeShell}
++          echo -n "${layerName}" >> /layer-order
++        '';
++      };
++    # When executing the runAsRoot script when building layer C, if layer B is
++    # not unpacked on top of layer A, the contents of /layer-order will not be
++    # "ABC".
++    layerA = layerOnTopOf null   "a";
++    layerB = layerOnTopOf layerA "b";
++    layerC = layerOnTopOf layerB "c";
++  in layerC;
++
+   # buildImage without explicit tag
+   bashNoTag = pkgs.dockerTools.buildImage {
+     name = "bash-no-tag";
