@@ -1,15 +1,20 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Idris2: compiled executables are broken on Mac
-Date: Sat, 18 Dec 2021 20:10:48 +0000
-Message-ID: <151223.c997278652@nixpkgs.nixlore.dev>
-In-Reply-To: <151223@nixpkgs.nixlore.dev>
-References: <151223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] psi-plus: add WebP support
+Date: Sat, 18 Dec 2021 20:29:15 +0000
+Message-ID: <151231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151223#issuecomment-997278652
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151231
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should have been fixed with #150521 - can you check if this is the case?
+Bot-based backport to `release-21.11`, triggered by a label in #150435.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151231
+base-commit: 75f3534c98a00f40f7647fa70db243f008c45ef4
