@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/stage1: run fsck on battery too
-Date: Sat, 18 Dec 2021 04:08:33 +0000
-Message-ID: <151156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/stage1: run fsck on battery too
+Date: Sat, 18 Dec 2021 04:08:34 +0000
+Message-ID: <151156.patch.c44f95a85539@nixpkgs.nixlore.dev>
+In-Reply-To: <151156@nixpkgs.nixlore.dev>
+References: <151156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151156/commits/c44f95a85539e4371620e6a4bcdef7bdc0a33849
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,32 +18,41 @@ https://alioth-lists.debian.net/pipermail/pkg-sysvinit-devel/2009-May/003196.htm
 https://www.nico.schottelius.org/blog/debian-ubuntu-fsck-skip-on-battery-bug/
 https://github.com/OpenRC/openrc/commit/d29daf395299fc97b8e13676bc282800a8bddae8
 https://bugs.launchpad.net/ubuntu/+source/laptop-mode/+bug/11194
-
-###### Motivation for this change
-The code was added in 2008! 477ea7015c8e50dc07fcb20af67c22152cf94470
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151156
-base-commit: eeef6e1341273588ba724819be35e937b7c66165
+ nixos/modules/system/boot/stage-1-init.sh | 16 ----------------
+ 1 file changed, 16 deletions(-)
+
+diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+index e8e32bab6e3c..98409ed6ae52 100644
+--- a/nixos/modules/system/boot/stage-1-init.sh
++++ b/nixos/modules/system/boot/stage-1-init.sh
+@@ -263,15 +263,6 @@ if test -n "$debug1devices"; then fail; fi
+ @postDeviceCommands@
+ 
+ 
+-# Return true if the machine is on AC power, or if we can't determine
+-# whether it's on AC power.
+-onACPower() {
+-    ! test -d "/proc/acpi/battery" ||
+-    ! ls /proc/acpi/battery/BAT[0-9]* > /dev/null 2>&1 ||
+-    ! cat /proc/acpi/battery/BAT*/state | grep "^charging state" | grep -q "discharg"
+-}
+-
+-
+ # Check the specified file system, if appropriate.
+ checkFS() {
+     local device="$1"
+@@ -316,13 +307,6 @@ checkFS() {
+         return 0
+     fi
+ 
+-    # Don't run `fsck' if the machine is on battery power.  !!! Is
+-    # this a good idea?
+-    if ! onACPower; then
+-        echo "on battery power, so no \`fsck' will be performed on \`$device'"
+-        return 0
+-    fi
+-
+     echo "checking $device..."
+ 
+     fsckFlags=
