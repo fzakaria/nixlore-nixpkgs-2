@@ -1,21 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.teleport: 7.3.0 -> 8.0.6
-Date: Sat, 18 Dec 2021 12:47:52 +0000
-Message-ID: <150964.c997197902@nixpkgs.nixlore.dev>
-In-Reply-To: <150964@nixpkgs.nixlore.dev>
-References: <150964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: add passthru.fetch-deps
+Date: Sat, 18 Dec 2021 13:00:11 +0000
+Message-ID: <150587.c997199345@nixpkgs.nixlore.dev>
+In-Reply-To: <150587@nixpkgs.nixlore.dev>
+References: <150587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150964#issuecomment-997197902
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150587#issuecomment-997199345
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't looked deeply at this but it looks like it's simply failing at
+**Reminder: Please review!**
 
-```
-mkdir /var/empty/.tsh: permission denied
-```
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
 
-My normal fix for this would be setting `$HOME` to something writable, but it looks like we already do that. It's possible it's digging our users "real" home out of `/etc/passwd` as the openssh test suite does, which required a bit of `libredirect` trickery...
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
