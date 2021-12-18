@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitebophir: 1.14.6 -> 1.16.0
-Date: Sat, 18 Dec 2021 12:52:02 +0000
-Message-ID: <151114.merged.1639831922@nixpkgs.nixlore.dev>
-In-Reply-To: <151114@nixpkgs.nixlore.dev>
-References: <151114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.11] unifi5: Follow new mitigation guidelines
+Date: Sat, 18 Dec 2021 12:53:31 +0000
+Message-ID: <151179.c997198622@nixpkgs.nixlore.dev>
+In-Reply-To: <151179@nixpkgs.nixlore.dev>
+References: <151179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151114
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151179#issuecomment-997198622
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6be35040f4757bd329305accf6d90a15bfab1dd.
+LGTM apart from the single-line change that's needed to make the test work
