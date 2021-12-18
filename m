@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/acme: Features and bug fixes
-Date: Sat, 18 Dec 2021 15:24:08 +0000
-Message-ID: <147784.rc771835947@nixpkgs.nixlore.dev>
-In-Reply-To: <147784.patch.65f1b8c6ae2f@nixpkgs.nixlore.dev>
-References: <147784@nixpkgs.nixlore.dev> <147784.patch.65f1b8c6ae2f@nixpkgs.nixlore.dev>
+Date: Sat, 18 Dec 2021 16:25:06 +0000
+Message-ID: <147784.rc771841528@nixpkgs.nixlore.dev>
+In-Reply-To: <147784.rc771835947@nixpkgs.nixlore.dev>
+References: <147784@nixpkgs.nixlore.dev> <147784.rc771835947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147784#discussion_r771835947
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147784#discussion_r771841528
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
 > +        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
 
-I don't believe lego requests that capability, so we likely need both statements here.
+The test passes when I made this change, so no I don't think it needs it.
