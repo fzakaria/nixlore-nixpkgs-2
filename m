@@ -1,18 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-21.11] vscode, vscodium: 1.62.3 -> 1.63.2
-Date: Sat, 18 Dec 2021 09:48:53 +0000
-Message-ID: <149858.c997178025@nixpkgs.nixlore.dev>
-In-Reply-To: <149858@nixpkgs.nixlore.dev>
-References: <149858@nixpkgs.nixlore.dev>
+Subject: Re: Nixops package fails to install on 21.11
+Date: Sat, 18 Dec 2021 11:38:58 +0000
+Message-ID: <149836.c997190129@nixpkgs.nixlore.dev>
+In-Reply-To: <149836@nixpkgs.nixlore.dev>
+References: <149836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149858#issuecomment-997178025
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149836#issuecomment-997190129
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test vscodium.xorg
-@ofborg test vscodium.wayland
+There are more packages with this problem, e.g. `nix-shell -p pythonPackages.pyside`
 
-Any objections to merging this? I think I will test and merge this in 24 hours.
+I am on nixpkgs-unstable.
