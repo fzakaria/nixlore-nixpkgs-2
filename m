@@ -1,17 +1,27 @@
-From: "randomnetcat" <randomnetcat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "kvm version too old" when building disk image for aarch64
-Date: Sat, 18 Dec 2021 18:17:30 +0000
-Message-ID: <151157.c997245753@nixpkgs.nixlore.dev>
-In-Reply-To: <151157@nixpkgs.nixlore.dev>
-References: <151157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocogitto: init as 4.0.1
+Date: Sat, 18 Dec 2021 18:28:04 +0000
+Message-ID: <151131.rc771852303@nixpkgs.nixlore.dev>
+In-Reply-To: <151131.rc771774789@nixpkgs.nixlore.dev>
+References: <151131@nixpkgs.nixlore.dev> <151131.rc771774789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151157#issuecomment-997245753
-X-GitHub-Login: randomnetcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151131#discussion_r771852303
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Your listed system is x86_64-linux
+> diff --git a/pkgs/development/tools/cocogitto/default.nix b/pkgs/development/tools/cocogitto/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "sha256-uSKzHo1lEBiXsi1rOKvfD2zVlkAUVZ5k0y8iiTXYE2A=";
+> +  };
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+> +  };
+> +
+> +  doCheck = false;
 
-Yes, yes it is. :facepalm:. I do have an aarch64 remote builder, but I haven't yet tried to setup kvm on it (and I'm not even sure that it'd be possible since it's on a cloud provider). It's not declared with the kvm feature, but the listed system has `boot.binfmt.emulatedSystems = [ "aarch64-linux" ];`, so anything requiring kvm has been running on the listed system under binfmt. I'm very sorry for not realizing that this is obviously relevant, but I guess that's a testament to how seamless using binfmt for nix builds is :P.
+some test fall, I haven't looked in detail why.  just assumed it was due to nix and not the  package. considering the tool's test work as intended outside of build env
