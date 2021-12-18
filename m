@@ -1,15 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ackee: init at 3.3.0
-Date: Fri, 17 Dec 2021 22:38:17 +0000
-Message-ID: <149958.c997071725@nixpkgs.nixlore.dev>
-In-Reply-To: <149958@nixpkgs.nixlore.dev>
-References: <149958@nixpkgs.nixlore.dev>
+Subject: Re: minecraft, minecraft-server, papermc: remote code execution exploit (CVE-2021-44228)
+Date: Sat, 18 Dec 2021 00:18:21 +0000
+Message-ID: <149982.closed.1639786701@nixpkgs.nixlore.dev>
+In-Reply-To: <149982@nixpkgs.nixlore.dev>
+References: <149982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149958#issuecomment-997071725
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149982
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to fix merge conflicts in the release notes.
+Closed.
