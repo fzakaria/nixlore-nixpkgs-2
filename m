@@ -1,22 +1,40 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_mysql_cant_create_custom_datadir_except_default_value_?= =?utf-8?q?=EF=BC=9F?=
-Date: Sat, 18 Dec 2021 00:58:55 +0000
-Message-ID: <151093.c997112824@nixpkgs.nixlore.dev>
-In-Reply-To: <151093@nixpkgs.nixlore.dev>
-References: <151093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter: add many new grammars
+Date: Sat, 18 Dec 2021 01:01:29 +0000
+Message-ID: <151146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151093#issuecomment-997112824
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151146
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What happens if you run the following command in a terminal as `root` and then start the service?
-```sh
-mkdir -p /ah/prehonor/Programmers/mysql/data_2
-```
+###### Motivation for this change
+Added a lot of new grammars to tree-sitter, many are from the list over at https://github.com/nvim-treesitter/nvim-treesitter.
 
-Can you provide some additional context about your custom `dataDir` please? Is it on a mounted drive? Special file system? What permissions does the existing folder structure have?
+###### Things done
 
-I also noticed that you didn't set `services.mysql.user`, which is a problem if you set `user = root` in your `services.mysql.configFile` because `systemd` will run the service as an unprivileged user `mysql`, but the database will try to escalate privileges to `root`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151146
+base-commit: 4e8bde031334a6c63733b62bab9c0466177ec051
