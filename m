@@ -1,15 +1,15 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: fix sharedLibrary value usage
-Date: Sat, 18 Dec 2021 14:40:18 +0000
-Message-ID: <151185.c997211647@nixpkgs.nixlore.dev>
-In-Reply-To: <151185@nixpkgs.nixlore.dev>
-References: <151185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/65] staging-next: 21.05 2021-12-18
+Date: Sat, 18 Dec 2021 14:41:06 +0000
+Message-ID: <151141.c997211733@nixpkgs.nixlore.dev>
+In-Reply-To: <151141@nixpkgs.nixlore.dev>
+References: <151141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151185#issuecomment-997211647
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151141#issuecomment-997211733
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.org/manual/nixpkgs/stable/#sec-tools-of-stdenv, so it's fine yeah.
+Staging next runs are rarely reviewed separately after they've been reviewed before having been merged staging.
