@@ -1,23 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghcHEAD: refine enableDwarf platform condition for darwin
-Date: Sat, 18 Dec 2021 22:28:32 +0000
-Message-ID: <150177.rc771871980@nixpkgs.nixlore.dev>
-In-Reply-To: <150177.rc767717659@nixpkgs.nixlore.dev>
-References: <150177@nixpkgs.nixlore.dev> <150177.rc767717659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armTrustedFirmwareTools: 2.5 -> 2.6
+Date: Sat, 18 Dec 2021 23:31:02 +0000
+Message-ID: <150327.r835809447@nixpkgs.nixlore.dev>
+In-Reply-To: <150327@nixpkgs.nixlore.dev>
+References: <150327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150177#discussion_r771871980
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150327#pullrequestreview-835809447
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-> @@ -14,6 +14,7 @@
->    # Libdw.c only supports x86_64, i686 and s390x
->  , enableDwarf ? stdenv.targetPlatform.isx86 &&
->                  !stdenv.targetPlatform.isDarwin &&
-> +                !stdenv.hostPlatform.isDarwin &&
->                  !stdenv.targetPlatform.isWindows
+Approved.
 
-Thanks, makes sense. Applied :)
+U-Boot boots on my Rock64. My RockPro64 doesn't boot, but that seems to be related to U-Boot 2021.10 rather than this PR.
+
+Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
