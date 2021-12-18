@@ -1,15 +1,17 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_goverlay:_0.7_=E2=86=92_0.7.1?=
-Date: Sat, 18 Dec 2021 09:58:06 +0000
-Message-ID: <150920.merged.1639821486@nixpkgs.nixlore.dev>
-In-Reply-To: <150920@nixpkgs.nixlore.dev>
-References: <150920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium: 0.48.7 -> 0.48.8
+Date: Sat, 18 Dec 2021 10:03:45 +0000
+Message-ID: <150827.c997179683@nixpkgs.nixlore.dev>
+In-Reply-To: <150827@nixpkgs.nixlore.dev>
+References: <150827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150827#issuecomment-997179683
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d0baf47eb6aaf57f3f0b11e70d60d117efaa975.
+@ofborg build trilium-desktop
+@ofborg build trilium-server
+@ofborg test trilium-server
