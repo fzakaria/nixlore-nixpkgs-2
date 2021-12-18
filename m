@@ -1,15 +1,19 @@
-From: "zoof" <zoof@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tor Browser crashing on startup
-Date: Fri, 17 Dec 2021 20:11:19 +0000
-Message-ID: <148745.closed.1639771879@nixpkgs.nixlore.dev>
-In-Reply-To: <148745@nixpkgs.nixlore.dev>
-References: <148745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bullet: 3.17 -> 3.21
+Date: Sat, 18 Dec 2021 16:22:06 +0000
+Message-ID: <148901.r835785635@nixpkgs.nixlore.dev>
+In-Reply-To: <148901@nixpkgs.nixlore.dev>
+References: <148901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148745
-X-GitHub-Login: zoof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148901#pullrequestreview-835785635
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Looks legit to me
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
