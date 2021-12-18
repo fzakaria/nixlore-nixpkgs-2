@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.casbin: 1.15.1 -> 1.15.2
-Date: Sat, 18 Dec 2021 08:50:42 +0000
-Message-ID: <151163.patch.86c501ac10b9@nixpkgs.nixlore.dev>
-In-Reply-To: <151163@nixpkgs.nixlore.dev>
-References: <151163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-21.11] pipewire: make valgrind an optional dependency
+Date: Sat, 18 Dec 2021 08:57:12 +0000
+Message-ID: <151164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151163/commits/86c501ac10b999435c5216bd21ef259b98be0e96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151164
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/casbin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-21.11`, triggered by a label in #147997.
 
-diff --git a/pkgs/development/python-modules/casbin/default.nix b/pkgs/development/python-modules/casbin/default.nix
-index 53bebb6affa2..815bc8ae36cb 100644
---- a/pkgs/development/python-modules/casbin/default.nix
-+++ b/pkgs/development/python-modules/casbin/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "casbin";
--  version = "1.15.1";
-+  version = "1.15.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "pycasbin";
-     rev = "v${version}";
--    sha256 = "1majsbpldsch3wgg7pdm87vk9dhqll9nk2pjjvqp8rvg93x2kkww";
-+    sha256 = "0mrk6b16f4ds666qa4884kjjbmb55kpfvvqsznfmyg9iii6dir50";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151164
+base-commit: ba906044ba5481bc5ff881b232b339c6173511d0
