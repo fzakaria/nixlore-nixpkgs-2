@@ -1,15 +1,22 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfsam-basic: 4.2.7 -> 4.2.8
-Date: Sat, 18 Dec 2021 14:37:46 +0000
-Message-ID: <149486.merged.1639838266@nixpkgs.nixlore.dev>
-In-Reply-To: <149486@nixpkgs.nixlore.dev>
-References: <149486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htmldoc: 1.9.12 -> 1.9.13
+Date: Sat, 18 Dec 2021 14:44:01 +0000
+Message-ID: <149228.r835779054@nixpkgs.nixlore.dev>
+In-Reply-To: <149228@nixpkgs.nixlore.dev>
+References: <149228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149228#pullrequestreview-835779054
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9980e58b351f2f5739126d51122ee5c88e2745d6.
+Approved.
+
+Tested `htmldoc --webpage -f output.pdf random-site.html`, works for me on x86_64-linux
+
+Already failed to build on x86_64-darwin:
+https://hydra.nixos.org/job/nixpkgs/trunk/htmldoc.x86_64-darwin
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
