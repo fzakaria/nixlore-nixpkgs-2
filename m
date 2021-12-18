@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireguard: add reload support
-Date: Sat, 18 Dec 2021 18:08:33 +0000
-Message-ID: <151192.c997240486@nixpkgs.nixlore.dev>
-In-Reply-To: <151192@nixpkgs.nixlore.dev>
-References: <151192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] firefox-unwrapped: 95.0 -> 95.0.1
+Date: Sat, 18 Dec 2021 18:08:56 +0000
+Message-ID: <151070.r835792350@nixpkgs.nixlore.dev>
+In-Reply-To: <151070@nixpkgs.nixlore.dev>
+References: <151070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151192#issuecomment-997240486
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151070#pullrequestreview-835792350
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't mean anything related to `wireguard` at all. I meant that `reloadIfChanged` prevents software from restarting which can be problematic when you do a NixOS upgrade that includes security patches for `wireguard` (or any of its dependencies) and then forget to manually restart the service.
+Approved.
+
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
