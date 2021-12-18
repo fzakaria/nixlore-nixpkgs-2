@@ -1,27 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/*: split docs build
-Date: Sat, 18 Dec 2021 16:55:03 +0000
-Message-ID: <149532.rc771844038@nixpkgs.nixlore.dev>
-In-Reply-To: <149532.patch.50954ad1c584@nixpkgs.nixlore.dev>
-References: <149532@nixpkgs.nixlore.dev> <149532.patch.50954ad1c584@nixpkgs.nixlore.dev>
+Date: Sat, 18 Dec 2021 16:56:41 +0000
+Message-ID: <149532.rc771844191@nixpkgs.nixlore.dev>
+In-Reply-To: <149532.patch.1511e72b75b4@nixpkgs.nixlore.dev>
+References: <149532@nixpkgs.nixlore.dev> <149532.patch.1511e72b75b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532#discussion_r771844038
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532#discussion_r771844191
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
-> @@ -0,0 +1,71 @@
+> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+> @@ -36,6 +60,43 @@ let
 > [...]
-> +        return result
-> +    def __eq__(self, other):
-> +        return type(self) is type(other) and self.path == other.path
-> +
-> +Option = collections.namedtuple('Option', ['name', 'value'])
-> +
-> +# pivot a dict of options keyed by their display name to a dict keyed by their path
-> +def pivot(options):
+> +              (t == "directory" -> baseNameOf n != "tests")
+> +              && (t == "file" -> hasSuffix ".nix" n)
+> +            );
+> +      in
+> +        pkgs.runCommand "lazy-options.json" {
+> +          libPath = filter "${toString pkgs.path}/lib";
+> +          pkgsLibPath = filter "${toString pkgs.path}/pkgs/pkgs-lib";
+> +          nixosPath = filter "${toString pkgs.path}/nixos";
 
-Would you mind adding types to all these functions (both return and argument), please?
+This seems a little complicated. Do we have a use case for this?
