@@ -1,30 +1,20 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] unifi: Disable unsupported options in NixOS tests
-Date: Sat, 18 Dec 2021 12:05:12 +0000
-Message-ID: <151179.patch.dd8838a474e3@nixpkgs.nixlore.dev>
-In-Reply-To: <151179@nixpkgs.nixlore.dev>
-References: <151179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] hydrus: 464 -> 466
+Date: Sat, 18 Dec 2021 12:10:51 +0000
+Message-ID: <151180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151179/commits/dd8838a474e35a88c323b4e536ba318632d4c1d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151180
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/unifi.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #149841.
 
-diff --git a/nixos/tests/unifi.nix b/nixos/tests/unifi.nix
-index 34284811abfb..dde7e21a199a 100644
---- a/nixos/tests/unifi.nix
-+++ b/nixos/tests/unifi.nix
-@@ -19,7 +19,6 @@ let
-       services.unifi = {
-         enable = true;
-         unifiPackage = unifi;
--        openFirewall = false;
-       };
-     };
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151180
+base-commit: 30429c472ffe08dceb7ec0b9c08fc514558bcdae
