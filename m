@@ -1,30 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.sources: docs, tests, refactoring
-Date: Sat, 18 Dec 2021 10:23:08 +0000
-Message-ID: <124875.c997181772@nixpkgs.nixlore.dev>
-In-Reply-To: <124875@nixpkgs.nixlore.dev>
-References: <124875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] getdns, stubby: update 1.6.0 -> 1.7.0, 0.3.0 -> 0.4.0
+Date: Sat, 18 Dec 2021 16:34:35 +0000
+Message-ID: <124783.r835786414@nixpkgs.nixlore.dev>
+In-Reply-To: <124783@nixpkgs.nixlore.dev>
+References: <124783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124875#issuecomment-997181772
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124783#pullrequestreview-835786414
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Haven't been able to confirm this yet, but it looks like this breaks a workflow in which the `src` is a nonexistent path.
+Approved.
 
-Some _spacebar heating_ vibes here. How did it work and what did you use it for?
+I didn't test, but the diff looks good to me. If you fix merge conflicts I'll merge.
 
-I don't think I can reproduce it using primitives in the Nix 2.4 repl, but maybe I'm overlooking something.
-
-```console
-nix-repl> builtins.filterSource (_: _: false) ./this-does-not-exist    
-error (ignored): error: bad archive: input doesn't look like a Nix archive
-error: getting status of '/home/user/h/nixpkgs/this-does-not-exist': No such file or directory
-
-nix-repl> builtins.path { path = ./this-does-not-exist; filter = _: _: false; }
-error (ignored): error: bad archive: input doesn't look like a Nix archive
-error: getting status of '/home/user/h/nixpkgs/this-does-not-exist': No such file or directory
-
-```
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
