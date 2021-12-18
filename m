@@ -1,23 +1,15 @@
-From: "eljojo" <eljojo@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot forward ports; iptables does not recognize `--to-destination` option
-Date: Sun, 12 Dec 2021 04:21:05 +0000
-Message-ID: <120069.c991832709@nixpkgs.nixlore.dev>
-In-Reply-To: <120069@nixpkgs.nixlore.dev>
-References: <120069@nixpkgs.nixlore.dev>
+Subject: Re: Dupeguru-4.0.4 fails with `ModuleNotFoundError: No module named 'PyQt5.sip'`
+Date: Sat, 18 Dec 2021 21:35:10 +0000
+Message-ID: <120203.c997287868@nixpkgs.nixlore.dev>
+In-Reply-To: <120203@nixpkgs.nixlore.dev>
+References: <120203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120069#issuecomment-991832709
-X-GitHub-Login: eljojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120203#issuecomment-997287868
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey everyone, I had a similar issue. The following solved the problem and helped me keep the locked modules settings enabled:
-
-```
-  config.boot.kernelModules = [
-          "iptable_nat"
-          "iptable_filter"
-          "xt_nat"
-  ];
-```
+I can confirm the bug.
