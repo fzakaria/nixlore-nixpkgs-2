@@ -1,27 +1,24 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librime: add support for plugins
-Date: Sat, 18 Dec 2021 04:59:50 +0000
-Message-ID: <151155.rc771783534@nixpkgs.nixlore.dev>
-In-Reply-To: <151155.rc771782901@nixpkgs.nixlore.dev>
-References: <151155@nixpkgs.nixlore.dev> <151155.rc771782901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Pantheon updates 2021-12-17
+Date: Sat, 18 Dec 2021 05:04:27 +0000
+Message-ID: <151153.c997145265@nixpkgs.nixlore.dev>
+In-Reply-To: <151153@nixpkgs.nixlore.dev>
+References: <151153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151155#discussion_r771783534
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151153#issuecomment-997145265
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librime/rime-plugin-dir.patch b/pkgs/development/libraries/librime/rime-plugin-dir.patch
-> @@ -0,0 +1,34 @@
-> [...]
-> + static void rime_plugins_initialize() {
-> +-  rime::PluginManager::instance().LoadPlugins(RIME_PLUGINS_DIR);
-> ++  char *plugin_dir_env = getenv("RIME_PLUGINS_DIR");
-> ++  char plugins_dir[256];
-> ++  if (plugin_dir_env == NULL) {
-> ++    snprintf(plugins_dir, sizeof(plugins_dir),
-> ++        "%s/%s/%s",
-> ++        "/etc/profiles/per-user", getlogin(), RIME_PLUGINS_DIR
+Result of `nixpkgs-review pr 151153` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[nixos module of user groups](https://github.com/NixOS/nixpkgs/blob/eeef6e1341273588ba724819be35e937b7c66165/nixos/modules/config/users-groups.nix#L582-L595)
+  6 packages built:
+
+- pantheon.elementary-greeter
+- pantheon.elementary-videos
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-with-indicators
+- pantheon.xdg-desktop-portal-pantheon
+- wingpanel-indicator-ayatana
