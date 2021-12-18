@@ -1,37 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [pkgs.beets]: 1.5.0 -> 1.6.0
-Date: Sat, 18 Dec 2021 14:06:47 +0000
-Message-ID: <151196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/65] staging-next: 21.05 2021-12-18
+Date: Sat, 18 Dec 2021 14:12:52 +0000
+Message-ID: <151141.c997208190@nixpkgs.nixlore.dev>
+In-Reply-To: <151141@nixpkgs.nixlore.dev>
+References: <151141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151196
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151141#issuecomment-997208190
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name:
-* legacyPackages.x86_64-linux.beets (1.5.0)
-  Music tagger and library organizer
-current version: 1.5.0
-desired version: 1.6.0
-
-###### Notify maintainers
-
-maintainers: @aszlig @doronbehar @lovesegfault @pjones
-
-###### Note for maintainers
-
-I tried to do the update myself but failed. The reason is that the bash
-completion patch fails, and I am not exactly sure how this should be handled.
-Could you have a look at this?
-
-Thank you!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/151196
+I'm not sure how to sensibly review this. Is it a matter of letting hydra lead the way and fixing the failures?
