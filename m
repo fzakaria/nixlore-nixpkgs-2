@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "qbg" <qbg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiosenz: init at 1.0.0
-Date: Sat, 18 Dec 2021 19:05:07 +0000
-Message-ID: <151226.c997270469@nixpkgs.nixlore.dev>
-In-Reply-To: <151226@nixpkgs.nixlore.dev>
-References: <151226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mathematica: 12.3.1 -> 13.0.0
+Date: Sat, 18 Dec 2021 19:05:59 +0000
+Message-ID: <151213.c997270621@nixpkgs.nixlore.dev>
+In-Reply-To: <151213@nixpkgs.nixlore.dev>
+References: <151213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151226#issuecomment-997270469
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151213#issuecomment-997270621
+X-GitHub-Login: qbg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.aiosenz
-- python39Packages.aiosenz
+Pinging @herberteuler since ofborg did not.
