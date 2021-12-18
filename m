@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireguard: add reload support
-Date: Sat, 18 Dec 2021 15:47:04 +0000
-Message-ID: <151192.r835783212@nixpkgs.nixlore.dev>
-In-Reply-To: <151192@nixpkgs.nixlore.dev>
-References: <151192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libcxx: unset _LIBCPP_USE_AVAILABILITY_APPLE
+Date: Sat, 18 Dec 2021 15:51:45 +0000
+Message-ID: <151151.c997221579@nixpkgs.nixlore.dev>
+In-Reply-To: <151151@nixpkgs.nixlore.dev>
+References: <151151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151192#pullrequestreview-835783212
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151151#issuecomment-997221579
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> (I generally know almost nothing about Apple-specific stuff.)
 
-I'm not a `wireguard` user and from glancing over the code it wasn't immediately obvious to me if the usual security implications of `reloadIfChanged` apply here. If the usual security implications associated with `reloadIfChanged` do apply here, which I assume they do, can you please come up with a way to educate users (add a note to the module description somewhere, add release notes mentioning the change, other?) please? If there are no security implications can you please add a comment above `reloadIfChanged` briefly explaining why not?
-
-Thanks!
+I don't think many of us feel like they do :) In this instance I was pinging you because: you are watching over the staging-next regressions. Also I need help deciding where this change should go this or next staging iteration, and you probably have a better idea about timeline and amount of acceptable breakages for this.
