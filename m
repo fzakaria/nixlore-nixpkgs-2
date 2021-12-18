@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "robert-elles" <robert-elles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aarch64 build blocking release-channel for x86 users
-Date: Sat, 18 Dec 2021 16:14:28 +0000
-Message-ID: <150532.c997224865@nixpkgs.nixlore.dev>
-In-Reply-To: <150532@nixpkgs.nixlore.dev>
-References: <150532@nixpkgs.nixlore.dev>
+Subject: Re: Vulkan disabled in chromium: Couldn't open libvulkan.so.1
+Date: Sat, 18 Dec 2021 16:21:13 +0000
+Message-ID: <150398.c997225742@nixpkgs.nixlore.dev>
+In-Reply-To: <150398@nixpkgs.nixlore.dev>
+References: <150398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150532#issuecomment-997224865
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150398#issuecomment-997225742
+X-GitHub-Login: robert-elles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All channels have updated.  Though some risks discussed here remain and may still "keep delaying" updates.
+@primeos unfortunately it does not seem to fix the problem. I still get the same warning that libvulkan.so.1 could not be load
