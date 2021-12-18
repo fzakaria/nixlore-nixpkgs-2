@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] mednaffe: remove gtk2
-Date: Sat, 18 Dec 2021 11:03:49 +0000
-Message-ID: <151175.merged.1639825429@nixpkgs.nixlore.dev>
-In-Reply-To: <151175@nixpkgs.nixlore.dev>
-References: <151175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waf: 2.0.22 -> 2.0.23
+Date: Sat, 18 Dec 2021 11:05:04 +0000
+Message-ID: <151083.c997186294@nixpkgs.nixlore.dev>
+In-Reply-To: <151083@nixpkgs.nixlore.dev>
+References: <151083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151175
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151083#issuecomment-997186294
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 058f304d41966672be66efd978210b9ec8c81687.
+> Why do you want this backported? Is it because of the first bugfix?
+
+I'm particularly interested for the several bugfix commits for the eclipse project generation. Thanks for the backport.
