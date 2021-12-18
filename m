@@ -1,17 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl_1_1: 1.1.1l -> 1.1.1m
-Date: Sat, 18 Dec 2021 14:17:41 +0000
-Message-ID: <150733.c997208806@nixpkgs.nixlore.dev>
-In-Reply-To: <150733@nixpkgs.nixlore.dev>
-References: <150733@nixpkgs.nixlore.dev>
+Date: Sat, 18 Dec 2021 14:39:46 +0000
+Message-ID: <150733.rc771831929@nixpkgs.nixlore.dev>
+In-Reply-To: <150733.patch.29f216c48a01@nixpkgs.nixlore.dev>
+References: <150733@nixpkgs.nixlore.dev> <150733.patch.29f216c48a01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150733#issuecomment-997208806
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150733#discussion_r771831929
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:point_up: and of course, this corresponds to the entry in the release notes "Fixed random API for MacOS prior to 10.12". Suspect we can drop that patch.
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -192,15 +192,15 @@ in {
+> [...]
+>      patches = [
+>        ./1.1/nix-ssl-cert-file.patch
+> 
+>        (if stdenv.hostPlatform.isDarwin
+>         then ./use-etc-ssl-certs-darwin.patch
+>         else ./use-etc-ssl-certs.patch)
+> -    ] ++ lib.optionals (stdenv.isDarwin) [
+> +    ] ++ lib.optionals (stdenv.isDarwin && (builtins.substring 5 5 version) < "m") [
 
-(perhaps conditionally if version >= `m`? am considering overridden versions...)
+@risicle PTAL.
