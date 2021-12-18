@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sacc: 1.04 -> 1.05
-Date: Sat, 18 Dec 2021 17:01:50 +0000
-Message-ID: <150531.c997230938@nixpkgs.nixlore.dev>
-In-Reply-To: <150531@nixpkgs.nixlore.dev>
-References: <150531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 2.5.4 -> 2.5.5
+Date: Sat, 18 Dec 2021 17:08:20 +0000
+Message-ID: <150436.merged.1639847300@nixpkgs.nixlore.dev>
+In-Reply-To: <150436@nixpkgs.nixlore.dev>
+References: <150436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150531#issuecomment-997230938
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150436
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #151218 for `release-21.11`.
+Merged into master as dd89ff03f3ce876086ec254610005949ca0818d0.
