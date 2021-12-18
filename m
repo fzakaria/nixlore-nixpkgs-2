@@ -1,45 +1,64 @@
 From: "qbg" <qbg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mathematica: 12.3.1 -> 13.0.0
-Date: Sat, 18 Dec 2021 16:25:47 +0000
-Message-ID: <151213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mathematica: 12.3.1 -> 13.0.0
+Date: Sat, 18 Dec 2021 16:25:48 +0000
+Message-ID: <151213.patch.70cc2d2a90fd@nixpkgs.nixlore.dev>
+In-Reply-To: <151213@nixpkgs.nixlore.dev>
+References: <151213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151213/commits/70cc2d2a90fd41b6fc736c2f66250c0e95efdd2b
 X-GitHub-Login: qbg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://wolfram.com/mathematica/quick-revision-history.html#v130
-
-###### Things done
-
-- Built on platform(s)
-  -  [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of binary files: mathematica, wolfram
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tested using one of my notebooks that uses data from a SQLite database.
-
-Built on NixOS.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151213
-base-commit: eade5cb4d7f1b3800815e66428f1ce8cff355544
+ .../science/math/mathematica/l10ns.nix            | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/science/math/mathematica/l10ns.nix b/pkgs/applications/science/math/mathematica/l10ns.nix
+index 7de63c287eaa..ef8f4e3825b1 100644
+--- a/pkgs/applications/science/math/mathematica/l10ns.nix
++++ b/pkgs/applications/science/math/mathematica/l10ns.nix
+@@ -8,31 +8,34 @@ let allVersions = with lib; flip map
+   # N.B. Versions in this list should be ordered from newest to oldest.
+   [
+     {
+-      version = "12.3.1";
++      version = "13.0.0";
+       lang = "en";
+       language = "English";
+-      sha256 = "51b9cab12fd91b009ea7ad4968a2c8a59e94dc55d2e6cc1d712acd5ba2c4d509";
++      sha256 = "15bbad39a5995031325d1d178f63b00e71706d3ec9001eba6d1681fbc991d3e1";
++      installer = "Mathematica_13.0.0_BNDL_LINUX.sh";
+     }
+     {
+       version = "11.3.0";
+       lang = "en";
+       language = "English";
+       sha256 = "0fcfe208c1eac8448e7be3af0bdb84370b17bd9c5d066c013928c8ee95aed10e";
++      installer = "Mathematica_11.3.0_LINUX.sh";
+     }
+     {
+       version = "11.2.0";
+       lang = "ja";
+       language = "Japanese";
+       sha256 = "916392edd32bed8622238df435dd8e86426bb043038a3336f30df10d819b49b1";
++      installer = "Mathematica_11.2.0_ja_LINUX.sh";
+     }
+   ]
+-  ({ version, lang, language, sha256 }: {
++  ({ version, lang, language, sha256, installer }: {
+     inherit version lang;
+     name = "mathematica-${version}" + optionalString (lang != "en") "-${lang}";
+-    src = requireFile rec {
+-      name = "Mathematica_${version}" + optionalString (lang != "en") "_${language}" + "_LINUX.sh";
++    src = requireFile {
++      name = installer;
+       message = ''
+-        This nix expression requires that ${name} is
++        This nix expression requires that ${installer} is
+         already part of the store. Find the file on your Mathematica CD
+         and add it to the nix store with nix-store --add-fixed sha256 <FILE>.
+       '';
