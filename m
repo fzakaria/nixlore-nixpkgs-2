@@ -1,41 +1,31 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docs: Fix markdown in Rust language section
-Date: Sat, 18 Dec 2021 14:00:10 +0000
-Message-ID: <151193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docs: Fix markdown in Rust language section
+Date: Sat, 18 Dec 2021 14:00:11 +0000
+Message-ID: <151193.patch.192fcbd32a44@nixpkgs.nixlore.dev>
+In-Reply-To: <151193@nixpkgs.nixlore.dev>
+References: <151193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151193/commits/192fcbd32a446dc9899dcf1d9f9b04ff43a3c366
 X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trivial markup fix
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151193
-base-commit: bcaa1b463376c6b515bf867b349756309dc71c89
+ doc/languages-frameworks/rust.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 7959685af6d5..56faf636df10 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -293,7 +293,7 @@ Test flags, e.g., `--package foo`, can be passed to `cargo test` via the
+ 
+ Another attribute, called `checkFlags`, is used to pass arguments to the test
+ binary itself, as stated
+-(here)[https://doc.rust-lang.org/cargo/commands/cargo-test.html].
++[here](https://doc.rust-lang.org/cargo/commands/cargo-test.html).
+ 
+ #### Tests relying on the structure of the `target/` directory {#tests-relying-on-the-structure-of-the-target-directory}
+ 
