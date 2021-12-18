@@ -1,27 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngn-k: unstable-2021-08-30 -> unstable-2021-12-17
-Date: Sat, 18 Dec 2021 17:08:50 +0000
-Message-ID: <151118.rc771845113@nixpkgs.nixlore.dev>
-In-Reply-To: <151118.patch.4c79e95776e1@nixpkgs.nixlore.dev>
-References: <151118@nixpkgs.nixlore.dev> <151118.patch.4c79e95776e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] mpich: 3.4.2 -> 3.4.3
+Date: Sat, 18 Dec 2021 17:10:07 +0000
+Message-ID: <151220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151118#discussion_r771845113
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151220
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/ngn-k/default.nix b/pkgs/development/interpreters/ngn-k/default.nix
-> @@ -31,21 +31,25 @@ useStdenv.mkDerivation {
-> [...]
->    inherit doCheck;
->  
->    installPhase = ''
->      runHook preInstall
->      install -Dm755 k "$out/bin/k"
->      install -Dm755 repl.k "$out/bin/k-repl"
-> +    install -Dm755 libk.so "$out/lib/libk.so"
-> +    install -Dm644 k.h "$out/include/k.h"
+Bot-based backport to `release-21.11`, triggered by a label in #151201.
 
-In that case this would go to `dev`, probably.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151220
+base-commit: 77099e562d6ae0b3fafa72b0f5561a410ff50914
