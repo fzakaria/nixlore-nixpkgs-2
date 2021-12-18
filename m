@@ -1,36 +1,41 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] SC2155
-Date: Fri, 17 Dec 2021 23:53:28 +0000
-Message-ID: <151143.patch.7f58f54b5eaa@nixpkgs.nixlore.dev>
-In-Reply-To: <151143@nixpkgs.nixlore.dev>
-References: <151143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/spacenavd: remove syslog.target
+Date: Sat, 18 Dec 2021 00:01:58 +0000
+Message-ID: <151144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151143/commits/7f58f54b5eaaa695c37418181bdbaabe90e6a31d
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151144
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/stage-1-init.sh | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index 054b3689add3..44e0c097d15c 100644
---- a/nixos/modules/system/boot/stage-1-init.sh
-+++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -377,10 +377,11 @@ mountFS() {
-         if [ -z "$fsType" ]; then fsType=auto; fi
-     fi
- 
-+    local optionsFiltered optionsPrefixed
-     # Filter out x- options, which busybox doesn't do yet. https://www.mail-archive.com/busybox@busybox.net/msg27642.html
--    local optionsFiltered="$(IFS=,; for i in $options; do if [ "${i:0:2}" != "x-" ]; then echo -n "$i,"; fi; done)"
-+    optionsFiltered="$(IFS=,; for i in $options; do if [ "${i:0:2}" != "x-" ]; then echo -n "$i,"; fi; done)"
-     # Prefix (lower|upper|work)dir with /mnt-root (overlayfs)
--    local optionsPrefixed="$( echo "$optionsFiltered" | sed -E 's#\<(lowerdir|upperdir|workdir)=#\1=/mnt-root#g' )"
-+    optionsPrefixed="$( echo "$optionsFiltered" | sed -E 's#\<(lowerdir|upperdir|workdir)=#\1=/mnt-root#g' )"
- 
-     echo "$device /mnt-root$mountPoint $fsType $optionsPrefixed" >> /etc/fstab
- 
+`syslog.target` is no longer supported by systemd. See https://github.com/NixOS/nixpkgs/issues/149721
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151144
+base-commit: 7cb82ec6149236f3655bd0fb269c41b55e4892fc
