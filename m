@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Pantheon updates 2021-12-17
-Date: Sat, 18 Dec 2021 06:01:54 +0000
-Message-ID: <151153.merged.1639807314@nixpkgs.nixlore.dev>
-In-Reply-To: <151153@nixpkgs.nixlore.dev>
-References: <151153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librime: add support for plugins
+Date: Sat, 18 Dec 2021 06:05:50 +0000
+Message-ID: <151155.c997151828@nixpkgs.nixlore.dev>
+In-Reply-To: <151155@nixpkgs.nixlore.dev>
+References: <151155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151153
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151155#issuecomment-997151828
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9ec5a228d638bdfe65c0c951feb6db6ab697d24.
+I also pack a plugin named librime-lua [here](https://github.com/Vonfry/nixpkgs/blob/init/librime-lua/pkgs/development/libraries/librime/librime-lua.nix). However, the wrapper is ugly because some plugins must be put under librime source tree for librime's CMakeLists.txt when building.
