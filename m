@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2021.06.06 -> 2021.12.17
-Date: Sat, 18 Dec 2021 16:21:27 +0000
-Message-ID: <151166.merged.1639844487@nixpkgs.nixlore.dev>
-In-Reply-To: <151166@nixpkgs.nixlore.dev>
-References: <151166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: fix cross compilation
+Date: Sat, 18 Dec 2021 16:25:00 +0000
+Message-ID: <151187.merged.1639844700@nixpkgs.nixlore.dev>
+In-Reply-To: <151187@nixpkgs.nixlore.dev>
+References: <151187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151166
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151187
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e953e5faf5994596b5b93b5ad6219c7331f6152d.
+Merged into master as eade5cb4d7f1b3800815e66428f1ce8cff355544.
