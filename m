@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor: 0.4.6.8 -> 0.4.6.9
-Date: Sat, 18 Dec 2021 08:08:06 +0000
-Message-ID: <151160.patch.af2d3a995828@nixpkgs.nixlore.dev>
-In-Reply-To: <151160@nixpkgs.nixlore.dev>
-References: <151160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unifi5: Follow new mitigation guidelines
+Date: Sat, 18 Dec 2021 08:20:20 +0000
+Message-ID: <151145.r835756225@nixpkgs.nixlore.dev>
+In-Reply-To: <151145@nixpkgs.nixlore.dev>
+References: <151145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151160/commits/af2d3a995828be3bb7b652493ae3be2f14c6833f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151145#pullrequestreview-835756225
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/tor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index d6cc09acb798..a4f4f830c472 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -30,11 +30,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "tor";
--  version = "0.4.6.8";
-+  version = "0.4.6.9";
- 
-   src = fetchurl {
-     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
--    sha256 = "0sj7qn6d6js6gk4vjfkc7p9g021czbfaq00yfq3mn5ycnhvimkhm";
-+    sha256 = "1ad99k4wysxrnlaprv7brxr2nc0h5zdnrh0rma10pqlck2037sf7";
-   };
- 
-   outputs = [ "out" "geoip" ];
+Reviewed-by: pennae <pennae@users.noreply.github.com>
