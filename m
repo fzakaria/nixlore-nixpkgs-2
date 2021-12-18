@@ -1,39 +1,48 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdftk: 3.2.1 -> 3.3.1-19-g9fa7
-Date: Sat, 18 Dec 2021 12:39:59 +0000
-Message-ID: <151181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdftk: 3.2.1 -> 3.3.1-19-g9fa7
+Date: Sat, 18 Dec 2021 12:40:00 +0000
+Message-ID: <151181.patch.f0069cd46cda@nixpkgs.nixlore.dev>
+In-Reply-To: <151181@nixpkgs.nixlore.dev>
+References: <151181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151181/commits/f0069cd46cdae43fd242c2de7f6a4b405fc0ecb3
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151181
-base-commit: aaea8029e49e7cb2cafb3efd5c8ed58fc55e247d
+ pkgs/tools/typesetting/pdftk/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/pdftk/default.nix b/pkgs/tools/typesetting/pdftk/default.nix
+index c1f04616729c..5e4ddc0d3c33 100644
+--- a/pkgs/tools/typesetting/pdftk/default.nix
++++ b/pkgs/tools/typesetting/pdftk/default.nix
+@@ -2,13 +2,13 @@
+ 
+ let
+   pname = "pdftk";
+-  version = "3.2.1";
++  version = "3.3.1-19-g9fa7";
+ 
+   src = fetchFromGitLab {
+     owner = "pdftk-java";
+     repo = "pdftk";
+-    rev = "v${version}";
+-    sha256 = "056db8rjczdfkq7fm3bv5g15y042rc9hb4zh5qccjrdw630vk9y4";
++    rev = "9fa7891f25c5e87fbd9e4b5f2ce8bb39c5cdf785";
++    sha256 = "0a36ha0hl8fnmzr2kdbylh1yr9fw8svigcyk3p2yh0z67rsr0imv";
+   };
+ 
+   deps = stdenv.mkDerivation {
+@@ -32,7 +32,7 @@ let
+ 
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "0p59myc5m3ds7fh0zdz3n7l7hx6dj8bpyqxzlhdrqybsyxwpw4w3";
++    outputHash = "0gnvhpaacbsgdkfdgfs5xhmyazgygl01jxb7fchimmpc8xxv5h3b";
+   };
+ 
+   # Point to our local deps repo
