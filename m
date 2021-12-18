@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.elasticsearch: 7.16.0 -> 7.16.1
-Date: Sat, 18 Dec 2021 17:09:53 +0000
-Message-ID: <150625.merged.1639847393@nixpkgs.nixlore.dev>
-In-Reply-To: <150625@nixpkgs.nixlore.dev>
-References: <150625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] openssl_1_0_2: drop
+Date: Sat, 18 Dec 2021 19:10:31 +0000
+Message-ID: <150880.c997271282@nixpkgs.nixlore.dev>
+In-Reply-To: <150880@nixpkgs.nixlore.dev>
+References: <150880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150625
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150880#issuecomment-997271282
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cffac36ea31c7233ec8e94099568aabf9db4ae1.
+Openconnect requires this.
+
+`openssl-1.0.2u → network_cmds-481.20.1 → ifconfig-network_cmds-481.20.1 → nettools-1003.1-2008 → vpnc-scripts-unstable-2021-09-24 → openconnect-8.10`
