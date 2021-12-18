@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: build with notification support
-Date: Sat, 18 Dec 2021 10:19:08 +0000
-Message-ID: <148226.c997181341@nixpkgs.nixlore.dev>
-In-Reply-To: <148226@nixpkgs.nixlore.dev>
-References: <148226@nixpkgs.nixlore.dev>
+Subject: Re: Binary Build of Julia 1.7: julia_17-bin
+Date: Sat, 18 Dec 2021 12:08:53 +0000
+Message-ID: <148339.c997193463@nixpkgs.nixlore.dev>
+In-Reply-To: <148339@nixpkgs.nixlore.dev>
+References: <148339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148226#issuecomment-997181341
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148339#issuecomment-997193463
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #151174 for `release-21.11`.
+The binary build of Julia 1.7 was added with commit https://github.com/NixOS/nixpkgs/commit/1526faf075bdb52ece4fd5c259c54c66d1fcf003
+LTS got updated with commit https://github.com/NixOS/nixpkgs/commit/36afb5849371a1898dc605b0905f4d351cee4b39
+Julia 10 has been marked as deprecated with commit https://github.com/NixOS/nixpkgs/commit/6e176f712be1dd51c2c53528f4ee1b3efb6ac222
+
+Many thanks to @ninjin
