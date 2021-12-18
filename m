@@ -1,48 +1,31 @@
-From: "Madoura" <madouura@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: add support for JACK audio
-Date: Sat, 18 Dec 2021 20:44:49 +0000
-Message-ID: <151233.patch.a1b28586d94b@nixpkgs.nixlore.dev>
-In-Reply-To: <151233@nixpkgs.nixlore.dev>
-References: <151233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stress-ng: 0.13.03 -> 0.13.08
+Date: Sat, 18 Dec 2021 21:05:35 +0000
+Message-ID: <151225.r835802573@nixpkgs.nixlore.dev>
+In-Reply-To: <151225@nixpkgs.nixlore.dev>
+References: <151225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151233/commits/a1b28586d94b98d2b0b5deacb7ee9af6b073b777
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151225#pullrequestreview-835802573
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 352c0c442d98..4e21e351b4ff 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -9,6 +9,7 @@
- , alsaSupport ? lib.hasSuffix "linux" stdenv.hostPlatform.system && !nixosTestRunner
- , pulseSupport ? !stdenv.isDarwin && !nixosTestRunner, libpulseaudio
- , sdlSupport ? !stdenv.isDarwin && !nixosTestRunner, SDL2, SDL2_image
-+, jackSupport ? !stdenv.isDarwin && !nixosTestRunner, libjack2
- , gtkSupport ? !stdenv.isDarwin && !xenSupport && !nixosTestRunner, gtk3, gettext, vte, wrapGAppsHook
- , vncSupport ? !nixosTestRunner, libjpeg, libpng
- , smartcardSupport ? !nixosTestRunner, libcacard
-@@ -35,7 +36,8 @@
- let
-   audio = lib.optionalString alsaSupport "alsa,"
-     + lib.optionalString pulseSupport "pa,"
--    + lib.optionalString sdlSupport "sdl,";
-+    + lib.optionalString sdlSupport "sdl,"
-+    + lib.optionalString jackSupport "jack,";
- 
- in
- 
-@@ -67,6 +69,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals alsaSupport [ alsa-lib ]
-     ++ lib.optionals pulseSupport [ libpulseaudio ]
-     ++ lib.optionals sdlSupport [ SDL2 SDL2_image ]
-+    ++ lib.optionals jackSupport [ libjack2 ]
-     ++ lib.optionals gtkSupport [ gtk3 gettext vte ]
-     ++ lib.optionals vncSupport [ libjpeg libpng ]
-     ++ lib.optionals smartcardSupport [ libcacard ]
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/151225#issuecomment-997281432)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-151225]$ ./results/stress-ng/bin/stress-ng --cpu 4 --io 4 --vm 2 --vm-bytes 128M --fork 4 --timeout 10s
+stress-ng: info:  [884664] setting to a 10 second run per stressor
+stress-ng: info:  [884664] dispatching hogs: 4 cpu, 4 io, 2 vm, 4 fork
+stress-ng: info:  [884664] successful run completed in 10.02s
+[...]
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
