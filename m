@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/*: split docs build
-Date: Sat, 18 Dec 2021 17:01:42 +0000
-Message-ID: <149532.rc771844573@nixpkgs.nixlore.dev>
+Date: Sat, 18 Dec 2021 17:03:45 +0000
+Message-ID: <149532.rc771844750@nixpkgs.nixlore.dev>
 In-Reply-To: <149532.rc771843883@nixpkgs.nixlore.dev>
 References: <149532@nixpkgs.nixlore.dev> <149532.rc771843883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532#discussion_r771844573
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532#discussion_r771844750
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            --argstr release "${config.system.nixos.release}" \
 > +            ${./eval-cacheable-options.nix} > $out \
 
-If you reuse `$nixosPath` you don't need to add anything extra to the store, right?
+ah, think i misunderstood. yeah, we can totally use `$nixosPath/modules/misc/eval-cacheable-options.nix` instead!
