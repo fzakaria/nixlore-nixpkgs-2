@@ -1,40 +1,57 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpustat: 0.02.09 -> 0.02.17
-Date: Sat, 18 Dec 2021 22:42:00 +0000
-Message-ID: <151242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpustat: 0.02.09 -> 0.02.17
+Date: Sat, 18 Dec 2021 22:42:01 +0000
+Message-ID: <151242.patch.99d859d4b596@nixpkgs.nixlore.dev>
+In-Reply-To: <151242@nixpkgs.nixlore.dev>
+References: <151242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151242/commits/99d859d4b59623a988935e7c2264e1b5665a5338
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Upstream has moved to Github
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151242
-base-commit: 487bb1b1e232015fe4732880389f2fa664f812fc
+ pkgs/os-specific/linux/cpustat/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/cpustat/default.nix b/pkgs/os-specific/linux/cpustat/default.nix
+index 23ed2b07c966..c37c191d8c5f 100644
+--- a/pkgs/os-specific/linux/cpustat/default.nix
++++ b/pkgs/os-specific/linux/cpustat/default.nix
+@@ -1,12 +1,14 @@
+-{ stdenv, lib, fetchurl, ncurses }:
++{ stdenv, lib, fetchFromGitHub, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cpustat";
+-  version = "0.02.09";
++  version = "0.02.17";
+ 
+-  src = fetchurl {
+-    url = "https://kernel.ubuntu.com/~cking/tarballs/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "12xahv65yrhs5r830clkl1qnwg3dnrk5qn3zsznzbv1iy2f3cj7y";
++  src = fetchFromGitHub {
++    owner = "ColinIanKing";
++    repo = pname;
++    rev = "V${version}";
++    hash = "sha256-4HDXRtklzQSsywCGCTKdz6AtZta9R1mx7qkT7skX6Kc=";
+   };
+ 
+   buildInputs = [ ncurses ];
+@@ -14,11 +16,12 @@ stdenv.mkDerivation rec {
+   installFlags = [
+     "BINDIR=${placeholder "out"}/bin"
+     "MANDIR=${placeholder "out"}/share/man/man8"
++    "BASHDIR=${placeholder "out"}/share/bash-completion/completions"
+   ];
+ 
+   meta = with lib; {
+     description = "CPU usage monitoring tool";
+-    homepage = "https://kernel.ubuntu.com/~cking/cpustat/";
++    homepage = "https://github.com/ColinIanKing/cpustat";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ dtzWill ];
