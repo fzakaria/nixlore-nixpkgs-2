@@ -1,40 +1,41 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Anillc" <Anillc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python2.tests.nixenv-virtualenv: fix test
-Date: Sat, 18 Dec 2021 13:52:02 +0000
-Message-ID: <151191.patch.4853c2d3759b@nixpkgs.nixlore.dev>
-In-Reply-To: <151191@nixpkgs.nixlore.dev>
-References: <151191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/wireguard: add reload support
+Date: Sat, 18 Dec 2021 13:59:17 +0000
+Message-ID: <151192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151191/commits/4853c2d3759bb5d7a894a3457684b71bd8b9c79c
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151192
+X-GitHub-Login: Anillc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by using a python env that ignores collisions in the backports packages.
----
- pkgs/development/interpreters/python/tests.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
-index 764ab29e919b..49dfe0e4644e 100644
---- a/pkgs/development/interpreters/python/tests.nix
-+++ b/pkgs/development/interpreters/python/tests.nix
-@@ -20,7 +20,15 @@ let
-     envs = let
-       inherit python;
-       pythonEnv = python.withPackages(ps: with ps; [ ]);
--      pythonVirtualEnv = python.withPackages(ps: with ps; [ virtualenv ]);
-+      pythonVirtualEnv = if python.isPy3k
-+        then
-+           python.withPackages(ps: with ps; [ virtualenv ])
-+        else
-+          python.buildEnv.override {
-+            extraLibs = with python.pkgs; [ virtualenv ];
-+            # Collisions because of namespaces __init__.py
-+            ignoreCollisions = true;
-+          };
-     in {
-       # Plain Python interpreter
-       plain = rec {
+add reload support for wireguard module.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151192
+base-commit: d3dbc7d96dddc186dbcf3f1e2ce39d64daab6a8b
