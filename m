@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazelisk: 1.10.1 -> 1.11.0
-Date: Sat, 18 Dec 2021 16:37:54 +0000
-Message-ID: <150962.merged.1639845474@nixpkgs.nixlore.dev>
-In-Reply-To: <150962@nixpkgs.nixlore.dev>
-References: <150962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stoken: fix cross compilation
+Date: Sat, 18 Dec 2021 16:38:10 +0000
+Message-ID: <150949.rc771842614@nixpkgs.nixlore.dev>
+In-Reply-To: <150949.rc771841634@nixpkgs.nixlore.dev>
+References: <150949@nixpkgs.nixlore.dev> <150949.rc771841634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150962
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150949#discussion_r771842614
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a73c84c90af1818c1f12872ccd9db35e79950af2.
+> diff --git a/pkgs/tools/security/stoken/default.nix b/pkgs/tools/security/stoken/default.nix
+> @@ -20,9 +20,8 @@ stdenv.mkDerivation rec {
+>      autoconf
+>    '';
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [ pkg-config autoconf automake libtool ];
+
+Still builds.
