@@ -1,55 +1,40 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnet: fix build on darwin
-Date: Sat, 18 Dec 2021 15:31:30 +0000
-Message-ID: <151206.patch.a999c2b862cd@nixpkgs.nixlore.dev>
-In-Reply-To: <151206@nixpkgs.nixlore.dev>
-References: <151206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grype: 0.26.1 -> 0.27.3
+Date: Sat, 18 Dec 2021 15:32:10 +0000
+Message-ID: <151207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151206/commits/a999c2b862cde8e168543dc5c942766619d56b4a
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151207
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by not adding linux-only dependency unconditionally
----
- pkgs/development/compilers/dotnet/build-dotnet.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
+https://github.com/anchore/grype/releases/tag/v0.27.3
 
-diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
-index 3ebe6ca40dd4..21cc6c8227cd 100644
---- a/pkgs/development/compilers/dotnet/build-dotnet.nix
-+++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
-@@ -4,7 +4,8 @@
- }:
- 
- assert builtins.elem type [ "aspnetcore" "runtime" "sdk"];
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchurl
- , libunwind
- , openssl
-@@ -42,9 +43,8 @@ in stdenv.mkDerivation rec {
-   inherit pname version;
- 
-   # Some of these dependencies are `dlopen()`ed.
--  rpath = lib.makeLibraryPath [
-+  rpath = lib.makeLibraryPath ([
-     stdenv.cc.cc
--    lttng-ust_2_12
-     zlib
- 
-     curl
-@@ -52,7 +52,9 @@ in stdenv.mkDerivation rec {
-     libunwind
-     libuuid
-     openssl
--  ];
-+  ] ++ lib.optionals stdenv.isLinux [
-+    lttng-ust_2_12
-+  ]);
- 
-   src = fetchurl {
-     url = builtins.getAttr type urls;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151207
+base-commit: 1da3af6bec34ad3de941f5ea1e84e72c04f655a6
