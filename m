@@ -1,27 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vscode-with-extensions: allow extensions from user home
-Date: Sat, 18 Dec 2021 17:43:10 +0000
-Message-ID: <151219.rc771848417@nixpkgs.nixlore.dev>
-In-Reply-To: <151219.patch.e6162e4ecb19@nixpkgs.nixlore.dev>
-References: <151219@nixpkgs.nixlore.dev> <151219.patch.e6162e4ecb19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngn-k: unstable-2021-08-30 -> unstable-2021-12-17
+Date: Sat, 18 Dec 2021 17:47:04 +0000
+Message-ID: <151118.rc771848715@nixpkgs.nixlore.dev>
+In-Reply-To: <151118.rc771845080@nixpkgs.nixlore.dev>
+References: <151118@nixpkgs.nixlore.dev> <151118.rc771845080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151219#discussion_r771848417
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151118#discussion_r771848715
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
-> @@ -1,86 +1,112 @@
+> diff --git a/pkgs/development/interpreters/ngn-k/default.nix b/pkgs/development/interpreters/ngn-k/default.nix
+> @@ -31,21 +31,25 @@ useStdenv.mkDerivation {
 > [...]
-> -      ~~~
-> +  # Concise version from the vscode market place when not available in the default set.
-> +  ++ vscode-utils.extensionsFromVscodeMarketplace [
-> +  {
-> +  name = "code-runner";
-> +  publisher = "formulahendry";
-> +  version = "0.6.33";
-> +  sha256 = "166ia73vrcl5c9hm4q1a73qdn56m0jc7flfsk5p5q41na9f10lb0";
+>    checkTarget = "t";
+>    inherit doCheck;
+>  
+>    installPhase = ''
+>      runHook preInstall
+>      install -Dm755 k "$out/bin/k"
+>      install -Dm755 repl.k "$out/bin/k-repl"
+> +    install -Dm755 libk.so "$out/lib/libk.so"
 
-Please restore the formatting.
+`k` does not link against `libk.so`.
