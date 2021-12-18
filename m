@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] atuin: set broken for aarch64-darwin
-Date: Sat, 18 Dec 2021 08:47:15 +0000
-Message-ID: <148544.c997171354@nixpkgs.nixlore.dev>
-In-Reply-To: <148544@nixpkgs.nixlore.dev>
-References: <148544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: build with notification support
+Date: Sat, 18 Dec 2021 10:19:08 +0000
+Message-ID: <148226.c997181341@nixpkgs.nixlore.dev>
+In-Reply-To: <148226@nixpkgs.nixlore.dev>
+References: <148226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148544#issuecomment-997171354
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148226#issuecomment-997181341
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sandbox on darwin is sometimes broken. It probably tries to do something impure to check something for darwin. We should patch that and hardcode the check result on darwin.
+Successfully created backport PR #151174 for `release-21.11`.
