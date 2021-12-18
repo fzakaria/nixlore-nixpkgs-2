@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor: 0.4.6.8 -> 0.4.6.9
-Date: Sat, 18 Dec 2021 09:53:41 +0000
-Message-ID: <151170.patch.cd91413145a6@nixpkgs.nixlore.dev>
-In-Reply-To: <151170@nixpkgs.nixlore.dev>
-References: <151170@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop: random crash with "stack smashing detected" in logs
+Date: Sat, 18 Dec 2021 09:54:06 +0000
+Message-ID: <151133.c997178583@nixpkgs.nixlore.dev>
+In-Reply-To: <151133@nixpkgs.nixlore.dev>
+References: <151133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151170/commits/cd91413145a65ec0a62707196933975e035c0291
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151133#issuecomment-997178583
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit af2d3a995828be3bb7b652493ae3be2f14c6833f)
----
- pkgs/tools/security/tor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I've never met this issue. I'm curios why switching to `clang` would "fix" it, or is it just hide things via disabling stack protection?
 
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index d6cc09acb798..a4f4f830c472 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -30,11 +30,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "tor";
--  version = "0.4.6.8";
-+  version = "0.4.6.9";
- 
-   src = fetchurl {
-     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
--    sha256 = "0sj7qn6d6js6gk4vjfkc7p9g021czbfaq00yfq3mn5ycnhvimkhm";
-+    sha256 = "1ad99k4wysxrnlaprv7brxr2nc0h5zdnrh0rma10pqlck2037sf7";
-   };
- 
-   outputs = [ "out" "geoip" ];
+Just a note: using `clang` + `jemalloc` may suffer mis-compilation (#146382), but there's already a fix for it in `staging-next` #148107. So this should be fine.
