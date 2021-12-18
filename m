@@ -1,74 +1,95 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unifi5: Follow new mitigation guidelines
-Date: Sat, 18 Dec 2021 00:04:44 +0000
-Message-ID: <151145.patch.a4bcad541efd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] unifi: Add NixOS tests
+Date: Sat, 18 Dec 2021 00:04:45 +0000
+Message-ID: <151145.patch.8bbae8e55873@nixpkgs.nixlore.dev>
 In-Reply-To: <151145@nixpkgs.nixlore.dev>
 References: <151145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151145/commits/a4bcad541efd2b1df441c70cf81f05c578c9f018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151145/commits/8bbae8e55873b31faf233cd40cf212b0b8b113c6
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simply disabling lookups isn't enough, and the JndiLookup class must be
-removed:
-
-https://web.archive.org/web/20211217085954/https://logging.apache.org/log4j/2.x/security.html
 ---
- nixos/modules/services/networking/unifi.nix |  1 -
- pkgs/servers/unifi/default.nix              | 14 +++++++++-----
- 2 files changed, 9 insertions(+), 6 deletions(-)
+ nixos/tests/all-tests.nix      |  1 +
+ nixos/tests/unifi.nix          | 35 ++++++++++++++++++++++++++++++++++
+ pkgs/servers/unifi/default.nix |  6 +++++-
+ 3 files changed, 41 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/unifi.nix
 
-diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-index e1908cf44d14..a683c537f05b 100644
---- a/nixos/modules/services/networking/unifi.nix
-+++ b/nixos/modules/services/networking/unifi.nix
-@@ -7,7 +7,6 @@ let
-     @${cfg.jrePackage}/bin/java java \
-         ${optionalString (cfg.initialJavaHeapSize != null) "-Xms${(toString cfg.initialJavaHeapSize)}m"} \
-         ${optionalString (cfg.maximumJavaHeapSize != null) "-Xmx${(toString cfg.maximumJavaHeapSize)}m"} \
--        ${optionalString (lib.versionOlder cfg.unifiPackage.version "6.5.54") "-Dlog4j2.formatMsgNoLookups=true"} \
-         -jar ${stateDir}/lib/ace.jar
-   '';
- in
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5c8342f0bb7b..80645283c872 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -485,6 +485,7 @@ in
+   ucarp = handleTest ./ucarp.nix {};
+   udisks2 = handleTest ./udisks2.nix {};
+   unbound = handleTest ./unbound.nix {};
++  unifi = handleTest ./unifi.nix {};
+   unit-php = handleTest ./web-servers/unit-php.nix {};
+   upnp = handleTest ./upnp.nix {};
+   usbguard = handleTest ./usbguard.nix {};
+diff --git a/nixos/tests/unifi.nix b/nixos/tests/unifi.nix
+new file mode 100644
+index 000000000000..34284811abfb
+--- /dev/null
++++ b/nixos/tests/unifi.nix
+@@ -0,0 +1,35 @@
++# Test UniFi controller
++
++{ system ? builtins.currentSystem
++, config ? { allowUnfree = true; }
++, pkgs ? import ../.. { inherit system config; }
++}:
++
++with import ../lib/testing-python.nix { inherit system pkgs; };
++with pkgs.lib;
++
++let
++  makeAppTest = unifi: makeTest {
++    name = "unifi-controller-${unifi.version}";
++    meta = with pkgs.lib.maintainers; {
++      maintainers = [ zhaofengli ];
++    };
++
++    nodes.server = {
++      services.unifi = {
++        enable = true;
++        unifiPackage = unifi;
++        openFirewall = false;
++      };
++    };
++
++    testScript = ''
++      server.wait_for_unit("unifi.service")
++      server.wait_until_succeeds("curl -Lk https://localhost:8443 >&2", timeout=300)
++    '';
++  };
++in with pkgs; {
++  unifiLTS = makeAppTest unifiLTS;
++  unifi5 = makeAppTest unifi5;
++  unifi6 = makeAppTest unifi6;
++}
 diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-index b4c1d9739efd..c197ca259080 100644
+index c197ca259080..33f5044cb764 100644
 --- a/pkgs/servers/unifi/default.nix
 +++ b/pkgs/servers/unifi/default.nix
-@@ -1,10 +1,9 @@
--{ lib, stdenv, dpkg, fetchurl }:
-+{ lib, stdenv, dpkg, fetchurl, zip }:
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, dpkg, fetchurl, zip }:
++{ lib, stdenv, dpkg, fetchurl, zip, nixosTests }:
  
  let
--  generic = { version, sha256, suffix ? "" }:
--  stdenv.mkDerivation {
-+  generic = { version, sha256, suffix ? "", ... } @ args:
-+  stdenv.mkDerivation (args // {
-     pname = "unifi-controller";
--    inherit version;
+   generic = { version, sha256, suffix ? "", ... } @ args:
+@@ -28,6 +28,10 @@ let
+       runHook postInstall
+     '';
  
-     src = fetchurl {
-       url = "https://dl.ubnt.com/unifi/${version}${suffix}/unifi_sysvinit_all.deb";
-@@ -36,7 +35,7 @@ let
-       platforms = platforms.unix;
-       maintainers = with maintainers; [ erictapen globin patryk27 pennae ];
-     };
--  };
-+  });
- 
- in rec {
-   # see https://community.ui.com/releases / https://www.ui.com/download/unifi
-@@ -49,6 +48,11 @@ in rec {
-   unifi5 = generic {
-     version = "5.14.23";
-     sha256 = "1aar05yjm3z5a30x505w4kakbyz35i7mk7xyg0wm4ml6h94d84pv";
++    passthru.tests = {
++      unifi = nixosTests.unifi;
++    };
 +
-+    postInstall = ''
-+      # Remove when log4j is updated to 2.12.2 or 2.16.0.
-+      ${zip}/bin/zip -q -d $out/lib/log4j-core-*.jar org/apache/logging/log4j/core/lookup/JndiLookup.class
-+    '';
-   };
- 
-   unifi6 = generic {
+     meta = with lib; {
+       homepage = "http://www.ubnt.com/";
+       description = "Controller for Ubiquiti UniFi access points";
