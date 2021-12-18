@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] dockerTools.buildImage: Fix incorrect layer unpack order before executing runAsRoot script
-Date: Sat, 18 Dec 2021 10:10:55 +0000
-Message-ID: <151172.c997180496@nixpkgs.nixlore.dev>
-In-Reply-To: <151172@nixpkgs.nixlore.dev>
-References: <151172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.668 -> 2.0.672
+Date: Sat, 18 Dec 2021 10:12:22 +0000
+Message-ID: <151171.c997180667@nixpkgs.nixlore.dev>
+In-Reply-To: <151171@nixpkgs.nixlore.dev>
+References: <151171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151172#issuecomment-997180496
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151171#issuecomment-997180667
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test docker-tools
+Result of `nixpkgs-review pr 151171` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- checkov
