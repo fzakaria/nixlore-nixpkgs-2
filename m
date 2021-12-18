@@ -1,17 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage1: run fsck on battery too
-Date: Sat, 18 Dec 2021 20:10:27 +0000
-Message-ID: <151156.c997278620@nixpkgs.nixlore.dev>
-In-Reply-To: <151156@nixpkgs.nixlore.dev>
-References: <151156@nixpkgs.nixlore.dev>
+Subject: Re: Idris2: compiled executables are broken on Mac
+Date: Sat, 18 Dec 2021 20:10:48 +0000
+Message-ID: <151223.c997278652@nixpkgs.nixlore.dev>
+In-Reply-To: <151223@nixpkgs.nixlore.dev>
+References: <151223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151156#issuecomment-997278620
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151223#issuecomment-997278652
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: for removing the restriction.
-
-has ext4 moved away from periodic checks? if so there's *really* no reason to skip fsck ever.
+This should have been fixed with #150521 - can you check if this is the case?
