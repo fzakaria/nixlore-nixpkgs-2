@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] starship: build with notification support
-Date: Sat, 18 Dec 2021 10:19:01 +0000
-Message-ID: <151174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starship: build with notification support
+Date: Sat, 18 Dec 2021 10:19:02 +0000
+Message-ID: <151174.patch.10a3629901ec@nixpkgs.nixlore.dev>
+In-Reply-To: <151174@nixpkgs.nixlore.dev>
+References: <151174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151174/commits/10a3629901ec49e447aef8a8ea6d0b41f384c75b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #148226.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit e57ef4569e04e2db61a2f1057491dae52079b338)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151174
-base-commit: 842f42399c711de0732e6d43459ce065bb1b37a5
+ pkgs/tools/misc/starship/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
+index 47a81989cde6..753a25eb3561 100644
+--- a/pkgs/tools/misc/starship/default.nix
++++ b/pkgs/tools/misc/starship/default.nix
+@@ -25,6 +25,8 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = lib.optionals stdenv.isLinux [ openssl ]
+     ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
+ 
++  buildFeatures = lib.optional (!stdenv.isDarwin) "notify-rust";
++
+   postInstall = ''
+     for shell in bash fish zsh; do
+       STARSHIP_CACHE=$TMPDIR $out/bin/starship completions $shell > starship.$shell
