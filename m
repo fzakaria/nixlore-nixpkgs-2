@@ -1,43 +1,47 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdftk: 3.2.1 -> 3.3.1
-Date: Sat, 18 Dec 2021 13:18:06 +0000
-Message-ID: <151188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdftk: 3.2.1 -> 3.3.1
+Date: Sat, 18 Dec 2021 13:18:07 +0000
+Message-ID: <151188.patch.609eb1fab9db@nixpkgs.nixlore.dev>
+In-Reply-To: <151188@nixpkgs.nixlore.dev>
+References: <151188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151188/commits/609eb1fab9db58ecb9a1405a42bb62ad2115f9cf
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#150866 broke `pdftk`. Updating it appears to fix it, as Gradle plugins are updated, see https://gitlab.com/pdftk-java/pdftk/-/compare/v3.2.1...v3.3.1?from_project_id=5024297#f07866736216be0ee2aba49e392191aeae700a35
-
-###### Things done
-
-Update reference to source.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151188
-base-commit: 146557c9f88ad2fad9b425359fb526ba2d1c055d
+ pkgs/tools/typesetting/pdftk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/pdftk/default.nix b/pkgs/tools/typesetting/pdftk/default.nix
+index c1f04616729c..354ac0af0172 100644
+--- a/pkgs/tools/typesetting/pdftk/default.nix
++++ b/pkgs/tools/typesetting/pdftk/default.nix
+@@ -2,13 +2,13 @@
+ 
+ let
+   pname = "pdftk";
+-  version = "3.2.1";
++  version = "3.3.1";
+ 
+   src = fetchFromGitLab {
+     owner = "pdftk-java";
+     repo = "pdftk";
+     rev = "v${version}";
+-    sha256 = "056db8rjczdfkq7fm3bv5g15y042rc9hb4zh5qccjrdw630vk9y4";
++    sha256 = "1bah0y7nj4r0xwj74lxixhcsc51c93s6m6agkgciv4p1z69y0m66";
+   };
+ 
+   deps = stdenv.mkDerivation {
+@@ -32,7 +32,7 @@ let
+ 
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "0p59myc5m3ds7fh0zdz3n7l7hx6dj8bpyqxzlhdrqybsyxwpw4w3";
++    outputHash = "06i2la72ag26phlcl52qnjnkscg6adyydwbdylnwbij73q5g15v4";
+   };
+ 
+   # Point to our local deps repo
