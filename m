@@ -1,73 +1,64 @@
 From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/89] maintainers: rename enzime to Enzime
-Date: Sun, 19 Dec 2021 11:34:04 +0000
-Message-ID: <151300.patch.cc87026976e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/89] spotify-tray: init at 1.3.2
+Date: Sun, 19 Dec 2021 11:34:05 +0000
+Message-ID: <151300.patch.33bfabbe0d31@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/cc87026976e63a93ca5435b757789fb8afa3c34c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/33bfabbe0d31e30b1d702713b63b96d57c476837
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix                          | 4 ++--
- pkgs/applications/networking/syncplay/default.nix        | 2 +-
- pkgs/misc/cups/drivers/mfcl2740dwcupswrapper/default.nix | 2 +-
- pkgs/misc/cups/drivers/mfcl2740dwlpr/default.nix         | 2 +-
- 4 files changed, 5 insertions(+), 5 deletions(-)
+ .../misc/spotify-tray/default.nix             | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/misc/spotify-tray/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 532d53558a19..fb9ad4fe3af4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3481,9 +3481,9 @@
-     githubId = 5493775;
-     name = "Ente";
-   };
--  enzime = {
-+  Enzime = {
-     email = "enzime@users.noreply.github.com";
--    github = "enzime";
-+    github = "Enzime";
-     githubId = 10492681;
-     name = "Michael Hoang";
-   };
-diff --git a/pkgs/applications/networking/syncplay/default.nix b/pkgs/applications/networking/syncplay/default.nix
-index 893a2bc5fb3e..b3c40b0f2fcd 100644
---- a/pkgs/applications/networking/syncplay/default.nix
-+++ b/pkgs/applications/networking/syncplay/default.nix
-@@ -27,6 +27,6 @@ buildPythonApplication rec {
-     description = "Free software that synchronises media players";
-     license = licenses.asl20;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ enzime ];
+diff --git a/pkgs/applications/misc/spotify-tray/default.nix b/pkgs/applications/misc/spotify-tray/default.nix
+new file mode 100644
+index 000000000000..8b97d9c4851b
+--- /dev/null
++++ b/pkgs/applications/misc/spotify-tray/default.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, gtk3 }:
++
++stdenv.mkDerivation rec {
++  pname = "spotify-tray";
++  version = "1.3.2";
++
++  src = fetchFromGitHub {
++    owner = "tsmetana";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-E86rA8cBjy/bI7sZHlT40o7i23PcONXT5GTHEfcaDf0=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++
++  buildInputs = [ gtk3 ];
++
++  meta = with lib; {
++    homepage = "https://github.com/tsmetana/spotify-tray";
++    description = "Adds a tray icon to the Spotify Linux client application.";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [ Enzime ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e9ca3a89163..228dd0da0bf0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28343,6 +28343,8 @@ with pkgs;
+ 
+   spotify-qt = libsForQt5.callPackage ../applications/audio/spotify-qt { };
+ 
++  spotify-tray = callPackage ../applications/misc/spotify-tray { };
++
+   spotify-tui = callPackage ../applications/audio/spotify-tui {
+     inherit (darwin.apple_sdk.frameworks) AppKit Security;
    };
- }
-diff --git a/pkgs/misc/cups/drivers/mfcl2740dwcupswrapper/default.nix b/pkgs/misc/cups/drivers/mfcl2740dwcupswrapper/default.nix
-index a119c31517ce..2cad0ceba55b 100644
---- a/pkgs/misc/cups/drivers/mfcl2740dwcupswrapper/default.nix
-+++ b/pkgs/misc/cups/drivers/mfcl2740dwcupswrapper/default.nix
-@@ -40,6 +40,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.brother.com/";
-     license = lib.licenses.gpl2;
-     platforms = [ "x86_64-linux" "i686-linux" ];
--    maintainers = [ lib.maintainers.enzime ];
-+    maintainers = [ lib.maintainers.Enzime ];
-   };
- }
-diff --git a/pkgs/misc/cups/drivers/mfcl2740dwlpr/default.nix b/pkgs/misc/cups/drivers/mfcl2740dwlpr/default.nix
-index 38722a734a66..dc25dbb5a25f 100644
---- a/pkgs/misc/cups/drivers/mfcl2740dwlpr/default.nix
-+++ b/pkgs/misc/cups/drivers/mfcl2740dwlpr/default.nix
-@@ -38,6 +38,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.brother.com/";
-     license = lib.licenses.unfree;
-     platforms = [ "x86_64-linux" "i686-linux" ];
--    maintainers = [ lib.maintainers.enzime ];
-+    maintainers = [ lib.maintainers.Enzime ];
-   };
- }
