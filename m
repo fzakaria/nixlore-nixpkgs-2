@@ -1,40 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pylast: 4.3.0 -> 4.4.0
-Date: Sun, 19 Dec 2021 16:01:57 +0000
-Message-ID: <151333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pylast: 4.3.0 -> 4.4.0
+Date: Sun, 19 Dec 2021 16:01:58 +0000
+Message-ID: <151333.patch.b3e872b359cf@nixpkgs.nixlore.dev>
+In-Reply-To: <151333@nixpkgs.nixlore.dev>
+References: <151333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151333/commits/b3e872b359cfe2464505bf2ca7f5d123700f286c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/pylast/pylast/releases/tag/4.4.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151333
-base-commit: 87a43a4b2212bbf071a20a11b61f030a12f3ab4c
+ .../python-modules/pylast/default.nix         | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
+index 0306008aa785..098cdd33bfca 100644
+--- a/pkgs/development/python-modules/pylast/default.nix
++++ b/pkgs/development/python-modules/pylast/default.nix
+@@ -3,27 +3,32 @@
+ , certifi
+ , fetchPypi
+ , flaky
++, importlib-metadata
+ , pytestCheckHook
+ , pythonOlder
+ , setuptools-scm
+-, six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pylast";
+-  version = "4.3.0";
++  version = "4.4.0";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "71fd876e3753009bd10ea55b3f8f7c5d68591ee18a4127d257fc4a418010aa5c";
++    sha256 = "sha256-2m6+pQYBmvVxlBw1yLSAKr3kZ5WS1S0TZ1ZQ3ER+bCk=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
+ 
+   propagatedBuildInputs = [
+     certifi
+-    six
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
+   ];
+ 
+   checkInputs = [
+@@ -31,7 +36,9 @@ buildPythonPackage rec {
+     flaky
+   ];
+ 
+-  pythonImportsCheck = [ "pylast" ];
++  pythonImportsCheck = [
++    "pylast"
++  ];
+ 
+   meta = with lib; {
+     description = "Python interface to last.fm (and compatibles)";
