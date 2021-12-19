@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotify-tray: init at 1.3.2
-Date: Sun, 19 Dec 2021 23:06:02 +0000
-Message-ID: <151200.merged.1639955162@nixpkgs.nixlore.dev>
-In-Reply-To: <151200@nixpkgs.nixlore.dev>
-References: <151200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] psi-plus: add WebP support
+Date: Sun, 19 Dec 2021 23:11:27 +0000
+Message-ID: <151231.r835914178@nixpkgs.nixlore.dev>
+In-Reply-To: <151231@nixpkgs.nixlore.dev>
+References: <151231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151200
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151231#pullrequestreview-835914178
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2beba9a23a8381eb95187f46b10c3677d8f63ca1.
+Approved.
+
+Builds, nixos x86_64 & aarch64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
