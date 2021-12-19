@@ -1,21 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.xreader: 3.2.1 -> 3.2.2
-Date: Sun, 19 Dec 2021 05:36:13 +0000
-Message-ID: <150382.r835823606@nixpkgs.nixlore.dev>
-In-Reply-To: <150382@nixpkgs.nixlore.dev>
-References: <150382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nheko: add identicons support
+Date: Sun, 19 Dec 2021 06:17:33 +0000
+Message-ID: <150487.rc771902933@nixpkgs.nixlore.dev>
+In-Reply-To: <150487.rc768011991@nixpkgs.nixlore.dev>
+References: <150487@nixpkgs.nixlore.dev> <150487.rc768011991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150382#pullrequestreview-835823606
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150487#discussion_r771902933
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/qt-jdenticon/default.nix b/pkgs/development/libraries/qt-jdenticon/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "1dk2cmz34pdn79k6lq6jlbvy0gfp0w2vv1w4f8c9xmgmf6brcxq1";
+> +  };
+> +
+> +  nativeBuildInputs = [ qmake ];
+> +  buildInputs = [ qtbase ];
+> +
+> +  dontWrapQtApps = true;
 
-https://github.com/linuxmint/xreader/compare/3.2.1...3.2.2
+> I quote a paragraph from doc/languages-frameworks/qt.section.md file:
 
-Only translations update and launches and works on x86_64-linux so LGTM. Not sure about the workflow of the cinnamon team so I will wait for another committer to merge this.
-
-Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
+Fair enough, I forgot :).
