@@ -1,15 +1,17 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [pkgs.linux_rpi4] Out-of-date & cannot build.
-Date: Sat, 18 Dec 2021 01:37:46 +0000
-Message-ID: <141470.c997120014@nixpkgs.nixlore.dev>
-In-Reply-To: <141470@nixpkgs.nixlore.dev>
-References: <141470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/docker: add daemon.settings option
+Date: Sun, 19 Dec 2021 13:19:26 +0000
+Message-ID: <141549.c997390943@nixpkgs.nixlore.dev>
+In-Reply-To: <141549@nixpkgs.nixlore.dev>
+References: <141549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141470#issuecomment-997120014
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549#issuecomment-997390943
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also use option `boot.initrd.availableKernelModules = lib.mkForce [ ];` to make this.
+> Could you rebase and move the release note to the upcoming release?
+
+@roberth rebased. It is ready for rereview. I saw #150774 is related, so an optional review request for @abbradar as well.
