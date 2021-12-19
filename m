@@ -1,56 +1,39 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] Add timetagger to release notes
-Date: Sun, 19 Dec 2021 20:47:49 +0000
-Message-ID: <151364.patch.65aaf4e22dcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] pythonPackages.timetagger: 21.11.2 -> 22.1.2
+Date: Sun, 19 Dec 2021 20:47:50 +0000
+Message-ID: <151364.patch.ab58c31ecb3e@nixpkgs.nixlore.dev>
 In-Reply-To: <151364@nixpkgs.nixlore.dev>
 References: <151364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364/commits/65aaf4e22dcf77a7559b4745f1e301059f9dff82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364/commits/ab58c31ecb3ebf597f63e30ce34e80f3da87c0e0
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why the f*** would anyone ever add generated stuff to a git repository,
-where the sources for the generated stuff AND the scripts to generate
-them are in the repository?
-
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- .../doc/manual/from_md/release-notes/rl-2205.section.xml  | 8 ++++++++
- nixos/doc/manual/release-notes/rl-2205.section.md         | 2 ++
- 2 files changed, 10 insertions(+)
+ pkgs/development/python-modules/timetagger/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index e77ca0a85218..50aa2ca3893f 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -150,6 +150,14 @@
-           <link linkend="opt-services.prosody-filer.enable">services.prosody-filer</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://timetagger.app">timetagger</link>,
-+          an open source time-tracker with an intuitive user experience
-+          and powerful reporting.
-+          <link xlink:href="options.html#opt-services.timetagger.enable">services.timetagger</link>.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-22.05-incompatibilities">
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 5957f82bce92..a7f8f5a7f4e0 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -46,6 +46,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
+index c437dcaa9865..58bf190495f4 100644
+--- a/pkgs/development/python-modules/timetagger/default.nix
++++ b/pkgs/development/python-modules/timetagger/default.nix
+@@ -7,13 +7,13 @@
  
- - [prosody-filer](https://github.com/ThomasLeister/prosody-filer), a server for handling XMPP HTTP Upload requests. Available at [services.prosody-filer](#opt-services.prosody-filer.enable).
+ python3Packages.buildPythonPackage rec {
+   pname = "timetagger";
+-  version = "21.11.2";
++  version = "22.1.2";
  
-+- [timetagger](https://timetagger.app), an open source time-tracker with an intuitive user experience and powerful reporting. [services.timetagger](options.html#opt-services.timetagger.enable).
-+
- ## Backward Incompatibilities {#sec-release-22.05-incompatibilities}
+   src = fetchFromGitHub {
+     owner = "almarklein";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0fyxlm5l3xhbp2p9di51pkkb65mrwzyix74nizr2ady43ylpm07p";
++    sha256 = "0xrajx0iij7r70ch17m4y6ydyh368dn6nbjsv74pn1x8frd686rw";
+   };
  
- - `pkgs.ghc` now refers to `pkgs.targetPackages.haskellPackages.ghc`.
+   meta = with lib; {
