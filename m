@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] pythonPackages.asgineer: init at 0.8.1
-Date: Sun, 19 Dec 2021 20:47:41 +0000
-Message-ID: <151364.patch.e9d1e53c6ebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] timetagger: init at 21.11.2
+Date: Sun, 19 Dec 2021 20:47:42 +0000
+Message-ID: <151364.patch.a2a43df95535@nixpkgs.nixlore.dev>
 In-Reply-To: <151364@nixpkgs.nixlore.dev>
 References: <151364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364/commits/e9d1e53c6ebbfe512d3fd8ea76a428eb7cf3a2e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364/commits/a2a43df955355e4679acc04dc71a7c737950dd60
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,54 +14,124 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- .../python-modules/asgineer/default.nix       | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/asgineer/default.nix
+ .../python-modules/timetagger/default.nix     | 36 +++++++++++++++++
+ pkgs/servers/timetagger/default.nix           | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/python-modules/timetagger/default.nix
+ create mode 100644 pkgs/servers/timetagger/default.nix
 
-diff --git a/pkgs/development/python-modules/asgineer/default.nix b/pkgs/development/python-modules/asgineer/default.nix
+diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
 new file mode 100644
-index 000000000000..082fa7a056fe
+index 000000000000..b83b287782a1
 --- /dev/null
-+++ b/pkgs/development/python-modules/asgineer/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/timetagger/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
-+, buildPythonPackage
++, python3Packages
 +, fetchFromGitHub
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "asgineer";
-+  version = "0.8.1";
++python3Packages.buildPythonPackage rec {
++  pname = "timetagger";
++  version = "21.11.2";
 +
-+  # PyPI tarball doesn't include tests directory
 +  src = fetchFromGitHub {
 +    owner = "almarklein";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0hd1i9pc8m7sc8bkn31q4ygkmnl5vklrcziq9zkdiqaqm8clyhcx";
++    sha256 = "0fyxlm5l3xhbp2p9di51pkkb65mrwzyix74nizr2ady43ylpm07p";
++  };
++
++  meta = with lib; {
++    homepage = "https://timetagger.app";
++    license = licenses.gpl3;
++    description = "Tag your time, get the insight";
++    maintainers = with maintainers; [ matthiasbeyer ];
 +  };
 +
 +  doCheck = false;
 +
-+  meta = with lib; {
-+    description = "A really thin ASGI web framework";
-+    license = licenses.bsd2;
-+    homepage = "https://asgineer.readthedocs.io";
-+    maintainers = [ maintainers.matthiasbeyer ];
-+  };
++  propagatedBuildInputs = with python3Packages; [
++    asgineer
++    itemdb
++    jinja2
++    markdown
++    pscript
++    pyjwt
++    uvicorn
++  ];
++
++}
+diff --git a/pkgs/servers/timetagger/default.nix b/pkgs/servers/timetagger/default.nix
+new file mode 100644
+index 000000000000..5e4629f455b2
+--- /dev/null
++++ b/pkgs/servers/timetagger/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, pkgs
++, python3Packages
++, fetchFromGitHub
++
++, addr ? "127.0.0.1"
++, port ? 8082
++}:
++
++#
++# Timetagger itself is a library that a user must write a "run.py" script for
++# We provide a basic "run.py" script with this package, which simply starts
++# timetagger.
++#
++
++let
++  tt = python3Packages.timetagger;
++in
++python3Packages.buildPythonPackage rec {
++  pname = tt.name;
++  version = tt.version;
++  src = tt.src;
++  meta = tt.meta;
++
++  propagatedBuildInputs = [ tt ]
++    ++ (with python3Packages; [
++      setuptools
++    ]);
++
++  format = "custom";
++  installPhase = ''
++    mkdir -p $out/bin
++    echo "#!${pkgs.python3}/bin/python3" >> $out/bin/timetagger
++    cat run.py >> $out/bin/timetagger
++    sed -Ei 's,0\.0\.0\.0:80,${addr}:${toString port},' $out/bin/timetagger
++    chmod +x $out/bin/timetagger
++  '';
 +}
 +
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff2ae2087025..a33026a55491 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10200,6 +10200,8 @@ with pkgs;
+ 
+   timetrap = callPackage ../applications/office/timetrap { };
+ 
++  timetagger = callPackage ../servers/timetagger { };
++
+   timekeeper = callPackage ../applications/office/timekeeper { };
+ 
+   timezonemap = callPackage ../development/libraries/timezonemap { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9911784f728a..13ed5ccc9b27 100644
+index 13ed5ccc9b27..324c9ce46fcc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -634,6 +634,8 @@ in {
+@@ -9719,6 +9719,8 @@ in {
  
-   asgi-csrf = callPackage ../development/python-modules/asgi-csrf { };
+   timeout-decorator = callPackage ../development/python-modules/timeout-decorator { };
  
-+  asgineer = callPackage ../development/python-modules/asgineer { };
++  timetagger = callPackage ../development/python-modules/timetagger { };
 +
-   asgiref = callPackage ../development/python-modules/asgiref { };
+   timezonefinder = callPackage ../development/python-modules/timezonefinder { };
  
-   asmog = callPackage ../development/python-modules/asmog { };
+   tinycss2 = callPackage ../development/python-modules/tinycss2 { };
