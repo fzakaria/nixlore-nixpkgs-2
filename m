@@ -1,69 +1,68 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.cachey: init at 0.2.1
-Date: Sun, 19 Dec 2021 05:02:32 +0000
-Message-ID: <151265.patch.15423f6249e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python3Packages.pytest-mypy-plugins: init at 1.9.2
+Date: Sun, 19 Dec 2021 05:02:33 +0000
+Message-ID: <151265.patch.eb293e3d2d63@nixpkgs.nixlore.dev>
 In-Reply-To: <151265@nixpkgs.nixlore.dev>
 References: <151265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151265/commits/15423f6249e0731e82b9b7ae198f20def96b14b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151265/commits/eb293e3d2d632328f2f95a5975e3f6b778d2a2c6
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cachey/default.nix         | 30 +++++++++++++++++++
+ .../pytest-mypy-plugins/default.nix           | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/cachey/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-mypy-plugins/default.nix
 
-diff --git a/pkgs/development/python-modules/cachey/default.nix b/pkgs/development/python-modules/cachey/default.nix
+diff --git a/pkgs/development/python-modules/pytest-mypy-plugins/default.nix b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
 new file mode 100644
-index 000000000000..aff819adcad8
+index 000000000000..38b2168e13fd
 --- /dev/null
-+++ b/pkgs/development/python-modules/cachey/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
+@@ -0,0 +1,29 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, typing-extensions
-+, heapdict
-+, pytestCheckHook
-+, pythonOlder
-+}: buildPythonPackage rec {
-+  pname = "cachey";
-+  version = "0.2.1";
-+  format = "setuptools";
-+  disabled = pythonOlder "3.6";
++, chevron
++, pyyaml
++, mypy
++, pytest
++, decorator
++, regex
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-mypy-plugins";
++  version = "1.9.2";
 +  src = fetchFromGitHub {
-+    owner = "dask";
++    owner = "typeddjango";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-5USmuufrrWtmgibpfkjo9NtgN30hdl8plJfythmxM4s=";
++    sha256 = "sha256-Me5P4Q2M+gGEWlUVgQ0L048rVUOlUzVMgZZcqZPeE4Q=";
 +  };
-+  propagatedBuildInputs = [ typing-extensions heapdict ];
-+  checkInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [
-+    "cachey"
-+  ];
++  propagatedBuildInputs = [ chevron pyyaml mypy pytest decorator regex ];
++
 +  meta = with lib; {
-+    description = "Caching based on computation time and storage space";
-+    homepage = "https://github.com/dask/cachey/";
-+    license = licenses.bsd3;
++    description = "pytest plugin for testing mypy types, stubs, and plugins";
++    homepage = "https://github.com/TypedDjango/pytest-mypy-plugins";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ SomeoneSerge ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a8a2a6f0d8b9..57099c051686 100644
+index 57099c051686..999a91dbf150 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1396,6 +1396,8 @@ in {
+@@ -7633,6 +7633,8 @@ in {
  
-   cachetools = callPackage ../development/python-modules/cachetools { };
+   pytest-mypy = callPackage ../development/python-modules/pytest-mypy { };
  
-+  cachey = callPackage ../development/python-modules/cachey { };
++  pytest-mypy-plugins = callPackage ../development/python-modules/pytest-mypy-plugins { };
 +
-   cachy = callPackage ../development/python-modules/cachy { };
+   pytest-openfiles = callPackage ../development/python-modules/pytest-openfiles { };
  
-   cadquery = callPackage ../development/python-modules/cadquery {
+   pytest-order = callPackage ../development/python-modules/pytest-order { };
