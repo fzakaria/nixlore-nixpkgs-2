@@ -1,94 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 83/89] python3Packages.ghrepo-stats: init at 0.3.1
-Date: Sun, 19 Dec 2021 11:34:35 +0000
-Message-ID: <151300.patch.c57abe44ff18@nixpkgs.nixlore.dev>
+Subject: [PATCH 84/89] python3Packages.esprima: init at 4.0.1
+Date: Sun, 19 Dec 2021 11:34:36 +0000
+Message-ID: <151300.patch.7e8700b0a85b@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/c57abe44ff1826bff4bd88446a3d87bfdd6ac7f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/7e8700b0a85b9991fae88b75022d35fceeb1e6ee
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ghrepo-stats/default.nix   | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
+ .../python-modules/esprima/default.nix        | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/ghrepo-stats/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/esprima/default.nix
 
-diff --git a/pkgs/development/python-modules/ghrepo-stats/default.nix b/pkgs/development/python-modules/ghrepo-stats/default.nix
+diff --git a/pkgs/development/python-modules/esprima/default.nix b/pkgs/development/python-modules/esprima/default.nix
 new file mode 100644
-index 000000000000..0552dbbf62dc
+index 000000000000..b32a098c12bc
 --- /dev/null
-+++ b/pkgs/development/python-modules/ghrepo-stats/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/esprima/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, matplotlib
-+, PyGithub
 +, pythonOlder
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ghrepo-stats";
-+  version = "0.3.1";
++  pname = "esprima";
++  version = "4.0.1";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "mrbean-bremen";
-+    repo = pname;
++    owner = "Kronuz";
++    repo = "esprima-python";
 +    rev = "v${version}";
-+    sha256 = "sha256-W6RhVnMuOgB4GNxczx3UlSeq0RWIM7yISKEvpnrE9uk=";
++    sha256 = "WtkPCReXhxyr6pOzE9gsdIeBlLk+nSnbxkS3OowEaHo=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    matplotlib
-+    PyGithub
++  checkInputs = [
++    pytestCheckHook
 +  ];
 +
-+  # Module has no tests
-+  doCheck = false;
++  pytestFlagsArray = [
++    "test/__main__.py::TestEsprima"
++  ];
 +
 +  pythonImportsCheck = [
-+    "ghrepo_stats"
++    "esprima"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python module and CLI tool for GitHub repo statistics";
-+    homepage = "https://github.com/mrbean-bremen/ghrepo-stats";
-+    license = licenses.mit;
++    description = "Python parser for standard-compliant ECMAScript";
++    homepage = "https://github.com/Kronuz/esprima-python";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d2e24244eb8b..b157891b92cc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5610,6 +5610,8 @@ with pkgs;
- 
-   ghr = callPackage ../applications/version-management/git-and-tools/ghr { };
- 
-+  ghrepo-stats = with python3Packages; toPythonApplication ghrepo-stats;
-+
-   gibberish-detector = with python3Packages; toPythonApplication gibberish-detector;
- 
-   gibo = callPackage ../tools/misc/gibo { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 738cccc94d47..cee093b18472 100644
+index cee093b18472..3add30ce6256 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3158,6 +3158,8 @@ in {
+@@ -2560,6 +2560,8 @@ in {
  
-   ghp-import = callPackage ../development/python-modules/ghp-import { };
+   eradicate = callPackage ../development/python-modules/eradicate { };
  
-+  ghrepo-stats = callPackage ../development/python-modules/ghrepo-stats { };
++  esprima = callPackage ../development/python-modules/esprima { };
 +
-   gibberish-detector = callPackage ../development/python-modules/gibberish-detector { };
+   escapism = callPackage ../development/python-modules/escapism { };
  
-   gidgethub = callPackage ../development/python-modules/gidgethub { };
+   etcd = callPackage ../development/python-modules/etcd { };
