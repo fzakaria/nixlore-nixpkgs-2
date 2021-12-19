@@ -1,41 +1,91 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencbm: init at 0.4.99.103
-Date: Sun, 19 Dec 2021 17:32:31 +0000
-Message-ID: <151349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencbm: init at 0.4.99.103
+Date: Sun, 19 Dec 2021 17:32:32 +0000
+Message-ID: <151349.patch.d7781bebeec3@nixpkgs.nixlore.dev>
+In-Reply-To: <151349@nixpkgs.nixlore.dev>
+References: <151349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151349/commits/d7781bebeec39991123fe11e4bf36f52f23636bc
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds opencbm: a package that can be used to interface with Commodore's IEC bus making it possible to transfer data to and from 1541 floppy disk drives and other models.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151349
-base-commit: d17cf159e1151c3b17de53aceea4b87ce3cecf57
+ pkgs/tools/misc/opencbm/default.nix | 52 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/tools/misc/opencbm/default.nix
+
+diff --git a/pkgs/tools/misc/opencbm/default.nix b/pkgs/tools/misc/opencbm/default.nix
+new file mode 100644
+index 000000000000..2512747e74aa
+--- /dev/null
++++ b/pkgs/tools/misc/opencbm/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cc65
++, ncurses
++, pkg-config
++, libusb1
++}:
++
++stdenv.mkDerivation rec {
++  pname = "opencbm";
++  version = "0.4.99.103";
++
++  src = fetchFromGitHub {
++    owner = "OpenCBM";
++    repo = "OpenCBM";
++    rev = "v${version}";
++    sha256 = "06844yfgcbbwrp3iz5k8zd1zjawzbpvl131lgmkwz6d542c2k4k9";
++  };
++
++  makefile = "LINUX/Makefile";
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "ETCDIR=${placeholder "out"}/etc"
++    "UDEVRULESDIR=${placeholder "out"}/etc/udev/rules.d/"
++    "LDCONFIG=true"
++  ];
++  installTargets = "install-all";
++
++  nativeBuildInputs = [
++    cc65
++    pkg-config
++  ];
++  buildInputs = [
++    libusb1
++    ncurses
++  ];
++
++  meta = with lib; {
++    description = "Kernel driver and development library to control serial CBM devices";
++    longDescription = ''
++      Win 7/8/10, and Linux/i386/AMD64 kernel driver and development library to
++      control serial CBM devices, such as the Commodore 1541 disk drive,
++      connected to the PC's parallel port via a XM1541 or XA1541 cable. Fast
++      disk copier included. Successor of cbm4linux. Also supports the XU1541
++      and the XUM1541 devices (a.k.a. "ZoomFloppy").
++    '';
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.sander ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4bd1380e027d..5e883b39f942 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1885,6 +1885,8 @@ with pkgs;
+ 
+   pacparser = callPackage ../tools/networking/pacparser { };
+ 
++  opencbm = callPackage ../tools/misc/opencbm { };
++
+   parquet-tools = callPackage ../tools/misc/parquet-tools { };
+ 
+   pass = callPackage ../tools/security/pass { };
