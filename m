@@ -1,15 +1,15 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos-rebuild --use-remote-sudo fails with sudo error
-Date: Sat, 18 Dec 2021 14:27:46 +0000
-Message-ID: <118655.c997210119@nixpkgs.nixlore.dev>
+Date: Sun, 19 Dec 2021 22:53:16 +0000
+Message-ID: <118655.c997476468@nixpkgs.nixlore.dev>
 In-Reply-To: <118655@nixpkgs.nixlore.dev>
 References: <118655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118655#issuecomment-997210119
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118655#issuecomment-997476468
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac did you ever solve this? I'm having the same problem
+I havent looked for a solution very hard. I was hoping deploy-rs might handle it but im not sure https://github.com/serokell/deploy-rs/issues/78
