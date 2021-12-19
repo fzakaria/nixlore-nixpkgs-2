@@ -1,39 +1,17 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: fix for darwin sandbox
-Date: Sun, 19 Dec 2021 00:09:09 +0000
-Message-ID: <151247.patch.ccdaaa0788e0@nixpkgs.nixlore.dev>
-In-Reply-To: <151247@nixpkgs.nixlore.dev>
-References: <151247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idris2: add package tests
+Date: Sun, 19 Dec 2021 00:18:52 +0000
+Message-ID: <151237.c997304607@nixpkgs.nixlore.dev>
+In-Reply-To: <151237@nixpkgs.nixlore.dev>
+References: <151237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151247/commits/ccdaaa0788e0ca0134ad1a43ee8e91dd5068a624
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151237#issuecomment-997304607
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/tzdata/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index fddd1aec61ac..ce18d087284c 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     "BINDIR=$(bin)/bin"
-     "ZICDIR=$(bin)/bin"
-     "ETCDIR=$(TMPDIR)/etc"
--    "TZDEFAULT=$(TMPDIR)/etc"
-+    "TZDEFAULT=tzdefault-to-remove"
-     "LIBDIR=$(dev)/lib"
-     "MANDIR=$(man)/share/man"
-     "AWK=awk"
-@@ -54,6 +54,7 @@ stdenv.mkDerivation rec {
-   postInstall =
-     ''
-       rm $out/share/zoneinfo-posix
-+      rm $out/share/zoneinfo/tzdefault-to-remove
-       mkdir $out/share/zoneinfo/posix
-       ( cd $out/share/zoneinfo/posix; ln -s ../* .; rm posix )
-       mv $out/share/zoneinfo-leaps $out/share/zoneinfo/right
+Ah very good. I remember now. I think this might be a non-trivial problem because idris2 sets the path to use to zsh and we can't really override that without patching the idris2 binary generation.
+The alternative would be to insert zsh into the test context for darwin, which is impure; on the other hand, I'm not sure we would want idris2 generated binaries to depend directly on nix-store.
+I think I'll include zsh in the test env.
