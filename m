@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jc: 1.17.3 -> 1.17.4
-Date: Sun, 19 Dec 2021 16:36:07 +0000
-Message-ID: <150335.c997422172@nixpkgs.nixlore.dev>
-In-Reply-To: <150335@nixpkgs.nixlore.dev>
-References: <150335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghcHEAD: refine enableDwarf platform condition for darwin
+Date: Sun, 19 Dec 2021 19:18:33 +0000
+Message-ID: <150177.rc771989713@nixpkgs.nixlore.dev>
+In-Reply-To: <150177.patch.5d1fb68d8215@nixpkgs.nixlore.dev>
+References: <150177@nixpkgs.nixlore.dev> <150177.patch.5d1fb68d8215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150335#issuecomment-997422172
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150177#discussion_r771989713
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was fast ^^, thanks!
+> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+> @@ -12,9 +12,10 @@
+>    libffi ? null
+>  
+>    # Libdw.c only supports x86_64, i686 and s390x
+> -, enableDwarf ? stdenv.targetPlatform.isx86 &&
+> -                !stdenv.targetPlatform.isDarwin &&
+> -                !stdenv.targetPlatform.isWindows
+> +, enableDwarf ? (stdenv.targetPlatform.isx86 &&
+
+```suggestion
+, enableDwarf ? (stdenv.targetPlatform.isx86 ||
+```
