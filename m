@@ -1,419 +1,296 @@
 From: "Las Safin" <me@las.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] alsa-firmware: 1.2.1 -> 1.2.4
-Date: Sun, 19 Dec 2021 19:19:53 +0000
-Message-ID: <151357.patch.ee081a28a5cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] alsa-lib: 1.2.5.1 -> 1.2.6.1
+Date: Sun, 19 Dec 2021 19:19:54 +0000
+Message-ID: <151357.patch.1002c5f30b96@nixpkgs.nixlore.dev>
 In-Reply-To: <151357@nixpkgs.nixlore.dev>
 References: <151357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151357/commits/ee081a28a5cf28ae6e1cd8508f7537173ffe505d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151357/commits/1002c5f30b96f8ce754b6539552a2ca4d885ec27
 X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @sternenseemann and @collares !
 ---
- .../alsa-project/alsa-firmware/cross.patch    | 347 ------------------
- .../alsa-project/alsa-firmware/default.nix    |  21 +-
- 2 files changed, 9 insertions(+), 359 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/alsa-project/alsa-firmware/cross.patch
+ .../alsa-lib/alsa-plugin-conf-multilib.patch  | 232 ------------------
+ .../linux/alsa-project/alsa-lib/default.nix   |  14 +-
+ 2 files changed, 3 insertions(+), 243 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch
 
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-firmware/cross.patch b/pkgs/os-specific/linux/alsa-project/alsa-firmware/cross.patch
+diff --git a/pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch b/pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch
 deleted file mode 100644
-index 989ccea2b984..000000000000
---- a/pkgs/os-specific/linux/alsa-project/alsa-firmware/cross.patch
+index b17df9a492e5..000000000000
+--- a/pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch
 +++ /dev/null
-@@ -1,347 +0,0 @@
----- a/hdsploader/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/hdsploader/Makefile.am	2019-06-28 00:43:41.557803832 +0800
--@@ -32,5 +32,14 @@
-- 	     tobin.c
-- CLEANFILES = $(dsp_hex_files)
-- 
---$(dsp_hex_files): tobin
---	./tobin
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
+@@ -1,232 +0,0 @@
+-diff --git a/src/control/control.c b/src/control/control.c
+-index d66ed75..42cecad 100644
+---- a/src/control/control.c
+-+++ b/src/control/control.c
+-@@ -838,6 +838,10 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
+- #ifndef PIC
+- 	extern void *snd_control_open_symbols(void);
+- #endif
 -+
--+$(tobin_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(tobin_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(tobin_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
+-+	snd_config_t *libs = NULL;
+-+	const char *libs_lib = NULL;
 -+
--+tobin$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
+- 	if (snd_config_get_type(ctl_conf) != SND_CONFIG_TYPE_COMPOUND) {
+- 		if (name)
+- 			SNDERR("Invalid type for CTL %s definition", name);
+-@@ -879,6 +883,19 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
+- 					SNDERR("Invalid type for %s", id);
+- 					goto _err;
+- 				}
 -+
--+$(dsp_hex_files): tobin$(BUILD_EXEEXT)
--+	./$<
----- a/m4/ax_prog_cc_for_build.m4	2019-06-27 15:50:02.274134717 +0800
--+++ b/m4/ax_prog_cc_for_build.m4	2019-06-28 01:32:45.088117432 +0800
--@@ -0,0 +1,125 @@
--+# ===========================================================================
--+#   https://www.gnu.org/software/autoconf-archive/ax_prog_cc_for_build.html
--+# ===========================================================================
--+#
--+# SYNOPSIS
--+#
--+#   AX_PROG_CC_FOR_BUILD
--+#
--+# DESCRIPTION
--+#
--+#   This macro searches for a C compiler that generates native executables,
--+#   that is a C compiler that surely is not a cross-compiler. This can be
--+#   useful if you have to generate source code at compile-time like for
--+#   example GCC does.
--+#
--+#   The macro sets the CC_FOR_BUILD and CPP_FOR_BUILD macros to anything
--+#   needed to compile or link (CC_FOR_BUILD) and preprocess (CPP_FOR_BUILD).
--+#   The value of these variables can be overridden by the user by specifying
--+#   a compiler with an environment variable (like you do for standard CC).
--+#
--+#   It also sets BUILD_EXEEXT and BUILD_OBJEXT to the executable and object
--+#   file extensions for the build platform, and GCC_FOR_BUILD to `yes' if
--+#   the compiler we found is GCC. All these variables but GCC_FOR_BUILD are
--+#   substituted in the Makefile.
--+#
--+# LICENSE
--+#
--+#   Copyright (c) 2008 Paolo Bonzini <bonzini@gnu.org>
--+#
--+#   Copying and distribution of this file, with or without modification, are
--+#   permitted in any medium without royalty provided the copyright notice
--+#   and this notice are preserved. This file is offered as-is, without any
--+#   warranty.
+-+				continue;
+-+			}
+-+			// Handle an array of extra libs.
+-+			if (strcmp(id, "libs") == 0) {
+-+				if (snd_config_get_type(n) != SND_CONFIG_TYPE_COMPOUND) {
+-+					SNDERR("Invalid type for libs definition in CTL %s definition",
+-+						str);
+-+					goto _err;
+-+				}
 -+
--+#serial 9
+-+				libs = n;
 -+
--+AU_ALIAS([AC_PROG_CC_FOR_BUILD], [AX_PROG_CC_FOR_BUILD])
--+AC_DEFUN([AX_PROG_CC_FOR_BUILD], [dnl
--+AC_REQUIRE([AC_PROG_CC])dnl
--+AC_REQUIRE([AC_PROG_CPP])dnl
--+AC_REQUIRE([AC_EXEEXT])dnl
--+AC_REQUIRE([AC_CANONICAL_HOST])dnl
+- 				continue;
+- 			}
+- 			if (strcmp(id, "open") == 0) {
+-@@ -903,7 +920,62 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
+- 		open_name = buf;
+- 		sprintf(buf, "_snd_ctl_%s_open", str);
+- 	}
+--	if (!lib) {
 -+
--+dnl Use the standard macros, but make them use other variable names
--+dnl
--+pushdef([ac_cv_prog_CPP], ac_cv_build_prog_CPP)dnl
--+pushdef([ac_cv_prog_gcc], ac_cv_build_prog_gcc)dnl
--+pushdef([ac_cv_prog_cc_works], ac_cv_build_prog_cc_works)dnl
--+pushdef([ac_cv_prog_cc_cross], ac_cv_build_prog_cc_cross)dnl
--+pushdef([ac_cv_prog_cc_g], ac_cv_build_prog_cc_g)dnl
--+pushdef([ac_cv_exeext], ac_cv_build_exeext)dnl
--+pushdef([ac_cv_objext], ac_cv_build_objext)dnl
--+pushdef([ac_exeext], ac_build_exeext)dnl
--+pushdef([ac_objext], ac_build_objext)dnl
--+pushdef([CC], CC_FOR_BUILD)dnl
--+pushdef([CPP], CPP_FOR_BUILD)dnl
--+pushdef([CFLAGS], CFLAGS_FOR_BUILD)dnl
--+pushdef([CPPFLAGS], CPPFLAGS_FOR_BUILD)dnl
--+pushdef([LDFLAGS], LDFLAGS_FOR_BUILD)dnl
--+pushdef([host], build)dnl
--+pushdef([host_alias], build_alias)dnl
--+pushdef([host_cpu], build_cpu)dnl
--+pushdef([host_vendor], build_vendor)dnl
--+pushdef([host_os], build_os)dnl
--+pushdef([ac_cv_host], ac_cv_build)dnl
--+pushdef([ac_cv_host_alias], ac_cv_build_alias)dnl
--+pushdef([ac_cv_host_cpu], ac_cv_build_cpu)dnl
--+pushdef([ac_cv_host_vendor], ac_cv_build_vendor)dnl
--+pushdef([ac_cv_host_os], ac_cv_build_os)dnl
--+pushdef([ac_cpp], ac_build_cpp)dnl
--+pushdef([ac_compile], ac_build_compile)dnl
--+pushdef([ac_link], ac_build_link)dnl
+-+#ifndef PIC
+-+	snd_control_open_symbols();
+-+#endif
 -+
--+save_cross_compiling=$cross_compiling
--+save_ac_tool_prefix=$ac_tool_prefix
--+cross_compiling=no
--+ac_tool_prefix=
+-+	// Normal alsa behaviour when there is no libs array.
+-+	if (!libs) {
+-+		if (lib) {
+-+			open_func = snd_dlobj_cache_get(lib, open_name,
+-+				SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 1);
+-+		}
+-+	}
+-+	// Handle libs array.
+-+	// Suppresses error messages if any function is loaded successfully.
+-+	else {
+-+		if (lib) {
+-+			open_func = snd_dlobj_cache_get(lib, open_name,
+-+				SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 0);
+-+		}
 -+
--+AC_PROG_CC
--+AC_PROG_CPP
--+AC_EXEEXT
+-+		if (!open_func) {
+-+			snd_config_for_each(i, next, libs) {
+-+				snd_config_t *n = snd_config_iterator_entry(i);
 -+
--+ac_tool_prefix=$save_ac_tool_prefix
--+cross_compiling=$save_cross_compiling
+-+				err = snd_config_get_string(n, &libs_lib);
+-+				if (err < 0) {
+-+					SNDERR("Invalid entry in CTL %s libs definition", str);
+-+					goto _err;
+-+				}
 -+
--+dnl Restore the old definitions
--+dnl
--+popdef([ac_link])dnl
--+popdef([ac_compile])dnl
--+popdef([ac_cpp])dnl
--+popdef([ac_cv_host_os])dnl
--+popdef([ac_cv_host_vendor])dnl
--+popdef([ac_cv_host_cpu])dnl
--+popdef([ac_cv_host_alias])dnl
--+popdef([ac_cv_host])dnl
--+popdef([host_os])dnl
--+popdef([host_vendor])dnl
--+popdef([host_cpu])dnl
--+popdef([host_alias])dnl
--+popdef([host])dnl
--+popdef([LDFLAGS])dnl
--+popdef([CPPFLAGS])dnl
--+popdef([CFLAGS])dnl
--+popdef([CPP])dnl
--+popdef([CC])dnl
--+popdef([ac_objext])dnl
--+popdef([ac_exeext])dnl
--+popdef([ac_cv_objext])dnl
--+popdef([ac_cv_exeext])dnl
--+popdef([ac_cv_prog_cc_g])dnl
--+popdef([ac_cv_prog_cc_cross])dnl
--+popdef([ac_cv_prog_cc_works])dnl
--+popdef([ac_cv_prog_gcc])dnl
--+popdef([ac_cv_prog_CPP])dnl
+-+				if (!open_func) {
+-+					open_func = snd_dlobj_cache_get(libs_lib, open_name,
+-+						SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 0);
+-+				}
+-+			}
+-+		}
 -+
--+dnl Finally, set Makefile variables
--+dnl
--+BUILD_EXEEXT=$ac_build_exeext
--+BUILD_OBJEXT=$ac_build_objext
--+AC_SUBST(BUILD_EXEEXT)dnl
--+AC_SUBST(BUILD_OBJEXT)dnl
--+AC_SUBST([CFLAGS_FOR_BUILD])dnl
--+AC_SUBST([CPPFLAGS_FOR_BUILD])dnl
--+AC_SUBST([LDFLAGS_FOR_BUILD])dnl
--+])
----- a/configure.ac	2019-06-27 23:58:31.045413144 +0800
--+++ b/configure.ac	2019-06-28 01:45:36.511771656 +0800
--@@ -1,6 +1,8 @@
-- AC_PREREQ(2.59)
-- AC_INIT(alsa-firmware, 1.0.29)
--+AC_CONFIG_MACRO_DIR([m4])
-- AC_PROG_CC
--+AC_PROG_CC_FOR_BUILD
-- AC_PROG_INSTALL
-- AC_PROG_LN_S
-- AC_HEADER_STDC
----- a/vxloader/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/vxloader/Makefile.am	2019-06-28 01:55:19.525947146 +0800
--@@ -43,5 +43,14 @@
-- hotplugfw_DATA = 
-- endif
-- 
---%.xlx: %.rbt toxlx
---	./toxlx < $< > $@
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
+-+		// Print error messages.
+-+		if (!open_func) {
+-+			if (lib) {
+-+				SNDERR("Either %s cannot be opened or %s was not defined inside",
+-+					lib, open_name);
+-+			}
 -+
--+$(toxlx_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(toxlx_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(toxlx_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
+-+			snd_config_for_each(i, next, libs) {
+-+				snd_config_t *n = snd_config_iterator_entry(i);
 -+
--+toxlx$(BUILD_EXEEXT): $(toxlx_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
+-+				snd_config_get_string(n, &libs_lib);
+-+				SNDERR("Either %s cannot be opened or %s was not defined inside",
+-+					libs_lib, open_name);
+-+			}
+-+		}
+-+	}
 -+
--+%.xlx: %.rbt toxlx$(BUILD_EXEEXT)
--+	./toxlx$(BUILD_EXEEXT) < $< > $@
----- a/echoaudio/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/echoaudio/Makefile.am	2019-06-28 02:00:00.579426080 +0800
--@@ -74,33 +74,42 @@
-- hotplugfw_DATA = 
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer DSP/LoaderDSP.c loader_dsp.fw
---	./fw_writer DSP/Darla20DSP.c darla20_dsp.fw
---	./fw_writer DSP/Gina20DSP.c gina20_dsp.fw
---	./fw_writer DSP/Layla20DSP.c layla20_dsp.fw
---	./fw_writer ASIC/LaylaASIC.c layla20_asic.fw
---	./fw_writer DSP/Darla24DSP.c darla24_dsp.fw
---	./fw_writer DSP/Gina24DSP.c gina24_301_dsp.fw
---	./fw_writer ASIC/Gina24ASIC.c gina24_301_asic.fw
---	./fw_writer DSP/Gina24_361DSP.c gina24_361_dsp.fw
---	./fw_writer ASIC/Gina24ASIC_361.c gina24_361_asic.fw
---	./fw_writer DSP/Layla24DSP.c layla24_dsp.fw
---	./fw_writer ASIC/Layla24_1ASIC.c layla24_1_asic.fw
---	./fw_writer ASIC/Layla24_2A_ASIC.c layla24_2A_asic.fw
---	./fw_writer ASIC/Layla24_2S_ASIC.c layla24_2S_asic.fw
---	./fw_writer DSP/MonaDSP.c mona_301_dsp.fw
---	./fw_writer ASIC/Mona1ASIC48.c mona_301_1_asic_48.fw
---	./fw_writer ASIC/Mona1ASIC96.c mona_301_1_asic_96.fw
---	./fw_writer DSP/Mona361DSP.c mona_361_dsp.fw
---	./fw_writer ASIC/Mona1ASIC48_361.c mona_361_1_asic_48.fw
---	./fw_writer ASIC/Mona1ASIC96_361.c mona_361_1_asic_96.fw
---	./fw_writer ASIC/Mona2ASIC.c mona_2_asic.fw
---	./fw_writer DSP/MiaDSP.c mia_dsp.fw
---	./fw_writer DSP/Echo3gDSP.c echo3g_dsp.fw
---	./fw_writer ASIC/3G_ASIC.c 3g_asic.fw
---	./fw_writer DSP/IndigoDSP.c indigo_dsp.fw
---	./fw_writer DSP/IndigoIODSP.c indigo_io_dsp.fw
---	./fw_writer DSP/IndigoIOxDSP.c indigo_iox_dsp.fw
---	./fw_writer DSP/IndigoDJDSP.c indigo_dj_dsp.fw
---	./fw_writer DSP/IndigoDJxDSP.c indigo_djx_dsp.fw
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
+-+	// Look in ALSA_PLUGIN_DIR iff we found nowhere else to look.
+-+	if (!lib && (!libs || !libs_lib)) {
+- 		const char *const *build_in = build_in_ctls;
+- 		while (*build_in) {
+- 			if (!strcmp(*build_in, str))
+-@@ -919,12 +991,11 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
+- 			lib = buf1;
+- 			sprintf(buf1, "%s/libasound_module_ctl_%s.so", ALSA_PLUGIN_DIR, str);
+- 		}
+--	}
+--#ifndef PIC
+--	snd_control_open_symbols();
+--#endif
+--	open_func = snd_dlobj_cache_get(lib, open_name,
 -+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
+-+		open_func = snd_dlobj_cache_get(lib, open_name,
+- 			SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 1);
+-+	}
 -+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
+- 	if (open_func) {
+- 		err = open_func(ctlp, name, ctl_root, ctl_conf, mode);
+- 		if (err >= 0) {
+-diff --git a/src/pcm/pcm.c b/src/pcm/pcm.c
+-index 2e24338..7f489f4 100644
+---- a/src/pcm/pcm.c
+-+++ b/src/pcm/pcm.c
+-@@ -2116,6 +2116,10 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
+- #ifndef PIC
+- 	extern void *snd_pcm_open_symbols(void);
+- #endif
 -+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT) DSP/LoaderDSP.c loader_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Darla20DSP.c darla20_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Gina20DSP.c gina20_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Layla20DSP.c layla20_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/LaylaASIC.c layla20_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Darla24DSP.c darla24_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Gina24DSP.c gina24_301_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Gina24ASIC.c gina24_301_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Gina24_361DSP.c gina24_361_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Gina24ASIC_361.c gina24_361_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Layla24DSP.c layla24_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Layla24_1ASIC.c layla24_1_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Layla24_2A_ASIC.c layla24_2A_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Layla24_2S_ASIC.c layla24_2S_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/MonaDSP.c mona_301_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC48.c mona_301_1_asic_48.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC96.c mona_301_1_asic_96.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Mona361DSP.c mona_361_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC48_361.c mona_361_1_asic_48.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC96_361.c mona_361_1_asic_96.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Mona2ASIC.c mona_2_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/MiaDSP.c mia_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Echo3gDSP.c echo3g_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/3G_ASIC.c 3g_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/IndigoDSP.c indigo_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/IndigoIODSP.c indigo_io_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/IndigoIOxDSP.c indigo_iox_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/IndigoDJDSP.c indigo_dj_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/IndigoDJxDSP.c indigo_djx_dsp.fw
----- a/emu/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/emu/Makefile.am	2019-06-28 02:01:37.856710042 +0800
--@@ -22,5 +22,14 @@
-- hotplugfw_DATA = 
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
+-+	snd_config_t *libs = NULL;
+-+	const char *libs_lib = NULL;
 -+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
+- 	if (snd_config_get_type(pcm_conf) != SND_CONFIG_TYPE_COMPOUND) {
+- 		char *val;
+- 		id = NULL;
+-@@ -2160,6 +2164,19 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
+- 					SNDERR("Invalid type for %s", id);
+- 					goto _err;
+- 				}
 -+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
+-+				continue;
+-+			}
+-+			// Handle an array of extra libs.
+-+			if (strcmp(id, "libs") == 0) {
+-+				if (snd_config_get_type(n) != SND_CONFIG_TYPE_COMPOUND) {
+-+					SNDERR("Invalid type for libs definition in PCM %s definition",
+-+						str);
+-+					goto _err;
+-+				}
 -+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT)
----- a/maestro3/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/maestro3/Makefile.am	2019-06-28 02:03:13.704828106 +0800
--@@ -17,5 +17,14 @@
-- hotplugfw_DATA =
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
+-+				libs = n;
 -+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
+- 				continue;
+- 			}
+- 			if (strcmp(id, "open") == 0) {
+-@@ -2184,7 +2201,62 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
+- 		open_name = buf;
+- 		sprintf(buf, "_snd_pcm_%s_open", str);
+- 	}
+--	if (!lib) {
 -+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
+-+#ifndef PIC
+-+	snd_pcm_open_symbols();	/* this call is for static linking only */
+-+#endif
 -+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT)
----- a/sb16/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/sb16/Makefile.am	2019-06-28 02:04:37.121743871 +0800
--@@ -18,5 +18,14 @@
-- hotplugfw_DATA =
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
+-+	// Normal alsa behaviour when there is no libs array.
+-+	if (!libs) {
+-+		if (lib) {
+-+			open_func = snd_dlobj_cache_get(lib, open_name,
+-+				SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 1);
+-+		}
+-+	}
+-+	// Handle libs array.
+-+	// Suppresses error messages if any function is loaded successfully.
+-+	else {
+-+		if (lib) {
+-+			open_func = snd_dlobj_cache_get(lib, open_name,
+-+				SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 0);
+-+		}
 -+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
+-+		if (!open_func) {
+-+			snd_config_for_each(i, next, libs) {
+-+				snd_config_t *n = snd_config_iterator_entry(i);
 -+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
+-+				err = snd_config_get_string(n, &libs_lib);
+-+				if (err < 0) {
+-+					SNDERR("Invalid entry in PCM %s libs definition", str);
+-+					goto _err;
+-+				}
 -+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT)
----- a/wavefront/Makefile.am	2019-06-28 02:07:27.003727160 +0800
--+++ b/wavefront/Makefile.am	2019-06-28 02:07:46.477947626 +0800
--@@ -17,5 +17,14 @@
-- hotplugfw_DATA =
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
+-+				if (!open_func) {
+-+					open_func = snd_dlobj_cache_get(libs_lib, open_name,
+-+						SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 0);
+-+				}
+-+			}
+-+		}
 -+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
+-+		// Print error messages.
+-+		if (!open_func) {
+-+			if (lib) {
+-+				SNDERR("Either %s cannot be opened or %s was not defined inside",
+-+					lib, open_name);
+-+			}
 -+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
+-+			snd_config_for_each(i, next, libs) {
+-+				snd_config_t *n = snd_config_iterator_entry(i);
 -+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT)
----- a/ymfpci/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/ymfpci/Makefile.am	2019-06-28 02:09:02.487797826 +0800
--@@ -17,5 +17,14 @@
-- hotplugfw_DATA =
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
+-+				snd_config_get_string(n, &libs_lib);
+-+				SNDERR("Either %s cannot be opened or %s was not defined inside",
+-+					libs_lib, open_name);
+-+			}
+-+		}
+-+	}
 -+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
+-+	// Look in ALSA_PLUGIN_DIR iff we found nowhere else to look.
+-+	if (!lib && (!libs || !libs_lib)) {
+- 		const char *const *build_in = build_in_pcms;
+- 		while (*build_in) {
+- 			if (!strcmp(*build_in, str))
+-@@ -2200,12 +2272,11 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
+- 			lib = buf1;
+- 			sprintf(buf1, "%s/libasound_module_pcm_%s.so", ALSA_PLUGIN_DIR, str);
+- 		}
+--	}
+--#ifndef PIC
+--	snd_pcm_open_symbols();	/* this call is for static linking only */
+--#endif
+--	open_func = snd_dlobj_cache_get(lib, open_name,
 -+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
+-+		open_func = snd_dlobj_cache_get(lib, open_name,
+- 			SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 1);
+-+	}
 -+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT)
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-firmware/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-firmware/default.nix
-index 8ad48c41408b..a1eb19ef3035 100644
---- a/pkgs/os-specific/linux/alsa-project/alsa-firmware/default.nix
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-firmware/default.nix
-@@ -1,20 +1,16 @@
--{ lib, stdenv, buildPackages, autoreconfHook, fetchurl, fetchpatch }:
-+{ lib, buildPackages, stdenv, autoreconfHook, fetchurl }:
+- 	if (open_func) {
+- 		err = open_func(pcmp, name, pcm_root, pcm_conf, stream, mode);
+- 		if (err >= 0) {
+diff --git a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
+index a23502714827..013128e6b61c 100644
+--- a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
++++ b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
+@@ -7,24 +7,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "alsa-firmware";
--  version = "1.2.1";
-+  version = "1.2.4";
+   pname = "alsa-lib";
+-  version = "1.2.5.1";
++  version = "1.2.6.1";
  
    src = fetchurl {
-     url = "mirror://alsa/firmware/alsa-firmware-${version}.tar.bz2";
--    sha256 = "1aq8z8ajpjvcx7bwhwp36bh5idzximyn77ygk3ifs0my3mbpr8mf";
-+    sha256 = "sha256-tnttfQi8/CR+9v8KuIqZwYgwWjz1euLf0LzZpbNs1bs=";
+     url = "mirror://alsa/lib/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-YoQh2VDOyvI03j+JnVIMCmkjMTyWStdR/6wIHfMxQ44=";
++    sha256 = "rVgpk9Us21+xWaC+q2CmrFfqsMwb34XcTbbWGX8CMz8=";
    };
  
--  patches = [ (fetchpatch {
--    url = "https://github.com/alsa-project/alsa-firmware/commit/a8a478485a999ff9e4a8d8098107d3b946b70288.patch";
--    sha256 = "0zd7vrgz00hn02va5bkv7qj2395a1rl6f8jq1mwbryxs7hiysb78";
--  }) ];
+-  patches = [
+-    ./alsa-plugin-conf-multilib.patch
+-  ];
 -
--  nativeBuildInputs = [ autoreconfHook buildPackages.stdenv.cc ];
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  nativeBuildInputs = [ autoreconfHook ];
+   enableParallelBuilding = true;
  
-   configureFlags = [
-     "--with-hotplug-dir=$(out)/lib/firmware"
-@@ -32,10 +28,11 @@ stdenv.mkDerivation rec {
-     rm -rf $out/bin
-   '';
+-  # Fix pcm.h file in order to prevent some compilation bugs
+-  postPatch = ''
+-    sed -i -e 's|//int snd_pcm_mixer_element(snd_pcm_t \*pcm, snd_mixer_t \*mixer, snd_mixer_elem_t \*\*elem);|/\*int snd_pcm_mixer_element(snd_pcm_t \*pcm, snd_mixer_t \*mixer, snd_mixer_elem_t \*\*elem);\*/|' include/pcm.h
+-  '';
+-
+   postInstall = ''
+     ln -s ${alsa-ucm-conf}/share/alsa/{ucm,ucm2} $out/share/alsa
+     ln -s ${alsa-topology-conf}/share/alsa/topology $out/share/alsa
+@@ -43,5 +34,6 @@ stdenv.mkDerivation rec {
  
--  meta = {
-+  meta = with lib; {
-     homepage = "http://www.alsa-project.org/";
-     description = "Soundcard firmwares from the alsa project";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
+     license = licenses.lgpl21Plus;
+     platforms = platforms.linux;
 +    maintainers = [ maintainers.l-as ];
    };
  }
