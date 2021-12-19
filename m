@@ -1,60 +1,39 @@
-From: "RonjaPonja" <RonjaPonja@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Building nixpkgs.icoutils on darwin fails
-Date: Sun, 19 Dec 2021 16:21:53 +0000
-Message-ID: <151338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mgba: 0.9.2 -> 0.9.3
+Date: Sun, 19 Dec 2021 16:22:36 +0000
+Message-ID: <151339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151338
-X-GitHub-Login: RonjaPonja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151339
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-Building nixpkgs.icoutils on arm64 darwin fails with the following error:
-`/nix/store/ypqm9riz1gr599jdv9sh45g1wfknnqsj-libSystem-11.0.0/include/stdlib.h:181:5: error: 'TARGET_OS_IPHONE' is not defined, evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]`
+###### Things done
 
-Haven't reproed, but [looks also broken on AMD64](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.icoutils.x86_64-darwin).
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Try to build it with something like `nix-build ~/repos/upstream/nixpkgs -A icoutils`
-2. Get the error above. [Full build log here](https://gist.github.com/HerrSpace/982beec8915e207b485c745539ad979c#file-gistfile1-txt-L1738)
-
-### Expected behavior
-The build should succeed.
-
-### Additional context
-- It seems to me like TARGET_OS_IPHONE is defined [here in Libsystem](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix#L71)
-- It's unclear to me how to reference Libsystem properly from icoutils.
-
-### Notify maintainers
-- Maybe the Libsystem maintainers can enlighten me here :) @copumpkin @gridaphobe 
-- Also @matthewbauer who [marked icoutils as supported by darwin here](https://github.com/NixOS/nixpkgs/commit/fe9b9e7f38999ca219ad9e6b4cf6447320ec9b70)
-
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.2.0, macOS 12.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixpkgs-22.05pre339191.e1f9e754a40"`
- - channels(space): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nixpkgs.ghidra-bin
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/151338
+GitHub: https://github.com/NixOS/nixpkgs/pull/151339
+base-commit: 87a43a4b2212bbf071a20a11b61f030a12f3ab4c
