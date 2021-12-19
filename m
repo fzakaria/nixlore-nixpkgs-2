@@ -1,100 +1,36 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/89] transcribe: 9.00 -> 9.10
-Date: Sun, 19 Dec 2021 11:33:16 +0000
-Message-ID: <151300.patch.904c1bc0ff47@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/89] nano: 5.9 -> 6.0
+Date: Sun, 19 Dec 2021 11:33:17 +0000
+Message-ID: <151300.patch.eac981032612@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/904c1bc0ff47c441cea5ce6e9485dd32541f2c53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/eac981032612b0156d6e4a51f7635218a9cd8b5d
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/audio/transcribe/default.nix | 63 +++++++++++++++----
- 1 file changed, 50 insertions(+), 13 deletions(-)
+ pkgs/applications/editors/nano/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/transcribe/default.nix b/pkgs/applications/audio/transcribe/default.nix
-index 9061c38f19c3..d10a0d879418 100644
---- a/pkgs/applications/audio/transcribe/default.nix
-+++ b/pkgs/applications/audio/transcribe/default.nix
-@@ -1,27 +1,64 @@
--{ stdenv, fetchzip, lib, wrapGAppsHook, alsa-lib, atk, cairo, gdk-pixbuf
--, glib, gst_all_1,  gtk3, libSM, libX11, libpng12, pango, zlib }:
-+{ stdenv
-+, fetchzip
-+, lib
-+, wrapGAppsHook
-+, alsa-lib
-+, atk
-+, cairo
-+, fontconfig
-+, gdk-pixbuf
-+, glib
-+, gst_all_1
-+, gtk3
-+, libSM
-+, libX11
-+, libXtst
-+, libpng12
-+, pango
-+, zlib
-+}:
+diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
+index f7fb1b5bfc6a..ffef9c5988bc 100644
+--- a/pkgs/applications/editors/nano/default.nix
++++ b/pkgs/applications/editors/nano/default.nix
+@@ -16,11 +16,11 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "transcribe";
--  version = "9.00";
-+  version = "9.10";
+ in stdenv.mkDerivation rec {
+   pname = "nano";
+-  version = "5.9";
++  version = "6.0";
  
--  src = if stdenv.hostPlatform.system == "x86_64-linux" then
--    fetchzip {
--      url = "https://www.seventhstring.com/xscribe/downlo/xscsetup-9.00.0.tar.gz";
--      sha256 = "0mgjx0hnps3jmc2d9hkskxbmwcqf7f9jx595j5sc501br1l84sdf";
--    }
--  else throw "Platform not supported";
-+  src =
-+    if stdenv.hostPlatform.system == "x86_64-linux" then
-+      fetchzip
-+        {
-+          url = "https://www.seventhstring.com/xscribe/downlo/xscsetup-9.10.0.tar.gz";
-+          sha256 = "sha256-6+P2qdjyvCzwrXYgw2yeG+hu8W5t6E0RCZx6Znkvj3g=";
-+        }
-+    else throw "Platform not supported";
+   src = fetchurl {
+     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
+-    sha256 = "dX24zaS7KHNZnkd4OvRj47VHpiewyrsw6nv3H7TCSTc=";
++    sha256 = "k6yMtotK0Q4KrrgKLdFcW7ietmWkhE960Bxn78sWnqI=";
+   };
  
-   nativeBuildInputs = [ wrapGAppsHook ];
- 
--  buildInputs = with gst_all_1; [ gst-plugins-base gst-plugins-good
--    gst-plugins-bad gst-plugins-ugly ];
-+  buildInputs = with gst_all_1; [
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-bad
-+    gst-plugins-ugly
-+  ];
- 
-   dontPatchELF = true;
- 
-   libPath = with gst_all_1; lib.makeLibraryPath [
--    stdenv.cc.cc glib gtk3 atk pango cairo gdk-pixbuf alsa-lib
--    libX11 libSM libpng12 gstreamer gst-plugins-base zlib
-+    stdenv.cc.cc
-+    glib
-+    gtk3
-+    atk
-+    fontconfig
-+    pango
-+    cairo
-+    gdk-pixbuf
-+    alsa-lib
-+    libX11
-+    libXtst
-+    libSM
-+    libpng12
-+    gstreamer
-+    gst-plugins-base
-+    zlib
-   ];
- 
-   installPhase = ''
+   nativeBuildInputs = [ texinfo ] ++ optional enableNls gettext;
