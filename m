@@ -1,38 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/89] checkip: 0.16.1 -> 0.16.2
-Date: Sun, 19 Dec 2021 11:34:23 +0000
-Message-ID: <151300.patch.8dc864f69e91@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/89] python3Packages.boschshcpy: 0.2.24 -> 0.2.27
+Date: Sun, 19 Dec 2021 11:34:24 +0000
+Message-ID: <151300.patch.14715f55be5e@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/8dc864f69e911abd34f3a1f1679df57dfe5951e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/14715f55be5eb7b17684f1f0a43c4db9679130f3
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/checkip/default.nix | 4 ++--
+ pkgs/development/python-modules/boschshcpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/checkip/default.nix b/pkgs/tools/networking/checkip/default.nix
-index 6baf1a9a3221..94d83b9f3981 100644
---- a/pkgs/tools/networking/checkip/default.nix
-+++ b/pkgs/tools/networking/checkip/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/boschshcpy/default.nix b/pkgs/development/python-modules/boschshcpy/default.nix
+index 46adb7c8c60f..ea8525d0a416 100644
+--- a/pkgs/development/python-modules/boschshcpy/default.nix
++++ b/pkgs/development/python-modules/boschshcpy/default.nix
+@@ -10,7 +10,7 @@
  
- buildGoModule rec {
-   pname = "checkip";
--  version = "0.16.1";
-+  version = "0.16.2";
+ buildPythonPackage rec {
+   pname = "boschshcpy";
+-  version = "0.2.24";
++  version = "0.2.27";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "jreisinger";
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "tschamm";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-XIrGza8yMC1lrSXiaEADcft4UkaZ33R6LW4ug0+8sxs=";
-+    sha256 = "sha256-ktAb5kUwEE4xCgsuj0gO4jP6EybOBLjdlskUF/zwrqU=";
+     rev = version;
+-    sha256 = "sha256-hvanimPWTKzOHRwJhynzO/4Z1jGlLopk4ogU3KHTEyc=";
++    sha256 = "sha256-xlkLMCLo1tut1mLj/L9YcRn16+GVKXJSSkpClBh1ujI=";
    };
  
-   vendorSha256 = "sha256-4XA7B0gmFE52VoKiPLsa0urPS7IdzrTBXuU4wZv/Lag=";
+   propagatedBuildInputs = [
