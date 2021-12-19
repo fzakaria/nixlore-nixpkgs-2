@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] python3Packages.capstone: enable for non-x86
-Date: Sun, 19 Dec 2021 04:56:10 +0000
-Message-ID: <151264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.capstone: enable for non-x86
+Date: Sun, 19 Dec 2021 04:56:11 +0000
+Message-ID: <151264.patch.aee882a0d2d1@nixpkgs.nixlore.dev>
+In-Reply-To: <151264@nixpkgs.nixlore.dev>
+References: <151264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151264/commits/aee882a0d2d18904e0e88aeff95eb1a153394943
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #148497.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 5e58aed9382d2897384c808c4545485ff2e012c7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151264
-base-commit: 251df4d8550b53e3fbacafc0d32be2643627b0f9
+ pkgs/development/python-modules/capstone/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/capstone/default.nix b/pkgs/development/python-modules/capstone/default.nix
+index e6c42ac0c4d6..f10f34c381d4 100644
+--- a/pkgs/development/python-modules/capstone/default.nix
++++ b/pkgs/development/python-modules/capstone/default.nix
+@@ -31,7 +31,5 @@ buildPythonPackage rec {
+     license = licenses.bsdOriginal;
+     description = "Python bindings for Capstone disassembly engine";
+     maintainers = with maintainers; [ bennofs ris ];
+-    # creates a manylinux2014-x86_64 wheel
+-    broken = !stdenv.isx86_64;
+   };
+ }
