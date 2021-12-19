@@ -1,65 +1,15 @@
-From: "Sebastian Ullrich" <sebasti@nullri.ch>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elan: set LEAN_CC to stdenv cc
-Date: Sun, 19 Dec 2021 15:30:46 +0000
-Message-ID: <151328.patch.b20024dd3a23@nixpkgs.nixlore.dev>
-In-Reply-To: <151328@nixpkgs.nixlore.dev>
-References: <151328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] ferdi: 5.6.3 -> 5.6.4
+Date: Sun, 19 Dec 2021 15:37:16 +0000
+Message-ID: <151327.c997412630@nixpkgs.nixlore.dev>
+In-Reply-To: <151327@nixpkgs.nixlore.dev>
+References: <151327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151328/commits/b20024dd3a2323416642fc13c69a1a772504fe82
-X-GitHub-Login: Kha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151327#issuecomment-997412630
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures that `leanc` understands cc-wrapper vars such as `NIX_LDFLAGS`
----
- .../logic/elan/0001-dynamically-patchelf-binaries.patch     | 6 +++---
- pkgs/applications/science/logic/elan/default.nix            | 4 +++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch b/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch
-index dc76305bd749..768be10b6df3 100644
---- a/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch
-+++ b/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch
-@@ -22,13 +22,13 @@ index c51e76d..ae8159e 100644
- +            .output();
- +    }
- +
--+    if dest_path.extension() == Some(::std::ffi::OsStr::new("lld")) {
-++    if dest_path.file_name() == Some(::std::ffi::OsStr::new("leanc")) {
- +        use std::os::unix::fs::PermissionsExt;
- +        let new_path = dest_path.with_extension("orig");
- +        ::std::fs::rename(dest_path, &new_path)?;
- +        ::std::fs::write(dest_path, format!(r#"#! @shell@
--+exec -a "$0" {} "$@" --dynamic-linker=@dynamicLinker@
--+"#, new_path.to_str().unwrap()))?;
-++LEAN_CC="${{LEAN_CC:-@cc@}}" exec -a "$0" {} "$@" -L {}/lib  # use bundled libraries, but not bundled compiler that doesn't know about NIX_LDFLAGS
-++"#, new_path.to_str().unwrap(), dest_path.parent().unwrap().parent().unwrap().to_str().unwrap()))?;
- +        ::std::fs::set_permissions(dest_path, ::std::fs::Permissions::from_mode(0o755))?;
-      }
-  
-diff --git a/pkgs/applications/science/logic/elan/default.nix b/pkgs/applications/science/logic/elan/default.nix
-index 4326c5b0d6b9..89331f53686a 100644
---- a/pkgs/applications/science/logic/elan/default.nix
-+++ b/pkgs/applications/science/logic/elan/default.nix
-@@ -24,9 +24,10 @@ rustPlatform.buildRustPackage rec {
- 
-   patches = lib.optionals stdenv.isLinux [
-     # Run patchelf on the downloaded binaries.
--    # This necessary because Lean 4 now dynamically links to GMP.
-+    # This is necessary because Lean 4 is now dynamically linked.
-     (runCommand "0001-dynamically-patchelf-binaries.patch" {
-         CC = stdenv.cc;
-+        cc = "${stdenv.cc}/bin/cc";
-         patchelf = patchelf;
-         shell = runtimeShell;
-       } ''
-@@ -34,6 +35,7 @@ rustPlatform.buildRustPackage rec {
-      substitute ${./0001-dynamically-patchelf-binaries.patch} $out \
-        --subst-var patchelf \
-        --subst-var dynamicLinker \
-+       --subst-var cc \
-        --subst-var shell
-     '')
-   ];
+cc @SebTM FYI as soon as this hits the channel you can remove your ferdi overlay again :)
