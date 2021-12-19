@@ -1,54 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wavegain: pull upstream fix for -fno-common toolchains
-Date: Sun, 19 Dec 2021 09:52:07 +0000
-Message-ID: <151283.patch.bfe000d6689b@nixpkgs.nixlore.dev>
-In-Reply-To: <151283@nixpkgs.nixlore.dev>
-References: <151283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flux-led: 0.27.7 -> 0.27.8
+Date: Sun, 19 Dec 2021 09:54:11 +0000
+Message-ID: <151284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151283/commits/bfe000d6689bbcac5d385ac0d4d43ca684310fee
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151284
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails on clang and upstream gcc as:
+###### Motivation for this change
+https://github.com/Danielhiversen/flux_led/releases/tag/0.27.8
 
-    $ nix build --impure --expr 'with import ./.{}; wavegain.override { stdenv = clang12Stdenv; }' -L
-    ...
-    ld: /build/main-51a0e2.o:(.bss+0x310): multiple definition of `file_formats';
-      /build/audio-d7ad83.o:(.bss+0x8): first defined here
-    ld: /build/wavegain-ea60c8.o:(.bss+0x140): multiple definition of `file_formats';
-      /build/audio-d7ad83.o:(.bss+0x8): first defined here
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/audio/wavegain/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/audio/wavegain/default.nix b/pkgs/applications/audio/wavegain/default.nix
-index 1820ed2def1c..d08df27e04c0 100644
---- a/pkgs/applications/audio/wavegain/default.nix
-+++ b/pkgs/applications/audio/wavegain/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch }:
- 
- stdenv.mkDerivation {
-   pname = "wavegain";
-@@ -11,6 +11,17 @@ stdenv.mkDerivation {
-     sha256 = "0wghqnsbypmr4xcrhb568bfjdnxzzp8qgnws3jslzmzf34dpk5ls";
-   };
- 
-+  patches = [
-+    # Upstream fix for -fno-common toolchains.
-+    (fetchpatch {
-+      name = "fno-common.patch";
-+      url = "https://github.com/MestreLion/wavegain/commit/ee5e0f9a0ce34c0cf2769ea6566685a54b938304.patch";
-+      sha256 = "11yi0czdn5h5bsqp23cww6yn9lm60cij8i1pzfwcfhgyf6f8ym1n";
-+    })
-+  ];
-+
-+  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
-+
-   installPhase = ''
-     strip -s wavegain
-     install -vD wavegain "$out/bin/wavegain"
+GitHub: https://github.com/NixOS/nixpkgs/pull/151284
+base-commit: 1c0bda0b10aeba4583a20d71aa07970aa41ebe26
