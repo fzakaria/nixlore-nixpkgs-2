@@ -1,20 +1,22 @@
-From: "randomnetcat" <randomnetcat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "kvm version too old" when building disk image for aarch64
-Date: Sun, 19 Dec 2021 17:47:17 +0000
-Message-ID: <151157.c997432699@nixpkgs.nixlore.dev>
-In-Reply-To: <151157@nixpkgs.nixlore.dev>
-References: <151157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: bash -> bashNonInteractive & bashInteractive -> bash
+Date: Sun, 19 Dec 2021 17:54:44 +0000
+Message-ID: <151227.rc771981441@nixpkgs.nixlore.dev>
+In-Reply-To: <151227.rc771960784@nixpkgs.nixlore.dev>
+References: <151227@nixpkgs.nixlore.dev> <151227.rc771960784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151157#issuecomment-997432699
-X-GitHub-Login: randomnetcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151227#discussion_r771981441
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, I get the same error when building anything that relies on kvm virtualization, such as the NixOS tests. Did that use to work previously?
+> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+> @@ -198,6 +198,7 @@ in {
+>      inherit passthruFun;
+>      pythonAttr = "python3Minimal";
+>      # strip down that python version as much as possible
+> +    bash = bashUninteractive;
 
-I had forgotten that those used KVM, so I didn't think to try them, and I've never run them before so I have no idea if they used to work.
-
-> I think we can at least conclude that the error is not with make-disk-image.nix.
-Thanks for all your help! And sorry for roping you into this when that wasn't the root cause.
+i already upvoted @dnadlinger's comment which meant i was going to do it.
