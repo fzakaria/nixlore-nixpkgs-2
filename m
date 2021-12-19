@@ -1,15 +1,20 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayvnc: 0.4.0 -> 0.4.1
-Date: Sun, 19 Dec 2021 13:41:22 +0000
-Message-ID: <151288.merged.1639921282@nixpkgs.nixlore.dev>
-In-Reply-To: <151288@nixpkgs.nixlore.dev>
-References: <151288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.neo4j-driver: init at 4.4.1
+Date: Sun, 19 Dec 2021 13:45:25 +0000
+Message-ID: <151308.c997394850@nixpkgs.nixlore.dev>
+In-Reply-To: <151308@nixpkgs.nixlore.dev>
+References: <151308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151288
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151308#issuecomment-997394850
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78791cd481744a488e0a6fc4d674950586734a94.
+Result of `nixpkgs-review pr 151308` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.neo4j-driver
+- python39Packages.neo4j-driver
