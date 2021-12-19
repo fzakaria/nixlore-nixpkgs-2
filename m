@@ -1,107 +1,39 @@
-From: "Philipp Woelfel" <philipp.woelfel@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdfstudio: init at 2021.1.1
-Date: Sun, 19 Dec 2021 10:06:10 +0000
-Message-ID: <151287.patch.edc46983fc2a@nixpkgs.nixlore.dev>
-In-Reply-To: <151287@nixpkgs.nixlore.dev>
-References: <151287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wayvnc: 0.4.0 -> 0.4.1
+Date: Sun, 19 Dec 2021 10:07:56 +0000
+Message-ID: <151288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151287/commits/edc46983fc2aaf27f7b3dc620dfac65f6ee1b488
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151288
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix              |  2 +-
- pkgs/applications/misc/pdfstudio/default.nix | 34 +++++++++-----------
- 2 files changed, 17 insertions(+), 19 deletions(-)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 068e0c9eb360..7dab3223c3cc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13430,6 +13430,6 @@
-     name = "Philipp Woelfel";
-     email = "philipp.woelfel@gmail.com";
-     github = "PhilippWoelfel";
--    githubID = 19400064;
-+    githubId = 19400064;
-   };
- }
-diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
-index 59ad2f0a1b08..dcb35c41da76 100644
---- a/pkgs/applications/misc/pdfstudio/default.nix
-+++ b/pkgs/applications/misc/pdfstudio/default.nix
-@@ -12,20 +12,20 @@
-   gnome2,
-   alsa-lib,
-   libgccjit,
-+  jdk11
-   }:
- 
- let
-   year = "2021";
--  rel = "1";
--  subrel = "1";
--in
--stdenv.mkDerivation rec {
-+  major = "1";
-+  minor = "1";
-+in stdenv.mkDerivation rec {
-   pname = "pdfstudio";
--  version = "${year}.${rel}.${subrel}";
--  autoPatchelfIgnoreMissingDeps=true;
-+  version = "${year}.${major}.${minor}";
-+  autoPatchelfIgnoreMissingDeps = true;
- 
-   src = fetchurl {
--    url = "https://download.qoppa.com/${pname}/v${year}/PDFStudio_v${year}_${rel}_${subrel}_linux64.deb";
-+    url = "https://download.qoppa.com/${pname}/v${year}/PDFStudio_v${year}_${major}_${minor}_linux64.deb";
-     sha256 = "089jfpbsxwjhx245g8svlmg213kny3z5nl6ra1flishnrsfjjcxb";
-   };
- 
-@@ -41,9 +41,10 @@ stdenv.mkDerivation rec {
-     makeWrapper
-     dpkg
-     copyDesktopItems
-+    jdk11 # only for unpacking .jar.pack files
-   ];
- 
--  desktopItems = lib.singleton (makeDesktopItem {
-+  desktopItems = [(makeDesktopItem {
-        name = "${pname}${year}";
-        desktopName = "PDF Studio";
-        genericName = "View and edit PDF files";
-@@ -54,7 +55,7 @@ stdenv.mkDerivation rec {
-        categories = "Office";
-        type = "Application";
-        terminal = false;
--  });
-+  })];
- 
-   unpackPhase = "dpkg-deb -x $src .";
-   dontConfigure = true;
-@@ -71,16 +72,13 @@ stdenv.mkDerivation rec {
-     ln -s $out/share/${pname}${year}/.install4j/${pname}${year}.png  $out/share/pixmaps/
-     makeWrapper $out/share/${pname}${year}/${pname}${year} $out/bin/${pname}
- 
--    runHook postInstall
--  '';
-+    #Unpack jar files. Otherwise pdfstudio does this and fails due to read-only FS.
-+    for pfile in $out/share/${pname}${year}/jre/lib/{,ext/}*.jar.pack; do
-+      jar_file=`echo "$pfile" | awk '{ print substr($0,1,length($0)-5) }'`
-+      unpack200 -r "$pfile" "$jar_file"
-+    done
- 
--  # We need to run pdfstudio once. This will unpack some jre.pack files in jre/lib.
--  # We must do this after autoPatchelfHook, so we'll do this in preInstallCheck.
--  # An alternative would beo to patchelf manually, using this (e.g., in the fixup phase):
--  # find $out/share/${pname}${year}/jre/bin -type f -executable -exec patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) {} \;
--  doInstallCheck = true;
--  preInstallCheck = ''
--    $out/share/${pname}${year}/${pname}${year}
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151288
+base-commit: 161f432c92ac67644808e42a3c1adf589389bb2d
