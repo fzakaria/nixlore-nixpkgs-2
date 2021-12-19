@@ -1,43 +1,42 @@
-From: "max-niederman" <max-niederman@users.noreply.github.com>
+From: "Max Niederman" <max@maxniederman.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ttyper: 0.3.0 -> 0.4.0
-Date: Sun, 19 Dec 2021 05:28:01 +0000
-Message-ID: <151270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ttyper: 0.3.0 -> 0.4.0
+Date: Sun, 19 Dec 2021 05:28:02 +0000
+Message-ID: <151270.patch.c6c318332862@nixpkgs.nixlore.dev>
+In-Reply-To: <151270@nixpkgs.nixlore.dev>
+References: <151270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151270/commits/c6c31833286232b712756da7cae639899e1e34ae
 X-GitHub-Login: max-niederman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[ttyper v0.4.0](https://github.com/max-niederman/ttyper/releases/tag/v0.4.0)
-
-I added myself as a maintainer as I am also the creator of `ttyper`.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151270
-base-commit: 5e137de37d9bf6f6e63f546b9fe7e807cf8df80e
+ pkgs/applications/misc/ttyper/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/ttyper/default.nix b/pkgs/applications/misc/ttyper/default.nix
+index 442c2a91682f..4e927fa0698a 100644
+--- a/pkgs/applications/misc/ttyper/default.nix
++++ b/pkgs/applications/misc/ttyper/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ttyper";
+-  version = "0.3.1";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "max-niederman";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-lluBxYZQWygX9aujNK251bDilNNErVNr4WDoyqSPTiQ=";
++    sha256 = "sha256-UptjgFGp4QNG8eLuqBzg/Kd5p5Rms3yT172hbf/2hi4=";
+   };
+ 
+-  cargoSha256 = "sha256-GQNNl8/Y/jHDBGJQ7LWNpgbOgWaV/3UAMgYLJFJmQ3Y=";
++  cargoSha256 = "sha256-N10X5eJlpDKmCEffEXpkAejS32Lz183Lup0mmLMwOSU=";
+ 
+   meta = with lib; {
+     description = "Terminal-based typing test";
