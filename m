@@ -1,68 +1,74 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.pytest-mypy-plugins: init at 1.9.2
-Date: Sun, 19 Dec 2021 05:02:33 +0000
-Message-ID: <151265.patch.eb293e3d2d63@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.psygnal: import at 0.2.0
+Date: Sun, 19 Dec 2021 05:02:34 +0000
+Message-ID: <151265.patch.6c3069f4b4c7@nixpkgs.nixlore.dev>
 In-Reply-To: <151265@nixpkgs.nixlore.dev>
 References: <151265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151265/commits/eb293e3d2d632328f2f95a5975e3f6b778d2a2c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151265/commits/6c3069f4b4c7a554831de90d2875391ff4e273fe
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-mypy-plugins/default.nix           | 29 +++++++++++++++++++
+ .../python-modules/psygnal/default.nix        | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-mypy-plugins/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/psygnal/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-mypy-plugins/default.nix b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
+diff --git a/pkgs/development/python-modules/psygnal/default.nix b/pkgs/development/python-modules/psygnal/default.nix
 new file mode 100644
-index 000000000000..38b2168e13fd
+index 000000000000..da61f52fa0f8
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/psygnal/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, chevron
-+, pyyaml
-+, mypy
++, wheel
++, setuptools
++, setuptools_scm
++, pytestCheckHook
++, pytest-mypy-plugins
++, pytest-cov
 +, pytest
-+, decorator
-+, regex
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pytest-mypy-plugins";
-+  version = "1.9.2";
++, mypy
++, typing-extensions
++}: buildPythonPackage rec
++{
++  pname = "psygnal";
++  version = "0.2.0";
 +  src = fetchFromGitHub {
-+    owner = "typeddjango";
++    owner = "tlambert03";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-Me5P4Q2M+gGEWlUVgQ0L048rVUOlUzVMgZZcqZPeE4Q=";
++    rev = "v${version}";
++    sha256 = "sha256-SiG2ywNEw3aNrRXyEMFTnvHKtKowO8yqoCaNI8PT4/Y=";
 +  };
-+  propagatedBuildInputs = [ chevron pyyaml mypy pytest decorator regex ];
++  buildInputs = [ setuptools_scm ];
++  propagatedBuildInputs = [ typing-extensions ];
++  checkInputs = [ pytestCheckHook pytest-cov pytest-mypy-plugins ];
++  doCheck = false;  # mypy checks are failing
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
 +
 +  meta = with lib; {
-+    description = "pytest plugin for testing mypy types, stubs, and plugins";
-+    homepage = "https://github.com/TypedDjango/pytest-mypy-plugins";
-+    license = licenses.mit;
++    description = "Pure python implementation of Qt Signals";
++    homepage = "https://github.com/tlambert03/psygnal";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ SomeoneSerge ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57099c051686..999a91dbf150 100644
+index 999a91dbf150..f575dc6e3e60 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7633,6 +7633,8 @@ in {
+@@ -6285,6 +6285,8 @@ in {
  
-   pytest-mypy = callPackage ../development/python-modules/pytest-mypy { };
+   psycopg2cffi = callPackage ../development/python-modules/psycopg2cffi { };
  
-+  pytest-mypy-plugins = callPackage ../development/python-modules/pytest-mypy-plugins { };
++  psygnal = callPackage ../development/python-modules/psygnal { };
 +
-   pytest-openfiles = callPackage ../development/python-modules/pytest-openfiles { };
+   ptable = callPackage ../development/python-modules/ptable { };
  
-   pytest-order = callPackage ../development/python-modules/pytest-order { };
+   ptest = callPackage ../development/python-modules/ptest { };
