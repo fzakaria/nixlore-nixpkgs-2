@@ -1,53 +1,50 @@
 From: "Yves-Stan Le Cornec" <yves.stan.lecornec@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/89] bazel_4: add default tools to buildInputs (to be accessible from repository rules)
-Date: Sun, 19 Dec 2021 11:34:02 +0000
-Message-ID: <151300.patch.429b38067cee@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/89] bazel_4: remove duplicated python paths from the nix-support/depends file.
+Date: Sun, 19 Dec 2021 11:34:03 +0000
+Message-ID: <151300.patch.1302230e1aa4@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/429b38067cee13050efdd45dc217c627682a52f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/1302230e1aa4800ce8c4f53e0e38a04c6288ca9d
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the customBash wrapper added the default tools to the PATH of commands from repository rules (which are run in the same environment as Bazel).
 ---
- .../tools/build-managers/bazel/bazel_4/default.nix       | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .../tools/build-managers/bazel/bazel_4/default.nix    | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-index ebe8f41cf6fc..02e5fdbd3a73 100644
+index 02e5fdbd3a73..7824368930fb 100644
 --- a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
 +++ b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-@@ -75,7 +75,7 @@ let
-     for i in ${builtins.toString srcDeps}; do cp $i $out/$(stripHash $i); done
+@@ -103,6 +103,9 @@ let
+     #        ],
+     #     )
+     #
++    # Some of the scripts explicitly depend on Python 2.7. Otherwise, we
++    # default to using python3. Therefore, both python27 and python3 are
++    # runtime dependencies.
+     [
+       bash
+       coreutils
+@@ -662,16 +665,10 @@ stdenv.mkDerivation rec {
    '';
  
--  defaultShellPath = lib.makeBinPath
-+  defaultShellUtils =
-     # Keep this list conservative. For more exotic tools, prefer to use
-     # @rules_nixpkgs to pull in tools from the nix repository. Example:
-     #
-@@ -120,6 +120,8 @@ let
-       zip
-     ];
- 
-+  defaultShellPath = lib.makeBinPath defaultShellUtils;
-+
-   # Java toolchain used for the build and tests
-   javaToolchain = "@bazel_tools//tools/jdk:toolchain_${buildJdkName}";
- 
-@@ -527,10 +529,7 @@ stdenv.mkDerivation rec {
-     in lib.optionalString stdenv.hostPlatform.isDarwin darwinPatches
-      + genericPatches;
- 
--  buildInputs = [
--    buildJdk
--    python3
--  ];
-+  buildInputs = [buildJdk] ++ defaultShellUtils;
- 
-   # when a command can’t be found in a bazel build, you might also
-   # need to add it to `defaultShellPath`.
+   # Save paths to hardcoded dependencies so Nix can detect them.
++  # This is needed because the templates get tar’d up into a .jar.
+   postFixup = ''
+     mkdir -p $out/nix-support
+     echo "${defaultShellPath}" >> $out/nix-support/depends
+-    # The templates get tar’d up into a .jar,
+-    # so nix can’t detect python is needed in the runtime closure
+-    # Some of the scripts explicitly depend on Python 2.7. Otherwise, we
+-    # default to using python3. Therefore, both python27 and python3 are
+-    # runtime dependencies.
+-    echo "${python27}" >> $out/nix-support/depends
+-    echo "${python3}" >> $out/nix-support/depends
+   '' + lib.optionalString stdenv.isDarwin ''
+     echo "${cctools}" >> $out/nix-support/depends
+   '';
