@@ -1,42 +1,94 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ghrepo-stats: init at 0.3.1
-Date: Sun, 19 Dec 2021 10:59:13 +0000
-Message-ID: <151293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ghrepo-stats: init at 0.3.1
+Date: Sun, 19 Dec 2021 10:59:14 +0000
+Message-ID: <151293.patch.82d284549b77@nixpkgs.nixlore.dev>
+In-Reply-To: <151293@nixpkgs.nixlore.dev>
+References: <151293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151293/commits/82d284549b77811a2f4d0fbb7a43b895eb12433a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module and CLI tool for GitHub repo statistics
-
-https://github.com/mrbean-bremen/ghrepo-stats
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151293
-base-commit: 0594485ebfdb55eb8e89671b2ef1547fabeb74fd
+ .../python-modules/ghrepo-stats/default.nix   | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ghrepo-stats/default.nix
+
+diff --git a/pkgs/development/python-modules/ghrepo-stats/default.nix b/pkgs/development/python-modules/ghrepo-stats/default.nix
+new file mode 100644
+index 000000000000..0552dbbf62dc
+--- /dev/null
++++ b/pkgs/development/python-modules/ghrepo-stats/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, matplotlib
++, PyGithub
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "ghrepo-stats";
++  version = "0.3.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "mrbean-bremen";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-W6RhVnMuOgB4GNxczx3UlSeq0RWIM7yISKEvpnrE9uk=";
++  };
++
++  propagatedBuildInputs = [
++    matplotlib
++    PyGithub
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "ghrepo_stats"
++  ];
++
++  meta = with lib; {
++    description = "Python module and CLI tool for GitHub repo statistics";
++    homepage = "https://github.com/mrbean-bremen/ghrepo-stats";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4bd1380e027d..d550afd5c841 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5611,6 +5611,8 @@ with pkgs;
+ 
+   ghr = callPackage ../applications/version-management/git-and-tools/ghr { };
+ 
++  ghrepo-stats = with python3Packages; toPythonApplication ghrepo-stats;
++
+   gibberish-detector = with python3Packages; toPythonApplication gibberish-detector;
+ 
+   gibo = callPackage ../tools/misc/gibo { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 41656c24a549..60f9a99301dc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3154,6 +3154,8 @@ in {
+ 
+   ghp-import = callPackage ../development/python-modules/ghp-import { };
+ 
++  ghrepo-stats = callPackage ../development/python-modules/ghrepo-stats { };
++
+   gibberish-detector = callPackage ../development/python-modules/gibberish-detector { };
+ 
+   gidgethub = callPackage ../development/python-modules/gidgethub { };
