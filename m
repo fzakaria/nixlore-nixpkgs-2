@@ -1,35 +1,37 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/89] melpa2nix: Ignore large file warnings
-Date: Sun, 19 Dec 2021 11:33:35 +0000
-Message-ID: <151300.patch.cd7fcb836200@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/89] python38Packages.mistletoe: 0.7.2 -> 0.8.1
+Date: Sun, 19 Dec 2021 11:33:36 +0000
+Message-ID: <151300.patch.47a3cb13a6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/cd7fcb8362005c1a26385af5d283b28e2e6d4f53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/47a3cb13a6f44452f0b1610a68e4ae4616e41b89
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While we haven't encountered any problems related to this in MELPA
-it's just a matter of time (this just happened for an ELPA package
-(phps-mode)).
 ---
- pkgs/build-support/emacs/melpa2nix.el | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/mistletoe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/emacs/melpa2nix.el b/pkgs/build-support/emacs/melpa2nix.el
-index bd2aadd5aeb5..383423af0818 100644
---- a/pkgs/build-support/emacs/melpa2nix.el
-+++ b/pkgs/build-support/emacs/melpa2nix.el
-@@ -8,6 +8,9 @@
- (setq package-build-archive-dir (expand-file-name "packages/"))
- (setq package-build-recipes-dir (expand-file-name "recipes/"))
+diff --git a/pkgs/development/python-modules/mistletoe/default.nix b/pkgs/development/python-modules/mistletoe/default.nix
+index 29666254e7f0..0de5077ebee8 100644
+--- a/pkgs/development/python-modules/mistletoe/default.nix
++++ b/pkgs/development/python-modules/mistletoe/default.nix
+@@ -5,12 +5,12 @@
  
-+;; Allow installing package tarfiles larger than 10MB
-+(setq large-file-warning-threshold nil)
-+
- (defun melpa2nix-build-package ()
-   (if (not noninteractive)
-       (error "`melpa2nix-build-package' is to be used only with -batch"))
+ buildPythonPackage rec {
+   pname = "mistletoe";
+-  version = "0.7.2";
++  version = "0.8.1";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "18z6hqfnfjqnrcgfgl5pkj9ggf9yx0yyy94azcn1qf7hqn6g3l14";
++    sha256 = "468c6a42fd98b85e05b318033f63d76e02712e1ea1328a7ebcba7e47fb6f1e41";
+   };
+ 
+   meta = with lib; {
