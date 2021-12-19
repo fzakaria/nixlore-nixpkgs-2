@@ -1,82 +1,72 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3Packages.superqt: init at 0.2.5-1
-Date: Sun, 19 Dec 2021 05:02:36 +0000
-Message-ID: <151265.patch.9b1433321389@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python3Packages.magicgui: init at 0.3.0
+Date: Sun, 19 Dec 2021 05:02:37 +0000
+Message-ID: <151265.patch.3fa7d0a2d2e8@nixpkgs.nixlore.dev>
 In-Reply-To: <151265@nixpkgs.nixlore.dev>
 References: <151265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151265/commits/9b1433321389be468bd8f986dc63943a8e1834cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151265/commits/3fa7d0a2d2e84f6617280e0ee22fd1f5a4aacbaa
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../docstring-parser/default.nix              |  3 +-
- .../python-modules/superqt/default.nix        | 31 +++++++++++++++++++
+ .../python-modules/magicgui/default.nix       | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 35 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/superqt/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/magicgui/default.nix
 
-diff --git a/pkgs/development/python-modules/docstring-parser/default.nix b/pkgs/development/python-modules/docstring-parser/default.nix
-index d2b8e1c7c01a..2cce5e56b1e4 100644
---- a/pkgs/development/python-modules/docstring-parser/default.nix
-+++ b/pkgs/development/python-modules/docstring-parser/default.nix
-@@ -1,4 +1,5 @@
--{ buildPythonPackage
-+{ lib
-+, buildPythonPackage
- , fetchFromGitHub
- , setuptools
- , setuptools_scm
-diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
+diff --git a/pkgs/development/python-modules/magicgui/default.nix b/pkgs/development/python-modules/magicgui/default.nix
 new file mode 100644
-index 000000000000..b6d800d00d2b
+index 000000000000..4357b9462716
 --- /dev/null
-+++ b/pkgs/development/python-modules/superqt/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/magicgui/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, setuptools_scm
-+, pyqt5
-+, typing-extensions
-+, pytest
 +, pytestCheckHook
++, pytest-mypy-plugins
++, typing-extensions
++, qtpy
++, pyside2
++, psygnal
++, docstring-parser
 +}: buildPythonPackage rec {
-+  pname = "superqt";
-+  version = "0.2.5-1";
++  pname = "magicgui";
++  version = "0.3.0";
 +  src = fetchFromGitHub {
 +    owner = "napari";
-+    repo = pname;
++    repo = "magicgui";
 +    rev = "v${version}";
-+    sha256 = "sha256-rkTiCJ8mIogS9SDmLPiaAyhhuBx3kk6rXjCc19zbwiM=";
++    sha256 = "sha256-DvL1szk2RoCrpisjp0BVNL6qFZtYc2oYDenX59Cxbug=";
 +  };
-+  format = "pyproject";
 +  nativeBuildInputs = [ setuptools_scm ];
-+  propagatedBuildInputs = [ pyqt5 typing-extensions ];
-+  checkInputs = [ pytestCheckHook pytest ];
-+  doCheck = false; # Segfaults...
++  propagatedBuildInputs = [ typing-extensions qtpy pyside2 psygnal docstring-parser ];
++  checkInputs = [ pytestCheckHook pytest-mypy-plugins ];
++  doCheck = false; # Reports "Fatal Python error"
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
 +
 +  meta = with lib; {
-+    description = "Missing widgets and components for Qt-python (napari/superqt)";
-+    homepage = "https://github.com/napari/superqt";
-+    license = licenses.bsd3;
++    description = "Build GUIs from python functions, using magic.  (napari/magicgui)";
++    homepage = "https://github.com/napari/magicgui";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ SomeoneSerge ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3a8232fe08db..49de43eee887 100644
+index 49de43eee887..b9f7df414d6b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9369,6 +9369,8 @@ in {
+@@ -4733,6 +4733,8 @@ in {
  
-   supervisor = callPackage ../development/python-modules/supervisor { };
+   magic = callPackage ../development/python-modules/magic { };
  
-+  superqt = callPackage ../development/python-modules/superqt { };
++  magicgui = callPackage ../development/python-modules/magicgui { };
 +
-   sure = callPackage ../development/python-modules/sure { };
+   magic-wormhole = callPackage ../development/python-modules/magic-wormhole { };
  
-   surepy = callPackage ../development/python-modules/surepy { };
+   magic-wormhole-mailbox-server = callPackage ../development/python-modules/magic-wormhole-mailbox-server { };
