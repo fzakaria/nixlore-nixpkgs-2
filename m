@@ -1,19 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] getdns, stubby: update 1.6.0 -> 1.7.0, 0.3.0 -> 0.4.0
-Date: Sat, 18 Dec 2021 16:34:35 +0000
-Message-ID: <124783.r835786414@nixpkgs.nixlore.dev>
-In-Reply-To: <124783@nixpkgs.nixlore.dev>
-References: <124783@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.57.1_=E2=86=92_0.58.0?=
+Date: Sun, 19 Dec 2021 13:04:17 +0000
+Message-ID: <124806.c997388551@nixpkgs.nixlore.dev>
+In-Reply-To: <124806@nixpkgs.nixlore.dev>
+References: <124806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124783#pullrequestreview-835786414
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124806#issuecomment-997388551
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I didn't test, but the diff looks good to me. If you fix merge conflicts I'll merge.
-
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+I guess this PR can be closed in favor of https://github.com/NixOS/nixpkgs/pull/144779 now. Feel free to reopen if I'm wrong.
