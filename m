@@ -1,45 +1,40 @@
 From: "Las Safin" <me@las.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] alsa-plugins: 1.2.5 -> 1.2.6
-Date: Sun, 19 Dec 2021 19:19:55 +0000
-Message-ID: <151357.patch.153bc532a7a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] alsa-ucm-conf: 1.2.5.1 -> 1.2.6.3
+Date: Sun, 19 Dec 2021 19:19:56 +0000
+Message-ID: <151357.patch.26f623b85606@nixpkgs.nixlore.dev>
 In-Reply-To: <151357@nixpkgs.nixlore.dev>
 References: <151357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151357/commits/153bc532a7a60016e21ff7d2cf5e24257edc106c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151357/commits/26f623b85606778c503021759355941c98a550ea
 X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/linux/alsa-project/alsa-plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-plugins/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-plugins/default.nix
-index 747979b1037c..112e8d4ea82d 100644
---- a/pkgs/os-specific/linux/alsa-project/alsa-plugins/default.nix
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-plugins/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "alsa-plugins";
--  version = "1.2.5";
-+  version = "1.2.6";
+diff --git a/pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix
+index e1474e02ed5b..0438d0fb2eed 100644
+--- a/pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix
++++ b/pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://alsa/plugins/${pname}-${version}.tar.bz2";
--    sha256 = "086z2g2f95570vfvp9d5bakib4k18fb4bszf3lgx3j6j6f2gkvj2";
-+    sha256 = "BogYpLVdjAKdqgABXYU9RRE/VrIkt8ZOHhF5iMglsqA=";
+     url = "mirror://alsa/lib/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-uKA6o4emJKL2XtwgG/d3QhGQtgUpqSCHZGgjr72Wxc0=";
++    sha256 = "uKA6o4emJKL2XtwgG/d3QhGQtgUpqSCHZGgjr72Wxc0=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     description = "Various plugins for ALSA";
-     homepage = "http://alsa-project.org/";
-     license = licenses.lgpl21;
--    maintainers = [ maintainers.marcweber ];
-+    maintainers = [ maintainers.marcweber maintainers.l-as ];
+   dontBuild = true;
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     '';
+ 
+     license = licenses.bsd3;
+-    maintainers = [ maintainers.roastiek ];
++    maintainers = [ maintainers.roastiek maintainers.l-as ];
      platforms = platforms.linux;
    };
  }
