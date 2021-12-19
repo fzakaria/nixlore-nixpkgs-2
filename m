@@ -1,35 +1,38 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 87/89] contour: mark as broken on darwin
-Date: Sun, 19 Dec 2021 11:34:39 +0000
-Message-ID: <151300.patch.1f7a9198cea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 88/89] python38Packages.pytaglib: 1.4.6 -> 1.5.0-1
+Date: Sun, 19 Dec 2021 11:34:40 +0000
+Message-ID: <151300.patch.37b87574cd27@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/1f7a9198cea6df3bb0a4631c051b75e5dff46c2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/37b87574cd27bd6bfa529d5a7c6a61d7fb0c8c49
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/terminal-emulators/contour/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pytaglib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/contour/default.nix b/pkgs/applications/terminal-emulators/contour/default.nix
-index 864a9e7c4876..6ef16a5b9e48 100644
---- a/pkgs/applications/terminal-emulators/contour/default.nix
-+++ b/pkgs/applications/terminal-emulators/contour/default.nix
-@@ -1,4 +1,4 @@
--{ lib, mkDerivation, fetchFromGitHub, cmake, pkg-config, freetype, libGL, pcre }:
-+{ lib, stdenv, mkDerivation, fetchFromGitHub, cmake, pkg-config, freetype, libGL, pcre }:
+diff --git a/pkgs/development/python-modules/pytaglib/default.nix b/pkgs/development/python-modules/pytaglib/default.nix
+index bf17988e758c..cd51421fbc74 100644
+--- a/pkgs/development/python-modules/pytaglib/default.nix
++++ b/pkgs/development/python-modules/pytaglib/default.nix
+@@ -8,13 +8,13 @@
  
- mkDerivation rec {
-   pname = "contour";
-@@ -23,5 +23,6 @@ mkDerivation rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fortuneteller2k ];
-     platforms = platforms.unix;
-+    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/staging-next/contour.x86_64-darwin
+ buildPythonPackage rec {
+   pname = "pytaglib";
+-  version = "1.4.6";
++  version = "1.5.0-1";
+ 
+   src = fetchFromGitHub {
+     owner = "supermihi";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-UAWXR1MCxEB48n7oQE+L545F+emlU3HErzLX6YTRteg=";
++    sha256 = "1nssiqzlzvzdd3pc5xd1qwgwgkyazynmq8qiljz0dhy0c8j6mkfp";
    };
- }
+ 
+   buildInputs = [
