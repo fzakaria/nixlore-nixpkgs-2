@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.2.1 -> 0.2.2
-Date: Sun, 19 Dec 2021 14:54:33 +0000
-Message-ID: <151068.merged.1639925673@nixpkgs.nixlore.dev>
-In-Reply-To: <151068@nixpkgs.nixlore.dev>
-References: <151068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idris2: add package tests
+Date: Sun, 19 Dec 2021 14:54:53 +0000
+Message-ID: <151237.c997405805@nixpkgs.nixlore.dev>
+In-Reply-To: <151237@nixpkgs.nixlore.dev>
+References: <151237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151068
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151237#issuecomment-997405805
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c62eb9c6aea5ae8210dd86ff24fa6b51f8872db7.
+Fixed tests for darwin, as discussed. Ready to merge.
