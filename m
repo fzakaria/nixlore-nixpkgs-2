@@ -1,35 +1,29 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] melpa2nix: Ignore large file warnings
-Date: Sun, 19 Dec 2021 16:10:12 +0000
-Message-ID: <151334.patch.4192dce53854@nixpkgs.nixlore.dev>
-In-Reply-To: <151334@nixpkgs.nixlore.dev>
-References: <151334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elan: set LEAN_CC to stdenv cc
+Date: Sun, 19 Dec 2021 16:14:05 +0000
+Message-ID: <151328.rc771970663@nixpkgs.nixlore.dev>
+In-Reply-To: <151328.rc771967574@nixpkgs.nixlore.dev>
+References: <151328@nixpkgs.nixlore.dev> <151328.rc771967574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151334/commits/4192dce5385453340ee6ba0dc664ddbfa99d55b5
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151328#discussion_r771970663
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While we haven't encountered any problems related to this in MELPA
-it's just a matter of time (this just happened for an ELPA package
-(phps-mode)).
----
- pkgs/build-support/emacs/melpa2nix.el | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch b/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch
+> @@ -22,13 +22,13 @@ index c51e76d..ae8159e 100644
+> [...]
+> ++    if dest_path.file_name() == Some(::std::ffi::OsStr::new("leanc")) {
+>  +        use std::os::unix::fs::PermissionsExt;
+>  +        let new_path = dest_path.with_extension("orig");
+>  +        ::std::fs::rename(dest_path, &new_path)?;
+>  +        ::std::fs::write(dest_path, format!(r#"#! @shell@
+> -+exec -a "$0" {} "$@" --dynamic-linker=@dynamicLinker@
+> -+"#, new_path.to_str().unwrap()))?;
+> ++LEAN_CC=@cc@ exec -a "$0" {} "$@" -L {}/lib  # use bundled libraries, but not bundled compiler that doesn't know about NIX_LDFLAGS
 
-diff --git a/pkgs/build-support/emacs/melpa2nix.el b/pkgs/build-support/emacs/melpa2nix.el
-index bd2aadd5aeb5..383423af0818 100644
---- a/pkgs/build-support/emacs/melpa2nix.el
-+++ b/pkgs/build-support/emacs/melpa2nix.el
-@@ -8,6 +8,9 @@
- (setq package-build-archive-dir (expand-file-name "packages/"))
- (setq package-build-recipes-dir (expand-file-name "recipes/"))
- 
-+;; Allow installing package tarfiles larger than 10MB
-+(setq large-file-warning-threshold nil)
-+
- (defun melpa2nix-build-package ()
-   (if (not noninteractive)
-       (error "`melpa2nix-build-package' is to be used only with -batch"))
+In the spirit of "work the same on all platforms". I think we should eventually add the -L ../lib flag in leanc.  (Otherwise setting LEAN_CC works on nixos, but not on other platforms, right?)
+
+But we need to add the -L ../lib flag in nixpkgs anyhow for backwards compatibility.
