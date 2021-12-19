@@ -1,36 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.cement: 3.0.4 -> 3.0.6
-Date: Sun, 19 Dec 2021 16:35:28 +0000
-Message-ID: <151341.patch.90ec72f7191b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cement: clean-up
+Date: Sun, 19 Dec 2021 16:35:29 +0000
+Message-ID: <151341.patch.1bc097e7d7d7@nixpkgs.nixlore.dev>
 In-Reply-To: <151341@nixpkgs.nixlore.dev>
 References: <151341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151341/commits/90ec72f7191bf3854477275c2af2a68112861b1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151341/commits/1bc097e7d7d75919893663e8201a5b718a0009ff
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cement/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/cement/default.nix           | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cement/default.nix b/pkgs/development/python-modules/cement/default.nix
-index f021ea16b620..8269da5ec94e 100644
+index 8269da5ec94e..a6b436a92f4a 100644
 --- a/pkgs/development/python-modules/cement/default.nix
 +++ b/pkgs/development/python-modules/cement/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,8 +1,15 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy3k }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++}:
  
  buildPythonPackage rec {
    pname = "cement";
--  version = "3.0.4";
-+  version = "3.0.6";
+   version = "3.0.6";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "10a8459dc9fc31d6c038ede24a9081c5c3bd5fcd75b071e01baf281f81c9eace";
-+    sha256 = "fccec41eab3f15a03445b1ce24c8a7e106d4d5520f6507a7145698ce68923d31";
-   };
+@@ -13,12 +20,14 @@ buildPythonPackage rec {
+   # 127.0.0.1:11211.
+   doCheck = false;
  
-   # Disable test tests since they depend on a memcached server running on
+-  disabled = !isPy3k;
++  pythonImportsCheck = [
++    "cement"
++  ];
+ 
+   meta = with lib; {
++    description = "CLI Application Framework for Python";
+     homepage = "https://builtoncement.com/";
+-    description = "A CLI Application Framework for Python.";
+-    maintainers = with maintainers; [ eqyiel ];
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ eqyiel ];
+   };
+ }
