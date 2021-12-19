@@ -1,40 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_mysql_cant_create_custom_datadir_except_default_value_?= =?utf-8?q?=EF=BC=9F?=
-Date: Sun, 19 Dec 2021 01:38:18 +0000
-Message-ID: <151093.c997313480@nixpkgs.nixlore.dev>
-In-Reply-To: <151093@nixpkgs.nixlore.dev>
-References: <151093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: fix cross compilation
+Date: Sun, 19 Dec 2021 01:42:25 +0000
+Message-ID: <151184.rc771884776@nixpkgs.nixlore.dev>
+In-Reply-To: <151184.rc771848032@nixpkgs.nixlore.dev>
+References: <151184@nixpkgs.nixlore.dev> <151184.rc771848032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151093#issuecomment-997313480
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151184#discussion_r771884776
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a configuration that will work for you:
-```nix
-  services.mysql = {
-    enable = true;
-    package = pkgs.mysql80;
-    user = "prehonor";
-    group = "users";
-    dataDir = "/ah/prehonor/Programmers/mysql/data_2";
-    settings = {
-      mysqld = {
-        # socket = "/tmp/mysql.sock"; -> our module is hard coded to expect /run/mysql/mysqld.sock
-        plugin-load-add = "auth_socket.so";
-        character_set_server = "utf8mb4";
-        performance_schema = false;
-        skip-external-locking = true;
-        max_connections = 10;
-        performance_schema_max_table_instances = 60;
-        table_definition_cache = 60;
-        table_open_cache = 16;
-        innodb_buffer_pool_size = "16M";
-      };
-    };
-  };
-```
+> diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+> @@ -78,7 +79,8 @@ stdenv.mkDerivation rec {
+>  
+>      "--enable-installed-tests"
+>      "--enable-always-build-tests"
+> -  ] ++ lib.optional stdenv.isDarwin "--disable-Bsymbolic";
+> +  ] ++ lib.optional stdenv.isDarwin "--disable-Bsymbolic"
+> +    ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "RUST_TARGET=${rust.toRustTarget stdenv.hostPlatform}";
 
-Let me know if that solves your problem.
+`RUST_TARGET` does not seem to be a standard envvar per https://doc.rust-lang.org/cargo/reference/environment-variables.html, most likely to be specific to these packages.
