@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/89] python38Packages.mistletoe: 0.7.2 -> 0.8.1
-Date: Sun, 19 Dec 2021 11:33:36 +0000
-Message-ID: <151300.patch.47a3cb13a6f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/89] cointop: 1.6.8 -> 1.6.10
+Date: Sun, 19 Dec 2021 11:33:37 +0000
+Message-ID: <151300.patch.785cf0761a91@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/47a3cb13a6f44452f0b1610a68e4ae4616e41b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/785cf0761a91e0ee42b933af97a34232e11611fb
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mistletoe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/cointop/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mistletoe/default.nix b/pkgs/development/python-modules/mistletoe/default.nix
-index 29666254e7f0..0de5077ebee8 100644
---- a/pkgs/development/python-modules/mistletoe/default.nix
-+++ b/pkgs/development/python-modules/mistletoe/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/applications/misc/cointop/default.nix b/pkgs/applications/misc/cointop/default.nix
+index 623c6ce4f1b5..209e9f9e3bea 100644
+--- a/pkgs/applications/misc/cointop/default.nix
++++ b/pkgs/applications/misc/cointop/default.nix
+@@ -1,19 +1,19 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGo117Module, fetchFromGitHub }:
  
- buildPythonPackage rec {
-   pname = "mistletoe";
--  version = "0.7.2";
-+  version = "0.8.1";
-   disabled = !isPy3k;
+-buildGoPackage rec {
++buildGo117Module rec {
+   pname = "cointop";
+-  version = "1.6.8";
++  version = "1.6.10";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "18z6hqfnfjqnrcgfgl5pkj9ggf9yx0yyy94azcn1qf7hqn6g3l14";
-+    sha256 = "468c6a42fd98b85e05b318033f63d76e02712e1ea1328a7ebcba7e47fb6f1e41";
+   src = fetchFromGitHub {
+     owner = "miguelmota";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-uENfTj+pJjX4t+yrd7zrn3LHRbJJSZFCN1N6Ce47wcE=";
++    sha256 = "sha256-NAw1uoBL/FnNLJ86L9aBCOY65aJn1DDGK0Cd0IO2kr0=";
    };
  
+-  goPackagePath = "github.com/miguelmota/cointop";
++  vendorSha256 = null;
+ 
+-  ldflags = [ "-s" "-w" "-X ${goPackagePath}/cointop.version=${version}" ];
++  ldflags = [ "-s" "-w" ];
+ 
    meta = with lib; {
+     description = "The fastest and most interactive terminal based UI application for tracking cryptocurrencies";
