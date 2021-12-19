@@ -1,102 +1,88 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/89] python3Packages.proxy-py: init at 2.3.1
-Date: Sun, 19 Dec 2021 11:34:27 +0000
-Message-ID: <151300.patch.8f453e1a17bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/89] python3Packages.pytest-json-report: init at 1.4.1
+Date: Sun, 19 Dec 2021 11:34:28 +0000
+Message-ID: <151300.patch.d1a3348e51c2@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/8f453e1a17bc9c7999a25c0051b931d0c9126949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/d1a3348e51c2f8f56a0429872b066f4248ae5512
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/proxy-py/default.nix       | 63 +++++++++++++++++++
+ .../pytest-json-report/default.nix            | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/proxy-py/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-json-report/default.nix
 
-diff --git a/pkgs/development/python-modules/proxy-py/default.nix b/pkgs/development/python-modules/proxy-py/default.nix
+diff --git a/pkgs/development/python-modules/pytest-json-report/default.nix b/pkgs/development/python-modules/pytest-json-report/default.nix
 new file mode 100644
-index 000000000000..4bf07b1375eb
+index 000000000000..2b89fe715921
 --- /dev/null
-+++ b/pkgs/development/python-modules/proxy-py/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/pytest-json-report/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, openssl
-+, paramiko
-+, pytest-asyncio
-+, pytest-mock
++, pytest
++, pytest-metadata
++, pytest-xdist
 +, pytestCheckHook
-+, pythonOlder
-+, setuptools-scm
-+, typing-extensions
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "proxy-py";
-+  version = "2.3.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
++  pname = "pytest-json-report";
++  version = "1.4.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "abhinavsingh";
-+    repo = "proxy.py";
++    owner = "numirias";
++    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-qqwb3t8/xicDGfO6l843qRwh0yUfthnOIhgNeKIbEO4=";
++    sha256 = "sha256-OS9ASUp9iJ12Ovr931RQU/DHEAXqbgcRMCBP4h+GAhk=";
 +  };
 +
-+  nativeBuildInputs = [
-+    setuptools-scm
++  buildInputs = [
++    pytest
 +  ];
 +
 +  propagatedBuildInputs = [
-+    paramiko
-+    typing-extensions
++    pytest-metadata
 +  ];
 +
 +  checkInputs = [
-+    openssl
-+    pytest-asyncio
-+    pytest-mock
++    pytest-xdist
 +    pytestCheckHook
 +  ];
 +
-+  preCheck = ''
-+    export HOME=$(mktemp -d);
-+  '';
-+
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "typing-extensions==3.7.4.3" "typing-extensions"
-+  '';
++  disabledTests = [
++    # pytest-flaky is not available at the moment
++    "test_bug_31"
++  ];
 +
 +  pythonImportsCheck = [
-+    "proxy"
++    "pytest_jsonreport"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python proxy framework";
-+    homepage = "https://github.com/abhinavsingh/proxy.py";
-+    license = with licenses; [ bsd3 ];
++    description = "Pytest plugin to report test results as JSON";
++    homepage = "https://github.com/numirias/pytest-json-report";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 07c201e09c52..7628d6e67e87 100644
+index 7628d6e67e87..a0ad06944408 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6203,6 +6203,8 @@ in {
+@@ -7541,6 +7541,8 @@ in {
  
-   proxmoxer = callPackage ../development/python-modules/proxmoxer { };
+   pytest-isort = callPackage ../development/python-modules/pytest-isort { };
  
-+  proxy-py = callPackage ../development/python-modules/proxy-py { };
++  pytest-json-report = callPackage ../development/python-modules/pytest-json-report { };
 +
-   psautohint = callPackage ../development/python-modules/psautohint { };
+   pytest-lazy-fixture = callPackage ../development/python-modules/pytest-lazy-fixture { };
  
-   psd-tools = callPackage ../development/python-modules/psd-tools { };
+   pytest-localserver = callPackage ../development/python-modules/pytest-localserver { };
