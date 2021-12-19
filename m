@@ -1,61 +1,71 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/89] python3Packages.pywebview: 3.4 -> 3.5
-Date: Sun, 19 Dec 2021 11:34:13 +0000
-Message-ID: <151300.patch.0725d8a19226@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/89] python3Packages.pylast: 4.3.0 -> 4.4.0
+Date: Sun, 19 Dec 2021 11:34:14 +0000
+Message-ID: <151300.patch.3c7ad4e39593@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/0725d8a192267f443bac41272fc21c5555b8e136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/3c7ad4e39593424d9243daf08c9fc632a46944da
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pywebview/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/pylast/default.nix         | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pywebview/default.nix b/pkgs/development/python-modules/pywebview/default.nix
-index e750f234faf5..67f11ed291f5 100644
---- a/pkgs/development/python-modules/pywebview/default.nix
-+++ b/pkgs/development/python-modules/pywebview/default.nix
-@@ -7,18 +7,19 @@
+diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
+index 0306008aa785..098cdd33bfca 100644
+--- a/pkgs/development/python-modules/pylast/default.nix
++++ b/pkgs/development/python-modules/pylast/default.nix
+@@ -3,27 +3,32 @@
+ , certifi
+ , fetchPypi
+ , flaky
++, importlib-metadata
+ , pytestCheckHook
  , pythonOlder
- , qt5
- , xvfb-run
-+, proxy_tools
+ , setuptools-scm
+-, six
  }:
  
  buildPythonPackage rec {
-   pname = "pywebview";
--  version = "3.4";
-+  version = "3.5";
-   disabled = pythonOlder "3.5";
+   pname = "pylast";
+-  version = "4.3.0";
++  version = "4.4.0";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "r0x0r";
-     repo = "pywebview";
-     rev = version;
--    sha256 = "sha256-3JHwtw8oReolEl4k8cdt7GCVGNkfWWJN6EnZYHxzDO8=";
-+    sha256 = "sha256-+At/ToEylSPcLh/u2NHVTXQpMnw+2/afsevg5YAX/4c=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "71fd876e3753009bd10ea55b3f8f7c5d68591ee18a4127d257fc4a418010aa5c";
++    sha256 = "sha256-2m6+pQYBmvVxlBw1yLSAKr3kZ5WS1S0TZ1ZQ3ER+bCk=";
    };
  
-   nativeBuildInputs = [
-@@ -27,6 +28,7 @@ buildPythonPackage rec {
+-  nativeBuildInputs = [ setuptools-scm ];
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
  
    propagatedBuildInputs = [
-     pyqtwebengine
-+    proxy_tools
-   ] ++ lib.optionals (pythonOlder "3.7") [ importlib-resources ];
+     certifi
+-    six
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
+   ];
  
    checkInputs = [
-@@ -52,6 +54,8 @@ buildPythonPackage rec {
-     popd
-   '';
+@@ -31,7 +36,9 @@ buildPythonPackage rec {
+     flaky
+   ];
  
-+  pythonImportsCheck = [ "webview" ];
-+
+-  pythonImportsCheck = [ "pylast" ];
++  pythonImportsCheck = [
++    "pylast"
++  ];
+ 
    meta = with lib; {
-     homepage = "https://github.com/r0x0r/pywebview";
-     description = "Lightweight cross-platform wrapper around a webview";
+     description = "Python interface to last.fm (and compatibles)";
