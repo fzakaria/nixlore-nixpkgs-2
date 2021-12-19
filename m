@@ -1,12 +1,12 @@
 From: "Yves-Stan Le Cornec" <ylecornec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/89] bazel_4: add default PATH for local actions if it is not set (darwin)
-Date: Sun, 19 Dec 2021 11:34:00 +0000
-Message-ID: <151300.patch.127566f8788d@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/89] bazel_4: make some tests more verbose to help debugging
+Date: Sun, 19 Dec 2021 11:34:01 +0000
+Message-ID: <151300.patch.d3ec0d03337f@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/127566f8788d47ed124bd6281c7a1647293dfafc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/d3ec0d03337f2d87f29ed1a343f511404521dc64
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,86 +14,70 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Uri Baghin <33242106+uri-canva@users.noreply.github.com>
 ---
- .../bazel/bazel_4/actions_path.patch          | 22 ++++++++++++++++++-
- .../build-managers/bazel/bazel_4/default.nix  | 22 ++++++++++++++++---
- 2 files changed, 40 insertions(+), 4 deletions(-)
+ .../tools/build-managers/bazel/bazel_4/default.nix            | 4 ++++
+ pkgs/development/tools/build-managers/bazel/cpp-test.nix      | 2 ++
+ pkgs/development/tools/build-managers/bazel/java-test.nix     | 2 ++
+ pkgs/development/tools/build-managers/bazel/protobuf-test.nix | 2 ++
+ 4 files changed, 10 insertions(+)
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/actions_path.patch b/pkgs/development/tools/build-managers/bazel/bazel_4/actions_path.patch
-index bade7fdb7165..1fa1e5748333 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_4/actions_path.patch
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_4/actions_path.patch
-@@ -1,5 +1,5 @@
- diff --git a/src/main/java/com/google/devtools/build/lib/exec/local/PosixLocalEnvProvider.java b/src/main/java/com/google/devtools/build/lib/exec/local/PosixLocalEnvProvider.java
--index 6fff2af..7e2877e 100755
-+index 6fff2af..7e2877e 100644
- --- a/src/main/java/com/google/devtools/build/lib/exec/local/PosixLocalEnvProvider.java
- +++ b/src/main/java/com/google/devtools/build/lib/exec/local/PosixLocalEnvProvider.java
- @@ -47,6 +47,16 @@ public final class PosixLocalEnvProvider implements LocalEnvProvider {
-@@ -19,3 +19,23 @@ index 6fff2af..7e2877e 100755
-      String p = clientEnv.get("TMPDIR");
-      if (Strings.isNullOrEmpty(p)) {
-        // Do not use `fallbackTmpDir`, use `/tmp` instead. This way if the user didn't export TMPDIR
-+index 95642767c6..39d3c62461 100644
-+--- a/src/main/java/com/google/devtools/build/lib/exec/local/XcodeLocalEnvProvider.java
-++++ b/src/main/java/com/google/devtools/build/lib/exec/local/XcodeLocalEnvProvider.java
-+@@ -74,6 +74,16 @@ public final class XcodeLocalEnvProvider implements LocalEnvProvider {
-+
-+     ImmutableMap.Builder<String, String> newEnvBuilder = ImmutableMap.builder();
-+     newEnvBuilder.putAll(Maps.filterKeys(env, k -> !k.equals("TMPDIR")));
-++
-++    // In case we are running on NixOS.
-++    // If bash is called with an unset PATH on this platform,
-++    // it will set it to /no-such-path and default tools will be missings.
-++    // See, https://github.com/NixOS/nixpkgs/issues/94222
-++    // So we ensure that minimal dependencies are present.
-++    if (!env.containsKey("PATH")){
-++      newEnvBuilder.put("PATH", "@actionsPathPatch@");
-++    }
-++
-+     String p = clientEnv.get("TMPDIR");
-+     if (Strings.isNullOrEmpty(p)) {
-+       // Do not use `fallbackTmpDir`, use `/tmp` instead. This way if the user didn't export TMPDIR
 diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-index 5d4c53bf4a8c..eeabe7d007c3 100644
+index eeabe7d007c3..ebe8f41cf6fc 100644
 --- a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
 +++ b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-@@ -103,7 +103,22 @@ let
-     #        ],
-     #     )
-     #
--    [ bash coreutils findutils gawk gnugrep gnutar gnused gzip which unzip file zip python27 python3 ];
-+    [
-+      bash
-+      coreutils
-+      file
-+      findutils
-+      gawk
-+      gnugrep
-+      gnused
-+      gnutar
-+      gzip
-+      python27
-+      python3
-+      unzip
-+      which
-+      zip
-+    ];
+@@ -490,6 +490,8 @@ stdenv.mkDerivation rec {
+       build --host_javabase='@local_jdk//:jdk'
+       build --host_java_toolchain='${javaToolchain}'
+       build --verbose_failures
++      build --curses=no
++      build --sandbox_debug
+       EOF
  
-   # Java toolchain used for the build and tests
-   javaToolchain = "@bazel_tools//tools/jdk:toolchain_${buildJdkName}";
-@@ -516,12 +531,13 @@ stdenv.mkDerivation rec {
-   # when a command can’t be found in a bazel build, you might also
-   # need to add it to `defaultShellPath`.
-   nativeBuildInputs = [
-+    coreutils
-     installShellFiles
--    zip
-+    makeWrapper
-     python3
-     unzip
--    makeWrapper
-     which
-+    zip
-   ] ++ lib.optionals (stdenv.isDarwin) [ cctools libcxx CoreFoundation CoreServices Foundation ];
+       # add the same environment vars to compile.sh
+@@ -502,6 +504,8 @@ stdenv.mkDerivation rec {
+           -e "/\$command \\\\$/a --host_javabase='@local_jdk//:jdk' \\\\" \
+           -e "/\$command \\\\$/a --host_java_toolchain='${javaToolchain}' \\\\" \
+           -e "/\$command \\\\$/a --verbose_failures \\\\" \
++          -e "/\$command \\\\$/a --curses=no \\\\" \
++          -e "/\$command \\\\$/a --sandbox_debug \\\\" \
+           -i scripts/bootstrap/compile.sh
  
-   # Bazel makes extensive use of symlinks in the WORKSPACE.
+       # This is necessary to avoid:
+diff --git a/pkgs/development/tools/build-managers/bazel/cpp-test.nix b/pkgs/development/tools/build-managers/bazel/cpp-test.nix
+index f4e03abdbc94..3f3faae25e2e 100644
+--- a/pkgs/development/tools/build-managers/bazel/cpp-test.nix
++++ b/pkgs/development/tools/build-managers/bazel/cpp-test.nix
+@@ -44,6 +44,8 @@ let
+       ${bazel}/bin/bazel \
+         build --verbose_failures \
+         --distdir=${distDir} \
++        --curses=no \
++        --sandbox_debug \
+           //...
+     '';
+   };
+diff --git a/pkgs/development/tools/build-managers/bazel/java-test.nix b/pkgs/development/tools/build-managers/bazel/java-test.nix
+index 11931a197c0c..9641a95c33b8 100644
+--- a/pkgs/development/tools/build-managers/bazel/java-test.nix
++++ b/pkgs/development/tools/build-managers/bazel/java-test.nix
+@@ -50,6 +50,8 @@ let
+           --java_toolchain='@bazel_tools//tools/jdk:toolchain_hostjdk8' \
+           --javabase='@local_jdk//:jdk' \
+           --verbose_failures \
++          --curses=no \
++          --sandbox_debug \
+           //:ProjectRunner
+     '';
+   };
+diff --git a/pkgs/development/tools/build-managers/bazel/protobuf-test.nix b/pkgs/development/tools/build-managers/bazel/protobuf-test.nix
+index 3858a681659b..d01e18887248 100644
+--- a/pkgs/development/tools/build-managers/bazel/protobuf-test.nix
++++ b/pkgs/development/tools/build-managers/bazel/protobuf-test.nix
+@@ -169,6 +169,8 @@ let
+           --java_toolchain='@bazel_tools//tools/jdk:toolchain_hostjdk8' \
+           --javabase='@local_jdk//:jdk' \
+           --verbose_failures \
++          --curses=no \
++          --sandbox_debug \
+           //...
+     '';
+   };
