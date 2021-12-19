@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.dask-image: 0.6.0 -> 2021.12.0
-Date: Sun, 19 Dec 2021 19:18:01 +0000
-Message-ID: <151147.merged.1639941481@nixpkgs.nixlore.dev>
-In-Reply-To: <151147@nixpkgs.nixlore.dev>
-References: <151147@nixpkgs.nixlore.dev>
+Subject: Re: "kvm version too old" when building disk image for aarch64
+Date: Sun, 19 Dec 2021 19:18:47 +0000
+Message-ID: <151157.c997446177@nixpkgs.nixlore.dev>
+In-Reply-To: <151157@nixpkgs.nixlore.dev>
+References: <151157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151147
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151157#issuecomment-997446177
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ef8888603cb3bb1b4e9529c5ab8450dd80236f1.
+No problem! I'll close this, then. Feel free to open a new issue for the root cause, if you think it's something that should work.
