@@ -1,36 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/89] nano: 5.9 -> 6.0
-Date: Sun, 19 Dec 2021 11:33:17 +0000
-Message-ID: <151300.patch.eac981032612@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/89] firefox-esr-91-unwrapped: 91.4.0esr -> 91.4.1esr
+Date: Sun, 19 Dec 2021 11:33:18 +0000
+Message-ID: <151300.patch.b28a660c48c8@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/eac981032612b0156d6e4a51f7635218a9cd8b5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/b28a660c48c80eb1b4dbe89942f4975d293b21cb
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/nano/default.nix | 4 ++--
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
-index f7fb1b5bfc6a..ffef9c5988bc 100644
---- a/pkgs/applications/editors/nano/default.nix
-+++ b/pkgs/applications/editors/nano/default.nix
-@@ -16,11 +16,11 @@ let
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 9bda1485d077..20374339b0dc 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -32,10 +32,10 @@ rec {
  
- in stdenv.mkDerivation rec {
-   pname = "nano";
--  version = "5.9";
-+  version = "6.0";
+   firefox-esr-91 = common rec {
+     pname = "firefox-esr";
+-    version = "91.4.0esr";
++    version = "91.4.1esr";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "781bf62a0e1215cad7d90de7c822978997bfeaf71bde4e7124a732921d130762c6654417c708a299726039d1603ff5e0796106118ad4b2ddef4e9dac84887765";
++      sha512 = "1b9f17c4e58e3753f8507754bba93e3b7f76df5b6845d6173719fbdd98b70af2a90242df42fe274217f56d0280e5dbae17962f5b6bf111421260790f770f5337";
+     };
  
-   src = fetchurl {
-     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
--    sha256 = "dX24zaS7KHNZnkd4OvRj47VHpiewyrsw6nv3H7TCSTc=";
-+    sha256 = "k6yMtotK0Q4KrrgKLdFcW7ietmWkhE960Bxn78sWnqI=";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ optional enableNls gettext;
+     meta = {
