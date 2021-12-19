@@ -1,50 +1,51 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] pythonPackages.pscript: Add test inputs
-Date: Sun, 19 Dec 2021 20:47:47 +0000
-Message-ID: <151364.patch.b90efe70883d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] timetagger: Make enable option with mkOption
+Date: Sun, 19 Dec 2021 20:47:48 +0000
+Message-ID: <151364.patch.1f10b0434f96@nixpkgs.nixlore.dev>
 In-Reply-To: <151364@nixpkgs.nixlore.dev>
 References: <151364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364/commits/b90efe70883d5de9ccd4aa99f56f83b483fe4b97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364/commits/1f10b0434f96c8fc7b68ab32f245159e6dbc83fb
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-Suggested-by: Joachim Ernst <mail-maintainer@0x4A6F.dev>
 ---
- pkgs/development/python-modules/pscript/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ .../modules/services/web-apps/timetagger.nix  | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pscript/default.nix b/pkgs/development/python-modules/pscript/default.nix
-index 5e200c1d406f..fae2c8a42818 100644
---- a/pkgs/development/python-modules/pscript/default.nix
-+++ b/pkgs/development/python-modules/pscript/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, pytestCheckHook
-+, nodejs
- }:
+diff --git a/nixos/modules/services/web-apps/timetagger.nix b/nixos/modules/services/web-apps/timetagger.nix
+index 085bd57872d5..373f4fcd52f8 100644
+--- a/nixos/modules/services/web-apps/timetagger.nix
++++ b/nixos/modules/services/web-apps/timetagger.nix
+@@ -8,15 +8,19 @@ in {
  
- buildPythonPackage rec {
-@@ -15,7 +17,15 @@ buildPythonPackage rec {
-     sha256 = "169px5n4jjnpdn9y86f28qwd95bwf1q1rz0a1h3lb5nn5c6ym8c4";
-   };
+   options = {
+     services.timetagger = {
+-      enable = mkEnableOption ''
+-        Tag your time, get the insight
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Tag your time, get the insight
  
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+    nodejs
-+  ];
-+
-+  preCheck = ''
-+    # do not execute legacy tests
-+    rm -rf pscript_legacy
-+  '';
+-        <note><para>
+-          This app does not do authentication.
+-          You must setup authentication yourself or run it in an environment where
+-          only allowed users have access.
+-        </para></note>
+-      '';
++          <note><para>
++            This app does not do authentication.
++            You must setup authentication yourself or run it in an environment where
++            only allowed users have access.
++          </para></note>
++        '';
++      };
  
-   meta = with lib; {
-     description = "Python to JavaScript compiler";
+       bindAddr = mkOption {
+         description = "Address to bind to.";
