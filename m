@@ -1,13 +1,13 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/systemd-boot: Add `extraEntries` and `extraFiles` options
-Date: Sun, 19 Dec 2021 08:47:47 +0000
-Message-ID: <150408.rc771917241@nixpkgs.nixlore.dev>
+Date: Sun, 19 Dec 2021 08:55:14 +0000
+Message-ID: <150408.rc771918026@nixpkgs.nixlore.dev>
 In-Reply-To: <150408.rc771915746@nixpkgs.nixlore.dev>
 References: <150408@nixpkgs.nixlore.dev> <150408.rc771915746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150408#discussion_r771917241
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150408#discussion_r771918026
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # be updated to use the 32-bit EFI app on 32-bit systems.  The 32-bit EFI
 > +      # app filename is BOOTIA32.efi.
 
-This was taken straight from the old code, I didn't make any changes to the `memtest86` stuff as I don't use it
+yup, did see it. was merely a suggestion for if you felt like addressing that one too while you're at it. :)
