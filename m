@@ -1,134 +1,39 @@
-From: "Paul Mulders" <justinkb@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/systemd-boot: Add kernelSigning{Key,Cert} options
-Date: Sun, 19 Dec 2021 22:29:39 +0000
-Message-ID: <151370.patch.175f3ab3f8d1@nixpkgs.nixlore.dev>
-In-Reply-To: <151370@nixpkgs.nixlore.dev>
-References: <151370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stdenv/generic: introduce shellDryRun
+Date: Sun, 19 Dec 2021 22:33:14 +0000
+Message-ID: <151371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151370/commits/175f3ab3f8d11f0d24a3125ad6ced22954683cb5
-X-GitHub-Login: justinkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151371
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../systemd-boot/systemd-boot-builder.py      | 33 ++++++++++++++--
- .../boot/loader/systemd-boot/systemd-boot.nix | 38 +++++++++++++++++++
- 2 files changed, 68 insertions(+), 3 deletions(-)
+Add `shellDryRun` to the generic stdenv and substitute it for uses of `${stdenv.shell} -n`. The point of this layer of abstraction is to add the flag `-O extglob`, which resolves #126344 in a more direct way.
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 1090099f1eb0..ee103b1110d6 100755
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -15,6 +15,7 @@ import re
- import datetime
- import glob
- import os.path
-+import tempfile
- from typing import NamedTuple, List, Optional
- from packaging import version
- 
-@@ -24,9 +25,35 @@ class SystemIdentifier(NamedTuple):
-     specialisation: Optional[str]
- 
- 
--def copy_if_not_exists(source: str, dest: str) -> None:
-+def maybe_sign(source: str, is_kernel: bool) -> str:
-+    # just return the clean image if we are not signing
-+    # or if the image is not even a kernel image
-+    if "@sbsigntool@" == "" or not is_kernel:
-+        return source
-+
-+    signed_source = tempfile.mktemp()
-+    subprocess.check_call(
-+        [
-+            "@sbsigntool@/bin/sbsign",
-+            "--key",
-+            "@kernelSigningKey@",
-+            "--cert",
-+            "@kernelSigningCert@",
-+            "--output",
-+            signed_source,
-+            source
-+        ],
-+        stdout=subprocess.DEVNULL,
-+        stderr=subprocess.DEVNULL
-+    )
-+
-+    return signed_source
-+
-+
-+def copy_if_not_exists(source: str, dest: str, is_kernel: bool) -> None:
-     if not os.path.exists(dest):
--        shutil.copyfile(source, dest)
-+        file_to_copy = maybe_sign(source, is_kernel)
-+        shutil.copyfile(file_to_copy, dest)
- 
- 
- def generation_dir(profile: Optional[str], generation: int) -> str:
-@@ -81,7 +108,7 @@ def copy_from_profile(profile: Optional[str], generation: int, specialisation: O
-     store_dir = os.path.basename(os.path.dirname(store_file_path))
-     efi_file_path = "@imageDir@/%s-%s.efi" % (store_dir, suffix)
-     if not dry_run:
--        copy_if_not_exists(store_file_path, "@efiSysMountPoint@%s" % (efi_file_path))
-+        copy_if_not_exists(store_file_path, "@efiSysMountPoint@%s" % (efi_file_path), name == "kernel")
-     return efi_file_path
- 
- 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-index 0b6418104e70..3e318869059b 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-@@ -26,6 +26,12 @@ let
- 
-     imageDir = if cfg.imageDir == "/" then "" else cfg.imageDir;
- 
-+    kernelSigningKey = optionalString (cfg.kernelSigningKey != null) cfg.kernelSigningKey;
-+
-+    kernelSigningCert = optionalString (cfg.kernelSigningCert != null) cfg.kernelSigningCert;
-+
-+    sbsigntool = optionalString (cfg.kernelSigningKey != null && cfg.kernelSigningCert != null) pkgs.sbsigntool;
-+
-     editor = if cfg.editor then "True" else "False";
- 
-     configurationLimit = if cfg.configurationLimit == null then 0 else cfg.configurationLimit;
-@@ -128,6 +134,38 @@ in {
-       '';
-     };
- 
-+    kernelSigningKey = mkOption {
-+      default = null;
-+      type = types.nullOr types.str;
-+      description = lib.mdDoc ''
-+        The path to the PEM-encoded RSA private key to use for signing kernels,
-+        so that they may be booted as EFI images in a UEFI Secure Boot environment.
-+        This option is intended to be used when using a bootloader - other than
-+        systemd-boot - that can EFISTUB-boot linux kernel images. In this case,
-+        `boot.loader.systemd-boot.installBootloaderFiles` should be set to false.
-+        This option doesn't make the module sign the systemd-boot bootloader files.
-+
-+        Kernel images will not be signed if either this option or
-+        `boot.loader.systemd-boot.kernelSigningCert` are `null`.
-+      '';
-+    };
-+
-+    kernelSigningCert = mkOption {
-+      default = null;
-+      type = types.nullOr types.str;
-+      description = lib.mdDoc ''
-+        The path to the X.509 certificate to use for signing kernels,
-+        so that they may be booted as EFI images in a UEFI Secure Boot environment.
-+        This option is intended to be used when using a bootloader - other than
-+        systemd-boot - that can EFISTUB-boot linux kernel images. In this case,
-+        `boot.loader.systemd-boot.installBootloaderFiles` should be set to false.
-+        This option doesn't make the module sign the systemd-boot bootloader files.
-+
-+        Kernel images will not be signed if either this option or
-+        `boot.loader.systemd-boot.kernelSigningKey` are `null`.
-+      '';
-+    };
-+
-     editor = mkOption {
-       default = true;
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151371
+base-commit: d347d7d3321c0141d0c3504f79b8f7a43a990d7b
