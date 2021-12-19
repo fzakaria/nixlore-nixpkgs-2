@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] meta.updateWalker: remove because it is not used
-Date: Sun, 19 Dec 2021 21:00:49 +0000
-Message-ID: <151363.c997460527@nixpkgs.nixlore.dev>
-In-Reply-To: <151363@nixpkgs.nixlore.dev>
-References: <151363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencbm: init at 0.4.99.103
+Date: Sun, 19 Dec 2021 21:08:56 +0000
+Message-ID: <151349.c997461592@nixpkgs.nixlore.dev>
+In-Reply-To: <151349@nixpkgs.nixlore.dev>
+References: <151349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151363#issuecomment-997460527
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151349#issuecomment-997461592
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can someone help me in how to better document this? is running `nixos/doc/manual/md-to-db.sh` needed?
+If there are no further comments, I'll see if I can get this merged later today
