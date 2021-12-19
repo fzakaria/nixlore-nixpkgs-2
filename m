@@ -1,17 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage1: run fsck on battery too
-Date: Sun, 19 Dec 2021 20:45:53 +0000
-Message-ID: <151156.c997458561@nixpkgs.nixlore.dev>
-In-Reply-To: <151156@nixpkgs.nixlore.dev>
-References: <151156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vscode-with-extensions: allow extensions from user home
+Date: Sun, 19 Dec 2021 22:21:22 +0000
+Message-ID: <151219.c997472120@nixpkgs.nixlore.dev>
+In-Reply-To: <151219@nixpkgs.nixlore.dev>
+References: <151219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151156#issuecomment-997458561
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151219#issuecomment-997472120
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think one of the referenced issues just said that if you are not at home (so on battery) you don't want to wait for the fsck if you e.g. want to show somebody something so I think charge level wasn't even an argument
+That might be an option, the current version doesn't build on macOS, but previous versions did so maybe the fix isn't too hard: https://github.com/rpodgorny/unionfs-fuse/issues/101.
 
-Yeah, I didn't make this clear enough: *if the feature is still desired* by some maintainers, and they block this change. I personally agree with the change.
+But I think rather than going down that path, it's simpler to make the codepath requiring fuse conditional, and only have it on linux: since fuse on macOS requires a separate kernel extension, it shouldn't be required anyway, and it should still be possible for the user to use vscode with extensions not from the home directory without it.
