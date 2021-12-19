@@ -1,42 +1,133 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/mysql: module cleanup
-Date: Sun, 19 Dec 2021 02:39:29 +0000
-Message-ID: <151255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/mysql: use systemd StateDirectory to provision the data directory
+Date: Sun, 19 Dec 2021 02:39:30 +0000
+Message-ID: <151255.patch.c7cac1bdc0cc@nixpkgs.nixlore.dev>
+In-Reply-To: <151255@nixpkgs.nixlore.dev>
+References: <151255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151255/commits/c7cac1bdc0ccf1c7f0d36e87b2ac6deb370a0fae
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-partially motivated by https://github.com/NixOS/nixpkgs/issues/151093
-
-while reviewing the diff ignore the last commit, nothing of substance
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151255
-base-commit: c6dcfb8f7b4532cdaa42164cd48129139378b9e7
+ nixos/modules/services/databases/mysql.nix | 90 ++++++++++++----------
+ 1 file changed, 49 insertions(+), 41 deletions(-)
+
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index a9d9a6d80588..cd1a31155023 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -68,7 +68,14 @@ in
+       dataDir = mkOption {
+         type = types.path;
+         example = "/var/lib/mysql";
+-        description = "Location where MySQL stores its table files.";
++        description = ''
++          The data directory for MySQL.
++
++          <note><para>
++          If left as the default value of <literal>/var/lib/mysql</literal> this directory will automatically be created before the MySQL
++          server starts, otherwise you are responsible for ensuring the directory exists with appropriate ownership and permissions.
++          </para></note>
++        '';
+       };
+ 
+       configFile = mkOption {
+@@ -341,11 +348,6 @@ in
+ 
+     environment.etc."my.cnf".source = cfg.configFile;
+ 
+-    systemd.tmpfiles.rules = [
+-      "d '${cfg.dataDir}' 0700 '${cfg.user}' '${cfg.group}' - -"
+-      "z '${cfg.dataDir}' 0700 '${cfg.user}' '${cfg.group}' - -"
+-    ];
+-
+     systemd.services.mysql = let
+       hasNotify = isMariaDB;
+     in {
+@@ -489,41 +491,47 @@ in
+             '') cfg.ensureUsers}
+         '';
+ 
+-        serviceConfig = {
+-          Type = if hasNotify then "notify" else "simple";
+-          Restart = "on-abort";
+-          RestartSec = "5s";
+-
+-          # User and group
+-          User = cfg.user;
+-          Group = cfg.group;
+-          # Runtime directory and mode
+-          RuntimeDirectory = "mysqld";
+-          RuntimeDirectoryMode = "0755";
+-          # Access write directories
+-          ReadWritePaths = [ cfg.dataDir ];
+-          # Capabilities
+-          CapabilityBoundingSet = "";
+-          # Security
+-          NoNewPrivileges = true;
+-          # Sandboxing
+-          ProtectSystem = "strict";
+-          ProtectHome = true;
+-          PrivateTmp = true;
+-          PrivateDevices = true;
+-          ProtectHostname = true;
+-          ProtectKernelTunables = true;
+-          ProtectKernelModules = true;
+-          ProtectControlGroups = true;
+-          RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
+-          LockPersonality = true;
+-          MemoryDenyWriteExecute = true;
+-          RestrictRealtime = true;
+-          RestrictSUIDSGID = true;
+-          PrivateMounts = true;
+-          # System Call Filtering
+-          SystemCallArchitectures = "native";
+-        };
++        serviceConfig = mkMerge [
++          {
++            Type = if hasNotify then "notify" else "simple";
++            Restart = "on-abort";
++            RestartSec = "5s";
++
++            # User and group
++            User = cfg.user;
++            Group = cfg.group;
++            # Runtime directory and mode
++            RuntimeDirectory = "mysqld";
++            RuntimeDirectoryMode = "0755";
++            # Access write directories
++            ReadWritePaths = [ cfg.dataDir ];
++            # Capabilities
++            CapabilityBoundingSet = "";
++            # Security
++            NoNewPrivileges = true;
++            # Sandboxing
++            ProtectSystem = "strict";
++            ProtectHome = true;
++            PrivateTmp = true;
++            PrivateDevices = true;
++            ProtectHostname = true;
++            ProtectKernelTunables = true;
++            ProtectKernelModules = true;
++            ProtectControlGroups = true;
++            RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
++            LockPersonality = true;
++            MemoryDenyWriteExecute = true;
++            RestrictRealtime = true;
++            RestrictSUIDSGID = true;
++            PrivateMounts = true;
++            # System Call Filtering
++            SystemCallArchitectures = "native";
++          }
++          (mkIf (cfg.dataDir == "/var/lib/mysql") {
++            StateDirectory = "mysql";
++            StateDirectoryMode = "0700";
++          })
++        ];
+       };
+ 
+   };
