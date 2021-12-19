@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: fix missing gschema settings
-Date: Mon, 13 Dec 2021 13:01:12 +0000
-Message-ID: <106711.c992453583@nixpkgs.nixlore.dev>
-In-Reply-To: <106711@nixpkgs.nixlore.dev>
-References: <106711@nixpkgs.nixlore.dev>
+Subject: Re: libvirt fails when redirecting a usb device to the vm
+Date: Sun, 19 Dec 2021 22:19:34 +0000
+Message-ID: <106594.c997471894@nixpkgs.nixlore.dev>
+In-Reply-To: <106594@nixpkgs.nixlore.dev>
+References: <106594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106711#issuecomment-992453583
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106594#issuecomment-997471894
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am using i3 and also could not replicate the issue. I used to have the `XDG_DATA_DIRS` fix on my zsh profile since this issue also affected other apps, but I don't anymore and didn't have problems opening the file picker on Ledger Live. @asymmetric if you can't replicate it either then we can probably close this.
+FFR: setting [`virtualisation.spiceUSBRedirection.enable`](https://search.nixos.org/options?channel=21.11&show=virtualisation.spiceUSBRedirection.enable&from=0&size=50&sort=relevance&type=packages&query=virtualisation.spiceUSBRedirection) to `true` should fix this
