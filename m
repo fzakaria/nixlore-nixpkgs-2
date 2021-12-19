@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix: enable ipv6
-Date: Sun, 19 Dec 2021 17:47:18 +0000
-Message-ID: <150862.merged.1639936038@nixpkgs.nixlore.dev>
-In-Reply-To: <150862@nixpkgs.nixlore.dev>
-References: <150862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapserver: fix listenAddress configuration flags
+Date: Sun, 19 Dec 2021 20:33:55 +0000
+Message-ID: <150743.closed.1639946035@nixpkgs.nixlore.dev>
+In-Reply-To: <150743@nixpkgs.nixlore.dev>
+References: <150743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150862
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150743
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36f81e47daa365374152adb11c49b2b9a2d7443e.
+Closed without merging.
