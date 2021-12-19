@@ -1,79 +1,37 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/89] rofi-pulse-select: init at 0.2.0
-Date: Sun, 19 Dec 2021 11:33:44 +0000
-Message-ID: <151300.patch.05091de30696@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/89] python38Packages.dask-image: 0.6.0 -> 2021.12.0
+Date: Sun, 19 Dec 2021 11:33:45 +0000
+Message-ID: <151300.patch.0206ed43cb74@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/05091de30696e882c5a9051d7f11a0bfe365e2fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/0206ed43cb74c03341351056b6325da1beab2bfa
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/rofi-pulse-select/default.nix       | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/audio/rofi-pulse-select/default.nix
+ pkgs/development/python-modules/dask-image/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/rofi-pulse-select/default.nix b/pkgs/applications/audio/rofi-pulse-select/default.nix
-new file mode 100644
-index 000000000000..f4f70a9d1c33
---- /dev/null
-+++ b/pkgs/applications/audio/rofi-pulse-select/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv
-+, fetchFromGitLab
-+, lib
-+, makeWrapper
-+, ponymix
-+, rofi-unwrapped
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rofi-pulse-select";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "DamienCassou";
-+    repo = pname;
-+    rev = "${version}";
-+    sha256 = "1405v0bh2m8ip9c23l95i8iq2gfrpanc6f4dz17nysdcff2ay2p3";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D --target-directory=$out/bin/ ./rofi-pulse-select
-+
-+    wrapProgram $out/bin/rofi-pulse-select \
-+      --prefix PATH ":" ${lib.makeBinPath [ rofi-unwrapped ponymix ]}
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  meta = with lib; {
-+    description = "Rofi-based interface to select source/sink (aka input/output) with PulseAudio";
-+    homepage = "https://gitlab.com/DamienCassou/rofi-pulse-select";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ DamienCassou ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4bd1380e027d..2b3f2a0f80cf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27114,6 +27114,8 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/dask-image/default.nix b/pkgs/development/python-modules/dask-image/default.nix
+index e3ab607dcac0..5ff95eef6ac9 100644
+--- a/pkgs/development/python-modules/dask-image/default.nix
++++ b/pkgs/development/python-modules/dask-image/default.nix
+@@ -9,12 +9,12 @@
+ }:
  
-   rofi-power-menu = callPackage ../applications/misc/rofi-power-menu { };
+ buildPythonPackage rec {
+-  version = "0.6.0";
++  version = "2021.12.0";
+   pname = "dask-image";
  
-+  rofi-pulse-select = callPackage ../applications/audio/rofi-pulse-select { };
-+
-   rofi-vpn = callPackage ../applications/networking/rofi-vpn { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1zzxrvbm52xn7azkn74pjinlk0jkpdcyl3r5vxxy5lmjnmzlrrpy";
++    sha256 = "35be49626bd01c3e3892128126a27d5ee3266a198a8e3c7e30d59eaef712fcf9";
+   };
  
-   ympd = callPackage ../applications/audio/ympd { };
+   propagatedBuildInputs = [ dask scipy pims ];
