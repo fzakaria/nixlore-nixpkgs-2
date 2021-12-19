@@ -1,27 +1,52 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/home-assistant: reload the daemon when configuration changed
-Date: Sat, 18 Dec 2021 23:57:57 +0000
-Message-ID: <151241.rc771878242@nixpkgs.nixlore.dev>
-In-Reply-To: <151241.rc771871657@nixpkgs.nixlore.dev>
-References: <151241@nixpkgs.nixlore.dev> <151241.rc771871657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tzdata: fix for darwin sandbox
+Date: Sun, 19 Dec 2021 00:09:08 +0000
+Message-ID: <151247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151241#discussion_r771878242
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151247
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-> @@ -238,20 +238,38 @@ in {
-> [...]
-> +        ln -s /etc/home-assitant/ui-lovelace.yaml "${cfg.configDir}/ui-lovelace.yaml"
->        '');
-> +
-> +      restartTriggers = [
-> +        configFile
-> +        lovelaceConfigFile
-> +      ];
-> +      reloadIfChanged = true;
+###### Motivation for this change
+```
+nix-build --sandbox . -A tzdata
+```
+fails with
+```
+./zic-native -d '/nix/store/6wc9ddfq0d4dni242jk9dhrsywsmp6wb-tzdata-2021c/share/zoneinfo'  -l GMT \
+                `case '-' in ?*) echo '-p';; esac \
+                ` - \
+                -t '/private/tmp/nix-build-tzdata-2021c.drv-0/etc'
+./zic-native: Can't link /nix/store/6wc9ddfq0d4dni242jk9dhrsywsmp6wb-tzdata-2021c/share/zoneinfo/GMT to /nix/store/6wc9ddfq0d4dni242jk9dhrsywsmp6wb-tzdata-2021c/share/zoneinfo//private/tmp/nix-build-tzdata-2021c.drv-0/etc: Operation not permitted
+make: *** [Makefile:569: install] Error 1
+```
+Somehow the sandbox doesn't like the double slash in the link destination. I don't know why.
 
-Additionally, you should add a note somewhere reminding users of the security implications here - "Please restart this service whenever a security update is released" or some such.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151247
+base-commit: 916b5fb66759e3b179fe5fb434f2fdb2ac0f00ed
