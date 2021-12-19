@@ -1,57 +1,27 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Kha" <Kha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cement: clean-up
-Date: Sun, 19 Dec 2021 16:35:29 +0000
-Message-ID: <151341.patch.1bc097e7d7d7@nixpkgs.nixlore.dev>
-In-Reply-To: <151341@nixpkgs.nixlore.dev>
-References: <151341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elan: set LEAN_CC to stdenv cc
+Date: Sun, 19 Dec 2021 16:36:00 +0000
+Message-ID: <151328.rc771973091@nixpkgs.nixlore.dev>
+In-Reply-To: <151328.rc771967574@nixpkgs.nixlore.dev>
+References: <151328@nixpkgs.nixlore.dev> <151328.rc771967574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151341/commits/1bc097e7d7d75919893663e8201a5b718a0009ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151328#discussion_r771973091
+X-GitHub-Login: Kha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cement/default.nix           | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch b/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch
+> @@ -22,13 +22,13 @@ index c51e76d..ae8159e 100644
+> [...]
+> ++    if dest_path.file_name() == Some(::std::ffi::OsStr::new("leanc")) {
+>  +        use std::os::unix::fs::PermissionsExt;
+>  +        let new_path = dest_path.with_extension("orig");
+>  +        ::std::fs::rename(dest_path, &new_path)?;
+>  +        ::std::fs::write(dest_path, format!(r#"#! @shell@
+> -+exec -a "$0" {} "$@" --dynamic-linker=@dynamicLinker@
+> -+"#, new_path.to_str().unwrap()))?;
+> ++LEAN_CC=@cc@ exec -a "$0" {} "$@" -L {}/lib  # use bundled libraries, but not bundled compiler that doesn't know about NIX_LDFLAGS
 
-diff --git a/pkgs/development/python-modules/cement/default.nix b/pkgs/development/python-modules/cement/default.nix
-index 8269da5ec94e..a6b436a92f4a 100644
---- a/pkgs/development/python-modules/cement/default.nix
-+++ b/pkgs/development/python-modules/cement/default.nix
-@@ -1,8 +1,15 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+}:
- 
- buildPythonPackage rec {
-   pname = "cement";
-   version = "3.0.6";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -13,12 +20,14 @@ buildPythonPackage rec {
-   # 127.0.0.1:11211.
-   doCheck = false;
- 
--  disabled = !isPy3k;
-+  pythonImportsCheck = [
-+    "cement"
-+  ];
- 
-   meta = with lib; {
-+    description = "CLI Application Framework for Python";
-     homepage = "https://builtoncement.com/";
--    description = "A CLI Application Framework for Python.";
--    maintainers = with maintainers; [ eqyiel ];
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ eqyiel ];
-   };
- }
+Right, libc requires further cc-wrapper simulation... I *was* thinking about libraries in nix-shells, yes. I assume that is how one would build Lake packages dependent on external libraries on NixOS.
