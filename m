@@ -1,15 +1,15 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nspr: 4.32 -> 4.33
-Date: Sun, 19 Dec 2021 20:39:47 +0000
-Message-ID: <151113.merged.1639946387@nixpkgs.nixlore.dev>
-In-Reply-To: <151113@nixpkgs.nixlore.dev>
-References: <151113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzdata: fix for darwin sandbox
+Date: Sun, 19 Dec 2021 20:42:14 +0000
+Message-ID: <151247.c997457983@nixpkgs.nixlore.dev>
+In-Reply-To: <151247@nixpkgs.nixlore.dev>
+References: <151247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151247#issuecomment-997457983
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d347d7d3321c0141d0c3504f79b8f7a43a990d7b.
+I don't welcome proprietary platforms that burden me with maintenance. Apple and darwin with it can die in a ditch, as far as I'm concerned.
