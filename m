@@ -1,44 +1,34 @@
-From: "kk-boop" <kk-boop@users.noreply.github.com>
+From: "kk-boop" <56920559+kk-boop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qdigidoc: 4.2.8 -> 4.2.9
-Date: Sun, 19 Dec 2021 18:31:27 +0000
-Message-ID: <151353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qdigidoc: migrate to more stably addressable TSL pivot tables
+Date: Sun, 19 Dec 2021 18:31:28 +0000
+Message-ID: <151353.patch.fc4c000d4b43@nixpkgs.nixlore.dev>
+In-Reply-To: <151353@nixpkgs.nixlore.dev>
+References: <151353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151353/commits/fc4c000d4b43b9b71ebc4fa234a929ae36d2bfb9
 X-GitHub-Login: kk-boop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Move the EU-LOTL input to track the pivot lists, where they are content-locked for the given address, instead of having changing content under the same URL. This makes this input stable with regards to the hash, but contents will not always be most up-to-date. This is a minor issue, as currently DigiDoc only caches the Estonian list in the binary anyway, which will always be attempted to be updated from the internet, and when offline, the installation manual of DigiDoc instructs to the update the TSLs offline (guide available at https://www.id.ee/en/article/manual-installation-of-trust-service-status-lists-of-certificates-in-digidoc-client-2/), and will alert when the list is out of date.
-
-Minor version update to qdigidoc, 4.2.8 -> 4.2.9.
-
-Migrate qdigidoc package to pull the source from release assets, as that should enable nixpkgs-update to automatically submit PRs for this package in the future.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These were added to provide "publicly available historized specific instances of a LOTL". Previously the file fetched could change at any time (around twice a month on average), and break reproducibility. Further information regarding pivot LOTL is available at https://ec.europa.eu/tools/lotl/pivot-lotl-explanation.html.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151353
-base-commit: d17cf159e1151c3b17de53aceea4b87ce3cecf57
+ pkgs/tools/security/qdigidoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/qdigidoc/default.nix b/pkgs/tools/security/qdigidoc/default.nix
+index 86dc3dfff335..ab2ac6f7c50c 100644
+--- a/pkgs/tools/security/qdigidoc/default.nix
++++ b/pkgs/tools/security/qdigidoc/default.nix
+@@ -13,8 +13,8 @@ mkDerivation rec {
+   };
+ 
+   tsl = fetchurl {
+-    url = "https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml";
+-    sha256 = "0klz9blrp0jjhlr9k1i266afp44pqmii1x0y8prk0417ia3fxpli";
++    url = "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-300.xml";
++    sha256 = "1cikz36w9phgczcqnwk4k3mx3kk919wy2327jksmfa4cjfjq4a8d";
+   };
+ 
+   # Adds explicit imports for QPainterPath, fixed in upstream (https://github.com/open-eid/DigiDoc4-Client/pull/914)
