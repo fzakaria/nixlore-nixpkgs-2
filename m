@@ -1,58 +1,38 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/89] mgba: 0.9.2 -> 0.9.3
-Date: Sun, 19 Dec 2021 11:33:32 +0000
-Message-ID: <151300.patch.3ab050a3a57b@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/89] python38Packages.ring-doorbell: 0.7.1 -> 0.7.2
+Date: Sun, 19 Dec 2021 11:33:33 +0000
+Message-ID: <151300.patch.cb359816beb5@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/3ab050a3a57b6f5f04575f8c4cfc059ee530c78c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/cb359816beb5d670eeda4fb53105c0583b24a226
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/mgba/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ring-doorbell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/emulators/mgba/default.nix b/pkgs/misc/emulators/mgba/default.nix
-index a01e8a4a4da1..f6b9c11ffe39 100644
---- a/pkgs/misc/emulators/mgba/default.nix
-+++ b/pkgs/misc/emulators/mgba/default.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/development/python-modules/ring-doorbell/default.nix b/pkgs/development/python-modules/ring-doorbell/default.nix
+index 041a959ca5b2..968182f8535f 100644
+--- a/pkgs/development/python-modules/ring-doorbell/default.nix
++++ b/pkgs/development/python-modules/ring-doorbell/default.nix
+@@ -12,13 +12,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "mgba";
--  version = "0.9.2";
-+  version = "0.9.3";
+ buildPythonPackage rec {
+   pname = "ring-doorbell";
+-  version = "0.7.1";
++  version = "0.7.2";
+   disabled = !isPy3k;
  
-   src = fetchFromGitHub {
-     owner = "mgba-emu";
-     repo = "mgba";
-     rev = version;
--    hash = "sha256-A48PVUCekdRYel/BddPCeIcEDllOvcU7pk4i4P58dpo=";
-+    hash = "sha256-0ZtoyyoD+YjplJlPFpZgIg5119j/6X8ZaSZP+UpX5K0=";
+   src = fetchPypi {
+     pname = "ring_doorbell";
+     inherit version;
+-    sha256 = "sha256-xE3TqXdhiUf9Tzmzc48D65Y5t1ekauacsTwwSG1urz4=";
++    sha256 = "0a7e82abf27086843eb39c0279f5dfccea6751ff848560e67154ca6fbfa4ef2b";
    };
  
-   nativeBuildInputs = [
-@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     wrapQtAppsHook
-   ];
-+
-   buildInputs = [
-     SDL2
-     libepoxy
-@@ -78,10 +79,9 @@ stdenv.mkDerivation rec {
-       runners, and a modern feature set for emulators that older emulators may
-       not support.
-     '';
--
-     license = licenses.mpl20;
-     maintainers = with maintainers; [ MP2E AndersonTorres ];
-     platforms = platforms.linux;
-   };
- }
--# TODO [ AndersonTorres ]: use desktopItem functions
-+# TODO: use desktopItem functions
+   propagatedBuildInputs = [
