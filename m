@@ -1,27 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.05] unifi5: Follow new mitigation guidelines
-Date: Sun, 19 Dec 2021 08:36:05 +0000
-Message-ID: <151178.rc771915722@nixpkgs.nixlore.dev>
-In-Reply-To: <151178.rc771873864@nixpkgs.nixlore.dev>
-References: <151178@nixpkgs.nixlore.dev> <151178.rc771873864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clifm: 1.1 -> 1.3
+Date: Sun, 19 Dec 2021 08:36:46 +0000
+Message-ID: <151267.c997350576@nixpkgs.nixlore.dev>
+In-Reply-To: <151267@nixpkgs.nixlore.dev>
+References: <151267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151178#discussion_r771915722
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151267#issuecomment-997350576
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/unifi.nix b/nixos/tests/unifi.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +let
-> +  makeAppTest = unifi: makeTest {
-> +    name = "unifi-controller-${unifi.version}";
-> +    meta = with pkgs.lib.maintainers; {
-> +      maintainers = [ zhaofengli ];
-> +    };
-> +
-> +    nodes.server = {
-
-Thanks.
+I'm not using this package any more. Would you like to remove me and add yourself as a maintainer?
