@@ -1,54 +1,38 @@
-From: "Panashe M. Fundira" <panashe@dropbox.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/89] vimPlugins.nvim-fzf-commands: init at 2021-05-31
-Date: Sun, 19 Dec 2021 11:33:50 +0000
-Message-ID: <151300.patch.0e8bb503022c@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/89] libsForQt5.qtutilities: 6.5.2 -> 6.5.3
+Date: Sun, 19 Dec 2021 11:33:51 +0000
+Message-ID: <151300.patch.4a6f5e05216f@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/0e8bb503022c29732f872e4f891966faad9374bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/4a6f5e05216f9836fb3902e4a64392b001ba8d0d
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ pkgs/development/libraries/qtutilities/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index a69fc09a8b3c..9d1faa9e57fd 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4306,6 +4306,18 @@ final: prev:
-     meta.homepage = "https://github.com/vijaymarupudi/nvim-fzf/";
+diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
+index d2a700cdfe4e..6027e5b03854 100644
+--- a/pkgs/development/libraries/qtutilities/default.nix
++++ b/pkgs/development/libraries/qtutilities/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qtutilities";
+-  version = "6.5.2";
++  version = "6.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Martchus";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-/2gw6k6RUYBRnKJ85C8sDBCCcBEfkRU+MCgWi5/Z2hc=";
++    sha256 = "sha256-P1vAmH1cF5qQxpa4AOIOyK8ogLZgyXt8jaxaHwE9qck=";
    };
  
-+  nvim-fzf-commands = buildVimPluginFrom2Nix {
-+    pname = "nvim-fzf-commands";
-+    version = "2021-05-31";
-+    src = fetchFromGitHub {
-+      owner = "vijaymarupudi";
-+      repo = "nvim-fzf-commands";
-+      rev = "c6188c8618ca6b579af37cbc242414e1016bcd45";
-+      sha256 = "0nn04gpz3n0jqb9kyxbmipkixzp1lk2f67knxqzzzlxm27m839fy";
-+    };
-+    meta.homepage = "https://github.com/vijaymarupudi/nvim-fzf-commands/";
-+  };
-+
-   nvim-gdb = buildVimPluginFrom2Nix {
-     pname = "nvim-gdb";
-     version = "2021-12-09";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index d4bd69ec1199..62e178d05a3d 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -849,6 +849,7 @@ vhda/verilog_systemverilog.vim
- vifm/vifm.vim
- vigoux/LanguageTool.nvim
- vijaymarupudi/nvim-fzf
-+vijaymarupudi/nvim-fzf-commands
- vim-airline/vim-airline
- vim-airline/vim-airline-themes
- vim-autoformat/vim-autoformat
+   buildInputs = [ qtbase cpp-utilities ];
