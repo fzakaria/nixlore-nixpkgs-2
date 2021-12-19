@@ -1,37 +1,20 @@
-From: "Max Hausch" <github@hausch.xyz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lv2: Drop gtk2 support
-Date: Sun, 19 Dec 2021 10:49:07 +0000
-Message-ID: <151292.patch.5a99b7ec6136@nixpkgs.nixlore.dev>
-In-Reply-To: <151292@nixpkgs.nixlore.dev>
-References: <151292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.goveelights: init at 0.1.0
+Date: Sun, 19 Dec 2021 10:57:21 +0000
+Message-ID: <151291.c997370900@nixpkgs.nixlore.dev>
+In-Reply-To: <151291@nixpkgs.nixlore.dev>
+References: <151291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151292/commits/5a99b7ec61365e41ef237ca7683b349436f14db2
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151291#issuecomment-997370900
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/lv2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 151291` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/audio/lv2/default.nix b/pkgs/development/libraries/audio/lv2/default.nix
-index 616ad5b0c892..8ba476ef335a 100644
---- a/pkgs/development/libraries/audio/lv2/default.nix
-+++ b/pkgs/development/libraries/audio/lv2/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, gtk2, libsndfile, pkg-config, python3, wafHook }:
-+{ lib, stdenv, fetchurl, libsndfile, pkg-config, python3, wafHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "lv2";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config wafHook ];
--  buildInputs = [ gtk2 libsndfile python3 ];
-+  buildInputs = [ libsndfile python3 ];
- 
-   wafConfigureFlags = lib.optionals stdenv.isDarwin [ "--lv2dir=${placeholder "out"}/lib/lv2" ];
- 
+  2 packages built:
+
+- python38Packages.goveelights
+- python39Packages.goveelights
