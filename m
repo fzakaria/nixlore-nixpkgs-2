@@ -1,40 +1,48 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aaphoto: 0.43.1 -> 0.45
-Date: Sun, 19 Dec 2021 04:32:45 +0000
-Message-ID: <151262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aaphoto: 0.43.1 -> 0.45
+Date: Sun, 19 Dec 2021 04:32:46 +0000
+Message-ID: <151262.patch.91c398c7ab34@nixpkgs.nixlore.dev>
+In-Reply-To: <151262@nixpkgs.nixlore.dev>
+References: <151262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151262/commits/91c398c7ab34c609d93d63729150193db89169e0
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Github repository doesn't seem to be updated with the tags anymore
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151262
-base-commit: 24111d6a7a8c8ffb714b797bf7c83f888647bb03
+ pkgs/tools/graphics/aaphoto/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/graphics/aaphoto/default.nix b/pkgs/tools/graphics/aaphoto/default.nix
+index 1487f9eac435..744985acfd59 100644
+--- a/pkgs/tools/graphics/aaphoto/default.nix
++++ b/pkgs/tools/graphics/aaphoto/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
+-, fetchFromGitHub
++, fetchurl
+ , jasper
+ , libpng
+ , libjpeg
+@@ -9,13 +9,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "aaphoto";
+-  version = "0.43.1";
++  version = "0.45";
+ 
+-  src = fetchFromGitHub {
+-    owner = "log69";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-qngWWqV2vLm1gO0KJ0uHOCf2IoEAs1oiygpJtDvt3s8=";
++  src = fetchurl {
++    url = "http://log69.com/downloads/aaphoto_sources_${version}.tar.gz";
++    sha256 = "sha256-06koJM7jNVFqVgqg6BmOZ74foqk6yjUIFnwULzPZ4go=";
+   };
+ 
+   buildInputs = [
