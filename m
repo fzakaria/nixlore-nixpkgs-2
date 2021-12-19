@@ -1,41 +1,90 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/89] python3Packages.twilio: 7.2.0 -> 7.4.0
-Date: Sun, 19 Dec 2021 11:34:30 +0000
-Message-ID: <151300.patch.10bfff4160ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/89] python3Packages.pyduke-energy: init at 1.0.0
+Date: Sun, 19 Dec 2021 11:34:31 +0000
+Message-ID: <151300.patch.5b7cec3b94f8@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/10bfff4160ff0988dc92189ff6e3420982b46a86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/5b7cec3b94f8265385e5db20ce0a5f238d220c5d
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/twilio/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/pyduke-energy/default.nix  | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyduke-energy/default.nix
 
-diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
-index d85446f5387c..12859fae86cc 100644
---- a/pkgs/development/python-modules/twilio/default.nix
-+++ b/pkgs/development/python-modules/twilio/default.nix
-@@ -11,7 +11,8 @@
- 
- buildPythonPackage rec {
-   pname = "twilio";
--  version = "7.2.0";
-+  version = "7.4.0";
+diff --git a/pkgs/development/python-modules/pyduke-energy/default.nix b/pkgs/development/python-modules/pyduke-energy/default.nix
+new file mode 100644
+index 000000000000..aba25f551f22
+--- /dev/null
++++ b/pkgs/development/python-modules/pyduke-energy/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, jsonpickle
++, paho-mqtt
++, pytest-asyncio
++, pytest-timeout
++, pytestCheckHook
++, python-dateutil
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "pyduke-energy";
++  version = "1.0.0";
 +  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "mjmeli";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-bthEWsitnZwK4eyhLXv5RxlOaWyJG1fK0cC4wMEqCbI=";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    jsonpickle
++    paho-mqtt
++    python-dateutil
++  ];
++
++  checkInputs = [
++    pytest-asyncio
++    pytest-timeout
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "pyduke_energy"
++  ];
++
++  meta = with lib; {
++    description = "Python module for the Duke Energy API";
++    homepage = "https://github.com/mjmeli/pyduke-energy";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index beb9fa7db7e0..9e93fc963f7b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6530,6 +6530,8 @@ in {
  
-   disabled = pythonOlder "3.6";
+   pydub = callPackage ../development/python-modules/pydub { };
  
-@@ -19,7 +20,7 @@ buildPythonPackage rec {
-     owner = "twilio";
-     repo = "twilio-python";
-     rev = version;
--    sha256 = "sha256-lhRlLZ9RpOpNIPEgrO7+JO8CnqeC3gqgGqXjznsA9ls=";
-+    sha256 = "sha256-gN9cVBhiO34uj2ZGqXrnlvOlSaGxry0tMxaTK4SYhjM=";
-   };
++  pyduke-energy = callPackage ../development/python-modules/pyduke-energy { };
++
+   pydy = callPackage ../development/python-modules/pydy { };
  
-   propagatedBuildInputs = [
+   pydyf = callPackage ../development/python-modules/pydyf { };
