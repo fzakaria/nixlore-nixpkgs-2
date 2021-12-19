@@ -1,39 +1,62 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clifm: 1.1 -> 1.3
-Date: Sun, 19 Dec 2021 05:14:40 +0000
-Message-ID: <151267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clifm: 1.1 -> 1.3
+Date: Sun, 19 Dec 2021 05:14:41 +0000
+Message-ID: <151267.patch.8c9949d23abc@nixpkgs.nixlore.dev>
+In-Reply-To: <151267@nixpkgs.nixlore.dev>
+References: <151267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151267/commits/8c9949d23abc38104ab3a081035b2782ee73ef10
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151267
-base-commit: c62eb9c6aea5ae8210dd86ff24fa6b51f8872db7
+ pkgs/applications/misc/clifm/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/misc/clifm/default.nix b/pkgs/applications/misc/clifm/default.nix
+index 7fc130700aa9..20c7497e8695 100644
+--- a/pkgs/applications/misc/clifm/default.nix
++++ b/pkgs/applications/misc/clifm/default.nix
+@@ -2,33 +2,30 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clifm";
+-  version = "1.1";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "leo-arch";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0mf9lrq0l532vyf4ycsikrw8imn4gkavyn3cr42nhjsr1drygrp8";
++    sha256 = "sha256-nYBGM3gUj1NGrxNLt0xpNl00cgS2Ecs3kYjZapiJT48=";
+   };
+ 
+   buildInputs = [ libcap acl file readline ];
+ 
+   makeFlags = [
+-    "INSTALLPREFIX=${placeholder "out"}/bin"
+-    "DESKTOPPREFIX=${placeholder "out"}/share"
++    "DESTDIR=${placeholder "out"}"
++    "DATADIR=/share"
++    "PREFIX=/"
+   ];
+ 
+-  preInstall = ''
+-    mkdir -p $out/bin $out/share
+-  '';
+-
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+     homepage = "https://github.com/leo-arch/clifm";
+     description = "CliFM is a CLI-based, shell-like, and non-curses terminal file manager written in C: simple, fast, extensible, and lightweight as hell";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ vonfry ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.unix;
+   };
+ }
