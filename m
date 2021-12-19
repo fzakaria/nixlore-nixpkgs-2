@@ -1,59 +1,44 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forkstat: 0.02.16 -> 0.02.17
-Date: Sun, 19 Dec 2021 15:06:46 +0000
-Message-ID: <151318.patch.5d0089f99f9e@nixpkgs.nixlore.dev>
-In-Reply-To: <151318@nixpkgs.nixlore.dev>
-References: <151318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffoscope: 194 -> 197
+Date: Sun, 19 Dec 2021 15:10:34 +0000
+Message-ID: <151319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151318/commits/5d0089f99f9e10aad680e482ec7a512bcf2d4322
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151319
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/forkstat/default.nix | 27 ++++++++++++---------
- 1 file changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/forkstat/default.nix b/pkgs/os-specific/linux/forkstat/default.nix
-index 09c9c660285e..1c3f3342e081 100644
---- a/pkgs/os-specific/linux/forkstat/default.nix
-+++ b/pkgs/os-specific/linux/forkstat/default.nix
-@@ -1,20 +1,25 @@
--{ stdenv, lib, fetchurl }:
-+{ stdenv, lib, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
-   pname = "forkstat";
--  version = "0.02.16";
--  src = fetchurl {
--    url = "https://kernel.ubuntu.com/~cking/tarballs/forkstat/forkstat-${version}.tar.xz";
--    sha256 = "1rrzvlws9725dy2jq5k4zfv669ngrb2klhla6wvir8nwh53jms4w";
-+  version = "0.02.17";
-+
-+  src = fetchFromGitHub {
-+    owner = "ColinIanKing";
-+    repo = pname;
-+    rev = "V${version}";
-+    hash = "sha256-Rw1Xwst0+seksTLL+v3IUEojGjwCERwF89xkk70npUU=";
-   };
--  installFlags = [ "DESTDIR=$(out)" ];
--  postInstall = ''
--    mv $out/usr/* $out
--    rm -r $out/usr
--  '';
-+
-+  installFlags = [
-+    "BINDIR=${placeholder "out"}/bin"
-+    "MANDIR=${placeholder "out"}/share/man/man8"
-+    "BASHDIR=${placeholder "out"}/share/bash-completion/completions"
-+  ];
-+
-   meta = with lib; {
-     description = "Process fork/exec/exit monitoring tool";
--    homepage = "https://kernel.ubuntu.com/~cking/forkstat/";
-+    homepage = "https://github.com/ColinIanKing/forkstat";
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ womfoo ];
+###### Motivation for this change
+ChangeLogs:
+* https://diffoscope.org/news/diffoscope-195-released/
+* https://diffoscope.org/news/diffoscope-196-released/
+* https://diffoscope.org/news/diffoscope-197-released/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151319
+base-commit: c62eb9c6aea5ae8210dd86ff24fa6b51f8872db7
