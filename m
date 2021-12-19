@@ -1,20 +1,45 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] mautrix-whatsapp: 0.2.1 -> 0.2.2
-Date: Sun, 19 Dec 2021 14:59:00 +0000
-Message-ID: <151316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-whatsapp: 0.2.1 -> 0.2.2
+Date: Sun, 19 Dec 2021 14:59:01 +0000
+Message-ID: <151316.patch.ba587068ee40@nixpkgs.nixlore.dev>
+In-Reply-To: <151316@nixpkgs.nixlore.dev>
+References: <151316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151316/commits/ba587068ee40872e5da7f7756030bd6218c43d85
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #151068.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 2593fe10f78ca27d534c118d173ace4b54552bc1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151316
-base-commit: fa8aa7ff5995d539aabc6f6a009dfcc1e3fd33a8
+ pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
+index 5a84b8790012..42f7f5938fd3 100644
+--- a/pkgs/servers/mautrix-whatsapp/default.nix
++++ b/pkgs/servers/mautrix-whatsapp/default.nix
+@@ -2,18 +2,18 @@
+ 
+ buildGo117Module rec {
+   pname = "mautrix-whatsapp";
+-  version = "0.2.1";
++  version = "0.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "whatsapp";
+     rev = "v${version}";
+-    sha256 = "sha256-gCbZGlZDwHw+OAlTx3rHlbd4Ntw+RaCEDTiP/1q0oJs=";
++    sha256 = "sha256-W+5DtCp7P/0azfusv+Nt3G9VcWKPUxVJmNwSfPjxjbw=";
+   };
+ 
+   buildInputs = [ olm ];
+ 
+-  vendorSha256 = "sha256-4KDLL9FY3DrkGBDlu6G8Fp7XJfXjwLTELspyW+FBGfo=";
++  vendorSha256 = "sha256-Fr7yVTl8PIdr+SxXhUKG9DS18762HqL9ap6sUM3ziCQ=";
+ 
+   doCheck = false;
+ 
