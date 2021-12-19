@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [pkgs.nano] Out-of-date: 5.9 -> 6.0
-Date: Sun, 19 Dec 2021 11:47:55 +0000
-Message-ID: <150921.closed.1639914475@nixpkgs.nixlore.dev>
-In-Reply-To: <150921@nixpkgs.nixlore.dev>
-References: <150921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: create symlinks for blas and lapack static archives
+Date: Sun, 19 Dec 2021 12:20:04 +0000
+Message-ID: <151049.c997382851@nixpkgs.nixlore.dev>
+In-Reply-To: <151049@nixpkgs.nixlore.dev>
+References: <151049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150921
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151049#issuecomment-997382851
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I _think_ you'll have much less package rebuilds once  #151253 is merged, as matplotlib (which uses numpy, which uses openblas) won't be necessary in ipython, and shouldn't trigger a rebuild of the world..
