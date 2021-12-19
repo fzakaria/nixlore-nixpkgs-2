@@ -1,15 +1,25 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.05] unifi5: Follow new mitigation guidelines
-Date: Sun, 19 Dec 2021 08:45:50 +0000
-Message-ID: <151178.merged.1639903550@nixpkgs.nixlore.dev>
-In-Reply-To: <151178@nixpkgs.nixlore.dev>
-References: <151178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacevim: 1.7 -> 1.8
+Date: Sun, 19 Dec 2021 09:22:29 +0000
+Message-ID: <151246.r835839921@nixpkgs.nixlore.dev>
+In-Reply-To: <151246@nixpkgs.nixlore.dev>
+References: <151246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151178
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151246#pullrequestreview-835839921
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as f35d838e73947daf665395741a47b57e93dc61e0.
+Approved.
+
+Result of `nixpkgs-review pr 151246` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- spacevim
+
+Appears to work
+
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
