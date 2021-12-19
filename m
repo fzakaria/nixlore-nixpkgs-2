@@ -1,15 +1,18 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/generic: introduce shellDryRun
-Date: Sun, 19 Dec 2021 22:39:35 +0000
-Message-ID: <151371.c997474341@nixpkgs.nixlore.dev>
-In-Reply-To: <151371@nixpkgs.nixlore.dev>
-References: <151371@nixpkgs.nixlore.dev>
+Subject: NixOS install iso: allow to boot system from grub menu
+Date: Sun, 19 Dec 2021 22:58:18 +0000
+Message-ID: <151372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151371#issuecomment-997474341
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151372
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tests.trivial-builders.overriding
+Usually, distro installers have an entry to their boot menu so that one can boot the system. Although one can always do that by using an earlier boot menu, this sometimes is really convenient.
+
+An alternative would be a "reboot to system" command on the ISO, but I don't know how technically feasible this is.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/151372
