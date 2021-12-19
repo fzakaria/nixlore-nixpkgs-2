@@ -1,12 +1,12 @@
 From: "Kha" <Kha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elan: set LEAN_CC to stdenv cc
-Date: Sun, 19 Dec 2021 16:06:17 +0000
-Message-ID: <151328.rc771969664@nixpkgs.nixlore.dev>
+Date: Sun, 19 Dec 2021 16:09:24 +0000
+Message-ID: <151328.rc771970104@nixpkgs.nixlore.dev>
 In-Reply-To: <151328.rc771967574@nixpkgs.nixlore.dev>
 References: <151328@nixpkgs.nixlore.dev> <151328.rc771967574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151328#discussion_r771969664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151328#discussion_r771970104
 X-GitHub-Login: Kha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -+"#, new_path.to_str().unwrap()))?;
 > ++LEAN_CC=@cc@ exec -a "$0" {} "$@" -L {}/lib  # use bundled libraries, but not bundled compiler that doesn't know about NIX_LDFLAGS
 
-> Also the `-L {}/lib` rubs me the wrong way. Shouldn't `leanc` add this by itself if `LEAN_CC` is set?
-
-Yeah, there is some tension between "using leanc with LEAN_CC for compiling Lean code" and "using leanc --print-ldflags for linking external code against Lean libraries". I'm not sure if I'm emotionally ready to introduce yet another CMake variable to distinguish between these two cases and provide appropriate flags in each case.
+So just to name the alternative solution, we could just stick NIX_CFLAGS_COMPILE and NIX_LDFLAGS in there and we would probably already be covering 99% of the libraries out there without fully emulating cc-wrapper. Then we wouldn't have to worry about discrepancies with upstream.
