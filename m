@@ -1,62 +1,45 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] timetagger: Use default value for package option
-Date: Sun, 19 Dec 2021 20:47:44 +0000
-Message-ID: <151364.patch.a24dc8d2ef61@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] pythonPackages.asgineer: Add test inputs
+Date: Sun, 19 Dec 2021 20:47:45 +0000
+Message-ID: <151364.patch.87419823ada3@nixpkgs.nixlore.dev>
 In-Reply-To: <151364@nixpkgs.nixlore.dev>
 References: <151364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364/commits/a24dc8d2ef61ccbd16f2a046c83be2e5ab2bdd9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364/commits/87419823ada3f19b0c5fc5cac26614b8c48417ac
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-Suggested-by: Aaron Andersen <aaron@fosslib.net>
+Suggested-by: Joachim Ernst <mail-maintainer@0x4A6F.dev>
 ---
- .../modules/services/web-apps/timetagger.nix  | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/asgineer/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/timetagger.nix b/nixos/modules/services/web-apps/timetagger.nix
-index 9dad949b0930..085bd57872d5 100644
---- a/nixos/modules/services/web-apps/timetagger.nix
-+++ b/nixos/modules/services/web-apps/timetagger.nix
-@@ -43,20 +43,19 @@ in {
-           If you do so, the 'bindAddr' and 'port' options are ignored.
-         '';
+diff --git a/pkgs/development/python-modules/asgineer/default.nix b/pkgs/development/python-modules/asgineer/default.nix
+index 082fa7a056fe..3a1861bbd182 100644
+--- a/pkgs/development/python-modules/asgineer/default.nix
++++ b/pkgs/development/python-modules/asgineer/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, pytestCheckHook
++, requests
+ }:
  
--        default = null;
-+        default = pkgs.timetagger.override { addr = cfg.bindAddr; port = cfg.port; };
-+        defaultText = literalExpression ''
-+          pkgs.timetagger.override {
-+            addr = ${cfg.bindAddr};
-+            port = ${cfg.port};
-+          };
-+        '';
-         type = types.package;
-       };
-     };
+ buildPythonPackage rec {
+@@ -15,7 +17,10 @@ buildPythonPackage rec {
+     sha256 = "0hd1i9pc8m7sc8bkn31q4ygkmnl5vklrcziq9zkdiqaqm8clyhcx";
    };
  
--  config = let
--    timetaggerPkg = if !isNull cfg.package then cfg.package else
--      pkgs.timetagger.overwriteAttrs {
--        addr = cfg.bindAddr;
--        port = cfg.port;
--      };
--
--  in mkIf cfg.enable {
-+  config = mkIf cfg.enable {
-     systemd.services.timetagger = {
-       description = "Timetagger service";
-       wantedBy = [ "multi-user.target" ];
-@@ -66,7 +65,7 @@ in {
-         Group = "timetagger";
-         StateDirectory = "timetagger";
+-  doCheck = false;
++  checkInputs = [
++    pytestCheckHook
++    requests
++  ];
  
--        ExecStart = "${timetaggerPkg}/bin/timetagger";
-+        ExecStart = "${cfg.package}/bin/timetagger";
- 
-         Restart = "on-failure";
-         RestartSec = 1;
+   meta = with lib; {
+     description = "A really thin ASGI web framework";
