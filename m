@@ -1,15 +1,19 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: What is the correct way to disable directory indexing declaratively, using the nixos options in services.wordpress or services.httpd?
-Date: Sun, 19 Dec 2021 11:04:02 +0000
-Message-ID: <151159.c997371807@nixpkgs.nixlore.dev>
-In-Reply-To: <151159@nixpkgs.nixlore.dev>
-References: <151159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.mistletoe: 0.7.2 -> 0.8.1
+Date: Sun, 19 Dec 2021 12:15:10 +0000
+Message-ID: <151274.r835855957@nixpkgs.nixlore.dev>
+In-Reply-To: <151274@nixpkgs.nixlore.dev>
+References: <151274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151159#issuecomment-997371807
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151274#pullrequestreview-835855957
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zeta-00 blind guess but maybe the plugin is not compatible with php8 yet
+Approved.
+
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
