@@ -1,10 +1,12 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tartan: init at unstable-2020-06-18
-Date: Sun, 19 Dec 2021 21:39:04 +0000
-Message-ID: <151368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tartan: init at unstable-2021-12-23
+Date: Sun, 19 Dec 2021 21:39:05 +0000
+Message-ID: <151368.patch.8ed0d2440fcb@nixpkgs.nixlore.dev>
+In-Reply-To: <151368@nixpkgs.nixlore.dev>
+References: <151368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151368/commits/8ed0d2440fcbfbc99f5f82c18c87306e239344ad
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,80 @@ Content-Transfer-Encoding: 8bit
 
 You need clang-analyzer before clang in `PATH` since the latter’s scan-build program will not be able to find ccc-analyzer program.
 https://github.com/NixOS/nixpkgs/issues/151367
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151368
-base-commit: e8cc7f2fc950cc4a63c603d5fb67f2ed0abcebba
+ .../tools/analysis/tartan/default.nix         | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/tools/analysis/tartan/default.nix
+
+diff --git a/pkgs/development/tools/analysis/tartan/default.nix b/pkgs/development/tools/analysis/tartan/default.nix
+new file mode 100644
+index 000000000000..0ac4bf325282
+--- /dev/null
++++ b/pkgs/development/tools/analysis/tartan/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv
++, lib
++, fetchFromGitLab
++, meson
++, ninja
++, pkg-config
++, llvmPackages
++, gobject-introspection
++, glib
++, unstableGitUpdater
++}:
++
++stdenv.mkDerivation rec {
++  pname = "tartan";
++  version = "unstable-2021-12-23";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "tartan";
++    repo = "tartan";
++    rev = "bd4ea95d8b3ce1258491e9fac7fcc37d2b241a16";
++    sha256 = "l3duPt8Kh/JljzOV+Dm26XbS7gZ+mmFfYUYofWSJRyo=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    gobject-introspection
++    glib
++    llvmPackages.libclang
++    llvmPackages.libllvm
++  ];
++
++  passthru = {
++    updateScript = unstableGitUpdater {
++      # The updater tries src.url by default, which does not exist for fetchFromGitLab (fetchurl).
++      url = "https://gitlab.freedesktop.org/tartan/tartan.git";
++    };
++  };
++
++  meta = with lib; {
++    description = "Tools and Clang plugins for developing code with GLib";
++    homepage = "https://freedesktop.org/wiki/Software/tartan";
++    license = licenses.gpl3Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ jtojnar ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 742c32a1d418..66d58ecdd2ac 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9994,6 +9994,8 @@ with pkgs;
+ 
+   tarssh = callPackage ../servers/tarssh { };
+ 
++  tartan = callPackage ../development/tools/analysis/tartan {};
++
+   tartube = callPackage ../applications/video/tartube { };
+ 
+   tartube-yt-dlp = callPackage ../applications/video/tartube {
