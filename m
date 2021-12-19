@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lupupy: 0.0.24 -> 0.1.1
-Date: Sun, 19 Dec 2021 11:28:46 +0000
-Message-ID: <151298.c997375593@nixpkgs.nixlore.dev>
-In-Reply-To: <151298@nixpkgs.nixlore.dev>
-References: <151298@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/89] vimPlugins.mini-nvim: init at 2021-12-17
+Date: Sun, 19 Dec 2021 11:33:12 +0000
+Message-ID: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151298#issuecomment-997375593
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151298` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.lupupy
-- python39Packages.lupupy
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151300
+base-commit: 7dcb25726b3a5ed3896fe38362f631ca5bed4a6e
