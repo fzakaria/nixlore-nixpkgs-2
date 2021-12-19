@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-mixins: init at 1.5.1
-Date: Sun, 19 Dec 2021 13:48:12 +0000
-Message-ID: <151309.c997395280@nixpkgs.nixlore.dev>
-In-Reply-To: <151309@nixpkgs.nixlore.dev>
-References: <151309@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.11]_ocamlPackages.iter:_1.?= =?utf-8?q?2.1_=E2=86=92_1.3?=
+Date: Sun, 19 Dec 2021 14:01:29 +0000
+Message-ID: <151297.merged.1639922489@nixpkgs.nixlore.dev>
+In-Reply-To: <151297@nixpkgs.nixlore.dev>
+References: <151297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151309#issuecomment-997395280
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151297
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.sqlalchemy-mixins
-- python39Packages.sqlalchemy-mixins
+Merged into release-21.11 as fa8aa7ff5995d539aabc6f6a009dfcc1e3fd33a8.
