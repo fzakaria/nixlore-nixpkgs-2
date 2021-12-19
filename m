@@ -1,71 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/89] python3Packages.pylast: 4.3.0 -> 4.4.0
-Date: Sun, 19 Dec 2021 11:34:14 +0000
-Message-ID: <151300.patch.3c7ad4e39593@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/89] exploitdb: 2021-12-17 -> 2021-12-18
+Date: Sun, 19 Dec 2021 11:34:15 +0000
+Message-ID: <151300.patch.094171970bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/3c7ad4e39593424d9243daf08c9fc632a46944da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/094171970bf4a88e322ef9c5a02c007602c43327
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylast/default.nix         | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/tools/security/exploitdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
-index 0306008aa785..098cdd33bfca 100644
---- a/pkgs/development/python-modules/pylast/default.nix
-+++ b/pkgs/development/python-modules/pylast/default.nix
-@@ -3,27 +3,32 @@
- , certifi
- , fetchPypi
- , flaky
-+, importlib-metadata
- , pytestCheckHook
- , pythonOlder
- , setuptools-scm
--, six
- }:
+diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
+index 0e10b55a85e1..175338a7d534 100644
+--- a/pkgs/tools/security/exploitdb/default.nix
++++ b/pkgs/tools/security/exploitdb/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "pylast";
--  version = "4.3.0";
-+  version = "4.4.0";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.6";
+ stdenv.mkDerivation rec {
+   pname = "exploitdb";
+-  version = "2021-12-17";
++  version = "2021-12-18";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "71fd876e3753009bd10ea55b3f8f7c5d68591ee18a4127d257fc4a418010aa5c";
-+    sha256 = "sha256-2m6+pQYBmvVxlBw1yLSAKr3kZ5WS1S0TZ1ZQ3ER+bCk=";
+   src = fetchFromGitHub {
+     owner = "offensive-security";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-titbqq8SJSHvWuilNPwN7XouxiDMiPqNQXfDCWtJ4hY=";
++    sha256 = "sha256-/HvXS/jLyTZpXW/u+9PQQq60o9G07WVrOaKigw5JoFk=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
- 
-   propagatedBuildInputs = [
-     certifi
--    six
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
-   ];
- 
-   checkInputs = [
-@@ -31,7 +36,9 @@ buildPythonPackage rec {
-     flaky
-   ];
- 
--  pythonImportsCheck = [ "pylast" ];
-+  pythonImportsCheck = [
-+    "pylast"
-+  ];
- 
-   meta = with lib; {
-     description = "Python interface to last.fm (and compatibles)";
+   nativeBuildInputs = [ makeWrapper ];
