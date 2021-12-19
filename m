@@ -1,83 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyweatherflowrest: init at 0.1.21
-Date: Sun, 19 Dec 2021 14:40:28 +0000
-Message-ID: <151312.patch.b66b8db0ff42@nixpkgs.nixlore.dev>
-In-Reply-To: <151312@nixpkgs.nixlore.dev>
-References: <151312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim: 8.2.3451 -> 8.2.3848
+Date: Sun, 19 Dec 2021 14:46:53 +0000
+Message-ID: <151313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151312/commits/b66b8db0ff42393c59172956148673f026ce08ea
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151313
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pyweatherflowrest/default.nix             | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyweatherflowrest/default.nix
+###### Motivation for this change
+Everything seems to work
+Tested custom rc and loading plugins with the overlay
 
-diff --git a/pkgs/development/python-modules/pyweatherflowrest/default.nix b/pkgs/development/python-modules/pyweatherflowrest/default.nix
-new file mode 100644
-index 000000000000..ccbf21fb90d1
---- /dev/null
-+++ b/pkgs/development/python-modules/pyweatherflowrest/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyweatherflowrest";
-+  version = "0.1.21";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "briis";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-lW7mhjCYrPBsHL0plHZo6L3OwZFHAzBK2TtNVre5Lt8=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "--cov=pyweatherflowrest --cov-append" ""
-+  '';
-+
-+  # Module has no tests. test.py is a demo script
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "pyweatherflowrest"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python module to get data from WeatherFlow Weather Stations";
-+    homepage = "https://github.com/briis/pyweatherflowrest";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 41656c24a549..2169da91a58f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8065,6 +8065,8 @@ in {
-     inherit (pkgs) libxml2;
-   };
- 
-+  pyweatherflowrest = callPackage ../development/python-modules/pyweatherflowrest { };
-+
-   pywebpush = callPackage ../development/python-modules/pywebpush { };
- 
-   pywebview = callPackage ../development/python-modules/pywebview { };
+https://repology.org/project/vim/cves?version=8.2.3451
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151313
+base-commit: 856672f2ce37f47b69c31c448fb6e30f39761e66
