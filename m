@@ -1,42 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mqttui: init at 0.13.0
-Date: Sun, 19 Dec 2021 22:06:18 +0000
-Message-ID: <151369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mqttui: init at 0.13.0
+Date: Sun, 19 Dec 2021 22:06:19 +0000
+Message-ID: <151369.patch.1a0cf57a5400@nixpkgs.nixlore.dev>
+In-Reply-To: <151369@nixpkgs.nixlore.dev>
+References: <151369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151369/commits/1a0cf57a540003a684b46bc8f93cd1229d480569
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Terminal client for MQTT
-
-https://github.com/EdJoPaTo/mqttui
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151369
-base-commit: e6647de754798313b91b04e685caba6918546a0f
+ pkgs/tools/networking/mqttui/default.nix | 29 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  4 ++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/networking/mqttui/default.nix
+
+diff --git a/pkgs/tools/networking/mqttui/default.nix b/pkgs/tools/networking/mqttui/default.nix
+new file mode 100644
+index 000000000000..7945cd168d42
+--- /dev/null
++++ b/pkgs/tools/networking/mqttui/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, Security
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "mqttui";
++  version = "0.13.0";
++
++  src = fetchFromGitHub {
++    owner = "EdJoPaTo";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-taGpVLO9K5VmthWadstQcujcLHTb3fhEWDxKGd3Pj+E=";
++  };
++
++  cargoSha256 = "sha256-aAMDl8GZ+XqA4uBiDm2eHQsNFiqCrMBO66X0ruEjpJg=";
++
++  buildInputs = lib.optional stdenv.isDarwin Security;
++
++  meta = with lib; {
++    description = "Terminal client for MQTT";
++    homepage = "https://github.com/EdJoPaTo/mqttui";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e9ca3a89163..184776a6b6a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18800,6 +18800,10 @@ with pkgs;
+ 
+   mqtt-bench = callPackage ../applications/misc/mqtt-bench {};
+ 
++  mqttui = callPackage ../tools/networking/mqttui {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   msgpack = callPackage ../development/libraries/msgpack { };
+ 
+   msoffcrypto-tool = with python3.pkgs; toPythonApplication msoffcrypto-tool;
