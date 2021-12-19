@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 1.40.0 -> 1.43.1
-Date: Sun, 19 Dec 2021 04:55:12 +0000
-Message-ID: <151198.merged.1639889712@nixpkgs.nixlore.dev>
-In-Reply-To: <151198@nixpkgs.nixlore.dev>
-References: <151198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] python3Packages.capstone: enable for non-x86
+Date: Sun, 19 Dec 2021 04:56:10 +0000
+Message-ID: <151264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151198
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151264
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6432efa3a780fd61cf86487463e7c66be8a055b8.
+Bot-based backport to `release-21.11`, triggered by a label in #148497.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151264
+base-commit: 251df4d8550b53e3fbacafc0d32be2643627b0f9
