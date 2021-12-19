@@ -1,60 +1,42 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: scan-build from libclang unable to find ccc-analyzer
-Date: Sun, 19 Dec 2021 21:32:38 +0000
-Message-ID: <151367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tartan: init at unstable-2020-06-18
+Date: Sun, 19 Dec 2021 21:39:04 +0000
+Message-ID: <151368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151368
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`scan-build` program from `libclang` looks for `ccc-analyzer` in `../libexec` but it is installed into a different output.
+You need clang-analyzer before clang in `PATH` since the latter’s scan-build program will not be able to find ccc-analyzer program.
+https://github.com/NixOS/nixpkgs/issues/151367
 
-### Steps To Reproduce
-```
-$ nix-build -A libclang.all
-$ result/bin/scan-build -o /tmp/foo echo
-scan-build: 'ccc-analyzer' does not exist at '/nix/store/54fwpd1lsgr1kadg9989cvafqkzfsqm8-clang-7.1.0/bin/ccc-analyzer'
-```
+###### Motivation for this change
 
-### Expected behaviour
-`scan-build` should find `ccc-analyzer`.
+###### Things done
 
-### Additional context
-
-It works with `scan-build` from `clang-analyzer`:
-
-```
-$ nix-build -A clang-analyzer
-$ result/bin/scan-build -o /tmp/foo echo
-scan-build: Using '/nix/store/52w8z9p8m5idz4fsh9y1znmms59da8ba-clang-wrapper-13.0.0/bin/clang' for static analysis
-[…]
-```
-
-This is bug is especially annoying because when it is first on `PATH`, it shadows the working program.
-
-### Possible solutions
-- Remove `scan-build` from `libclang` so it has a canonical home in `clang-analyzer`.
-- Patch [scan-build code](https://github.com/llvm/llvm-project/blob/555eacf75f21cd1dfc6363d73ad187b730349543/clang/tools/scan-build/bin/scan-build#L1898-L1899) to point to `lib` output.
-- Move `ccc-analyzer` to `out` output.
-
-### Notify maintainers
-cc @lovek323 @7c6f434c @dtzWill  @primeos (libclang)
-cc @thoughtpolice @Mic92 (clang-analyzer)
-
-### Metadata
-Nixpkgs a2e281f5770247855b85d70c43454ba5bff34613
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: libclang
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/151367
+GitHub: https://github.com/NixOS/nixpkgs/pull/151368
+base-commit: e8cc7f2fc950cc4a63c603d5fb67f2ed0abcebba
