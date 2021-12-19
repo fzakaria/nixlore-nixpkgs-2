@@ -1,39 +1,48 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cointop: 1.6.8 -> 1.6.10
-Date: Sun, 19 Dec 2021 15:11:25 +0000
-Message-ID: <151320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cointop: 1.6.8 -> 1.6.10
+Date: Sun, 19 Dec 2021 15:11:26 +0000
+Message-ID: <151320.patch.c085a87cb0aa@nixpkgs.nixlore.dev>
+In-Reply-To: <151320@nixpkgs.nixlore.dev>
+References: <151320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151320/commits/c085a87cb0aa9bc9f1d180b113e47bedbf1bf11a
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151320
-base-commit: c62eb9c6aea5ae8210dd86ff24fa6b51f8872db7
+ pkgs/applications/misc/cointop/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/cointop/default.nix b/pkgs/applications/misc/cointop/default.nix
+index 623c6ce4f1b5..209e9f9e3bea 100644
+--- a/pkgs/applications/misc/cointop/default.nix
++++ b/pkgs/applications/misc/cointop/default.nix
+@@ -1,19 +1,19 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGo117Module, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGo117Module rec {
+   pname = "cointop";
+-  version = "1.6.8";
++  version = "1.6.10";
+ 
+   src = fetchFromGitHub {
+     owner = "miguelmota";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-uENfTj+pJjX4t+yrd7zrn3LHRbJJSZFCN1N6Ce47wcE=";
++    sha256 = "sha256-NAw1uoBL/FnNLJ86L9aBCOY65aJn1DDGK0Cd0IO2kr0=";
+   };
+ 
+-  goPackagePath = "github.com/miguelmota/cointop";
++  vendorSha256 = null;
+ 
+-  ldflags = [ "-s" "-w" "-X ${goPackagePath}/cointop.version=${version}" ];
++  ldflags = [ "-s" "-w" ];
+ 
+   meta = with lib; {
+     description = "The fastest and most interactive terminal based UI application for tracking cryptocurrencies";
