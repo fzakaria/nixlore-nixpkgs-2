@@ -1,65 +1,58 @@
-From: "Sebastian Ullrich" <sebasti@nullri.ch>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/89] elan: set LEAN_CC to stdenv cc
-Date: Sun, 19 Dec 2021 11:33:31 +0000
-Message-ID: <151300.patch.c326a27303c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/89] mgba: 0.9.2 -> 0.9.3
+Date: Sun, 19 Dec 2021 11:33:32 +0000
+Message-ID: <151300.patch.3ab050a3a57b@nixpkgs.nixlore.dev>
 In-Reply-To: <151300@nixpkgs.nixlore.dev>
 References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/c326a27303c7383d9add017b600b76432827aa4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300/commits/3ab050a3a57b6f5f04575f8c4cfc059ee530c78c
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures that `leanc` understands cc-wrapper vars such as `NIX_LDFLAGS`
 ---
- .../logic/elan/0001-dynamically-patchelf-binaries.patch     | 6 +++---
- pkgs/applications/science/logic/elan/default.nix            | 4 +++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/misc/emulators/mgba/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch b/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch
-index dc76305bd749..768be10b6df3 100644
---- a/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch
-+++ b/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch
-@@ -22,13 +22,13 @@ index c51e76d..ae8159e 100644
- +            .output();
- +    }
- +
--+    if dest_path.extension() == Some(::std::ffi::OsStr::new("lld")) {
-++    if dest_path.file_name() == Some(::std::ffi::OsStr::new("leanc")) {
- +        use std::os::unix::fs::PermissionsExt;
- +        let new_path = dest_path.with_extension("orig");
- +        ::std::fs::rename(dest_path, &new_path)?;
- +        ::std::fs::write(dest_path, format!(r#"#! @shell@
--+exec -a "$0" {} "$@" --dynamic-linker=@dynamicLinker@
--+"#, new_path.to_str().unwrap()))?;
-++LEAN_CC="${{LEAN_CC:-@cc@}}" exec -a "$0" {} "$@" -L {}/lib  # use bundled libraries, but not bundled compiler that doesn't know about NIX_LDFLAGS
-++"#, new_path.to_str().unwrap(), dest_path.parent().unwrap().parent().unwrap().to_str().unwrap()))?;
- +        ::std::fs::set_permissions(dest_path, ::std::fs::Permissions::from_mode(0o755))?;
-      }
-  
-diff --git a/pkgs/applications/science/logic/elan/default.nix b/pkgs/applications/science/logic/elan/default.nix
-index 4326c5b0d6b9..89331f53686a 100644
---- a/pkgs/applications/science/logic/elan/default.nix
-+++ b/pkgs/applications/science/logic/elan/default.nix
-@@ -24,9 +24,10 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/misc/emulators/mgba/default.nix b/pkgs/misc/emulators/mgba/default.nix
+index a01e8a4a4da1..f6b9c11ffe39 100644
+--- a/pkgs/misc/emulators/mgba/default.nix
++++ b/pkgs/misc/emulators/mgba/default.nix
+@@ -20,13 +20,13 @@
  
-   patches = lib.optionals stdenv.isLinux [
-     # Run patchelf on the downloaded binaries.
--    # This necessary because Lean 4 now dynamically links to GMP.
-+    # This is necessary because Lean 4 is now dynamically linked.
-     (runCommand "0001-dynamically-patchelf-binaries.patch" {
-         CC = stdenv.cc;
-+        cc = "${stdenv.cc}/bin/cc";
-         patchelf = patchelf;
-         shell = runtimeShell;
-       } ''
-@@ -34,6 +35,7 @@ rustPlatform.buildRustPackage rec {
-      substitute ${./0001-dynamically-patchelf-binaries.patch} $out \
-        --subst-var patchelf \
-        --subst-var dynamicLinker \
-+       --subst-var cc \
-        --subst-var shell
-     '')
+ stdenv.mkDerivation rec {
+   pname = "mgba";
+-  version = "0.9.2";
++  version = "0.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mgba-emu";
+     repo = "mgba";
+     rev = version;
+-    hash = "sha256-A48PVUCekdRYel/BddPCeIcEDllOvcU7pk4i4P58dpo=";
++    hash = "sha256-0ZtoyyoD+YjplJlPFpZgIg5119j/6X8ZaSZP+UpX5K0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     wrapQtAppsHook
    ];
++
+   buildInputs = [
+     SDL2
+     libepoxy
+@@ -78,10 +79,9 @@ stdenv.mkDerivation rec {
+       runners, and a modern feature set for emulators that older emulators may
+       not support.
+     '';
+-
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ MP2E AndersonTorres ];
+     platforms = platforms.linux;
+   };
+ }
+-# TODO [ AndersonTorres ]: use desktopItem functions
++# TODO: use desktopItem functions
