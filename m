@@ -1,17 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vscode-with-extensions: allow extensions from user home
-Date: Sun, 19 Dec 2021 22:21:22 +0000
-Message-ID: <151219.c997472120@nixpkgs.nixlore.dev>
-In-Reply-To: <151219@nixpkgs.nixlore.dev>
-References: <151219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] index-fm: fix pname
+Date: Sun, 19 Dec 2021 22:36:43 +0000
+Message-ID: <151259.c997474012@nixpkgs.nixlore.dev>
+In-Reply-To: <151259@nixpkgs.nixlore.dev>
+References: <151259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151219#issuecomment-997472120
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151259#issuecomment-997474012
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That might be an option, the current version doesn't build on macOS, but previous versions did so maybe the fix isn't too hard: https://github.com/rpodgorny/unionfs-fuse/issues/101.
-
-But I think rather than going down that path, it's simpler to make the codepath requiring fuse conditional, and only have it on linux: since fuse on macOS requires a separate kernel extension, it shouldn't be required anyway, and it should still be possible for the user to use vscode with extensions not from the home directory without it.
+This is what upstream calls the package as well when packaging: https://aur.archlinux.org/packages/index-fm-git/ (this AUR packages is linked from the homepage). I think it would be confusing if attribute != package name here.
