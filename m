@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vscode-with-extensions: allow extensions from user home
-Date: Sun, 19 Dec 2021 16:16:34 +0000
-Message-ID: <151219.c997419152@nixpkgs.nixlore.dev>
-In-Reply-To: <151219@nixpkgs.nixlore.dev>
-References: <151219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libcxx: unset _LIBCPP_USE_AVAILABILITY_APPLE
+Date: Sun, 19 Dec 2021 16:42:07 +0000
+Message-ID: <151151.c997422989@nixpkgs.nixlore.dev>
+In-Reply-To: <151151@nixpkgs.nixlore.dev>
+References: <151151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151219#issuecomment-997419152
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151151#issuecomment-997422989
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn, @uri-canva what about unionfs-fuse?
+@risicle I think saw this error on x86_64-linux recently. Although I don't remember what that was about, could be that I just worked it around by enabling sandboxing.
