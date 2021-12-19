@@ -1,44 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] godspeed: init at unstable-2021-08-27
-Date: Sun, 19 Dec 2021 16:40:18 +0000
-Message-ID: <151342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] godspeed: init at unstable-2021-08-27
+Date: Sun, 19 Dec 2021 16:40:19 +0000
+Message-ID: <151342.patch.aa423a93fd3c@nixpkgs.nixlore.dev>
+In-Reply-To: <151342@nixpkgs.nixlore.dev>
+References: <151342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151342/commits/aa423a93fd3c5fbf916502278b31ab07fb70ff1b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Manager for reverse shells
-
-https://github.com/redcode-labs/GodSpeed
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC: @unrooted. @wr0belj, @wintrmvte
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151342
-base-commit: a3bbbe08bd1ca97d390c39d332f6e1364cd5df96
+ pkgs/tools/networking/godspeed/default.nix | 34 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/networking/godspeed/default.nix
+
+diff --git a/pkgs/tools/networking/godspeed/default.nix b/pkgs/tools/networking/godspeed/default.nix
+new file mode 100644
+index 000000000000..8ed12b40ef8e
+--- /dev/null
++++ b/pkgs/tools/networking/godspeed/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, libpcap
++}:
++
++buildGoModule rec {
++  pname = "godspeed";
++  version = "unstable-2021-08-27";
++
++  src = fetchFromGitHub {
++    owner = "redcode-labs";
++    repo = "GodSpeed";
++    rev = "c02b184ab0fd304d1bd8cbe1566a3d3de727975e";
++    sha256 = "sha256-y/mCfNWe5ShdxEz8IUQ8zUzgVkUy/+5lX6rcJ3r6KoI=";
++  };
++
++  vendorSha256 = "sha256-MCr1ShhkxM9CeSmqqtgAW0qv0QaIPRSOzASj8gt2ZAg=";
++
++  buildInputs = [
++    libpcap
++  ];
++
++  postFixup = ''
++    mv $out/bin/GodSpeed $out/bin/${pname}
++  '';
++
++  meta = with lib; {
++    description = "Manager for reverse shells";
++    homepage = "https://github.com/redcode-labs/GodSpeed";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4bd1380e027d..df924434ae27 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -999,6 +999,8 @@ with pkgs;
+ 
+   godns = callPackage ../tools/networking/godns { };
+ 
++  godspeed = callPackage ../tools/networking/godspeed { };
++
+   ksnip = libsForQt5.callPackage ../tools/misc/ksnip { };
+ 
+   linux-router = callPackage ../tools/networking/linux-router { };
