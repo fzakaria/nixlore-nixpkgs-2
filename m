@@ -1,15 +1,21 @@
 From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update alsa packages
-Date: Mon, 20 Dec 2021 00:56:36 +0000
-Message-ID: <151357.c997502187@nixpkgs.nixlore.dev>
-In-Reply-To: <151357@nixpkgs.nixlore.dev>
-References: <151357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eolie: switch back to normal webkitgtk
+Date: Mon, 20 Dec 2021 01:01:36 +0000
+Message-ID: <151354.r835929020@nixpkgs.nixlore.dev>
+In-Reply-To: <151354@nixpkgs.nixlore.dev>
+References: <151354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151357#issuecomment-997502187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151354#pullrequestreview-835929020
 X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discussion in https://github.com/NixOS/nixpkgs/issues/21751 is relevant, albeit in the case of `alsa-firmware`, the output seemingly doesn't actually differ depending on the platform (tested with `diff -r`). I'm not sure what it's compiling, but it will probably work fine even on when cross-compiled.
+Approved.
+
+Considering the relevant issue has been marked as fixed, this is probably fine, but even if it weren't, I think using a special version of webkitgtk is bad practice. If the problem reappears we should just wrap the executable to set the variable.
+
+Personally it also works for me, aarch64-linux and Wayland.
+
+Reviewed-by: L-as <L-as@users.noreply.github.com>
