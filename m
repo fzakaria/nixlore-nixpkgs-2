@@ -1,17 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: init at 97.0-2
-Date: Mon, 20 Dec 2021 20:21:00 +0000
-Message-ID: <151439.c998242254@nixpkgs.nixlore.dev>
-In-Reply-To: <151439@nixpkgs.nixlore.dev>
-References: <151439@nixpkgs.nixlore.dev>
+Subject: Re: Why does the sdImage builder compress the ext4 image regardless of `sdImage.compressImage`?
+Date: Mon, 20 Dec 2021 20:21:29 +0000
+Message-ID: <151359.c998242581@nixpkgs.nixlore.dev>
+In-Reply-To: <151359@nixpkgs.nixlore.dev>
+References: <151359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151439#issuecomment-998242254
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151359#issuecomment-998242581
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, we could make a `librewolf-bin` from the upstream AppImage in some future work.
-
-Appimages don't work very well, when having only pipewire (with all emulation enabled) the audio does not work, they also tend to crash sometimes when opening file pickers. Maybe we can use a different binary that isn't an appimage?
+Because without this the derivation is >3GB in size and hydra explodes.
