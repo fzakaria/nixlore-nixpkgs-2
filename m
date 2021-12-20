@@ -1,23 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome.gnome-desktop: make deterministic
-Date: Mon, 20 Dec 2021 16:47:32 +0000
-Message-ID: <151356.rc772518976@nixpkgs.nixlore.dev>
-In-Reply-To: <151356.rc772509165@nixpkgs.nixlore.dev>
-References: <151356@nixpkgs.nixlore.dev> <151356.rc772509165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/89] vimPlugins.mini-nvim: init at 2021-12-17
+Date: Mon, 20 Dec 2021 16:48:29 +0000
+Message-ID: <151300.c998098298@nixpkgs.nixlore.dev>
+In-Reply-To: <151300@nixpkgs.nixlore.dev>
+References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151356#discussion_r772518976
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300#issuecomment-998098298
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/gnome-desktop/default.nix b/pkgs/desktops/gnome/core/gnome-desktop/default.nix
-> @@ -75,6 +75,8 @@ stdenv.mkDerivation rec {
->    mesonFlags = [
->      "-Dgtk_doc=true"
->      "-Ddesktop_docs=false"
-> +    "-Ddate_in_gnome_version=false"
-> +    "-Dgnome_distributor=NixOS"
-
-grepping through the openSUSE packages only gnome-desktop has it https://github.com/bmwiedemann/openSUSE
+Christ on a monocycle, this mess is beyond me. Wouldn't it be better if I just closed this and made a fresh PR?
