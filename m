@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubecolor: init at 0.0.20
-Date: Mon, 20 Dec 2021 18:52:02 +0000
-Message-ID: <146742.c998184964@nixpkgs.nixlore.dev>
-In-Reply-To: <146742@nixpkgs.nixlore.dev>
-References: <146742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nginx: fix http3 configuration
+Date: Mon, 20 Dec 2021 20:45:02 +0000
+Message-ID: <146917.c998256663@nixpkgs.nixlore.dev>
+In-Reply-To: <146917@nixpkgs.nixlore.dev>
+References: <146917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146742#issuecomment-998184964
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146917#issuecomment-998256663
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/425
+cc @ajs124
