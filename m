@@ -1,72 +1,52 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nix: Refactor
-Date: Mon, 20 Dec 2021 14:04:56 +0000
-Message-ID: <151419.patch.90b4ae600ea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nix: Remove redundant derivation attrs
+Date: Mon, 20 Dec 2021 14:04:57 +0000
+Message-ID: <151419.patch.9848c378ed3d@nixpkgs.nixlore.dev>
 In-Reply-To: <151419@nixpkgs.nixlore.dev>
 References: <151419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151419/commits/90b4ae600ea459de2340be62891d79b269890249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151419/commits/9848c378ed3df76a2ccb4c8be9f131c1635371e6
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These cause unnecessary rebuilds when a new series is added and
+exposing them as package attributes looks convenient but is not
+sustainable.
 ---
- pkgs/tools/package-management/nix/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 238e4d914139..ac47bc9df68b 100644
+index ac47bc9df68b..0fdcbd384b91 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -200,11 +200,11 @@ common =
-     };
-   in nix;
+@@ -31,11 +31,12 @@ common =
+   }:
+   let
+      sh = busybox-sandbox-shell;
+-     nix = stdenv.mkDerivation rec {
+-      inherit pname version src patches;
  
--  boehmgc_nix = boehmgc.override {
-+  boehmgc_nix_2_3 = boehmgc.override {
-     enableLargeConfig = true;
-   };
+-      is24 = lib.versionAtLeast version "2.4pre";
+-      is25 = lib.versionAtLeast version "2.5pre";
++    is24 = lib.versionAtLeast version "2.4pre";
++    is25 = lib.versionAtLeast version "2.5pre";
++
++    nix = stdenv.mkDerivation {
++      inherit pname version src patches;
  
--  boehmgc_nixUnstable = boehmgc_nix.overrideAttrs (drv: {
-+  boehmgc_nix = boehmgc_nix_2_3.overrideAttrs (drv: {
-     patches = (drv.patches or []) ++ [
-       # Part of the GC solution in https://github.com/NixOS/nix/pull/4944
-       (fetchpatch {
-@@ -235,7 +235,7 @@ in rec {
-       sha256 = "sha256-fuaBtp8FtSVJLSAsO+3Nne4ZYLuBj2JpD2xEk7fCqrw=";
-     };
+       VERSION_SUFFIX = suffix;
  
--    boehmgc = boehmgc_nix;
-+    boehmgc = boehmgc_nix_2_3;
+@@ -173,6 +174,9 @@ common =
+       };
  
-     inherit storeDir stateDir confDir;
-   });
-@@ -251,7 +251,7 @@ in rec {
-       sha256 = "sha256-op48CCDgLHK0qV1Batz4Ln5FqBiRjlE6qHTiZgt3b6k=";
-     };
- 
--    boehmgc = boehmgc_nixUnstable;
-+    boehmgc = boehmgc_nix;
- 
-     patches = [ installNlohmannJsonPatch ];
- 
-@@ -269,7 +269,7 @@ in rec {
-       sha256 = "sha256-GOsiqy9EaTwDn2PLZ4eFj1VkXcBUbqrqHehRE9GuGdU=";
-     };
- 
--    boehmgc = boehmgc_nixUnstable;
-+    boehmgc = boehmgc_nix;
- 
-     patches = [ installNlohmannJsonPatch ];
- 
-@@ -288,7 +288,7 @@ in rec {
-       sha256 = "sha256-zdMODMLdJ0smEEzNMOoIzBxt9QWVzgMvr+pwxkhtD4g=";
-     };
- 
--    boehmgc = boehmgc_nixUnstable;
-+    boehmgc = boehmgc_nix;
- 
-     patches = [ installNlohmannJsonPatch ];
- 
+       passthru = {
++        is24 = lib.warn ''nix package: attribute .is24 is deprecated. Please use lib.versionAtLeast X.version "2.4pre".'' is24;
++        is25 = lib.warn ''nix package: attribute .is25 is deprecated. Please use lib.versionAtLeast X.version "2.5pre".'' is25;
++
+         perl-bindings = perl.pkgs.toPerlModule (stdenv.mkDerivation {
+           pname = "nix-perl";
+           inherit version;
