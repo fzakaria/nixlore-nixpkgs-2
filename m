@@ -1,35 +1,27 @@
-From: "Alexander Nortung" <alex_nortung@live.dk>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] session-desktop-appimage: 1.7.5 -> 1.7.6
-Date: Mon, 20 Dec 2021 20:53:30 +0000
-Message-ID: <151460.patch.8182ec51572a@nixpkgs.nixlore.dev>
-In-Reply-To: <151460@nixpkgs.nixlore.dev>
-References: <151460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Add timetagger
+Date: Mon, 20 Dec 2021 20:53:32 +0000
+Message-ID: <151364.rc772661697@nixpkgs.nixlore.dev>
+In-Reply-To: <151364.patch.1f10b0434f96@nixpkgs.nixlore.dev>
+References: <151364@nixpkgs.nixlore.dev> <151364.patch.1f10b0434f96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151460/commits/8182ec51572a9224cae5fbaf72cbaec29c112c2d
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364#discussion_r772661697
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/session-desktop-appimage/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/timetagger.nix b/nixos/modules/services/web-apps/timetagger.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +        type = types.int;
+> +
+> +        example = 8080;
+> +        default = 8080;
+> +      };
+> +
+> +      package = mkOption {
+> +        description = ''
 
-diff --git a/pkgs/applications/networking/instant-messengers/session-desktop-appimage/default.nix b/pkgs/applications/networking/instant-messengers/session-desktop-appimage/default.nix
-index e9aa8e8f0b55..c998f869d1ea 100644
---- a/pkgs/applications/networking/instant-messengers/session-desktop-appimage/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/session-desktop-appimage/default.nix
-@@ -5,10 +5,10 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "session-desktop-appimage";
--  version = "1.7.5";
-+  version = "1.7.6";
-   src = fetchurl {
-     url = "https://github.com/oxen-io/session-desktop/releases/download/v${version}/session-desktop-linux-x86_64-${version}.AppImage";
--    sha256 = "We1/1UIMJ8JnI9V4Z7TA0Vx3YNOfqLBW9DtklwwqUVE=";
-+    sha256 = "PNjUslqLcSxkRSXFpesBr2sfre4wetZWfUQTjywdClU=";
-   };
- 
-   meta = with lib; {
+Make sure you mention that `bindAddr` and `port` are ignored entirely if someone customizes this option... which makes me think this should be handled differently :thinking:
