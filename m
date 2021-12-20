@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twilio: 7.2.0 -> 7.4.0
-Date: Mon, 20 Dec 2021 07:07:46 +0000
-Message-ID: <151337.merged.1639984066@nixpkgs.nixlore.dev>
-In-Reply-To: <151337@nixpkgs.nixlore.dev>
-References: <151337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qdigidoc: 4.2.8 -> 4.2.9
+Date: Mon, 20 Dec 2021 07:07:52 +0000
+Message-ID: <151353.r836056307@nixpkgs.nixlore.dev>
+In-Reply-To: <151353@nixpkgs.nixlore.dev>
+References: <151353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151337
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151353#pullrequestreview-836056307
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e4a934b8dfc03ffe95ffc02ae6a3fb9fe373730.
+Approved.
+
+Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
