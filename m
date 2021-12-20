@@ -1,29 +1,30 @@
 From: "Alexander Nortung" <alex_nortung@live.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] papermc-1_12_x: init at 1.12.2r1620
-Date: Mon, 20 Dec 2021 22:49:02 +0000
-Message-ID: <151474.patch.4a6bef32ab60@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] papermc-1_11_x: init at 1.11.2r1106
+Date: Mon, 20 Dec 2021 22:49:03 +0000
+Message-ID: <151474.patch.2229d5e82714@nixpkgs.nixlore.dev>
 In-Reply-To: <151474@nixpkgs.nixlore.dev>
 References: <151474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151474/commits/4a6bef32ab60b484e118d635f9195cc8967fb8c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151474/commits/2229d5e82714e11a437d8f4ee469976b618b31cf
 X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Note that this package does not work with the current minecraft-server module, however the binary does run. Thus a custom module should probablt be used to run this version
 ---
- pkgs/games/papermc/1.12.nix     | 46 +++++++++++++++++++++++++++++++++
+ pkgs/games/papermc/1.11.nix     | 47 +++++++++++++++++++++++++++++++++
  pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/games/papermc/1.12.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/games/papermc/1.11.nix
 
-diff --git a/pkgs/games/papermc/1.12.nix b/pkgs/games/papermc/1.12.nix
+diff --git a/pkgs/games/papermc/1.11.nix b/pkgs/games/papermc/1.11.nix
 new file mode 100644
-index 000000000000..bcbca88d574c
+index 000000000000..fcb4361f26c6
 --- /dev/null
-+++ b/pkgs/games/papermc/1.12.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/games/papermc/1.11.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, stdenv
 +, fetchurl
@@ -31,12 +32,13 @@ index 000000000000..bcbca88d574c
 +, adoptopenjdk-jre-hotspot-bin-13
 +}:
 +
++# NOTE: Does not work with the current minecraft-server module.
 +let
-+  mcVersion = "1.12.2";
-+  buildNum = "1620";
++  mcVersion = "1.11.2";
++  buildNum = "1106";
 +  jar = fetchurl {
 +    url = "https://papermc.io/api/v2/projects/paper/versions/${mcVersion}/builds/${buildNum}/downloads/paper-${mcVersion}-${buildNum}.jar";
-+    sha256 = "OiBBgH9JLc3DTrsySih0FJRuPgXsPfb9A/W199mvwhA=";
++    sha256 = "PQ9A7B+WMN/br6YmzCDCZtf7kPwiWD3BuZXn+/t2gw0=";
 +  };
 +  jre = adoptopenjdk-jre-hotspot-bin-13;
 +in stdenv.mkDerivation {
@@ -71,15 +73,15 @@ index 000000000000..bcbca88d574c
 +}
 +
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d61c33b7de24..a3b053c89297 100644
+index a3b053c89297..0c4639c770bd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -30652,6 +30652,8 @@ with pkgs;
  
    pacvim = callPackage ../games/pacvim { };
  
-+  papermc-1_12_x = callPackage ../games/papermc/1.12.nix { };
++  papermc-1_11_x = callPackage ../games/papermc/1.11.nix { };
 +
-   papermc-1_13_x = callPackage ../games/papermc/1.13.nix { };
+   papermc-1_12_x = callPackage ../games/papermc/1.12.nix { };
  
-   papermc-1_14_x = callPackage ../games/papermc/1.14.nix { };
+   papermc-1_13_x = callPackage ../games/papermc/1.13.nix { };
