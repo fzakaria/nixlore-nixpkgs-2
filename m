@@ -1,65 +1,41 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs.tests: Add fetcher tests so ofborg can run them
-Date: Mon, 20 Dec 2021 12:13:47 +0000
-Message-ID: <151411.patch.7195f7d5b9c2@nixpkgs.nixlore.dev>
-In-Reply-To: <151411@nixpkgs.nixlore.dev>
-References: <151411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] insomnia: Drop unused buildInputs
+Date: Mon, 20 Dec 2021 12:15:13 +0000
+Message-ID: <151412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151411/commits/7195f7d5b9c2963fa9796a1231e479f9b309f2b8
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151412
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/test/default.nix           | 4 ++++
- pkgs/top-level/all-packages.nix | 6 +++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index b73617daa895..2ca3fc6c950e 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -27,6 +27,10 @@ with pkgs;
-   cc-multilib-gcc = callPackage ./cc-wrapper/multilib.nix { stdenv = gccMultiStdenv; };
-   cc-multilib-clang = callPackage ./cc-wrapper/multilib.nix { stdenv = clangMultiStdenv; };
- 
-+  fetchpatch = callPackages ../build-support/fetchpatch/tests.nix { };
-+  fetchgit = callPackages ../build-support/fetchgit/tests.nix { };
-+  fetchFirefoxAddon = callPackages ../build-support/fetchfirefoxaddon/tests.nix { };
-+
-   install-shell-files = callPackage ./install-shell-files {};
- 
-   kernel-config = callPackage ./kernel.nix {};
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a2c3d02871e6..f81c27fec97e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -488,7 +488,7 @@ with pkgs;
-     cacert = buildPackages.cacert;
-     git-lfs = buildPackages.git-lfs;
-   }) // { # fetchgit is a function, so we use // instead of passthru.
--    tests = callPackages ../build-support/fetchgit/tests.nix {};
-+    tests = pkgs.tests.fetchgit;
-   };
- 
-   fetchgitLocal = callPackage ../build-support/fetchgitlocal { };
-@@ -531,7 +531,7 @@ with pkgs;
- 
-   fetchpatch = callPackage ../build-support/fetchpatch { }
-     // {
--      tests = callPackages ../build-support/fetchpatch/tests.nix { };
-+      tests = pkgs.tests.fetchpatch;
-     };
- 
-   fetchs3 = callPackage ../build-support/fetchs3 { };
-@@ -549,7 +549,7 @@ with pkgs;
- 
-   fetchFirefoxAddon = callPackage ../build-support/fetchfirefoxaddon { }
-     // {
--      tests = callPackages ../build-support/fetchfirefoxaddon/tests.nix { };
-+      tests = pkgs.tests.fetchFirefoxAddon;
-     };
- 
-   fetchNextcloudApp = callPackage ../build-support/fetchnextcloudapp {};
+This change avoids pulling the unused gtk2 dependency into the package.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151412
+base-commit: f0fe5e9ba08e658474476317717aca7acacef4d4
