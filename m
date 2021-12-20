@@ -1,8 +1,8 @@
 From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librewolf: init at 97.0-2
-Date: Mon, 20 Dec 2021 20:44:31 +0000
-Message-ID: <151439.closed.1640033071@nixpkgs.nixlore.dev>
+Date: Mon, 20 Dec 2021 20:44:34 +0000
+Message-ID: <151439.reopened.1640033074@nixpkgs.nixlore.dev>
 In-Reply-To: <151439@nixpkgs.nixlore.dev>
 References: <151439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
