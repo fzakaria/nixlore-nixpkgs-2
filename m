@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.57.1_=E2=86=92_0.58.0?=
-Date: Sun, 19 Dec 2021 13:04:17 +0000
-Message-ID: <124806.closed.1639919057@nixpkgs.nixlore.dev>
-In-Reply-To: <124806@nixpkgs.nixlore.dev>
-References: <124806@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 102: mysql-8.0.22: 36 advisories [6.5]
+Date: Mon, 20 Dec 2021 12:28:59 +0000
+Message-ID: <124655.c997881718@nixpkgs.nixlore.dev>
+In-Reply-To: <124655@nixpkgs.nixlore.dev>
+References: <124655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124806
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124655#issuecomment-997881718
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in #129661
