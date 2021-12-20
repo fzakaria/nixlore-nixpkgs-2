@@ -1,43 +1,50 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imv: 4.3.0 -> 4.3.1
-Date: Mon, 20 Dec 2021 13:58:47 +0000
-Message-ID: <151418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imv: 4.3.0 -> 4.3.1
+Date: Mon, 20 Dec 2021 13:58:48 +0000
+Message-ID: <151418.patch.8c509d504d11@nixpkgs.nixlore.dev>
+In-Reply-To: <151418@nixpkgs.nixlore.dev>
+References: <151418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151418/commits/8c509d504d110e633dca1a9731fe54840556508a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Package update, split outputs, sources moved to SourceHut.
-
-https://git.sr.ht/~exec64/imv/log/ad33be2999558a8c53c86b3e632581e5208fa580
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151418
-base-commit: beef0af4956db602a7ad9d6a8b738e4e8a78ec99
+ pkgs/applications/graphics/imv/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/imv/default.nix b/pkgs/applications/graphics/imv/default.nix
+index 04150a1ceb81..f78a4f606815 100644
+--- a/pkgs/applications/graphics/imv/default.nix
++++ b/pkgs/applications/graphics/imv/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , lib
+-, fetchFromGitHub
++, fetchFromSourcehut
+ , asciidoc
+ , cmocka
+ , docbook_xsl
+@@ -56,13 +56,14 @@ assert builtins.all
+ 
+ stdenv.mkDerivation rec {
+   pname = "imv";
+-  version = "4.3.0";
++  version = "4.3.1";
++  outputs = [ "out" "man" ];
+ 
+-  src = fetchFromGitHub {
+-    owner = "eXeC64";
++  src = fetchFromSourcehut {
++    owner = "~exec64";
+     repo = "imv";
+     rev = "v${version}";
+-    sha256 = "sha256-HP9W9US9e3YAXwCqiHV8NVqrO20SfQKcW3a6+r1XrIs=";
++    sha256 = "sha256-gMAd8skst72QT4jGFH7aRdWeAd4tf/uQgXhGaM/Dpgc=";
+   };
+ 
+   mesonFlags = [
