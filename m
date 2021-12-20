@@ -1,15 +1,15 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.tests: Add fetcher tests so ofborg can run them
-Date: Mon, 20 Dec 2021 17:33:50 +0000
-Message-ID: <151411.merged.1640021630@nixpkgs.nixlore.dev>
-In-Reply-To: <151411@nixpkgs.nixlore.dev>
-References: <151411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchpatch: allow empty hash
+Date: Mon, 20 Dec 2021 17:36:03 +0000
+Message-ID: <151386.c998135573@nixpkgs.nixlore.dev>
+In-Reply-To: <151386@nixpkgs.nixlore.dev>
+References: <151386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151386#issuecomment-998135573
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6ff6c4ff4c7a73c54d39f12dda45335cac78feb.
+I think `tmpname` should be removed. See https://github.com/NixOS/nixpkgs/pull/122543#discussion_r772309975
