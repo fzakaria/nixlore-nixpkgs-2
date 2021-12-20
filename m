@@ -1,38 +1,39 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.postgis: 3.1.4 -> 3.2.0
-Date: Mon, 20 Dec 2021 00:39:01 +0000
-Message-ID: <151380.patch.6978d8befa20@nixpkgs.nixlore.dev>
-In-Reply-To: <151380@nixpkgs.nixlore.dev>
-References: <151380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aliyun-cli: 3.0.100 -> 3.0.102
+Date: Mon, 20 Dec 2021 00:41:59 +0000
+Message-ID: <151381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151380/commits/6978d8befa206f9140d3108dccc6c100c88e84cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151381
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/postgis.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-index 245ff62f7c03..dbb800a27606 100644
---- a/pkgs/servers/sql/postgresql/ext/postgis.nix
-+++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
-@@ -15,13 +15,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "postgis";
--  version = "3.1.4";
-+  version = "3.2.0";
- 
-   outputs = [ "out" "doc" ];
- 
-   src = fetchurl {
-     url = "https://download.osgeo.org/postgis/source/postgis-${version}.tar.gz";
--    sha256 = "15ip38p7df9d9l6l3xhn2x8marbz8dy5lk3jblpl4bjkpkl3z3nw";
-+    sha256 = "sha256-ernhVMaUfAz/uPoS1wgGrdmqBg5itshqLiBvnUtQfP0=";
-   };
- 
-   buildInputs = [ libxml2 postgresql geos proj gdal json_c protobufc ]
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151381
+base-commit: 2beba9a23a8381eb95187f46b10c3677d8f63ca1
