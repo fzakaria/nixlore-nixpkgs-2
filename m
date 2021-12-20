@@ -1,41 +1,49 @@
-From: "alternateved" <alternateved@users.noreply.github.com>
+From: "alternateved" <alternateved@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bemenu: 0.6.3 -> 0.6.4
-Date: Mon, 20 Dec 2021 19:42:07 +0000
-Message-ID: <151450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bemenu: 0.6.3 -> 0.6.4
+Date: Mon, 20 Dec 2021 19:42:08 +0000
+Message-ID: <151450.patch.2cc2a7139149@nixpkgs.nixlore.dev>
+In-Reply-To: <151450@nixpkgs.nixlore.dev>
+References: <151450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151450/commits/2cc2a7139149e8e1cc69325ecd58e17e061969e3
 X-GitHub-Login: alternateved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/Cloudef/bemenu/releases/tag/0.6.4
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151450
-base-commit: 89f196fe781c53cb50fef61d3063fa5e8d61b6e5
+ pkgs/applications/misc/bemenu/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/misc/bemenu/default.nix b/pkgs/applications/misc/bemenu/default.nix
+index d230606a3c38..c4c013235942 100644
+--- a/pkgs/applications/misc/bemenu/default.nix
++++ b/pkgs/applications/misc/bemenu/default.nix
+@@ -11,24 +11,15 @@ assert x11Support -> xorg != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "bemenu";
+-  version = "0.6.3";
++  version = "0.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Cloudef";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-U4IMfDvQ0rfEJhE3Uext2c/Cs0mjy1tw+k8uk441Ag8=";
++    sha256 = "5xRM3NQfomG0vJheNEBLy3OaS6UEwabNKYa96u2md6M=";
+   };
+ 
+-  patches = [
+-    # Pull upstream fix for build against ncurses-6.3
+-    (fetchpatch {
+-      name = "ncurses-6.3.patch";
+-      url = "https://github.com/Cloudef/bemenu/commit/d31164db756989579468946aba62969e42c7ed28.patch";
+-      sha256 = "sha256-oyndQI7SaR8cK0IO5wIIxMpmakhfUzwUqLIKRbPkEdw=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkg-config pcre ];
+ 
+   makeFlags = ["PREFIX=$(out)"];
