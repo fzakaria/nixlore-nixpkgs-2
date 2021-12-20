@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.subarulink: 0.3.15 -> 0.3.16
-Date: Mon, 20 Dec 2021 09:13:57 +0000
-Message-ID: <151296.merged.1639991637@nixpkgs.nixlore.dev>
-In-Reply-To: <151296@nixpkgs.nixlore.dev>
-References: <151296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2021.15 -> 1.2021.16
+Date: Mon, 20 Dec 2021 09:15:21 +0000
+Message-ID: <151396.r836157887@nixpkgs.nixlore.dev>
+In-Reply-To: <151396@nixpkgs.nixlore.dev>
+References: <151396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151296
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151396#pullrequestreview-836157887
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3f68bbeebee00d6e338e2f0c3a56c60fd2d5de9.
+Approved.
+
+Tested on my diagrams, works fine.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
