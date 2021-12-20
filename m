@@ -1,15 +1,17 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/89] vimPlugins.mini-nvim: init at 2021-12-17
-Date: Mon, 20 Dec 2021 15:54:26 +0000
-Message-ID: <151300.c998049781@nixpkgs.nixlore.dev>
-In-Reply-To: <151300@nixpkgs.nixlore.dev>
-References: <151300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nix: 2.4 -> 2.5.1
+Date: Mon, 20 Dec 2021 15:58:43 +0000
+Message-ID: <151419.c998053417@nixpkgs.nixlore.dev>
+In-Reply-To: <151419@nixpkgs.nixlore.dev>
+References: <151419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300#issuecomment-998049781
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151419#issuecomment-998053417
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...oops. I'm a bit of a git noob, mind helping me out a little?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-2-5-0-released/16589/9
