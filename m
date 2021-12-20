@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.matplotlib: 3.5.0 -> 3.5.1
-Date: Mon, 20 Dec 2021 17:17:20 +0000
-Message-ID: <151423.merged.1640020640@nixpkgs.nixlore.dev>
-In-Reply-To: <151423@nixpkgs.nixlore.dev>
-References: <151423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/89] vimPlugins.mini-nvim: init at 2021-12-17
+Date: Mon, 20 Dec 2021 17:19:22 +0000
+Message-ID: <151300.c998123587@nixpkgs.nixlore.dev>
+In-Reply-To: <151300@nixpkgs.nixlore.dev>
+References: <151300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151423
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151300#issuecomment-998123587
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as b28ccde5bede589761951f2253d4c621e8b7b148.
+> Christ on a monocycle, this mess is beyond me. Wouldn't it be better if I just closed this and made a fresh PR?
+
+Probably.
