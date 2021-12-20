@@ -1,17 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Add timetagger
-Date: Mon, 20 Dec 2021 21:01:20 +0000
-Message-ID: <151364.r836800567@nixpkgs.nixlore.dev>
-In-Reply-To: <151364@nixpkgs.nixlore.dev>
-References: <151364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] allow extra args to be passed to mkExt4Fs
+Date: Mon, 20 Dec 2021 21:01:25 +0000
+Message-ID: <151408.rc772665891@nixpkgs.nixlore.dev>
+In-Reply-To: <151408.patch.3cac7e52af50@nixpkgs.nixlore.dev>
+References: <151408@nixpkgs.nixlore.dev> <151408.patch.3cac7e52af50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364#pullrequestreview-836800567
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151408#discussion_r772665891
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+> @@ -18,12 +18,11 @@ with lib;
+>  let
+>    rootfsImage = pkgs.callPackage ../../../lib/make-ext4-fs.nix ({
+>      inherit (config.sdImage) storePaths;
+> -    compressImage = true;
 
-I left some comments on the module portion of this PR. I hope you find my suggestions useful.
+It should have been possible to fix with this: 
+```
+    compressImage = config.sdImage.compressImage;
+```
