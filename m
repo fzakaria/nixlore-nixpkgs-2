@@ -1,38 +1,25 @@
-From: "msm-code" <msm-code@users.noreply.github.com>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xxh: init at 0.8.8
-Date: Mon, 20 Dec 2021 00:31:08 +0000
-Message-ID: <147189.c997494752@nixpkgs.nixlore.dev>
-In-Reply-To: <147189@nixpkgs.nixlore.dev>
-References: <147189@nixpkgs.nixlore.dev>
+Subject: Re: KDE clipboard manager crashes
+Date: Mon, 20 Dec 2021 12:27:09 +0000
+Message-ID: <147179.c997880378@nixpkgs.nixlore.dev>
+In-Reply-To: <147179@nixpkgs.nixlore.dev>
+References: <147179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147189#issuecomment-997494752
-X-GitHub-Login: msm-code
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147179#issuecomment-997880378
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My shot at helping in review (since I find xxh useful and would love to have it on nixos).
+Error persists on 5.23.4:
 
-I've built and tested this PR with:
 ```
-nix-shell -p nixpkgs-review --run "nixpkgs-review pr 147189"
+file:///nix/store/6188c23yxra6617y8fixs8vxzqxr9gs0-plasma-workspace-5.23.4/share/plasma/plasmoids/org.kde.plasma.clipboard/contents/ui/clipboard.qml:111:13: Type BarcodePage unavailable
+
+file:///nix/store/6188c23yxra6617y8fixs8vxzqxr9gs0-plasma-workspace-5.23.4/share/plasma/plasmoids/org.kde.plasma.clipboard/contents/ui/BarcodePage.qml:15:1: plugin cannot be loaded for module "org.kde.prison": Cannot load library /nix/store/3r4c3r7dbi3pn4lg40hsprpd2jjbygwy-prison-5.87.0/lib/qt-5.15.3/qml/org/kde/prison/libprisonquickplugin.so: (/nix/store/3r4c3r7dbi3pn4lg40hsprpd2jjbygwy-prison-5.87.0/lib/qt-5.15.3/qml/org/kde/prison/libprisonquickplugin.so: undefined symbol: _ZN6Prison15AbstractBarcode7setDataERK10QByteArray)
 ```
 
-It works correctly on my machine.
-
-##### Reviewed points
-
-- [?] package path fits guidelines
-- [?] package name fits guidelines
-- [?] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [?] build time only dependencies are declared in `nativeBuildInputs`
-- [?] source is fetched using the appropriate function
-- [?] phases are respected
-- [?] patches that are remotely available are fetched with `fetchpatch`
+Perhaps related:
+- https://bugs.gentoo.org/726514
+- https://bugs.kde.org/show_bug.cgi?id=422308
