@@ -1,19 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "afics" <afics@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] python3Packages.bpython: fix build
-Date: Mon, 20 Dec 2021 21:22:37 +0000
-Message-ID: <151458.r836825507@nixpkgs.nixlore.dev>
-In-Reply-To: <151458@nixpkgs.nixlore.dev>
-References: <151458@nixpkgs.nixlore.dev>
+Subject: Package Request: OpenSearch
+Date: Mon, 20 Dec 2021 21:26:55 +0000
+Message-ID: <151464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151458#pullrequestreview-836825507
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151464
+X-GitHub-Login: afics
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Elasticsearch Fork
 
-Fixes build for me against `staging-next` on `x86_64-linux`. Thank you!
+Via homepage:
+> OpenSearch is a community-driven, open source search and analytics suite derived from Apache 2.0 licensed Elasticsearch 7.10.2 & Kibana 7.10.2. It consists of a search engine daemon, OpenSearch, and a visualization and user interface, OpenSearch Dashboards. OpenSearch enables people to easily ingest, secure, search, aggregate, view, and analyze data. 
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://opensearch.org/
+* source URL: https://github.com/opensearch-project/OpenSearch
+* license: apache-2.0
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/151464
