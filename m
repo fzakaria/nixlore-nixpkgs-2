@@ -1,17 +1,24 @@
-From: "ferdnyc" <ferdnyc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A list of packages that grep for "python2"
-Date: Sun, 19 Dec 2021 20:01:25 +0000
-Message-ID: <148779.c997452089@nixpkgs.nixlore.dev>
-In-Reply-To: <148779@nixpkgs.nixlore.dev>
-References: <148779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.meross-iot: init at 0.4.3.0
+Date: Mon, 20 Dec 2021 07:06:05 +0000
+Message-ID: <148771.c997652126@nixpkgs.nixlore.dev>
+In-Reply-To: <148771@nixpkgs.nixlore.dev>
+References: <148771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148779#issuecomment-997452089
-X-GitHub-Login: ferdnyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148771#issuecomment-997652126
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `hplip`	`pkgs/misc/drivers/hplip/3.16.11.nix`
+Result of `nixpkgs-review pr 148771` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is "soooorta" a false positive, or at least it's probably due to the old version being packaged. Fedora [is currently at 3.21.2](https://src.fedoraproject.org/rpms/hplip), which at least "tries" to use python3. Unfortunately, its configure script c*cks it up, so among the more than **FIFTY**(!) patches Fedora have been applying to the build is [this one](https://src.fedoraproject.org/rpms/hplip/blob/rawhide/f/hplip-configure-python.patch) that fixes its configure-time Python3 detection.
+  6 packages built:
+
+- python38Packages.meross-iot
+- python38Packages.proxy-py
+- python38Packages.pytest-json-report
+- python39Packages.meross-iot
+- python39Packages.proxy-py
+- python39Packages.pytest-json-report
