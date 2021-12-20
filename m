@@ -1,17 +1,17 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildRustCrate: Fix some things for cross builds
-Date: Sun, 19 Dec 2021 23:10:15 +0000
-Message-ID: <138321.c997479159@nixpkgs.nixlore.dev>
+Date: Mon, 20 Dec 2021 00:14:20 +0000
+Message-ID: <138321.c997490689@nixpkgs.nixlore.dev>
 In-Reply-To: <138321@nixpkgs.nixlore.dev>
 References: <138321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138321#issuecomment-997479159
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138321#issuecomment-997490689
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the function that does the linker inference: https://github.com/rust-lang/rust/blob/a41a6925badac7508d7a72cc1fc20f43dc6ad75e/compiler/rustc_codegen_ssa/src/back/link.rs#L1053. It looks like the linker flavor won't be inferred correctly unless the linker ends in `-gcc` (rather than `-cc`). It also doesn't know anything about prefixed linkers.
+Hmm OK thanks for digging into this. That is a very awkward function, especially as I think it uses LLD as a library so it's not all clear if *any* `-C linker` flag would do the right thing. Or can the target JSON set the linker flavor directly?
 
-It looks like we could make rustc automatically use a prefixed linker by setting the `default-linker` bootstrap option, but this might prevent `build.rs` scripts from building correctly.
+It might be good to take it up with upstream that their logic here is a quiet complex for distros that are just trying to keep things as uniform as possible while supporting cross compilation.
