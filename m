@@ -1,15 +1,15 @@
-From: "regadas" <regadas@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yabai: 3.3.4 -> 3.3.10
-Date: Sun, 19 Dec 2021 12:09:04 +0000
-Message-ID: <131911.r835855337@nixpkgs.nixlore.dev>
-In-Reply-To: <131911@nixpkgs.nixlore.dev>
-References: <131911@nixpkgs.nixlore.dev>
+Subject: Re: buku is broken on 756962e87f4b1fa6c954543abcca50051b38309a
+Date: Mon, 20 Dec 2021 11:50:45 +0000
+Message-ID: <131607.c997854965@nixpkgs.nixlore.dev>
+In-Reply-To: <131607@nixpkgs.nixlore.dev>
+References: <131607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131911#pullrequestreview-835855337
-X-GitHub-Login: regadas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131607#issuecomment-997854965
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this one could be closed in favor of #148756
+Can confirm that the build failure is fixed.
