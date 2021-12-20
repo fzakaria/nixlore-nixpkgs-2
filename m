@@ -1,41 +1,74 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdbook-linkcheck: init at 0.7.6
-Date: Mon, 20 Dec 2021 20:35:04 +0000
-Message-ID: <151457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdbook-linkcheck: init at 0.7.6
+Date: Mon, 20 Dec 2021 20:35:05 +0000
+Message-ID: <151457.patch.64fe70cd5498@nixpkgs.nixlore.dev>
+In-Reply-To: <151457@nixpkgs.nixlore.dev>
+References: <151457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151457/commits/64fe70cd549854949ced8e687d8e9ea98ec6ccf7
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`mdbook-linkcheck` implements a backend for `mdbook` that checks for broken links (both internal and external) in your book.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151457
-base-commit: d86330d54e09a30de70dc04e1f97b0b90d7217bb
+ pkgs/tools/text/mdbook-linkcheck/default.nix | 33 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 +++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/text/mdbook-linkcheck/default.nix
+
+diff --git a/pkgs/tools/text/mdbook-linkcheck/default.nix b/pkgs/tools/text/mdbook-linkcheck/default.nix
+new file mode 100644
+index 000000000000..b37b16876b0f
+--- /dev/null
++++ b/pkgs/tools/text/mdbook-linkcheck/default.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, Security
++, testVersion, mdbook-linkcheck }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "mdbook-linkcheck";
++  version = "0.7.6";
++
++  src = fetchFromGitHub {
++    owner = "Michael-F-Bryan";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-ZEOuA8W05800cnArscaGGOWTgzU6V3/wJiQcSx1MVkY=";
++  };
++
++  cargoSha256 = "sha256-EtPhbKvPHSnmPXemCzOXujlqqfdDSFaJpcZVJoHQq6U=";
++
++  buildInputs = if stdenv.isDarwin then [ Security ] else [ openssl ];
++
++  nativeBuildInputs = lib.optionals (!stdenv.isDarwin) [ pkg-config ];
++
++  OPENSSL_NO_VENDOR = 1;
++
++  doCheck = false; # tries to access network to test broken web link functionality
++
++  passthru.tests.version = testVersion { package = mdbook-linkcheck; };
++
++  meta = with lib; {
++    description = "A backend for `mdbook` which will check your links for you.";
++    homepage = "https://github.com/Michael-F-Bryan/mdbook-linkcheck";
++    license = licenses.mit;
++    maintainers = with maintainers; [ zhaofengli ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90c38df0f978..57e21efbe4e4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7113,6 +7113,10 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
++  mdbook-linkcheck = callPackage ../tools/text/mdbook-linkcheck {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   mdbook-mermaid = callPackage ../tools/text/mdbook-mermaid {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
