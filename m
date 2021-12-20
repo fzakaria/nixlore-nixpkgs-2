@@ -1,15 +1,15 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencbm: init at 0.4.99.103
-Date: Mon, 20 Dec 2021 17:09:01 +0000
-Message-ID: <151349.merged.1640020141@nixpkgs.nixlore.dev>
-In-Reply-To: <151349@nixpkgs.nixlore.dev>
-References: <151349@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_3.10.0_=E2=86=92?= =?utf-8?q?_3.11.0?=
+Date: Mon, 20 Dec 2021 17:09:47 +0000
+Message-ID: <151393.merged.1640020187@nixpkgs.nixlore.dev>
+In-Reply-To: <151393@nixpkgs.nixlore.dev>
+References: <151393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151349
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151393
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e88d6f9cfd942b2a3d807d03d97b4fc6dead36d2.
+Merged into master as 71a636dafd53f91424215a155a6620de541c9903.
