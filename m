@@ -1,17 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mqttui: init at 0.13.0
-Date: Mon, 20 Dec 2021 16:57:35 +0000
-Message-ID: <151369.c998104929@nixpkgs.nixlore.dev>
-In-Reply-To: <151369@nixpkgs.nixlore.dev>
-References: <151369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-1password: init at 1.0.0
+Date: Mon, 20 Dec 2021 16:59:06 +0000
+Message-ID: <151434.c998106055@nixpkgs.nixlore.dev>
+In-Reply-To: <151434@nixpkgs.nixlore.dev>
+References: <151434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151369#issuecomment-998104929
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151434#issuecomment-998106055
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This version does not allow to specify a username or password.
+Result of `nixpkgs-review pr 151434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Support for auth seems to be in the works (https://github.com/EdJoPaTo/mqttui/issues/18).
+  1 package built:
+
+- git-credential-1password
