@@ -1,27 +1,41 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update alsa packages
-Date: Mon, 20 Dec 2021 11:00:57 +0000
-Message-ID: <151357.rc772271643@nixpkgs.nixlore.dev>
-In-Reply-To: <151357.rc772215275@nixpkgs.nixlore.dev>
-References: <151357@nixpkgs.nixlore.dev> <151357.rc772215275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] allow extra args to be passed to mkExt4Fs
+Date: Mon, 20 Dec 2021 11:05:49 +0000
+Message-ID: <151408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151357#discussion_r772271643
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151408
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/alsa-project/alsa-firmware/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-firmware/default.nix
-> @@ -1,20 +1,19 @@
-> [...]
->    };
->  
-> -  patches = [ (fetchpatch {
-> -    url = "https://github.com/alsa-project/alsa-firmware/commit/a8a478485a999ff9e4a8d8098107d3b946b70288.patch";
-> -    sha256 = "0zd7vrgz00hn02va5bkv7qj2395a1rl6f8jq1mwbryxs7hiysb78";
-> -  }) ];
-> +  postPatch = ''
-> +    export CC_FOR_BUILD=$CC
+###### Motivation for this change
 
-This seems to have fixed it, thanks!
+Saving time when building RaspberryPI images using binfmt. Solves https://github.com/NixOS/nixpkgs/issues/151359 for me, but surely needs refinement.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151408
+base-commit: 2b8fa4a06f4bc35a4bc61bab752d646e779fd78a
