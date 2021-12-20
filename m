@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4j-sniffer: 0.7.0 -> 0.8.0
-Date: Mon, 20 Dec 2021 16:51:26 +0000
-Message-ID: <151395.merged.1640019086@nixpkgs.nixlore.dev>
-In-Reply-To: <151395@nixpkgs.nixlore.dev>
-References: <151395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] log4j-vuln-scanner: 0.8.1 -> 0.10
+Date: Mon, 20 Dec 2021 16:51:43 +0000
+Message-ID: <151394.merged.1640019103@nixpkgs.nixlore.dev>
+In-Reply-To: <151394@nixpkgs.nixlore.dev>
+References: <151394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151394
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fad8d7977b601b69ccfe00e561619a23a4f90029.
+Merged into master as bf6c88eba29055e384859ae551f88cedf5d26033.
