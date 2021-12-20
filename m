@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aarch64: update bootstrap-files
-Date: Mon, 20 Dec 2021 09:38:11 +0000
-Message-ID: <151399.c997756462@nixpkgs.nixlore.dev>
-In-Reply-To: <151399@nixpkgs.nixlore.dev>
-References: <151399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpactor: init at 0.17.2
+Date: Mon, 20 Dec 2021 09:38:44 +0000
+Message-ID: <151400.c997756837@nixpkgs.nixlore.dev>
+In-Reply-To: <151400@nixpkgs.nixlore.dev>
+References: <151400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151399#issuecomment-997756462
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151400#issuecomment-997756837
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, for aarch64-linux we have native builders on Hydra, so I expect we'd prefer to take the native bootstrap tools.  (I didn't realize this difference when pointing you to risc-v.)  https://hydra.nixos.org/job/nixpkgs/trunk/stdenvBootstrapTools.aarch64-linux.dist probably
+Did you build without a sandbox? Because, usually Nix builds don't have any internet and thus this doesn't work.
