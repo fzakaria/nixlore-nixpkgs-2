@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Add timetagger
-Date: Mon, 20 Dec 2021 20:47:15 +0000
-Message-ID: <151364.rc772658450@nixpkgs.nixlore.dev>
+Date: Mon, 20 Dec 2021 20:48:38 +0000
+Message-ID: <151364.rc772659096@nixpkgs.nixlore.dev>
 In-Reply-To: <151364.patch.1f10b0434f96@nixpkgs.nixlore.dev>
 References: <151364@nixpkgs.nixlore.dev> <151364.patch.1f10b0434f96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364#discussion_r772658450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364#discussion_r772659096
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/timetagger.nix b/nixos/modules/services/web-apps/timetagger.nix
 > @@ -0,0 +1,78 @@
 > [...]
-> +      };
 > +
-> +      port = mkOption {
-> +        description = "Port to bind to";
-> +        type = types.int;
+> +        Note: This app does not do authentication.
+> +        You must setup authentication yourself or run it in an environment where
+> +        only allowed users have access.
+> +      '';
 > +
-> +        example = 8080;
-> +        default = 8080;
+> +      bindAddr = mkOption {
+> +        description = "Address to bind to";
 
 ```suggestion
-        default = 8080;
+        description = "Address to bind to.";
 ```
 
-You can drop the redundant example.
+`description` values for `mkOption` end in a period.
