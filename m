@@ -1,67 +1,81 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] [21.11] Pantheon 6.1
-Date: Mon, 20 Dec 2021 03:40:29 +0000
-Message-ID: <150634.c997567044@nixpkgs.nixlore.dev>
-In-Reply-To: <150634@nixpkgs.nixlore.dev>
-References: <150634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: create symlinks for blas and lapack static archives
+Date: Mon, 20 Dec 2021 04:34:09 +0000
+Message-ID: <151049.rc772074512@nixpkgs.nixlore.dev>
+In-Reply-To: <151049.rc771323619@nixpkgs.nixlore.dev>
+References: <151049@nixpkgs.nixlore.dev> <151049.rc771323619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150634#issuecomment-997567044
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151049#discussion_r772074512
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 150634` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+> @@ -208,15 +208,21 @@ EOF
+>      done
+>  
+>      # Setup symlinks for blas / lapack
 
-  1 package marked as broken and skipped:
+Unfortunately, it seems like the writing the pkgconfig file above messes this up.
 
-- pantheon.elementary-screenshot-tool
+On `master`, this is what the `postInstall` looks like:
+```console
+$ nix repl ./.
+nix-repl> builtins.trace openblas.postInstall 3
+trace:     # Write pkgconfig aliases. Upstream report:
+    # https://github.com/xianyi/OpenBLAS/issues/1740
+    for alias in blas cblas lapack; do
+      cat <<EOF > $out/lib/pkgconfig/$alias.pc
+Name: $alias
+Version: 0.3.17
+Description: $alias provided by the OpenBLAS package.
+Cflags: -I$out/include
+Libs: -L$out/lib -lopenblas
+EOF
+    done
 
-  2 packages blacklisted:
+    # Setup symlinks for blas / lapack
+    ln -s $out/lib/libopenblas.so $out/lib/libblas.so
+    ln -s $out/lib/libopenblas.so $out/lib/libcblas.so
+    ln -s $out/lib/libopenblas.so $out/lib/liblapack.so
+    ln -s $out/lib/libopenblas.so $out/lib/liblapacke.so
+ln -s $out/lib/libopenblas.so $out/lib/libblas.so.3
+ln -s $out/lib/libopenblas.so $out/lib/libcblas.so.3
+ln -s $out/lib/libopenblas.so $out/lib/liblapack.so.3
+ln -s $out/lib/libopenblas.so $out/lib/liblapacke.so.3
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+3
+```
+Here's what it looks like with this PR:
+```console
+$ nix repl ./.
+nix-repl> builtins.trace openblas.postInstall 3
+trace:     # Write pkgconfig aliases. Upstream report:
+    # https://github.com/xianyi/OpenBLAS/issues/1740
+    for alias in blas cblas lapack; do
+      cat <<EOF > $out/lib/pkgconfig/$alias.pc
+Name: $alias
+Version: 0.3.17
+Description: $alias provided by the OpenBLAS package.
+Cflags: -I$out/include
+Libs: -L$out/lib -lopenblas
+EOF
+    done
 
-  40 packages built:
+    # Setup symlinks for blas / lapack
+ln -s $out/lib/libopenblas.so $out/lib/libblas.so
+ln -s $out/lib/libopenblas.so $out/lib/libcblas.so
+ln -s $out/lib/libopenblas.so $out/lib/liblapack.so
+ln -s $out/lib/libopenblas.so $out/lib/liblapacke.so
+ln -s $out/lib/libopenblas.so $out/lib/libblas.so.3
+ln -s $out/lib/libopenblas.so $out/lib/libcblas.so.3
+ln -s $out/lib/libopenblas.so $out/lib/liblapack.so.3
+ln -s $out/lib/libopenblas.so $out/lib/liblapacke.so.3
 
-- monitor
-- pantheon-tweaks
-- pantheon.appcenter
-- pantheon.elementary-calculator
-- pantheon.elementary-camera
-- pantheon.elementary-dock
-- pantheon.elementary-files
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-mail
-- pantheon.elementary-onboarding
-- pantheon.elementary-screenshot
-- pantheon.elementary-session-settings
-- pantheon.elementary-tasks
-- pantheon.elementary-terminal
-- pantheon.elementary-videos
-- pantheon.elementary-wallpapers
-- pantheon.evince
-- pantheon.gala
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-with-indicators
-- wingpanel-indicator-ayatana
+3
+```
+It makes sense that with this PR, the first set of 4 `ln` lines lines are no longer indented, because they are now in their own multi-line string block.  They no longer get their indentation set by the content of the pkgconfig file.
+
+I'm sure there would be _some_ way of writing this Nix expression so that everything is indented correctly and it doesn't trigger any rebuilds, but I'm not sure it would be worth it.
