@@ -1,56 +1,80 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "Alexander Nortung" <alex_nortung@live.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] papermc: added multiple versions
-Date: Mon, 20 Dec 2021 22:48:55 +0000
-Message-ID: <151474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] papermc-1_18_x: init at 1.18.1r83
+Date: Mon, 20 Dec 2021 22:48:56 +0000
+Message-ID: <151474.patch.7013749eaaad@nixpkgs.nixlore.dev>
+In-Reply-To: <151474@nixpkgs.nixlore.dev>
+References: <151474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151474/commits/7013749eaaadbeb761b3a0508404777e8796dd80
 X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This pull request is related to #140499
-
-It should be possible to choose which version of papermc to install, dirctly from nixpkgs.
-
-Added versions
-- [x] 1.18
-- [x] 1.17
-- [x] 1.16
-- [x] 1.15
-- [x] 1.14
-- [x] 1.13
-- [x] 1.12
-- [x] 1.11 (Did not run correctly with minecraft-server module) (Fix in another pull request)
-- [x] 1.10 (Did not run correctly with minecraft-server module) (Fix in another pull request)
-- [ ] 1.9 (For another pull request)
-- [ ] 1.8 (For another pull request)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ x Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit relates to issue #140499
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151474
-base-commit: cf7889426add30d88d354df4d39a1fcc7fc5d6d3
+ pkgs/games/papermc/1.18.nix     | 40 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/games/papermc/1.18.nix
+
+diff --git a/pkgs/games/papermc/1.18.nix b/pkgs/games/papermc/1.18.nix
+new file mode 100644
+index 000000000000..2fb91e98748f
+--- /dev/null
++++ b/pkgs/games/papermc/1.18.nix
+@@ -0,0 +1,40 @@
++{ lib, stdenv, fetchurl, bash, jre }:
++let
++  mcVersion = "1.18.1";
++  buildNum = "83";
++  jar = fetchurl {
++    url = "https://papermc.io/api/v2/projects/paper/versions/${mcVersion}/builds/${buildNum}/downloads/paper-${mcVersion}-${buildNum}.jar";
++    sha256 = "EPMYtdGettQfQQbje3xbrAmV6P361hti5o9zm71DkcA=";
++  };
++in stdenv.mkDerivation {
++  pname = "papermc";
++  version = "${mcVersion}r${buildNum}";
++
++  preferLocalBuild = true;
++
++  dontUnpack = true;
++  dontConfigure = true;
++
++  buildPhase = ''
++    cat > minecraft-server << EOF
++    #!${bash}/bin/sh
++    exec ${jre}/bin/java \$@ -jar $out/share/papermc/papermc.jar nogui
++  '';
++
++  installPhase = ''
++    install -Dm444 ${jar} $out/share/papermc/papermc.jar
++    install -Dm555 -t $out/bin minecraft-server
++  '';
++
++  meta = {
++    description = "High-performance Minecraft Server";
++    homepage    = "https://papermc.io/";
++    license     = lib.licenses.gpl3Only;
++    platforms   = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
++      aaronjanse
++      alexnortung
++      neonfuz
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90c38df0f978..260e6099ef2c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30654,6 +30654,8 @@ with pkgs;
+ 
+   papermc = callPackage ../games/papermc { };
+ 
++  papermc-1_18_x = callPackage ../games/papermc/1.18.nix { };
++
+   pentobi = libsForQt5.callPackage ../games/pentobi { };
+ 
+   performous = callPackage ../games/performous {
