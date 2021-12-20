@@ -1,15 +1,15 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] UHK-agent: Support for Ultimate Hacking Keyboard udev-rules and configuration application
-Date: Mon, 13 Dec 2021 22:44:11 +0000
-Message-ID: <132420.c992979781@nixpkgs.nixlore.dev>
-In-Reply-To: <132420@nixpkgs.nixlore.dev>
-References: <132420@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 104: brave-1.25.73: 1 advisory [5.9]
+Date: Mon, 20 Dec 2021 11:46:05 +0000
+Message-ID: <132108.c997852151@nixpkgs.nixlore.dev>
+In-Reply-To: <132108@nixpkgs.nixlore.dev>
+References: <132108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132420#issuecomment-992979781
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132108#issuecomment-997852151
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-damnit. now i also packaged it because this is not merged and I did not see this PR :(
+Fixed in #127854
