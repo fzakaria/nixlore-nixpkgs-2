@@ -1,13 +1,13 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: add Rukiza/tree-sitter-prolog
-Date: Thu, 16 Dec 2021 21:19:33 +0000
-Message-ID: <144184.closed.1639689573@nixpkgs.nixlore.dev>
-In-Reply-To: <144184@nixpkgs.nixlore.dev>
-References: <144184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wlroots: move to new home on freedesktop
+Date: Mon, 20 Dec 2021 12:35:45 +0000
+Message-ID: <144142.closed.1640003745@nixpkgs.nixlore.dev>
+In-Reply-To: <144142@nixpkgs.nixlore.dev>
+References: <144142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144184
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144142
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
