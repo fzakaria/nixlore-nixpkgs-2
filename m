@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-prometheus: 2.1.0 -> 2.2.0
-Date: Mon, 20 Dec 2021 10:22:03 +0000
-Message-ID: <151374.merged.1639995723@nixpkgs.nixlore.dev>
-In-Reply-To: <151374@nixpkgs.nixlore.dev>
-References: <151374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] firefox: 95.0 -> 95.0.1; firefox-91-esr: 91.4.0esr -> 91.4.1esr
+Date: Mon, 20 Dec 2021 10:28:27 +0000
+Message-ID: <151376.merged.1639996107@nixpkgs.nixlore.dev>
+In-Reply-To: <151376@nixpkgs.nixlore.dev>
+References: <151376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151376
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19de041ccb48a7e3d58930bd240cc14bf002c7ea.
+Merged into release-21.05 as a0899f066572bb498ea3b4939d27743fd3e78364.
