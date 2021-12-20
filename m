@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remarkable-mouse: 6.0.0 -> 7.0.0
-Date: Mon, 20 Dec 2021 14:37:34 +0000
-Message-ID: <150973.merged.1640011054@nixpkgs.nixlore.dev>
-In-Reply-To: <150973@nixpkgs.nixlore.dev>
-References: <150973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix incorrect mktemp usage in `nix-prefetch-git` which breaks fetching LFS repositories
+Date: Mon, 20 Dec 2021 16:01:51 +0000
+Message-ID: <150724.c998056127@nixpkgs.nixlore.dev>
+In-Reply-To: <150724@nixpkgs.nixlore.dev>
+References: <150724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150973
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150724#issuecomment-998056127
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bc07dc1dd6e2693cc6c6a94464fa6c43658d3d5.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/664
