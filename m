@@ -1,17 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wlroots: 0.14.1 -> 0.15.0
-Date: Mon, 20 Dec 2021 21:43:43 +0000
-Message-ID: <151234.c998292478@nixpkgs.nixlore.dev>
-In-Reply-To: <151234@nixpkgs.nixlore.dev>
-References: <151234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] more boost downgrades
+Date: Mon, 20 Dec 2021 22:22:08 +0000
+Message-ID: <151202.c998314858@nixpkgs.nixlore.dev>
+In-Reply-To: <151202@nixpkgs.nixlore.dev>
+References: <151202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151234#issuecomment-998292478
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151202#issuecomment-998314858
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos I pushed some work I had locally on this same bump onto your branch, feel free to drop my commits though if you think they increase complexity too much.
-
-I just made the renderer and backends configurable as derivation args.
+@oxalica Thanks for providing the list, I've opened an issue.
