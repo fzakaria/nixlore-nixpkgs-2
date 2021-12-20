@@ -1,23 +1,19 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dhcpcd: 8.1.4 -> 9.4.1, module updates, enable privsep
-Date: Mon, 20 Dec 2021 09:52:18 +0000
-Message-ID: <147516.rc772223386@nixpkgs.nixlore.dev>
-In-Reply-To: <147516.rc759557631@nixpkgs.nixlore.dev>
-References: <147516@nixpkgs.nixlore.dev> <147516.rc759557631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: Init at 8.1.1
+Date: Mon, 20 Dec 2021 13:15:53 +0000
+Message-ID: <147411.c997915483@nixpkgs.nixlore.dev>
+In-Reply-To: <147411@nixpkgs.nixlore.dev>
+References: <147411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147516#discussion_r772223386
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147411#issuecomment-997915483
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-> @@ -207,13 +207,19 @@ in
->  
->          serviceConfig =
->            { Type = "forking";
-> -            PIDFile = "/run/dhcpcd.pid";
-> +            PIDFile = "/run/dhcpcd/pid";
+It looks like `top_srcdir` points to the extension source directory, not the toplevel PHP source directory. I don't know enough about autotools, but maybe this extension was not intended to be built separately?
 
-it does, but setting RuntimeDirectory does make sense anyway.
+Regardless, this looks like a simple dependency to help with development of PHP itself, and does not matter for our build. Maybe we can just patch it out?
+
+I did this, and it builds, but not sure if it's the correct way to go about it: https://github.com/stephank/nixpkgs/commit/cf7f4c058e822ee8eeaa2120c45f04b5b460a5db
