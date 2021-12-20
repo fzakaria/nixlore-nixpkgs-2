@@ -1,44 +1,56 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] python3Packages.flask-appbuilder: 3.3.2 -> 3.3.4
-Date: Mon, 20 Dec 2021 20:45:57 +0000
-Message-ID: <151459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.flask-appbuilder: 3.3.2 -> 3.3.3
+Date: Mon, 20 Dec 2021 20:45:58 +0000
+Message-ID: <151459.patch.2eba7fa96666@nixpkgs.nixlore.dev>
+In-Reply-To: <151459@nixpkgs.nixlore.dev>
+References: <151459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151459/commits/2eba7fa9666649aa54ee75528086b572f1fd3e78
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-41265
-
-See #151373 for 21.11.
-
-Reverse dependency `apache-airflow` already broken on 21.05.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 0aca277bfb5df300030c9d664c03b38bc4da67b4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151459
-base-commit: a0899f066572bb498ea3b4939d27743fd3e78364
+ .../python-modules/flask-appbuilder/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flask-appbuilder/default.nix b/pkgs/development/python-modules/flask-appbuilder/default.nix
+index b7b81b6b4469..cf9924f52894 100644
+--- a/pkgs/development/python-modules/flask-appbuilder/default.nix
++++ b/pkgs/development/python-modules/flask-appbuilder/default.nix
+@@ -25,12 +25,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "flask-appbuilder";
+-  version = "3.3.2";
++  version = "3.3.3";
+ 
+   src = fetchPypi {
+     pname = "Flask-AppBuilder";
+     inherit version;
+-    sha256 = "1js1nbal020ilqdrmd471zjab9jj6489fxy4583n55bh5fyiac6i";
++    sha256 = "sha256-yjb4dpcQt2se5GT+wodh4UC9LAF4JmYrdX89VIdkk0U=";
+   };
+ 
+   # See here: https://github.com/dpgaspar/Flask-AppBuilder/commit/7097a7b133f27c78d2b54d2a46e4a4c24478a066.patch
+@@ -63,8 +63,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "apispec[yaml]>=3.3, <4" "apispec[yaml] >=3.3, <5" \
+-      --replace "click>=6.7, <8" "click" \
++      --replace "apispec[yaml]>=3.3, <4" "apispec[yaml] >=3.3" \
+       --replace "Flask>=0.12, <2" "Flask" \
+       --replace "Flask-Login>=0.3, <0.5" "Flask-Login >=0.3, <0.6" \
+       --replace "Flask-Babel>=1, <2" "Flask-Babel >=1, <3" \
+@@ -72,6 +71,7 @@ buildPythonPackage rec {
+       --replace "marshmallow-sqlalchemy>=0.22.0, <0.24.0" "marshmallow-sqlalchemy" \
+       --replace "Flask-JWT-Extended>=3.18, <4" "Flask-JWT-Extended>=4.1.0" \
+       --replace "PyJWT>=1.7.1, <2.0.0" "PyJWT>=2.0.1" \
++      --replace "prison>=0.2.1, <1.0.0" "prison" \
+       --replace "SQLAlchemy<1.4.0" "SQLAlchemy"
+   '';
+ 
