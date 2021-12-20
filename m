@@ -1,19 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nix: 2.4 -> 2.5.1
-Date: Mon, 20 Dec 2021 15:32:06 +0000
-Message-ID: <151419.c998030161@nixpkgs.nixlore.dev>
-In-Reply-To: <151419@nixpkgs.nixlore.dev>
-References: <151419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 91.4.0 -> 91.4.1
+Date: Mon, 20 Dec 2021 15:39:37 +0000
+Message-ID: <151406.r836534146@nixpkgs.nixlore.dev>
+In-Reply-To: <151406@nixpkgs.nixlore.dev>
+References: <151406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151419#issuecomment-998030161
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151406#pullrequestreview-836534146
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like this causes nix-2.3.16 to rebuild. It's not a huge deal but what is that due to and can it be avoided?
+Approved.
 
-9848c378ed3df76a2ccb4c8be9f131c1635371e6 causes this one final time.
+They seem to work well.
 
-We should only add `derivation` arguments that are used by the build. Otherwise, the hash becomes sensitive to things it shouldn't.
+In `thunderbird` case I tested atop `staging-next` to get jemalloc (I think).
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
