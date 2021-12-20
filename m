@@ -1,28 +1,28 @@
 From: "Alexander Nortung" <alex_nortung@live.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] papermc-1_13_x: init at 1.13.2r657
-Date: Mon, 20 Dec 2021 22:49:01 +0000
-Message-ID: <151474.patch.b2c031789809@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] papermc-1_12_x: init at 1.12.2r1620
+Date: Mon, 20 Dec 2021 22:49:02 +0000
+Message-ID: <151474.patch.4a6bef32ab60@nixpkgs.nixlore.dev>
 In-Reply-To: <151474@nixpkgs.nixlore.dev>
 References: <151474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151474/commits/b2c031789809f1453ce181ccd6843943eea76408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151474/commits/4a6bef32ab60b484e118d635f9195cc8967fb8c3
 X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/papermc/1.13.nix     | 46 +++++++++++++++++++++++++++++++++
+ pkgs/games/papermc/1.12.nix     | 46 +++++++++++++++++++++++++++++++++
  pkgs/top-level/all-packages.nix |  2 ++
  2 files changed, 48 insertions(+)
- create mode 100644 pkgs/games/papermc/1.13.nix
+ create mode 100644 pkgs/games/papermc/1.12.nix
 
-diff --git a/pkgs/games/papermc/1.13.nix b/pkgs/games/papermc/1.13.nix
+diff --git a/pkgs/games/papermc/1.12.nix b/pkgs/games/papermc/1.12.nix
 new file mode 100644
-index 000000000000..09e36e4375c8
+index 000000000000..bcbca88d574c
 --- /dev/null
-+++ b/pkgs/games/papermc/1.13.nix
++++ b/pkgs/games/papermc/1.12.nix
 @@ -0,0 +1,46 @@
 +{ lib
 +, stdenv
@@ -32,11 +32,11 @@ index 000000000000..09e36e4375c8
 +}:
 +
 +let
-+  mcVersion = "1.13.2";
-+  buildNum = "657";
++  mcVersion = "1.12.2";
++  buildNum = "1620";
 +  jar = fetchurl {
 +    url = "https://papermc.io/api/v2/projects/paper/versions/${mcVersion}/builds/${buildNum}/downloads/paper-${mcVersion}-${buildNum}.jar";
-+    sha256 = "Eego0FZat2oKDhgMBWNkqV3kSVjP1qavP5sdxwsD6c0=";
++    sha256 = "OiBBgH9JLc3DTrsySih0FJRuPgXsPfb9A/W199mvwhA=";
 +  };
 +  jre = adoptopenjdk-jre-hotspot-bin-13;
 +in stdenv.mkDerivation {
@@ -71,15 +71,15 @@ index 000000000000..09e36e4375c8
 +}
 +
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 884c6d289c52..d61c33b7de24 100644
+index d61c33b7de24..a3b053c89297 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -30652,6 +30652,8 @@ with pkgs;
  
    pacvim = callPackage ../games/pacvim { };
  
-+  papermc-1_13_x = callPackage ../games/papermc/1.13.nix { };
++  papermc-1_12_x = callPackage ../games/papermc/1.12.nix { };
 +
-   papermc-1_14_x = callPackage ../games/papermc/1.14.nix { };
+   papermc-1_13_x = callPackage ../games/papermc/1.13.nix { };
  
-   papermc-1_15_x = callPackage ../games/papermc/1.15.nix { };
+   papermc-1_14_x = callPackage ../games/papermc/1.14.nix { };
