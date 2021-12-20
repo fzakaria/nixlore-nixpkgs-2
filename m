@@ -1,19 +1,19 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smemstat: 0.02.10 -> 0.02.11
-Date: Mon, 20 Dec 2021 07:21:59 +0000
-Message-ID: <151330.c997661938@nixpkgs.nixlore.dev>
-In-Reply-To: <151330@nixpkgs.nixlore.dev>
-References: <151330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] python3Packages.flask-appbuilder: 3.3.3 -> 3.3.4
+Date: Mon, 20 Dec 2021 07:30:30 +0000
+Message-ID: <151373.r836069796@nixpkgs.nixlore.dev>
+In-Reply-To: <151373@nixpkgs.nixlore.dev>
+References: <151373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151330#issuecomment-997661938
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151373#pullrequestreview-836069796
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151330` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- smemstat
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
