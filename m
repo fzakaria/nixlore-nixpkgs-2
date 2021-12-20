@@ -1,15 +1,15 @@
-From: "shaunsingh" <shaunsingh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A call for Darwin maintainers
-Date: Sun, 19 Dec 2021 23:58:43 +0000
-Message-ID: <145230.c997487225@nixpkgs.nixlore.dev>
-In-Reply-To: <145230@nixpkgs.nixlore.dev>
-References: <145230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: minimize mentions of nix-env -i without -A in nixpkgs manual
+Date: Mon, 20 Dec 2021 10:01:20 +0000
+Message-ID: <145103.merged.1639994480@nixpkgs.nixlore.dev>
+In-Reply-To: <145103@nixpkgs.nixlore.dev>
+References: <145103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-997487225
-X-GitHub-Login: shaunsingh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145103
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using two m1 macbook pro's (and an old intel macbook) with nix/nix-darwin/hm as well. I would love to contribute
+Merged into master as 4b1c74a735eb646eadade0afe79d22faa81e84b6.
