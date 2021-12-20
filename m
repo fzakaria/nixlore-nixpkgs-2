@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyun-cli: 3.0.100 -> 3.0.102
-Date: Mon, 20 Dec 2021 04:07:41 +0000
-Message-ID: <151381.merged.1639973261@nixpkgs.nixlore.dev>
-In-Reply-To: <151381@nixpkgs.nixlore.dev>
-References: <151381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchpatch: allow empty hash
+Date: Mon, 20 Dec 2021 04:13:51 +0000
+Message-ID: <151386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151381
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151386
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0b8eb67d5cbcd02ed28872252033c50e2c117b9.
+This is very convenient for TOFU.
+
+Closes: #122543
+Closes: https://github.com/NixOS/nixpkgs/pull/156561
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151386
+base-commit: 66f83c86fba15b13b2c38fd033b55bf8dabd3c67
