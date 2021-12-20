@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] graylog: 3.3.15 -> 3.3.16
-Date: Mon, 20 Dec 2021 07:58:52 +0000
-Message-ID: <151392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graylog: 3.3.15 -> 3.3.16
+Date: Mon, 20 Dec 2021 07:58:53 +0000
+Message-ID: <151392.patch.68deecd63932@nixpkgs.nixlore.dev>
+In-Reply-To: <151392@nixpkgs.nixlore.dev>
+References: <151392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151392/commits/68deecd63932a3f43bfb65715d30ef467e9e5022
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #151063.
+Bump log4j 2 to 2.6.0.
+https://www.graylog.org/post/announcing-graylog-v3-3-16
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit ea5bc4fe75cb6695d446c026a8dd3ec7e54b1f9f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151392
-base-commit: 171b8d99b0179c9fbaf29332f62dffdc58808776
+ pkgs/tools/misc/graylog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
+index 3fd00a5e411d..1480f099f9f5 100644
+--- a/pkgs/tools/misc/graylog/default.nix
++++ b/pkgs/tools/misc/graylog/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "graylog";
+-  version = "3.3.15";
++  version = "3.3.16";
+ 
+   src = fetchurl {
+     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
+-    sha256 = "sha256-/ECHhgLhmLoZ9fjpwGQrGuOW5PBtkB3JUCC9Bgvxr30=";
++    sha256 = "sha256-P/cnfYKnMSnDD4otEyirKlLaFduyfSO9sao4BY3c3Z4=";
+   };
+ 
+   dontBuild = true;
