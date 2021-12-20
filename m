@@ -1,27 +1,17 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Add timetagger
-Date: Mon, 20 Dec 2021 21:00:35 +0000
-Message-ID: <151364.rc772665430@nixpkgs.nixlore.dev>
-In-Reply-To: <151364.patch.1f10b0434f96@nixpkgs.nixlore.dev>
-References: <151364@nixpkgs.nixlore.dev> <151364.patch.1f10b0434f96@nixpkgs.nixlore.dev>
+Date: Mon, 20 Dec 2021 21:01:20 +0000
+Message-ID: <151364.r836800567@nixpkgs.nixlore.dev>
+In-Reply-To: <151364@nixpkgs.nixlore.dev>
+References: <151364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364#discussion_r772665430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364#pullrequestreview-836800567
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/timetagger.nix b/nixos/modules/services/web-apps/timetagger.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  };
-> +
-> +  config = let
-> +    timetaggerPkg = if !isNull cfg.package then cfg.package else
-> +      pkgs.timetagger.overwriteAttrs {
-> +        addr = cfg.bindAddr;
-> +        port = cfg.port;
-> +      };
+Changes requested.
 
-If you take my advice above with setting the `default` in `package` then this can be dropped.
+I left some comments on the module portion of this PR. I hope you find my suggestions useful.
