@@ -1,33 +1,24 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/mysql: module cleanup
-Date: Mon, 20 Dec 2021 20:08:44 +0000
-Message-ID: <151255.c998234215@nixpkgs.nixlore.dev>
+Date: Mon, 20 Dec 2021 20:21:39 +0000
+Message-ID: <151255.c998242698@nixpkgs.nixlore.dev>
 In-Reply-To: <151255@nixpkgs.nixlore.dev>
 References: <151255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151255#issuecomment-998234215
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151255#issuecomment-998242698
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse you have removed the automatic creation of the `cfg.dataDir` folder.
-With this configuration:
+@Izorkin yes - the `description` now states:
 ```
-  services.mysql = {
-    enable = true;
-    package = pkgs.mariadb;
-    dataDir = "/var/data/db/mysql";
-  };
+<note><para>
+          If left as the default value of <literal>/var/lib/mysql</literal> this directory will automatically be created before the MySQL
+          server starts, otherwise you are responsible for ensuring the directory exists with appropriate ownership and permissions.
+          </para></note>
 ```
-Error:
-```
-дек 20 22:58:13 tech systemd[1]: Starting MySQL Server...
-дек 20 22:58:13 tech systemd[68572]: mysql.service: Failed to set up mount namespacing: /run/systemd/unit-root/var/data/db/mysql: No such file or directory
-дек 20 22:58:13 tech systemd[68572]: mysql.service: Failed at step NAMESPACE spawning /nix/store/7k1m7a01p1c1v88ql771rssjis3g30xf-unit-script-mysql-pre-start/bin/mysql-pre-start: No such file or directory
-дек 20 22:58:13 tech systemd[1]: mysql.service: Control process exited, code=exited, status=226/NAMESPACE
-дек 20 22:58:13 tech systemd[1]: mysql.service: Failed with result 'exit-code'.
-дек 20 22:58:13 tech systemd[1]: Failed to start MySQL Server.
+You can either create this directory imperatively or add your own `systemd.tmpfiles.rules` entry.
 
-```
+I have found many times that we make too many assumptions when creating directories that cause many bugs for users.
