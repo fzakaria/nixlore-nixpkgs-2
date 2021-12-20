@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comma: init at 1.1.0
-Date: Sun, 19 Dec 2021 23:21:45 +0000
-Message-ID: <150431.c997481016@nixpkgs.nixlore.dev>
-In-Reply-To: <150431@nixpkgs.nixlore.dev>
-References: <150431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.xreader: 3.2.1 -> 3.2.2
+Date: Mon, 20 Dec 2021 02:18:50 +0000
+Message-ID: <150382.c997536645@nixpkgs.nixlore.dev>
+In-Reply-To: <150382@nixpkgs.nixlore.dev>
+References: <150382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150431#issuecomment-997481016
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150382#issuecomment-997536645
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/663
+They update a bunch of stuff at once during cinnamon release cycles (recently did the big update PR) and then push some updates. I'll just merge it.
