@@ -1,17 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] standardnotes: fix icon path
-Date: Mon, 20 Dec 2021 04:32:46 +0000
-Message-ID: <151366.r835988223@nixpkgs.nixlore.dev>
-In-Reply-To: <151366@nixpkgs.nixlore.dev>
-References: <151366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-12-17 -> 2021-12-18
+Date: Mon, 20 Dec 2021 04:44:38 +0000
+Message-ID: <151346.merged.1639975478@nixpkgs.nixlore.dev>
+In-Reply-To: <151346@nixpkgs.nixlore.dev>
+References: <151346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151366#pullrequestreview-835988223
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151346
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>
+Merged into master as e7eb62576c8d3bba35136fdafb80ae1aa8e92a05.
