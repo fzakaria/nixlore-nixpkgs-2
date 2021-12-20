@@ -1,19 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.matplotlib: 3.5.0 -> 3.5.1
-Date: Mon, 20 Dec 2021 17:13:35 +0000
-Message-ID: <151423.c998118760@nixpkgs.nixlore.dev>
-In-Reply-To: <151423@nixpkgs.nixlore.dev>
-References: <151423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] opencbm: init at 0.4.99.103
+Date: Mon, 20 Dec 2021 17:13:49 +0000
+Message-ID: <151435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151423#issuecomment-998118760
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151435
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151423` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #151349.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python3Packages.matplotlib
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151435
+base-commit: d9e97453eb3eab9ad9daadfe924acdcb4af5481f
