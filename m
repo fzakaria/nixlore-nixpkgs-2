@@ -1,37 +1,19 @@
-From: "Austin Butler" <austinabutler@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] digikam: 7.3.0 -> 7.4.0
-Date: Mon, 20 Dec 2021 06:54:13 +0000
-Message-ID: <151388.patch.10ce0204ac70@nixpkgs.nixlore.dev>
-In-Reply-To: <151388@nixpkgs.nixlore.dev>
-References: <151388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 7.6.1 -> 8.2.3
+Date: Mon, 20 Dec 2021 06:57:51 +0000
+Message-ID: <151351.c997647199@nixpkgs.nixlore.dev>
+In-Reply-To: <151351@nixpkgs.nixlore.dev>
+References: <151351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151388/commits/10ce0204ac709047f925a7a1ec9da573bd984c73
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151351#issuecomment-997647199
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/digikam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 151351` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
-index 141f966253d8..f528d587a417 100644
---- a/pkgs/applications/graphics/digikam/default.nix
-+++ b/pkgs/applications/graphics/digikam/default.nix
-@@ -55,11 +55,11 @@
- 
- mkDerivation rec {
-   pname   = "digikam";
--  version = "7.3.0";
-+  version = "7.4.0";
- 
-   src = fetchurl {
--    url = "mirror://kde/stable/${pname}/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-la6pO+HP05u1IzO4Kz5Xv2gIDH0TGddU0WeiD22+RVE=";
-+    url = "mirror://kde/stable/${pname}/${version}/digiKam-${version}.tar.xz";
-+    sha256 = "sha256-0Iq2bacyu0SbwQEG7BHdne+ls1Yt7TdBsEHbuqcVUEo=";
-   };
- 
-   nativeBuildInputs = [ cmake doxygen extra-cmake-modules kdoctools wrapGAppsHook ];
+  1 package built:
+
+- gitleaks
