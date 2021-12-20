@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "j-steinbach" <j-steinbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-1password: init at 1.0.0
-Date: Mon, 20 Dec 2021 18:51:47 +0000
-Message-ID: <151434.c998184793@nixpkgs.nixlore.dev>
-In-Reply-To: <151434@nixpkgs.nixlore.dev>
-References: <151434@nixpkgs.nixlore.dev>
+Subject: Re: Build pyradio with `requests` and `dnspython`
+Date: Mon, 20 Dec 2021 18:56:14 +0000
+Message-ID: <151428.c998187445@nixpkgs.nixlore.dev>
+In-Reply-To: <151428@nixpkgs.nixlore.dev>
+References: <151428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151434#issuecomment-998184793
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151428#issuecomment-998187445
+X-GitHub-Login: j-steinbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Ah, the reason for this request is that the 'requests' module is required for the radio-browser.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/665
+![image](https://user-images.githubusercontent.com/69524139/146818383-70955f2c-2c35-419f-a2be-e7aab3513d5c.png)
