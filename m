@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.libpinyin: 1.12.0 -> 1.12.1
-Date: Tue, 21 Dec 2021 06:35:31 +0000
-Message-ID: <150118.merged.1640068531@nixpkgs.nixlore.dev>
-In-Reply-To: <150118@nixpkgs.nixlore.dev>
-References: <150118@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sfeed:_1.0_=E2=86=92_1.1?=
+Date: Tue, 21 Dec 2021 09:02:37 +0000
+Message-ID: <150464.r837177661@nixpkgs.nixlore.dev>
+In-Reply-To: <150464@nixpkgs.nixlore.dev>
+References: <150464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150118
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150464#pullrequestreview-837177661
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0e9dfd1303891483b82f03b4f09e60a3dea178d.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
