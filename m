@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] knot-dns: 3.1.4 -> 3.1.5
-Date: Tue, 21 Dec 2021 15:40:11 +0000
-Message-ID: <151426.merged.1640101211@nixpkgs.nixlore.dev>
-In-Reply-To: <151426@nixpkgs.nixlore.dev>
-References: <151426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-toolsai.jupyter-renderers: init at 1.0.4
+Date: Tue, 21 Dec 2021 15:47:35 +0000
+Message-ID: <151502.merged.1640101655@nixpkgs.nixlore.dev>
+In-Reply-To: <151502@nixpkgs.nixlore.dev>
+References: <151502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151426
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151502
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af733e02a83f736bd73617130e1d2700eb37d0c3.
+Merged into master as 8401f08ed31932f75855843907f9e6829327771d.
