@@ -1,46 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pantheon.elementary-code: drop unneeded LC_ALL
-Date: Tue, 21 Dec 2021 02:59:22 +0000
-Message-ID: <151501.patch.d999c2c817a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pantheon.switchboard-plug-power: remove elementary-settings-daemon from buildInputs
+Date: Tue, 21 Dec 2021 02:59:23 +0000
+Message-ID: <151501.patch.2b062ac71fff@nixpkgs.nixlore.dev>
 In-Reply-To: <151501@nixpkgs.nixlore.dev>
 References: <151501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151501/commits/d999c2c817a6071aea4e406a94ab533ecdabaa9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151501/commits/2b062ac71fffcf9a6e68c6cd60e31734ae2ab17d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build succeed without this.
+Checked with grep -nr settings-daemon, this is not needed.
 ---
- pkgs/desktops/pantheon/apps/elementary-code/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-code/default.nix b/pkgs/desktops/pantheon/apps/elementary-code/default.nix
-index 078dc5d5f047..f83839f6c92c 100644
---- a/pkgs/desktops/pantheon/apps/elementary-code/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-code/default.nix
-@@ -31,11 +31,9 @@ stdenv.mkDerivation rec {
-   pname = "elementary-code";
-   version = "6.1.0";
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
+index 0e8168d299aa..16ed92b45d2d 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
+@@ -7,7 +7,6 @@
+ , pkg-config
+ , vala
+ , libgee
+-, elementary-settings-daemon
+ , gnome-settings-daemon
+ , granite
+ , gtk3
+@@ -44,7 +43,6 @@ stdenv.mkDerivation rec {
  
--  repoName = "code";
--
-   src = fetchFromGitHub {
-     owner = "elementary";
--    repo = repoName;
-+    repo = "code";
-     rev = version;
-     sha256 = "sha256-AXmMcPj2hf33G5v3TUg+eZwaKOdVlRvoVXglMJFHRjw=";
-   };
-@@ -75,9 +73,6 @@ stdenv.mkDerivation rec {
-     webkitgtk
-   ];
- 
--  # install script fails with UnicodeDecodeError because of printing a fancy elipsis character
--  LC_ALL = "C.UTF-8";
--
-   # ctags needed in path by outline plugin
-   preFixup = ''
-     gappsWrapperArgs+=(
+   buildInputs = [
+     dbus
+-    elementary-settings-daemon
+     gnome-settings-daemon
+     glib
+     granite
