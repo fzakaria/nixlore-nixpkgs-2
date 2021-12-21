@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/48] librsvg: 2.52.3 -> 2.52.4
-Date: Tue, 21 Dec 2021 15:35:36 +0000
-Message-ID: <151587.patch.9ce2035e4d1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/48] Merge staging-next-21.11 into staging-21.11
+Date: Tue, 21 Dec 2021 15:35:37 +0000
+Message-ID: <151587.patch.9eeff7536cd6@nixpkgs.nixlore.dev>
 In-Reply-To: <151587@nixpkgs.nixlore.dev>
 References: <151587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151587/commits/9ce2035e4d1e0c358e6760e5c00d1302fc546e7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151587/commits/9eeff7536cd622661e1a5d26f806053c322958a5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c6c167d6a1fe83c14d8d0435b739fe71a92b5c2d)
----
- pkgs/development/libraries/librsvg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 25f8209dd3d1..8b1213e6377e 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "librsvg";
--  version = "2.52.3";
-+  version = "2.52.4";
- 
-   outputs = [ "out" "dev" "installedTests" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "Nuf1vIjXhgjqf2wF5K/krMFga5rxPChF1DhQc9CCuKQ=";
-+    sha256 = "Zg7Ig2o6kVh7yThJIBMtTDjR0XGMZ/4WDFIT/k3sKSg=";
-   };
- 
-   cargoVendorDir = "vendor";
+[nixlore: commit 9eeff7536cd622661e1a5d26f806053c322958a5 is a merge and has no patch of its own.]
