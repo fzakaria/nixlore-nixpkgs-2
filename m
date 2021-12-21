@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeciv: 2.6.5 -> 2.6.6
-Date: Tue, 21 Dec 2021 08:42:46 +0000
-Message-ID: <151525.patch.b7623269d814@nixpkgs.nixlore.dev>
-In-Reply-To: <151525@nixpkgs.nixlore.dev>
-References: <151525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.11] libjpeg: 2.1.0 -> 2.1.2
+Date: Tue, 21 Dec 2021 08:45:58 +0000
+Message-ID: <151521.merged.1640076358@nixpkgs.nixlore.dev>
+In-Reply-To: <151521@nixpkgs.nixlore.dev>
+References: <151521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151525/commits/b7623269d814c88af389ab7ef9941b7c7e9846a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151521
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/freeciv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
-index 4b022615e6c0..f5c1ff0ea3f4 100644
---- a/pkgs/games/freeciv/default.nix
-+++ b/pkgs/games/freeciv/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freeciv";
--  version = "2.6.5";
-+  version = "2.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "freeciv";
-     repo = "freeciv";
-     rev = "R${lib.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "sha256-7KVtBGihABpcbUm5ac2fuBVaDvbucEJSREPulGUdnUE=";
-+    sha256 = "sha256-D5t6sMpm09jbixs5MCghBeDbeuRbGmrrfWR91VNolRM=";
-   };
- 
-   postPatch = ''
+Merged into staging-21.11 as bf80365582ea37b6fc0e3997215938de118b0379.
