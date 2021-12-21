@@ -1,41 +1,67 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.beartype: init at 0.9.1
-Date: Tue, 21 Dec 2021 17:32:14 +0000
-Message-ID: <151605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.beartype: init at 0.9.1
+Date: Tue, 21 Dec 2021 17:32:15 +0000
+Message-ID: <151605.patch.81601ba03c03@nixpkgs.nixlore.dev>
+In-Reply-To: <151605@nixpkgs.nixlore.dev>
+References: <151605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151605/commits/81601ba03c03b37f21a6385abb1b999fe026169d
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a package
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [NA] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151605
-base-commit: 8401f08ed31932f75855843907f9e6829327771d
+ .../python-modules/beartype/default.nix       | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/beartype/default.nix
+
+diff --git a/pkgs/development/python-modules/beartype/default.nix b/pkgs/development/python-modules/beartype/default.nix
+new file mode 100644
+index 000000000000..57b309b80056
+--- /dev/null
++++ b/pkgs/development/python-modules/beartype/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, pythonOlder
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++}:
++
++
++buildPythonPackage rec {
++  pname = "beartype";
++  version = "0.9.1";
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "YjYw3CQ7DaWoTw+kFOaqryYT5WetGav+aoHBfqWrYvE=";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "beartype" ];
++
++  meta = with lib; {
++    description = "Fast runtime type checking for Python";
++    homepage = "https://github.com/beartype/beartype";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ed9b6739da60..5024b2cb97d1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1129,6 +1129,8 @@ in {
+ 
+   beanstalkc = callPackage ../development/python-modules/beanstalkc { };
+ 
++  beartype = callPackage ../development/python-modules/beartype { };
++
+   beautifulsoup4 = callPackage ../development/python-modules/beautifulsoup4 { };
+ 
+   beautifultable = callPackage ../development/python-modules/beautifultable { };
