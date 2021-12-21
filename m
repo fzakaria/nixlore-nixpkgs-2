@@ -1,42 +1,122 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] octoprint: add override for celery and sentry-sdk, remove constraint of sarge
-Date: Tue, 21 Dec 2021 14:28:13 +0000
-Message-ID: <151577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.celery: switch to pytestCheckHook
+Date: Tue, 21 Dec 2021 14:28:14 +0000
+Message-ID: <151577.patch.b0ff8e153c83@nixpkgs.nixlore.dev>
+In-Reply-To: <151577@nixpkgs.nixlore.dev>
+References: <151577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151577/commits/b0ff8e153c832aa78b857b579ca04b2bae92cba6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build
-
-Fixes #151456
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151577
-base-commit: 1de43adf3106bbcee232a578e67ec2b0bb525a2f
+ .../python-modules/celery/default.nix         | 80 ++++++++++++++-----
+ 1 file changed, 61 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index a7c1c1ab9b3b..280d53d2d8f7 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -1,38 +1,80 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, billiard, click, click-didyoumean, click-plugins, click-repl, kombu, pytz, vine
+-, boto3, case, moto, pytest, pytest-celery, pytest-subtests, pytest-timeout
++{ lib
++, billiard
++, boto3
++, buildPythonPackage
++, case
++, click
++, click-didyoumean
++, click-plugins
++, click-repl
++, fetchPypi
++, kombu
++, moto
++, pymongo
++, pytest-celery
++, pytest-subtests
++, pytest-timeout
++, pytestCheckHook
++, pythonOlder
++, pytz
++, vine
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "celery";
+   version = "5.2.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "sha256-tBpZC0nK+OZJilfbYo5YDV+Nxv69oPQt5deDrtW3+Ag=";
+   };
+ 
+-  propagatedBuildInputs = [ billiard click click-didyoumean click-plugins click-repl kombu pytz vine ];
++  propagatedBuildInputs = [
++    billiard
++    click
++    click-didyoumean
++    click-plugins
++    click-repl
++    kombu
++    pytz
++    vine
++  ];
++
++  checkInputs = [
++    boto3
++    case
++    moto
++    pymongo
++    pytest-celery
++    pytest-subtests
++    pytest-timeout
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # test_eventlet touches network
++    "t/unit/concurrency/test_eventlet.py"
++    # test_multi tries to create directories under /var
++    "t/unit/bin/test_multi.py"
++    "t/unit/apps/test_multi.py"
++  ];
+ 
+-  checkInputs = [ boto3 case moto pytest pytest-celery pytest-subtests pytest-timeout ];
++  disabledTests = [
++    "msgpack"
++    "test_check_privileges_no_fchown"
++  ];
+ 
+-  # ignore test that's incompatible with pytest5
+-  # test_eventlet touches network
+-  # test_mongodb requires pymongo
+-  # test_multi tries to create directories under /var
+-  checkPhase = ''
+-    pytest -k 'not restore_current_app_fallback and not msgpack and not on_apply and not pytest' \
+-      --ignore=t/unit/contrib/test_pytest.py \
+-      --ignore=t/unit/concurrency/test_eventlet.py \
+-      --ignore=t/unit/bin/test_multi.py \
+-      --ignore=t/unit/apps/test_multi.py \
+-      --ignore=t/unit/backends/test_mongodb.py
+-  '';
++  pythonImportsCheck = [
++    "celery"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/celery/celery/";
+     description = "Distributed task queue";
++    homepage = "https://github.com/celery/celery/";
+     license = licenses.bsd3;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ ];
+   };
+ }
