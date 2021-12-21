@@ -1,69 +1,39 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/53] haskell.compiler.*.hlint: make hlint is built on Hydra for GHC >= 9
-Date: Tue, 21 Dec 2021 14:28:42 +0000
-Message-ID: <151578.patch.7a6878a95673@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/53] haskellPackages.lucid: disable failing test case
+Date: Tue, 21 Dec 2021 14:28:43 +0000
+Message-ID: <151578.patch.631277883ba8@nixpkgs.nixlore.dev>
 In-Reply-To: <151578@nixpkgs.nixlore.dev>
 References: <151578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151578/commits/7a6878a95673271aaf46aa53a06844cc0d1739e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151578/commits/631277883ba82cacf4593bc04112bc34e11ca632
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The test in question seems to fail because it depended on the ordering
+of things returned from /unordered/-containers of all things. This seems
+to have changed in the recent upgrade 0.2.15.0 -> 0.2.16.0 in LTS 18.
 ---
- .../configuration-ghc-9.0.x.nix               |  2 +-
- .../configuration-ghc-9.2.x.nix               | 26 ++++++++++---------
- 2 files changed, 15 insertions(+), 13 deletions(-)
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 2b4a1ef2171a..2915645689be 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -117,7 +117,7 @@ self: super: {
-   retry = dontCheck super.retry;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2b2b0a08c2ca..2b619ac1c3b7 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2137,4 +2137,13 @@ self: super: {
+   # https://github.com/ChrisPenner/jet/issues/1
+   jet = doJailbreak super.jet;
  
-   # Hlint needs >= 3.3.4 for ghc 9 support.
--  hlint = super.hlint_3_3_5;
-+  hlint = doDistribute super.hlint_3_3_5;
- 
-   # 2021-09-18: ghc-api-compat and ghc-lib-* need >= 9.0.x versions for hls and hlint
-   ghc-api-compat = doDistribute super.ghc-api-compat_9_0_1;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index e775319c1c61..e23764e349f5 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -210,18 +210,20 @@ self: super: {
-   text-short = dontCheck super.text-short_0_1_4;
- 
-   # Use hlint from git for GHC 9.2.1 support
--  hlint = overrideSrc {
--    version = "unstable-2021-12-12";
--    src = pkgs.fetchFromGitHub {
--      owner = "ndmitchell";
--      repo = "hlint";
--      rev = "77a9702e10b772a7695c08682cd4f450fd0e9e46";
--      sha256 = "0hpp3iw7m7w2abr8vb86gdz3x6c8lj119zxln933k90ia7bmk8jc";
--    };
--  } (super.hlint_3_3_5.overrideScope (self: super: {
--    ghc-lib-parser = self.ghc-lib-parser_9_2_1_20211101;
--    ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_2_0_1;
--  }));
-+  hlint = doDistribute (
-+    overrideSrc {
-+      version = "unstable-2021-12-12";
-+      src = pkgs.fetchFromGitHub {
-+        owner = "ndmitchell";
-+        repo = "hlint";
-+        rev = "77a9702e10b772a7695c08682cd4f450fd0e9e46";
-+        sha256 = "0hpp3iw7m7w2abr8vb86gdz3x6c8lj119zxln933k90ia7bmk8jc";
-+      };
-+    } (super.hlint_3_3_5.overrideScope (self: super: {
-+      ghc-lib-parser = self.ghc-lib-parser_9_2_1_20211101;
-+      ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_2_0_1;
-+    }))
-+  );
- 
-   # https://github.com/sjakobi/bsb-http-chunked/issues/38
-   bsb-http-chunked = dontCheck super.bsb-http-chunked;
++  # Upgrade of unordered-containers in Stackage causes ordering-sensitive test to fail
++  # https://github.com/chrisdone/lucid/issues/123
++  # https://github.com/commercialhaskell/stackage/issues/6366
++  lucid = assert super.lucid == "2.9.12.1"; overrideCabal (drv: {
++    testFlags = [
++      "--skip" "/attributes-with/mixed/"
++    ] ++ drv.testFlags or [];
++  }) super.lucid;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
