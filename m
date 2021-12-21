@@ -1,15 +1,15 @@
-From: "shdpl" <shdpl@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phpactor: init at 0.17.2
-Date: Tue, 21 Dec 2021 21:05:34 +0000
-Message-ID: <151400.closed.1640120734@nixpkgs.nixlore.dev>
-In-Reply-To: <151400@nixpkgs.nixlore.dev>
-References: <151400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdfstudio: init at 2021.1.1
+Date: Tue, 21 Dec 2021 21:36:35 +0000
+Message-ID: <151287.merged.1640122595@nixpkgs.nixlore.dev>
+In-Reply-To: <151287@nixpkgs.nixlore.dev>
+References: <151287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151400
-X-GitHub-Login: shdpl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151287
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ddbdf98a33edb4ff27925e2119171bee06d27b6e.
