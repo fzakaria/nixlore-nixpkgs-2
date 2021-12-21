@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pantheon.switchboard-plug-power: remove elementary-settings-daemon from buildInputs
-Date: Tue, 21 Dec 2021 02:59:23 +0000
-Message-ID: <151501.patch.2b062ac71fff@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pantheon.switchboard-plug-bluetooth: add wingpanel-indicator-bluetooth to buildInputs
+Date: Tue, 21 Dec 2021 02:59:24 +0000
+Message-ID: <151501.patch.a399af5bb2bd@nixpkgs.nixlore.dev>
 In-Reply-To: <151501@nixpkgs.nixlore.dev>
 References: <151501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151501/commits/2b062ac71fffcf9a6e68c6cd60e31734ae2ab17d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151501/commits/a399af5bb2bdf52d1c4d8babe5eacf30d12defaa
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checked with grep -nr settings-daemon, this is not needed.
+See https://github.com/elementary/switchboard-plug-bluetooth/blob/7904ac5764e0adc09fa17850bb59da4d79efc41c/src/Services/Manager.vala#L29
 ---
- pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ .../pantheon/apps/switchboard-plugs/bluetooth/default.nix       | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
-index 0e8168d299aa..16ed92b45d2d 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
-@@ -7,7 +7,6 @@
- , pkg-config
- , vala
- , libgee
--, elementary-settings-daemon
- , gnome-settings-daemon
- , granite
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
+index 8f4b9fe32b27..764845c02022 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
+@@ -12,6 +12,7 @@
  , gtk3
-@@ -44,7 +43,6 @@ stdenv.mkDerivation rec {
+ , bluez
+ , switchboard
++, wingpanel-indicator-bluetooth
+ }:
  
-   buildInputs = [
-     dbus
--    elementary-settings-daemon
-     gnome-settings-daemon
-     glib
-     granite
+ stdenv.mkDerivation rec {
+@@ -53,6 +54,7 @@ stdenv.mkDerivation rec {
+     gtk3
+     libgee
+     switchboard
++    wingpanel-indicator-bluetooth # settings schema
+   ];
+ 
+   meta = with lib; {
