@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: docker-19.03.12: 2 advisories [6.8]
-Date: Thu, 16 Dec 2021 11:32:07 +0000
-Message-ID: <113429.closed.1639654327@nixpkgs.nixlore.dev>
-In-Reply-To: <113429@nixpkgs.nixlore.dev>
-References: <113429@nixpkgs.nixlore.dev>
+Subject: Re: QEmu: virtiofsd prone to be garbage collected.
+Date: Tue, 21 Dec 2021 12:17:44 +0000
+Message-ID: <113172.c998732059@nixpkgs.nixlore.dev>
+In-Reply-To: <113172@nixpkgs.nixlore.dev>
+References: <113172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113429
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113172#issuecomment-998732059
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still important to me.
