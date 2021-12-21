@@ -1,15 +1,15 @@
-From: "j-steinbach" <j-steinbach@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build pyradio with `requests` and `dnspython`
-Date: Tue, 21 Dec 2021 15:07:36 +0000
-Message-ID: <151428.c998854351@nixpkgs.nixlore.dev>
-In-Reply-To: <151428@nixpkgs.nixlore.dev>
-References: <151428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nheko: 0.9.0 -> 0.9.1 and dependencies
+Date: Tue, 21 Dec 2021 15:08:17 +0000
+Message-ID: <151535.c998854908@nixpkgs.nixlore.dev>
+In-Reply-To: <151535@nixpkgs.nixlore.dev>
+References: <151535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151428#issuecomment-998854351
-X-GitHub-Login: j-steinbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151535#issuecomment-998854908
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@contrun I created a pull request (https://github.com/NixOS/nixpkgs/pull/151584). Can you take a look? I also added myself as a maintainer, based on the `We encourage people who care about a package to assign themselves as a maintainer.`
+Successfully created backport PR #151585 for `release-21.11`.
