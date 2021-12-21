@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dunst: 1.7.2 -> 1.7.3
-Date: Tue, 21 Dec 2021 12:40:07 +0000
-Message-ID: <151555.merged.1640090407@nixpkgs.nixlore.dev>
-In-Reply-To: <151555@nixpkgs.nixlore.dev>
-References: <151555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.exo: 4.16.2 -> 4.16.3
+Date: Tue, 21 Dec 2021 12:41:59 +0000
+Message-ID: <151549.r837390261@nixpkgs.nixlore.dev>
+In-Reply-To: <151549@nixpkgs.nixlore.dev>
+References: <151549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151555
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151549#pullrequestreview-837390261
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55fca6b02fda97fdd16a0a67c1069f285f0a3a1e.
+Approved.
+
+LGTM. Tested on VM.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
