@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg: 2.1.0 -> 2.1.2
-Date: Tue, 21 Dec 2021 08:00:31 +0000
-Message-ID: <149970.c998553842@nixpkgs.nixlore.dev>
-In-Reply-To: <149970@nixpkgs.nixlore.dev>
-References: <149970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] haskellPackages: update stackage and hackage
+Date: Tue, 21 Dec 2021 14:06:55 +0000
+Message-ID: <149926.merged.1640095615@nixpkgs.nixlore.dev>
+In-Reply-To: <149926@nixpkgs.nixlore.dev>
+References: <149926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149970#issuecomment-998553842
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149926
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #151521 for `staging-21.11`.
+Merged into master as 1de43adf3106bbcee232a578e67ec2b0bb525a2f.
