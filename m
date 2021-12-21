@@ -1,16 +1,16 @@
-From: "jbpratt" <jbpratt@users.noreply.github.com>
+From: "jbpratt" <jbpratt78@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualisation: implement kubevirt config
-Date: Tue, 21 Dec 2021 00:17:27 +0000
-Message-ID: <151482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualisation: implement kubevirt config
+Date: Tue, 21 Dec 2021 00:17:28 +0000
+Message-ID: <151482.patch.e96e5ddd1fd3@nixpkgs.nixlore.dev>
+In-Reply-To: <151482@nixpkgs.nixlore.dev>
+References: <151482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151482/commits/e96e5ddd1fd3fa7836ffc7fab5708ed78f1fda5d
 X-GitHub-Login: jbpratt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 KubeVirt[1] allows for VMs to be run and managed as pods inside of
 Kubernetes clusters. Information about the guests can be exposed through
@@ -31,29 +31,44 @@ provision a VirtualMachine.
 [5]: https://kubevirt.io/user-guide/operations/containerized_data_importer/#containerized-data-importer
 
 Signed-off-by: jbpratt <jbpratt78@gmail.com>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151482
-base-commit: 8572c5f792b6f823be5b8c05b96b598337cd8248
+ nixos/modules/virtualisation/kubevirt.nix | 30 +++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 nixos/modules/virtualisation/kubevirt.nix
+
+diff --git a/nixos/modules/virtualisation/kubevirt.nix b/nixos/modules/virtualisation/kubevirt.nix
+new file mode 100644
+index 000000000000..408822b6af0b
+--- /dev/null
++++ b/nixos/modules/virtualisation/kubevirt.nix
+@@ -0,0 +1,30 @@
++{ config, lib, pkgs, ... }:
++
++{
++  imports = [
++    ../profiles/qemu-guest.nix
++  ];
++
++  config = {
++    fileSystems."/" = {
++      device = "/dev/disk/by-label/nixos";
++      fsType = "ext4";
++      autoResize = true;
++    };
++
++    boot.growPartition = true;
++    boot.kernelParams = [ "console=ttyS0" ];
++    boot.loader.grub.device = "/dev/vda";
++    boot.loader.timeout = 0;
++
++    services.qemuGuest.enable = true;
++    services.openssh.enable = true;
++    services.cloud-init.enable = true;
++    systemd.services."serial-getty@ttyS0".enable = true;
++
++    system.build.kubevirtImage = import ../../lib/make-disk-image.nix {
++      inherit lib config pkgs;
++      format = "qcow2";
++    };
++  };
++}
