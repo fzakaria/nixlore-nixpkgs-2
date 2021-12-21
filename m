@@ -1,40 +1,71 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pmbootstrap: 1.39.2 > 1.40.0
-Date: Tue, 21 Dec 2021 11:21:28 +0000
-Message-ID: <151547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pmbootstrap: 1.39.2 > 1.40.0
+Date: Tue, 21 Dec 2021 11:21:29 +0000
+Message-ID: <151547.patch.043543d59459@nixpkgs.nixlore.dev>
+In-Reply-To: <151547@nixpkgs.nixlore.dev>
+References: <151547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151547/commits/043543d5945967ad29aac3140db0c1c770924b59
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Trying to update pmbootstrap to version 1.40.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151547
-base-commit: e93876e3b406a016d89a2a79c5f5627ac44120cb
+ pkgs/tools/misc/pmbootstrap/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
+index f3cacf32cf1e..32595e17c06f 100644
+--- a/pkgs/tools/misc/pmbootstrap/default.nix
++++ b/pkgs/tools/misc/pmbootstrap/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, lib, git, openssl, makeWrapper, buildPythonApplication, pytestCheckHook, ps
+-, fetchPypi, fetchFromGitLab }:
++, fetchPypi, fetchFromGitLab, sudo }:
+ 
+ buildPythonApplication rec {
+   pname = "pmbootstrap";
+-  version = "1.39.0";
++  version = "1.40.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "13krdb0xmwgldfn8izm1x3j6i6s4n9j8n8n0p4g5kd74ygkvfczz";
++    sha256 = "sha256-b/9NEURp42d/j/Fk8NUS0ZAG99q56eg0pEU/xkFnvrM=";
+   };
+ 
+   repo = fetchFromGitLab {
+@@ -15,12 +15,12 @@ buildPythonApplication rec {
+     owner = "postmarketOS";
+     repo = pname;
+     rev = version;
+-    sha256 = "0mrhgi5y3jwd922cmm2niy9ia0g8p6bsqjjxg523yandshpa3683";
++    sha256 = "sha256-2yyHAHoIlwHX2+LbwwK7AGrBDZlfkhtCcKAKHdJMBdQ=";
+   };
+ 
+   pmb_test = "${repo}/test";
+ 
+-  checkInputs = [ pytestCheckHook git openssl ps ];
++  checkInputs = [ pytestCheckHook git openssl ps sudo ];
+ 
+   # Add test dependency in PATH
+   preCheck = "export PYTHONPATH=$PYTHONPATH:${pmb_test}";
+@@ -81,6 +81,7 @@ buildPythonApplication rec {
+     "test_run_abuild"
+     "test_run_core"
+     "test_shell_escape"
++    "test_skip_already_built"
+     "test_switch_to_channel_branch"
+     "test_version"
+   ];
+@@ -91,7 +92,7 @@ buildPythonApplication rec {
+     description = "Sophisticated chroot/build/flash tool to develop and install postmarketOS";
+     homepage = "https://gitlab.com/postmarketOS/pmbootstrap";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ payas ];
++    maintainers = with maintainers; [ onny ];
+     # https://github.com/NixOS/nixpkgs/pull/146576#issuecomment-974267651
+     broken = stdenv.isDarwin && stdenv.isAarch64;
+   };
