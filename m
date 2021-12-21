@@ -1,28 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild offline
-Date: Tue, 21 Dec 2021 11:29:29 +0000
-Message-ID: <151548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_16-bin: 1.6.4 -> 1.6.5
+Date: Tue, 21 Dec 2021 11:30:22 +0000
+Message-ID: <151527.merged.1640086222@nixpkgs.nixlore.dev>
+In-Reply-To: <151527@nixpkgs.nixlore.dev>
+References: <151527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151548
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151527
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Is your feature request related to a problem? Please describe.**
-There are a lot of issues around building nix derivations in offline mode, when no dependencies need to be fetched: https://github.com/NixOS/nix/issues/1985 https://github.com/NixOS/nix/issues/2715 https://github.com/NixOS/nix/issues/1195.
-
-As far as I can tell, all the fixes are only concerned with `nix-build` and `nix build`. None of them seem to mention `nixos-rebuild`, so I'm opening this issue.
-
-**Describe the solution you'd like**
-If the internet connection fails, but none is actually needed, then the build should not fail.
-
-**Describe alternatives you've considered**
-A `nixos-rebuild --offline` flag
-
-**Additional context**
-Workaround: `nixos-rebuild switch --option substitute false` [source](https://discourse.nixos.org/t/rebuild-nixos-offline/3679/4?u=piegames)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/151548
+Merged into master as e2df7c7c90f90768befed0306d5386533525f684.
