@@ -1,48 +1,39 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nheko: 0.9.0 -> 0.9.1 and dependencies
-Date: Tue, 21 Dec 2021 10:43:41 +0000
-Message-ID: <151535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] coeurl: 0.1.0 -> 0.1.1
+Date: Tue, 21 Dec 2021 10:43:42 +0000
+Message-ID: <151535.patch.ecded07b3073@nixpkgs.nixlore.dev>
+In-Reply-To: <151535@nixpkgs.nixlore.dev>
+References: <151535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151535/commits/ecded07b3073c5c33040c5c3afc7136e54ffbee4
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- coeurl
-- mtxclient
-- nheko
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151535
-base-commit: 459f9fe2bea3546a95002dcfe2aa55b1e4d6bef9
+ pkgs/development/libraries/coeurl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/coeurl/default.nix b/pkgs/development/libraries/coeurl/default.nix
+index df87210bb791..44e534757ce9 100644
+--- a/pkgs/development/libraries/coeurl/default.nix
++++ b/pkgs/development/libraries/coeurl/default.nix
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "coeurl";
+-  version = "0.1.0";
++  version = "0.1.1";
+ 
+   src = fetchFromGitLab {
+     domain = "nheko.im";
+     owner = "nheko-reborn";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "10a5klr44m2xy6law8s3s5rynk1q268fa4pkhilbn52yyv0fwajq";
++    sha256 = "sha256-F4kHE9r2pR8hI+CrZQ9ElPjtp0McgwfSxoD5p56KDGs=";
+   };
+ 
+   nativeBuildInputs = [ ninja pkg-config meson ];
