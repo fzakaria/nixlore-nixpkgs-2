@@ -1,39 +1,52 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "Timothy" <git@timothyklim.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazel_4: 4.2.1 -> 4.2.2
-Date: Tue, 21 Dec 2021 03:21:47 +0000
-Message-ID: <151503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazel_4: 4.2.1 -> 4.2.2
+Date: Tue, 21 Dec 2021 03:21:48 +0000
+Message-ID: <151503.patch.13c152bb1cbc@nixpkgs.nixlore.dev>
+In-Reply-To: <151503@nixpkgs.nixlore.dev>
+References: <151503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151503/commits/13c152bb1cbc0a2594826e20440c5b5e69bc1620
 X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151503
-base-commit: c478eaf416411a7dedf773185b6d5bfc966a80ae
+ .../tools/build-managers/bazel/bazel_4/default.nix   | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
+index 3dd40ad1f8a4..d0e2aa513603 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
+@@ -27,12 +27,12 @@
+ }:
+ 
+ let
+-  version = "4.2.1";
++  version = "4.2.2";
+   sourceRoot = ".";
+ 
+   src = fetchurl {
+     url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
+-    sha256 = "Eup6oR4r2xLeHc65k5oi6W9aSAQ3yxfBIzedjg/fXoI=";
++    sha256 = "mYHQ1To1bE6HlihHdQqXyegFTkYIVHSABsgPDX4rLTM=";
+   };
+ 
+   # Update with `eval $(nix-build -A bazel.updater)`,
+@@ -214,14 +214,6 @@ stdenv.mkDerivation rec {
+       src = ../bazel_rc.patch;
+       bazelSystemBazelRCPath = bazelRC;
+     })
+-
+-    # On macOS Monterey, protoc segfaults.
+-    # Issue: https://github.com/bazelbuild/bazel/issues/14216
+-    # Fix: https://github.com/bazelbuild/bazel/pull/14275
+-    (fetchpatch {
+-      url = "https://github.com/bazelbuild/bazel/commit/ae0a6c98d4f94abedbedb2d51c27de5febd7df67.patch";
+-      sha256 = "sha256-YcdxqjTMGI86k1wgFqxJqghv0kknAjlFQFpt4VccCTE=";
+-    })
+   ] ++ lib.optional enableNixHacks ../nix-hacks.patch;
+ 
+ 
