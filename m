@@ -1,24 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgadmin: can't install, depends on outdated openssl version
-Date: Tue, 21 Dec 2021 14:57:47 +0000
-Message-ID: <150842.c998846375@nixpkgs.nixlore.dev>
-In-Reply-To: <150842@nixpkgs.nixlore.dev>
-References: <150842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amdgpu-pro: 17.40 -> 21.30
+Date: Tue, 21 Dec 2021 15:19:37 +0000
+Message-ID: <151019.c998864198@nixpkgs.nixlore.dev>
+In-Reply-To: <151019@nixpkgs.nixlore.dev>
+References: <151019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150842#issuecomment-998846375
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151019#issuecomment-998864198
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar , @wmertens  do you have any ideas why pgadmin build is using `openssl-1.0.2u` when default openssl version specified in `https://raw.githubusercontent.com/NixOS/nixpkgs/nixos-21.11/pkgs/top-level/all-packages.nix` is version `openssl_1_1` ?
+This should be ready for review.  OpenGL and vulkan work in 32 and 64-bit.  There's a bunch of other stuff in the upstream package, but I'm not sure how useful any of it is, so I'd like to gather some feedback / test cases.  In any case this should be better than what was in there.
 
-```
-  openssl = openssl_1_1;
-
-  inherit (callPackages ../development/libraries/openssl { })
-    openssl_1_0_2
-    openssl_1_1
-    openssl_3_0;
-```
+@vcunat maybe?
