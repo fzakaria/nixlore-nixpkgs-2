@@ -1,22 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix incorrect mktemp usage in `nix-prefetch-git` which breaks fetching LFS repositories
-Date: Tue, 21 Dec 2021 09:41:05 +0000
-Message-ID: <150724.c998623775@nixpkgs.nixlore.dev>
-In-Reply-To: <150724@nixpkgs.nixlore.dev>
-References: <150724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquidtux: init at 2021-12-16
+Date: Tue, 21 Dec 2021 11:05:28 +0000
+Message-ID: <150997.c998686413@nixpkgs.nixlore.dev>
+In-Reply-To: <150997@nixpkgs.nixlore.dev>
+References: <150997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150724#issuecomment-998623775
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150997#issuecomment-998686413
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was sure I had tested it (https://github.com/NixOS/nixpkgs/pull/134122#pullrequestreview-735511568) :cry: . But now I see the error:
+Perhaps restrict the evaluation just to kernel versions where it should work?  https://hydra.nixos.org/eval/1732493?filter=liquidtux#tabs-new
 
-```
-$ mktemp -d -p nix-prefetch-git-tmp-home-XXXXXXXXXX
-mktemp: failed to create directory via template ‘nix-prefetch-git-tmp-home-XXXXXXXXXX/tmp.XXXXXXXXXX’: No such file or directory
-```
-
-Note that this creates the directory in $PWD, not in $TMPDIR (unlike the other mktemp calls in that script). So a follow-up or amend could be to use the same `mktemp` style as the rest of the file to not pollute $PWD (although the directory should be cleaned up after).
+I'm not sure which way is best; I'd probably go for `meta.broken`, off the top of my head.
