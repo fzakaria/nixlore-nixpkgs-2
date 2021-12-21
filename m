@@ -1,10 +1,12 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] influxdb2 service: don't use dynamic user
-Date: Tue, 21 Dec 2021 18:39:06 +0000
-Message-ID: <151613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] influxdb2 service: don't use dynamic user
+Date: Tue, 21 Dec 2021 18:39:07 +0000
+Message-ID: <151613.patch.ad0d4ccd067f@nixpkgs.nixlore.dev>
+In-Reply-To: <151613@nixpkgs.nixlore.dev>
+References: <151613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151613/commits/ad0d4ccd067fef38d26eea0a65447967fb0590a9
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,33 +18,71 @@ It breaks something inside of influxdb2, which results in flurry of errors like 
 
 I believe this is somehow caused by a mount namespace that systemd creates for
 the service, but I didn't investigate this deeper.
-
-###### Motivation for this change
-
-Flurry of errors in production database.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151613
-base-commit: 203bc068e00ced8718f62b68b18c7c665aba745b
+ nixos/modules/services/databases/influxdb2.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/databases/influxdb2.nix b/nixos/modules/services/databases/influxdb2.nix
+index a7aa5245d760..340c515bbb43 100644
+--- a/nixos/modules/services/databases/influxdb2.nix
++++ b/nixos/modules/services/databases/influxdb2.nix
+@@ -1,5 +1,7 @@
+ { config, lib, pkgs, ... }:
++
+ with lib;
++
+ let
+   format = pkgs.formats.json { };
+   cfg = config.services.influxdb2;
+@@ -9,12 +11,14 @@ in
+   options = {
+     services.influxdb2 = {
+       enable = mkEnableOption "the influxdb2 server";
++
+       package = mkOption {
+         default = pkgs.influxdb2-server;
+         defaultText = literalExpression "pkgs.influxdb2";
+         description = "influxdb2 derivation to use.";
+         type = types.package;
+       };
++
+       settings = mkOption {
+         default = { };
+         description = ''configuration options for influxdb2, see <link xlink:href="https://docs.influxdata.com/influxdb/v2.0/reference/config-options"/> for details.'';
+@@ -28,18 +32,20 @@ in
+       assertion = !(builtins.hasAttr "bolt-path" cfg.settings) && !(builtins.hasAttr "engine-path" cfg.settings);
+       message = "services.influxdb2.config: bolt-path and engine-path should not be set as they are managed by systemd";
+     }];
++
+     systemd.services.influxdb2 = {
+       description = "InfluxDB is an open-source, distributed, time series database";
+       documentation = [ "https://docs.influxdata.com/influxdb/" ];
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" ];
+       environment = {
+-        INFLUXD_CONFIG_PATH = "${configFile}";
++        INFLUXD_CONFIG_PATH = configFile;
+       };
+       serviceConfig = {
+         ExecStart = "${cfg.package}/bin/influxd --bolt-path \${STATE_DIRECTORY}/influxd.bolt --engine-path \${STATE_DIRECTORY}/engine";
+         StateDirectory = "influxdb2";
+-        DynamicUser = true;
++        User = "influxdb2";
++        Group = "influxdb2";
+         CapabilityBoundingSet = "";
+         SystemCallFilter = "@system-service";
+         LimitNOFILE = 65536;
+@@ -47,6 +53,13 @@ in
+         Restart = "on-failure";
+       };
+     };
++
++    users.extraUsers.influxdb2 = {
++      isSystemUser = true;
++      group = "influxdb2";
++    };
++
++    users.extraGroups.influxdb2 = {};
+   };
+ 
+   meta.maintainers = with lib.maintainers; [ nickcao ];
