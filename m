@@ -1,44 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elvish: 0.16.3 -> 0.17.0
-Date: Tue, 21 Dec 2021 10:01:00 +0000
-Message-ID: <151529.patch.bb64576d3678@nixpkgs.nixlore.dev>
-In-Reply-To: <151529@nixpkgs.nixlore.dev>
-References: <151529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: use libvpx instead of libvpx_1_8
+Date: Tue, 21 Dec 2021 10:01:04 +0000
+Message-ID: <151517.c998638219@nixpkgs.nixlore.dev>
+In-Reply-To: <151517@nixpkgs.nixlore.dev>
+References: <151517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151529/commits/bb64576d3678416df7e75a9f6109a2ece747c66e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151517#issuecomment-998638219
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/elvish/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
-index 961f765dd872..4a95f1627f43 100644
---- a/pkgs/shells/elvish/default.nix
-+++ b/pkgs/shells/elvish/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "elvish";
--  version = "0.16.3";
-+  version = "0.17.0";
- 
-   excludedPackages = [ "website" ];
- 
-@@ -12,10 +12,10 @@ buildGoModule rec {
-     owner = "elves";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1na2fswqp4rbgvlagz9nj3cmlxavlhi2gj6k6jpjq05mcbkxr3bd";
-+    sha256 = "sha256-F6yjfsEEBrD6kXUgbMrz+1mxrz0z+sdfeoyztpy7rEk=";
-   };
- 
--  vendorSha256 = "06rx09vs08d9arim53al73z22hb40xj2101kbvafz6wbyp6pqws1";
-+  vendorSha256 = "sha256-810YVxO1rjeDV1XWvE4RmJjGOMdTlicnv7YbvKtoDbM=";
- 
-   doCheck = false;
- 
+Any hint on testing the functionalities of libvpx, I'm not aware when would it be invoked, playing vp9 encoded videos maybe?
+Demo videos: https://base-n.de/webm/VP9%20Sample.html
