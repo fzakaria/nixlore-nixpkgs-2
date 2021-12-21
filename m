@@ -1,15 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.resolvelib: 0.7.1 -> 0.5.5
-Date: Thu, 09 Dec 2021 06:10:50 +0000
-Message-ID: <133064.c989546136@nixpkgs.nixlore.dev>
-In-Reply-To: <133064@nixpkgs.nixlore.dev>
-References: <133064@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager-wait-online is not waiting for a connection to be ready
+Date: Tue, 21 Dec 2021 20:19:29 +0000
+Message-ID: <133063.c999068147@nixpkgs.nixlore.dev>
+In-Reply-To: <133063@nixpkgs.nixlore.dev>
+References: <133063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133064#issuecomment-989546136
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133063#issuecomment-999068147
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm of the opinion if someone takes a dependency on a package, then it's also your responsibility to deal with that package getting updates... ansible should really support the latest
+Yes, but that `nm-online -s -q` is not in nixpkgs, it is in the example script from Network Manager's.
+Does  all the other Linux distros use `-s` too ?
