@@ -1,17 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 0.17.0 -> 0.18.0
-Date: Tue, 21 Dec 2021 15:15:46 +0000
-Message-ID: <151510.c998861130@nixpkgs.nixlore.dev>
-In-Reply-To: <151510@nixpkgs.nixlore.dev>
-References: <151510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtdialog: refactor
+Date: Tue, 21 Dec 2021 15:18:17 +0000
+Message-ID: <151554.merged.1640099897@nixpkgs.nixlore.dev>
+In-Reply-To: <151554@nixpkgs.nixlore.dev>
+References: <151554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151510#issuecomment-998861130
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151554
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This brings the gleam build tool, interesting!
-https://gleam.run/news/gleam-v0.18-released/
-it also looks like it's missing 2 more releases https://github.com/gleam-lang/gleam/releases
+Merged into master as 40b327759e58709c17e8bd1748b50067994688f9.
