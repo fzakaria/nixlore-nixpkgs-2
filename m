@@ -1,38 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drperceptron" <drperceptron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frugal: 3.14.10 -> 3.14.11
-Date: Tue, 21 Dec 2021 06:39:25 +0000
-Message-ID: <151511.patch.0dc98cce4185@nixpkgs.nixlore.dev>
-In-Reply-To: <151511@nixpkgs.nixlore.dev>
-References: <151511@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild for nixos-21.11: `boot.kernel.sysctl.net.core.rmem_max` is defined multiple times
+Date: Tue, 21 Dec 2021 06:49:52 +0000
+Message-ID: <151512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151511/commits/0dc98cce4185e80783ff7bdb167420ddb6bd3b07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151512
+X-GitHub-Login: drperceptron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/frugal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Cannot build `nixos-21.11` if both `services.ipfs.enable` and `services.transmission.enable`.
 
-diff --git a/pkgs/development/tools/frugal/default.nix b/pkgs/development/tools/frugal/default.nix
-index 8ad529b42d56..0fc0abca7b0c 100644
---- a/pkgs/development/tools/frugal/default.nix
-+++ b/pkgs/development/tools/frugal/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "frugal";
--  version = "3.14.10";
-+  version = "3.14.11";
- 
-   src = fetchFromGitHub {
-     owner = "Workiva";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-K/Nptw0AEP7awS/xXCg6T2Ff3WQc7fKTUB/uEg1WOA4=";
-+    sha256 = "sha256-XUG9Md6T0/+yn3KGqJO09FFlpuli2wJqOf/SEIVKXac=";
-   };
- 
-   subPackages = [ "." ];
+### Steps To Reproduce
+1. `configuration.nix`:
+```
+{ config, pkgs, lib, ... }:
+
+{
+  boot.loader.grub.device = "nodev";
+  fileSystems."/".device = "/dev/null";
+  services.ipfs.enable = true;
+  services.transmission.enable = true;
+}
+```
+2. Add `nixos-21.11` channel:
+```
+nix-channel --add https://nixos.org/channels/nixos-21.11 nixos
+nix-channel --update
+```
+3. Build: `NIXOS_CONFIG=$(pwd)/configuration.nix nixos-rebuild dry-build`. Fails with error:
+```
+error: The unique option `boot.kernel.sysctl.net.core.rmem_max' is defined multiple times. Definition values:
+- In `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/torrent/transmission.nix': "4194304"
+- In `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/network-filesystems/ipfs.nix': 2500000
+(use '--show-trace' to show detailed location information)
+```
+
+### Expected behavior
+NixOS builds without error.
+
+### Notify maintainers
+@ju1m (transmission), ipfs has no maintainers listed
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.84, NixOS, 21.05.4547.2949ed36539 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(asdf): `""`
+ - channels(root): `"nixos-21.11.334625.86453059bf8"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: ipfs transmission
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/151512
