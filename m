@@ -1,49 +1,15 @@
-From: "Steamwalker" <steamwalker@xs4all.nl>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: 11.0.2 -> 11.0.3
-Date: Tue, 21 Dec 2021 19:56:18 +0000
-Message-ID: <151629.patch.b6f48f8fe3a6@nixpkgs.nixlore.dev>
-In-Reply-To: <151629@nixpkgs.nixlore.dev>
-References: <151629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirtk: pin boost
+Date: Tue, 21 Dec 2021 19:56:49 +0000
+Message-ID: <151596.merged.1640116609@nixpkgs.nixlore.dev>
+In-Reply-To: <151596@nixpkgs.nixlore.dev>
+References: <151596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151629/commits/b6f48f8fe3a60f9618bd127f061ac58bafe09cdd
-X-GitHub-Login: steamwalker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151596
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 5019fe5722f9..c844c02ef8e4 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -87,7 +87,7 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "11.0.2";
-+  version = "11.0.3";
- 
-   lang = "en-US";
- 
-@@ -97,7 +97,7 @@ let
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "1bqlb8dlh92dpl9gmfh3yclq5ii09vv333yisa0i5gpwwzajnh5s";
-+      sha256 = "1a2nxxmjg1gk8p0bxxjqx2g9bwv4ivz8hndabg31nglzv83r7p35";
-     };
- 
-     i686-linux = fetchurl {
-@@ -105,7 +105,7 @@ let
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "1blp4z9rmnnsvl3bk0ajdccvpzfshnpyijjfiqb9ma02qw2z0gff";
-+      sha256 = "0fjq6bj2b6rd66ky9i4p7asda0ghdcm6q0fnr92yan5x77pji73m";
-     };
-   };
- in
+Merged into staging-next as a4f010b0b2c8e6aa9fab3a10b574172c31b72220.
