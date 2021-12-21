@@ -1,44 +1,141 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opentoonz: 1.4.0 -> 1.5.0
-Date: Tue, 21 Dec 2021 02:44:23 +0000
-Message-ID: <151500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opentoonz: 1.4.0 -> 1.5.0
+Date: Tue, 21 Dec 2021 02:44:24 +0000
+Message-ID: <151500.patch.a20e31bf09da@nixpkgs.nixlore.dev>
+In-Reply-To: <151500@nixpkgs.nixlore.dev>
+References: <151500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151500/commits/a20e31bf09daf629f36c6b773044663d04d6c536
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix opentoonz build.
-
-Fixes #132964.
-
-Addresses #151469 for opentoonz (I verified that opentoonz works in `staging-next` after this version bump).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(The qtbase diamond-dependency problem was resolved in 4bac8a7a0098)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151500
-base-commit: 8c1644ca38dcf0513e267a6734dcc6e4c88dbccc
+ .../graphics/opentoonz/default.nix            |  6 ++--
+ .../graphics/opentoonz/libtiff.nix            | 36 ++++++++++++++-----
+ .../graphics/opentoonz/source.nix             |  6 ++--
+ pkgs/top-level/all-packages.nix               |  9 +++--
+ 4 files changed, 40 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/applications/graphics/opentoonz/default.nix b/pkgs/applications/graphics/opentoonz/default.nix
+index 14a130d7f412..7fd9606f3abc 100644
+--- a/pkgs/applications/graphics/opentoonz/default.nix
++++ b/pkgs/applications/graphics/opentoonz/default.nix
+@@ -1,6 +1,6 @@
+ { boost, cmake, fetchFromGitHub, freeglut, freetype, glew, libjpeg, libmypaint
+-, libpng, libtiff, libusb1, lz4, xz, lzo, openblas, pkg-config, qtbase
+-, qtmultimedia, qtscript, lib, stdenv, superlu, wrapQtAppsHook, }:
++, libpng, libtiff, libusb1, lz4, xz, lzo, openblas, opencv, pkg-config, qtbase
++, qtmultimedia, qtscript, qtserialport, lib, stdenv, superlu, wrapQtAppsHook, }:
+ let source = import ./source.nix { inherit fetchFromGitHub; };
+ in stdenv.mkDerivation rec {
+   inherit (source) src;
+@@ -24,9 +24,11 @@ in stdenv.mkDerivation rec {
+     xz
+     lzo
+     openblas
++    opencv
+     qtbase
+     qtmultimedia
+     qtscript
++    qtserialport
+     superlu
+   ];
+ 
+diff --git a/pkgs/applications/graphics/opentoonz/libtiff.nix b/pkgs/applications/graphics/opentoonz/libtiff.nix
+index 6663c47553e3..4ab6a44a39b3 100644
+--- a/pkgs/applications/graphics/opentoonz/libtiff.nix
++++ b/pkgs/applications/graphics/opentoonz/libtiff.nix
+@@ -2,20 +2,38 @@
+ # opentoonz requires its own modified version of libtiff.  We still build it as
+ # a separate package
+ #  1. For visibility for tools like vulnix, and
+-#  2. To avoid a diamond-dependency problem with qt linking the normal libtiff
+-#     and opentoonz linking qt and this modified libtiff, we build a qt against
+-#     this modified libtiff as well.
++#  2. To avoid a diamond-dependency problem with opencv linking the normal libtiff
++#     and opentoonz linking opencv and this modified libtiff, we build an opencv
++#     against this modified libtiff as well.
++#
++# We use a separate mkDerivation rather than a minimal libtiff.overrideAttrs
++# because the main libtiff builds with cmake and this version of libtiff was
++# forked before libtiff gained CMake build capability (added in libtiff-4.0.5).
++
++{ lib, fetchFromGitHub, stdenv, pkg-config, zlib, libjpeg, xz, libtiff, }:
+ 
+-{ fetchFromGitHub, libtiff }:
+ let source = import ./source.nix { inherit fetchFromGitHub; };
+-in libtiff.overrideAttrs (old: {
+-  inherit (source) src;
++
++in stdenv.mkDerivation {
++  pname = "libtiff";
+   version = source.versions.libtiff + "-opentoonz";
+-  postUnpack = (old.postUnpack or "") + ''
++
++  inherit (source) src;
++  outputs = [ "bin" "dev" "out" "man" "doc" ];
++
++  nativeBuildInputs = [ pkg-config ];
++  propagatedBuildInputs = [ zlib libjpeg xz ];
++
++  postUnpack = ''
+     sourceRoot="$sourceRoot/thirdparty/tiff-${source.versions.libtiff}"
+   '';
++
+   # opentoonz uses internal libtiff headers
+-  postInstall = (old.postInstall or "") + ''
++  postInstall = ''
+     cp libtiff/{tif_config,tif_dir,tiffiop}.h $dev/include
+   '';
+-})
++
++  meta = libtiff.meta // {
++    maintainers = with lib.maintainers; [ chkno ];
++  };
++}
+diff --git a/pkgs/applications/graphics/opentoonz/source.nix b/pkgs/applications/graphics/opentoonz/source.nix
+index 7378d2f5f965..27a4b8c0b0d2 100644
+--- a/pkgs/applications/graphics/opentoonz/source.nix
++++ b/pkgs/applications/graphics/opentoonz/source.nix
+@@ -3,14 +3,14 @@
+ 
+ { fetchFromGitHub, }: rec {
+   versions = {
+-    opentoonz = "1.4.0";
+-    libtiff = "4.0.3";
++    opentoonz = "1.5.0";
++    libtiff = "4.0.3";  # The version in thirdparty/tiff-*
+   };
+ 
+   src = fetchFromGitHub {
+     owner = "opentoonz";
+     repo = "opentoonz";
+     rev = "v${versions.opentoonz}";
+-    sha256 = "0vgclx2yydsm5i2smff3fj8m750nhf35wfhva37kywgws01s189b";
++    sha256 = "1rw30ksw3zjph1cwxkfvqj0330v8wd4333gn0fdf3cln1w0549lk";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 228dd0da0bf0..4d56fb58ab60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27591,9 +27591,12 @@ with pkgs;
+ 
+   opentimestamps-client = python3Packages.callPackage ../tools/misc/opentimestamps-client {};
+ 
+-  opentoonz = (qt514.overrideScope' (_: _: {
+-    libtiff = callPackage ../applications/graphics/opentoonz/libtiff.nix { };
+-  })).callPackage ../applications/graphics/opentoonz { };
++  opentoonz = let
++    opentoonz-libtiff = callPackage ../applications/graphics/opentoonz/libtiff.nix { };
++  in qt5.callPackage ../applications/graphics/opentoonz {
++    libtiff = opentoonz-libtiff;
++    opencv = opencv.override { libtiff = opentoonz-libtiff; };
++  };
+ 
+   opentabletdriver = callPackage ../tools/X11/opentabletdriver { };
+ 
