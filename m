@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] php: Init at 8.1.1
-Date: Tue, 21 Dec 2021 11:26:37 +0000
-Message-ID: <147411.rc773056320@nixpkgs.nixlore.dev>
+Date: Tue, 21 Dec 2021 11:32:15 +0000
+Message-ID: <147411.rc773059714@nixpkgs.nixlore.dev>
 In-Reply-To: <147411.rc772431555@nixpkgs.nixlore.dev>
 References: <147411@nixpkgs.nixlore.dev> <147411.rc772431555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147411#discussion_r773056320
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147411#discussion_r773059714
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +@@ -1,5 +1,4 @@
 > +-$(top_srcdir)/ext/tokenizer/tokenizer_data.c: $(top_srcdir)/Zend/zend_language_parser.y
 
-Looks okay now. Did not test.
+Works well for me locally at least :)
