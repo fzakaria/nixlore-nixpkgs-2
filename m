@@ -1,15 +1,44 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/48] Merge pull request #149777 from NixOS/backport-149244-to-staging-21.11
-Date: Tue, 21 Dec 2021 15:35:33 +0000
-Message-ID: <151587.patch.f7def68d2846@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/48] fontconfig: add upstream patch to fix font style detection
+Date: Tue, 21 Dec 2021 15:35:34 +0000
+Message-ID: <151587.patch.065fec456ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <151587@nixpkgs.nixlore.dev>
 References: <151587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151587/commits/f7def68d2846e2de4ce9de10ba381fa27df01bba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151587/commits/065fec456ff09d0ee34b1ea8564fe052e791602e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f7def68d2846e2de4ce9de10ba381fa27df01bba is a merge and has no patch of its own.]
+(cherry picked from commit 9e0a35863aedbb889f1d16deb038c196f1929551)
+---
+ pkgs/development/libraries/fontconfig/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
+index 22875e51842a..64e6f9a24767 100644
+--- a/pkgs/development/libraries/fontconfig/default.nix
++++ b/pkgs/development/libraries/fontconfig/default.nix
+@@ -1,4 +1,5 @@
+ { lib, stdenv
++, fetchpatch
+ , substituteAll
+ , fetchurl
+ , pkg-config
+@@ -21,6 +22,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0g004r0bkkqz00mpm3svnnxn7d83158q0yb9ggxryizxfg5m5w55";
+   };
+ 
++  patches = [
++    # Fix font style detection
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/92fbf14b0d7c4737ffe1e8326b7ab8ffae5548c3.patch";
++      sha256 = "1wmyax2151hg3m11q61mv25k45zk2w3xapb4p1r6wzk91zjlsgyr";
++    })
++  ];
++
+   outputs = [ "bin" "dev" "lib" "out" ]; # $out contains all the config
+ 
+   nativeBuildInputs = [
