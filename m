@@ -1,22 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: patch for uname to show the correct arch on arm macos
-Date: Tue, 21 Dec 2021 14:56:12 +0000
-Message-ID: <151484.rc773204065@nixpkgs.nixlore.dev>
-In-Reply-To: <151484.patch.f3b75348cf33@nixpkgs.nixlore.dev>
-References: <151484@nixpkgs.nixlore.dev> <151484.patch.f3b75348cf33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meta.updateWalker: remove because it is not used
+Date: Tue, 21 Dec 2021 14:56:34 +0000
+Message-ID: <151363.c998845480@nixpkgs.nixlore.dev>
+In-Reply-To: <151363@nixpkgs.nixlore.dev>
+References: <151363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151484#discussion_r773204065
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151363#issuecomment-998845480
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -33,6 +33,8 @@ stdenv.mkDerivation (rec {
->      ./fix-chmod-exit-code.patch
->      # Workaround for https://debbugs.gnu.org/cgi/bugreport.cgi?bug=51433
->      ./disable-seek-hole.patch
-> +    # Workaround for https://debbugs.gnu.org/cgi/bugreport.cgi?bug=52330
-
-I would just add a comment here to drop once version xxx gets released (just not to forget).
+sure i can include the removal into a single PR. I thought more of splitting it up into multiple PRs
