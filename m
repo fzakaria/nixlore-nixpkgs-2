@@ -1,17 +1,15 @@
-From: "jbpratt" <jbpratt@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualisation: implement kubevirt config
-Date: Tue, 21 Dec 2021 11:55:09 +0000
-Message-ID: <151482.c998718012@nixpkgs.nixlore.dev>
-In-Reply-To: <151482@nixpkgs.nixlore.dev>
-References: <151482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flat-remix-gtk: 20211130 -> 20211201
+Date: Tue, 21 Dec 2021 12:10:35 +0000
+Message-ID: <151543.merged.1640088635@nixpkgs.nixlore.dev>
+In-Reply-To: <151543@nixpkgs.nixlore.dev>
+References: <151543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151482#issuecomment-998718012
-X-GitHub-Login: jbpratt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151543
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> why don't you merge the 2 files into one in `modules/virtualisiation/kubevirt.nix` ? the nixos-generators PR can then just import that module and would be more minimal
-
-Consolidated it down as suggested. Please let me know if this is what you intended.
+Merged into master as 53f9dc60e23e45ca23beef100f2e55eabc55ff0f.
