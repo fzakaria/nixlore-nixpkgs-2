@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eccodes: 2.23.0 -> 2.24.0
-Date: Tue, 21 Dec 2021 10:13:42 +0000
-Message-ID: <151530.patch.0dd9d47baa7c@nixpkgs.nixlore.dev>
-In-Reply-To: <151530@nixpkgs.nixlore.dev>
-References: <151530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.fonttools: avoid deprecation warnings from fontTools.misc.py23
+Date: Tue, 21 Dec 2021 10:15:55 +0000
+Message-ID: <151415.c998650335@nixpkgs.nixlore.dev>
+In-Reply-To: <151415@nixpkgs.nixlore.dev>
+References: <151415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151530/commits/0dd9d47baa7c1eedff2bbbbe4c143729a1b18bb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151415#issuecomment-998650335
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/eccodes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This is affecting Sage tests on staging-next, see below.
 
-diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
-index a528656fe464..dc0648366a9f 100644
---- a/pkgs/development/libraries/eccodes/default.nix
-+++ b/pkgs/development/libraries/eccodes/default.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eccodes";
--  version = "2.23.0";
-+  version = "2.24.0";
- 
-   src = fetchurl {
-     url = "https://confluence.ecmwf.int/download/attachments/45757960/eccodes-${version}-Source.tar.gz";
--    sha256 = "sha256-y9yFMlN+loLxqT3bA0QEFrZpBqTMJd7Dy9c5QNGUvww=";
-+    sha256 = "sha256-MHrit59KfTF4mCS8od8UEvYMrWj0m/xJu8HUeA8+W5Y=";
-   };
- 
-   postPatch = ''
+How many tests are affected? In principle I think it'd be enough to disable the offending ones for now (maybe with a guard on the fonttools version), since it's just a warning. Would be annoying if the test suite ceases to be meaningful though.
+
+Backporting the patch seems like a good option if that would be the case, but obviously requires more time to properly review.
