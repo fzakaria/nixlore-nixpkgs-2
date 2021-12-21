@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Cogitri" <Cogitri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] concatTextFile: init
-Date: Tue, 21 Dec 2021 08:18:36 +0000
-Message-ID: <147690.c998565227@nixpkgs.nixlore.dev>
-In-Reply-To: <147690@nixpkgs.nixlore.dev>
-References: <147690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
+Date: Tue, 21 Dec 2021 09:47:21 +0000
+Message-ID: <147786.c998628501@nixpkgs.nixlore.dev>
+In-Reply-To: <147786@nixpkgs.nixlore.dev>
+References: <147786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690#issuecomment-998565227
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#issuecomment-998628501
+X-GitHub-Login: Cogitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+>  asusd can't seem to read an efivar, which I have confirmed is there.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/426
+I think it actually _can_ read the file, but it can't write to it since efivars is mounted as ro. I don't think we have an option in NixOS to remount it as r-w, so I'm not sure if we can do something about that.
