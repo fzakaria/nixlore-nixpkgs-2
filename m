@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swagger-codegen3: 3.0.29 -> 3.0.30
-Date: Tue, 21 Dec 2021 01:10:56 +0000
-Message-ID: <151261.merged.1640049056@nixpkgs.nixlore.dev>
-In-Reply-To: <151261@nixpkgs.nixlore.dev>
-References: <151261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] psi-plus: add WebP support
+Date: Tue, 21 Dec 2021 01:11:38 +0000
+Message-ID: <151231.merged.1640049098@nixpkgs.nixlore.dev>
+In-Reply-To: <151231@nixpkgs.nixlore.dev>
+References: <151231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151231
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04b924aa4751eabe49714eb89654a6721cc11b54.
+Merged into release-21.11 as eb2393c0956faa368851c8f651627ef4920c4042.
