@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.epiphany:_41.2_=E2=86=92_41.3?=
-Date: Tue, 21 Dec 2021 08:04:35 +0000
-Message-ID: <151520.r837123107@nixpkgs.nixlore.dev>
-In-Reply-To: <151520@nixpkgs.nixlore.dev>
-References: <151520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hurl: 1.4.0 -> 1.5.0
+Date: Tue, 21 Dec 2021 08:05:04 +0000
+Message-ID: <151504.r837123510@nixpkgs.nixlore.dev>
+In-Reply-To: <151504@nixpkgs.nixlore.dev>
+References: <151504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151520#pullrequestreview-837123107
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151504#pullrequestreview-837123510
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-thanks
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
