@@ -1,39 +1,38 @@
 From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] coeurl: 0.1.0 -> 0.1.1
-Date: Tue, 21 Dec 2021 10:43:42 +0000
-Message-ID: <151535.patch.ecded07b3073@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mtxclient: 0.6.0 -> 0.6.1
+Date: Tue, 21 Dec 2021 10:43:43 +0000
+Message-ID: <151535.patch.9e623420e743@nixpkgs.nixlore.dev>
 In-Reply-To: <151535@nixpkgs.nixlore.dev>
 References: <151535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151535/commits/ecded07b3073c5c33040c5c3afc7136e54ffbee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151535/commits/9e623420e743a37eeae6d2445f30f95446cddabb
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/coeurl/default.nix | 4 ++--
+ pkgs/development/libraries/mtxclient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/coeurl/default.nix b/pkgs/development/libraries/coeurl/default.nix
-index df87210bb791..44e534757ce9 100644
---- a/pkgs/development/libraries/coeurl/default.nix
-+++ b/pkgs/development/libraries/coeurl/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
+index 48f860c672c7..4e5eed1e4391 100644
+--- a/pkgs/development/libraries/mtxclient/default.nix
++++ b/pkgs/development/libraries/mtxclient/default.nix
+@@ -14,13 +14,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "coeurl";
--  version = "0.1.0";
-+  version = "0.1.1";
+   pname = "mtxclient";
+-  version = "0.6.0";
++  version = "0.6.1";
  
-   src = fetchFromGitLab {
-     domain = "nheko.im";
-     owner = "nheko-reborn";
-     repo = pname;
+   src = fetchFromGitHub {
+     owner = "Nheko-Reborn";
+     repo = "mtxclient";
      rev = "v${version}";
--    sha256 = "10a5klr44m2xy6law8s3s5rynk1q268fa4pkhilbn52yyv0fwajq";
-+    sha256 = "sha256-F4kHE9r2pR8hI+CrZQ9ElPjtp0McgwfSxoD5p56KDGs=";
+-    sha256 = "0sxx7vj6a1n2d95c118pjq52707qwf16154fdvz5f4z1pq7c8dsi";
++    sha256 = "sha256-hTB0a5KXcQb0MCEX9YonDJOGlTmRkrOIP9UFlwuJc6g=";
    };
  
-   nativeBuildInputs = [ ninja pkg-config meson ];
+   postPatch = ''
