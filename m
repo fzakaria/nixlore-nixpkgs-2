@@ -1,17 +1,17 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openring: unstable-2021-06-28 -> 1.0.1
-Date: Tue, 21 Dec 2021 07:25:45 +0000
-Message-ID: <151506.r837094634@nixpkgs.nixlore.dev>
-In-Reply-To: <151506@nixpkgs.nixlore.dev>
-References: <151506@nixpkgs.nixlore.dev>
+Subject: Re: separateDebugInfo causes impurity (ca-derivations)
+Date: Tue, 21 Dec 2021 07:26:03 +0000
+Message-ID: <151475.c998536005@nixpkgs.nixlore.dev>
+In-Reply-To: <151475@nixpkgs.nixlore.dev>
+References: <151475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151506#pullrequestreview-837094634
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151475#issuecomment-998536005
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The build ID is for associating debug files with their active binaries. They are deterministically generated from the binaries themselves. So while it may look like a "root cause", i think you've got the causality reversed -- this is a symptom, and not a cause. As long as any variation exists in the binaries, the build ID will differ. Once the binaries are concretely reproducible, the build ID will become reproducible too. 
 
-Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
+https://www.mail-archive.com/reproducible-builds@alioth-lists.debian.net/msg00734.html
