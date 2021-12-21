@@ -1,41 +1,69 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wingpanel-indicator-ayatana: unstable-2021-12-01 -> unstable-2021-12-18
-Date: Tue, 21 Dec 2021 01:55:27 +0000
-Message-ID: <151493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wingpanel-indicator-ayatana: unstable-2021-12-01 -> unstable-2021-12-18
+Date: Tue, 21 Dec 2021 01:55:28 +0000
+Message-ID: <151493.patch.faa933d4c023@nixpkgs.nixlore.dev>
+In-Reply-To: <151493@nixpkgs.nixlore.dev>
+References: <151493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151493/commits/faa933d4c023055faac40d83dd80ee230eaf678e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-No change, just to drop an upstreamed patch.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151493
-base-commit: 34168e58d1b9c269f376f3d0b5ca850851feb2a6
+ .../wingpanel-indicator-ayatana/default.nix      |  9 +++------
+ .../fix-indicator-dir.patch                      | 16 ----------------
+ 2 files changed, 3 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-indicator-dir.patch
+
+diff --git a/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/default.nix b/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/default.nix
+index 6acb1fe36f44..6e3fbf5777bc 100644
+--- a/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/default.nix
++++ b/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/default.nix
+@@ -14,19 +14,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wingpanel-indicator-ayatana";
+-  version = "unstable-2021-12-01";
++  version = "unstable-2021-12-18";
+ 
+   src = fetchFromGitHub {
+     owner = "Lafydev";
+     repo = pname;
+-    rev = "53dc05919cdba772c787620a4bee5821e38c53cd";
+-    sha256 = "sha256-T0OHzqENyeAr0pvXUaRMwF1RpwKVyDAF5P5G9S28COU=";
++    rev = "5749f753ca64ce58232a46b9045949b3f8219827";
++    sha256 = "sha256-kuEVw62IDTyC3hRRcWv2RihPOohGqEt8YLr44SurwPM=";
+   };
+ 
+   patches = [
+-    # Fixes install path for wingpanel indicator
+-    # https://github.com/Lafydev/wingpanel-indicator-ayatana/pull/30
+-    ./fix-indicator-dir.patch
+     # Tells the indicator the path for libapplication.so
+     (substituteAll {
+       src = ./fix-libapplication-dir.patch;
+diff --git a/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-indicator-dir.patch b/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-indicator-dir.patch
+deleted file mode 100644
+index e6f71558e3e4..000000000000
+--- a/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-indicator-dir.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/meson.build b/meson.build
+-index 4aeab2b..dc44e6c 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -25,8 +25,10 @@ dependencies = {
+-     'wingpanel': wingpanel
+- }
+- 
+-+libdir = join_paths(get_option('prefix'), get_option('libdir'))
+-+
+- indicator_name = 'ayatana'
+--indicator_dir  = dependencies['wingpanel'].get_pkgconfig_variable('indicatorsdir')
+-+indicator_dir  = dependencies['wingpanel'].get_pkgconfig_variable('indicatorsdir', define_variable: ['libdir', libdir])
+- 
+- # ----------------------------------------------------------------------------------------------------------------------
+- # Bindings:
