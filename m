@@ -1,19 +1,15 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.mini-nvim: init at 2021-12-19 (for the third time)
-Date: Tue, 21 Dec 2021 16:50:53 +0000
-Message-ID: <151437.c998937205@nixpkgs.nixlore.dev>
-In-Reply-To: <151437@nixpkgs.nixlore.dev>
-References: <151437@nixpkgs.nixlore.dev>
+Subject: Re: Why does the sdImage builder compress the ext4 image regardless of `sdImage.compressImage`?
+Date: Tue, 21 Dec 2021 16:55:25 +0000
+Message-ID: <151359.c998940368@nixpkgs.nixlore.dev>
+In-Reply-To: <151359@nixpkgs.nixlore.dev>
+References: <151359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151437#issuecomment-998937205
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151359#issuecomment-998940368
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151437` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- spacevim
+That would be nice. At least when I'm locally building I do not care so much about the derivations size but much more about completely unnecessarily compressing and decompressing using emulation.
