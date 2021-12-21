@@ -1,30 +1,20 @@
-From: "JST" <steinbach_j@web.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pyradio: add j-steinbach as maintainer
-Date: Tue, 21 Dec 2021 15:05:42 +0000
-Message-ID: <151584.patch.920bc25c94a8@nixpkgs.nixlore.dev>
-In-Reply-To: <151584@nixpkgs.nixlore.dev>
-References: <151584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-21.11] nheko: 0.9.0 -> 0.9.1 and dependencies
+Date: Tue, 21 Dec 2021 15:08:15 +0000
+Message-ID: <151585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151584/commits/920bc25c94a844287f3f070cb6973c1a11433b05
-X-GitHub-Login: j-steinbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151585
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pyradio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #151535.
 
-diff --git a/pkgs/applications/audio/pyradio/default.nix b/pkgs/applications/audio/pyradio/default.nix
-index 52dce5b2f02a..925f20593273 100644
---- a/pkgs/applications/audio/pyradio/default.nix
-+++ b/pkgs/applications/audio/pyradio/default.nix
-@@ -28,6 +28,6 @@ python3Packages.buildPythonApplication rec {
-     homepage = "http://www.coderholic.com/pyradio/";
-     description = "Curses based internet radio player";
-     license = licenses.mit;
--    maintainers = with maintainers; [ contrun ];
-+    maintainers = with maintainers; [ contrun j-steinbach ];
-   };
- }
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151585
+base-commit: 9ab7d12287ced0e1b4c03b61c781901f178d9d77
