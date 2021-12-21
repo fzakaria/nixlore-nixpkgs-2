@@ -1,15 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update vimPlugins.coc-nvim
-Date: Tue, 21 Dec 2021 10:47:23 +0000
-Message-ID: <151067.c998674085@nixpkgs.nixlore.dev>
-In-Reply-To: <151067@nixpkgs.nixlore.dev>
-References: <151067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: add many new grammars
+Date: Tue, 21 Dec 2021 16:13:54 +0000
+Message-ID: <151146.c998909926@nixpkgs.nixlore.dev>
+In-Reply-To: <151146@nixpkgs.nixlore.dev>
+References: <151146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151067#issuecomment-998674085
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151146#issuecomment-998909926
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#151454 As soon as this reaches nixos-unstable this issue can be closed
+Thank you, pretty cool.
