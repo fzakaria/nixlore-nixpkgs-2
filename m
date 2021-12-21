@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-upstream: 0.2.10 -> 0.2.12
-Date: Tue, 21 Dec 2021 02:18:32 +0000
-Message-ID: <151020.merged.1640053112@nixpkgs.nixlore.dev>
-In-Reply-To: <151020@nixpkgs.nixlore.dev>
-References: <151020@nixpkgs.nixlore.dev>
+Subject: Re: building package with bazel and clang fails due to C++ headers not found
+Date: Tue, 21 Dec 2021 02:22:14 +0000
+Message-ID: <150655.c998415615@nixpkgs.nixlore.dev>
+In-Reply-To: <150655@nixpkgs.nixlore.dev>
+References: <150655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151020
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150655#issuecomment-998415615
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c478eaf416411a7dedf773185b6d5bfc966a80ae.
+Good call out! So it's possible other derivations have added their own darwin workarounds for this issue and we could remove them if we have a more compatible wrapper.
