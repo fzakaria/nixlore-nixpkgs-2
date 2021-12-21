@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "shdpl" <shdpl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cernlib: implement a more complete install using imake
-Date: Tue, 21 Dec 2021 20:57:03 +0000
-Message-ID: <151466.merged.1640120223@nixpkgs.nixlore.dev>
-In-Reply-To: <151466@nixpkgs.nixlore.dev>
-References: <151466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpactor: init at 0.17.2
+Date: Tue, 21 Dec 2021 21:05:33 +0000
+Message-ID: <151400.c999093803@nixpkgs.nixlore.dev>
+In-Reply-To: <151400@nixpkgs.nixlore.dev>
+References: <151400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151466
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151400#issuecomment-999093803
+X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31ae973866fb7d49d43ade45efe7d7c93135c5e0.
+That's true. I don't think that this pull request makes sense.
