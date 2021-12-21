@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/48] Merge staging-next-21.11 into staging-21.11
-Date: Tue, 21 Dec 2021 15:35:30 +0000
-Message-ID: <151587.patch.05ba6ccfe0a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/48] kmod: switch the priority of module dirs
+Date: Tue, 21 Dec 2021 15:35:31 +0000
+Message-ID: <151587.patch.6bcf40e1a8f3@nixpkgs.nixlore.dev>
 In-Reply-To: <151587@nixpkgs.nixlore.dev>
 References: <151587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151587/commits/05ba6ccfe0a1531615ab195cc7c3564a92f399eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151587/commits/6bcf40e1a8f3da97ba3b8959107962a3a4efb359
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 05ba6ccfe0a1531615ab195cc7c3564a92f399eb is a merge and has no patch of its own.]
+make "/run/booted-system/kernel-modules" be searched first
+
+Fixes https://github.com/NixOS/nixpkgs/issues/146383
+modprobe: ERROR: could not insert 'zram': Invalid argument
+
+(cherry picked from commit 453968c01aac3c426d51027dc20b27c9d92da07f)
+---
+ pkgs/os-specific/linux/kmod/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kmod/default.nix b/pkgs/os-specific/linux/kmod/default.nix
+index 2cb263854ab8..d6cfe36cf0f8 100644
+--- a/pkgs/os-specific/linux/kmod/default.nix
++++ b/pkgs/os-specific/linux/kmod/default.nix
+@@ -4,7 +4,7 @@
+ }:
+ 
+ let
+-  systems = [ "/run/current-system/kernel-modules" "/run/booted-system/kernel-modules" "" ];
++  systems = [ "/run/booted-system/kernel-modules" "/run/current-system/kernel-modules" "" ];
+   modulesDirs = lib.concatMapStringsSep ":" (x: "${x}/lib/modules") systems;
+ 
+ in stdenv.mkDerivation rec {
