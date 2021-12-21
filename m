@@ -1,24 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] php: Init at 8.1.1
-Date: Tue, 21 Dec 2021 11:32:15 +0000
-Message-ID: <147411.rc773059714@nixpkgs.nixlore.dev>
-In-Reply-To: <147411.rc772431555@nixpkgs.nixlore.dev>
-References: <147411@nixpkgs.nixlore.dev> <147411.rc772431555@nixpkgs.nixlore.dev>
+Date: Tue, 21 Dec 2021 11:33:07 +0000
+Message-ID: <147411.merged.1640086387@nixpkgs.nixlore.dev>
+In-Reply-To: <147411@nixpkgs.nixlore.dev>
+References: <147411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147411#discussion_r773059714
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147411
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/fix-tokenizer-php81.patch b/pkgs/development/interpreters/php/fix-tokenizer-php81.patch
-> @@ -0,0 +1,11 @@
-> +diff --git a/ext/tokenizer/Makefile.frag b/ext/tokenizer/Makefile.frag
-> +index 745cbfce91..7970027607 100644
-> +--- a/ext/tokenizer/Makefile.frag
-> ++++ b/ext/tokenizer/Makefile.frag
-> +@@ -1,5 +1,4 @@
-> +-$(top_srcdir)/ext/tokenizer/tokenizer_data.c: $(top_srcdir)/Zend/zend_language_parser.y
-
-Works well for me locally at least :)
+Merged into master as e3a7c6256543b0357093567cfdb67962acd62a29.
