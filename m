@@ -1,17 +1,24 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint.python.pkgs.costestimate: 3.3.0 -> 3.4.0
-Date: Tue, 21 Dec 2021 14:46:20 +0000
-Message-ID: <150662.c998837477@nixpkgs.nixlore.dev>
-In-Reply-To: <150662@nixpkgs.nixlore.dev>
-References: <150662@nixpkgs.nixlore.dev>
+Subject: Re: pgadmin: can't install, depends on outdated openssl version
+Date: Tue, 21 Dec 2021 14:57:47 +0000
+Message-ID: <150842.c998846375@nixpkgs.nixlore.dev>
+In-Reply-To: <150842@nixpkgs.nixlore.dev>
+References: <150842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150662#issuecomment-998837477
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150842#issuecomment-998846375
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it around 5. of december, when the package `celery` was not broken.
+@domenkozar , @wmertens  do you have any ideas why pgadmin build is using `openssl-1.0.2u` when default openssl version specified in `https://raw.githubusercontent.com/NixOS/nixpkgs/nixos-21.11/pkgs/top-level/all-packages.nix` is version `openssl_1_1` ?
 
-Testing can be done by setting: `services.octoprint.plugins = plugins: with plugins; [ costestimation ];`
+```
+  openssl = openssl_1_1;
+
+  inherit (callPackages ../development/libraries/openssl { })
+    openssl_1_0_2
+    openssl_1_1
+    openssl_3_0;
+```
