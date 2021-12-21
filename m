@@ -1,41 +1,61 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pkgs/pantheon: small cleanup
-Date: Tue, 21 Dec 2021 02:59:20 +0000
-Message-ID: <151501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pantheon.elementary-greeter: remove elementary-settings-daemon from buildInputs
+Date: Tue, 21 Dec 2021 02:59:21 +0000
+Message-ID: <151501.patch.a410bc3708a6@nixpkgs.nixlore.dev>
+In-Reply-To: <151501@nixpkgs.nixlore.dev>
+References: <151501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151501/commits/a410bc3708a6a6042686170a341beb30c25435ff
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See commit message.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Checked with grep -nr settings-daemon, this is not needed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151501
-base-commit: c478eaf416411a7dedf773185b6d5bfc966a80ae
+ .../pantheon/desktop/elementary-greeter/default.nix       | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+index 18e00e63bccb..25bce374c23c 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+@@ -19,7 +19,6 @@
+ , elementary-icon-theme
+ , wingpanel-with-indicators
+ , elementary-gtk-theme
+-, elementary-settings-daemon
+ , nixos-artwork
+ , lightdm
+ , gdk-pixbuf
+@@ -33,11 +32,9 @@ stdenv.mkDerivation rec {
+   pname = "elementary-greeter";
+   version = "6.0.1";
+ 
+-  repoName = "greeter";
+-
+   src = fetchFromGitHub {
+     owner = "elementary";
+-    repo = repoName;
++    repo = "greeter";
+     rev = version;
+     sha256 = "1f606ds56sp1c58q8dblfpaq9pwwkqw9i4gkwksw45m2xkwlbflq";
+   };
+@@ -67,7 +64,6 @@ stdenv.mkDerivation rec {
+     clutter-gtk # else we get could not generate cargs for mutter-clutter-2
+     elementary-gtk-theme
+     elementary-icon-theme
+-    elementary-settings-daemon
+     gnome-settings-daemon
+     gdk-pixbuf
+     granite
+@@ -101,7 +97,7 @@ stdenv.mkDerivation rec {
+       # dbus-launch needed in path
+       --prefix PATH : "${dbus}/bin"
+ 
+-      # for `wingpanel -g`
++      # for `io.elementary.wingpanel -g`
+       --prefix PATH : "${wingpanel-with-indicators}/bin"
+ 
+       # for the compositor
