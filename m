@@ -1,36 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libexosip: 5.2.0 -> 5.3.0
-Date: Tue, 21 Dec 2021 10:22:15 +0000
-Message-ID: <151532.patch.86df2a2b8498@nixpkgs.nixlore.dev>
-In-Reply-To: <151532@nixpkgs.nixlore.dev>
-References: <151532@nixpkgs.nixlore.dev>
+Subject: nix search disable auto update
+Date: Tue, 21 Dec 2021 10:35:17 +0000
+Message-ID: <151533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151532/commits/86df2a2b84983029e5efb77322ba5ed0f2618ceb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151533
+X-GitHub-Login: s9gf4ult
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/exosip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/libraries/exosip/default.nix b/pkgs/development/libraries/exosip/default.nix
-index f40dea19bb9d..10d390bd678d 100644
---- a/pkgs/development/libraries/exosip/default.nix
-+++ b/pkgs/development/libraries/exosip/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-  pname = "libexosip2";
-- version = "5.2.0";
-+ version = "5.3.0";
- 
-  src = fetchurl {
-     url = "mirror://savannah/exosip/${pname}-${version}.tar.gz";
--    sha256 = "09bj7cm6mk8yr68y5a09a625x10ql6an3zi4pj6y1jbkhpgqibp3";
-+    sha256 = "sha256-W3gjmGQx6lztyfCV1pZKzpZvCTsq59CwhAR4i/zrycI=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+There is no flag disabling auto updating the packages database. Every time I enter `nix search` it downloads about 26 megs of data. It is not acceptable behavior on a flaky mobile network and/or when internet is not available at all.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix search nixpkgs firefox`
+
+### Expected behavior
+
+Do not download files from then Internet, just use existing database. Or have special flag to force using existing database (with warning or something).
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.84, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - nixpkgs: `/etc/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/151533
