@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: patch for uname to show the correct arch on arm macos
-Date: Tue, 21 Dec 2021 16:28:51 +0000
-Message-ID: <151484.r837636764@nixpkgs.nixlore.dev>
-In-Reply-To: <151484@nixpkgs.nixlore.dev>
-References: <151484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] gplates: use boost175
+Date: Tue, 21 Dec 2021 16:40:36 +0000
+Message-ID: <151505.merged.1640104836@nixpkgs.nixlore.dev>
+In-Reply-To: <151505@nixpkgs.nixlore.dev>
+References: <151505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151484#pullrequestreview-837636764
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151505
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-cc @NixOS/darwin-maintainers for verification
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into staging-next as 0810294d6f27c0711695b13e3f9db5e63f092e84.
