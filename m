@@ -1,103 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] octoprint: add override for celery and sentry-sdk, remove constraint for sarge
-Date: Tue, 21 Dec 2021 14:28:16 +0000
-Message-ID: <151577.patch.90a0ce221d51@nixpkgs.nixlore.dev>
-In-Reply-To: <151577@nixpkgs.nixlore.dev>
-References: <151577@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/53] haskellPackages: update stackage and hackage
+Date: Tue, 21 Dec 2021 14:28:33 +0000
+Message-ID: <151578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151577/commits/90a0ce221d519bc3f06165b14fd3338f4ea2047f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151578
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/octoprint/default.nix | 52 ++++++++++++++++++--
- 1 file changed, 49 insertions(+), 3 deletions(-)
+### This Merge
 
-diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-index e8f28479a3bc..8906e8d09214 100644
---- a/pkgs/applications/misc/octoprint/default.nix
-+++ b/pkgs/applications/misc/octoprint/default.nix
-@@ -122,6 +122,45 @@ let
-           }
-         )
- 
-+        # Octoprint pulls in celery indirectly but has no support for the up-to-date releases
-+        (
-+          self: super: {
-+            celery = super.celery.overrideAttrs (oldAttrs: rec {
-+              version = "5.0.0";
-+              src = oldAttrs.src.override {
-+                inherit version;
-+                sha256 = "sha256-MTkw/d3nA9jjcCmjBL+RQpzRGu72PFfebayp2Vjh8lU=";
-+              };
-+              doCheck = false;
-+            });
-+          }
-+        )
-+
-+        # Octoprint would allow later sentry-sdk releases but not later click releases
-+        (
-+          self: super: {
-+            sentry-sdk = super.sentry-sdk.overrideAttrs (oldAttrs: rec {
-+              pname = "sentry-sdk";
-+              version = "1.4.3";
-+
-+              src = fetchFromGitHub {
-+                owner = "getsentry";
-+                repo = "sentry-python";
-+                rev = version;
-+                sha256 = "sha256-vdE6eqELMM69CWHaNYhF0HMCTV3tQsJlMHAA96oCy8c=";
-+              };
-+              disabledTests = [
-+                "test_apply_simulates_delivery_info"
-+                "test_auto_enabling_integrations_catches_import_error"
-+              ];
-+              disabledTestPaths = [
-+                # Don't test integrations
-+                "tests/integrations"
-+              ];
-+            });
-+          }
-+        )
-+
-         # Built-in dependency
-         (
-           self: super: {
-@@ -237,9 +276,15 @@ let
-                 wrapt
-                 zeroconf
-                 zipstream-new
--              ] ++ lib.optionals stdenv.isDarwin [ py.pkgs.appdirs ];
-+              ] ++ lib.optionals stdenv.isDarwin [
-+                py.pkgs.appdirs
-+              ];
- 
--              checkInputs = with super; [ pytestCheckHook mock ddt ];
-+              checkInputs = with super; [
-+                ddt
-+                mock
-+                pytestCheckHook
-+              ];
- 
-               patches = [
-                 # substitute pip and let it find out, that it can't write anywhere
-@@ -261,6 +306,7 @@ let
-                   "colorlog"
-                   "emoji"
-                   "immutabledict"
-+                  "sarge"
-                   "sentry-sdk"
-                   "watchdog"
-                   "wrapt"
-@@ -299,7 +345,7 @@ let
-               meta = with lib; {
-                 homepage = "https://octoprint.org/";
-                 description = "The snappy web interface for your 3D printer";
--                license = licenses.agpl3;
-+                license = licenses.agpl3Only;
-                 maintainers = with maintainers; [ abbradar gebner WhittlesJr ];
-               };
-             };
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [mergeable](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #149926. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151578
+base-commit: faa2652e689a7a5ccc63a5583843a8b59bc8c982
