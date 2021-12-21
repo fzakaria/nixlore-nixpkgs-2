@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packages-config.nix: make sure all GHCs are added to packages.json
-Date: Tue, 21 Dec 2021 12:10:52 +0000
-Message-ID: <151563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packages-config.nix: make sure all GHCs are added to packages.json
+Date: Tue, 21 Dec 2021 12:10:53 +0000
+Message-ID: <151563.patch.abaf1cb2160e@nixpkgs.nixlore.dev>
+In-Reply-To: <151563@nixpkgs.nixlore.dev>
+References: <151563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151563/commits/abaf1cb2160e98f0344e6cf38a5134ac1c58b3f4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,25 @@ Content-Transfer-Encoding: 8bit
 Currently only the default GHC (8.10.7) is added to packages.json,
 leading e. g. repology to believe we don't ship an up to date GHC which
 is inaccurate.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151563
-base-commit: 1685d7e63e68ac3f57cf5a90fcd28a15591a13a5
+ pkgs/top-level/packages-config.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
+index d7dfbf5860bb..1602eaf9f45f 100644
+--- a/pkgs/top-level/packages-config.nix
++++ b/pkgs/top-level/packages-config.nix
+@@ -31,6 +31,13 @@
+       zeroadPackages
+     ;
+ 
++    # Make sure haskell.compiler is included, so alternative GHC versions show up,
++    # but don't add haskell.packages.* since they contain the same packages (at
++    # least by name) as haskellPackages.
++    haskell = super.haskell // {
++      compiler = recurseIntoAttrs super.haskell.compiler;
++    };
++
+     # This is an alias which we disallow by default; explicitly allow it
+     emacs27Packages = emacs27.pkgs;
+   };
