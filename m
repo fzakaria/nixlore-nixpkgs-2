@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] python3Packages.bpython: fix build
-Date: Tue, 21 Dec 2021 13:59:29 +0000
-Message-ID: <151458.merged.1640095169@nixpkgs.nixlore.dev>
-In-Reply-To: <151458@nixpkgs.nixlore.dev>
-References: <151458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] graylog: 3.3.15 -> 3.3.16
+Date: Tue, 21 Dec 2021 14:01:56 +0000
+Message-ID: <151392.c998803718@nixpkgs.nixlore.dev>
+In-Reply-To: <151392@nixpkgs.nixlore.dev>
+References: <151392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151458
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151392#issuecomment-998803718
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 2bcedb75d1de0eeaa1293fe434e9a7aabe4fad57.
+Don't have a 21.05 system but `LOG_FILE=/tmp/test ./graylog/bin/graylogctl run` stopped when trying to load the config file which doesn't look too wrong. Also just a patch update.
