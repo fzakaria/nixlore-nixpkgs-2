@@ -1,87 +1,37 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtdialog: refactor
-Date: Tue, 21 Dec 2021 11:46:25 +0000
-Message-ID: <151554.patch.2f399cfa6c84@nixpkgs.nixlore.dev>
-In-Reply-To: <151554@nixpkgs.nixlore.dev>
-References: <151554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.fonttools: avoid deprecation warnings from fontTools.misc.py23
+Date: Tue, 21 Dec 2021 11:46:29 +0000
+Message-ID: <151415.c998712962@nixpkgs.nixlore.dev>
+In-Reply-To: <151415@nixpkgs.nixlore.dev>
+References: <151415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151554/commits/2f399cfa6c84d5352ed04d7c4885be8af4e04623
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151415#issuecomment-998712962
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/gtdialog/default.nix            | 45 +++++++++----------
- .../libraries/gtdialog/default.upstream       |  3 --
- 2 files changed, 21 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/development/libraries/gtdialog/default.upstream
+@sternenseemann It's just three Sage tests (`src/doc/en/prep/Advanced-2DPlotting.rst`, `src/sage/plot/disk.py`, `src/sage/plot/text.py`) and I can change them to ignore the deprecation warning. But all Sage does is use [Matplotlib's savefig](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html) to save a PDF file. All Matplotlib then does is import `fontTools.subset` ([source](https://fonttools.readthedocs.io/en/latest/_modules/fontTools/subset.html#main)), which imports `fontTools.ttLib.ttFont` ([docs](https://fonttools.readthedocs.io/en/latest/ttLib/index.html)), which seems like an important fontTools module. That suffices to cause a deprecation warning from an internal fonttools module (`fontTools.misc.py23`), so I believe many fonttools consumers will see DeprecationWarnings even if they're only using non-deprecated APIs due to a minor oversight with fonttools 4.26.2; it's just that Sage might be the only testsuite that verifies its stdout this precisely. Would you be OK with applying this patch instead?
 
-diff --git a/pkgs/development/libraries/gtdialog/default.nix b/pkgs/development/libraries/gtdialog/default.nix
-index ac925477adb3..d7e60659a5ea 100644
---- a/pkgs/development/libraries/gtdialog/default.nix
-+++ b/pkgs/development/libraries/gtdialog/default.nix
-@@ -1,32 +1,29 @@
--{lib, stdenv, fetchurl, cdk, unzip, gtk2, glib, ncurses, pkg-config}:
--let
--  s = # Generated upstream information
--  rec {
--    baseName="gtdialog";
--    version="1.4";
--    name="${baseName}-${version}";
--    hash="1lhsaz56s8m838fi6vnfcd2r6djymvy3n2pbqhii88hraapq3rfk";
--    url="https://foicica.com/gtdialog/download/gtdialog_1.4.zip";
--    sha256="1lhsaz56s8m838fi6vnfcd2r6djymvy3n2pbqhii88hraapq3rfk";
-+{ lib, stdenv, fetchurl, cdk, unzip, gtk2, glib, ncurses, pkg-config }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gtdialog";
-+  version = "1.4";
-+
-+  src = fetchurl {
-+    url = "https://foicica.com/gtdialog/download/gtdialog_${version}.zip";
-+    sha256 = "sha256-0+WBr1IZIhQjxOsKO/yuXjaTRWPObhMdGqgibcpXGtI=";
-   };
-+
-   nativeBuildInputs = [ pkg-config unzip ];
-   buildInputs = [
--    cdk gtk2 glib ncurses
-+    cdk
-+    gtk2
-+    glib
-+    ncurses
-   ];
--in
--stdenv.mkDerivation {
--  inherit (s) name version;
--  inherit nativeBuildInputs buildInputs;
--  src = fetchurl {
--    inherit (s) url sha256;
--  };
--  makeFlags = ["PREFIX=$(out)"];
--  meta = {
--    inherit (s) version;
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with lib; {
-     description = "Cross-platform helper for creating interactive dialogs";
--    license = lib.licenses.mit ;
--    maintainers = [lib.maintainers.raskin];
--    platforms = lib.platforms.linux;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ raskin ];
-+    platforms = platforms.linux;
-     homepage = "http://foicica.com/gtdialog";
-     downloadPage = "http://foicica.com/gtdialog/download";
-   };
-diff --git a/pkgs/development/libraries/gtdialog/default.upstream b/pkgs/development/libraries/gtdialog/default.upstream
-deleted file mode 100644
-index b9cbcf4c5c75..000000000000
---- a/pkgs/development/libraries/gtdialog/default.upstream
-+++ /dev/null
-@@ -1,3 +0,0 @@
--url http://foicica.com/gtdialog/download
--version_link '[.]zip$'
--version '.*_([0-9.]*)[.]zip' '\1'
+```patch
+diff --git a/Lib/fontTools/misc/py23.py b/Lib/fontTools/misc/py23.py
+index 25a4cdb6..3e503dfb 100644
+--- a/Lib/fontTools/misc/py23.py
++++ b/Lib/fontTools/misc/py23.py
+@@ -8,12 +8,6 @@ from io import BytesIO
+ from io import StringIO as UnicodeIO
+ from types import SimpleNamespace
+ 
+-warnings.warn(
+-    "The py23 module has been deprecated and will be removed in a future release. "
+-    "Please update your code.",
+-    DeprecationWarning,
+-)
+-
+ __all__ = [
+     "basestring",
+     "bytechr",
+
+```
+https://github.com/fonttools/fonttools/pull/2400 moves a bunch of methods from `fonttools.misc.py23` to `fonttools.misc.textTools` and use them instead, so the methods are just currently misplaced.
