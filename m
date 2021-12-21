@@ -1,77 +1,69 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] release-haskell.nix: GHC 9.2.1 is a released compiler
-Date: Tue, 21 Dec 2021 14:33:29 +0000
-Message-ID: <151579.patch.893575f5ed37@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskell.compiler.*.hlint: make hlint is built on Hydra for GHC >= 9
+Date: Tue, 21 Dec 2021 14:33:30 +0000
+Message-ID: <151579.patch.19593fdecc5e@nixpkgs.nixlore.dev>
 In-Reply-To: <151579@nixpkgs.nixlore.dev>
 References: <151579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151579/commits/893575f5ed3780d982ad6f2ba0814c245327aed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151579/commits/19593fdecc5ef6265680f71cc64922c785a514fb
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC 9.2.1 has grown beyond being a release candidate for quite some time
-now, so let's also adjust the released shortcut in the jobset
-definition. ghc-api-compat and haskell-language-server still don't
-support 9.2.1, however.
 ---
- pkgs/top-level/release-haskell.nix | 37 +++++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 14 deletions(-)
+ .../configuration-ghc-9.0.x.nix               |  2 +-
+ .../configuration-ghc-9.2.x.nix               | 26 ++++++++++---------
+ 2 files changed, 15 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 72f981b7845a..a9e4ea32ccdc 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -52,6 +52,7 @@ let
-     ghc884
-     ghc8107
-     ghc901
-+    ghc921
-   ];
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+index 2b4a1ef2171a..2915645689be 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+@@ -117,7 +117,7 @@ self: super: {
+   retry = dontCheck super.retry;
  
-   # packagePlatforms applied to `haskell.packages.*`
-@@ -304,20 +305,28 @@ let
-       # and to confirm that critical packages for the
-       # package sets (like Cabal, jailbreak-cabal) are
-       # working as expected.
--      cabal-install = released ++ [ compilerNames.ghc921 ];
--      Cabal_3_6_2_0 = released ++ [ compilerNames.ghc921 ];
--      cabal2nix = released ++ [ compilerNames.ghc921 ];
--      cabal2nix-unstable = released ++ [ compilerNames.ghc921 ];
--      funcmp = released ++ [ compilerNames.ghc921 ];
--      haskell-language-server = released;
--      hoogle = released ++ [ compilerNames.ghc921 ];
--      hlint = released ++ [ compilerNames.ghc921 ];
--      hsdns = released ++ [ compilerNames.ghc921 ];
--      jailbreak-cabal = released ++ [ compilerNames.ghc921 ];
--      language-nix = released ++ [ compilerNames.ghc921 ];
--      nix-paths = released ++ [ compilerNames.ghc921 ];
--      titlecase = released ++ [ compilerNames.ghc921 ];
--      ghc-api-compat = released;
-+      cabal-install = released;
-+      Cabal_3_6_2_0 = released;
-+      cabal2nix = released;
-+      cabal2nix-unstable = released;
-+      funcmp = released;
-+      haskell-language-server = [
-+        compilerNames.ghc884
-+        compilerNames.ghc8107
-+        compilerNames.ghc901
-+      ];
-+      hoogle = released;
-+      hlint = released;
-+      hsdns = released;
-+      jailbreak-cabal = released;
-+      language-nix = released;
-+      nix-paths = released;
-+      titlecase = released;
-+      ghc-api-compat = [
-+        compilerNames.ghc884
-+        compilerNames.ghc8107
-+        compilerNames.ghc901
-+      ];
-     })
-     {
-       mergeable = pkgs.releaseTools.aggregate {
+   # Hlint needs >= 3.3.4 for ghc 9 support.
+-  hlint = super.hlint_3_3_5;
++  hlint = doDistribute super.hlint_3_3_5;
+ 
+   # 2021-09-18: ghc-api-compat and ghc-lib-* need >= 9.0.x versions for hls and hlint
+   ghc-api-compat = doDistribute super.ghc-api-compat_9_0_1;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index e775319c1c61..e23764e349f5 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -210,18 +210,20 @@ self: super: {
+   text-short = dontCheck super.text-short_0_1_4;
+ 
+   # Use hlint from git for GHC 9.2.1 support
+-  hlint = overrideSrc {
+-    version = "unstable-2021-12-12";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "ndmitchell";
+-      repo = "hlint";
+-      rev = "77a9702e10b772a7695c08682cd4f450fd0e9e46";
+-      sha256 = "0hpp3iw7m7w2abr8vb86gdz3x6c8lj119zxln933k90ia7bmk8jc";
+-    };
+-  } (super.hlint_3_3_5.overrideScope (self: super: {
+-    ghc-lib-parser = self.ghc-lib-parser_9_2_1_20211101;
+-    ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_2_0_1;
+-  }));
++  hlint = doDistribute (
++    overrideSrc {
++      version = "unstable-2021-12-12";
++      src = pkgs.fetchFromGitHub {
++        owner = "ndmitchell";
++        repo = "hlint";
++        rev = "77a9702e10b772a7695c08682cd4f450fd0e9e46";
++        sha256 = "0hpp3iw7m7w2abr8vb86gdz3x6c8lj119zxln933k90ia7bmk8jc";
++      };
++    } (super.hlint_3_3_5.overrideScope (self: super: {
++      ghc-lib-parser = self.ghc-lib-parser_9_2_1_20211101;
++      ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_2_0_1;
++    }))
++  );
+ 
+   # https://github.com/sjakobi/bsb-http-chunked/issues/38
+   bsb-http-chunked = dontCheck super.bsb-http-chunked;
