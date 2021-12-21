@@ -1,24 +1,17 @@
-From: "drperceptron" <drperceptron@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: tworld2
-Date: Tue, 21 Dec 2021 06:55:44 +0000
-Message-ID: <151513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.11.5 -> 1.12.1
+Date: Tue, 21 Dec 2021 06:59:55 +0000
+Message-ID: <151499.r837077710@nixpkgs.nixlore.dev>
+In-Reply-To: <151499@nixpkgs.nixlore.dev>
+References: <151499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151513
-X-GitHub-Login: drperceptron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151499#pullrequestreview-837077710
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Tile World 2
+Approved.
 
-**Metadata**
-
-* homepage URL: https://tw2.bitbusters.club/
-* source URL: https://tw2.bitbusters.club/
-* license: gpl2+
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/151513
+Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
