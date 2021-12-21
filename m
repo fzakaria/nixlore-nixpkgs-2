@@ -1,17 +1,15 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hurl: 1.4.0 -> 1.5.0
-Date: Tue, 21 Dec 2021 07:32:24 +0000
-Message-ID: <151504.r837099051@nixpkgs.nixlore.dev>
-In-Reply-To: <151504@nixpkgs.nixlore.dev>
-References: <151504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: 0.8.1 -> 0.9.0
+Date: Tue, 21 Dec 2021 07:35:31 +0000
+Message-ID: <151518.c998540926@nixpkgs.nixlore.dev>
+In-Reply-To: <151518@nixpkgs.nixlore.dev>
+References: <151518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151504#pullrequestreview-837099051
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151518#issuecomment-998540926
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eonpatapon <eonpatapon@users.noreply.github.com>
+LOL no way you beat me to it :smile:
