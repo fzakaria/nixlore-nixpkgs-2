@@ -1,62 +1,103 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.sarge: enable tests
-Date: Tue, 21 Dec 2021 14:28:15 +0000
-Message-ID: <151577.patch.774c49b7b875@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] octoprint: add override for celery and sentry-sdk, remove constraint for sarge
+Date: Tue, 21 Dec 2021 14:28:16 +0000
+Message-ID: <151577.patch.90a0ce221d51@nixpkgs.nixlore.dev>
 In-Reply-To: <151577@nixpkgs.nixlore.dev>
 References: <151577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151577/commits/774c49b7b87594f0f101952f530fc33f43c75a86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151577/commits/90a0ce221d519bc3f06165b14fd3338f4ea2047f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sarge/default.nix          | 26 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/octoprint/default.nix | 52 ++++++++++++++++++--
+ 1 file changed, 49 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sarge/default.nix b/pkgs/development/python-modules/sarge/default.nix
-index d97f67488e61..34d10f8a0771 100644
---- a/pkgs/development/python-modules/sarge/default.nix
-+++ b/pkgs/development/python-modules/sarge/default.nix
-@@ -1,20 +1,32 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+}:
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index e8f28479a3bc..8906e8d09214 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -122,6 +122,45 @@ let
+           }
+         )
  
- buildPythonPackage rec {
-   pname = "sarge";
-   version = "0.1.7";
-+  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "3b810d396a75a5a2805272f64f4316f6dcc086e0a744b042cdb0effc85c0f21b";
-+  src = fetchFromGitHub {
-+    owner = "vsajip";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-E1alSDXj0oeyB6dN5PAtN62FPpMsCKb4R9DpfWdFtn0=";
-   };
- 
--  # No tests in PyPI tarball
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
++        # Octoprint pulls in celery indirectly but has no support for the up-to-date releases
++        (
++          self: super: {
++            celery = super.celery.overrideAttrs (oldAttrs: rec {
++              version = "5.0.0";
++              src = oldAttrs.src.override {
++                inherit version;
++                sha256 = "sha256-MTkw/d3nA9jjcCmjBL+RQpzRGu72PFfebayp2Vjh8lU=";
++              };
++              doCheck = false;
++            });
++          }
++        )
 +
-+  pythonImportsCheck = [
-+    "sarge"
-+  ];
++        # Octoprint would allow later sentry-sdk releases but not later click releases
++        (
++          self: super: {
++            sentry-sdk = super.sentry-sdk.overrideAttrs (oldAttrs: rec {
++              pname = "sentry-sdk";
++              version = "1.4.3";
++
++              src = fetchFromGitHub {
++                owner = "getsentry";
++                repo = "sentry-python";
++                rev = version;
++                sha256 = "sha256-vdE6eqELMM69CWHaNYhF0HMCTV3tQsJlMHAA96oCy8c=";
++              };
++              disabledTests = [
++                "test_apply_simulates_delivery_info"
++                "test_auto_enabling_integrations_catches_import_error"
++              ];
++              disabledTestPaths = [
++                # Don't test integrations
++                "tests/integrations"
++              ];
++            });
++          }
++        )
++
+         # Built-in dependency
+         (
+           self: super: {
+@@ -237,9 +276,15 @@ let
+                 wrapt
+                 zeroconf
+                 zipstream-new
+-              ] ++ lib.optionals stdenv.isDarwin [ py.pkgs.appdirs ];
++              ] ++ lib.optionals stdenv.isDarwin [
++                py.pkgs.appdirs
++              ];
  
-   meta = with lib; {
-+    description = "Python wrapper for subprocess which provides command pipeline functionality";
-     homepage = "https://sarge.readthedocs.org/";
--    description = "A wrapper for subprocess which provides command pipeline functionality";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ abbradar ];
-   };
+-              checkInputs = with super; [ pytestCheckHook mock ddt ];
++              checkInputs = with super; [
++                ddt
++                mock
++                pytestCheckHook
++              ];
+ 
+               patches = [
+                 # substitute pip and let it find out, that it can't write anywhere
+@@ -261,6 +306,7 @@ let
+                   "colorlog"
+                   "emoji"
+                   "immutabledict"
++                  "sarge"
+                   "sentry-sdk"
+                   "watchdog"
+                   "wrapt"
+@@ -299,7 +345,7 @@ let
+               meta = with lib; {
+                 homepage = "https://octoprint.org/";
+                 description = "The snappy web interface for your 3D printer";
+-                license = licenses.agpl3;
++                license = licenses.agpl3Only;
+                 maintainers = with maintainers; [ abbradar gebner WhittlesJr ];
+               };
+             };
