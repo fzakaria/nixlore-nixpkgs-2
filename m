@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocenaudio: 3.11.0 -> 3.11.1
-Date: Tue, 21 Dec 2021 00:02:44 +0000
-Message-ID: <151416.merged.1640044964@nixpkgs.nixlore.dev>
-In-Reply-To: <151416@nixpkgs.nixlore.dev>
-References: <151416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pahole: 1.22 -> 1.23
+Date: Tue, 21 Dec 2021 00:03:31 +0000
+Message-ID: <151414.merged.1640045011@nixpkgs.nixlore.dev>
+In-Reply-To: <151414@nixpkgs.nixlore.dev>
+References: <151414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151414
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14f3576475069686ed963ddd8d20f1a79e723b07.
+Merged into staging as 5e9c670c93aad8283942a5468da87d09b7e31fda.
