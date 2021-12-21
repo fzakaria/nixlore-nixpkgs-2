@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] nomad: 1.1.6 -> 1.1.8, nomad_1_0: 1.0.12 -> 1.0.13
-Date: Tue, 21 Dec 2021 20:51:35 +0000
-Message-ID: <151610.merged.1640119895@nixpkgs.nixlore.dev>
-In-Reply-To: <151610@nixpkgs.nixlore.dev>
-References: <151610@nixpkgs.nixlore.dev>
+Subject: Re: `sssctl` can't find the `memberof` module
+Date: Tue, 21 Dec 2021 20:53:15 +0000
+Message-ID: <151597.c999086899@nixpkgs.nixlore.dev>
+In-Reply-To: <151597@nixpkgs.nixlore.dev>
+References: <151597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151610
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151597#issuecomment-999086899
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 97f08db6e2dc6d63a9182b668528c6596f32dfaa.
+I currently have nixos 21.11 machines on Active Directory using sssd, and getent works as expected in my setup, although I do see the same issue with sssctl that you describe. I dont think the same issue applies to sssd that applies to sssctl, because the launch script for sssd sets the LDB_MODULES_PATH variable.
