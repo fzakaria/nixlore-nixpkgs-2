@@ -1,19 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFP: matrix-dimension
-Date: Sun, 05 Dec 2021 22:41:23 +0000
-Message-ID: <93095.c986314290@nixpkgs.nixlore.dev>
-In-Reply-To: <93095@nixpkgs.nixlore.dev>
-References: <93095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mod_cspnonce: init at 1.3
+Date: Tue, 21 Dec 2021 17:16:11 +0000
+Message-ID: <93527.rc773313190@nixpkgs.nixlore.dev>
+In-Reply-To: <93527.rc469645318@nixpkgs.nixlore.dev>
+References: <93527@nixpkgs.nixlore.dev> <93527.rc469645318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93095#issuecomment-986314290
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93527#discussion_r773313190
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We had this packaged for hackint a while ago, but not in a format that is upstreamable.
+> diff --git a/pkgs/servers/http/apache-modules/mod_cspnonce/default.nix b/pkgs/servers/http/apache-modules/mod_cspnonce/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    sha256 = "0kqvxf1dn8r0ywrfiwsxryjrxii2sq11wisbjnm7770sjwckwqh5";
+> +  };
+> +
+> +  buildInputs = [ apacheHttpd ];
+> +
+> +  buildPhase = ''
+> +    export APACHE_LIBEXECDIR=$out/modules
+> +    export makeFlagsArray=(APACHE_LIBEXECDIR=$out/modules)
 
-https://github.com/andir/mirc/
-
-We were primarily interested in the IRC bridging flow, but that didn't pan out due to issues in dimension.
+I removed those. thanks for the review.
