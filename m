@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbst: init at 0.1.5
-Date: Tue, 21 Dec 2021 12:11:07 +0000
-Message-ID: <148764.c998727989@nixpkgs.nixlore.dev>
-In-Reply-To: <148764@nixpkgs.nixlore.dev>
-References: <148764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bimmer-connected: 0.8.2 -> 0.8.5
+Date: Tue, 21 Dec 2021 14:00:04 +0000
+Message-ID: <148676.c998802261@nixpkgs.nixlore.dev>
+In-Reply-To: <148676@nixpkgs.nixlore.dev>
+References: <148676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148764#issuecomment-998727989
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148676#issuecomment-998802261
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/427
+@ofborg build home-assistant
