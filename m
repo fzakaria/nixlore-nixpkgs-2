@@ -1,19 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] digikam: 7.3.0 -> 7.4.0
-Date: Tue, 21 Dec 2021 15:34:04 +0000
-Message-ID: <151388.r837576544@nixpkgs.nixlore.dev>
-In-Reply-To: <151388@nixpkgs.nixlore.dev>
-References: <151388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] knot-dns: 3.1.4 -> 3.1.5
+Date: Tue, 21 Dec 2021 15:40:11 +0000
+Message-ID: <151426.merged.1640101211@nixpkgs.nixlore.dev>
+In-Reply-To: <151426@nixpkgs.nixlore.dev>
+References: <151426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151388#pullrequestreview-837576544
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151426
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Bump builds and runs; :+1:
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Merged into master as af733e02a83f736bd73617130e1d2700eb37d0c3.
