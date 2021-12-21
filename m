@@ -1,19 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualisation: implement kubevirt config
-Date: Tue, 21 Dec 2021 12:11:33 +0000
-Message-ID: <151482.r837363881@nixpkgs.nixlore.dev>
-In-Reply-To: <151482@nixpkgs.nixlore.dev>
-References: <151482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimerjs: refactor
+Date: Tue, 21 Dec 2021 12:24:16 +0000
+Message-ID: <151551.merged.1640089456@nixpkgs.nixlore.dev>
+In-Reply-To: <151551@nixpkgs.nixlore.dev>
+References: <151551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151482#pullrequestreview-837363881
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151551
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-look pretty nice, leaving it open for a day or two so someone else can have the opportunity to review
-
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+Merged into master as 2b5a71e1eef6d278a1f7e2848d1ba084cf6b00eb.
