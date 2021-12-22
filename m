@@ -1,36 +1,36 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] octavePackages.tisean: Mark broken on Darwin
-Date: Wed, 22 Dec 2021 16:29:07 +0000
-Message-ID: <151782.patch.fe5e896f470d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] octavePackages.video: Mark broken on Darwin
+Date: Wed, 22 Dec 2021 16:29:08 +0000
+Message-ID: <151782.patch.a1dc23c17fe5@nixpkgs.nixlore.dev>
 In-Reply-To: <151782@nixpkgs.nixlore.dev>
 References: <151782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151782/commits/fe5e896f470d120834ae4d9abb643486c71f45cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151782/commits/a1dc23c17fe5254fe2aa15f63ee313a8e733f2e2
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/octave-modules/tisean/default.nix | 3 +++
+ pkgs/development/octave-modules/video/default.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/octave-modules/tisean/default.nix b/pkgs/development/octave-modules/tisean/default.nix
-index b21ef0a5f56a..bfe01f10f2ff 100644
---- a/pkgs/development/octave-modules/tisean/default.nix
-+++ b/pkgs/development/octave-modules/tisean/default.nix
+diff --git a/pkgs/development/octave-modules/video/default.nix b/pkgs/development/octave-modules/video/default.nix
+index 8467da98be99..57868e83f55e 100644
+--- a/pkgs/development/octave-modules/video/default.nix
++++ b/pkgs/development/octave-modules/video/default.nix
 @@ -1,4 +1,5 @@
  { buildOctavePackage
 +, stdenv
  , lib
  , fetchurl
- # Octave dependencies
-@@ -29,5 +30,7 @@ buildOctavePackage rec {
-     license = licenses.gpl3Plus;
+ , pkg-config
+@@ -27,5 +28,7 @@ buildOctavePackage rec {
+     license = with licenses; [ gpl3Plus bsd3 ];
      maintainers = with maintainers; [ KarlJoad ];
-     description = "Port of TISEAN 3.0.1";
-+    # Some gfortran symbols claimed to be missing
+     description = "Wrapper for OpenCV's CvCapture_FFMPEG and CvVideoWriter_FFMPEG";
++    # error: declaration of 'panic' has a different language linkage
 +    broken = stdenv.isDarwin;
    };
  }
