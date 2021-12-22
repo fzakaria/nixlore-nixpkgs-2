@@ -1,17 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packages-config.nix: make sure all GHCs are added to packages.json
-Date: Wed, 22 Dec 2021 20:52:23 +0000
-Message-ID: <151563.c999873323@nixpkgs.nixlore.dev>
-In-Reply-To: <151563@nixpkgs.nixlore.dev>
-References: <151563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dm-haiku: init at 0.0.5
+Date: Wed, 22 Dec 2021 20:54:04 +0000
+Message-ID: <151819.rc774173496@nixpkgs.nixlore.dev>
+In-Reply-To: <151819.patch.ab64a1a9cbdd@nixpkgs.nixlore.dev>
+References: <151819@nixpkgs.nixlore.dev> <151819.patch.ab64a1a9cbdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151563#issuecomment-999873323
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151819#discussion_r774173496
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right…
+> diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    dm-tree
+> +    toolz
+> +  ];
+> +
+> +  pythonImportsCheck = [ "chex" ];
+> +
+> +  meta = with lib; {
+> +    description = "Chex is a library of utilities for helping to write JAX code.";
 
-On `emacs`, my suspicion turns out to be true: `nix-env` uses `getDerivations` which in turn only ever checks for `recurseForDerivations` if [`getDerivation` returns true](https://github.com/NixOS/nix/blob/6f46434f3226784e809158a04a8067036f9e6291/src/libexpr/get-drvs.cc#L353) which counterintuitively only happens [if the passed value is *not* a derivation](https://github.com/NixOS/nix/blob/6f46434f3226784e809158a04a8067036f9e6291/src/libexpr/get-drvs.cc#L283).
+```suggestion
+    description = "Python library for helping to write JAX code";
+```
+
+see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
