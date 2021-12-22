@@ -1,58 +1,23 @@
-From: "khrj" <khrj@users.noreply.github.com>
+From: "evrim" <evrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 'Teamviewer' terminated by Segmentation fault (core dumped)
-Date: Wed, 22 Dec 2021 16:35:37 +0000
-Message-ID: <151784@nixpkgs.nixlore.dev>
+Subject: Re: A question on systemd IPAccounting=yes & IPAddressDeny=any
+Date: Wed, 22 Dec 2021 16:39:03 +0000
+Message-ID: <151770.c999714135@nixpkgs.nixlore.dev>
+In-Reply-To: <151770@nixpkgs.nixlore.dev>
+References: <151770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151784
-X-GitHub-Login: khrj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151770#issuecomment-999714135
+X-GitHub-Login: evrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Teamviewer exits with "Segmentation fault (core dumped)" about 20 seconds after connecting remotely from a device (server is NixOS, client is macOS)
+Yes, that's correct. I wonder if zombie's might fail us in this case.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Launch teamviewer
-2. Connect to NixOS using a remote computer
-3. Teamviewer exits on NixOS machine with `Segmentation fault (core dumped)`
+https://coderedirect.com/questions/181762/process-re-parenting-controlling-who-is-the-new-parent
+https://github.com/opencontainers/runc/issues/971
 
-### Expected behavior
-Teamviewer doesn't quit after 20 seconds of remote access
+The use-cases described are as follows. The parent process dies, becomes a zombie and children are owned by init. If I am right, fork()'d children are also applied seccomp by systemd therefore this case is not applicable here, right?
 
-### Screenshots
-
-![image](https://user-images.githubusercontent.com/44947946/147124643-6c7567b8-ac05-4ac9-a89c-0aa2268568ad.png)
-
-### Additional context
-Possibly fixed in next minor version 15.25.5 (unstable is on 15.24.5)
-
-### Notify maintainers
-@jagajaga
-@jraygauthier
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-- system: `"x86_64-linux"`
- - host os: `Linux 5.10.84, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
- - channels(root): `"nixos-21.05.4481.c5f1ee98224"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
- ```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: teamviewer
-# a list of nixos modules affected by the problem
-module: teamviewer
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/151784
+Also on subreaper:
+https://unix.stackexchange.com/questions/250153/what-is-a-subreaper-process
