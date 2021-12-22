@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.682 -> 2.0.687
-Date: Wed, 22 Dec 2021 22:58:15 +0000
-Message-ID: <151847.c999928807@nixpkgs.nixlore.dev>
-In-Reply-To: <151847@nixpkgs.nixlore.dev>
-References: <151847@nixpkgs.nixlore.dev>
+Subject: Re: python-language-server-0.36.2 not supported for interpreter python3.9 on Nixos 21.11?
+Date: Wed, 22 Dec 2021 23:01:00 +0000
+Message-ID: <151659.c999929778@nixpkgs.nixlore.dev>
+In-Reply-To: <151659@nixpkgs.nixlore.dev>
+References: <151659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151847#issuecomment-999928807
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151659#issuecomment-999929778
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151847` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I don't think the issue is specific to NixOS, it looks like the repo hasn't been updated in a year (and probably doesn't support Python 3.9 upstream).
 
-  1 package built:
-
-- checkov
+The community fork is available at `python-lsp-server`, maybe we should alias `python-language-server` to that now that Plantir's version is completely broken on the latest version of Python?
