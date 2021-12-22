@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDotnetModule: restore and build testProjectFile
-Date: Wed, 22 Dec 2021 01:01:14 +0000
-Message-ID: <151468.c999200391@nixpkgs.nixlore.dev>
-In-Reply-To: <151468@nixpkgs.nixlore.dev>
-References: <151468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update alsa packages
+Date: Wed, 22 Dec 2021 01:14:42 +0000
+Message-ID: <151357.c999206002@nixpkgs.nixlore.dev>
+In-Reply-To: <151357@nixpkgs.nixlore.dev>
+References: <151357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151468#issuecomment-999200391
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151357#issuecomment-999206002
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can only review the changes on OpenTabletDriver, would be interesting that someone can reviews the `buildDotnetModule` changes.
-
-CC @prusnak.
+#151645 #151649 #151646 don't target staging, so I think it's fine.
