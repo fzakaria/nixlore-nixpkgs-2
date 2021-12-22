@@ -1,40 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.weconnect-mqtt: 0.20.0 -> 0.21.0
-Date: Wed, 22 Dec 2021 21:31:13 +0000
-Message-ID: <151832.patch.d5cb587a9cd4@nixpkgs.nixlore.dev>
-In-Reply-To: <151832@nixpkgs.nixlore.dev>
-References: <151832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.angr: 9.0.10730 -> 9.1.10913
+Date: Wed, 22 Dec 2021 21:31:24 +0000
+Message-ID: <151831.c999892582@nixpkgs.nixlore.dev>
+In-Reply-To: <151831@nixpkgs.nixlore.dev>
+References: <151831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151832/commits/d5cb587a9cd4061c3d1fc139bfeea534f11c95e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151831#issuecomment-999892582
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weconnect-mqtt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 151831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-index cda023f1b47c..0e00a08145e6 100644
---- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
-+++ b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "weconnect-mqtt";
--  version = "0.20.0";
-+  version = "0.21.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "tillsteinbach";
-     repo = "WeConnect-mqtt";
-     rev = "v${version}";
--    sha256 = "sha256-RUOOHVX9IY24ZpDE7nQr//JxtQZgowcT5PrTgzaTK6Q=";
-+    sha256 = "sha256-wagFjVXTjYFryaUiVeqU+T9ya+NzUFMX3uPlRZGe1v0=";
-   };
- 
-   propagatedBuildInputs = [
+  16 packages built:
+
+- python38Packages.ailment
+- python38Packages.angr
+- python38Packages.angrcli
+- python38Packages.angrop
+- python38Packages.archinfo
+- python38Packages.claripy
+- python38Packages.cle
+- python38Packages.pyvex
+- python39Packages.ailment
+- python39Packages.angr
+- python39Packages.angrcli
+- python39Packages.angrop
+- python39Packages.archinfo
+- python39Packages.claripy
+- python39Packages.cle
+- python39Packages.pyvex
