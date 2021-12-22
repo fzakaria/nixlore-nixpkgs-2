@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.11] papermc: 1.17.1r97 -> 1.17.1r399
-Date: Wed, 22 Dec 2021 10:44:37 +0000
-Message-ID: <150354.merged.1640169877@nixpkgs.nixlore.dev>
-In-Reply-To: <150354@nixpkgs.nixlore.dev>
-References: <150354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] convos: 6.26 -> 6.42
+Date: Wed, 22 Dec 2021 10:46:56 +0000
+Message-ID: <150538.c999475120@nixpkgs.nixlore.dev>
+In-Reply-To: <150538@nixpkgs.nixlore.dev>
+References: <150538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150354
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150538#issuecomment-999475120
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 669de386eb939fcaf49c244f9e63f4948450e21b.
+@GrahamcOfBorg build perlPackages.TextMarkdownHoedown perlPackages.MojoliciousPluginSyslog perlPackages.CryptPassphraseBcrypt perlPackages.CryptPassphraseArgon
