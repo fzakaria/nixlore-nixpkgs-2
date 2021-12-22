@@ -1,95 +1,85 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/collectd: add nixos test
-Date: Wed, 22 Dec 2021 14:40:40 +0000
-Message-ID: <151765.patch.2efc1fde0a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/collectd: validate config file syntax at build time
+Date: Wed, 22 Dec 2021 14:40:41 +0000
+Message-ID: <151765.patch.ca8d61784710@nixpkgs.nixlore.dev>
 In-Reply-To: <151765@nixpkgs.nixlore.dev>
 References: <151765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151765/commits/2efc1fde0a8746bf4ab33c2d412adbe2fccda9c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151765/commits/ca8d617847109ad90206817a593eaa5e1ce6c958
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix              |  1 +
- nixos/tests/collectd.nix               | 33 ++++++++++++++++++++++++++
- pkgs/tools/system/collectd/default.nix |  5 ++++
- 3 files changed, 39 insertions(+)
- create mode 100644 nixos/tests/collectd.nix
+ .../modules/services/monitoring/collectd.nix  | 21 ++++++++++++++++++-
+ pkgs/tools/system/collectd/default.nix        |  9 ++++++++
+ 2 files changed, 29 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 8f4d800abbfd..8ac2cb7fe790 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -70,6 +70,7 @@ in
-   cloud-init = handleTest ./cloud-init.nix {};
-   cntr = handleTest ./cntr.nix {};
-   cockroachdb = handleTestOn ["x86_64-linux"] ./cockroachdb.nix {};
-+  collectd = handleTest ./collectd.nix {};
-   consul = handleTest ./consul.nix {};
-   containers-bridge = handleTest ./containers-bridge.nix {};
-   containers-custom-pkgs.nix = handleTest ./containers-custom-pkgs.nix {};
-diff --git a/nixos/tests/collectd.nix b/nixos/tests/collectd.nix
-new file mode 100644
-index 000000000000..cb196224a231
---- /dev/null
-+++ b/nixos/tests/collectd.nix
-@@ -0,0 +1,33 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "collectd";
-+  meta = { };
+diff --git a/nixos/modules/services/monitoring/collectd.nix b/nixos/modules/services/monitoring/collectd.nix
+index 660d108587de..8d81737a3ef0 100644
+--- a/nixos/modules/services/monitoring/collectd.nix
++++ b/nixos/modules/services/monitoring/collectd.nix
+@@ -5,7 +5,7 @@ with lib;
+ let
+   cfg = config.services.collectd;
+ 
+-  conf = pkgs.writeText "collectd.conf" ''
++  unvalidated_conf = pkgs.writeText "collectd-unvalidated.conf" ''
+     BaseDir "${cfg.dataDir}"
+     AutoLoadPlugin ${boolToString cfg.autoLoadPlugin}
+     Hostname "${config.networking.hostName}"
+@@ -30,6 +30,15 @@ let
+     ${cfg.extraConfig}
+   '';
+ 
++  conf = if cfg.validateConfig then
++    pkgs.runCommand "collectd.conf" {} ''
++      echo testing ${unvalidated_conf}
++      # collectd -t fails if BaseDir does not exist.
++      sed '1s/^BaseDir.*$/BaseDir "."/' ${unvalidated_conf} > collectd.conf
++      ${package}/bin/collectd -t -C collectd.conf
++      cp ${unvalidated_conf} $out
++    '' else unvalidated_conf;
 +
-+  machine =
-+    { pkgs, ... }:
-+
-+    {
-+      services.collectd = {
-+        enable = true;
-+        plugins = {
-+          rrdtool = ''
-+            DataDir "/var/lib/collectd/rrd"
-+          '';
-+          load = "";
-+        };
-+      };
-+      environment.systemPackages = [ pkgs.rrdtool ];
+   package =
+     if cfg.buildMinimalPackage
+     then minimalPackage
+@@ -43,6 +52,16 @@ in {
+   options.services.collectd = with types; {
+     enable = mkEnableOption "collectd agent";
+ 
++    validateConfig = mkOption {
++      default = true;
++      description = ''
++        Validate the syntax of collectd configuration file at build time.
++        Disable this if you use the Include directive on files unavailable in
++        the build sandbox, or when cross-compiling.
++      '';
++      type = types.bool;
 +    };
 +
-+  testScript = ''
-+    machine.wait_for_unit("collectd.service")
-+    hostname = machine.succeed("hostname").strip()
-+    file = f"/var/lib/collectd/rrd/{hostname}/load/load.rrd"
-+    machine.wait_for_file(file);
-+    machine.succeed(f"rrdinfo {file} | logger")
-+    # check that this file contains a shortterm metric
-+    machine.succeed(f"rrdinfo {file} | grep -F 'ds[shortterm].min = '")
-+    # check that there are frequent updates
-+    machine.succeed(f"cp {file} before")
-+    machine.wait_until_fails(f"cmp before {file}")
-+  '';
-+})
+     package = mkOption {
+       default = pkgs.collectd;
+       defaultText = literalExpression "pkgs.collectd";
 diff --git a/pkgs/tools/system/collectd/default.nix b/pkgs/tools/system/collectd/default.nix
-index 600c5cbfecd3..cdd51aa9fa3e 100644
+index cdd51aa9fa3e..8d272b15acf1 100644
 --- a/pkgs/tools/system/collectd/default.nix
 +++ b/pkgs/tools/system/collectd/default.nix
-@@ -2,6 +2,7 @@
- , autoreconfHook
- , pkg-config
- , libtool
-+, nixosTests
- , ...
- }@args:
- let
-@@ -41,6 +42,10 @@ stdenv.mkDerivation rec {
+@@ -17,6 +17,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1mh97afgq6qgmpvpr84zngh58m0sl1b4wimqgvvk376188q09bjv";
+   };
  
-   enableParallelBuilding = true;
- 
-+  passthru.tests = {
-+    inherit (nixosTests) collectd;
-+  };
++  patches = [
++    # fix -t never printing syntax errors
++    # should be included in next release
++    (fetchpatch {
++      url = "https://github.com/collectd/collectd/commit/3f575419e7ccb37a3b10ecc82adb2e83ff2826e1.patch";
++      sha256 = "0jwjdlfl0dp7mlbwygp6h0rsbaqfbgfm5z07lr5l26z6hhng2h2y";
++    })
++  ];
 +
-   meta = with lib; {
-     description = "Daemon which collects system performance statistics periodically";
-     homepage = "https://collectd.org";
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+   buildInputs = [
+     libtool
