@@ -1,40 +1,17 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openalSoft: support cross-compilation
-Date: Wed, 22 Dec 2021 19:34:41 +0000
-Message-ID: <151815.patch.1674e25fb15f@nixpkgs.nixlore.dev>
-In-Reply-To: <151815@nixpkgs.nixlore.dev>
-References: <151815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: fix !enablePrivSep build, nixos/dhcpcd: assert if dhcpcd would crash
+Date: Wed, 22 Dec 2021 19:35:09 +0000
+Message-ID: <151795.c999816833@nixpkgs.nixlore.dev>
+In-Reply-To: <151795@nixpkgs.nixlore.dev>
+References: <151795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151815/commits/1674e25fb15f3dd83a7338f4b252a6789ded5fc0
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151795#issuecomment-999816833
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It failed with 'missing gnu/stubs-32.h'.
-Adding glibc to buildInputs helps.
+@Izorkin yes, dhcpcd does not function properly (not at all in fact) with privsep enabled and `environment.memoryAllocator.provider` set to something other than `libc` or `scudo`. this new check is intended to prevent people hosing their system by accident.
 
-Co-authored-by: symphorien+git@xlumurb.eu
----
- pkgs/development/libraries/openal-soft/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
-index d28f7b25792e..d2cdebdf3553 100644
---- a/pkgs/development/libraries/openal-soft/default.nix
-+++ b/pkgs/development/libraries/openal-soft/default.nix
-@@ -23,9 +23,12 @@ stdenv.mkDerivation rec {
-       --replace "@OUT@" $out
-   '';
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = lib.optional alsaSupport alsa-lib
-+  buildInputs = lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) stdenv.cc.libc
-+    ++ lib.optional alsaSupport alsa-lib
-     ++ lib.optional pulseSupport libpulseaudio
-     ++ lib.optionals stdenv.isDarwin [ CoreServices AudioUnit AudioToolbox ];
- 
+we've tested the available allocators in VM tests, only libc and scudo are compatible with privsep. for other allocators dhcpcd had to be built without privsep or not used at all.
