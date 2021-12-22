@@ -1,38 +1,36 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] apr-util: support cross-compilation
-Date: Wed, 22 Dec 2021 20:33:31 +0000
-Message-ID: <151823.patch.bca64be89364@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] apr-util: drop FreeBSD override
+Date: Wed, 22 Dec 2021 20:33:32 +0000
+Message-ID: <151823.patch.bc0839b3d6e2@nixpkgs.nixlore.dev>
 In-Reply-To: <151823@nixpkgs.nixlore.dev>
 References: <151823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151823/commits/bca64be89364655b19b44cd28627bca511af5ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151823/commits/bc0839b3d6e286926459f2e56cddd4b953b799bf
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires a small hack to get to work, I don't know how to read autotools scripts :(.
+It's from a long time ago, I don't think it's relevant anymore.
 ---
- pkgs/development/libraries/apr-util/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/all-packages.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/apr-util/default.nix b/pkgs/development/libraries/apr-util/default.nix
-index 0be9da1bb0ee..70632409d0d6 100644
---- a/pkgs/development/libraries/apr-util/default.nix
-+++ b/pkgs/development/libraries/apr-util/default.nix
-@@ -39,6 +39,14 @@ stdenv.mkDerivation rec {
-         "--without-freetds" "--without-berkeley-db" "--without-crypto" ]
-     ;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7c0415235f98..ff4b281e3667 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15723,11 +15723,7 @@ with pkgs;
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };
  
-+  # For some reason, db version 6.9 is selected when cross-compiling.
-+  # It's unclear as to why, it requires someone with more autotools / configure knowledge to go deeper into that.
-+  # Always replacing the link flag with a generic link flag seems to help though, so let's do that for now.
-+  postConfigure = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-+    substituteInPlace Makefile \
-+      --replace "-ldb-6.9" "-ldb"
-+  '';
-+
-   propagatedBuildInputs = [ apr expat libiconv ]
-     ++ optional sslSupport openssl
-     ++ optional bdbSupport db
+-  aprutil = callPackage ../development/libraries/apr-util {
+-    db = if stdenv.isFreeBSD then db4 else db;
+-    # XXX: only the db_185 interface was available through
+-    #      apr with db58 on freebsd (nov 2015), for unknown reasons
+-  };
++  aprutil = callPackage ../development/libraries/apr-util { };
+ 
+   aravis = callPackage ../development/libraries/aravis {
+     inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad;
