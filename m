@@ -1,36 +1,20 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] apr-util: drop FreeBSD override
-Date: Wed, 22 Dec 2021 20:33:32 +0000
-Message-ID: <151823.patch.bc0839b3d6e2@nixpkgs.nixlore.dev>
-In-Reply-To: <151823@nixpkgs.nixlore.dev>
-References: <151823@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.11]_qarte:_4.12.0_=E2=86=92_4.?= =?utf-8?q?15.1?=
+Date: Wed, 22 Dec 2021 20:33:40 +0000
+Message-ID: <151824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151823/commits/bc0839b3d6e286926459f2e56cddd4b953b799bf
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151824
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's from a long time ago, I don't think it's relevant anymore.
----
- pkgs/top-level/all-packages.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #151760.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c0415235f98..ff4b281e3667 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15723,11 +15723,7 @@ with pkgs;
-     autoreconfHook = buildPackages.autoreconfHook269;
-   };
- 
--  aprutil = callPackage ../development/libraries/apr-util {
--    db = if stdenv.isFreeBSD then db4 else db;
--    # XXX: only the db_185 interface was available through
--    #      apr with db58 on freebsd (nov 2015), for unknown reasons
--  };
-+  aprutil = callPackage ../development/libraries/apr-util { };
- 
-   aravis = callPackage ../development/libraries/aravis {
-     inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151824
+base-commit: b28b01e6b6282d2ac05b1a558641a73f2d08df3c
