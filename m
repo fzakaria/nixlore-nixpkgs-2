@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khrj" <khrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocksdb: 6.26.1 -> 6.27.3
-Date: Wed, 22 Dec 2021 16:32:49 +0000
-Message-ID: <151783.patch.4d8e65e376cc@nixpkgs.nixlore.dev>
-In-Reply-To: <151783@nixpkgs.nixlore.dev>
-References: <151783@nixpkgs.nixlore.dev>
+Subject: 'Teamviewer' terminated by Segmentation fault (core dumped)
+Date: Wed, 22 Dec 2021 16:35:37 +0000
+Message-ID: <151784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151783/commits/4d8e65e376ccbdb069a0f80c320f66dc7c1448c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151784
+X-GitHub-Login: khrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocksdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Teamviewer exits with "Segmentation fault (core dumped)" about 20 seconds after connecting remotely from a device (server is NixOS, client is macOS)
 
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index b6a745566b70..9364fdf75d5b 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rocksdb";
--  version = "6.26.1";
-+  version = "6.27.3";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Tx809Q/Mn5C9LbtmTlJN9eDGWPDpJSRhnyNxA4Kq1Fc=";
-+    sha256 = "sha256-s3vBW/vN6lUvOp3vlx/Wo2ZrzobZ2s8MHujFouSU2NM=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Launch teamviewer
+2. Connect to NixOS using a remote computer
+3. Teamviewer exits on NixOS machine with `Segmentation fault (core dumped)`
+
+### Expected behavior
+Teamviewer doesn't quit after 20 seconds of remote access
+
+### Screenshots
+
+![image](https://user-images.githubusercontent.com/44947946/147124643-6c7567b8-ac05-4ac9-a89c-0aa2268568ad.png)
+
+### Additional context
+Possibly fixed in next minor version 15.25.5 (unstable is on 15.24.5)
+
+### Notify maintainers
+@jagajaga
+@jraygauthier
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.10.84, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
+ - channels(root): `"nixos-21.05.4481.c5f1ee98224"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
+ ```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: teamviewer
+# a list of nixos modules affected by the problem
+module: teamviewer
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/151784
