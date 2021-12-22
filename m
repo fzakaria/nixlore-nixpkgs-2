@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.injector: 0.18.4 -> 0.19.0
-Date: Wed, 22 Dec 2021 15:22:20 +0000
-Message-ID: <151688.r838569475@nixpkgs.nixlore.dev>
-In-Reply-To: <151688@nixpkgs.nixlore.dev>
-References: <151688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-redis: 13.0.0 -> 13.1.0
+Date: Wed, 22 Dec 2021 15:22:32 +0000
+Message-ID: <151694.r838569677@nixpkgs.nixlore.dev>
+In-Reply-To: <151694@nixpkgs.nixlore.dev>
+References: <151694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151688#pullrequestreview-838569475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151694#pullrequestreview-838569677
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,10 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 151688 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+Result of nixpkgs-review pr 151694 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
-- gkraken
-- gwe
-- python38Packages.injector
-- python39Packages.injector
+- azure-cli
+- python38Packages.azure-mgmt-redis
+- python39Packages.azure-mgmt-redis
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
