@@ -1,15 +1,33 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "soulomoon" <soulomoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb2 service: don't use dynamic user
-Date: Wed, 22 Dec 2021 11:42:12 +0000
-Message-ID: <151613.c999512817@nixpkgs.nixlore.dev>
-In-Reply-To: <151613@nixpkgs.nixlore.dev>
-References: <151613@nixpkgs.nixlore.dev>
+Subject: Support long name on networking.interfaces
+Date: Wed, 22 Dec 2021 11:42:52 +0000
+Message-ID: <151744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151613#issuecomment-999512817
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151744
+X-GitHub-Login: soulomoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following stock debian unit file sounds resonable, and there is actually not that much benefit using `DynamicUser` here, I would be happy to approve these changes if it does solve your problem. However, I'm more interested in the root cause of it, and if we can solve it in other ways, like setting the correct `WorkingDirectory`.
+### Describe the bug
+Support longer name on networking.interfaces
+### Steps To Reproduce
+set 
+`networking.interfaces.enp0s20f0u1u1Link.wakeOnLan.enable= true;`
+in configuration.nix in nixos
+
+### Expected behavior
+should work with long names
+
+### Screenshots
+```
+       Failed assertions:
+       - The name of networking.interfaces."enp0s20f0u1u1Link" is too long, it needs to be less than 16 characters.
+```
+
+### Additional context
+Add any other context about the problem here.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/151744
