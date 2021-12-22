@@ -1,42 +1,95 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] collectd: validate config at build time
-Date: Wed, 22 Dec 2021 14:40:39 +0000
-Message-ID: <151765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/collectd: add nixos test
+Date: Wed, 22 Dec 2021 14:40:40 +0000
+Message-ID: <151765.patch.2efc1fde0a87@nixpkgs.nixlore.dev>
+In-Reply-To: <151765@nixpkgs.nixlore.dev>
+References: <151765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151765/commits/2efc1fde0a8746bf4ab33c2d412adbe2fccda9c2
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-validate config at build time.
-tested with a newly introduced nixos test.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151765
-base-commit: a2aaaee3d9a46e7d9799b5e3e92d64f3d292361f
+ nixos/tests/all-tests.nix              |  1 +
+ nixos/tests/collectd.nix               | 33 ++++++++++++++++++++++++++
+ pkgs/tools/system/collectd/default.nix |  5 ++++
+ 3 files changed, 39 insertions(+)
+ create mode 100644 nixos/tests/collectd.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 8f4d800abbfd..8ac2cb7fe790 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -70,6 +70,7 @@ in
+   cloud-init = handleTest ./cloud-init.nix {};
+   cntr = handleTest ./cntr.nix {};
+   cockroachdb = handleTestOn ["x86_64-linux"] ./cockroachdb.nix {};
++  collectd = handleTest ./collectd.nix {};
+   consul = handleTest ./consul.nix {};
+   containers-bridge = handleTest ./containers-bridge.nix {};
+   containers-custom-pkgs.nix = handleTest ./containers-custom-pkgs.nix {};
+diff --git a/nixos/tests/collectd.nix b/nixos/tests/collectd.nix
+new file mode 100644
+index 000000000000..cb196224a231
+--- /dev/null
++++ b/nixos/tests/collectd.nix
+@@ -0,0 +1,33 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "collectd";
++  meta = { };
++
++  machine =
++    { pkgs, ... }:
++
++    {
++      services.collectd = {
++        enable = true;
++        plugins = {
++          rrdtool = ''
++            DataDir "/var/lib/collectd/rrd"
++          '';
++          load = "";
++        };
++      };
++      environment.systemPackages = [ pkgs.rrdtool ];
++    };
++
++  testScript = ''
++    machine.wait_for_unit("collectd.service")
++    hostname = machine.succeed("hostname").strip()
++    file = f"/var/lib/collectd/rrd/{hostname}/load/load.rrd"
++    machine.wait_for_file(file);
++    machine.succeed(f"rrdinfo {file} | logger")
++    # check that this file contains a shortterm metric
++    machine.succeed(f"rrdinfo {file} | grep -F 'ds[shortterm].min = '")
++    # check that there are frequent updates
++    machine.succeed(f"cp {file} before")
++    machine.wait_until_fails(f"cmp before {file}")
++  '';
++})
+diff --git a/pkgs/tools/system/collectd/default.nix b/pkgs/tools/system/collectd/default.nix
+index 600c5cbfecd3..cdd51aa9fa3e 100644
+--- a/pkgs/tools/system/collectd/default.nix
++++ b/pkgs/tools/system/collectd/default.nix
+@@ -2,6 +2,7 @@
+ , autoreconfHook
+ , pkg-config
+ , libtool
++, nixosTests
+ , ...
+ }@args:
+ let
+@@ -41,6 +42,10 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru.tests = {
++    inherit (nixosTests) collectd;
++  };
++
+   meta = with lib; {
+     description = "Daemon which collects system performance statistics periodically";
+     homepage = "https://collectd.org";
