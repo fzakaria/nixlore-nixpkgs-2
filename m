@@ -1,37 +1,40 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openalSoft: support cross-compilation
-Date: Wed, 22 Dec 2021 19:34:40 +0000
-Message-ID: <151815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openalSoft: support cross-compilation
+Date: Wed, 22 Dec 2021 19:34:41 +0000
+Message-ID: <151815.patch.1674e25fb15f@nixpkgs.nixlore.dev>
+In-Reply-To: <151815@nixpkgs.nixlore.dev>
+References: <151815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151815/commits/1674e25fb15f3dd83a7338f4b252a6789ded5fc0
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 It failed with 'missing gnu/stubs-32.h'.
-Adding glibc to buildInputs helps when cross-compiling.
+Adding glibc to buildInputs helps.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (output tree appears to be the same)
-  - [x] aarch64-linux (cross-compiled)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: symphorien+git@xlumurb.eu
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151815
-base-commit: e8dc263ca3a794127b7834539c5e1f6d02eccb79
+ pkgs/development/libraries/openal-soft/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
+index d28f7b25792e..d2cdebdf3553 100644
+--- a/pkgs/development/libraries/openal-soft/default.nix
++++ b/pkgs/development/libraries/openal-soft/default.nix
+@@ -23,9 +23,12 @@ stdenv.mkDerivation rec {
+       --replace "@OUT@" $out
+   '';
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = lib.optional alsaSupport alsa-lib
++  buildInputs = lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) stdenv.cc.libc
++    ++ lib.optional alsaSupport alsa-lib
+     ++ lib.optional pulseSupport libpulseaudio
+     ++ lib.optionals stdenv.isDarwin [ CoreServices AudioUnit AudioToolbox ];
+ 
