@@ -1,15 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Ptival" <Ptival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreclr: remove from nixpkgs
-Date: Wed, 22 Dec 2021 17:09:22 +0000
-Message-ID: <151788.c999734427@nixpkgs.nixlore.dev>
-In-Reply-To: <151788@nixpkgs.nixlore.dev>
-References: <151788@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_coqPackages.paco:_4.1.1_=E2=86=92_4.1.2?=
+Date: Wed, 22 Dec 2021 17:12:41 +0000
+Message-ID: <151786.r838676689@nixpkgs.nixlore.dev>
+In-Reply-To: <151786@nixpkgs.nixlore.dev>
+References: <151786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151788#issuecomment-999734427
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151786#pullrequestreview-838676689
+X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151788` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: Ptival <Ptival@users.noreply.github.com>
