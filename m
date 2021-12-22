@@ -1,43 +1,64 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dhcpcd: fix !enablePrivSep build, nixos/dhcpcd: assert if dhcpcd would crash
-Date: Wed, 22 Dec 2021 17:44:26 +0000
-Message-ID: <151795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dhcpcd: fix privsep enabling, passthru enablePrivSep
+Date: Wed, 22 Dec 2021 17:44:27 +0000
+Message-ID: <151795.patch.800151e6afc4@nixpkgs.nixlore.dev>
+In-Reply-To: <151795@nixpkgs.nixlore.dev>
+References: <151795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151795/commits/800151e6afc43fa7fdce28df1638411fb65c79cb
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+dhcpcd automatically enables privsep if it can find a suitably named
+user on the system, which makes it impossible to build dhcpcd without
+privsep on a system that's currently running dhcpcd with privsep
+enabled.
 
-https://github.com/NixOS/nixpkgs/issues/151696
-
-dhcpcd hang-crashes with some of the malloc options we have (which is dangerous when auto-updates are enabled). also can't currently be built without privsep on a system that has privsep enabled.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+also passthru whether privsep is enabled so that the module can check
+it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151795
-base-commit: 2ca1e9e4aa4849e3310687fe6a2131d80258e777
+ pkgs/tools/networking/dhcpcd/default.nix | 21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
+index d60c87e51ff9..1cd1918e3c87 100644
+--- a/pkgs/tools/networking/dhcpcd/default.nix
++++ b/pkgs/tools/networking/dhcpcd/default.nix
+@@ -34,12 +34,16 @@ stdenv.mkDerivation rec {
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+   ]
+-  ++ lib.optionals enablePrivSep [
+-    "--enable-privsep"
+-    # dhcpcd disables privsep if it can't find the default user,
+-    # so we explicitly specify a user.
+-    "--privsepuser=dhcpcd"
+-  ];
++  ++ (
++    if ! enablePrivSep
++    then [ "--disable-privsep" ]
++    else [
++      "--enable-privsep"
++      # dhcpcd disables privsep if it can't find the default user,
++      # so we explicitly specify a user.
++      "--privsepuser=dhcpcd"
++    ]
++  );
+ 
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+ 
+@@ -50,7 +54,10 @@ stdenv.mkDerivation rec {
+   # Check that the udev plugin got built.
+   postInstall = lib.optionalString (udev != null) "[ -e ${placeholder "out"}/lib/dhcpcd/dev/udev.so ]";
+ 
+-  passthru.tests = { inherit (nixosTests.networking.scripted) macvlan dhcpSimple dhcpOneIf; };
++  passthru = {
++    inherit enablePrivSep;
++    tests = { inherit (nixosTests.networking.scripted) macvlan dhcpSimple dhcpOneIf; };
++  };
+ 
+   meta = with lib; {
+     description = "A client for the Dynamic Host Configuration Protocol (DHCP)";
