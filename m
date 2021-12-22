@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbs: 1.20.1 -> 1.21.0
-Date: Wed, 22 Dec 2021 19:17:36 +0000
-Message-ID: <151810.patch.07ba360430c9@nixpkgs.nixlore.dev>
-In-Reply-To: <151810@nixpkgs.nixlore.dev>
-References: <151810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: fix !enablePrivSep build, nixos/dhcpcd: assert if dhcpcd would crash
+Date: Wed, 22 Dec 2021 19:26:18 +0000
+Message-ID: <151795.c999811963@nixpkgs.nixlore.dev>
+In-Reply-To: <151795@nixpkgs.nixlore.dev>
+References: <151795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151810/commits/07ba360430c9210dc4593e42ec3ab086e11673cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151795#issuecomment-999811963
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/qbs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Error build systemd with use hardening profile and custom memoryAllocator:
+```
+  imports = [
+    <nixpkgs/nixos/modules/installer/scan/not-detected.nix>
+    <nixpkgs/nixos/modules/profiles/hardened.nix>
+  ];
 
-diff --git a/pkgs/development/tools/build-managers/qbs/default.nix b/pkgs/development/tools/build-managers/qbs/default.nix
-index 502c5e638fff..e09aeea75a32 100644
---- a/pkgs/development/tools/build-managers/qbs/default.nix
-+++ b/pkgs/development/tools/build-managers/qbs/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   pname = "qbs";
- 
--  version = "1.20.1";
-+  version = "1.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "qbs";
-     repo = "qbs";
-     rev = "v${version}";
--    sha256 = "sha256-tqpQ+TpcpD6o/7CtJOMfBQHGK0OX3pVhPHdpVHXplFs=";
-+    sha256 = "sha256-jlJ7bk+lKBUs+jB6MTMe2Qxhf7BA7s5M9Xa2Dnx2UJs=";
-   };
- 
-   nativeBuildInputs = [ qmake ];
+  environment.memoryAllocator.provider = "jemalloc";
+
+```
+Error:
+```
+       Failed assertions:
+       - dhcpcd with privilege separation is incompatible with chosen system malloc
+(use '--show-trace' to show detailed location information)
+
+```
