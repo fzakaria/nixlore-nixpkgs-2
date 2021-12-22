@@ -1,37 +1,39 @@
-From: "dnadlinger" <dnadlinger@users.noreply.github.com>
+From: "David Nadlinger" <code@klickverbot.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.isodate: 0.6.0 -> 0.6.1
-Date: Wed, 22 Dec 2021 02:41:53 +0000
-Message-ID: <151670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.isodate: 0.6.0 -> 0.6.1
+Date: Wed, 22 Dec 2021 02:41:54 +0000
+Message-ID: <151670.patch.175a37af73eb@nixpkgs.nixlore.dev>
+In-Reply-To: <151670@nixpkgs.nixlore.dev>
+References: <151670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151670/commits/175a37af73eb8d66af130cb9f2827ac47a0a5156
 X-GitHub-Login: dnadlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-0.6.0 tests don't pass on Python 3.10.
+This fixes building for Python 3.10.
 
 GitHub: Fixes #151664.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151670
-base-commit: 81cef6b70fb5d5cdba5a0fef3f714c2dadaf0d6d
+ pkgs/development/python-modules/isodate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/isodate/default.nix b/pkgs/development/python-modules/isodate/default.nix
+index 19a643d216ac..21bcc3ed90a3 100644
+--- a/pkgs/development/python-modules/isodate/default.nix
++++ b/pkgs/development/python-modules/isodate/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "isodate";
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2e364a3d5759479cdb2d37cce6b9376ea504db2ff90252a2e5b7cc89cc9ff2d8";
++    sha256 = "SMWIHefosKDWSMsCTIBi3ITnuEDtgehkx2FP08Envek=";
+   };
+ 
+   propagatedBuildInputs = [ six ];
