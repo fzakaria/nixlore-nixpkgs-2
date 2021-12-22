@@ -1,17 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mono fails to build on aarch64-darwin
-Date: Wed, 22 Dec 2021 14:14:13 +0000
-Message-ID: <151720.c999607626@nixpkgs.nixlore.dev>
-In-Reply-To: <151720@nixpkgs.nixlore.dev>
-References: <151720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srain: 1.3.0 -> 1.3.1
+Date: Wed, 22 Dec 2021 14:18:14 +0000
+Message-ID: <151759.r838502612@nixpkgs.nixlore.dev>
+In-Reply-To: <151759@nixpkgs.nixlore.dev>
+References: <151759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151720#issuecomment-999607626
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151759#pullrequestreview-838502612
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @thoughtpolice @vrthra @obadz 
+Approved.
 
-cc @NixOS/darwin-maintainers
+Reviewed-by: wineee <wineee@users.noreply.github.com>
