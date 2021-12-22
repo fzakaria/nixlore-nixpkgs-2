@@ -1,40 +1,15 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.parany: 12.1.1 -> 12.1.2
-Date: Wed, 22 Dec 2021 07:41:56 +0000
-Message-ID: <151703.patch.18e4576a2da8@nixpkgs.nixlore.dev>
-In-Reply-To: <151703@nixpkgs.nixlore.dev>
-References: <151703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy37: reinit
+Date: Wed, 22 Dec 2021 07:46:48 +0000
+Message-ID: <151652.c999356381@nixpkgs.nixlore.dev>
+In-Reply-To: <151652@nixpkgs.nixlore.dev>
+References: <151652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151703/commits/18e4576a2da839182e57d9f510097604f1b1bdf5
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151652#issuecomment-999356381
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/parany/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/parany/default.nix b/pkgs/development/ocaml-modules/parany/default.nix
-index 29213031f358..4f072391deb0 100644
---- a/pkgs/development/ocaml-modules/parany/default.nix
-+++ b/pkgs/development/ocaml-modules/parany/default.nix
-@@ -2,7 +2,7 @@
- 
- buildDunePackage rec {
-   pname = "parany";
--  version = "12.1.1";
-+  version = "12.1.2";
- 
-   useDune2 = true;
-   minimumOCamlVersion = "4.03.0";
-@@ -11,7 +11,7 @@ buildDunePackage rec {
-     owner = "UnixJunkie";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0s2sbmywy4yyh69dcrcqd85hd8jcd7qgfczy79nam4bvn87bjm72";
-+    sha256 = "yOeJzb2Wr6jA4efI9/fuqDCl/Tza3zxT3YjAiJmhHHg=";
-   };
- 
-   propagatedBuildInputs = [ ocamlnet cpu ];
+PyPy3.8 fails test earlier, the tests are written for CPython, `withPackages` being broken for PyPy is known issue.
