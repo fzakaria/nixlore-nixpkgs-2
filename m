@@ -1,40 +1,81 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "ppom" <ppom@ppom.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mmctl: init at 6.2.1
-Date: Wed, 22 Dec 2021 16:07:34 +0000
-Message-ID: <151779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mmctl: init at 6.2.1
+Date: Wed, 22 Dec 2021 16:07:35 +0000
+Message-ID: <151779.patch.5cd968edbe3f@nixpkgs.nixlore.dev>
+In-Reply-To: <151779@nixpkgs.nixlore.dev>
+References: <151779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151779/commits/5cd968edbe3fe3c52b5083a6bd97a928ce4ccfb4
 X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`mmctl` is a usefool tool for Mattermost server admins.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151779
-base-commit: 56c2f8f1cc41244275911aceb43b9ca4d33b82ef
+ maintainers/maintainer-list.nix   |  6 ++++++
+ pkgs/tools/misc/mmctl/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 3 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/misc/mmctl/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7dab3223c3cc..ac1983a5cdc9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9423,6 +9423,12 @@
+       fingerprint = "48AD DE10 F27B AFB4 7BB0  CCAF 2D25 95A0 0D08 ACE0";
+     }];
+   };
++  ppom = {
++    name = "Paco Pompeani";
++    email = "paco@ecomail.io";
++    github = "aopom";
++    githubId = 38916722;
++  };
+   pradeepchhetri = {
+     email = "pradeep.chhetri89@gmail.com";
+     github = "pradeepchhetri";
+diff --git a/pkgs/tools/misc/mmctl/default.nix b/pkgs/tools/misc/mmctl/default.nix
+new file mode 100644
+index 000000000000..50648716e1c3
+--- /dev/null
++++ b/pkgs/tools/misc/mmctl/default.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchFromGitHub, buildGoModule }:
++buildGoModule rec {
++  pname = "mmctl";
++  version = "6.2.1";
++
++  src = fetchFromGitHub {
++    owner = "mattermost";
++    repo = "mmctl";
++    rev = "v${version}";
++    sha256 = "sha256-DhkBiczQ+4iwoufHMuy6Fn3a4q7gvkKGXTfLcUCCKis=";
++  };
++
++  vendorSha256 = null;
++
++  checkPhase = "make test";
++
++  meta = with lib; {
++    description = "A remote CLI tool for Mattermost";
++    homepage = "https://github.com/mattermost/mmctl";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ppom ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 35df2181c851..cf7df0a4300a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3411,6 +3411,8 @@ with pkgs;
+ 
+   mlarchive2maildir = callPackage ../applications/networking/mailreaders/mlarchive2maildir { };
+ 
++  mmctl = callPackage ../tools/misc/mmctl { };
++
+   molly-brown = callPackage ../servers/gemini/molly-brown { };
+ 
+   monetdb = callPackage ../servers/sql/monetdb { };
