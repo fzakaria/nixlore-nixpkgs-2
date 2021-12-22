@@ -1,37 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dnadlinger" <dnadlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weather: 2.4.1 -> 2.4.2
-Date: Wed, 22 Dec 2021 02:40:09 +0000
-Message-ID: <151669.patch.fa3949bc059a@nixpkgs.nixlore.dev>
-In-Reply-To: <151669@nixpkgs.nixlore.dev>
-References: <151669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.isodate: 0.6.0 -> 0.6.1
+Date: Wed, 22 Dec 2021 02:41:53 +0000
+Message-ID: <151670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151669/commits/fa3949bc059a55686ab77678decdc5a1dd6de118
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151670
+X-GitHub-Login: dnadlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/weather/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/weather/default.nix b/pkgs/applications/misc/weather/default.nix
-index bd5a117f0f43..12edfe280be7 100644
---- a/pkgs/applications/misc/weather/default.nix
-+++ b/pkgs/applications/misc/weather/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, pythonPackages, installShellFiles }:
- 
- stdenv.mkDerivation rec {
--  version = "2.4.1";
-+  version = "2.4.2";
-   pname = "weather";
- 
-   src = fetchurl {
-     url = "http://fungi.yuggoth.org/weather/src/${pname}-${version}.tar.xz";
--    sha256 = "0nf680dl7a2vlgavdhj6ljq8a7lkhvr6zghkpzad53vmilxsndys";
-+    sha256 = "sha256-qJl5rFDk31Fm+tmR6+Iiihcx6qyd9alHz2L672pNJsc=";
-   };
- 
-   nativeBuildInputs = [
+0.6.0 tests don't pass on Python 3.10.
+
+GitHub: Fixes #151664.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151670
+base-commit: 81cef6b70fb5d5cdba5a0fef3f714c2dadaf0d6d
