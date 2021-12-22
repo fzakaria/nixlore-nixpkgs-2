@@ -1,19 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: patch for uname to show the correct arch on arm macos
-Date: Wed, 22 Dec 2021 09:26:12 +0000
-Message-ID: <151484.c999421387@nixpkgs.nixlore.dev>
-In-Reply-To: <151484@nixpkgs.nixlore.dev>
-References: <151484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDotnetModule: restore and build testProjectFile
+Date: Wed, 22 Dec 2021 09:26:48 +0000
+Message-ID: <151468.c999421800@nixpkgs.nixlore.dev>
+In-Reply-To: <151468@nixpkgs.nixlore.dev>
+References: <151468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151484#issuecomment-999421387
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151468#issuecomment-999421800
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like nixpkgs coreutils is not rosetta aware like apple's uname, regardless of the patch, that's strange since I see `sysctl hw.cputype` does return two different values, so if coreutils calls that it should get the different values.
-> 
-> I don't understand why it changed from arm to x86 when we upgraded coreutils, but it doesn't seem related to this PR.
+Please fix build failure of `jackett` on x86_64-darwin: https://github.com/NixOS/nixpkgs/pull/151468/checks?check_run_id=4588836733
 
-I think it would be undesireable for our coreutils uname to be rosetta aware though, as it would break compiling x86_64 stuff on aarch64-darwin natively using Rosetta in a lot of cases.
+The `jackett` also fail on aarch64-darwin, but that is because we don't have mono there, let's track that in a separate issue: https://github.com/NixOS/nixpkgs/issues/151720
+
+Maybe we can just set `doCheck = !(stdenv.isDarwin && stdenv.isAarch64); # mono is not available on aarch64-darwin` ?
