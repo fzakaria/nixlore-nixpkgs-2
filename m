@@ -1,19 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] collectd: validate config at build time
-Date: Wed, 22 Dec 2021 15:42:04 +0000
-Message-ID: <151765.r838592898@nixpkgs.nixlore.dev>
-In-Reply-To: <151765@nixpkgs.nixlore.dev>
-References: <151765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libadwaita: 1.0.0.alpha.3 -> 1.0.0.alpha.4
+Date: Wed, 22 Dec 2021 15:43:33 +0000
+Message-ID: <151757.c999675180@nixpkgs.nixlore.dev>
+In-Reply-To: <151757@nixpkgs.nixlore.dev>
+References: <151757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151765#pullrequestreview-838592898
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151757#issuecomment-999675180
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nit: change commit title "collectd: add nixos test" to "nixos/collectd: add test".
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Can someone who runs GNOME on their system try running `authenticator` after this upgrade?
+```
+NIXPKGS_ALLOW_BROKEN=1 nix-build -A authenticator && ./result/bin/authenticator
+```
+Also see https://github.com/NixOS/nixpkgs/pull/149454.
+cc @bobby285271
