@@ -1,17 +1,45 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A question on systemd IPAccounting=yes & IPAddressDeny=any
-Date: Wed, 22 Dec 2021 16:27:48 +0000
-Message-ID: <151770.c999706609@nixpkgs.nixlore.dev>
-In-Reply-To: <151770@nixpkgs.nixlore.dev>
-References: <151770@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] fltk*: Bump
+Date: Wed, 22 Dec 2021 16:28:57 +0000
+Message-ID: <151782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151770#issuecomment-999706609
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151782
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That seems to be the case. I wonder the security implications. Are there any common cases where a RCE might be able to make use of this behaviour? Maybe replacing current binary via execve() or so.
+###### Motivation for this change
+Bumping fltk versions.
 
-From the top of my head: They'd have to be able to create a process that *is not* a child of the process that is being exploited. That would required another process in the namespace to exist.
+WIPs:
+- [x] [1.3.8 was released a month ago](https://www.fltk.org/articles.php?L1782) but didn't get a tag on the GitHub repo. I'll open an issue about it
+- [x] Test if it & reverse dependencies build & work on all platforms (I can test x86_64-{linux,darwin} and aarch64-linux)
+- [ ] Test if any patches/workarounds can be removed
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151782
+base-commit: 6a6c2992d4abf768b8b29c41317dc7db7439cf34
