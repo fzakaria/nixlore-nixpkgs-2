@@ -1,84 +1,41 @@
-From: "Jonas Chevalier" <zimbatm@zimbatm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "gitlab-runner: 14.5.2 -> 14.6.0 (#151600)"
-Date: Wed, 22 Dec 2021 22:23:12 +0000
-Message-ID: <151843.patch.e2d51134f636@nixpkgs.nixlore.dev>
-In-Reply-To: <151843@nixpkgs.nixlore.dev>
-References: <151843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins: update
+Date: Wed, 22 Dec 2021 22:26:53 +0000
+Message-ID: <151844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151843/commits/e2d51134f6364a9b9b9126e193d8c9f83a748bef
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151844
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit b03be5896e23609d7f417681e761d2a600d9103d.
----
- ...nner-don-t-checked-for-fixed-runtime.patch | 30 +++++++++++++++++++
- .../gitlab-runner/default.nix                 |  5 ++--
- 2 files changed, 33 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/tools/continuous-integration/gitlab-runner/0001-gitlab-runner-don-t-checked-for-fixed-runtime.patch
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/0001-gitlab-runner-don-t-checked-for-fixed-runtime.patch b/pkgs/development/tools/continuous-integration/gitlab-runner/0001-gitlab-runner-don-t-checked-for-fixed-runtime.patch
-new file mode 100644
-index 000000000000..a1736d83a656
---- /dev/null
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/0001-gitlab-runner-don-t-checked-for-fixed-runtime.patch
-@@ -0,0 +1,30 @@
-+From 13c633bf0075daa6ff973f368a25cf205caa017e Mon Sep 17 00:00:00 2001
-+From: Pascal Bach <pascal.bach@nextrem.ch>
-+Date: Sat, 11 Dec 2021 10:07:01 +0100
-+Subject: [PATCH] gitlab-runner: don't checked for fixed runtime
-+
-+We already use 1.16.12 which has the proper fix
-+---
-+ helpers/patches/issue_28732/syscall.go | 7 +------
-+ 1 file changed, 1 insertion(+), 6 deletions(-)
-+
-+diff --git a/helpers/patches/issue_28732/syscall.go b/helpers/patches/issue_28732/syscall.go
-+index 580513b57..fa9e4cc85 100644
-+--- a/helpers/patches/issue_28732/syscall.go
-++++ b/helpers/patches/issue_28732/syscall.go
-+@@ -2,11 +2,6 @@
-+ 
-+ package issue_28732
-+ 
-+-import (
-+-	"syscall"
-+-)
-+-
-+ func AssertFixPresent() {
-+-	// Ensure that Issue28732Fix fixed runtime is used
-+-	syscall.Issue28732Fix()
-++	// Issue already fixed by using go 1.16.12
-+ }
-+-- 
-+2.34.0
-+
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index 2aa7e6542bf4..d902b5f4c6a1 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
- 
- let
--  version = "14.6.0";
-+  version = "14.5.2";
- in
- buildGoPackage rec {
-   inherit version;
-@@ -19,11 +19,12 @@ buildGoPackage rec {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "1sgz8gri51i2pxnzzkcvwx5ncw1rjz7ain82hlcx6f3874qfsniy";
-+    sha256 = "07mr9w1rp3rnrlixmqziin1gw78s3gncg47b4z9h9zzpy3acy3xd";
-   };
- 
-   patches = [
-     ./fix-shell-path.patch
-+    ./0001-gitlab-runner-don-t-checked-for-fixed-runtime.patch
-   ];
- 
-   meta = with lib; {
+###### Motivation for this change
+- vimPlugins: update
+- tree-sitter: update grammars
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151844
+base-commit: f01adc7b35a8f80e82f3466e6d873b8b9c8f1b28
