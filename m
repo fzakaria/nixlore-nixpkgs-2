@@ -1,25 +1,51 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: validate /etc/tmpfiles.d content
-Date: Wed, 22 Dec 2021 20:45:37 +0000
-Message-ID: <151826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: validate /etc/tmpfiles.d content
+Date: Wed, 22 Dec 2021 20:45:38 +0000
+Message-ID: <151826.patch.6c946836b47f@nixpkgs.nixlore.dev>
+In-Reply-To: <151826@nixpkgs.nixlore.dev>
+References: <151826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151826/commits/6c946836b47ff6267dbb474cc83413c0f2493026
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I often do mistakes in systemd.tmpfiles.rules, and when I do, they can go unnoticed for some time.
-So I wanted to have some build time validation. But systemd-tmpfiles has no config-validation command line switch, so I used the following trick: by passing `--exclude-prefix=/` I can have systemd-tmpfiles parse the config file but not do anything.
-I turns out systemd-tmpfile is quite permissive: for example, it allows any number of argument after `$letter $file`, including missing mandatory arguments and extra arguments to letters that don't accept any. When this happens, it simply ignores the rule and returns 0. In the end this only catches very few kind of errors:
-* non existing letters
-* non absolute files
-and not much more.
-We could detect more errors by parsing warning messages (for example `e /file - - - - something_unexpected` generates a warning), but this would be fragile, and there are false positives as systemd-tmpfiles tries to resolve users inside the sandbox. Overall I'm kind of underwhelmed, and it might make sense to not merge this at all.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151826
-base-commit: e8e6baf7fc40f91e4d1028e873517cae1a566070
+ nixos/modules/system/boot/systemd.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index ec5dea075bbc..5f63bbb8d435 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -756,6 +756,12 @@ in
+       '';
+     };
+ 
++    systemd.tmpfiles.validateConfig = mkOption {
++      type = types.bool;
++      default = true;
++      description = "Validate the syntax of tmpfiles rules at build time.";
++    };
++
+     systemd.tmpfiles.rules = mkOption {
+       type = types.listOf types.str;
+       default = [];
+@@ -1050,7 +1056,14 @@ in
+           done
+         '' + concatMapStrings (name: optionalString (hasPrefix "tmpfiles.d/" name) ''
+           rm -f $out/${removePrefix "tmpfiles.d/" name}
+-        '') config.system.build.etc.passthru.targets;
++        '') config.system.build.etc.passthru.targets
++        + optionalString cfg.tmpfiles.validateConfig ''
++          for file in $out/*.conf; do
++            echo validating $file
++            # --exclude-prefix / allows to run systemd-tmpfiles without touching the fs but still after parsing config
++            ${cfg.package}/bin/systemd-tmpfiles --create --exclude-prefix / $file
++          done
++        '';
+       }) + "/*";
+ 
+       "systemd/system-generators" = { source = hooks "generators" cfg.generators; };
