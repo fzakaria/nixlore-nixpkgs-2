@@ -1,31 +1,25 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dm-haiku: init at 0.0.5
-Date: Wed, 22 Dec 2021 20:54:04 +0000
-Message-ID: <151819.rc774173496@nixpkgs.nixlore.dev>
+Date: Wed, 22 Dec 2021 20:55:28 +0000
+Message-ID: <151819.rc774174117@nixpkgs.nixlore.dev>
 In-Reply-To: <151819.patch.ab64a1a9cbdd@nixpkgs.nixlore.dev>
 References: <151819@nixpkgs.nixlore.dev> <151819.patch.ab64a1a9cbdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151819#discussion_r774173496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151819#discussion_r774174117
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    dm-tree
-> +    toolz
-> +  ];
-> +
-> +  pythonImportsCheck = [ "chex" ];
-> +
-> +  meta = with lib; {
-> +    description = "Chex is a library of utilities for helping to write JAX code.";
+> diff --git a/pkgs/development/python-modules/dm-haiku/default.nix b/pkgs/development/python-modules/dm-haiku/default.nix
+> @@ -0,0 +1,41 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchFromGitHub
+> +, numpy
+
+Not used
 
 ```suggestion
-    description = "Python library for helping to write JAX code";
 ```
-
-see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
