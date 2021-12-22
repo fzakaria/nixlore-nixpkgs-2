@@ -1,15 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dhcpcd: fix !enablePrivSep build, nixos/dhcpcd: assert if dhcpcd would crash
-Date: Wed, 22 Dec 2021 21:06:03 +0000
-Message-ID: <151795.c999879982@nixpkgs.nixlore.dev>
-In-Reply-To: <151795@nixpkgs.nixlore.dev>
-References: <151795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dm-haiku: init at 0.0.5
+Date: Wed, 22 Dec 2021 21:06:35 +0000
+Message-ID: <151819.rc774179039@nixpkgs.nixlore.dev>
+In-Reply-To: <151819.patch.ab64a1a9cbdd@nixpkgs.nixlore.dev>
+References: <151819@nixpkgs.nixlore.dev> <151819.patch.ab64a1a9cbdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151795#issuecomment-999879982
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151819#discussion_r774179039
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-okay, you have hit exactly the error this PR is intended to prevent from happening.
+> diff --git a/pkgs/development/python-modules/jmp/default.nix b/pkgs/development/python-modules/jmp/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    jax
+> +    jaxlib
+> +  ];
+> +
+> +  # Test uses unsupported pytest
+
+What does this mean? Too old?
