@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 7.3.2 -> 7.3.3, 6.9.1 -> 6.9.2, pdftk: 3.3.1 -> 3.3.2
-Date: Wed, 22 Dec 2021 17:08:41 +0000
-Message-ID: <151790.c999733896@nixpkgs.nixlore.dev>
-In-Reply-To: <151790@nixpkgs.nixlore.dev>
-References: <151790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreclr: remove from nixpkgs
+Date: Wed, 22 Dec 2021 17:09:07 +0000
+Message-ID: <151788.c999734250@nixpkgs.nixlore.dev>
+In-Reply-To: <151788@nixpkgs.nixlore.dev>
+References: <151788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151790#issuecomment-999733896
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151788#issuecomment-999734250
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+azure-function-core-tools is just referencing coreclr actually it doesn't use it.
