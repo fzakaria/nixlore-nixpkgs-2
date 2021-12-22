@@ -1,69 +1,51 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] basic-release-checks: check platforms in parallel
-Date: Wed, 22 Dec 2021 21:25:20 +0000
-Message-ID: <151830.patch.4ca0356eaa34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] make-tarball: generate packages.json in the background
+Date: Wed, 22 Dec 2021 21:25:21 +0000
+Message-ID: <151830.patch.480def23278a@nixpkgs.nixlore.dev>
 In-Reply-To: <151830@nixpkgs.nixlore.dev>
 References: <151830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151830/commits/4ca0356eaa34e00d0e34e953490cd830f2e469fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151830/commits/480def23278a8f538fa54b370eeb0dc4060e45db
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Spawns one "thread" per platform that does both evals sequentially
+packages.json is now generated while find-tarbals is checked
 
-Each process needs about ~6G max and we have 3 platforms which means a total
-memory usage of 18G which is lower than a full eval (20G).
+It requires very little memory comparatively and even if both processes used
+their max at the same time, they'd still require less than the eval-release
+check before (20G).
 ---
- .../nixpkgs-basic-release-checks.nix          | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ pkgs/top-level/make-tarball.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/nixpkgs-basic-release-checks.nix b/pkgs/top-level/nixpkgs-basic-release-checks.nix
-index 758c8bf06c36..b25f908afabe 100644
---- a/pkgs/top-level/nixpkgs-basic-release-checks.nix
-+++ b/pkgs/top-level/nixpkgs-basic-release-checks.nix
-@@ -29,30 +29,35 @@ pkgs.runCommand "nixpkgs-release-checks" { src = nixpkgs; buildInputs = [nix]; }
-         exit 1
+diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
+index c5a5a4376999..d94f7af21fce 100644
+--- a/pkgs/top-level/make-tarball.nix
++++ b/pkgs/top-level/make-tarball.nix
+@@ -50,6 +50,11 @@ pkgs.releaseTools.sourceTarball {
+     header "checking eval-release.nix"
+     nix-instantiate --eval --strict --show-trace ./maintainers/scripts/eval-release.nix > /dev/null
+ 
++    header "generating packages.json"
++    mkdir -p $out/nix-support
++    echo -n '{"version":2,"packages":' > tmp
++    nix-env -f . -I nixpkgs=$src -qa --json --arg config 'import ${./packages-config.nix}' "''${opts[@]}" >> tmp &
++
+     header "checking find-tarballs.nix"
+     nix-instantiate --readonly-mode --eval --strict --show-trace --json \
+        ./maintainers/scripts/find-tarballs.nix \
+@@ -61,10 +66,7 @@ pkgs.releaseTools.sourceTarball {
+       exit 1
      fi
  
-+    platforms=(${pkgs.lib.concatStringsSep " " supportedSystems})
-     # Check that all-packages.nix evaluates on a number of platforms without any warnings.
--    for platform in ${pkgs.lib.concatStringsSep " " supportedSystems}; do
-+    for platform in ''${platforms[@]} ; do
-         header "checking Nixpkgs on $platform"
- 
--        nix-env -f $src \
-+        (nix-env -f $src \
-             --show-trace --argstr system "$platform" \
-             --arg config '{ allowAliases = false; }' \
-             --option experimental-features 'no-url-literals' \
-             -qa --drv-path --system-filter \* --system \
--            "''${opts[@]}" 2>&1 >/dev/null | tee eval-warnings.log
-+            "''${opts[@]}" 2>&1 >/dev/null | tee eval-warnings-$platform.log) &
-+    done
+-    header "generating packages.json"
+-    mkdir -p $out/nix-support
+-    echo -n '{"version":2,"packages":' > tmp
+-    nix-env -f . -I nixpkgs=$src -qa --json --arg config 'import ${./packages-config.nix}' "''${opts[@]}" >> tmp
 +    wait
- 
--        if [ -s eval-warnings.log ]; then
-+    for platform in ''${platforms[@]} ; do
-+        if [ -s eval-warnings-$platform.log ]; then
-             echo "Nixpkgs on $platform evaluated with warnings, aborting"
-             exit 1
-         fi
--        rm eval-warnings.log
-+        rm eval-warnings-$platform.log
- 
--        nix-env -f $src \
-+        (nix-env -f $src \
-             --show-trace --argstr system "$platform" \
-             --arg config '{ allowAliases = false; }' \
-             --option experimental-features 'no-url-literals' \
-             -qa --drv-path --system-filter \* --system --meta --xml \
--            "''${opts[@]}" > /dev/null
-+            "''${opts[@]}" > /dev/null) &
-     done
-+    wait
- 
-     touch $out
- ''
+     echo -n '}' >> tmp
+     packages=$out/packages.json.br
+     < tmp sed "s|$(pwd)/||g" | jq -c | brotli -9 > $packages
