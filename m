@@ -1,33 +1,21 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] corectrl: add additional runtime deps
-Date: Wed, 22 Dec 2021 00:07:16 +0000
-Message-ID: <151655.patch.fa7013ffacbd@nixpkgs.nixlore.dev>
-In-Reply-To: <151655@nixpkgs.nixlore.dev>
-References: <151655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] vala-lint: fix build on vala-0.54
+Date: Wed, 22 Dec 2021 00:11:51 +0000
+Message-ID: <151656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151655/commits/fa7013ffacbdb4aa22fb6cc676f857523e95402a
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151656
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lscpu and pidof
-https://gitlab.com/corectrl/corectrl/-/wikis/Installation#optional-runtime-dependencies
----
- pkgs/applications/misc/corectrl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Without the change the build fails as:
 
-diff --git a/pkgs/applications/misc/corectrl/default.nix b/pkgs/applications/misc/corectrl/default.nix
-index 8d12f820e8af..8ec80e995228 100644
---- a/pkgs/applications/misc/corectrl/default.nix
-+++ b/pkgs/applications/misc/corectrl/default.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec{
- 
-   cmakeFlags = [ "-DWITH_PCI_IDS_PATH=${hwdata}/share/hwdata/pci.ids" ];
- 
--  runtimeDeps = [ hwdata glxinfo vulkan-tools ];
-+  runtimeDeps = [ hwdata glxinfo vulkan-tools util-linux procps ];
-   binPath = lib.makeBinPath runtimeDeps;
- 
-   dontWrapQtApps = true;
+    ../lib/Utils.vala:103.21-103.27: error: too many type arguments for `bool'
+        public delegate bool<G> FilterFunction<G> (G element);
+                        ^^^^^^^
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151656
+base-commit: 39d035c4cfa4d7065909a91eb56de3c51bc8e665
