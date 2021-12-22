@@ -1,26 +1,26 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.{ghcWithPackages, ghcWithHoogle}: make overrideable
-Date: Wed, 22 Dec 2021 05:40:59 +0000
-Message-ID: <146770.rc773613301@nixpkgs.nixlore.dev>
-In-Reply-To: <146770.patch.ac72c1a61d51@nixpkgs.nixlore.dev>
-References: <146770@nixpkgs.nixlore.dev> <146770.patch.ac72c1a61d51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightly: init at 0.4.1
+Date: Wed, 22 Dec 2021 06:03:53 +0000
+Message-ID: <146774.c999310089@nixpkgs.nixlore.dev>
+In-Reply-To: <146774@nixpkgs.nixlore.dev>
+References: <146774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146770#discussion_r773613301
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146774#issuecomment-999310089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -275,13 +276,12 @@ in package-set { inherit pkgs lib callPackage; } self // {
->      # To reload the Hoogle server automatically on .cabal file changes try
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-```suggestion
-    # Example usage:
-    #  $ nix-shell -p 'haskellPackages.hoogleWithPackages (p: [ p.mtl p.lens ])'
-    #
-    # To reload the Hoogle server automatically on .cabal file changes try
-```
+Result of `nixpkgs-review pr 146774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think it would be nice to have a little comment here so someone reading through this would have an idea of how `hoogleWithPackages` it could be used.
+2 packages marked as broken and skipped:
+
+- libsForQt512.lightly
+- libsForQt514.lightly
+
+1 package built:
+
+- libsForQt5.lightly (libsForQt515.lightly ,plasma5Packages.lightly)
