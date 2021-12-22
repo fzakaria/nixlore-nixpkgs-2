@@ -1,19 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] haskellPackages: update stackage and hackage
-Date: Wed, 22 Dec 2021 18:29:53 +0000
-Message-ID: <151578.c999781639@nixpkgs.nixlore.dev>
-In-Reply-To: <151578@nixpkgs.nixlore.dev>
-References: <151578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] collectd: validate config at build time
+Date: Wed, 22 Dec 2021 18:45:27 +0000
+Message-ID: <151765.rc774095848@nixpkgs.nixlore.dev>
+In-Reply-To: <151765.rc773982648@nixpkgs.nixlore.dev>
+References: <151765@nixpkgs.nixlore.dev> <151765.rc773982648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151578#issuecomment-999781639
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151765#discussion_r774095848
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We can skip the test for now quite easily by adding `--skip "/hercules-ci-api/Hercules.API.Agent.Evaluate.EvaluateEvent.DerivationInfo/DerivationInfo/ToJSON/encodes v2 correctly/"` to `testFlags` if that sounds good to you.
+> diff --git a/nixos/modules/services/monitoring/collectd.nix b/nixos/modules/services/monitoring/collectd.nix
+> @@ -43,6 +52,16 @@ in {
+>    options.services.collectd = with types; {
+>      enable = mkEnableOption "collectd agent";
+>  
+> +    validateConfig = mkOption {
+> +      default = true;
 
-That does sound good to me.
-
-I'm looking forward to ordered aeson, version 2.0.1+.
+I have had inconsistent reviews on similar PRs in the past, so let's leave it as is unless someone has a strong opinion.
