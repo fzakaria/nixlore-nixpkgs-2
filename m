@@ -1,32 +1,31 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] fldigi: Mark broken on x86_64-darwin
-Date: Wed, 22 Dec 2021 16:29:01 +0000
-Message-ID: <151782.patch.95dc917f68c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] librsb: Mark broken on Darwin
+Date: Wed, 22 Dec 2021 16:29:02 +0000
+Message-ID: <151782.patch.c5ff49ebd160@nixpkgs.nixlore.dev>
 In-Reply-To: <151782@nixpkgs.nixlore.dev>
 References: <151782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151782/commits/95dc917f68c5a97acaec5ceb01b7396d4c7cb2b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151782/commits/c5ff49ebd160404662ba55843b88f61cafb97b9e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build hasn't succeeded on Hydra for awhile.
+Builds haven't succeeded on Hydra in close to a year.
 ---
- pkgs/applications/radio/fldigi/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/librsb/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
-index 8650cf59613a..4b33d331f5b6 100644
---- a/pkgs/applications/radio/fldigi/default.nix
-+++ b/pkgs/applications/radio/fldigi/default.nix
-@@ -47,5 +47,8 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ relrod ftrvxmtrx ];
-     platforms = platforms.unix;
-+    # unable to execute command: posix_spawn failed: Argument list too long
-+    # Builds fine on aarch64-darwin
-+    broken = stdenv.system == "x86_64-darwin";
+diff --git a/pkgs/development/libraries/librsb/default.nix b/pkgs/development/libraries/librsb/default.nix
+index ef8b9ee441d3..0acca9ae24fc 100644
+--- a/pkgs/development/libraries/librsb/default.nix
++++ b/pkgs/development/libraries/librsb/default.nix
+@@ -82,5 +82,7 @@ stdenv.mkDerivation rec {
+     license = with licenses; [ lgpl3Plus ];
+     maintainers = with maintainers; [ KarlJoad ];
+     platforms = platforms.all;
++    # ./rsb_common.h:56:10: fatal error: 'omp.h' file not found
++    broken = stdenv.isDarwin;
    };
  }
