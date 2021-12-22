@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buku is broken on 756962e87f4b1fa6c954543abcca50051b38309a
-Date: Mon, 20 Dec 2021 11:50:46 +0000
-Message-ID: <131607.closed.1640001046@nixpkgs.nixlore.dev>
-In-Reply-To: <131607@nixpkgs.nixlore.dev>
-References: <131607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chez-racket: init at 2021-12-11
+Date: Wed, 22 Dec 2021 16:32:40 +0000
+Message-ID: <131833.c999709910@nixpkgs.nixlore.dev>
+In-Reply-To: <131833@nixpkgs.nixlore.dev>
+References: <131833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131607
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131833#issuecomment-999709910
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've fixed all the problems and in the process also added support for cross-compilation!
