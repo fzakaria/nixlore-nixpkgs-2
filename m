@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webkitgtk: 2.34.1 -> 2.34.3
-Date: Wed, 22 Dec 2021 10:18:36 +0000
-Message-ID: <151619.c999456880@nixpkgs.nixlore.dev>
-In-Reply-To: <151619@nixpkgs.nixlore.dev>
-References: <151619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] webkitgtk: 2.34.1 -> 2.34.3
+Date: Wed, 22 Dec 2021 10:21:41 +0000
+Message-ID: <151730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151619#issuecomment-999456880
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151730
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(21.05 has webkitgtk 2.32, so it wouldn't be that straightforward)
+Bot-based backport to `release-21.11`, triggered by a label in #151619.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151730
+base-commit: d44a01ad3d6cf40c8dd3578d8d9cacff9a935570
