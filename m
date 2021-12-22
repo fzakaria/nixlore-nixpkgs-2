@@ -1,15 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dhcpcd: fix !enablePrivSep build, nixos/dhcpcd: assert if dhcpcd would crash
-Date: Wed, 22 Dec 2021 21:39:37 +0000
-Message-ID: <151795.c999896536@nixpkgs.nixlore.dev>
-In-Reply-To: <151795@nixpkgs.nixlore.dev>
-References: <151795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyskyqremote: 0.2.52 -> 0.2.54
+Date: Wed, 22 Dec 2021 21:40:48 +0000
+Message-ID: <151836.c999897147@nixpkgs.nixlore.dev>
+In-Reply-To: <151836@nixpkgs.nixlore.dev>
+References: <151836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151795#issuecomment-999896536
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151836#issuecomment-999897147
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pennae is it possible to add this fix in this PR?
+Result of `nixpkgs-review pr 151836` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.pyskyqremote
+- python39Packages.pyskyqremote
