@@ -1,31 +1,50 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] fltk14: 1.4.x-2021-07-04 -> 1.4.x-2021-12-21
-Date: Wed, 22 Dec 2021 16:28:59 +0000
-Message-ID: <151782.patch.64d7b2b59e7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] fldigi: use fltk13, enableParallelBuilding
+Date: Wed, 22 Dec 2021 16:29:00 +0000
+Message-ID: <151782.patch.54a9d3edd14d@nixpkgs.nixlore.dev>
 In-Reply-To: <151782@nixpkgs.nixlore.dev>
 References: <151782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151782/commits/64d7b2b59e7fe488a0f66d1460ed19ffbd4dc10f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151782/commits/54a9d3edd14d6baeb90071edc7a70bd93265c052
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Configure script warns about FLTK 1.4 potentially causing problems, and it currently does.
 ---
- pkgs/development/libraries/fltk/1.4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/radio/fldigi/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/fltk/1.4.nix b/pkgs/development/libraries/fltk/1.4.nix
-index 2a430844ebe7..d5aa780affa7 100644
---- a/pkgs/development/libraries/fltk/1.4.nix
-+++ b/pkgs/development/libraries/fltk/1.4.nix
-@@ -1,5 +1,5 @@
- import ./common.nix rec {
--  version = "1.4.x-2021-07-04";
--  rev = "1008cdfab27609a6f6a0e82dadad9fd9cbd8a66d";
--  sha256 = "1h057dyhd04b9bjci952b2l7brxv183l9jw9i50mn9qjfljmvqim";
-+  version = "1.4.x-2021-12-21";
-+  rev = "c8bb2a35850be7c6eaec5ad5a2936a77f7913de2";
-+  sha256 = "1fwfg1hp1ajqh2b4ra4phi96854q9i8c0gbyi7pr35ljyv848295";
- }
+diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
+index 0de04e26ff36..8650cf59613a 100644
+--- a/pkgs/applications/radio/fldigi/default.nix
++++ b/pkgs/applications/radio/fldigi/default.nix
+@@ -2,7 +2,7 @@
+ , stdenv
+ , fetchurl
+ , hamlib
+-, fltk14
++, fltk13
+ , libjpeg
+ , libpng
+ , portaudio
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     libXinerama
+     gettext
+     hamlib
+-    fltk14
++    fltk13
+     libjpeg
+     libpng
+     portaudio
+@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
+     libsamplerate
+   ] ++ lib.optionals (stdenv.isLinux) [ libpulseaudio alsa-lib udev ];
+ 
++  enableParallelBuilding = true;
++
+   meta = with lib; {
+     description = "Digital modem program";
+     homepage = "https://sourceforge.net/projects/fldigi/";
