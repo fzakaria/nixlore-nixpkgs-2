@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/docker: add daemon.settings option
-Date: Mon, 20 Dec 2021 11:46:49 +0000
-Message-ID: <141549.merged.1640000809@nixpkgs.nixlore.dev>
-In-Reply-To: <141549@nixpkgs.nixlore.dev>
-References: <141549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Patch glibc to look in /etc/zoneinfo in addition to the configured TZDIR
+Date: Wed, 22 Dec 2021 10:53:22 +0000
+Message-ID: <141398.c999479086@nixpkgs.nixlore.dev>
+In-Reply-To: <141398@nixpkgs.nixlore.dev>
+References: <141398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141398#issuecomment-999479086
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0fe5e9ba08e658474476317717aca7acacef4d4.
+@ncfavier what's the state of this, with https://github.com/NixOS/nixpkgs/pull/150922 being merged? Should we still proceed with the glibc patch?
