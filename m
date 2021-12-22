@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bovo: fix homepage
-Date: Wed, 22 Dec 2021 09:07:04 +0000
-Message-ID: <151714.merged.1640164024@nixpkgs.nixlore.dev>
-In-Reply-To: <151714@nixpkgs.nixlore.dev>
-References: <151714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 14.5.2 -> 14.6.0
+Date: Wed, 22 Dec 2021 09:16:06 +0000
+Message-ID: <151600.c999414202@nixpkgs.nixlore.dev>
+In-Reply-To: <151600@nixpkgs.nixlore.dev>
+References: <151600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151714
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151600#issuecomment-999414202
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9200dd5c190e393d56e5ecbe220b497670b9d54a.
+@bachp makes sense. Patch removed.
