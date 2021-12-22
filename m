@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.2.6 -> 3.2.7
-Date: Wed, 22 Dec 2021 20:50:54 +0000
-Message-ID: <151785.merged.1640206254@nixpkgs.nixlore.dev>
-In-Reply-To: <151785@nixpkgs.nixlore.dev>
-References: <151785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packages-config.nix: make sure all GHCs are added to packages.json
+Date: Wed, 22 Dec 2021 20:52:23 +0000
+Message-ID: <151563.c999873323@nixpkgs.nixlore.dev>
+In-Reply-To: <151563@nixpkgs.nixlore.dev>
+References: <151563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151785
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151563#issuecomment-999873323
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1685d7e63e68ac3f57cf5a90fcd28a15591a13a5.
+Right…
+
+On `emacs`, my suspicion turns out to be true: `nix-env` uses `getDerivations` which in turn only ever checks for `recurseForDerivations` if [`getDerivation` returns true](https://github.com/NixOS/nix/blob/6f46434f3226784e809158a04a8067036f9e6291/src/libexpr/get-drvs.cc#L353) which counterintuitively only happens [if the passed value is *not* a derivation](https://github.com/NixOS/nix/blob/6f46434f3226784e809158a04a8067036f9e6291/src/libexpr/get-drvs.cc#L283).
