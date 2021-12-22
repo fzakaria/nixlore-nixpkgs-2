@@ -1,26 +1,15 @@
-From: "luhuaei" <luhuaei@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] besttrace: init at 1.3.2
-Date: Wed, 22 Dec 2021 01:41:25 +0000
-Message-ID: <151567.rc773544701@nixpkgs.nixlore.dev>
-In-Reply-To: <151567.rc773131295@nixpkgs.nixlore.dev>
-References: <151567@nixpkgs.nixlore.dev> <151567.rc773131295@nixpkgs.nixlore.dev>
+Subject: Re: python-language-server-0.36.2 not supported for interpreter python3.9 on Nixos 21.11?
+Date: Wed, 22 Dec 2021 01:51:29 +0000
+Message-ID: <151659.c999220162@nixpkgs.nixlore.dev>
+In-Reply-To: <151659@nixpkgs.nixlore.dev>
+References: <151659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151567#discussion_r773544701
-X-GitHub-Login: luhuaei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151659#issuecomment-999220162
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/besttrace/default.nix b/pkgs/tools/networking/besttrace/default.nix
-> @@ -0,0 +1,29 @@
-> +{ lib, stdenv, fetchzip }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "besttrace";
-> +  version = "1.3.2";
-> +
-> +  src = fetchzip {
-> +    url = "https://cdn.ipip.net/17mon/besttrace4linux.zip";
-
-Can use other personal repo? like https://github.com/zhucaidan/BestTrace-Linux
+We should probably migrate `python-language-server` to the community fork (https://github.com/python-lsp/python-lsp-server), especially considering the current version is from Palantir.
