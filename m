@@ -1,42 +1,36 @@
-From: "kouyk" <kouyk@users.noreply.github.com>
+From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vivaldi: 4.3.2439.44-1 -> 5.0.2497.32-1
-Date: Wed, 22 Dec 2021 08:55:45 +0000
-Message-ID: <151716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vivaldi: 4.3.2439.44-1 -> 5.0.2497.32-1
+Date: Wed, 22 Dec 2021 08:55:46 +0000
+Message-ID: <151716.patch.402296bca893@nixpkgs.nixlore.dev>
+In-Reply-To: <151716@nixpkgs.nixlore.dev>
+References: <151716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151716/commits/402296bca8933e6f90e71f0469b51b9578b18352
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bumping the version as well as include the missing `libva` dependency necessary to get VAAPI working on this chromium based browser. Hardware acceleration for video can be verified in a similar manner as chromium by running the browser with the following flags `--use-gl=desktop --enable-features=VaapiVideoDecoder --enable-gpu-rasterization --enable-zero-copy --ignore-gpu-blocklist`. This has been verified to work by playing a VP9 video on YouTube and inspecting the media section of the developer tools to see that the right decoder is being used. As my system uses the integrated graphics, I have also verified iGPU usage using `intel_gpu_top`.
-
-I was also thinking of introducing the `commandLineArgs` similar to how it is done in other chromium derivatives, but that's better done in a separate PR.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151716
-base-commit: fca247b318c871fb049a156233a420c702caab20
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index 4e44e5841805..2aec1abda864 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -18,11 +18,11 @@ let
+   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
+ in stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "4.3.2439.44-1";
++  version = "5.0.2497.32-1";
+ 
+   src = fetchurl {
+     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}_amd64.deb";
+-    sha256 = "1bsx8axs438f4p019mdq66pmpimf575r31rv6cibpgv85366xhh9";
++    sha256 = "1l333q002z9rr08np0r0j89j26shmsl8y2clyqwh54h22h7hmypz";
+   };
+ 
+   unpackPhase = ''
