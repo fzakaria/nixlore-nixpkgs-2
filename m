@@ -1,21 +1,37 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildDotnetModule: restore and build testProjectFile
-Date: Wed, 22 Dec 2021 12:37:55 +0000
-Message-ID: <151468.c999546423@nixpkgs.nixlore.dev>
-In-Reply-To: <151468@nixpkgs.nixlore.dev>
-References: <151468@nixpkgs.nixlore.dev>
+Date: Wed, 22 Dec 2021 12:57:42 +0000
+Message-ID: <151468.rc773867510@nixpkgs.nixlore.dev>
+In-Reply-To: <151468.patch.1c15839102d7@nixpkgs.nixlore.dev>
+References: <151468@nixpkgs.nixlore.dev> <151468.patch.1c15839102d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151468#issuecomment-999546423
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151468#discussion_r773867510
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please fix build failure of jackett on x86_64-darwin: https://github.com/NixOS/nixpkgs/pull/151468/checks?check_run_id=4588836733 (`ln: failed to create symbolic link '/nix/store/ibqqs49yif3jjzs67smciba8fjqmwrwy-jackett-0.20.184/bin/Jackett': File exists`)
+> diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+> @@ -1,32 +1,43 @@
+> [...]
+> +
+> +  postFixup = if (!stdenv.isDarwin) then ''
+>      # Legacy
+>      ln -s $out/bin/jackett $out/bin/Jackett
+> +  '' else ''
+> +    # For compatibility
+> +    ln -s $out/bin/Jackett $out/bin/jackett
+>    '';
 
-Huh, i didn't know executable name differentiates on linux and darwin. It should now always contain both the legacy and regular executable name on both platforms. Waiting on ofborg to build it, as I don't have a darwin machine.
+ISTM that darwin build produces both binaries? https://github.com/NixOS/nixpkgs/pull/151468/checks?check_run_id=4606973723
 
-> Maybe we can just set doCheck = !(stdenv.isDarwin && stdenv.isAarch64); # mono is not available on aarch64-darwin ?
+I think we can drop the postFixup section completely (and expect user to just use `jackett` and not `Jackett`) or replace it with the following to allow both on all systems:
 
-Done :+1:
+```suggestion
+  postFixup =''
+    # For compatibility
+    ln -s $out/bin/jackett $out/bin/Jackett || :
+    ln -s $out/bin/Jackett $out/bin/jackett || :
+  '';
+```
