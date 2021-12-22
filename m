@@ -1,15 +1,24 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/10]_rocm_and_hip:_4.3.1_=E2=86=92_4.5.2?=
-Date: Wed, 22 Dec 2021 15:03:24 +0000
-Message-ID: <150767.c999641463@nixpkgs.nixlore.dev>
-In-Reply-To: <150767@nixpkgs.nixlore.dev>
-References: <150767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pyro-ppl: 1.7.0 -> 1.8.0
+Date: Wed, 22 Dec 2021 15:17:58 +0000
+Message-ID: <150903.r838564964@nixpkgs.nixlore.dev>
+In-Reply-To: <150903@nixpkgs.nixlore.dev>
+References: <150903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150767#issuecomment-999641463
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150903#pullrequestreview-838564964
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Flakebi Do you by any chance have cachix setup with CI builds for your fork? Building llvm and clang to test is a real drag on cycle time.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 150903 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.pyro-ppl
+- python39Packages.pyro-ppl
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
