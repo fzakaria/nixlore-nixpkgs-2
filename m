@@ -1,20 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pvo: init at 0.1.0
-Date: Wed, 22 Dec 2021 22:18:54 +0000
-Message-ID: <151842.c999914094@nixpkgs.nixlore.dev>
-In-Reply-To: <151842@nixpkgs.nixlore.dev>
-References: <151842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "gitlab-runner: 14.5.2 -> 14.6.0"
+Date: Wed, 22 Dec 2021 22:23:11 +0000
+Message-ID: <151843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151842#issuecomment-999914094
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151843
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Reverts NixOS/nixpkgs#151600
 
-  2 packages built:
+See https://github.com/NixOS/nixpkgs/pull/151600#issuecomment-999836741
 
-- python38Packages.pvo
-- python39Packages.pvo
+/cc @max-wittig
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151843
+base-commit: f01adc7b35a8f80e82f3466e6d873b8b9c8f1b28
