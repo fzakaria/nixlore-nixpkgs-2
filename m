@@ -1,46 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubescape: 1.0.135 -> 1.0.136
-Date: Wed, 22 Dec 2021 21:16:05 +0000
-Message-ID: <151828.patch.16938f5f42ac@nixpkgs.nixlore.dev>
-In-Reply-To: <151828@nixpkgs.nixlore.dev>
-References: <151828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: fix !enablePrivSep build, nixos/dhcpcd: assert if dhcpcd would crash
+Date: Wed, 22 Dec 2021 21:16:21 +0000
+Message-ID: <151795.c999884671@nixpkgs.nixlore.dev>
+In-Reply-To: <151795@nixpkgs.nixlore.dev>
+References: <151795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151828/commits/16938f5f42ac183001e376ba33df35282039b537
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151795#issuecomment-999884671
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubescape/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Working variant:
+```
+diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+index 2c339350acd..16a7b95b5e4 100644
+--- a/nixos/modules/services/networking/dhcpcd.nix
++++ b/nixos/modules/services/networking/dhcpcd.nix
+@@ -205,6 +205,10 @@ in
 
-diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
-index e1d1349c01e7..0a13b54d2bfa 100644
---- a/pkgs/tools/security/kubescape/default.nix
-+++ b/pkgs/tools/security/kubescape/default.nix
-@@ -6,20 +6,20 @@
- 
- buildGoModule rec {
-   pname = "kubescape";
--  version = "1.0.135";
-+  version = "1.0.136";
- 
-   src = fetchFromGitHub {
-     owner = "armosec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8nl4DSftiv0ZT6aUfAk0eLdpf/ScqDQqntK/2xbOn7k=";
-+    sha256 = "sha256-g7gM+fZIDb6YK3QDiBqiQaTEyFtIQ30mTe6AAR3S3iw=";
-   };
- 
-   nativeBuildInputs = [
-     installShellFiles
-   ];
- 
--  vendorSha256 = "sha256-om9ASiMz59xaX76qByjziECuagCB+6jDBBsouEMQfe8=";
-+  vendorSha256 = "sha256-hEj69RsYj+KxfZPri2j+vFxUU2S8wuK85EYGND5wtWg=";
- 
-   ldflags = [
-     "-s"
+         unitConfig.ConditionCapability = "CAP_NET_ADMIN";
+
++        environment = {
++          LD_PRELOAD = "${pkgs.llvmPackages_latest.compiler-rt}/lib/linux/libclang_rt.scudo-x86_64.so";
++        };
++
+         serviceConfig =
+           { Type = "forking";
+             PIDFile = "/run/dhcpcd/pid";
+
+```
