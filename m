@@ -1,49 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dnadlinger" <dnadlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vouch-proxy: 0.35.1 -> 0.36.0
-Date: Wed, 22 Dec 2021 01:33:56 +0000
-Message-ID: <151663.patch.c39c1083bfa7@nixpkgs.nixlore.dev>
-In-Reply-To: <151663@nixpkgs.nixlore.dev>
-References: <151663@nixpkgs.nixlore.dev>
+Subject: python310.pkgs.isodate tests fail, breaks e.g jupyterlab
+Date: Wed, 22 Dec 2021 01:38:16 +0000
+Message-ID: <151664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151663/commits/c39c1083bfa77769e7b1def0ad74b393de083011
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151664
+X-GitHub-Login: dnadlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Restrict platforms to linux for now, as tests fail on macOS.
-- Add erictapen as maintainer
----
- pkgs/servers/vouch-proxy/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+```
+$ nix build nixpkgs#python310.pkgs.isodate
+error: builder for '/nix/store/4lcg6j16b60k9jz97cvih0pmyr763kdj-python3.10-isodate-0.6.0.drv' failed with exit code 1;
+       last 10 log lines:
+       >   File "/nix/store/y5l4cw7w36m9j7z26ld19yawc8gj8pg9-python3.10-isodate-0.6.0/lib/python3.10/site-packages/isodate/duration.py", line 320, in totimedelta
+       >     return (start + self) - start
+       >   File "/nix/store/y5l4cw7w36m9j7z26ld19yawc8gj8pg9-python3.10-isodate-0.6.0/lib/python3.10/site-packages/isodate/duration.py", line 183, in __add__
+       >     newdt = other.replace(year=newyear, month=newmonth, day=newday)
+       > TypeError: 'decimal.Decimal' object cannot be interpreted as an integer
+       >
+       > ----------------------------------------------------------------------
+       > Ran 278 tests in 0.010s
+       >
+       > FAILED (errors=45)
+       For full logs, run 'nix log /nix/store/4lcg6j16b60k9jz97cvih0pmyr763kdj-python3.10-isodate-0.6.0.drv'.
+```
 
-diff --git a/pkgs/servers/vouch-proxy/default.nix b/pkgs/servers/vouch-proxy/default.nix
-index 94ef0b23f3b7..a8a773385db9 100644
---- a/pkgs/servers/vouch-proxy/default.nix
-+++ b/pkgs/servers/vouch-proxy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "vouch-proxy";
--  version = "0.35.1";
-+  version = "0.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "vouch";
-     repo = "vouch-proxy";
-     rev = "v${version}";
--    sha256 = "sha256-dKf68WjCynB73RBWneBsMoyowUcrEaBTnMKVKB0sgsg=";
-+    sha256 = "sha256-pgoxRzYc5PIrxnRwWpthFmpsxDfvWTmLT7upQVIFoQo=";
-   };
- 
-   vendorSha256 = "sha256-ifH+420FIrib+zQtzzHtMMYd84BED+vgnRw4xToYIl4=";
-@@ -26,6 +26,7 @@ buildGoModule rec {
-     homepage = "https://github.com/vouch/vouch-proxy";
-     description = "An SSO and OAuth / OIDC login solution for NGINX using the auth_request module";
-     license = licenses.mit;
--    maintainers = with maintainers; [ em0lar ];
-+    maintainers = with maintainers; [ em0lar erictapen ];
-+    platforms = lib.platforms.linux;
-   };
- }
+This occurs on (at least) both aarch64-darwin and x86_64-darwin.
+
+### Metadata
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.2.0, macOS 12.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.5.0`
+ - channels(dpn): `""`
+ - channels(root): `"nixpkgs-22.05pre338661.3c52ea8c921"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/151664
