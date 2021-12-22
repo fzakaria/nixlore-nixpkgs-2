@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant not able to associate with home wifi using default authProtocols list
-Date: Wed, 22 Dec 2021 11:46:22 +0000
-Message-ID: <151729.c999515421@nixpkgs.nixlore.dev>
-In-Reply-To: <151729@nixpkgs.nixlore.dev>
-References: <151729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb2 service: don't use dynamic user
+Date: Wed, 22 Dec 2021 11:55:33 +0000
+Message-ID: <151613.c999521043@nixpkgs.nixlore.dev>
+In-Reply-To: <151613@nixpkgs.nixlore.dev>
+References: <151613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151729#issuecomment-999515421
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151613#issuecomment-999521043
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From a user experience perspective i'd prefer to not have to know about all this and only set the authProtocols to something if i really need to tinker around if wpa_supplicant's default settings don't work... what do you think?
+Agreed, though I'm not sure how to proceed here. First we need to somehow recreate the issue, which I believe only happens under heavy ingestion loads. One way would be to try and spam an instance with measurements, and see if this triggers it. Once triggered, it's quite persistent -- I think the error happens even under no load.
 
-I agree. I didn't anticipate just changing the allowed protocols would have this sort of effects: it seems WPA3 support is still too rough to be enabled by default. I'll do some testing and possibly restrict them to something more conservative.
+One possible problem is that `influxdb` somehow doesn't play nice with symlinks (which are there in the state directory path when `DynamicUser = true`).
