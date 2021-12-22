@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.happy_1_19_12: Disable tests
-Date: Wed, 22 Dec 2021 20:42:48 +0000
-Message-ID: <151798.c999868813@nixpkgs.nixlore.dev>
-In-Reply-To: <151798@nixpkgs.nixlore.dev>
-References: <151798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.winacl: 0.1.1 -> 0.1.2
+Date: Wed, 22 Dec 2021 20:43:55 +0000
+Message-ID: <151808.r838826433@nixpkgs.nixlore.dev>
+In-Reply-To: <151808@nixpkgs.nixlore.dev>
+References: <151808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151798#issuecomment-999868813
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151808#pullrequestreview-838826433
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good motivation to finally file this as a bug report to LLVM: <https://github.com/llvm/llvm-project/issues/52844>
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
