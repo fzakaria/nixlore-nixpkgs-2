@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/nextcloud: update warning for MariaDB >= 10.6
-Date: Wed, 22 Dec 2021 11:20:51 +0000
-Message-ID: <150540.merged.1640172051@nixpkgs.nixlore.dev>
-In-Reply-To: <150540@nixpkgs.nixlore.dev>
-References: <150540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] convos: 6.26 -> 6.42
+Date: Wed, 22 Dec 2021 11:28:45 +0000
+Message-ID: <150538.c999502337@nixpkgs.nixlore.dev>
+In-Reply-To: <150538@nixpkgs.nixlore.dev>
+References: <150538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150540
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150538#issuecomment-999502337
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as ba447e151cb970067fdc61b607f17c96f6365f2f.
+@GrahamcOfBorg build hydra-unstable
