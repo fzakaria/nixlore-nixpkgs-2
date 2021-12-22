@@ -1,17 +1,15 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdftk: 3.3.1 -> 3.3.2
-Date: Wed, 22 Dec 2021 17:45:00 +0000
-Message-ID: <151791.c999756402@nixpkgs.nixlore.dev>
-In-Reply-To: <151791@nixpkgs.nixlore.dev>
-References: <151791@nixpkgs.nixlore.dev>
+Subject: Re: Recent dhcpcd update breaks dhcpcd if Graphene's hardened_malloc is used
+Date: Wed, 22 Dec 2021 17:48:16 +0000
+Message-ID: <151696.c999758135@nixpkgs.nixlore.dev>
+In-Reply-To: <151696@nixpkgs.nixlore.dev>
+References: <151696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151791#issuecomment-999756402
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151696#issuecomment-999758135
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wrong hash?
-
-Yes. Overlooked the fixed-output derivation for dependencies. Should be fine now. Sorry.
+jemalloc and mimalloc also break with privsep enabled. with privsep turned off all allocators work.
