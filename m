@@ -1,30 +1,30 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] sratom: support cross-compilation
-Date: Wed, 22 Dec 2021 19:29:29 +0000
-Message-ID: <151811.patch.70e88b8cb297@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lilv: support cross-compilation
+Date: Wed, 22 Dec 2021 19:29:30 +0000
+Message-ID: <151811.patch.76015b8597fb@nixpkgs.nixlore.dev>
 In-Reply-To: <151811@nixpkgs.nixlore.dev>
 References: <151811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151811/commits/70e88b8cb2973db94980783f3c95cc713568a1ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151811/commits/76015b8597fb1b52b49e37ca600a0a8f51b6aa20
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/audio/sratom/default.nix | 1 +
+ pkgs/development/libraries/audio/lilv/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/audio/sratom/default.nix b/pkgs/development/libraries/audio/sratom/default.nix
-index 1a40d249fd5e..67a66dbfe5a2 100644
---- a/pkgs/development/libraries/audio/sratom/default.nix
-+++ b/pkgs/development/libraries/audio/sratom/default.nix
-@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkg-config wafHook python3 ];
-   buildInputs = [ lv2 serd sord ];
+diff --git a/pkgs/development/libraries/audio/lilv/default.nix b/pkgs/development/libraries/audio/lilv/default.nix
+index a29fda0ec2b2..14b0d4c5e46f 100644
+--- a/pkgs/development/libraries/audio/lilv/default.nix
++++ b/pkgs/development/libraries/audio/lilv/default.nix
+@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config python3 wafHook ];
+   buildInputs = [ serd sord sratom ];
+   propagatedBuildInputs = [ lv2 ];
 +  dontAddWafCrossFlags = true;
  
-   meta = with lib; {
-     homepage = "http://drobilla.net/software/sratom";
+   passthru.tests = {
+     inherit pipewire;
