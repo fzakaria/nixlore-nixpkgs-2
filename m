@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.winacl: 0.1.1 -> 0.1.2
-Date: Wed, 22 Dec 2021 19:11:31 +0000
-Message-ID: <151808.patch.a08ebda88eef@nixpkgs.nixlore.dev>
-In-Reply-To: <151808@nixpkgs.nixlore.dev>
-References: <151808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gsound: support cross-compilation
+Date: Wed, 22 Dec 2021 19:12:35 +0000
+Message-ID: <151809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151808/commits/a08ebda88eef42cb878bf443656ede0439dd0893
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151809
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/winacl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/winacl/default.nix b/pkgs/development/python-modules/winacl/default.nix
-index 9aca67e2ed8d..76d6d71c0b63 100644
---- a/pkgs/development/python-modules/winacl/default.nix
-+++ b/pkgs/development/python-modules/winacl/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "winacl";
--  version = "0.1.1";
-+  version = "0.1.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-V+W0WRtL4rJD1LeYgr0PtiKdWTDQYv2ulB1divaqKe4=";
-+    sha256 = "187b4394ef247806f50e1d8320bdb9e33ad1f759d9e61e2e391b97b9adf5f58a";
-   };
- 
-   # Project doesn't have tests
+Disables vala and introspection, making it less usable in general.
+It helps moving forward and fixing other packages, though.
+e.g. feedbackd and calls depend on this (they also need fixes though).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (tree looks the same, same outputs)
+  - [x] aarch64-linux (cross-compiled)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151809
+base-commit: c934f6b624aa1165bcae820b11374c09d2ddb014
