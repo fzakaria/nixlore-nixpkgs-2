@@ -1,40 +1,56 @@
-From: "ThoFrank" <ThoFrank@users.noreply.github.com>
+From: "ThoFrank" <thomas@franks-im-web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode rust-analyzer: fix for darwin
-Date: Wed, 22 Dec 2021 09:19:02 +0000
-Message-ID: <151719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fixed vscode rust-analyzer on darwin
+Date: Wed, 22 Dec 2021 09:19:03 +0000
+Message-ID: <151719.patch.0fe65db6ce55@nixpkgs.nixlore.dev>
+In-Reply-To: <151719@nixpkgs.nixlore.dev>
+References: <151719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151719/commits/0fe65db6ce5523b46ddda58aa4037a758df922f3
 X-GitHub-Login: ThoFrank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Building vs code plugin rust-analyzer fails on Darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151719
-base-commit: 9200dd5c190e393d56e5ecbe220b497670b9d54a
+ pkgs/misc/vscode-extensions/default.nix               | 1 +
+ pkgs/misc/vscode-extensions/rust-analyzer/default.nix | 7 +++++++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 92abfb54c2af..1423c4a729e8 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -14,6 +14,7 @@
+ , moreutils
+ , racket-minimal
+ , clojure-lsp
++, darwin
+ }:
+ 
+ let
+diff --git a/pkgs/misc/vscode-extensions/rust-analyzer/default.nix b/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
+index 0580fc7d56ae..ea0f4cb6a415 100644
+--- a/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
++++ b/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
+@@ -9,6 +9,8 @@
+ , pkg-config
+ , libsecret
+ , setDefaultServerPath ? true
++, stdenv
++, darwin
+ }:
+ 
+ let
+@@ -42,6 +44,11 @@ let
+       pkg-config libsecret
+     ];
+ 
++    buildInputs = lib.optionals stdenv.isDarwin [
++      darwin.apple_sdk.frameworks.Security
++      darwin.apple_sdk.frameworks.AppKit
++    ];
++
+     # Follows https://github.com/rust-analyzer/rust-analyzer/blob/41949748a6123fd6061eb984a47f4fe780525e63/xtask/src/dist.rs#L39-L65
+     postInstall = ''
+       jq '
