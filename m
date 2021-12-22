@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] starship: 1.0.0 -> 1.1.1
-Date: Wed, 22 Dec 2021 15:31:06 +0000
-Message-ID: <151595.merged.1640187066@nixpkgs.nixlore.dev>
-In-Reply-To: <151595@nixpkgs.nixlore.dev>
-References: <151595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard-tools: 2.26.6 -> 2.26.9
+Date: Wed, 22 Dec 2021 15:33:32 +0000
+Message-ID: <151742.merged.1640187212@nixpkgs.nixlore.dev>
+In-Reply-To: <151742@nixpkgs.nixlore.dev>
+References: <151742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151595
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151742
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 466e5255c79fdcd9428d2c4e69bdfe3e8d468a1b.
+Merged into master as 5c339b88559342b4e3e7f80b36503c02366c9492.
