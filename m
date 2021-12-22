@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdupes: 2.1.1 -> 2.1.2
-Date: Wed, 22 Dec 2021 05:31:17 +0000
-Message-ID: <151620.merged.1640151077@nixpkgs.nixlore.dev>
-In-Reply-To: <151620@nixpkgs.nixlore.dev>
-References: <151620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: 4.16.1 -> 4.16.2
+Date: Wed, 22 Dec 2021 05:36:41 +0000
+Message-ID: <151676.merged.1640151401@nixpkgs.nixlore.dev>
+In-Reply-To: <151676@nixpkgs.nixlore.dev>
+References: <151676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151620
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151676
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f08a6b0efb14aaf37b9d55b437bf61139e98c35.
+Merged into master as e68587ec9fd361830bee774a39bfc5e5abc765b0.
