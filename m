@@ -1,25 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.11] Fix some places where python2 packages fail to evaluate.
-Date: Wed, 22 Dec 2021 09:18:33 +0000
-Message-ID: <148329.c999415867@nixpkgs.nixlore.dev>
-In-Reply-To: <148329@nixpkgs.nixlore.dev>
-References: <148329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.56.1 -> 1.57.0
+Date: Wed, 22 Dec 2021 09:57:08 +0000
+Message-ID: <148358.c999441892@nixpkgs.nixlore.dev>
+In-Reply-To: <148358@nixpkgs.nixlore.dev>
+References: <148358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148329#issuecomment-999415867
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148358#issuecomment-999441892
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+`cargo-geiger` fails on `staging` and `staging-next` after f56f3f7dccb39d31bee9c8f6abb4b225a2b6cd9b `rustc: 1.56.1 -> 1.57.0`:
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-148329-to-release-21.11 origin/release-21.11
-cd .worktree/backport-148329-to-release-21.11
-git checkout -b backport-148329-to-release-21.11
-ancref=$(git merge-base a898a9d1f0503d3b2c66a5bbf8ac459003d3c843 be0ecaaf010d615f44e1315ed7a56b1283aa231e)
-git cherry-pick -x $ancref..be0ecaaf010d615f44e1315ed7a56b1283aa231e
+```
+$ nix build -f. cargo-geiger -L
+...
+cargo-geiger> note: the lint level is defined here
+cargo-geiger>    --> cargo-geiger/src/main.rs:5:11
+cargo-geiger>     |
+cargo-geiger> 5   | #![forbid(warnings)]
+cargo-geiger>     |           ^^^^^^^^
+cargo-geiger>     = note: `#[forbid(dead_code)]` implied by `#[forbid(warnings)]`
+cargo-geiger> error: field is never read: `message`
+cargo-geiger>    --> cargo-geiger/src/main.rs:168:5
+cargo-geiger>     |
+cargo-geiger> 168 |     message: String,
+cargo-geiger>     |     ^^^^^^^^^^^^^^^
 ```
