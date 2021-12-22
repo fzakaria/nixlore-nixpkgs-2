@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-(devedition|beta)-bin: 95.0b3 -> 96.0b3
-Date: Wed, 22 Dec 2021 09:34:59 +0000
-Message-ID: <149869.c999427326@nixpkgs.nixlore.dev>
-In-Reply-To: <149869@nixpkgs.nixlore.dev>
-References: <149869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteta: 0.26.5 -> 0.26.6
+Date: Wed, 22 Dec 2021 10:30:18 +0000
+Message-ID: <149785.c999464985@nixpkgs.nixlore.dev>
+In-Reply-To: <149785@nixpkgs.nixlore.dev>
+References: <149785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149869#issuecomment-999427326
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149785#issuecomment-999464985
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Launches and works on x86_64-linux
