@@ -1,44 +1,28 @@
-From: "Aamaruvi Yogamani" <38222826+Technical27@users.noreply.github.com>
+From: "AlexKnauth" <AlexKnauth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunar-client: 2.8.8 -> 2.9.3
-Date: Wed, 22 Dec 2021 22:35:52 +0000
-Message-ID: <151848.patch.362d93f377da@nixpkgs.nixlore.dev>
-In-Reply-To: <151848@nixpkgs.nixlore.dev>
-References: <151848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Gambit and Gerbil Scheme: fixes for aarch64-darwin, Leveldb: 1.20 -> 1.23
+Date: Wed, 22 Dec 2021 22:44:28 +0000
+Message-ID: <151780.c999924046@nixpkgs.nixlore.dev>
+In-Reply-To: <151780@nixpkgs.nixlore.dev>
+References: <151780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151848/commits/362d93f377da748569ec0d813ece7d15189ee685
-X-GitHub-Login: yeetpro420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151780#issuecomment-999924046
+X-GitHub-Login: AlexKnauth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/lunar-client/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+With that patch, `irrlicht` and `minetestserver_5` are successfully compiling, but `minetest`, `minetestclient_4`, and `minetestserver_4` are not.
 
-diff --git a/pkgs/games/lunar-client/default.nix b/pkgs/games/lunar-client/default.nix
-index 7f30383cecf9..2dc0e14daf8e 100644
---- a/pkgs/games/lunar-client/default.nix
-+++ b/pkgs/games/lunar-client/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   name = "lunar-client";
--  version = "2.8.8";
-+  version = "2.9.3";
- 
-   desktopItem = makeDesktopItem {
-     name = "Lunar Client";
-@@ -21,9 +21,10 @@ let
-   src = fetchurl {
-     url = "https://launcherupdates.lunarclientcdn.com/Lunar%20Client-${version}.AppImage";
-     name = "lunar-client.AppImage";
--    sha256 = "sha256-zPu0rc/Qi6+EyHXeXRJfkPHKK6Hr1JsENBvLt8a9WBM=";
-+    sha256 = "sha256-2wlC+OAG2lvUB3yPxppNhhvNDZv4gxrNKpww9vAfStI=";
-   };
--in appimageTools.wrapType1 rec {
-+in
-+appimageTools.wrapType1 rec {
-   inherit name src;
- 
-   extraInstallCommands = ''
+The next couple errors on those look like this:
+```
+-- Configuring done
+CMake Error: The following variables are used in this project, but they are set to NOTFOUND.
+Please set them or make sure they are set and tested correctly in the CMake files:
+GETTEXT_LIBRARY
+    linked by target "minetestserver" in directory /tmp/nix-build-minetest-0.4.17.1.drv-0/source/src
+
+-- Generating done
+...
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+```
