@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.11]_qarte:_4.12.0_=E2=86=92_4.?= =?utf-8?q?15.1?=
-Date: Wed, 22 Dec 2021 20:33:40 +0000
-Message-ID: <151824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_qarte:_4.12.0_=E2=86=92_4.15.1?=
+Date: Wed, 22 Dec 2021 20:33:41 +0000
+Message-ID: <151760.c999859029@nixpkgs.nixlore.dev>
+In-Reply-To: <151760@nixpkgs.nixlore.dev>
+References: <151760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151760#issuecomment-999859029
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #151760.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/151824
-base-commit: b28b01e6b6282d2ac05b1a558641a73f2d08df3c
+Successfully created backport PR #151824 for `release-21.11`.
