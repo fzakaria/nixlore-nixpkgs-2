@@ -1,33 +1,17 @@
-From: "soulomoon" <soulomoon@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support long name on networking.interfaces
-Date: Wed, 22 Dec 2021 11:42:52 +0000
-Message-ID: <151744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocketchat-desktop: 3.7.0 -> 3.7.1
+Date: Wed, 22 Dec 2021 11:45:39 +0000
+Message-ID: <151568.r838372732@nixpkgs.nixlore.dev>
+In-Reply-To: <151568@nixpkgs.nixlore.dev>
+References: <151568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151744
-X-GitHub-Login: soulomoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151568#pullrequestreview-838372732
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Support longer name on networking.interfaces
-### Steps To Reproduce
-set 
-`networking.interfaces.enp0s20f0u1u1Link.wakeOnLan.enable= true;`
-in configuration.nix in nixos
+Approved.
 
-### Expected behavior
-should work with long names
-
-### Screenshots
-```
-       Failed assertions:
-       - The name of networking.interfaces."enp0s20f0u1u1Link" is too long, it needs to be less than 16 characters.
-```
-
-### Additional context
-Add any other context about the problem here.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/151744
+Reviewed-by: gbtb <gbtb@users.noreply.github.com>
