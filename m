@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cypress: 9.1.1 -> 9.2.0
-Date: Wed, 22 Dec 2021 15:52:54 +0000
-Message-ID: <151777.patch.1c8ad8f66529@nixpkgs.nixlore.dev>
-In-Reply-To: <151777@nixpkgs.nixlore.dev>
-References: <151777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: add -full postfix when not minimal
+Date: Wed, 22 Dec 2021 15:53:08 +0000
+Message-ID: <151632.c999681566@nixpkgs.nixlore.dev>
+In-Reply-To: <151632@nixpkgs.nixlore.dev>
+References: <151632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151777/commits/1c8ad8f665290832e19cedf5af9ba8e46b1fe1b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151632#issuecomment-999681566
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/cypress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
-index c5ec9b95dce4..aea8ba6b19aa 100644
---- a/pkgs/development/web/cypress/default.nix
-+++ b/pkgs/development/web/cypress/default.nix
-@@ -17,11 +17,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cypress";
--  version = "9.1.1";
-+  version = "9.2.0";
- 
-   src = fetchzip {
-     url = "https://cdn.cypress.io/desktop/${version}/linux-x64/cypress.zip";
--    sha256 = "sha256-zJi4fNsj2MM7sv5zb3B3a03tmkhzsb9sTTqEhpd7z+w=";
-+    sha256 = "sha256-NxmGMHAEVuFl/3YgcHSbg+yWHB2tRpVTWlP5p5nGtPc=";
-   };
- 
-   # don't remove runtime deps
+Wouldn't it make more sense to do it the other way around? I would assume the non-minimal coreutils are used more often
