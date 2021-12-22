@@ -1,17 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-language-server-0.36.2 not supported for interpreter python3.9 on Nixos 21.11?
-Date: Wed, 22 Dec 2021 23:01:00 +0000
-Message-ID: <151659.c999929778@nixpkgs.nixlore.dev>
-In-Reply-To: <151659@nixpkgs.nixlore.dev>
-References: <151659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] collectd: validate config at build time
+Date: Wed, 22 Dec 2021 23:08:44 +0000
+Message-ID: <151765.merged.1640214524@nixpkgs.nixlore.dev>
+In-Reply-To: <151765@nixpkgs.nixlore.dev>
+References: <151765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151659#issuecomment-999929778
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151765
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think the issue is specific to NixOS, it looks like the repo hasn't been updated in a year (and probably doesn't support Python 3.9 upstream).
-
-The community fork is available at `python-lsp-server`, maybe we should alias `python-language-server` to that now that Plantir's version is completely broken on the latest version of Python?
+Merged into master as d96a3994cc9b032778a3d3f3a29f660332ef91bc.
