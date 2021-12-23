@@ -1,64 +1,43 @@
-From: "jacobfoard" <jacobfoard@users.noreply.github.com>
+From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `bazel_4` incorrect arch set for aarch64-darwin
-Date: Thu, 23 Dec 2021 20:35:39 +0000
-Message-ID: <151908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
+Date: Thu, 23 Dec 2021 20:38:09 +0000
+Message-ID: <151909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151908
-X-GitHub-Login: jacobfoard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909
+X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using a `.bazelversion` file with the current `bazel_4`, you get a message like:
-```
-bazel build //...
-ERROR: The project you're trying to build requires Bazel 4.2.1 (specified in /local/project/path/.bazelversion), but it wasn't found in /nix/store/lh5cn9cmqvj6iry3i4k02vi5vyvcy58w-bazel-4.2.2/bin.
+###### Motivation for this change
 
-Bazel binaries for all official releases can be downloaded from here:
-  https://github.com/bazelbuild/bazel/releases
+The existing implementation of `jaxlib` decompresses and patches pre-built wheel (i.e. is analogous to `tensorflow-bin` package). This change introduces Nix-based build for `jaxlib` while still keeping the binary build around, similar to how `tensorflow-build` and `tensorflow-bin` are organized and used.
 
-Please put the downloaded Bazel binary into this location:
-  /nix/store/lh5cn9cmqvj6iry3i4k02vi5vyvcy58w-bazel-4.2.2/bin/bazel-4.2.1-darwin-arm64
-```
-a quick `ls` in that store path shows that the bin is suffixed with `aarch64` instead of `arm64`
-```
- /bin/ls -l /nix/store/lh5cn9cmqvj6iry3i4k02vi5vyvcy58w-bazel-4.2.2/bin/
-total 62776
--r-xr-xr-x  1 root  nixbld      8734 Dec 31  1969 bazel
--r-xr-xr-x  1 root  nixbld  32123374 Dec 31  1969 bazel-4.2.2-darwin-aarch64
--r-xr-xr-x  1 root  nixbld       240 Dec 31  1969 bazel-execlog
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add a `.bazelversion` file to an existing bazel project
-2. Attempt to use `bazel_4`
+This allows using Nix-native dependencies and also provides more flexibility in terms of targets / build options.
 
-### Expected behavior
-Build should work and continue forward without error
+###### Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Once I remove the `.bazelversion` file, it works fine.
-
-### Notify maintainers
-
- @NixOS/bazel
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"aarch64-darwin"`
- - host os: `Darwin 21.2.0, macOS 12.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.5.1`
- - nixpkgs: `/nix/store/2l43ycb2hl1pv05bifdvjf352x0g6sg8-lgfhg4n6445yizgf0xjirb4bc4j86fr9-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/151908
+GitHub: https://github.com/NixOS/nixpkgs/pull/151909
+base-commit: c9044f1de16bb41f66a8179f341a0c21c18bbf53
