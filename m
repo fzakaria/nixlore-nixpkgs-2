@@ -1,17 +1,17 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zls: unstable-2021-12-11 -> unstable-2021-12-23
-Date: Thu, 23 Dec 2021 17:37:52 +0000
-Message-ID: <151880.r839528984@nixpkgs.nixlore.dev>
-In-Reply-To: <151880@nixpkgs.nixlore.dev>
-References: <151880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] krita: 4.4.8 -> 5.0.0
+Date: Thu, 23 Dec 2021 17:46:39 +0000
+Message-ID: <151891.c1000447231@nixpkgs.nixlore.dev>
+In-Reply-To: <151891@nixpkgs.nixlore.dev>
+References: <151891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151880#pullrequestreview-839528984
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151891#issuecomment-1000447231
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Given that `beta.nix` is almost completely a copy of `default.nix` I`d say we can just delete it and alias for now. Not a strong opinion though.
 
-Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
+Alright, I aliased it.
