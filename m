@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod: 5.15.7 -> 5.15.11
-Date: Thu, 23 Dec 2021 21:29:08 +0000
-Message-ID: <151911.merged.1640294948@nixpkgs.nixlore.dev>
-In-Reply-To: <151911@nixpkgs.nixlore.dev>
-References: <151911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] corectrl: mesa-demos -> glxinfo
+Date: Thu, 23 Dec 2021 21:29:23 +0000
+Message-ID: <151655.merged.1640294963@nixpkgs.nixlore.dev>
+In-Reply-To: <151655@nixpkgs.nixlore.dev>
+References: <151655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151911
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151655
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9377b6e39dbc1395c4aa2c2ff4f44b09e97ac4bf.
+Merged into master as fa4db1b9c440374ca8c8f1ac310f4620466ab5a1.
