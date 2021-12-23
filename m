@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcron: 3.3.0 -> 3.3.1
-Date: Thu, 23 Dec 2021 15:28:56 +0000
-Message-ID: <151570.merged.1640273336@nixpkgs.nixlore.dev>
-In-Reply-To: <151570@nixpkgs.nixlore.dev>
-References: <151570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pysma: 0.6.9 -> 0.6.10
+Date: Thu, 23 Dec 2021 15:29:48 +0000
+Message-ID: <151890.c1000377945@nixpkgs.nixlore.dev>
+In-Reply-To: <151890@nixpkgs.nixlore.dev>
+References: <151890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151570
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151890#issuecomment-1000377945
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72351f96b209b83c58cde1da8349004487afc122.
+Duplicate of #151845
