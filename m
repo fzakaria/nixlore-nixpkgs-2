@@ -1,44 +1,68 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] systemd: 249.7 -> 250
-Date: Thu, 23 Dec 2021 23:55:33 +0000
-Message-ID: <151932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: 249.7 -> 250
+Date: Thu, 23 Dec 2021 23:55:34 +0000
+Message-ID: <151932.patch.1fcf65bae172@nixpkgs.nixlore.dev>
+In-Reply-To: <151932@nixpkgs.nixlore.dev>
+References: <151932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151932/commits/1fcf65bae1723635dab2c23362faa567ca47d582
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Major build differences are:
-- elfutils were switched to dlopen to avoid them being part of the minimal dependency graph in https://github.com/systemd/systemd/pull/21580.
-- linker detection was changed in https://github.com/systemd/systemd/pull/21727. Not sure how this will affect cross builds, as we were using the target prefixed ld before.
-
-Changelog: https://github.com/systemd/systemd/blob/main/NEWS
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151932
-base-commit: 984e88cca12d8468a90a10c5cc296965b401e93f
+ pkgs/os-specific/linux/systemd/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index e22b8f877bf6..56d8c2f7099e 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -123,7 +123,7 @@ assert withHomed -> withCryptsetup;
+ assert withCryptsetup -> (cryptsetup != null);
+ let
+   wantCurl = withRemote || withImportd;
+-  version = "249.7";
++  version = "250";
+ in
+ stdenv.mkDerivation {
+   inherit pname version;
+@@ -134,7 +134,7 @@ stdenv.mkDerivation {
+     owner = "systemd";
+     repo = "systemd-stable";
+     rev = "v${version}";
+-    sha256 = "sha256-y33/BvvI+JyhsvuT1Cbm6J2Z72j71oXgLw6X9NwCMPE=";
++    sha256 = "sha256-H1k9NeAGAQNDqzrksl27fd3/ZnebUcsl3Kr+jp7Qv9Q=";
+   };
+ 
+   # If these need to be regenerated, `git am path/to/00*.patch` them into a
+@@ -246,6 +246,10 @@ stdenv.mkDerivation {
+           # bpf compilation support
+           { name = "libbpf.so.0"; pkg = opt withLibBPF libbpf; }
+ 
++          # For parsing of elf files
++          { name = "libdw.so.1"; pkg = opt withCoredump elfutils; }
++          { name = "libelf.so.1"; pkg = opt withCoredump elfutils; }
++
+           # We did never provide support for libxkbcommon & qrencode
+           { name = "libxkbcommon.so.0"; pkg = null; }
+           { name = "libqrencode.so.4"; pkg = null; }
+@@ -369,7 +373,6 @@ stdenv.mkDerivation {
+     ++ lib.optional withApparmor libapparmor
+     ++ lib.optional wantCurl (lib.getDev curl)
+     ++ lib.optionals withCompression [ bzip2 lz4 xz zstd ]
+-    ++ lib.optional withCoredump elfutils
+     ++ lib.optional withCryptsetup (lib.getDev cryptsetup.dev)
+     ++ lib.optional withEfi gnu-efi
+     ++ lib.optional withKexectools kexec-tools
+@@ -435,7 +438,7 @@ stdenv.mkDerivation {
+     "-Dsmack=true"
+     "-Db_pie=true"
+     "-Dinstall-sysconfdir=false"
+-    "-Defi-ld=${stdenv.cc.bintools.targetPrefix}ld"
++    "-Defi-ld=auto"
+     /*
+       As of now, systemd doesn't allow runtime configuration of these values. So
+       the settings in /etc/login.defs have no effect on it. Many people think this
