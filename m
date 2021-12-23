@@ -1,41 +1,56 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zls: unstable-2021-12-11 -> unstable-2021-12-23
-Date: Thu, 23 Dec 2021 11:23:52 +0000
-Message-ID: <151880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zls: unstable-2021-12-11 -> unstable-2021-12-23
+Date: Thu, 23 Dec 2021 11:23:53 +0000
+Message-ID: <151880.patch.655c0cc90534@nixpkgs.nixlore.dev>
+In-Reply-To: <151880@nixpkgs.nixlore.dev>
+References: <151880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151880/commits/655c0cc905349a537688daac6087ed9ded48b3fc
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/151518. ~~This PR will be rebased when the zig PR is merged.~~ Done!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151880
-base-commit: 53c7e1f88bdcf7ee57b627752b6069f5a089a620
+ pkgs/development/tools/zls/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix        | 5 +----
+ 2 files changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/zls/default.nix b/pkgs/development/tools/zls/default.nix
+index 0fbe7bc31140..8f9757f6083c 100644
+--- a/pkgs/development/tools/zls/default.nix
++++ b/pkgs/development/tools/zls/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zls";
+-  version = "unstable-2021-06-06";
++  version = "unstable-2021-12-23";
+ 
+   src = fetchFromGitHub {
+     owner = "zigtools";
+     repo = pname;
+-    rev = "39d87188647bd8c8eed304ee18f2dd1df6942f60";
+-    sha256 = "sha256-22N508sVkP1OLySAijhtTPzk2fGf+FVnX9LTYRbRpB4=";
++    rev = "cb4e74213480113ea1af78aff70a90ba41777653";
++    sha256 = "sha256-MVo21qNCZop/HXBqrPcosGbRY+W69KNCc1DfnH47GsI=";
+     fetchSubmodules = true;
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9e8217db9ab..191272d88447 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15704,10 +15704,7 @@ with pkgs;
+ 
+   ytt = callPackage ../development/tools/ytt {};
+ 
+-  zls = callPackage ../development/tools/zls {
+-    zig = zig_0_8_1;
+-  };
+-
++  zls = callPackage ../development/tools/zls { };
+   zydis = callPackage ../development/libraries/zydis { };
+ 
+   winpdb = callPackage ../development/tools/winpdb { };
