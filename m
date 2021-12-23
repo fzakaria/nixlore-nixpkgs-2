@@ -1,44 +1,43 @@
 From: "Daniel Carosone" <dan@geek.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] vscode-extensions.tuttieee.emacs-mcx: init at 0.37.1
-Date: Thu, 23 Dec 2021 01:47:04 +0000
-Message-ID: <151853.patch.b81167678dc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] vscode-extensions.cweijan.vscode-database-client2: init at 4.3.3
+Date: Thu, 23 Dec 2021 01:47:05 +0000
+Message-ID: <151853.patch.bd8adc086ac3@nixpkgs.nixlore.dev>
 In-Reply-To: <151853@nixpkgs.nixlore.dev>
 References: <151853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151853/commits/b81167678dc2d2ccfe2f71d2a0fbe6461553336f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151853/commits/bd8adc086ac3a5cc13586a2ad0b7d895cd40a237
 X-GitHub-Login: dcarosone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/misc/vscode-extensions/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 736397b65257..da795c94304e 100644
+index da795c94304e..35dac0aeae09 100644
 --- a/pkgs/misc/vscode-extensions/default.nix
 +++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1694,6 +1694,21 @@ let
+@@ -418,6 +418,20 @@ let
          };
        };
  
-+      tuttieee.emacs-mcx = buildVscodeMarketplaceExtension {
++      cweijan.vscode-database-client2 = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          name = "emacs-mcx";
-+          publisher = "tuttieee";
-+          version = "0.37.1";
-+          sha256 = "19969qb6ink70km4wawh4w238igdm6npwskyr3hx38qgf69nd748";
++          name = "vscode-database-client2";
++          publisher = "cweijan";
++          version = "4.3.3";
++          sha256 = "06bj23y5rbpz0lw45p1sxssalgn19iqfqbijw2ym22grm0i9hcby";
 +        };
 +        meta = {
-+          changelog = "https://github.com/whitphx/vscode-emacs-mcx/blob/main/CHANGELOG.md";
-+          description = "Awesome Emacs Keymap - VSCode emacs keybinding with multi cursor support";
-+          homepage = "https://github.com/whitphx/vscode-emacs-mcx";
++          description = "Database Client For Visual Studio Code";
++          homepage = "https://marketplace.visualstudio.com/items?itemName=cweijan.vscode-mysql-client2";
 +          license = lib.licenses.mit;
 +        };
 +      };
 +
-       tyriar.sort-lines = buildVscodeMarketplaceExtension {
+       dbaeumer.vscode-eslint = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "sort-lines";
+           name = "vscode-eslint";
