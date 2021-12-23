@@ -1,15 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: citrix_workspace: "The option "-icaroot" is invalid"
-Date: Thu, 23 Dec 2021 13:35:28 +0000
-Message-ID: <151885.c1000310035@nixpkgs.nixlore.dev>
-In-Reply-To: <151885@nixpkgs.nixlore.dev>
-References: <151885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quakespasm: 0.94.2 -> 0.94.3
+Date: Thu, 23 Dec 2021 13:38:05 +0000
+Message-ID: <151806.c1000311583@nixpkgs.nixlore.dev>
+In-Reply-To: <151806@nixpkgs.nixlore.dev>
+References: <151806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151885#issuecomment-1000310035
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151806#issuecomment-1000311583
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reference: https://discussions.citrix.com/topic/402218-linux-workspace-app-icaroot-option-invalid/
+Unbelievable, my Mac decided to hard crash and sound started working. Good old "have you tried turning it off and on again" solved it, sorry for the noise 😒
