@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.batteries:_3.3.0_=E2=86=92_3.4.0?=
-Date: Thu, 23 Dec 2021 12:13:50 +0000
-Message-ID: <150942.c1000263896@nixpkgs.nixlore.dev>
-In-Reply-To: <150942@nixpkgs.nixlore.dev>
-References: <150942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.category-theory: Set highest compatibility to coq 8.14
+Date: Thu, 23 Dec 2021 12:20:51 +0000
+Message-ID: <150559.c1000267581@nixpkgs.nixlore.dev>
+In-Reply-To: <150559@nixpkgs.nixlore.dev>
+References: <150559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150942#issuecomment-1000263896
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150559#issuecomment-1000267581
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #151882 for `release-21.11`.
+This test of an update nixpkgs-unstable shows that the selected version of category-theory for Coq 8.12 is the December release: https://github.com/coq-community/coq-nix-toolbox/runs/4617699649?check_suite_focus=true#step:6:11
+Same thing for Coq 8.11: https://github.com/coq-community/coq-nix-toolbox/runs/4617732931?check_suite_focus=true#step:6:11
+Same thing for Coq 8.10: https://github.com/coq-community/coq-nix-toolbox/runs/4617755983?check_suite_focus=true#step:6:11
