@@ -1,327 +1,69 @@
 From: "Alexander Tsvyashchenko" <ndl@endl.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.jaxlib: init the 'build' variant at 0.1.75
-Date: Thu, 23 Dec 2021 20:38:11 +0000
-Message-ID: <151909.patch.91c21b38488f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.jax: 0.2.24 -> 0.2.26
+Date: Thu, 23 Dec 2021 20:38:12 +0000
+Message-ID: <151909.patch.26fbc3a89df9@nixpkgs.nixlore.dev>
 In-Reply-To: <151909@nixpkgs.nixlore.dev>
 References: <151909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909/commits/91c21b38488fe0eb001deab48c340c2ecd02d88d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909/commits/26fbc3a89df91d25c0d88bd66e2b15d9992b286f
 X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to `tensorflow-build`, now there's an option to build `jaxlib` using Nix-provided environment and dependencies.
 ---
- .../python-modules/jaxlib/default.nix         | 280 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   9 +-
- 2 files changed, 288 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/jaxlib/default.nix
+ pkgs/development/python-modules/jax/cache-fix.patch | 12 ++++++++++++
+ pkgs/development/python-modules/jax/default.nix     | 11 ++++++++---
+ 2 files changed, 20 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jax/cache-fix.patch
 
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+diff --git a/pkgs/development/python-modules/jax/cache-fix.patch b/pkgs/development/python-modules/jax/cache-fix.patch
 new file mode 100644
-index 000000000000..97f92fcff2f5
+index 000000000000..5db5319485f8
 --- /dev/null
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -0,0 +1,280 @@
-+{ lib
-+, pkgs
-+, stdenv
-+
-+# Build-time dependencies:
-+, addOpenGLRunpath
-+, bazel_3
-+, binutils
-+, buildBazelPackage
-+, buildPythonPackage
-+, cython
-+, fetchFromGitHub
-+, git
-+, jsoncpp
-+, pybind11
-+, setuptools
-+, symlinkJoin
-+, wheel
-+
-+# Build-time and runtime CUDA dependencies:
-+, cudatoolkit ? null
-+, cudnn ? null
-+, nccl ? null
-+
-+# Python dependencies:
-+, absl-py
-+, flatbuffers
-+, numpy
-+, scipy
-+, six
-+
-+# Runtime dependencies:
-+, double-conversion
-+, giflib
-+, grpc
-+, libjpeg_turbo
-+, python
-+, snappy
-+, zlib
-+
-+# CUDA flags:
-+, cudaCapabilities ? [ "sm_35" "sm_50" "sm_60" "sm_70" "sm_75" "compute_80" ]
-+, cudaSupport ? false
-+
-+# MKL:
-+, mklSupport ? true
-+}:
-+
-+let
-+
-+  pname = "jaxlib";
-+  version = "0.1.75";
-+
-+  meta = with lib; {
-+    description = "JAX is Autograd and XLA, brought together for high-performance machine learning research.";
-+    homepage = "https://github.com/google/jax";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ndl ];
-+  };
-+
-+  cudatoolkit_joined = symlinkJoin {
-+    name = "${cudatoolkit.name}-merged";
-+    paths = [
-+      cudatoolkit.lib
-+      cudatoolkit.out
-+    ] ++ lib.optionals (lib.versionOlder cudatoolkit.version "11") [
-+      # for some reason some of the required libs are in the targets/x86_64-linux
-+      # directory; not sure why but this works around it
-+      "${cudatoolkit}/targets/${stdenv.system}"
-+    ];
-+  };
-+
-+  cudatoolkit_cc_joined = symlinkJoin {
-+    name = "${cudatoolkit.cc.name}-merged";
-+    paths = [
-+      cudatoolkit.cc
-+      binutils.bintools # for ar, dwp, nm, objcopy, objdump, strip
-+    ];
-+  };
-+
-+  bazel-build = buildBazelPackage {
-+    name = "bazel-build-${pname}-${version}";
-+
-+    bazel = bazel_3;
-+
-+    src = fetchFromGitHub {
-+      owner = "google";
-+      repo = "jax";
-+      rev = "${pname}-v${version}";
-+      sha256 = "01ks4djbpjsxjy2zwdwv3h00sgwi4ps3jz75swddrw2f56zjdmw4";
-+    };
-+
-+    nativeBuildInputs = [
-+      cython
-+      pkgs.flatbuffers
-+      git
-+      setuptools
-+      wheel
-+    ];
-+
-+    buildInputs = [
-+      double-conversion
-+      giflib
-+      grpc
-+      jsoncpp
-+      libjpeg_turbo
-+      pkgs.flatbuffers
-+      pkgs.protobuf
-+      pybind11
-+      snappy
-+      zlib
-+    ] ++ lib.optionals cudaSupport [
-+      cudatoolkit
-+      cudnn
-+    ];
-+
-+    propagatedBuildInputs = [
-+      numpy
-+      scipy
-+      six
-+    ];
-+
-+    postPatch = ''
-+      rm -f .bazelversion
-+    '';
-+
-+    bazelTarget = "//build:build_wheel";
-+
-+    removeRulesCC = false;
-+
-+    GCC_HOST_COMPILER_PREFIX = lib.optionalString cudaSupport "${cudatoolkit_cc_joined}/bin";
-+    GCC_HOST_COMPILER_PATH = lib.optionalString cudaSupport "${cudatoolkit_cc_joined}/bin/gcc";
-+
-+    preConfigure = ''
-+      # dummy ldconfig
-+      mkdir dummy-ldconfig
-+      echo "#!${stdenv.shell}" > dummy-ldconfig/ldconfig
-+      chmod +x dummy-ldconfig/ldconfig
-+      export PATH="$PWD/dummy-ldconfig:$PATH"
-+      cat <<CFG > ./.jax_configure.bazelrc
-+      build --strategy=Genrule=standalone
-+      build --repo_env PYTHON_BIN_PATH="${python}/bin/python"
-+      build --action_env=PYENV_ROOT
-+      build --python_path="${python}/bin/python"
-+      build --distinct_host_configuration=false
-+    '' + lib.optionalString cudaSupport ''
-+      build --action_env CUDA_TOOLKIT_PATH="${cudatoolkit_joined}"
-+      build --action_env CUDNN_INSTALL_PATH="${cudnn}"
-+      build --action_env TF_CUDA_PATHS="${cudatoolkit_joined},${cudnn},${nccl}"
-+      build --action_env TF_CUDA_VERSION="${lib.versions.majorMinor cudatoolkit.version}"
-+      build --action_env TF_CUDNN_VERSION="${lib.versions.major cudnn.version}"
-+      build:cuda --action_env TF_CUDA_COMPUTE_CAPABILITIES="${lib.concatStringsSep "," cudaCapabilities}"
-+    '' + ''
-+      CFG
-+    '';
-+
-+    # Copy-paste from TF derivation.
-+    # Most of these are not really used in jaxlib compilation but it's simpler to keep it
-+    # 'as is' so that it's more compatible with TF derivation.
-+    TF_SYSTEM_LIBS = lib.concatStringsSep "," [
-+      "absl_py"
-+      "astor_archive"
-+      "astunparse_archive"
-+      "boringssl"
-+      # Not packaged in nixpkgs
-+      # "com_github_googleapis_googleapis"
-+      # "com_github_googlecloudplatform_google_cloud_cpp"
-+      "com_github_grpc_grpc"
-+      "com_google_protobuf"
-+      # Fails with the error: external/org_tensorflow/tensorflow/core/profiler/utils/tf_op_utils.cc:46:49: error: no matching function for call to 're2::RE2::FullMatch(absl::lts_2020_02_25::string_view&, re2::RE2&)'
-+      # "com_googlesource_code_re2"
-+      "curl"
-+      "cython"
-+      "dill_archive"
-+      "double_conversion"
-+      "enum34_archive"
-+      "flatbuffers"
-+      "functools32_archive"
-+      "gast_archive"
-+      "gif"
-+      "hwloc"
-+      "icu"
-+      "jsoncpp_git"
-+      "libjpeg_turbo"
-+      "lmdb"
-+      "nasm"
-+      # "nsync" # not packaged in nixpkgs
-+      "opt_einsum_archive"
-+      "org_sqlite"
-+      "pasta"
-+      "pcre"
-+      "png"
-+      "pybind11"
-+      "six_archive"
-+      "snappy"
-+      "tblib_archive"
-+      "termcolor_archive"
-+      "typing_extensions_archive"
-+      "wrapt"
-+      "zlib"
-+    ];
-+
-+    # Make sure Bazel knows about our configuration flags during fetching so that the
-+    # relevant dependencies can be downloaded.
-+    bazelFetchFlags = bazel-build.bazelBuildFlags;
-+
-+    bazelBuildFlags = [
-+      "-c opt"
-+    ] ++ lib.optional (stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform.isUnix) [
-+      "--config=avx_posix"
-+    ] ++ lib.optional cudaSupport [
-+      "--config=cuda"
-+    ] ++ lib.optional mklSupport [
-+      "--config=mkl_open_source_only"
-+    ];
-+
-+    fetchAttrs = {
-+      sha256 = if cudaSupport then
-+        "0zzlwk25wsn6d0514hks7q1zcl6iybvpyrafsdgk7ykbays51l8c"
-+      else
-+        "1j94wxfx4cnql10cplykh7x0xpsp1jvg7275g5haryfxi7qkr2wg";
-+    };
-+
-+    buildAttrs = {
-+      outputs = [ "out" ];
-+
-+      # Note: we cannot do most of this patching at `patch` phase as the deps are not available yet.
-+      # 1) Fix pybind11 include paths.
-+      # 2) Force static protobuf linkage to prevent crashes on loading multiple extensions
-+      #    in the same python program due to duplicate protobuf DBs.
-+      # 3) Patch python path in the compiler driver.
-+      preBuild = ''
-+        for src in ./jaxlib/*.{cc,h}; do
-+          sed -i 's@include/pybind11@pybind11@g' $src
-+        done
-+        sed -i 's@-lprotobuf@-l:libprotobuf.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
-+        sed -i 's@-lprotoc@-l:libprotoc.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
-+      '' + lib.optionalString cudaSupport ''
-+        patchShebangs ../output/external/org_tensorflow/third_party/gpus/crosstool/clang/bin/crosstool_wrapper_driver_is_not_gcc.tpl
-+      '';
-+
-+      installPhase = ''
-+        ./bazel-bin/build/build_wheel --output_path=$out --cpu=${stdenv.hostPlatform.linuxArch}
-+      '';
-+    };
-+
-+    inherit meta;
-+  };
-+
-+in buildPythonPackage {
-+  inherit meta pname version;
-+  format = "wheel";
-+
-+  src = "${bazel-build}/jaxlib-${version}-cp${builtins.replaceStrings ["."] [""] python.pythonVersion}-none-manylinux2010_${stdenv.hostPlatform.linuxArch}.whl";
-+
-+  postInstall = lib.optionalString cudaSupport ''
-+    find $out -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
-+      addOpenGLRunpath "$lib"
-+      patchelf --set-rpath "${cudatoolkit}/lib:${cudatoolkit.lib}/lib:${cudnn}/lib:${nccl}/lib:$(patchelf --print-rpath "$lib")" "$lib"
-+    done
-+  '';
-+
-+  nativeBuildInputs = lib.optional cudaSupport addOpenGLRunpath;
-+
-+  propagatedBuildInputs = [
-+    absl-py
-+    double-conversion
-+    flatbuffers
-+    giflib
-+    grpc
-+    jsoncpp
-+    numpy
-+    scipy
-+    snappy
++++ b/pkgs/development/python-modules/jax/cache-fix.patch
+@@ -0,0 +1,12 @@
++diff --git a/jax/experimental/compilation_cache/file_system_cache.py b/jax/experimental/compilation_cache/file_system_cache.py
++index b85969de..92acd523 100644
++--- a/jax/experimental/compilation_cache/file_system_cache.py
+++++ b/jax/experimental/compilation_cache/file_system_cache.py
++@@ -33,6 +33,7 @@ class FileSystemCache(CacheInterface):
++     path_to_key = os.path.join(self._path, key)
++     if os.path.exists(path_to_key):
++       with open(path_to_key, "rb") as file:
+++        os.utime(file.fileno())
++         return file.read()
++     else:
++       return None
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index ce9a7758bc61..574341f216ab 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "jax";
+-  version = "0.2.24";
++  version = "0.2.26";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -21,10 +21,15 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+-    rev = "jax-v${version}";
+-    sha256 = "1mmn1m4mprpwqlb1smjfdy3f74zm9p3l9dhhn25x6jrcj2cgc5pi";
++    rev = "${pname}-v${version}";
++    sha256 = "155hhwgq6axdrj4x4hw72322qv1wc068n4cv4z2vf5jpl05fg93g";
+   };
+ 
++  patches = [
++    # See https://github.com/google/jax/issues/7944
++    ./cache-fix.patch
 +  ];
 +
-+  # Without it there are complaints about libcudart.so.11.0 not being found
-+  # because RPATH path entries added above are stripped.
-+  dontPatchELF = true;
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ec18d2867641..e234bc1b9808 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4021,7 +4021,14 @@ in {
- 
-   jaxlib-bin = callPackage ../development/python-modules/jaxlib/bin.nix { };
- 
--  jaxlib = self.jaxlib-bin;
-+  jaxlib-build = callPackage ../development/python-modules/jaxlib {
-+    cudaSupport = pkgs.config.cudaSupport or false;
-+    cudatoolkit = pkgs.cudatoolkit_11_2;
-+    cudnn = pkgs.cudnn_cudatoolkit_11_2;
-+    nccl = pkgs.nccl_cudatoolkit_11;
-+  };
-+
-+  jaxlib = self.jaxlib-build;
- 
-   JayDeBeApi = callPackage ../development/python-modules/JayDeBeApi { };
- 
+   # jaxlib is _not_ included in propagatedBuildInputs because there are
+   # different versions of jaxlib depending on the desired target hardware. The
+   # JAX project ships separate wheels for CPU, GPU, and TPU. Currently only the
