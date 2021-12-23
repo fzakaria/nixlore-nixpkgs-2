@@ -1,17 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "dnadlinger" <dnadlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 7.3.2 -> 7.3.3, 6.9.1 -> 6.9.2, pdftk: 3.3.1 -> 3.3.2
-Date: Thu, 23 Dec 2021 12:56:58 +0000
-Message-ID: <151790.r839320920@nixpkgs.nixlore.dev>
-In-Reply-To: <151790@nixpkgs.nixlore.dev>
-References: <151790@nixpkgs.nixlore.dev>
+Subject: Re: qt-5 should not depend on llvmPackages_5 (?)
+Date: Thu, 23 Dec 2021 12:59:33 +0000
+Message-ID: <151874.c1000287231@nixpkgs.nixlore.dev>
+In-Reply-To: <151874@nixpkgs.nixlore.dev>
+References: <151874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151790#pullrequestreview-839320920
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151874#issuecomment-1000287231
+X-GitHub-Login: dnadlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kevincox <kevincox@users.noreply.github.com>
+Yep, that's because for some reason qmake (?) also passes x86_64 as architecture on the clang command line, which of course makes the CPU specification invalid. I think the ancient llvmPackages dependency is a (small) issue regardless – unless there is a good reason to pull in the old version, of course.
