@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime-merge: 2063 -> 2068, sublime-merge-dev: 2062 -> 2067
-Date: Thu, 23 Dec 2021 15:22:39 +0000
-Message-ID: <151680.merged.1640272959@nixpkgs.nixlore.dev>
-In-Reply-To: <151680@nixpkgs.nixlore.dev>
-References: <151680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] nncp: 7.7.0 -> 8.0.2
+Date: Thu, 23 Dec 2021 15:24:15 +0000
+Message-ID: <151591.c1000374675@nixpkgs.nixlore.dev>
+In-Reply-To: <151591@nixpkgs.nixlore.dev>
+References: <151591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151591#issuecomment-1000374675
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c05fb5e9c4209554ab66d921ab7e5b9a5148d08.
+> This update introduces an encrypted packet format that is incompatible with releases older than 8.0.0.
+
+I am not sure if this is a good candidate to backport them.
