@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.category-theory: Set highest compatibility to coq 8.14
-Date: Thu, 23 Dec 2021 11:49:41 +0000
-Message-ID: <150559.c1000250918@nixpkgs.nixlore.dev>
-In-Reply-To: <150559@nixpkgs.nixlore.dev>
-References: <150559@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.batteries:_3.3.0_=E2=86=92_3.4.0?=
+Date: Thu, 23 Dec 2021 12:09:35 +0000
+Message-ID: <150942.merged.1640261375@nixpkgs.nixlore.dev>
+In-Reply-To: <150942@nixpkgs.nixlore.dev>
+References: <150942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150559#issuecomment-1000250918
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150942
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you mean? I cannot see any October or November release in this file, only a July and a December release. BTW, what about creating proper tags for these releases, instead of storing the relationship from version number to commit in nixpkgs? This would help anyone willing to package the same versions in the opam-coq-archive.
+Merged into master as 6a6c2992d4abf768b8b29c41317dc7db7439cf34.
