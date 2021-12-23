@@ -1,17 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] python3Packages.colcon-common-extensions: init at 0.2.1
-Date: Thu, 23 Dec 2021 09:15:31 +0000
-Message-ID: <149113.r839150666@nixpkgs.nixlore.dev>
-In-Reply-To: <149113@nixpkgs.nixlore.dev>
-References: <149113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 7.3.2 -> 8.0.6
+Date: Thu, 23 Dec 2021 09:54:51 +0000
+Message-ID: <149085.c1000180192@nixpkgs.nixlore.dev>
+In-Reply-To: <149085@nixpkgs.nixlore.dev>
+References: <149085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113#pullrequestreview-839150666
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149085#issuecomment-1000180192
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 149085` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-An example change to use `fetchFromGitHub`, please do the same for the rest. I didn't want to clutter the review here but `meta.description` should not have a trailing period.
+  1 package built:
+
+- teleport
