@@ -1,16 +1,19 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "jdreaver" <jdreaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-browser: set meta.broken = false
-Date: Thu, 23 Dec 2021 11:19:39 +0000
-Message-ID: <148970.r839252513@nixpkgs.nixlore.dev>
-In-Reply-To: <148970@nixpkgs.nixlore.dev>
-References: <148970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 0.1.2.1060 -> 0.1.6.1184
+Date: Thu, 23 Dec 2021 19:33:05 +0000
+Message-ID: <149049.r839586617@nixpkgs.nixlore.dev>
+In-Reply-To: <149049@nixpkgs.nixlore.dev>
+References: <149049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148970#pullrequestreview-839252513
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149049#pullrequestreview-839586617
+X-GitHub-Login: jdreaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Work
-![image](https://user-images.githubusercontent.com/86075850/147233225-e4eb3b86-a220-4f82-802a-15be535eb831.png)
+Approved.
+
+Change looks good to me!
+
+Reviewed-by: jdreaver <jdreaver@users.noreply.github.com>
