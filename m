@@ -1,27 +1,19 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "Steven0351" <Steven0351@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chez-racket: init at 2021-12-11
-Date: Thu, 23 Dec 2021 21:06:14 +0000
-Message-ID: <131833.rc774778535@nixpkgs.nixlore.dev>
-In-Reply-To: <131833.rc774762875@nixpkgs.nixlore.dev>
-References: <131833@nixpkgs.nixlore.dev> <131833.rc774762875@nixpkgs.nixlore.dev>
+Date: Thu, 23 Dec 2021 22:03:26 +0000
+Message-ID: <131833.c1000541223@nixpkgs.nixlore.dev>
+In-Reply-To: <131833@nixpkgs.nixlore.dev>
+References: <131833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131833#discussion_r774778535
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131833#issuecomment-1000541223
+X-GitHub-Login: Steven0351
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/chez-racket/shared.nix b/pkgs/development/compilers/chez-racket/shared.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  '';
-> +
-> +  postPatch = ''
-> +    export ZLIB="$(find ${zlib.out}/lib -type f | sort | head -n1)"
-> +    export LZ4="$(find ${lz4.out}/lib -type f | sort | head -n1)"
-> +  '';
-> +
-> +  nativeBuildInputs = lib.optional stdenv.isDarwin darwin.cctools;
+Result of `nixpkgs-review pr 131833` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks! I'll commit this.
+  1 package built:
+
+- chez-racket
