@@ -1,15 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.11]_ocamlPackages.batterie?= =?utf-8?q?s:_3.3.0_=E2=86=92_3.4.0?=
-Date: Thu, 23 Dec 2021 12:34:40 +0000
-Message-ID: <151882.c1000274847@nixpkgs.nixlore.dev>
-In-Reply-To: <151882@nixpkgs.nixlore.dev>
-References: <151882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: fix !enablePrivSep build, nixos/dhcpcd: assert if dhcpcd would crash
+Date: Thu, 23 Dec 2021 12:36:37 +0000
+Message-ID: <151795.c1000275778@nixpkgs.nixlore.dev>
+In-Reply-To: <151795@nixpkgs.nixlore.dev>
+References: <151795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151882#issuecomment-1000274847
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151795#issuecomment-1000275778
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build fstar satysfi
+@pennae  or this variant:
+```
+diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
+index 3f8f78f012a..0064c57140e 100644
+--- a/nixos/modules/profiles/hardened.nix
++++ b/nixos/modules/profiles/hardened.nix
+@@ -38,6 +38,10 @@ with lib;
+   security.apparmor.enable = mkDefault true;
+   security.apparmor.killUnconfinedConfinables = mkDefault true;
+
++  systemd.services.dhcpcd.environment = {
++    LD_PRELOAD = "${pkgs.llvmPackages_latest.compiler-rt}/lib/linux/libclang_rt.scudo-x86_64.so";
++  };
++
+   boot.kernelParams = [
+     # Slab/slub sanity checks, redzoning, and poisoning
+     "slub_debug=FZP"
+```
+Activated only if use `hardened` profile.
