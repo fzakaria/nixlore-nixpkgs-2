@@ -1,19 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrd: init at 1.0.4
-Date: Thu, 23 Dec 2021 13:13:52 +0000
-Message-ID: <146795.r839330766@nixpkgs.nixlore.dev>
-In-Reply-To: <146795@nixpkgs.nixlore.dev>
-References: <146795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yamlfix: init at 0.7.2
+Date: Thu, 23 Dec 2021 17:03:43 +0000
+Message-ID: <146994.r839508349@nixpkgs.nixlore.dev>
+In-Reply-To: <146994@nixpkgs.nixlore.dev>
+References: <146994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146795#pullrequestreview-839330766
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146994#pullrequestreview-839508349
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-It looks like you put a ton of effort into this. Thank you very much for your hard work!
+LGTM
 
-Don't forget to follow the contributing guidelines and add release notes so that people will know this software exists in NixOS and can benefit from your hard work!
+Result of nixpkgs-review pr 146994 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.yamlfix
+- yamlfix (python39Packages.yamlfix)
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
