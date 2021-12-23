@@ -1,23 +1,25 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib: Add attrsets.mainProgram
-Date: Thu, 23 Dec 2021 17:13:59 +0000
-Message-ID: <138418.rc774695328@nixpkgs.nixlore.dev>
-In-Reply-To: <138418.rc774693811@nixpkgs.nixlore.dev>
-References: <138418@nixpkgs.nixlore.dev> <138418.rc774693811@nixpkgs.nixlore.dev>
+Date: Thu, 23 Dec 2021 17:22:03 +0000
+Message-ID: <138418.c1000436522@nixpkgs.nixlore.dev>
+In-Reply-To: <138418@nixpkgs.nixlore.dev>
+References: <138418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418#discussion_r774695328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418#issuecomment-1000436522
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -496,6 +496,10 @@ rec {
->    getDev = getOutput "dev";
->    getMan = getOutput "man";
->  
-> +  /* Get the path to a package's main executable */
-> +  mainProgram = pkg:
+> That's an interesting approach, but #119942 has received no attention from reviewers
 
-Please let's keep `bin` as the directory. The executable files can be `exe` if we want to keep it short.
+Then why not review it?
+
+> since May, and currently has merge conflicts, so it seems inappropriate to block other changes on it.
+
+Why would that be?
+
+------
+
+I think we should ask ourselves the question whether we want Nixpkgs to have a good design or just pile convenience upon convenience until we have a big pile of unnecessary code.
