@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/10]_rocm_and_hip:_4.3.1_=E2=86=92_4.5.2?=
-Date: Wed, 22 Dec 2021 23:52:19 +0000
-Message-ID: <150767.c999946096@nixpkgs.nixlore.dev>
-In-Reply-To: <150767@nixpkgs.nixlore.dev>
-References: <150767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkgmap: 4827 -> 4835
+Date: Thu, 23 Dec 2021 03:51:39 +0000
+Message-ID: <150572.merged.1640231499@nixpkgs.nixlore.dev>
+In-Reply-To: <150572@nixpkgs.nixlore.dev>
+References: <150572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150767#issuecomment-999946096
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150572
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for taking this on and seeing it through, @Flakebi!
+Merged into master as 82b70ab279b2f99d394f1718e60e675b775ded77.
