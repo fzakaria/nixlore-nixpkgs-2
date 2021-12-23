@@ -1,34 +1,37 @@
-From: "Alexander Nortung" <alex_nortung@live.dk>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sagetex: etc
-Date: Thu, 23 Dec 2021 09:53:44 +0000
-Message-ID: <151876.patch.35fa5b5ee620@nixpkgs.nixlore.dev>
-In-Reply-To: <151876@nixpkgs.nixlore.dev>
-References: <151876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdns-recursor: 4.5.7 -> 4.6.0
+Date: Thu, 23 Dec 2021 09:58:59 +0000
+Message-ID: <151877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151876/commits/35fa5b5ee6208e18ffe3bfefec0e3e7a9d08a6d7
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151877
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Formatting.
+###### Motivation for this change
 
-Co-authored-by: Mauricio Collares <244239+collares@users.noreply.github.com>
+Version bump
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested via `pdns-recursor.tests`
+- [ ] Tested compilation of all packages that depend on this change
+- [x] Tested basic functionality of all binary files
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/misc/sagetex/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/misc/sagetex/default.nix b/pkgs/misc/sagetex/default.nix
-index 09064c2e74e3..a30f037d9c47 100644
---- a/pkgs/misc/sagetex/default.nix
-+++ b/pkgs/misc/sagetex/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  pname = "sagetex"; 
-+  pname = "sagetex";
-   version = "3.6";
-   passthru.tlType = "run";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/151877
+base-commit: 41513de1fd8947ef9ad6af465a20b564dc84b6f0
