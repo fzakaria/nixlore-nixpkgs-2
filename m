@@ -1,15 +1,15 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310: doesn't need ctypes.util.find_library() patch
-Date: Thu, 23 Dec 2021 10:12:48 +0000
-Message-ID: <151137.c1000191482@nixpkgs.nixlore.dev>
-In-Reply-To: <151137@nixpkgs.nixlore.dev>
-References: <151137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vscode-with-extensions: allow extensions from user home
+Date: Thu, 23 Dec 2021 10:16:16 +0000
+Message-ID: <151219.c1000193490@nixpkgs.nixlore.dev>
+In-Reply-To: <151219@nixpkgs.nixlore.dev>
+References: <151219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151137#issuecomment-1000191482
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151219#issuecomment-1000193490
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @FRidh, could you please take a look at this patch? It fixes an issue that I'm seeing with the release-21.11 and using python 3.10.
+Oh reading a 2nd time it does not even build it
