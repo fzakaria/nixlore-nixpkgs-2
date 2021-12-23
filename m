@@ -1,17 +1,21 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nncp: 7.7.0 -> 8.0.2
-Date: Thu, 23 Dec 2021 15:24:15 +0000
-Message-ID: <151591.c1000374675@nixpkgs.nixlore.dev>
-In-Reply-To: <151591@nixpkgs.nixlore.dev>
-References: <151591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] staging-next: 21.11 iteration 4 - 2021-12-21
+Date: Thu, 23 Dec 2021 15:26:19 +0000
+Message-ID: <151587.r839439428@nixpkgs.nixlore.dev>
+In-Reply-To: <151587@nixpkgs.nixlore.dev>
+References: <151587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151591#issuecomment-1000374675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151587#pullrequestreview-839439428
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This update introduces an encrypted packet format that is incompatible with releases older than 8.0.0.
+Approved.
 
-I am not sure if this is a good candidate to backport them.
+I think the biggest one is the LLVM changes for Firefox.
+
+BTW, I am using Firefox from `staging-next-21.11` and it is working fine, so I say let's do it.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
