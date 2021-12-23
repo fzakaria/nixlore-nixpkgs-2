@@ -1,40 +1,96 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: Don't use bundled ripgrep by default
-Date: Thu, 23 Dec 2021 22:25:26 +0000
-Message-ID: <151918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode, vscodium: use Nixpkgs `ripgrep` by default
+Date: Thu, 23 Dec 2021 22:25:27 +0000
+Message-ID: <151918.patch.13b07c6139dc@nixpkgs.nixlore.dev>
+In-Reply-To: <151918@nixpkgs.nixlore.dev>
+References: <151918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151918/commits/13b07c6139dc580b0d4924b40225455d357ddc09
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allows me to use a patched version of `ripgrep` :smiley: 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151918
-base-commit: 6819a08e4e92bc12fe9c3a30c14a84b1a780b1e1
+ pkgs/applications/editors/vscode/generic.nix  | 18 ++++++++++++++----
+ pkgs/applications/editors/vscode/vscode.nix   |  3 ++-
+ pkgs/applications/editors/vscode/vscodium.nix |  4 ++--
+ 3 files changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 8a276833a6cc..1ad9bb25e72a 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -16,6 +16,9 @@
+ # sourceExecutableName is the name of the binary in the source archive, over
+ # which we have no control
+ , sourceExecutableName ? executableName
++
++, useVSCodeRipgrep ? false
++, ripgrep
+ }:
+ 
+ let
+@@ -131,10 +134,17 @@ let
+       # and the window immediately closes which renders VSCode unusable
+       # see https://github.com/NixOS/nixpkgs/issues/152939 for full log
+       ln -rs "$unpacked" "$packed"
+-
+-      # this fixes bundled ripgrep
+-      chmod +x resources/app/node_modules/@vscode/ripgrep/bin/rg
+-    '';
++    '' + (let
++      vscodeRipgrep = if stdenv.isDarwin then
++        "Contents/Resources/app/node_modules.asar.unpacked/@vscode/ripgrep/bin/rg"
++      else
++        "resources/app/node_modules/@vscode/ripgrep/bin/rg";
++    in if !useVSCodeRipgrep then ''
++      rm ${vscodeRipgrep}
++      ln -s ${ripgrep}/bin/rg ${vscodeRipgrep}
++    '' else ''
++      chmod +x ${vscodeRipgrep}
++    '');
+ 
+     inherit meta;
+   };
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index d1c851c1c5fc..8baa691b5a30 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -1,6 +1,7 @@
+ { stdenv, lib, callPackage, fetchurl
+ , isInsiders ? false
+ , commandLineArgs ? ""
++, useVSCodeRipgrep ? false
+ }:
+ 
+ let
+@@ -34,7 +35,7 @@ in
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
+     longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
+     shortName = "Code" + lib.optionalString isInsiders " - Insiders";
+-    inherit commandLineArgs;
++    inherit commandLineArgs useVSCodeRipgrep;
+ 
+     src = fetchurl {
+       name = "VSCode_${version}_${plat}.${archive_fmt}";
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index b2cc9d41b15f..1dca2081b0a8 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, callPackage, fetchurl, nixosTests, commandLineArgs ? "" }:
++{ lib, stdenv, callPackage, fetchurl, nixosTests, commandLineArgs ? "", useVSCodeRipgrep ? false }:
+ 
+ let
+   inherit (stdenv.hostPlatform) system;
+@@ -24,7 +24,7 @@ let
+   sourceRoot = if stdenv.isDarwin then "" else ".";
+ in
+   callPackage ./generic.nix rec {
+-    inherit sourceRoot commandLineArgs;
++    inherit sourceRoot commandLineArgs useVSCodeRipgrep;
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
