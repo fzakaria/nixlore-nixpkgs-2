@@ -1,48 +1,58 @@
 From: "superwhiskers" <whiskerdev@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nqp: 2021.10 -> 2021.12
-Date: Thu, 23 Dec 2021 23:44:20 +0000
-Message-ID: <151929.patch.8b79afab5d8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] moarvm: 2021.10 -> 2021.12
+Date: Thu, 23 Dec 2021 23:44:21 +0000
+Message-ID: <151929.patch.4d19a57c5f7f@nixpkgs.nixlore.dev>
 In-Reply-To: <151929@nixpkgs.nixlore.dev>
 References: <151929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151929/commits/8b79afab5d8a9cda57d1074fc75c7ec8b7618843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151929/commits/4d19a57c5f7fa990e2f29debb377d75b0abd8a85
 X-GitHub-Login: superwhiskers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/nqp.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../interpreters/rakudo/moarvm.nix            | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/interpreters/rakudo/nqp.nix b/pkgs/development/interpreters/rakudo/nqp.nix
-index 96ac0b40febc..8a64430d24a0 100644
---- a/pkgs/development/interpreters/rakudo/nqp.nix
-+++ b/pkgs/development/interpreters/rakudo/nqp.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
+index b8ed60c69a99..cbc283ce25f2 100644
+--- a/pkgs/development/interpreters/rakudo/moarvm.nix
++++ b/pkgs/development/interpreters/rakudo/moarvm.nix
+@@ -1,14 +1,19 @@
+-{ lib, stdenv, fetchurl, perl
+-, CoreServices, ApplicationServices }:
++{ lib
++, stdenv
++, fetchurl
++, perl
++, CoreServices
++, ApplicationServices
++}:
  
  stdenv.mkDerivation rec {
-   pname = "nqp";
+   pname = "moarvm";
 -  version = "2021.10";
 +  version = "2021.12";
  
    src = fetchurl {
--    url    = "https://github.com/raku/nqp/releases/download/${version}/nqp-${version}.tar.gz";
--    sha256 = "sha256-SBNbwbPOIsHFfM70ZTHnaI7sg9a5BbUC/879bCMpS0k=";
-+    url = "https://github.com/raku/nqp/releases/download/${version}/nqp-${version}.tar.gz";
-+    sha256 = "sha256-Dh1TT9HuYaTIByMJuvvARmDprnLYhhjaoOjxUCLw2RM=";
-   };
+     url = "https://moarvm.org/releases/MoarVM-${version}.tar.gz";
+-    sha256 = "sha256-fzSHpw6Ld74OTi8SsUxJ9qAdA3jglAyGlYyQFsSVrXU=";
+-   };
++    sha256 = "sha256-1Ju+sQ2WFsLYen+t0ca7elzhHBnHxEu7i+928ltQXE8=";
++  };
  
-   buildInputs = [ perl ];
-@@ -21,9 +21,9 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     patchShebangs .
+@@ -28,9 +33,9 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
-     description = "Not Quite Perl -- a lightweight Raku-like environment for virtual machines";
--    homepage    = "https://github.com/perl6/nqp";
+     description = "VM with adaptive optimization and JIT compilation, built for Rakudo";
+-    homepage    = "https://moarvm.org";
 -    license     = licenses.artistic2;
 -    platforms   = platforms.unix;
-+    homepage = "https://github.com/Raku/nqp";
++    homepage = "https://moarvm.org";
 +    license = licenses.artistic2;
 +    platforms = platforms.unix;
      maintainers = with maintainers; [ thoughtpolice vrthra sgo ];
