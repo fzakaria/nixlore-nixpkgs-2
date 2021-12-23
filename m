@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next 2021-12-03
-Date: Wed, 22 Dec 2021 19:59:11 +0000
-Message-ID: <148396.c999828961@nixpkgs.nixlore.dev>
-In-Reply-To: <148396@nixpkgs.nixlore.dev>
-References: <148396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
+Date: Thu, 23 Dec 2021 00:42:34 +0000
+Message-ID: <148541.c999963024@nixpkgs.nixlore.dev>
+In-Reply-To: <148541@nixpkgs.nixlore.dev>
+References: <148541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396#issuecomment-999828961
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#issuecomment-999963024
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl, not that particular commit. It only adds two definitions. I think the problem is the LLVM bump. LLVM 11 made this an error. It usually means they neglected to include the `TargetConditionals.h` header.
+@SuperSandro2000 poke :)
