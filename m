@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.5.7 -> 4.6.0
-Date: Thu, 23 Dec 2021 20:22:33 +0000
-Message-ID: <151877.merged.1640290953@nixpkgs.nixlore.dev>
-In-Reply-To: <151877@nixpkgs.nixlore.dev>
-References: <151877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: update
+Date: Thu, 23 Dec 2021 20:31:56 +0000
+Message-ID: <151844.merged.1640291516@nixpkgs.nixlore.dev>
+In-Reply-To: <151844@nixpkgs.nixlore.dev>
+References: <151844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151877
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151844
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41716bad68dbf2c1dddf2868067bbbd5156902ef.
+Merged into master as 2cf8727cbc7a5d87820ef5f878ed8cc7c130a45d.
