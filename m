@@ -1,15 +1,18 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: 0.8.1 -> 0.9.0
-Date: Thu, 23 Dec 2021 11:27:17 +0000
-Message-ID: <151518.c1000239127@nixpkgs.nixlore.dev>
-In-Reply-To: <151518@nixpkgs.nixlore.dev>
-References: <151518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Add timetagger
+Date: Thu, 23 Dec 2021 11:35:23 +0000
+Message-ID: <151364.c1000243492@nixpkgs.nixlore.dev>
+In-Reply-To: <151364@nixpkgs.nixlore.dev>
+References: <151364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151518#issuecomment-1000239127
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364#issuecomment-1000243492
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And zls now builds on 0.9.0. Do we need to wait until river is updated?
+- [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] (Release notes changes) Ran nixos/doc/manual/md-to-db.sh to update generated release notes
+
+As a side note: We have `listenAddress`/`(listen.)address` and a variation of `listen`, `bind`, `ip` and `addr` occurrences in modules instead of `bindAddr`.
