@@ -1,15 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbs: 1.20.1 -> 1.21.0
-Date: Thu, 23 Dec 2021 15:05:42 +0000
-Message-ID: <151810.merged.1640271942@nixpkgs.nixlore.dev>
-In-Reply-To: <151810@nixpkgs.nixlore.dev>
-References: <151810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] haskell.compiler.ghcjs: Don't use upstream `config.sub`
+Date: Thu, 23 Dec 2021 15:08:44 +0000
+Message-ID: <151789.merged.1640272124@nixpkgs.nixlore.dev>
+In-Reply-To: <151789@nixpkgs.nixlore.dev>
+References: <151789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151789
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0d2218218556acf2675e81d4a152d98e74460ac.
+Merged into release-21.11 as b542cc4070e33b4720b976c1902fc2752056ad70.
