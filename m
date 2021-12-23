@@ -1,27 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/systemd-boot: Add `extraEntries` and `extraFiles` options
-Date: Thu, 23 Dec 2021 00:38:10 +0000
-Message-ID: <150408.rc774248966@nixpkgs.nixlore.dev>
-In-Reply-To: <150408.rc771914594@nixpkgs.nixlore.dev>
-References: <150408@nixpkgs.nixlore.dev> <150408.rc771914594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiaki: 2.1.0 -> 2.1.1
+Date: Thu, 23 Dec 2021 03:55:08 +0000
+Message-ID: <150309.merged.1640231708@nixpkgs.nixlore.dev>
+In-Reply-To: <150309@nixpkgs.nixlore.dev>
+References: <150309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150408#discussion_r774248966
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150309
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -148,15 +232,61 @@ in {
-> [...]
->        {
->          assertion = (config.boot.kernelPackages.kernel.features or { efiBootStub = true; }) ? efiBootStub;
-> -
->          message = "This kernel does not support the EFI boot stub";
->        }
-> +      {
-> +        assertion = builtins.all (filename: !(hasInfix "/" filename)) (builtins.attrNames cfg.extraEntries);
-> +        message = "systemd-boot does not support entries within folders";
-
-Fixed :+1:
+Merged into master as 92d7de17f412554c3e314d7013e47d367ce9d5b0.
