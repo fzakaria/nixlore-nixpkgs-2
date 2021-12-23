@@ -1,17 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] krita: 4.4.8 -> 5.0.0
-Date: Thu, 23 Dec 2021 17:46:39 +0000
-Message-ID: <151891.c1000447231@nixpkgs.nixlore.dev>
-In-Reply-To: <151891@nixpkgs.nixlore.dev>
-References: <151891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryfs: 0.10.2 -> 0.11.1
+Date: Thu, 23 Dec 2021 18:08:56 +0000
+Message-ID: <151886.c1000457154@nixpkgs.nixlore.dev>
+In-Reply-To: <151886@nixpkgs.nixlore.dev>
+References: <151886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151891#issuecomment-1000447231
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151886#issuecomment-1000457154
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given that `beta.nix` is almost completely a copy of `default.nix` I`d say we can just delete it and alias for now. Not a strong opinion though.
-
-Alright, I aliased it.
+Thanks for those tests. I just pushed an update using `boost17x` by default on all platforms and re-enabling the check phase on Darwin.
