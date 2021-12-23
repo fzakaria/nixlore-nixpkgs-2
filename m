@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pysma: 0.6.9 -> 0.6.10
-Date: Thu, 23 Dec 2021 15:17:08 +0000
-Message-ID: <151890.patch.d4447a09821b@nixpkgs.nixlore.dev>
-In-Reply-To: <151890@nixpkgs.nixlore.dev>
-References: <151890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: add patch for CVE-2021-45078
+Date: Thu, 23 Dec 2021 15:17:58 +0000
+Message-ID: <151658.r839432719@nixpkgs.nixlore.dev>
+In-Reply-To: <151658@nixpkgs.nixlore.dev>
+References: <151658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151890/commits/d4447a09821bcaecd2ce3612381e866139a809b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151658#pullrequestreview-839432719
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pysma/default.nix b/pkgs/development/python-modules/pysma/default.nix
-index cf2325633fba..81fc1d5709e9 100644
---- a/pkgs/development/python-modules/pysma/default.nix
-+++ b/pkgs/development/python-modules/pysma/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pysma";
--  version = "0.6.9";
-+  version = "0.6.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-2ZU3UjDNo+fpnYK4WlYSu7XqkbpcK7Xz5cUKDABhwdk=";
-+    sha256 = "990abf6dba3f52b98970fc95aaf484e521faa9ff28c9c19f5a6dca3fddf5840c";
-   };
- 
-   propagatedBuildInputs = [
+Diff wise looks fine to me.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
