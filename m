@@ -1,15 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling gnome keyring blocks login via sssd
-Date: Tue, 21 Dec 2021 16:10:24 +0000
-Message-ID: <95798.c998907315@nixpkgs.nixlore.dev>
-In-Reply-To: <95798@nixpkgs.nixlore.dev>
-References: <95798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rstudio-server: Initial commit for rstudio-server and associated wrapper
+Date: Thu, 23 Dec 2021 03:51:03 +0000
+Message-ID: <95831.c1000023157@nixpkgs.nixlore.dev>
+In-Reply-To: <95831@nixpkgs.nixlore.dev>
+References: <95831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95798#issuecomment-998907315
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#issuecomment-1000023157
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related to https://github.com/NixOS/nixpkgs/issues/128116
+Added a basic nixos module. Basic functionality is there, but for some reason the file browser window is a bit messed up.
