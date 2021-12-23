@@ -1,33 +1,21 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "rikhuijzer" <rikhuijzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] linux_latest-libre: 18484 -> 18517
-Date: Thu, 23 Dec 2021 20:52:17 +0000
-Message-ID: <151912.patch.fd054a640754@nixpkgs.nixlore.dev>
-In-Reply-To: <151912@nixpkgs.nixlore.dev>
-References: <151912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julia_17-bin: 1.7.0 -> 1.7.1
+Date: Thu, 23 Dec 2021 20:55:56 +0000
+Message-ID: <151913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151912/commits/fd054a640754a3183891cffdc7aa3c7d12a0a7ab
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151913
+X-GitHub-Login: rikhuijzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Note-to-self or anyone wanting to calculate the hash for this url, use:
+```
+nix-prefetch-url https://julialang-s3.julialang.org/bin/linux/x64/1.7/julia-1.7.1-linux-x86_64.tar.gz
+```
+without the `--unpack` flag.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index f3f56f67d01b..4d078e45fe23 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "18484";
--    sha256 = "0wyxpfzkpjwxsp4pqfjrpdr9vqgszsa31g1a5f9r7d1rkkw94f3s";
-+    rev = "18517";
-+    sha256 = "1i4gppn3lyi3aqzscrdhm2dsvfa84xqhymcc468sakn9in3g85gg";
-   }
- , ...
- }:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151913
+base-commit: 2cf8727cbc7a5d87820ef5f878ed8cc7c130a45d
