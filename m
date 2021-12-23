@@ -1,35 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xxh: init at 0.8.8
-Date: Wed, 22 Dec 2021 05:35:58 +0000
-Message-ID: <147189.rc773611685@nixpkgs.nixlore.dev>
-In-Reply-To: <147189.rc756463695@nixpkgs.nixlore.dev>
-References: <147189@nixpkgs.nixlore.dev> <147189.rc756463695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.openai: init at 0.11.4
+Date: Thu, 23 Dec 2021 12:22:32 +0000
+Message-ID: <147185.rc774535205@nixpkgs.nixlore.dev>
+In-Reply-To: <147185.rc770466904@nixpkgs.nixlore.dev>
+References: <147185@nixpkgs.nixlore.dev> <147185.rc770466904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147189#discussion_r773611685
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147185#discussion_r774535205
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/xxh/default.nix b/pkgs/tools/networking/xxh/default.nix
-> @@ -0,0 +1,19 @@
+> diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +  version = "0.8.7";
-> +  src = fetchFromGitHub {
-> +    owner = pname;
-> +    repo = pname;
-> +    rev = version;
-> +    hash = "sha256-AKfiFBaV8DC/Z7Bc+ZpwcJor/mzYomUaQKKobKXICn4=";
+> +    rev = "v${version}";
+> +    sha256 = "O2O4+GkyMyAxJqMNgiyPKoSXeJk0HGAst02QV6c9mJs=";
 > +  };
-> +  propagatedBuildInputs = [ pexpect pyyaml openssh ];
+> +
+> +  propagatedBuildInputs = [
+> +    openpyxl
+> +    pandas
+> +    pandas-stubs
 
-We should be able to do 
-
-```
-pythonImportsCheck = [ "xxh" ];
-```
-or 
-```
-pythonImportsCheck = [ "xxh.xxh" ];
-```
+This is a great question. As far as I understand, mostly from this [comment](https://github.com/openai/openai-python/blob/26fbacb7ff699ed35997010edde3c0aee6599e5b/setup.py#L20) this package is only used with `mypy` to provide type hints. I confess I don’t know much about `mypy` or Python development using Nix, so I’m not sure if this should be a runtime dependency or not.
