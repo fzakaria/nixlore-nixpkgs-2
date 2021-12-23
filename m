@@ -1,41 +1,79 @@
-From: "drperceptron" <drperceptron@users.noreply.github.com>
+From: "Dr Perceptron" <92106371+drperceptron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxcvt: init at 0.1.1
-Date: Thu, 23 Dec 2021 06:54:40 +0000
-Message-ID: <151862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxcvt: init at 0.1.1
+Date: Thu, 23 Dec 2021 06:54:41 +0000
+Message-ID: <151862.patch.fe87350dff90@nixpkgs.nixlore.dev>
+In-Reply-To: <151862@nixpkgs.nixlore.dev>
+References: <151862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151862/commits/fe87350dff90951a351403b51f099ce2a2c66266
 X-GitHub-Login: drperceptron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Partial contribution to #150133
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/151862
-base-commit: c7be038ad1da4196f0ea67899a745c101df36f4c
+ pkgs/servers/x11/xorg/default.nix                 | 15 +++++++++++++++
+ .../x11/xorg/generate-expr-from-tarballs.pl       |  3 ++-
+ pkgs/servers/x11/xorg/tarballs.list               |  1 +
+ 3 files changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 085048ae68dc..932372d2b3dc 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -1344,6 +1344,21 @@ lib.makeScope newScope (self: with self; {
+     meta.platforms = lib.platforms.unix;
+   }) {};
+ 
++  # THIS IS A GENERATED FILE.  DO NOT EDIT!
++  libxcvt = callPackage ({ stdenv, pkg-config, fetchurl, meson, ninja }: stdenv.mkDerivation {
++    pname = "libxcvt";
++    version = "0.1.1";
++    builder = ./builder.sh;
++    src = fetchurl {
++      url = "mirror://xorg/individual/lib/libxcvt-0.1.1.tar.xz";
++      sha256 = "0acc7vrj5kfb19zvyl7f29rnsvx383dvwc19k70r8prm1lccxsr7";
++    };
++    hardeningDisable = [ "bindnow" "relro" ];
++    nativeBuildInputs = [ pkg-config meson ninja ];
++    buildInputs = [ ];
++    meta.platforms = lib.platforms.unix;
++  }) {};
++
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libxkbfile = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, libX11 }: stdenv.mkDerivation {
+     pname = "libxkbfile";
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 62873ceda482..bd81f7fa513b 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -23,7 +23,7 @@ my %pcMap;
+ my %extraAttrs;
+ 
+ 
+-my @missingPCs = ("fontconfig", "libdrm", "libXaw", "zlib", "perl", "python3", "mkfontscale", "bdftopcf", "libxslt", "openssl", "gperf", "m4", "libinput", "libevdev", "mtdev", "xorgproto", "cairo", "gettext" );
++my @missingPCs = ("fontconfig", "libdrm", "libXaw", "zlib", "perl", "python3", "mkfontscale", "bdftopcf", "libxslt", "openssl", "gperf", "m4", "libinput", "libevdev", "mtdev", "xorgproto", "cairo", "gettext", "meson", "ninja" );
+ $pcMap{$_} = $_ foreach @missingPCs;
+ $pcMap{"freetype2"} = "freetype";
+ $pcMap{"libpng12"} = "libpng";
+@@ -229,6 +229,7 @@ while (<>) {
+ 
+     push @nativeRequires, "gettext" if $file =~ /USE_GETTEXT/;
+     push @requires, "libxslt" if $pkg =~ /libxcb/;
++    push @nativeRequires, "meson", "ninja" if $pkg =~ /libxcvt/;
+     push @nativeRequires, "m4" if $pkg =~ /xcbutil/;
+     push @requires, "gperf", "xorgproto" if $pkg =~ /xcbutil/;
+ 
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 75503b3a7395..96a5ac712f46 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -181,6 +181,7 @@ mirror://xorg/individual/lib/libXaw3d-1.6.3.tar.bz2
+ mirror://xorg/individual/lib/libxcb-1.14.tar.xz
+ mirror://xorg/individual/lib/libXcomposite-0.4.5.tar.bz2
+ mirror://xorg/individual/lib/libXcursor-1.2.0.tar.bz2
++mirror://xorg/individual/lib/libxcvt-0.1.1.tar.xz
+ mirror://xorg/individual/lib/libXdamage-1.1.5.tar.bz2
+ mirror://xorg/individual/lib/libXdmcp-1.1.3.tar.bz2
+ mirror://xorg/individual/lib/libXext-1.3.4.tar.bz2
