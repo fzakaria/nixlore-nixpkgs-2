@@ -1,15 +1,16 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "turbio" <turbio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [Reverted] Module-builtin assertions, disabling assertions and submodule assertions
-Date: Wed, 22 Dec 2021 15:02:44 +0000
-Message-ID: <97023.c999641009@nixpkgs.nixlore.dev>
-In-Reply-To: <97023@nixpkgs.nixlore.dev>
-References: <97023@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: update OpenRA
+Date: Thu, 23 Dec 2021 02:29:33 +0000
+Message-ID: <96600.c999997485@nixpkgs.nixlore.dev>
+In-Reply-To: <96600@nixpkgs.nixlore.dev>
+References: <96600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97023#issuecomment-999641009
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96600#issuecomment-999997485
+X-GitHub-Login: turbio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be one of the few 'architectural' weaknesses that can't be addressed by good module design.
+Heyo looks like the openra nix package is coming up on 3 years out of date :disappointed:. Would really like to get this updated as it's not very useful so far behind release.
+I can update it to pull the latest AppImage release if you guys are alright not building from source.
