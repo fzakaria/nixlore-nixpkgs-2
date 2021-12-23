@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.85.0 -> 0.88.0
-Date: Thu, 23 Dec 2021 22:45:57 +0000
-Message-ID: <151896.merged.1640299557@nixpkgs.nixlore.dev>
-In-Reply-To: <151896@nixpkgs.nixlore.dev>
-References: <151896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: 2.8.0.beta9 -> 2.8.0.beta10; update plugins
+Date: Thu, 23 Dec 2021 22:51:46 +0000
+Message-ID: <151650.c1000553360@nixpkgs.nixlore.dev>
+In-Reply-To: <151650@nixpkgs.nixlore.dev>
+References: <151650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151650#issuecomment-1000553360
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d793a2205bd13ad8248b87957219fa01c289e274.
+Recently, there was some news about Discourse on the Raspberry Pi https://meta.discourse.org/t/discourse-on-a-raspberry-pi-blog/211357 . Maybe related to why that started failing. Thanks for fixing it!
