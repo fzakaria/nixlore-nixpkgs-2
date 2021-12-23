@@ -1,50 +1,41 @@
-From: "superwhiskers" <whiskerdev@protonmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rakudo: 2021.10 -> 2021.12
-Date: Thu, 23 Dec 2021 23:44:22 +0000
-Message-ID: <151929.patch.c31dac8ab1cf@nixpkgs.nixlore.dev>
-In-Reply-To: <151929@nixpkgs.nixlore.dev>
-References: <151929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dcs: mark as broken on darwin
+Date: Thu, 23 Dec 2021 23:49:38 +0000
+Message-ID: <151930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151929/commits/c31dac8ab1cf3a13fbbd68f14e97e2ac4125f11b
-X-GitHub-Login: superwhiskers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151930
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/rakudo/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
-index ede9fe0bed0b..254228ea55bb 100644
---- a/pkgs/development/interpreters/rakudo/default.nix
-+++ b/pkgs/development/interpreters/rakudo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rakudo";
--  version = "2021.10";
-+  version = "2021.12";
- 
-   src = fetchurl {
--    url    = "https://rakudo.org/dl/rakudo/rakudo-${version}.tar.gz";
--    sha256 = "sha256-sXTHU3Mo77Xj90JF55+nFZtwExuExZeRbPWmXCrKJKE=";
-+    url = "https://rakudo.org/dl/rakudo/rakudo-${version}.tar.gz";
-+    sha256 = "sha256-f1PSxxONE6sBaS1b19vCjz8p7Ya9ltUoCFb1WhqwVAY=";
-   };
- 
-   nativeBuildInputs = [ removeReferencesTo ];
-@@ -25,9 +25,9 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Raku implementation on top of Moar virtual machine";
--    homepage    = "https://rakudo.org";
--    license     = licenses.artistic2;
--    platforms   = platforms.unix;
-+    homepage = "https://rakudo.org";
-+    license = licenses.artistic2;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ thoughtpolice vrthra sgo ];
-   };
- }
+never built on Hydra https://hydra.nixos.org/job/nixpkgs/staging-next/dcs.x86_64-darwin
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151930
+base-commit: e998439b18cb2b3f495e8e58ebf9b0d60a4fc492
