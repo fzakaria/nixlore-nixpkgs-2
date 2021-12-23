@@ -1,68 +1,49 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "blackheaven" <blackheaven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gt: init at 2021-09-30
-Date: Thu, 23 Dec 2021 22:32:37 +0000
-Message-ID: <151919.patch.339a63abbec8@nixpkgs.nixlore.dev>
-In-Reply-To: <151919@nixpkgs.nixlore.dev>
-References: <151919@nixpkgs.nixlore.dev>
+Subject: Unable to perform a docker login on an AWS ECR repository
+Date: Thu, 23 Dec 2021 22:33:36 +0000
+Message-ID: <151920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151919/commits/339a63abbec8a8853e0fc22e93b42145f98683bc
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151920
+X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/gt/default.nix | 29 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/os-specific/linux/gt/default.nix
+### Describe the bug
+When I try to login in an AWS ECR repository, it fails.
 
-diff --git a/pkgs/os-specific/linux/gt/default.nix b/pkgs/os-specific/linux/gt/default.nix
-new file mode 100644
-index 000000000000..a7e4c0750463
---- /dev/null
-+++ b/pkgs/os-specific/linux/gt/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, lib, fetchFromGitHub, cmake, bash-completion, pkg-config, libconfig
-+, asciidoc
-+, libusbgx
-+}:
-+stdenv.mkDerivation {
-+  pname = "gt";
-+  version = "unstable-2021-09-30";
-+
-+  src = fetchFromGitHub {
-+    owner = "linux-usb-gadgets";
-+    repo = "gt";
-+    rev = "7247547a14b2d092dc03fd83218ae65c2f7ff7d6";
-+    sha256 = "1has9q2sghd5vyi25l3h2hd4d315vvpld076iwwsg01fx4d9vjmg";
-+  };
-+  sourceRoot = "source";
-+
-+  preConfigure = ''
-+    cmakeFlagsArray+=("-DBASH_COMPLETION_COMPLETIONSDIR=$out/share/bash-completions/completions")
-+  '';
-+  nativeBuildInputs = [ cmake pkg-config asciidoc ];
-+  buildInputs = [ bash-completion libconfig libusbgx];
-+
-+  meta = {
-+    description = "Linux command line tool for setting up USB gadgets using configfs";
-+    license = with lib.licenses; [ asl20 ];
-+    maintainers = with lib.maintainers; [ lheckemann ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fceee097f4fa..8f28b1445cc1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22249,6 +22249,8 @@ with pkgs;
- 
-   gradm = callPackage ../os-specific/linux/gradm { };
- 
-+  gt = callPackage ../os-specific/linux/gt { };
-+
-   inherit (nodePackages) gtop;
- 
-   hd-idle = callPackage ../os-specific/linux/hd-idle { };
+### Steps To Reproduce
+
+1. Create `~/.docker/config.json` with `{"credsStore": "ecr-login"}`
+2. Load your AWS's account credentials in your environment variable
+3. Run the login command
+
+Here's the result:
+```
+$ aws ecr get-login-password --region <<region>> | docker login --username AWS --password-stdin <<account-id>>.dkr.ecr.<<region>>.amazonaws.com
+Error saving credentials: error storing credentials - err: exit status 1, out: `not implemented`
+```
+### Expected behavior
+login should works
+
+### Additional context
+It works with my ArchLinux.
+
+### Notify maintainers
+@kalbasit
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.7, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"nixos-22.05pre338578.a2e281f5770"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/151920
