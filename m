@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.beartype: init at 0.9.1
-Date: Thu, 23 Dec 2021 10:05:35 +0000
-Message-ID: <151605.c1000187151@nixpkgs.nixlore.dev>
-In-Reply-To: <151605@nixpkgs.nixlore.dev>
-References: <151605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fq: init at 0.0.2
+Date: Thu, 23 Dec 2021 10:07:43 +0000
+Message-ID: <151871.c1000188409@nixpkgs.nixlore.dev>
+In-Reply-To: <151871@nixpkgs.nixlore.dev>
+References: <151871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151605#issuecomment-1000187151
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151871#issuecomment-1000188409
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 151871` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  1 package built:
 
-- python38Packages.beartype
-- python39Packages.beartype
+- fq
