@@ -1,17 +1,20 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-launch: 1.10 -> 1.11
-Date: Thu, 23 Dec 2021 01:58:59 +0000
-Message-ID: <151675.r838951810@nixpkgs.nixlore.dev>
-In-Reply-To: <151675@nixpkgs.nixlore.dev>
-References: <151675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] swift: Fix test failure during build
+Date: Thu, 23 Dec 2021 02:04:47 +0000
+Message-ID: <151854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151675#pullrequestreview-838951810
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151854
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #149407.
 
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151854
+base-commit: 4b61d56f8ddd5e320663040e58002d9445a4f70c
