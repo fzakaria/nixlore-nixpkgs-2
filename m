@@ -1,59 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "JohannesRudolph" <JohannesRudolph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pywilight: 0.0.70 -> 0.0.73
-Date: Thu, 23 Dec 2021 08:24:55 +0000
-Message-ID: <151867.patch.6d7a6132ba88@nixpkgs.nixlore.dev>
-In-Reply-To: <151867@nixpkgs.nixlore.dev>
-References: <151867@nixpkgs.nixlore.dev>
+Subject: google-clasp: expose nodejs version to allow overriding?
+Date: Thu, 23 Dec 2021 08:32:29 +0000
+Message-ID: <151868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151867/commits/6d7a6132ba88e29bd87269d5d3a147ce46c0dee1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151868
+X-GitHub-Login: JohannesRudolph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pywilight/default.nix          | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+I want to install `google-clasp` which is built from an npm package. However, it defaults to `nodejs-10_x` but I want to use a newer version of node for it. This is the package experssion, which does not seem to set/expose the nodejs argument
 
-diff --git a/pkgs/development/python-modules/pywilight/default.nix b/pkgs/development/python-modules/pywilight/default.nix
-index 425cba61ce3f..43c50fa8cf2d 100644
---- a/pkgs/development/python-modules/pywilight/default.nix
-+++ b/pkgs/development/python-modules/pywilight/default.nix
-@@ -3,15 +3,19 @@
- , fetchPypi
- , ifaddr
- , requests
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "pywilight";
--  version = "0.0.70";
-+  version = "0.0.73";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-PLahGx75oEp4NIZB9PVRdA3cLBxhQsHTsnquy7WSEC8=";
-+    sha256 = "sha256-8AYzAePLqCiz/EN6cJShGnrISijBpFHAU/u355f5IjY=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -19,9 +23,12 @@ buildPythonPackage rec {
-     requests
-   ];
- 
--  # no tests are present
-+  # Module has no tests
-   doCheck = false;
--  pythonImportsCheck = [ "pywilight" ];
-+
-+  pythonImportsCheck = [
-+    "pywilight"
-+  ];
- 
-   meta = with lib; {
-     description = "Python API for WiLight device";
+https://github.com/NixOS/nixpkgs/blob/9ab7d12287ced0e1b4c03b61c781901f178d9d77/pkgs/development/misc/google-clasp/default.nix#L3-L8
+
+And here's the defaulting to `nodejs-10_x`
+
+https://github.com/NixOS/nixpkgs/blob/9ab7d12287ced0e1b4c03b61c781901f178d9d77/pkgs/development/misc/google-clasp/google-clasp.nix#L5
+
+This means I cannot do 
+
+```nix
+pkgs.mkShell {
+  buildInputs = [
+    pkgs.nodejs-16_x
+    (pkgs.google-clasp.override { nodejs = pkgs.nodejs-16_x; })
+  ]
+}
+```
+
+Or is there another way to achieve this override?
+
+Other packages, e.g. `yarn` expose nodejs, which allows easy overriding
+https://github.com/NixOS/nixpkgs/blob/nixos-21.11/pkgs/development/tools/yarn/default.nix#L1
+
+I was thinking of just threading through a nodejs arg from default.nix to google-clasp.nix. Can maybe one of the maintainers (e.g. @mweinelt) comment on if a PR like that would be welcome?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/151868
