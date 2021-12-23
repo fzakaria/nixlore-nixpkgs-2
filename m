@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cocogitto: init as 4.0.1
-Date: Thu, 23 Dec 2021 13:51:25 +0000
-Message-ID: <151131.rc774583706@nixpkgs.nixlore.dev>
-In-Reply-To: <151131.rc771774789@nixpkgs.nixlore.dev>
-References: <151131@nixpkgs.nixlore.dev> <151131.rc771774789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idris2: add package tests
+Date: Thu, 23 Dec 2021 17:28:21 +0000
+Message-ID: <151237.c1000439496@nixpkgs.nixlore.dev>
+In-Reply-To: <151237@nixpkgs.nixlore.dev>
+References: <151237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151131#discussion_r774583706
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151237#issuecomment-1000439496
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/cocogitto/default.nix b/pkgs/development/tools/cocogitto/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "sha256-uSKzHo1lEBiXsi1rOKvfD2zVlkAUVZ5k0y8iiTXYE2A=";
-> +  };
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +  };
-> +
-> +  doCheck = false;
+@turboMaCk yup, done!
 
-so I have look more closely at the  error is seem to depend on some git setting being already set in to home environment of the build system,  Ill be updating this later today. sorry for the wait
+btw, I'm not sure what the proper way to get merged is - is it ok to just ping someone or is there a more appropriate procedure?
