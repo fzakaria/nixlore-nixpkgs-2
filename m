@@ -1,31 +1,21 @@
-From: "happysalada" <raphael@megzari.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: remove pie compilation flag on darwin
-Date: Thu, 23 Dec 2021 02:40:06 +0000
-Message-ID: <151856.patch.600ac86a185c@nixpkgs.nixlore.dev>
-In-Reply-To: <151856@nixpkgs.nixlore.dev>
-References: <151856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 21.12.3 -> 21.12.4
+Date: Thu, 23 Dec 2021 02:40:27 +0000
+Message-ID: <151805.c1000000940@nixpkgs.nixlore.dev>
+In-Reply-To: <151805@nixpkgs.nixlore.dev>
+References: <151805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151856/commits/600ac86a185cea64a32e2062e56847840e05aa91
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151805#issuecomment-1000000940
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+basic functionality works.
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 59651c973c37..54c7033ee969 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -43,7 +43,7 @@ common =
-         [ "out" "dev" ]
-         ++ lib.optionals enableDocumentation [ "man" "doc" ];
- 
--      hardeningEnable = [ "pie" ];
-+      hardeningEnable = lib.optionals (!stdenv.isDarwin) [ "pie" ];
- 
-       nativeBuildInputs =
-         [ pkg-config ]
+```
+* when doing a regular expression search in a note a stuck application is now prevented when the user enters just start or end markers (for #2302)
+* a glitch in the custom CalDAV server settings was fixed
+* added more translation (thank you amirkbrpr, wineee, seemless, mguerra, rawfreeamy, hansa2662, marterra, ivonkatran, rakekniven)
+```
