@@ -1,36 +1,44 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin-mpv-shim: 2.0.1 -> 2.0.2
-Date: Thu, 23 Dec 2021 07:36:14 +0000
-Message-ID: <151863.patch.7db3279bb4ff@nixpkgs.nixlore.dev>
-In-Reply-To: <151863@nixpkgs.nixlore.dev>
-References: <151863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gnuradio3_8: Fix build with boost177
+Date: Thu, 23 Dec 2021 07:37:01 +0000
+Message-ID: <151864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151863/commits/7db3279bb4ffe078c67a03e4ebcc305ae29ad9f3
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151864
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/jellyfin-mpv-shim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- gnuradio3_8: Fix build with boost177
+- uhd: 4.0.0.0 -> 4.1.0.5
 
-diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-index 651234be8e43..827824930cb2 100644
---- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-+++ b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonApplication rec {
-   pname = "jellyfin-mpv-shim";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-NXDLqQzCUfDPoKNPrmIn5FMedMKYxtDhkawRE2lg/vI=";
-+    sha256 = "yFFMsGbzMAKyXpD/vZelswYulTYe5WybjG5pD2RpLrk=";
-   };
- 
-   propagatedBuildInputs = [
+###### Motivation for this change
+
+#151469
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151864
+base-commit: c5a44bdf42fdca9f1b1ec71fe7960ff123882667
