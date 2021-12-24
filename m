@@ -1,36 +1,34 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "muni-corn" <muni-corn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwloc: 2.6.0 -> 2.7.0
-Date: Fri, 24 Dec 2021 16:44:53 +0000
-Message-ID: <152023.patch.5a7166ae017f@nixpkgs.nixlore.dev>
-In-Reply-To: <152023@nixpkgs.nixlore.dev>
-References: <152023@nixpkgs.nixlore.dev>
+Subject: Re: User dbus service symlinked to nonexistent file
+Date: Fri, 24 Dec 2021 16:52:22 +0000
+Message-ID: <151974.c1000896929@nixpkgs.nixlore.dev>
+In-Reply-To: <151974@nixpkgs.nixlore.dev>
+References: <151974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152023/commits/5a7166ae017fb82ca7ce4427ba44ec1e5301f87e
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151974#issuecomment-1000896929
+X-GitHub-Login: muni-corn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hwloc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Just found out that `~/.config/systemd/user/dbus.service` is a dangling symlink on my laptop:
 
-diff --git a/pkgs/development/libraries/hwloc/default.nix b/pkgs/development/libraries/hwloc/default.nix
-index 08beeba725c8..a1119f4be2c6 100644
---- a/pkgs/development/libraries/hwloc/default.nix
-+++ b/pkgs/development/libraries/hwloc/default.nix
-@@ -8,11 +8,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "hwloc";
--  version = "2.6.0";
-+  version = "2.7.0";
- 
-   src = fetchurl {
-     url = "https://www.open-mpi.org/software/hwloc/v${versions.majorMinor version}/downloads/hwloc-${version}.tar.bz2";
--    sha256 = "0fm8ky2qx5aq4dwx3slmgyvjc93fpplxbsldhkzrdhi89vj77w71";
-+    sha256 = "1q440fwvhnxz6j8k5bn3bxj86b3lzbr8fgib78l4iq6gxd9yx302";
-   };
- 
-   configureFlags = [
+```console
+~ 
+❯ ll ~/.config/systemd/user/
+lrwxrwxrwx  86 harrison 15 Jul 00:33 dbus.service -> /nix/store/kwc8h9pbspkbm18xdd87042n20k4qiv6-dbus-1.12.20/etc/systemd/user/dbus.service
+drwxr-xr-x   - harrison 24 Dec 10:33 default.target.wants
+lrwxrwxrwx  97 harrison 24 Dec 10:33 dunst.service -> /nix/store/6qh5va54js9clviqfy9vbgm6h6kms6i0-home-manager-files/.config/systemd/user/dunst.service
+lrwxrwxrwx 101 harrison 24 Dec 10:33 gammastep.service -> /nix/store/6qh5va54js9clviqfy9vbgm6h6kms6i0-home-manager-files/.config/systemd/user/gammastep.service
+drwxr-xr-x   - harrison 24 Dec 10:33 graphical-session.target.wants
+lrwxrwxrwx 101 harrison 24 Dec 10:33 hydroxide.service -> /nix/store/6qh5va54js9clviqfy9vbgm6h6kms6i0-home-manager-files/.config/systemd/user/hydroxide.service
+lrwxrwxrwx 110 harrison 24 Dec 10:33 muse-status-daemon.service -> /nix/store/6qh5va54js9clviqfy9vbgm6h6kms6i0-home-manager-files/.config/systemd/user/muse-status-daemon.service
+lrwxrwxrwx 100 harrison 24 Dec 10:33 spotifyd.service -> /nix/store/6qh5va54js9clviqfy9vbgm6h6kms6i0-home-manager-files/.config/systemd/user/spotifyd.service
+lrwxrwxrwx 103 harrison 24 Dec 10:33 sway-session.target -> /nix/store/6qh5va54js9clviqfy9vbgm6h6kms6i0-home-manager-files/.config/systemd/user/sway-session.target
+lrwxrwxrwx 101 harrison 24 Dec 10:33 syncthing.service -> /nix/store/6qh5va54js9clviqfy9vbgm6h6kms6i0-home-manager-files/.config/systemd/user/syncthing.service
+
+~ 
+❯ stat /nix/store/kwc8h9pbspkbm18xdd87042n20k4qiv6-dbus-1.12.20/etc/systemd/user/dbus.service
+stat: cannot statx '/nix/store/kwc8h9pbspkbm18xdd87042n20k4qiv6-dbus-1.12.20/etc/systemd/user/dbus.service': No such file or directory
+```
