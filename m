@@ -1,28 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mbtileserver:_0.7.0_=E2=86=92_0.8.0?=
-Date: Fri, 24 Dec 2021 07:18:16 +0000
-Message-ID: <151799.c1000694036@nixpkgs.nixlore.dev>
-In-Reply-To: <151799@nixpkgs.nixlore.dev>
-References: <151799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libb64: fix cross compilation
+Date: Fri, 24 Dec 2021 07:28:40 +0000
+Message-ID: <151977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151799#issuecomment-1000694036
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151977
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you please show failed test log? Maybe we need to report it upstream. I have no aarch64 machine to reproduce.
+###### Motivation for this change
 
-Actually I also don't have one, but maybe you can check it from ofborg (open https://github.com/NixOS/nixpkgs/pull/151799/checks?check_run_id=4610380444, then click "View more details on OfBorg" at the bottom of the page), so here it is:
+###### Things done
+Added patch from OE for skip running tests when cross compiling.
 
-```
-=== RUN   Test_CalcScaleResolution
-    tile_test.go:112: calcScaleResolution returned unexpected scale: 6.163099245746973e+08 expected: 6.163099245746973e+08
-    tile_test.go:112: calcScaleResolution returned unexpected scale: 1.540774811436743e+08 expected: 1.540774811436743e+08
---- FAIL: Test_CalcScaleResolution (0.00s)
-FAIL
-FAIL    github.com/consbio/mbtileserver/handlers        0.052s
-FAIL
-error: builder for '/nix/store/i7fx7hkz4ar5q66hsjmvz8zcc9mziska-mbtileserver-0.8.0.drv' failed with exit code 1;
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] riscv64-linux (cross)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151977
+base-commit: ab93217a2b74a1c36bc892c14f44ee5959c33f12
