@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.pytile: 2021.10.0 -> 2021.12.0
-Date: Fri, 24 Dec 2021 01:15:30 +0000
-Message-ID: <151936.patch.dd914062c09d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.xknx: 0.18.14 -> 0.18.15
+Date: Fri, 24 Dec 2021 01:15:31 +0000
+Message-ID: <151936.patch.3c34d662ac0a@nixpkgs.nixlore.dev>
 In-Reply-To: <151936@nixpkgs.nixlore.dev>
 References: <151936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151936/commits/dd914062c09d18e767e6cf0ebf2fd77bfbd3df36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151936/commits/3c34d662ac0a93e4c5689ec4367aa1393d2bf952
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytile/default.nix | 4 ++--
+ pkgs/development/python-modules/xknx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytile/default.nix b/pkgs/development/python-modules/pytile/default.nix
-index 4806fa0b55e2..1673688657cc 100644
---- a/pkgs/development/python-modules/pytile/default.nix
-+++ b/pkgs/development/python-modules/pytile/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
+index f86abba711c7..781f59fa3cf7 100644
+--- a/pkgs/development/python-modules/xknx/default.nix
++++ b/pkgs/development/python-modules/xknx/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "pytile";
--  version = "2021.10.0";
-+  version = "2021.12.0";
-   format = "pyproject";
+   pname = "xknx";
+-  version = "0.18.14";
++  version = "0.18.15";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "bachya";
+   disabled = pythonOlder "3.8";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "XKNX";
      repo = pname;
      rev = version;
--    sha256 = "sha256-9FbcGhRmXULJgfJOmy6mhiZwQUDNmvxZI/WxjJIbnc8=";
-+    sha256 = "sha256-a76Qzk8ZsoV6HUOcDjMdnFVZJu/iKFbShoC9OZ0caDc=";
+-    sha256 = "sha256-PWBUG9sa9530cfXqpJ+0UVxOx+FxNfz4ZLazpUILvww=";
++    sha256 = "sha256-k/fLUuBjXScTvlvoBLZIVPEqNGIPI04FBeTBadp5uiY=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
