@@ -1,23 +1,15 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Don't use bundled ripgrep by default
-Date: Fri, 24 Dec 2021 13:13:09 +0000
-Message-ID: <151918.rc775011238@nixpkgs.nixlore.dev>
-In-Reply-To: <151918.rc774817027@nixpkgs.nixlore.dev>
-References: <151918@nixpkgs.nixlore.dev> <151918.rc774817027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: 2.3.57.7 -> 2.3.57.8
+Date: Fri, 24 Dec 2021 13:13:26 +0000
+Message-ID: <151870.c1000835011@nixpkgs.nixlore.dev>
+In-Reply-To: <151870@nixpkgs.nixlore.dev>
+References: <151870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151918#discussion_r775011238
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151870#issuecomment-1000835011
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -16,6 +16,9 @@
->  # sourceExecutableName is the name of the binary in the source archive, over
->  # which we have no control
->  , sourceExecutableName ? executableName
-> +
-> +, useBundledRipgrep ? false
-
-In general the NIxpkgs policy is always to unbundle bundled dependencies AFAIK.
+@bobby285271 that's something really strange. Can you please prefetch it, just to be sure? I guess that's something with tags in SS repo
