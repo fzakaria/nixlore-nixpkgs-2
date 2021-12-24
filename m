@@ -1,27 +1,17 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentoonz: 1.4.0 -> 1.5.0
-Date: Thu, 23 Dec 2021 23:22:45 +0000
-Message-ID: <151500.rc774809608@nixpkgs.nixlore.dev>
-In-Reply-To: <151500.rc773490373@nixpkgs.nixlore.dev>
-References: <151500@nixpkgs.nixlore.dev> <151500.rc773490373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpwgraph: 0.0.9 -> 0.1.0
+Date: Fri, 24 Dec 2021 01:03:14 +0000
+Message-ID: <151278.r839681549@nixpkgs.nixlore.dev>
+In-Reply-To: <151278@nixpkgs.nixlore.dev>
+References: <151278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151500#discussion_r774809608
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151278#pullrequestreview-839681549
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/opentoonz/libtiff.nix b/pkgs/applications/graphics/opentoonz/libtiff.nix
-> @@ -2,20 +2,38 @@
-> [...]
-> -#     this modified libtiff as well.
-> +#  2. To avoid a diamond-dependency problem with opencv linking the normal libtiff
-> +#     and opentoonz linking opencv and this modified libtiff, we build an opencv
-> +#     against this modified libtiff as well.
-> +#
-> +# We use a separate mkDerivation rather than a minimal libtiff.overrideAttrs
-> +# because the main libtiff builds with cmake and this version of libtiff was
-> +# forked before libtiff gained CMake build capability (added in libtiff-4.0.5).
+Approved.
 
-Thanks!  I added a `knownVulnerabilities`.
+Reviewed-by: kanashimia <kanashimia@users.noreply.github.com>
