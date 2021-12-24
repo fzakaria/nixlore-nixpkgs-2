@@ -1,27 +1,15 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
-Date: Fri, 24 Dec 2021 12:58:04 +0000
-Message-ID: <151909.rc775007679@nixpkgs.nixlore.dev>
-In-Reply-To: <151909.rc774888599@nixpkgs.nixlore.dev>
-References: <151909@nixpkgs.nixlore.dev> <151909.rc774888599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] coqPackages.mathcomp-word: init at 1.0
+Date: Fri, 24 Dec 2021 12:59:32 +0000
+Message-ID: <151997.merged.1640350772@nixpkgs.nixlore.dev>
+In-Reply-To: <151997@nixpkgs.nixlore.dev>
+References: <151997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#discussion_r775007679
-X-GitHub-Login: ndl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151997
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -1,90 +1,280 @@
-> [...]
-> -      # For some reason `makeLibraryPath` on `cudatoolkit_11` maps to
-> -      # <cudatoolkit_11.lib>/lib which is different from <cudatoolkit_11>/lib.
-> -      patchelf --set-rpath "$rpath:${cudatoolkit_11}/lib:${lib.makeLibraryPath [ cudatoolkit_11.lib ]}" $file
-> +
-> +    inherit meta;
-> +  };
-> +
-> +in buildPythonPackage {
-
-Done.
+Merged into release-21.11 as 00f84d37a2507dee0219cf894f11a7cbf0c49ccb.
