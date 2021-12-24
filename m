@@ -1,26 +1,17 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack fails to build on Big Sur
-Date: Mon, 20 Dec 2021 05:38:31 +0000
-Message-ID: <123440.c997613017@nixpkgs.nixlore.dev>
-In-Reply-To: <123440@nixpkgs.nixlore.dev>
-References: <123440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: Add a persistent option
+Date: Fri, 24 Dec 2021 13:54:06 +0000
+Message-ID: <123434.c1000846983@nixpkgs.nixlore.dev>
+In-Reply-To: <123434@nixpkgs.nixlore.dev>
+References: <123434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123440#issuecomment-997613017
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123434#issuecomment-1000846983
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@voanhduy1512 were you able to solve the issue? I am facing the same problem.
+there is a previous PR #75056. I would prefer calling it `persistentTimer`, to point to the relationship with the timer unit (like @mweinelt suggested).
 
-### nix-info
-```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.2.0, macOS 12.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.5.1`
- - channels(root): `"nixpkgs-22.05pre339466.2beba9a23a8"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+The rest looks fine to me.
