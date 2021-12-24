@@ -1,23 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Don't use bundled ripgrep by default
-Date: Fri, 24 Dec 2021 10:42:26 +0000
-Message-ID: <151918.rc774972517@nixpkgs.nixlore.dev>
-In-Reply-To: <151918.rc774817027@nixpkgs.nixlore.dev>
-References: <151918@nixpkgs.nixlore.dev> <151918.rc774817027@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.9.2_=E2=86=92_1.9.3?=
+Date: Fri, 24 Dec 2021 10:46:39 +0000
+Message-ID: <151987.merged.1640342799@nixpkgs.nixlore.dev>
+In-Reply-To: <151987@nixpkgs.nixlore.dev>
+References: <151987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151918#discussion_r774972517
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151987
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -16,6 +16,9 @@
->  # sourceExecutableName is the name of the binary in the source archive, over
->  # which we have no control
->  , sourceExecutableName ? executableName
-> +
-> +, useBundledRipgrep ? false
-
-After having a look at Microsoft's `ripgrep` build scripts, I'm still leaning toward setting this to `false` by default as they just include PCRE2 by default (just like our Nix package) https://github.com/microsoft/ripgrep-prebuilt/blob/main/build/build.sh#L28 and I would rather use one less bundled executable if possible.
+Merged into master as a0bc28047fb30c8667c139f2b9e8a631d820ad18.
