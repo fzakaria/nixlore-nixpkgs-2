@@ -1,38 +1,52 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rc: fix static build
-Date: Fri, 24 Dec 2021 16:28:44 +0000
-Message-ID: <152020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rc: fix static build
+Date: Fri, 24 Dec 2021 16:28:45 +0000
+Message-ID: <152020.patch.2ac93b0fe8b4@nixpkgs.nixlore.dev>
+In-Reply-To: <152020@nixpkgs.nixlore.dev>
+References: <152020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152020/commits/2ac93b0fe8b4b4a22c6b5ba32ec2724a055a9163
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- rc: fix static build
-- rc: add static build into release.nix
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream source still uses old name of SIGCLD instead of SIGCHLD, and
+musl libc does not provide shim. This is probably upstream bug.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152020
-base-commit: 861ebc1c546e35a911f7c197dcead3f925acf8db
+ pkgs/shells/rc/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/rc/default.nix b/pkgs/shells/rc/default.nix
+index 5783607751ad..3a23a7fcc8bd 100644
+--- a/pkgs/shells/rc/default.nix
++++ b/pkgs/shells/rc/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, autoreconfHook, byacc
+-, ncurses, readline
++, ncurses, readline, pkgsStatic
+ , historySupport ? false, readlineSupport ? true }:
+ 
+ stdenv.mkDerivation rec {
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ ncurses ]
+     ++ lib.optionals readlineSupport [ readline ];
+ 
++  CPPFLAGS = ["-DSIGCLD=SIGCHLD"];
++
+   configureFlags = [
+     "--enable-def-interp=${stdenv.shell}" #183
+     ] ++ lib.optionals historySupport [ "--with-history" ]
+@@ -31,7 +33,10 @@ stdenv.mkDerivation rec {
+       --replace "$(git describe || echo '(git description unavailable)')" "${builtins.substring 0 7 src.rev}"
+   '';
+ 
+-  passthru.shellPath = "/bin/rc";
++  passthru = {
++    shellPath = "/bin/rc";
++    tests.static = pkgsStatic.rc;
++  };
+ 
+   meta = with lib; {
+     description = "The Plan 9 shell";
