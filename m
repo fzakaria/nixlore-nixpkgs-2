@@ -1,19 +1,17 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
-Date: Fri, 24 Dec 2021 06:26:34 +0000
-Message-ID: <151909.r839753628@nixpkgs.nixlore.dev>
-In-Reply-To: <151909@nixpkgs.nixlore.dev>
-References: <151909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Don't use bundled ripgrep by default
+Date: Fri, 24 Dec 2021 06:29:48 +0000
+Message-ID: <151918.r839762318@nixpkgs.nixlore.dev>
+In-Reply-To: <151918@nixpkgs.nixlore.dev>
+References: <151918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#pullrequestreview-839753628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151918#pullrequestreview-839762318
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Excellent work getting this to build! I'm excited to get it merged.
-
-I'm getting a build failure on `jax` though: https://gist.github.com/samuela/698702af07f317e9b66135626f3de49c. Something about `libjpeg.so.62`...
+Reviewed-by: samuela <samuela@users.noreply.github.com>
