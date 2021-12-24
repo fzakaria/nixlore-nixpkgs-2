@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.acpi_call: use kernel makeFlags
-Date: Fri, 24 Dec 2021 03:49:27 +0000
-Message-ID: <151910.merged.1640317767@nixpkgs.nixlore.dev>
-In-Reply-To: <151910@nixpkgs.nixlore.dev>
-References: <151910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt5{12,14,15}: use default stdenv on darwin
+Date: Fri, 24 Dec 2021 03:56:02 +0000
+Message-ID: <151903.r839722932@nixpkgs.nixlore.dev>
+In-Reply-To: <151903@nixpkgs.nixlore.dev>
+References: <151903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151910
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151903#pullrequestreview-839722932
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85ef7b31fb1f98cb3863e30257cc9ea9f42f5352.
+Approved.
+
+Seems good, will merge in a couple of days if no one else does, to give people a chance to look it over.
+
+Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
