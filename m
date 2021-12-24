@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.ipympl: 0.8.2 -> 0.8.4
-Date: Fri, 24 Dec 2021 00:37:49 +0000
-Message-ID: <150895.merged.1640306269@nixpkgs.nixlore.dev>
-In-Reply-To: <150895@nixpkgs.nixlore.dev>
-References: <150895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linode-cli: 5.13.2 -> 5.14.0
+Date: Fri, 24 Dec 2021 00:49:15 +0000
+Message-ID: <151036.merged.1640306955@nixpkgs.nixlore.dev>
+In-Reply-To: <151036@nixpkgs.nixlore.dev>
+References: <151036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151036
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4d8d9cbd05427efdf87c9855094322865f39c3f.
+Merged into master as 37e968f89f4bb415c6f9bb95d9e4667dbf8e85ae.
