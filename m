@@ -1,40 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] checkov: 2.0.687 -> 2.0.690
-Date: Fri, 24 Dec 2021 21:15:53 +0000
-Message-ID: <152039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] checkov: 2.0.687 -> 2.0.690
+Date: Fri, 24 Dec 2021 21:15:54 +0000
+Message-ID: <152039.patch.33ddee18bf13@nixpkgs.nixlore.dev>
+In-Reply-To: <152039@nixpkgs.nixlore.dev>
+References: <152039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152039/commits/33ddee18bf13ec314908cf71555350faddcb460e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/bridgecrewio/checkov/releases/tag/2.0.690
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152039
-base-commit: 21bb974a9053ecd81f4888c7e5595ac6fcb0b4e8
+ pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index 6aa08c504e4f..bcc4a4fa690b 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -46,13 +46,13 @@ with py.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "checkov";
+-  version = "2.0.687";
++  version = "2.0.690";
+ 
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-iO33SutzL302AHpUQwljLig7DWTLIx5JTn+51BNTbLU=";
++    sha256 = "sha256-DF528R5cJQ5CRieEXz9Wm/71bWLon/RBVInhlty/UEQ=";
+   };
+ 
+   nativeBuildInputs = with py.pkgs; [
