@@ -1,31 +1,20 @@
-From: "Thomas Baggaley" <tom@baggale.yt>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn2nix: support new yarn workspace json
-Date: Fri, 24 Dec 2021 10:15:13 +0000
-Message-ID: <151995.patch.c71c424189e2@nixpkgs.nixlore.dev>
-In-Reply-To: <151995@nixpkgs.nixlore.dev>
-References: <151995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.11] llvmPackages_*.llvm: fix llvm-config-native with static libs
+Date: Fri, 24 Dec 2021 10:29:05 +0000
+Message-ID: <151996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151995/commits/c71c424189e2d1e2627ecf22caa3813dcf7081c8
-X-GitHub-Login: tbaggaley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151996
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `staging-21.11`, triggered by a label in #148367.
 
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-index b0bf715e66e8..7ff724aa50ef 100644
---- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-+++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-@@ -168,7 +168,7 @@ in rec {
-   let
-     package = lib.importJSON packageJSON;
- 
--    packageGlobs = package.workspaces;
-+    packageGlobs = if lib.isList package.workspaces then package.workspaces else package.workspaces.packages;
- 
-     globElemToRegex = lib.replaceStrings ["*"] [".*"];
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151996
+base-commit: ec22e2099daa57f1e2602f7bcc3e61968d854506
