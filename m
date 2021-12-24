@@ -1,43 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/privacyidea: increase buffer-size of uwsgi from 4096 to 8192
-Date: Fri, 24 Dec 2021 09:25:37 +0000
-Message-ID: <151991.patch.470d6239b819@nixpkgs.nixlore.dev>
-In-Reply-To: <151991@nixpkgs.nixlore.dev>
-References: <151991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: 1.6.1 -> 1.7
+Date: Fri, 24 Dec 2021 09:30:07 +0000
+Message-ID: <151902.c1000749664@nixpkgs.nixlore.dev>
+In-Reply-To: <151902@nixpkgs.nixlore.dev>
+References: <151902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151991/commits/470d6239b81950c689be4c988f3ab0d656bcc030
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151902#issuecomment-1000749664
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When accessing the Audit log, I get an HTTP 502 when the frontend
-requests `/audit` and I get the following error in my `nginx`-log:
+I'm this close 🤏🏻 to suggesting we just add a `sway_default_terminal`
+symlink and patch the config to use that instead of keeping all old
+terminals around for ~5 releases
 
-    Dec 20 22:12:48 ldap nginx[336]: 2021/12/20 22:12:48 [error] 336#336: *8421 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 10.237.0.1, server: _, request: "GET /audit/?action=**&action_detail=**&administrator=**&client=**&date=**&duration=**&info=**&page=1&page_size=10&policies=**&privacyidea_server=**&realm=**&resolver=**&serial=**&sortorder=desc&startdate=**&success=**&tokentype=**&user=** HTTP/1.1", upstream: "uwsgi://unix:/run/privacyidea/socket:", host: "ldap.ist.nicht-so.sexy", referrer: "https://ldap.ist.nicht-so.sexy/"
+On Thu, 23 Dec 2021, 20:38 ofborg[bot], ***@***.***> wrote:
 
-This is because of an "invalid request block size"-error according to
-`journalctl -u privacyidea.service`:
-
-    Dec 20 22:12:48 ldap uwsgi[10721]: invalid request block size: 4245 (max 4096)...skip
-
-Increasing the buffer to 8192 fixes the problem for me.
-
-(cherry picked from commit 8f9f754271bb0aa261c4b500868cc37ebcab9b8c)
----
- nixos/modules/services/security/privacyidea.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/security/privacyidea.nix b/nixos/modules/services/security/privacyidea.nix
-index 05f4995cc416..788869e8d900 100644
---- a/nixos/modules/services/security/privacyidea.nix
-+++ b/nixos/modules/services/security/privacyidea.nix
-@@ -200,6 +200,7 @@ in
-       systemd.services.privacyidea = let
-         piuwsgi = pkgs.writeText "uwsgi.json" (builtins.toJSON {
-           uwsgi = {
-+            buffer-size = 8192;
-             plugins = [ "python3" ];
-             pythonpath = "${penv}/${uwsgi.python3.sitePackages}";
-             socket = "/run/privacyidea/socket";
+> @ofborg <https://github.com/ofborg>[bot] requested your review on: #151902
+> <https://github.com/NixOS/nixpkgs/pull/151902> sway: 1.6.1 -> 1.7.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/151902#event-5811349555>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABV7PJ25OTSPSDZWFYOUUZTUSN3BXANCNFSM5KVLSJNQ>
+> .
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>.
+>
+> You are receiving this because your review was requested.Message ID:
+> ***@***.***>
+>
