@@ -1,143 +1,78 @@
-From: "Frank Doepper" <woffs@woffs.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nixos/tests/frr: init
-Date: Fri, 24 Dec 2021 02:24:32 +0000
-Message-ID: <151946.patch.33911b092d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] libyang: 1.0.240 -> 2.0.112
+Date: Fri, 24 Dec 2021 02:24:33 +0000
+Message-ID: <151946.patch.a43da2c353e9@nixpkgs.nixlore.dev>
 In-Reply-To: <151946@nixpkgs.nixlore.dev>
 References: <151946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151946/commits/33911b092d06e02f55998a7f74d4f28f21517974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151946/commits/a43da2c353e9c43b8cf34210851d80c18974e5fb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- nixos/tests/all-tests.nix |   1 +
- nixos/tests/frr.nix       | 104 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 105 insertions(+)
- create mode 100644 nixos/tests/frr.nix
+ .../development/libraries/libyang/default.nix | 30 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 4f62980e8e91..ec88beb54891 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -143,6 +143,7 @@ in
-   fluidd = handleTest ./fluidd.nix {};
-   fontconfig-default-fonts = handleTest ./fontconfig-default-fonts.nix {};
-   freeswitch = handleTest ./freeswitch.nix {};
-+  frr = handleTest ./frr.nix {};
-   fsck = handleTest ./fsck.nix {};
-   ft2-clone = handleTest ./ft2-clone.nix {};
-   gerrit = handleTest ./gerrit.nix {};
-diff --git a/nixos/tests/frr.nix b/nixos/tests/frr.nix
-new file mode 100644
-index 000000000000..598d7a7d2867
---- /dev/null
-+++ b/nixos/tests/frr.nix
-@@ -0,0 +1,104 @@
-+# This test runs FRR and checks if OSPF routing works.
-+#
-+# Network topology:
-+#   [ client ]--net1--[ router1 ]--net2--[ router2 ]--net3--[ server ]
-+#
-+# All interfaces are in OSPF Area 0.
+diff --git a/pkgs/development/libraries/libyang/default.nix b/pkgs/development/libraries/libyang/default.nix
+index f9da1edf5419..6a07371261ae 100644
+--- a/pkgs/development/libraries/libyang/default.nix
++++ b/pkgs/development/libraries/libyang/default.nix
+@@ -1,32 +1,48 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
 +
-+import ./make-test-python.nix ({ pkgs, ... }:
-+  let
++# build time
+ , cmake
+-, pcre
+ , pkg-config
 +
-+    ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
++# run time
++, pcre2
 +
-+    ospfConf1 = ''
-+      router ospf
-+        network 192.168.0.0/16 area 0
-+    '';
++# update script
+ , genericUpdater
+ , common-updater-scripts
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libyang";
+-  version = "1.0.240";
++  version = "2.0.112";
+ 
+   src = fetchFromGitHub {
+     owner = "CESNET";
+     repo = "libyang";
+     rev = "v${version}";
+-    sha256 = "12hzwm0jszhnbmn0a03pljpz18dzsrqn91z6y62ghci26qi3xcxn";
++    sha256 = "sha256-f8x0tC3XcQ9fnUE987GYw8qEo/B+J759vpCImqG3QWs=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ pcre ];
+-  cmakeFlags = [ "-DENABLE_LYD_PRIV=ON" "-DCMAKE_BUILD_TYPE:String=Release" ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
 +
-+    ospfConf2 = ''
-+      interface eth2
-+        ip ospf hello-interval 1
-+        ip ospf dead-interval 5
-+      !
-+      router ospf
-+        network 192.168.0.0/16 area 0
-+    '';
++  buildInputs = [
++    pcre2
++  ];
 +
-+  in
-+    {
-+      name = "frr";
-+
-+      meta = with pkgs.lib.maintainers; {
-+        maintainers = [ hexa ];
-+      };
-+
-+      nodes = {
-+
-+        client =
-+          { nodes, ... }:
-+          {
-+            virtualisation.vlans = [ 1 ];
-+            networking.defaultGateway = ifAddr nodes.router1 "eth1";
-+          };
-+
-+        router1 =
-+          { ... }:
-+          {
-+            virtualisation.vlans = [ 1 2 ];
-+            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
-+            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
-+            services.frr.ospf = {
-+              enable = true;
-+              config = ospfConf1;
-+            };
-+
-+            specialisation.ospf.configuration = {
-+              services.frr.ospf.config = ospfConf2;
-+            };
-+          };
-+
-+        router2 =
-+          { ... }:
-+          {
-+            virtualisation.vlans = [ 3 2 ];
-+            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
-+            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
-+            services.frr.ospf = {
-+              enable = true;
-+              config = ospfConf2;
-+            };
-+          };
-+
-+        server =
-+          { nodes, ... }:
-+          {
-+            virtualisation.vlans = [ 3 ];
-+            networking.defaultGateway = ifAddr nodes.router2 "eth1";
-+          };
-+      };
-+
-+      testScript =
-+        { nodes, ... }:
-+        ''
-+          start_all()
-+
-+          # Wait for the networking to start on all machines
-+          for machine in client, router1, router2, server:
-+              machine.wait_for_unit("network.target")
-+
-+          with subtest("Wait for Zebra and OSPFD"):
-+              for gw in router1, router2:
-+                  gw.wait_for_unit("zebra")
-+                  gw.wait_for_unit("ospfd")
-+
-+          router1.succeed("${nodes.router1.config.system.build.toplevel}/specialisation/ospf/bin/switch-to-configuration test >&2")
-+
-+          with subtest("Wait for OSPF to form adjacencies"):
-+              for gw in router1, router2:
-+                  gw.wait_until_succeeds("vtysh -c 'show ip ospf neighbor' | grep Full")
-+                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^O>'")
-+
-+          with subtest("Test ICMP"):
-+              client.wait_until_succeeds("ping -c 3 server >&2")
-+        '';
-+    })
++  cmakeFlags = [
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    "-DCMAKE_BUILD_TYPE:String=Release"
++  ];
+ 
+   passthru.updateScript = genericUpdater {
+     inherit pname version;
+     versionLister = "${common-updater-scripts}/bin/list-git-tags ${src.meta.homepage}";
+-    ignoredVersions = "^2\.";
+     rev-prefix = "v";
+   };
+ 
