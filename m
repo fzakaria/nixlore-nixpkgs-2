@@ -1,16 +1,16 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lib/modules: optimize byName
-Date: Fri, 24 Dec 2021 23:44:48 +0000
-Message-ID: <152046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib/modules: optimize byName
+Date: Fri, 24 Dec 2021 23:44:49 +0000
+Message-ID: <152046.patch.afecbb2f7534@nixpkgs.nixlore.dev>
+In-Reply-To: <152046@nixpkgs.nixlore.dev>
+References: <152046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152046/commits/afecbb2f7534a0530fc0da53af74d0bb85697d36
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 the foldl is equivalent to a zip with concat. list concatenation in nix
 is an O(n) operation, which makes this operation extremely inefficient
@@ -20,29 +20,43 @@ this change reduces the number of list elements by 7 million on the
 system used to write this, total memory spent on lists by 58MB, and
 total memory allocated on the GC heap by almost 100MB (with a similar
 reduction in GC heap size). it's also slightly faster.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152046
-base-commit: 2262feb78d9bfb7ae528e1ff4873e31c518b69d0
+ lib/modules.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 573bf40e4b34..091c72e30aae 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -37,6 +37,7 @@ let
+     toList
+     types
+     warnIf
++    zipAttrsWith
+     ;
+   inherit (lib.options)
+     isOption
+@@ -442,7 +443,8 @@ rec {
+         }
+       */
+       byName = attr: f: modules:
+-        foldl' (acc: module:
++        zipAttrsWith (n: concatLists)
++          (map (module:
+               if !(builtins.isAttrs module.${attr}) then
+                 throw ''
+                   You're trying to declare a value of type `${builtins.typeOf module.${attr}}'
+@@ -454,11 +456,8 @@ rec {
+                   this option by e.g. referring to `man 5 configuration.nix'!
+                 ''
+               else
+-                acc // (mapAttrs (n: v:
+-                                   (acc.${n} or []) ++ f module v
+-                                 ) module.${attr}
+-                       )
+-               ) {} modules;
++                mapAttrs (n: f module) module.${attr}
++              ) modules);
+       # an attrset 'name' => list of submodules that declare ‘name’.
+       declsByName = byName "options" (module: option:
+           [{ inherit (module) _file; options = option; }]
