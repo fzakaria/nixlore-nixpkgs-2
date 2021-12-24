@@ -1,15 +1,25 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] slurm: 21.08.4.1 -> 21.08.5.1
-Date: Fri, 24 Dec 2021 11:57:55 +0000
-Message-ID: <151999.merged.1640347075@nixpkgs.nixlore.dev>
-In-Reply-To: <151999@nixpkgs.nixlore.dev>
-References: <151999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] home-assistant: 2021.12.4 -> 2021.12.5
+Date: Fri, 24 Dec 2021 12:03:29 +0000
+Message-ID: <151936.c1000811958@nixpkgs.nixlore.dev>
+In-Reply-To: <151936@nixpkgs.nixlore.dev>
+References: <151936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151999
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151936#issuecomment-1000811958
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 0722e9e51224687302f93bf352bb14d909ffb0dc.
+```
+homeassistant/components/august/manifest.json
+5:  "requirements": ["yalexs==1.1.13"],
+```
+
+```
+❯ nix-instantiate --eval --strict --attr python3Packages.yalexs.version
+"1.1.15"
+```
+
+1971949910733daabb431c78bbde3e6b0408a50d
