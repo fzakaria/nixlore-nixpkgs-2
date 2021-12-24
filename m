@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.Pyro5: 5.12 -> 5.13.1
-Date: Fri, 24 Dec 2021 17:18:13 +0000
-Message-ID: <152018.c1000903738@nixpkgs.nixlore.dev>
-In-Reply-To: <152018@nixpkgs.nixlore.dev>
-References: <152018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angelscript_2_22: refactor
+Date: Fri, 24 Dec 2021 17:20:15 +0000
+Message-ID: <152024.merged.1640366415@nixpkgs.nixlore.dev>
+In-Reply-To: <152024@nixpkgs.nixlore.dev>
+References: <152024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152018#issuecomment-1000903738
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152024
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests failing on Darwin.
+Merged into master as e976a7e860c35f3dbfec62ea9adc97f2a7956c47.
