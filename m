@@ -1,15 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.2 -> 11.0.3
-Date: Fri, 24 Dec 2021 08:16:50 +0000
-Message-ID: <151526.c1000717290@nixpkgs.nixlore.dev>
-In-Reply-To: <151526@nixpkgs.nixlore.dev>
-References: <151526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aarch64: update bootstrap-files
+Date: Fri, 24 Dec 2021 08:43:11 +0000
+Message-ID: <151399.r839814264@nixpkgs.nixlore.dev>
+In-Reply-To: <151399@nixpkgs.nixlore.dev>
+References: <151399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151526#issuecomment-1000717290
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151399#pullrequestreview-839814264
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #151985 for `release-21.11`.
+Approved.
+
+I re-checked the URL and hashes, and also building some stuff (though it's only 4k-page [machine](https://github.com/nix-community/aarch64-build-box)).
+
+@lovesegfault: we only need to upload this pair of files, again.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
