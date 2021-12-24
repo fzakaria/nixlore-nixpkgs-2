@@ -1,26 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argocd: 2.2.0 -> 2.2.1
-Date: Fri, 24 Dec 2021 10:41:12 +0000
-Message-ID: <151934.rc774972164@nixpkgs.nixlore.dev>
-In-Reply-To: <151934.patch.668cc2b160e2@nixpkgs.nixlore.dev>
-References: <151934@nixpkgs.nixlore.dev> <151934.patch.668cc2b160e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Don't use bundled ripgrep by default
+Date: Fri, 24 Dec 2021 10:42:26 +0000
+Message-ID: <151918.rc774972517@nixpkgs.nixlore.dev>
+In-Reply-To: <151918.rc774817027@nixpkgs.nixlore.dev>
+References: <151918@nixpkgs.nixlore.dev> <151918.rc774817027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151934#discussion_r774972164
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151918#discussion_r774972517
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-> @@ -2,15 +2,15 @@
->  
->  buildGoModule rec {
->    pname = "argocd";
-> -  version = "2.2.0";
-> +  version = "2.2.1";
->    commit = "6da92a8e8103ce4145bb0fe2b7e952be79c9ff0a";
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -16,6 +16,9 @@
+>  # sourceExecutableName is the name of the binary in the source archive, over
+>  # which we have no control
+>  , sourceExecutableName ? executableName
+> +
+> +, useBundledRipgrep ? false
 
-```suggestion
-  commit = "122ecefc3abfe8b691a08d9f3cecf9a170cc8c37";
-```
+After having a look at Microsoft's `ripgrep` build scripts, I'm still leaning toward setting this to `false` by default as they just include PCRE2 by default (just like our Nix package) https://github.com/microsoft/ripgrep-prebuilt/blob/main/build/build.sh#L28 and I would rather use one less bundled executable if possible.
