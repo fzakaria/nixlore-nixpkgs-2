@@ -1,21 +1,19 @@
-From: "muni-corn" <muni-corn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: User dbus service symlinked to nonexistent file
-Date: Fri, 24 Dec 2021 20:56:15 +0000
-Message-ID: <151974.c1000930149@nixpkgs.nixlore.dev>
-In-Reply-To: <151974@nixpkgs.nixlore.dev>
-References: <151974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.1.20 -> 6.1.21
+Date: Fri, 24 Dec 2021 21:00:45 +0000
+Message-ID: <152036.c1000930623@nixpkgs.nixlore.dev>
+In-Reply-To: <152036@nixpkgs.nixlore.dev>
+References: <152036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151974#issuecomment-1000930149
-X-GitHub-Login: muni-corn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152036#issuecomment-1000930623
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@berbiche 
+Result of `nixpkgs-review pr 152036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Neither `sudo nixos-rebuild switch` nor `home-manager switch --flake /home/harrison/.config/nixpkgs#harrison` replaced ~/.config/systemd/user/dbus.service
+  1 package built:
 
-I'm gonna try restarting my system now though and see if it works after deleting it 🤔
-
-Update: It does!
+- metasploit
