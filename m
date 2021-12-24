@@ -1,85 +1,131 @@
 From: "Frank Doepper" <woffs@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] libyang: init at 1.0.240
-Date: Fri, 24 Dec 2021 02:24:29 +0000
-Message-ID: <151946.patch.5b646ed20a47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] frr: init at 7.5.1
+Date: Fri, 24 Dec 2021 02:24:30 +0000
+Message-ID: <151946.patch.89956e7d6e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <151946@nixpkgs.nixlore.dev>
 References: <151946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151946/commits/5b646ed20a471d84c61a6df14f7a99ffde2ea307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151946/commits/89956e7d6e5f15a4e005e61895c9c5ad1b0a4b31
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed by frr
+- FRRouting is a successor of no-longer maintained quagga.
+- new dependency: libyang
 ---
- .../development/libraries/libyang/default.nix | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/libraries/libyang/default.nix
+ pkgs/servers/frr/default.nix    | 90 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 +
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/servers/frr/default.nix
 
-diff --git a/pkgs/development/libraries/libyang/default.nix b/pkgs/development/libraries/libyang/default.nix
+diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
 new file mode 100644
-index 000000000000..f9da1edf5419
+index 000000000000..48c8af1b18e1
 --- /dev/null
-+++ b/pkgs/development/libraries/libyang/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv
-+, lib
++++ b/pkgs/servers/frr/default.nix
+@@ -0,0 +1,90 @@
++{ lib
++, stdenv
 +, fetchFromGitHub
-+, cmake
-+, pcre
++, autoreconfHook
++, libcap
++, json_c
++, readline
++, net-snmp
++, perl
++, texinfo
 +, pkg-config
-+, genericUpdater
-+, common-updater-scripts
++, c-ares
++, python3
++, python3Packages
++, libyang
++, flex
++, bison
++, openssl
++, czmq
++, nixosTests
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libyang";
-+  version = "1.0.240";
++  pname = "frr";
++  version = "7.5.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "CESNET";
-+    repo = "libyang";
-+    rev = "v${version}";
-+    sha256 = "12hzwm0jszhnbmn0a03pljpz18dzsrqn91z6y62ghci26qi3xcxn";
++    owner = "FRRouting";
++    repo = pname;
++    rev = "${pname}-${version}";
++    sha256 = "0lzsvi3kl9zcd4k04vc3363z9v2yrp7wc8bziv6w9h5fznh2vkxp";
 +  };
 +
-+  nativeBuildInputs = [ cmake pkg-config ];
-+  buildInputs = [ pcre ];
-+  cmakeFlags = [ "-DENABLE_LYD_PRIV=ON" "-DCMAKE_BUILD_TYPE:String=Release" ];
++  buildInputs = [ readline net-snmp c-ares json_c python3 libyang openssl czmq ]
++    ++ lib.optionals stdenv.isLinux [ libcap ];
 +
-+  passthru.updateScript = genericUpdater {
-+    inherit pname version;
-+    versionLister = "${common-updater-scripts}/bin/list-git-tags ${src.meta.homepage}";
-+    ignoredVersions = "^2\.";
-+    rev-prefix = "v";
-+  };
++  nativeBuildInputs = [ pkg-config perl texinfo autoreconfHook python3Packages.sphinx python3Packages.pytest flex bison ];
++
++  configureFlags = [
++    "--sysconfdir=/etc/frr"
++    "--localstatedir=/run/frr"
++    "--sbindir=$(out)/libexec/frr"
++    "--disable-exampledir"
++    "--enable-user=frr"
++    "--enable-group=frr"
++    "--enable-configfile-mask=0640"
++    "--enable-logfile-mask=0640"
++    "--enable-vty-group=frrvty"
++    "--enable-snmp"
++    "--enable-multipath=64"
++  ];
++
++  postPatch = ''
++    substituteInPlace tools/frr-reload --replace /usr/lib/frr/ $out/libexec/frr/
++  '';
++
++  enableParallelBuilding = true;
++
++  passthru.tests = { inherit (nixosTests) frr; };
 +
 +  meta = with lib; {
-+    description = "YANG data modelling language parser and toolkit";
++    description = "FRR BGP/OSPF/ISIS/RIP/RIPNG routing daemon suite";
 +    longDescription = ''
-+      libyang is a YANG data modelling language parser and toolkit written (and
-+      providing API) in C. The library is used e.g. in libnetconf2, Netopeer2,
-+      sysrepo or FRRouting projects.
++      FRRouting (FRR) is a free and open source Internet routing protocol suite
++      for Linux and Unix platforms. It implements BGP, OSPF, RIP, IS-IS, PIM,
++      LDP, BFD, Babel, PBR, OpenFabric and VRRP, with alpha support for EIGRP
++      and NHRP.
++
++      FRR’s seamless integration with native Linux/Unix IP networking stacks
++      makes it a general purpose routing stack applicable to a wide variety of
++      use cases including connecting hosts/VMs/containers to the network,
++      advertising network services, LAN switching and routing, Internet access
++      routers, and Internet peering.
++
++      FRR has its roots in the Quagga project. In fact, it was started by many
++      long-time Quagga developers who combined their efforts to improve on
++      Quagga’s well-established foundation in order to create the best routing
++      protocol stack available. We invite you to participate in the FRRouting
++      community and help shape the future of networking.
++
++      Join the ranks of network architects using FRR for ISPs, SaaS
++      infrastructure, web 2.0 businesses, hyperscale services, and Fortune 500
++      private clouds.
 +    '';
-+    homepage = "https://github.com/CESNET/libyang";
-+    license = with licenses; [ bsd3 ];
++    homepage = "https://frrouting.org/";
++    license = with licenses; [ gpl2Plus lgpl21Plus ];
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ woffs ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4a599c7c177..35a94d808bd5 100644
+index 35a94d808bd5..35577f6dc1a6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18710,6 +18710,8 @@ with pkgs;
+@@ -5346,6 +5346,8 @@ with pkgs;
  
-   libyamlcpp_0_3 = callPackage ../development/libraries/libyaml-cpp/0.3.0.nix { };
+   flvstreamer = callPackage ../tools/networking/flvstreamer { };
  
-+  libyang = callPackage ../development/libraries/libyang { };
++  frr = callPackage ../servers/frr { };
 +
-   libcyaml = callPackage ../development/libraries/libcyaml { };
+   hmetis = pkgsi686Linux.callPackage ../applications/science/math/hmetis { };
  
-   rang = callPackage ../development/libraries/rang { };
+   libbsd = callPackage ../development/libraries/libbsd { };
