@@ -1,17 +1,15 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autorestic: 1.3.0 -> 1.5.0
-Date: Fri, 24 Dec 2021 11:35:58 +0000
-Message-ID: <148832.c1000804131@nixpkgs.nixlore.dev>
-In-Reply-To: <148832@nixpkgs.nixlore.dev>
-References: <148832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bimmer-connected: 0.8.2 -> 0.8.5
+Date: Fri, 24 Dec 2021 15:05:10 +0000
+Message-ID: <148676.c1000868685@nixpkgs.nixlore.dev>
+In-Reply-To: <148676@nixpkgs.nixlore.dev>
+References: <148676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148832#issuecomment-1000804131
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148676#issuecomment-1000868685
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @renesat can you cherry pick this and add make a PR adding something to the release notes?
-
-Sorry, I've been very busy lately. I have some free time, but I don't quite understand what needs to be done :sweat_smile:
+@ofborg build home-assistant
