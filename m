@@ -1,57 +1,17 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-wrapper: Fortran: disable stackprotector hardening on darwin aarch64
-Date: Fri, 24 Dec 2021 08:02:18 +0000
-Message-ID: <151983.patch.2cc754a7baa7@nixpkgs.nixlore.dev>
-In-Reply-To: <151983@nixpkgs.nixlore.dev>
-References: <151983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fheroes2: 0.9.10 -> 0.9.11
+Date: Fri, 24 Dec 2021 08:02:35 +0000
+Message-ID: <151984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151983/commits/2cc754a7baa72659430ec961608f0fc1dbe128df
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151984
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/cc-wrapper/default.nix     | 9 ++++++++-
- pkgs/build-support/cc-wrapper/fortran-hook.sh | 2 +-
- 2 files changed, 9 insertions(+), 2 deletions(-)
+https://github.com/ihhub/fheroes2/wiki/Change-Log#version-0911-23-december-2021
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 3738f628b187..de2842ba4fb8 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -245,12 +245,19 @@ stdenv.mkDerivation {
-       wrap ${targetPrefix}gdc $wrapper $ccPath/${targetPrefix}gdc
-     ''
- 
--    + optionalString cc.langFortran or false ''
-+    + optionalString cc.langFortran or false (''
-       wrap ${targetPrefix}gfortran $wrapper $ccPath/${targetPrefix}gfortran
-       ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}g77
-       ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}f77
-       export named_fc=${targetPrefix}gfortran
-     ''
-+    # Darwin aarch64 fortran compilations seem to fail otherwise, see:
-+    # https://github.com/NixOS/nixpkgs/issues/140041
-+    + (if (stdenvNoCC.isDarwin && stdenvNoCC.isAarch64) then ''
-+      export fortran_hardening="pic strictoverflow relro bindnow"
-+    '' else ''
-+      export fortran_hardening="pic strictoverflow relro bindnow stackprotector"
-+    ''))
- 
-     + optionalString cc.langJava or false ''
-       wrap ${targetPrefix}gcj $wrapper $ccPath/${targetPrefix}gcj
-diff --git a/pkgs/build-support/cc-wrapper/fortran-hook.sh b/pkgs/build-support/cc-wrapper/fortran-hook.sh
-index d72f314c01ce..59e493e1836d 100644
---- a/pkgs/build-support/cc-wrapper/fortran-hook.sh
-+++ b/pkgs/build-support/cc-wrapper/fortran-hook.sh
-@@ -5,7 +5,7 @@ export FC${role_post}=@named_fc@
- 
- # If unset, assume the default hardening flags.
- # These are different for fortran.
--: ${NIX_HARDENING_ENABLE="stackprotector pic strictoverflow relro bindnow"}
-+: ${NIX_HARDENING_ENABLE="@fortran_hardening@"}
- export NIX_HARDENING_ENABLE
- 
- unset -v role_post
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151984
+base-commit: 88df114fa8fbe7d6dd3a3973d2d47aec31113378
