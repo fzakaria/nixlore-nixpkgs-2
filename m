@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.1.20 -> 6.1.21
-Date: Fri, 24 Dec 2021 21:00:45 +0000
-Message-ID: <152036.c1000930623@nixpkgs.nixlore.dev>
-In-Reply-To: <152036@nixpkgs.nixlore.dev>
-References: <152036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.lightwave2: 0.7.9 -> 0.8.0
+Date: Fri, 24 Dec 2021 21:04:07 +0000
+Message-ID: <152034.merged.1640379847@nixpkgs.nixlore.dev>
+In-Reply-To: <152034@nixpkgs.nixlore.dev>
+References: <152034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152036#issuecomment-1000930623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152034
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- metasploit
+Merged into master as 21bb974a9053ecd81f4888c7e5595ac6fcb0b4e8.
