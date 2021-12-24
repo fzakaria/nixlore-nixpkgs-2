@@ -1,39 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fheroes2: 0.9.10 -> 0.9.11
-Date: Fri, 24 Dec 2021 08:02:36 +0000
-Message-ID: <151984.patch.1f9fe0ebd7ab@nixpkgs.nixlore.dev>
-In-Reply-To: <151984@nixpkgs.nixlore.dev>
-References: <151984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] tor-browser-bundle-bin: 11.0.2 -> 11.0.3
+Date: Fri, 24 Dec 2021 08:16:49 +0000
+Message-ID: <151985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151984/commits/1f9fe0ebd7abb5c80ae96cea35043eb1729be0df
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151985
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ihhub/fheroes2/wiki/Change-Log#version-0911-23-december-2021
----
- pkgs/games/fheroes2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #151526.
 
-diff --git a/pkgs/games/fheroes2/default.nix b/pkgs/games/fheroes2/default.nix
-index 28c547fb04d7..bf40cd566cc2 100644
---- a/pkgs/games/fheroes2/default.nix
-+++ b/pkgs/games/fheroes2/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fheroes2";
--  version = "0.9.10";
-+  version = "0.9.11";
- 
-   src = fetchFromGitHub {
-     owner = "ihhub";
-     repo = "fheroes2";
-     rev = version;
--    sha256 = "sha256-8HXFt4SsQ+qXu/VJmdAdYX7XoNjA4AHItnwS/nyY6H8=";
-+    sha256 = "sha256-p2FG4oWLTGflOoxsp8A+FpoVHfKiEw3DEnK8n3UiBtU=";
-   };
- 
-   buildInputs = [ gettext libpng SDL2 SDL2_image SDL2_mixer SDL2_ttf zlib ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151985
+base-commit: 0cbeeeec5359aa55a1c3561ccf04997e91bc8419
