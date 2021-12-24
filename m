@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.xmlschema: 1.9.1 -> 1.9.2
-Date: Fri, 24 Dec 2021 14:02:49 +0000
-Message-ID: <152007.patch.e3c4d2a7dadd@nixpkgs.nixlore.dev>
-In-Reply-To: <152007@nixpkgs.nixlore.dev>
-References: <152007@nixpkgs.nixlore.dev>
+Subject: jellyfin: NVENC transcoding does not work
+Date: Fri, 24 Dec 2021 14:05:03 +0000
+Message-ID: <152008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152007/commits/e3c4d2a7dadd4ba0f66707bdb400261ed287877d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152008
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xmlschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+When enabling transcoding via NVENC I get the error below (see screenshots)
 
-diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
-index ba10a335ac93..1687b113b42f 100644
---- a/pkgs/development/python-modules/xmlschema/default.nix
-+++ b/pkgs/development/python-modules/xmlschema/default.nix
-@@ -8,7 +8,7 @@
- }:
+I looked further into the transcoding logs and found that ffmpeg is erroring with this message:
+ `[AVHWDeviceContext @ 0xa52500] cu->cuInit(0) failed -> CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected`.
  
- buildPythonPackage rec {
--  version = "1.9.1";
-+  version = "1.9.2";
-   pname = "xmlschema";
- 
-   disabled = pythonOlder "3.6";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "sissaschool";
-     repo = "xmlschema";
-     rev = "v${version}";
--    sha256 = "0z1mqjilnmbsdr8hw787irdk7419df2x8k765l9n5pb6ykdgz131";
-+    sha256 = "1d18x150g0jz3nw5al5dygizwkjgzdnmd5kf46v8ribfz48iirr6";
-   };
- 
-   propagatedBuildInputs = [
+I remember NVENC transcoding in the past.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable jellyfin
+2. Enable NVENC playback transcoding
+3. Play a video which requires transcoding
+
+### Expected behavior
+Playback working with transcoding happening on the GPU instead of the CPU.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/56614642/147357430-f2ac8925-7431-4082-a881-d211d2e82686.png)
+
+![image](https://user-images.githubusercontent.com/56614642/147357703-6f21239e-cd75-4bce-95f5-1f807b48452e.png)
+### Additional context
+I have an Nvidia GTX 950.
+`nvidia-smi` output: (see screenshots:
+
+### Notify maintainers
+@minijackson @purcell @jojosch @nyanloutre 
+
+### Metadata
+
+```console
+[kranzes@pongo ~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.10, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.6.0pre20211217_6e6e998`
+ - channels(root): `""`
+ - channels(kranzes): `""`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/152008
