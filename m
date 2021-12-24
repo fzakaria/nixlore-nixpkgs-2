@@ -1,15 +1,15 @@
-From: "crabtw" <crabtw@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages_13.libcxxStdenv has wrong header search paths
-Date: Fri, 24 Dec 2021 08:47:56 +0000
-Message-ID: <151879.c1000729292@nixpkgs.nixlore.dev>
-In-Reply-To: <151879@nixpkgs.nixlore.dev>
-References: <151879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 0.9.10 -> 0.9.11
+Date: Fri, 24 Dec 2021 08:50:51 +0000
+Message-ID: <151984.merged.1640335851@nixpkgs.nixlore.dev>
+In-Reply-To: <151984@nixpkgs.nixlore.dev>
+References: <151984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151879#issuecomment-1000729292
-X-GitHub-Login: crabtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151984
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the problem is https://github.com/llvm/llvm-project/blob/d7b669b3a30345cfcdb2fde2af6f48aa4b94845d/clang/lib/Driver/ToolChains/Gnu.cpp#L2885-L2886 is not replaced with `true` since the pattern is different https://github.com/NixOS/nixpkgs/blob/eecf51e6072bf4dfbd774fc7beb9951b0e9c611d/pkgs/development/compilers/llvm/13/clang/default.nix#L49-L51
+Merged into master as 5317e19552612231c28a50578591e911cef37251.
