@@ -1,27 +1,17 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
-Date: Fri, 24 Dec 2021 12:47:31 +0000
-Message-ID: <151909.rc775005121@nixpkgs.nixlore.dev>
-In-Reply-To: <151909.rc774886789@nixpkgs.nixlore.dev>
-References: <151909@nixpkgs.nixlore.dev> <151909.rc774886789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binance: 1.28.0 -> 1.29.0
+Date: Fri, 24 Dec 2021 12:47:40 +0000
+Message-ID: <151941.r839909229@nixpkgs.nixlore.dev>
+In-Reply-To: <151941@nixpkgs.nixlore.dev>
+References: <151941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#discussion_r775005121
-X-GitHub-Login: ndl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151941#pullrequestreview-839909229
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -1,90 +1,280 @@
-> [...]
-> +      binutils.bintools # for ar, dwp, nm, objcopy, objdump, strip
-> +    ];
-> +  };
-> +
-> +  bazel-build = buildBazelPackage {
-> +    name = "bazel-build-${pname}-${version}";
-> +
-> +    bazel = bazel_3;
+Approved.
 
-Good point, was developing it on an older branch without `bazel_4` - but it is available on `master`. Changed.
+Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
