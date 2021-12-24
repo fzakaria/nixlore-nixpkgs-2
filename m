@@ -1,26 +1,23 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
-Date: Fri, 24 Dec 2021 13:09:33 +0000
-Message-ID: <151909.rc775010300@nixpkgs.nixlore.dev>
-In-Reply-To: <151909.rc774891197@nixpkgs.nixlore.dev>
-References: <151909@nixpkgs.nixlore.dev> <151909.rc774891197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Don't use bundled ripgrep by default
+Date: Fri, 24 Dec 2021 13:13:09 +0000
+Message-ID: <151918.rc775011238@nixpkgs.nixlore.dev>
+In-Reply-To: <151918.rc774817027@nixpkgs.nixlore.dev>
+References: <151918@nixpkgs.nixlore.dev> <151918.rc774817027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#discussion_r775010300
-X-GitHub-Login: ndl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151918#discussion_r775011238
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4019,7 +4019,16 @@ in {
->  
->    jax = callPackage ../development/python-modules/jax { };
->  
-> -  jaxlib = callPackage ../development/python-modules/jaxlib { };
-> +  jaxlib-bin = callPackage ../development/python-modules/jaxlib/bin.nix { };
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -16,6 +16,9 @@
+>  # sourceExecutableName is the name of the binary in the source archive, over
+>  # which we have no control
+>  , sourceExecutableName ? executableName
 > +
-> +  jaxlib-build = callPackage ../development/python-modules/jaxlib {
-> +    cudaSupport = pkgs.config.cudaSupport or false;
+> +, useBundledRipgrep ? false
 
-This is copy-paste from `tensorflow` build. Looks like it has to be this way due to missing `cudaSupport` attribute on some platforms (like `*-darwin`), see the failure @ https://github.com/NixOS/nixpkgs/runs/4626725141?check_suite_focus=true if I try to use just `pkgs.config.cudaSupport`.
+In general the NIxpkgs policy is always to unbundle bundled dependencies AFAIK.
