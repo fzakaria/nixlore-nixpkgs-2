@@ -1,19 +1,15 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] blender: 2.93.5 -> 3.0.0, keep old as blender_2_93, refactor, support wayland
-Date: Fri, 24 Dec 2021 00:50:33 +0000
-Message-ID: <148550.c1000586436@nixpkgs.nixlore.dev>
-In-Reply-To: <148550@nixpkgs.nixlore.dev>
-References: <148550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_*.llvm: fix llvm-config-native with static libs
+Date: Fri, 24 Dec 2021 10:25:03 +0000
+Message-ID: <148367.merged.1640341503@nixpkgs.nixlore.dev>
+In-Reply-To: <148367@nixpkgs.nixlore.dev>
+References: <148367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148550#issuecomment-1000586436
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148367
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, wrapper seems to work, i'm not sure at all how to be with darwin, i can't (not too bothered to) test cuda support there, was it even working before? :moyai:
-
-Also notice that opensubdiv is built without cuda support now, i'm not really sure what are the outcomes.
-
-Also, ofborg figured out that this merge request has a clean-up? damn boy is smart
+Merged into staging as 58a27ea3781452a2f87581456a88637de2371105.
