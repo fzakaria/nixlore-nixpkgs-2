@@ -1,29 +1,47 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "tbaggaley" <tbaggaley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ethminer-free no longer works with rocm
-Date: Fri, 24 Dec 2021 10:08:52 +0000
-Message-ID: <151994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn2nix: support new yarn workspace json
+Date: Fri, 24 Dec 2021 10:15:12 +0000
+Message-ID: <151995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151994
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151995
+X-GitHub-Login: tbaggaley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+###### Motivation for this change
 
-Caused by https://github.com/NixOS/nixpkgs/pull/150767
+Yarn.lock files for workspace projects can now feature two types of syntax for the `workspaces` JSON attribute - a plain array of paths or a nested JSON object of form `{ packages: [...], nohoist: [...]}`.
 
-Not sure whether this is an upstream issue or ours.
+Currently yarn2nix handles the former case only, causing breakages building some workspace projects.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p ethminer-free --command 'ethminer --list-devices'`
+Fixes https://github.com/nix-community/yarn2nix/issues/140.
 
-### Notify maintainers
+This change checks to see if the attr is not a list - if it isn't, we pull out the nested `packages` attribute instead.
 
-@Flakebi
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/151994
+GitHub: https://github.com/NixOS/nixpkgs/pull/151995
+base-commit: 3d91acc39a3ffa6049c99e1c3a2efc87e2f3ef73
