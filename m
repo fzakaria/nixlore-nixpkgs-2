@@ -1,107 +1,40 @@
-From: "CRTified" <carl.schneider+github@ruhr-uni-bochum.de>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/adguardhome: Add settings option
-Date: Fri, 24 Dec 2021 17:58:46 +0000
-Message-ID: <152029.patch.24b8c37281cf@nixpkgs.nixlore.dev>
-In-Reply-To: <152029@nixpkgs.nixlore.dev>
-References: <152029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drawio: 16.0.0 -> 16.0.2
+Date: Fri, 24 Dec 2021 18:11:03 +0000
+Message-ID: <152030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152029/commits/24b8c37281cf339d1fab1098dd700674ca3cb9e7
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152030
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit introduces `services.adguardhome.settings` and
-`services.adguardhome.mutableSettings`.
+###### Motivation for this change
+Update drawio to the latest release available
 
-The first option allows declarative configuration of
-AdGuard Home, while the second one controls whether changes
-made in the web interface are kept between service restarts.
+###### Things done
 
-Co-authored-by: Aaron Andersen <aaron@fosslib.net>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../services/networking/adguardhome.nix       | 54 +++++++++++++++++--
- 1 file changed, 50 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
-index 03f9b9f9bad4..05713adbd83a 100644
---- a/nixos/modules/services/networking/adguardhome.nix
-+++ b/nixos/modules/services/networking/adguardhome.nix
-@@ -10,12 +10,20 @@ let
-     "--pidfile /run/AdGuardHome/AdGuardHome.pid"
-     "--work-dir /var/lib/AdGuardHome/"
-     "--config /var/lib/AdGuardHome/AdGuardHome.yaml"
--    "--host ${cfg.host}"
--    "--port ${toString cfg.port}"
-   ] ++ cfg.extraArgs);
- 
--in
--{
-+  baseConfig = {
-+    bind_host = cfg.host;
-+    bind_port = cfg.port;
-+  };
-+
-+  configFile = pkgs.writeTextFile {
-+    name = "AdGuardHome.yaml";
-+    text = builtins.toJSON (recursiveUpdate cfg.settings baseConfig);
-+    checkPhase = "${pkgs.adguardhome}/bin/adguardhome -c $out --check-config";
-+  };
-+
-+in {
-   options.services.adguardhome = with types; {
-     enable = mkEnableOption "AdGuard Home network-wide ad blocker";
- 
-@@ -44,6 +52,31 @@ in
-       '';
-     };
- 
-+    mutableSettings = mkOption {
-+      default = true;
-+      type = bool;
-+      description = ''
-+        Allow changes made on the AdGuard Home web interface to persist between
-+        service restarts.
-+      '';
-+    };
-+
-+    settings = mkOption {
-+      type = (pkgs.formats.yaml { }).type;
-+      default = { };
-+      description = ''
-+        AdGuard Home configuration. Refer to
-+        <link xlink:href="https://github.com/AdguardTeam/AdGuardHome/wiki/Configuration#configuration-file"/>
-+        for details on supported values.
-+
-+        <note><para>
-+          On start and if <option>mutableSettings</option> is <literal>true</literal>,
-+          these options are merged into the configuration file on start, taking
-+          precedence over configuration changes made on the web interface.
-+        </para></note>
-+      '';
-+    };
-+
-     extraArgs = mkOption {
-       default = [ ];
-       type = listOf str;
-@@ -62,6 +95,19 @@ in
-         StartLimitIntervalSec = 5;
-         StartLimitBurst = 10;
-       };
-+
-+      preStart = ''
-+        if    [ -e "$STATE_DIRECTORY/AdGuardHome.yaml" ] \
-+           && [ "${toString cfg.mutableSettings}" = "1" ]; then
-+          # Writing directly to AdGuardHome.yaml results in empty file
-+          ${pkgs.yaml-merge}/bin/yaml-merge "$STATE_DIRECTORY/AdGuardHome.yaml" "${configFile}" > "$STATE_DIRECTORY/AdGuardHome.yaml.tmp"
-+          mv "$STATE_DIRECTORY/AdGuardHome.yaml.tmp" "$STATE_DIRECTORY/AdGuardHome.yaml"
-+        else
-+          cp --force "${configFile}" "$STATE_DIRECTORY/AdGuardHome.yaml"
-+          chmod 600 "$STATE_DIRECTORY/AdGuardHome.yaml"
-+        fi
-+      '';
-+
-       serviceConfig = {
-         DynamicUser = true;
-         ExecStart = "${pkgs.adguardhome}/bin/adguardhome ${args}";
+GitHub: https://github.com/NixOS/nixpkgs/pull/152030
+base-commit: e976a7e860c35f3dbfec62ea9adc97f2a7956c47
