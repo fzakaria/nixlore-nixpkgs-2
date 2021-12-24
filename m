@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tilt: 0.23.3 -> 0.23.4
-Date: Fri, 24 Dec 2021 06:21:14 +0000
-Message-ID: <151971.patch.87606d86f849@nixpkgs.nixlore.dev>
-In-Reply-To: <151971@nixpkgs.nixlore.dev>
-References: <151971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
+Date: Fri, 24 Dec 2021 06:23:15 +0000
+Message-ID: <151909.rc774891888@nixpkgs.nixlore.dev>
+In-Reply-To: <151909.patch.6469f597fb6d@nixpkgs.nixlore.dev>
+References: <151909@nixpkgs.nixlore.dev> <151909.patch.6469f597fb6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151971/commits/87606d86f8494ffedd4415f24d3215b2acdf9980
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#discussion_r774891888
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tilt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4019,7 +4019,16 @@ in {
+> [...]
+>  
+> -  jaxlib = callPackage ../development/python-modules/jaxlib { };
+> +  jaxlib-bin = callPackage ../development/python-modules/jaxlib/bin.nix { };
+> +
+> +  jaxlib-build = callPackage ../development/python-modules/jaxlib {
+> +    cudaSupport = pkgs.config.cudaSupport or false;
+> +    cudatoolkit = pkgs.cudatoolkit_11_2;
+> +    cudnn = pkgs.cudnn_cudatoolkit_11_2;
 
-diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
-index d34f4e3373de..dbdf06771b46 100644
---- a/pkgs/applications/networking/cluster/tilt/default.nix
-+++ b/pkgs/applications/networking/cluster/tilt/default.nix
-@@ -5,13 +5,13 @@ buildGoModule rec {
-   /* Do not use "dev" as a version. If you do, Tilt will consider itself
-     running in development environment and try to serve assets from the
-     source tree, which is not there once build completes.  */
--  version = "0.23.3";
-+  version = "0.23.4";
- 
-   src = fetchFromGitHub {
-     owner  = "tilt-dev";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256:1612yrlsajl1j95zh057k82nzz492a9p1cgamph4m84zpm0v67jc";
-+    sha256 = "sha256-SWofXsbkuirPvqgU639W8IQklafLKbThoZUzOzfYwdQ=";
-   };
-   vendorSha256 = null;
- 
+Is there a reason to pin this on 11.2 in particular? Why not `pkgs.cudatoolkit`?
