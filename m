@@ -1,15 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/privacyidea: increase buffer-size of uwsgi from 4096 to 8192
-Date: Fri, 24 Dec 2021 09:25:37 +0000
-Message-ID: <151481.c1000747219@nixpkgs.nixlore.dev>
-In-Reply-To: <151481@nixpkgs.nixlore.dev>
-References: <151481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aarch64: update bootstrap-files
+Date: Fri, 24 Dec 2021 12:39:06 +0000
+Message-ID: <151399.c1000824448@nixpkgs.nixlore.dev>
+In-Reply-To: <151399@nixpkgs.nixlore.dev>
+References: <151399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151481#issuecomment-1000747219
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151399#issuecomment-1000824448
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #151991 for `release-21.11`.
+> I re-checked the URL and hashes, and also building some stuff (though it's only 4k-page [machine](https://github.com/nix-community/aarch64-build-box)).
+
+Great.
+I knew about aarch64 build box for long time but I took time just now to ask access: https://github.com/nix-community/aarch64-build-box/pull/122
