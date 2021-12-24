@@ -1,13 +1,13 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/minidlna: convert to structural settings
-Date: Thu, 23 Dec 2021 20:55:13 +0000
-Message-ID: <131261.rc774775357@nixpkgs.nixlore.dev>
+Date: Fri, 24 Dec 2021 04:24:55 +0000
+Message-ID: <131261.rc774866628@nixpkgs.nixlore.dev>
 In-Reply-To: <131261.rc676145200@nixpkgs.nixlore.dev>
 References: <131261@nixpkgs.nixlore.dev> <131261.rc676145200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131261#discussion_r774775357
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131261#discussion_r774866628
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    services.minidlna.inotify = mkOption {
 
-I've converted entire module to structural settings. However this one utilizes a non-standard `ini` file. Is it possible to generate with `formats.ini`, but without yielding the header part?
+You're looking for [`lib.formats.keyValue`](https://github.com/NixOS/nixpkgs/pull/150771). Let's get that merged and then you'll have exactly what you need.
+
+Also, can you please look into `mkRenamedOptionModule` for the options you have removed?
+
+This looks **great**, btw. Thanks!
