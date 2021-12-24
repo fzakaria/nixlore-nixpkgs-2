@@ -1,36 +1,26 @@
-From: "akaihola" <akaihola@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DisplayLink prevents suspend
-Date: Fri, 24 Dec 2021 10:35:36 +0000
-Message-ID: <151706.c1000779147@nixpkgs.nixlore.dev>
-In-Reply-To: <151706@nixpkgs.nixlore.dev>
-References: <151706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argocd: 2.2.0 -> 2.2.1
+Date: Fri, 24 Dec 2021 10:41:12 +0000
+Message-ID: <151934.rc774972164@nixpkgs.nixlore.dev>
+In-Reply-To: <151934.patch.668cc2b160e2@nixpkgs.nixlore.dev>
+References: <151934@nixpkgs.nixlore.dev> <151934.patch.668cc2b160e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151706#issuecomment-1000779147
-X-GitHub-Login: akaihola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151934#discussion_r774972164
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a [similar report](https://displaylink.org/forum/showthread.php?p=87137) on the DisplayLink forums, and it led me to believe my issue would be due to the same reason:
+> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+> @@ -2,15 +2,15 @@
+>  
+>  buildGoModule rec {
+>    pname = "argocd";
+> -  version = "2.2.0";
+> +  version = "2.2.1";
+>    commit = "6da92a8e8103ce4145bb0fe2b7e952be79c9ff0a";
 
->No DL adpater is coonected to the system and I do sudo pm-hibernate. The hibernate command does not end, no hibernate occurs and Ubuntu is running.
->The pm-suspend.log shows as last line:
->
->    `Running hook /etc/pm/sleep.d/displaylink.sh hibernate hibernate:`
->
->My `displaylink.sh` looks:
->```bash
-># ...
->#flush any bytes in pipe
->while read -n 1 -t 1 SUSPEND_RESULT < /usr/lib/displaylink/PmMessagesPort_out; do : ; done;
->
->#suspend DisplayLinkManager
->echo "S" > /usr/lib/displaylink/PmMessagesPort_in
->
->#wait until suspend of DisplayLinkManager finish
->read -n 1 -t 10 SUSPEND_RESULT < /usr/lib/displaylink/PmMessagesPort_out
-># ...
->```
->It seems to me that the displaylink.sh is waiting for an DL driver status change, but DL driver is not aktiv because I has it not connected.
->I expect there is a missing check for DL driver active!!!!
+```suggestion
+  commit = "122ecefc3abfe8b691a08d9f3cecf9a170cc8c37";
+```
