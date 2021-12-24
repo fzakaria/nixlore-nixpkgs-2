@@ -1,131 +1,252 @@
 From: "Frank Doepper" <woffs@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] frr: init at 7.5.1
-Date: Fri, 24 Dec 2021 02:24:30 +0000
-Message-ID: <151946.patch.89956e7d6e5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nixos/frr: init
+Date: Fri, 24 Dec 2021 02:24:31 +0000
+Message-ID: <151946.patch.0098575c865c@nixpkgs.nixlore.dev>
 In-Reply-To: <151946@nixpkgs.nixlore.dev>
 References: <151946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151946/commits/89956e7d6e5f15a4e005e61895c9c5ad1b0a4b31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151946/commits/0098575c865cff58e2d7d4c11d2e42223712a3c2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- FRRouting is a successor of no-longer maintained quagga.
-- new dependency: libyang
----
- pkgs/servers/frr/default.nix    | 90 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 +
- 2 files changed, 92 insertions(+)
- create mode 100644 pkgs/servers/frr/default.nix
+- old quagga service and test adapted to frr
 
-diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
+---
+ nixos/modules/module-list.nix             |   1 +
+ nixos/modules/services/networking/frr.nix | 211 ++++++++++++++++++++++
+ 2 files changed, 212 insertions(+)
+ create mode 100644 nixos/modules/services/networking/frr.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1ee4b4e88a9d..53c0cbc94573 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -744,6 +744,7 @@
+   ./services/networking/flannel.nix
+   ./services/networking/freenet.nix
+   ./services/networking/freeradius.nix
++  ./services/networking/frr.nix
+   ./services/networking/gateone.nix
+   ./services/networking/gdomap.nix
+   ./services/networking/ghostunnel.nix
+diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
 new file mode 100644
-index 000000000000..48c8af1b18e1
+index 000000000000..45a82b9450a4
 --- /dev/null
-+++ b/pkgs/servers/frr/default.nix
-@@ -0,0 +1,90 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, libcap
-+, json_c
-+, readline
-+, net-snmp
-+, perl
-+, texinfo
-+, pkg-config
-+, c-ares
-+, python3
-+, python3Packages
-+, libyang
-+, flex
-+, bison
-+, openssl
-+, czmq
-+, nixosTests
-+}:
++++ b/nixos/modules/services/networking/frr.nix
+@@ -0,0 +1,211 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "frr";
-+  version = "7.5.1";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "FRRouting";
-+    repo = pname;
-+    rev = "${pname}-${version}";
-+    sha256 = "0lzsvi3kl9zcd4k04vc3363z9v2yrp7wc8bziv6w9h5fznh2vkxp";
-+  };
++let
 +
-+  buildInputs = [ readline net-snmp c-ares json_c python3 libyang openssl czmq ]
-+    ++ lib.optionals stdenv.isLinux [ libcap ];
++  cfg = config.services.frr;
 +
-+  nativeBuildInputs = [ pkg-config perl texinfo autoreconfHook python3Packages.sphinx python3Packages.pytest flex bison ];
-+
-+  configureFlags = [
-+    "--sysconfdir=/etc/frr"
-+    "--localstatedir=/run/frr"
-+    "--sbindir=$(out)/libexec/frr"
-+    "--disable-exampledir"
-+    "--enable-user=frr"
-+    "--enable-group=frr"
-+    "--enable-configfile-mask=0640"
-+    "--enable-logfile-mask=0640"
-+    "--enable-vty-group=frrvty"
-+    "--enable-snmp"
-+    "--enable-multipath=64"
++  services = [
++    "static"
++    "bgp"
++    "ospf"
++    "ospf6"
++    "rip"
++    "ripng"
++    "isis"
++    "pim"
++    "ldp"
++    "nhrp"
++    "eigrp"
++    "babel"
++    "sharp"
++    "pbr"
++    "bfd"
++    "fabric"
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace tools/frr-reload --replace /usr/lib/frr/ $out/libexec/frr/
-+  '';
++  allServices = services ++ [ "zebra" ];
 +
-+  enableParallelBuilding = true;
++  isEnabled = service: cfg.${service}.enable;
 +
-+  passthru.tests = { inherit (nixosTests) frr; };
++  daemonName = service: if service == "zebra" then service else "${service}d";
 +
-+  meta = with lib; {
-+    description = "FRR BGP/OSPF/ISIS/RIP/RIPNG routing daemon suite";
-+    longDescription = ''
-+      FRRouting (FRR) is a free and open source Internet routing protocol suite
-+      for Linux and Unix platforms. It implements BGP, OSPF, RIP, IS-IS, PIM,
-+      LDP, BFD, Babel, PBR, OpenFabric and VRRP, with alpha support for EIGRP
-+      and NHRP.
++  configFile = service:
++    let
++      scfg = cfg.${service};
++    in
++      if scfg.configFile != null then scfg.configFile
++      else pkgs.writeText "${daemonName service}.conf"
++        ''
++          ! FRR ${daemonName service} configuration
++          !
++          hostname ${config.networking.hostName}
++          log syslog
++          service password-encryption
++          !
++          ${scfg.config}
++          !
++          end
++        '';
 +
-+      FRR’s seamless integration with native Linux/Unix IP networking stacks
-+      makes it a general purpose routing stack applicable to a wide variety of
-+      use cases including connecting hosts/VMs/containers to the network,
-+      advertising network services, LAN switching and routing, Internet access
-+      routers, and Internet peering.
++  serviceOptions = service:
++    {
++      enable = mkEnableOption "the FRR ${toUpper service} routing protocol";
 +
-+      FRR has its roots in the Quagga project. In fact, it was started by many
-+      long-time Quagga developers who combined their efforts to improve on
-+      Quagga’s well-established foundation in order to create the best routing
-+      protocol stack available. We invite you to participate in the FRRouting
-+      community and help shape the future of networking.
++      configFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        example = "/etc/frr/${daemonName service}.conf";
++        description = ''
++          Configuration file to use for FRR ${daemonName service}.
++          By default the NixOS generated files are used.
++        '';
++      };
 +
-+      Join the ranks of network architects using FRR for ISPs, SaaS
-+      infrastructure, web 2.0 businesses, hyperscale services, and Fortune 500
-+      private clouds.
-+    '';
-+    homepage = "https://frrouting.org/";
-+    license = with licenses; [ gpl2Plus lgpl21Plus ];
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ woffs ];
++      config = mkOption {
++        type = types.lines;
++        default = "";
++        example =
++          let
++            examples = {
++              rip = ''
++                router rip
++                  network 10.0.0.0/8
++              '';
++
++              ospf = ''
++                router ospf
++                  network 10.0.0.0/8 area 0
++              '';
++
++              bgp = ''
++                router bgp 65001
++                  neighbor 10.0.0.1 remote-as 65001
++              '';
++            };
++          in
++            examples.${service} or "";
++        description = ''
++          ${daemonName service} configuration statements.
++        '';
++      };
++
++      vtyListenAddress = mkOption {
++        type = types.str;
++        default = "localhost";
++        description = ''
++          Address to bind to for the VTY interface.
++        '';
++      };
++
++      vtyListenPort = mkOption {
++        type = types.nullOr types.int;
++        default = null;
++        description = ''
++          TCP Port to bind to for the VTY interface.
++        '';
++      };
++    };
++
++in
++
++{
++
++  ###### interface
++  imports = [
++    {
++      options.services.frr = {
++        zebra = (serviceOptions "zebra") // {
++          enable = mkOption {
++            type = types.bool;
++            default = any isEnabled services;
++            description = ''
++              Whether to enable the Zebra routing manager.
++
++              The Zebra routing manager is automatically enabled
++              if any routing protocols are configured.
++            '';
++          };
++        };
++      };
++    }
++    { options.services.frr = (genAttrs services serviceOptions); }
++  ];
++
++  ###### implementation
++
++  config = mkIf (any isEnabled allServices) {
++
++    environment.systemPackages = [
++      pkgs.frr # for the vtysh tool
++    ];
++
++    users.users.frr = {
++      description = "FRR daemon user";
++      isSystemUser = true;
++      group = "frr";
++    };
++
++    users.groups = {
++      frr = {};
++      # Members of the frrvty group can use vtysh to inspect the FRR daemons
++      frrvty = { members = [ "frr" ]; };
++    };
++
++    environment.etc = let
++      mkEtcLink = service: {
++        name = "frr/${service}.conf";
++        value.source = configFile service;
++      };
++    in
++      (builtins.listToAttrs
++      (map mkEtcLink (filter isEnabled allServices))) // {
++        "frr/vtysh.conf".text = "";
++      };
++
++    systemd.tmpfiles.rules = [
++      "d /run/frr 0750 frr frr -"
++    ];
++
++    systemd.services =
++      let
++        frrService = service:
++          let
++            scfg = cfg.${service};
++            daemon = daemonName service;
++          in
++            nameValuePair daemon ({
++              wantedBy = [ "multi-user.target" ];
++              after = [ "network-pre.target" "systemd-sysctl.service" ] ++ lib.optionals (service != "zebra") [ "zebra.service" ];
++              bindsTo = lib.optionals (service != "zebra") [ "zebra.service" ];
++              wants = [ "network.target" ];
++
++              description = if service == "zebra" then "FRR Zebra routing manager"
++                else "FRR ${toUpper service} routing daemon";
++
++              unitConfig.Documentation = if service == "zebra" then "man:zebra(8)"
++                else "man:${daemon}(8) man:zebra(8)";
++
++              restartTriggers = [
++                (configFile service)
++              ];
++              reloadIfChanged = true;
++
++              serviceConfig = {
++                PIDFile = "frr/${daemon}.pid";
++                ExecStart = "${pkgs.frr}/libexec/frr/${daemon} -f /etc/frr/${service}.conf"
++                  + optionalString (scfg.vtyListenAddress != "") " -A ${scfg.vtyListenAddress}"
++                  + optionalString (scfg.vtyListenPort != null) " -P ${toString scfg.vtyListenPort}";
++                ExecReload = "${pkgs.python3.interpreter} ${pkgs.frr}/libexec/frr/frr-reload.py --reload --daemon ${daemonName service} --bindir ${pkgs.frr}/bin --rundir /run/frr /etc/frr/${service}.conf";
++                Restart = "on-abnormal";
++              };
++            });
++       in
++         listToAttrs (map frrService (filter isEnabled allServices));
++
 +  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 35a94d808bd5..35577f6dc1a6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5346,6 +5346,8 @@ with pkgs;
- 
-   flvstreamer = callPackage ../tools/networking/flvstreamer { };
- 
-+  frr = callPackage ../servers/frr { };
 +
-   hmetis = pkgsi686Linux.callPackage ../applications/science/math/hmetis { };
- 
-   libbsd = callPackage ../development/libraries/libbsd { };
++  meta.maintainers = with lib.maintainers; [ woffs ];
++
++}
