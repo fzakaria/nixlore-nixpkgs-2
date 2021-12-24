@@ -1,41 +1,40 @@
-From: "Leixb" <Leixb@users.noreply.github.com>
+From: "LeixB" <abone9999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] headsetcontrol: init at 2.6
-Date: Fri, 24 Dec 2021 12:17:01 +0000
-Message-ID: <152003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add leixb
+Date: Fri, 24 Dec 2021 12:17:02 +0000
+Message-ID: <152003.patch.df6976b6cf12@nixpkgs.nixlore.dev>
+In-Reply-To: <152003@nixpkgs.nixlore.dev>
+References: <152003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152003/commits/df6976b6cf12b263b986addd5b1600950cffeb52
 X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tool to control certain aspects of USB-connected headsets on Linux.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152003
-base-commit: 6578beccdb9cb060920739140bc861f567609e9a
+ maintainers/maintainer-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fde181933965..1b80ce3146f0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6794,6 +6794,17 @@
+       fingerprint = "CC50 F82C 985D 2679 0703  AF15 19B0 82B3 DEFE 5451";
+     }];
+   };
++  leixb = {
++    email = "abone9999+nixpkgs@gmail.com";
++    matrix = "@leix_b:matrix.org";
++    github = "LeixB";
++    githubId = 17183803;
++    name = "Aleix Boné";
++    keys = [{
++      longkeyid = "rsa4096/0xFC035BB2BB28E15D";
++      fingerprint = "63D3 F436 EDE8 7E1F 1292  24AF FC03 5BB2 BB28 E15D";
++    }];
++  };
+   lejonet = {
+     email = "daniel@kuehn.se";
+     github = "lejonet";
