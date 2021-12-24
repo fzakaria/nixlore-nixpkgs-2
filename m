@@ -1,43 +1,35 @@
-From: "aadibajpai" <aadibajpai@users.noreply.github.com>
+From: "Aadi Bajpai" <hello@aadibajpai.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.aocd: init at 1.1.1
-Date: Fri, 24 Dec 2021 19:40:26 +0000
-Message-ID: <152032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add aadibajpai
+Date: Fri, 24 Dec 2021 19:40:27 +0000
+Message-ID: <152032.patch.0e1c67be7dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <152032@nixpkgs.nixlore.dev>
+References: <152032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152032/commits/0e1c67be7dbc4cbde9a21f21af6eac5bb2eb1a7d
 X-GitHub-Login: aadibajpai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/wimglenn/advent-of-code-data
-![image](https://user-images.githubusercontent.com/27063113/147370377-98382f81-22fe-46d9-beac-ebb41cf93562.png)
-
-pebble builds now which was required for this expression
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin @siraben
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152032
-base-commit: 8a885f2c13df99aad97e19c863d8460b02d7e5ea
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b6d058c59307..4b33d3d10ef3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -119,6 +119,12 @@
+     githubId = 241628;
+     name = "Adam Russell";
+   };
++  aadibajpai = {
++    email = "hello@aadibajpai.com";
++    github = "aadibajpai";
++    githubId = 27063113;
++    name = "Aadi Bajpai";
++  };
+   aanderse = {
+     email = "aaron@fosslib.net";
+     matrix = "@aanderse:nixos.dev";
