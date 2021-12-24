@@ -1,35 +1,37 @@
-From: "Aadi Bajpai" <hello@aadibajpai.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add aadibajpai
-Date: Fri, 24 Dec 2021 19:40:27 +0000
-Message-ID: <152032.patch.0e1c67be7dbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pebble: disable tests on darwin
+Date: Fri, 24 Dec 2021 19:40:28 +0000
+Message-ID: <152032.patch.6ba4cef7682f@nixpkgs.nixlore.dev>
 In-Reply-To: <152032@nixpkgs.nixlore.dev>
 References: <152032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152032/commits/0e1c67be7dbc4cbde9a21f21af6eac5bb2eb1a7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152032/commits/6ba4cef7682f113ec6020b5f5058260348ffca1f
 X-GitHub-Login: aadibajpai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/pebble/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b6d058c59307..4b33d3d10ef3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -119,6 +119,12 @@
-     githubId = 241628;
-     name = "Adam Russell";
+diff --git a/pkgs/development/python-modules/pebble/default.nix b/pkgs/development/python-modules/pebble/default.nix
+index 68aa1ba97075..daf4a0458670 100644
+--- a/pkgs/development/python-modules/pebble/default.nix
++++ b/pkgs/development/python-modules/pebble/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, isPy27, fetchPypi, pytestCheckHook }:
++{ lib, stdenv, buildPythonPackage, isPy27, fetchPypi, pytestCheckHook }:
+ 
+ buildPythonPackage rec {
+   pname = "pebble";
+@@ -11,6 +11,8 @@ buildPythonPackage rec {
+     sha256 = "0a595f7mrf89xlck9b2x83bqybc9zd9jxkl0sa5cf19vax18rg8h";
    };
-+  aadibajpai = {
-+    email = "hello@aadibajpai.com";
-+    github = "aadibajpai";
-+    githubId = 27063113;
-+    name = "Aadi Bajpai";
-+  };
-   aanderse = {
-     email = "aaron@fosslib.net";
-     matrix = "@aanderse:nixos.dev";
+ 
++  doCheck = !stdenv.isDarwin;
++
+   checkInputs = [
+     pytestCheckHook
+   ];
