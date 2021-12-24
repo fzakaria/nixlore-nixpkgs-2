@@ -1,31 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gt: init at 2021-09-30
-Date: Fri, 24 Dec 2021 12:57:49 +0000
-Message-ID: <151919.rc775007629@nixpkgs.nixlore.dev>
-In-Reply-To: <151919.patch.339a63abbec8@nixpkgs.nixlore.dev>
-References: <151919@nixpkgs.nixlore.dev> <151919.patch.339a63abbec8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
+Date: Fri, 24 Dec 2021 12:58:04 +0000
+Message-ID: <151909.rc775007679@nixpkgs.nixlore.dev>
+In-Reply-To: <151909.rc774888599@nixpkgs.nixlore.dev>
+References: <151909@nixpkgs.nixlore.dev> <151909.rc774888599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151919#discussion_r775007629
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#discussion_r775007679
+X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/gt/default.nix b/pkgs/os-specific/linux/gt/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -1,90 +1,280 @@
 > [...]
-> +};
-> +in stdenv.mkDerivation {
-> +  pname = "gt";
-> +  version = "2021-09-30";
-> +  src = repo + "/source";
-> +  preConfigure = ''
-> +    cmakeFlagsArray+=("-DBASH_COMPLETION_COMPLETIONSDIR=$out/share/bash-completions/completions")
-> +  '';
+> -      # For some reason `makeLibraryPath` on `cudatoolkit_11` maps to
+> -      # <cudatoolkit_11.lib>/lib which is different from <cudatoolkit_11>/lib.
+> -      patchelf --set-rpath "$rpath:${cudatoolkit_11}/lib:${lib.makeLibraryPath [ cudatoolkit_11.lib ]}" $file
+> +
+> +    inherit meta;
+> +  };
+> +
+> +in buildPythonPackage {
 
-```suggestion
-   cmakeFlags = [ "-DBASH_COMPLETION_COMPLETIONSDIR=${placeholder "out"}/share/bash-completions/completions" ];
-
-```
-Using the nixpkgs attributes is cleaner than shell code imo
+Done.
