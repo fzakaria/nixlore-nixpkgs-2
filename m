@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant: 2021.12.4 -> 2021.12.5
-Date: Fri, 24 Dec 2021 22:31:50 +0000
-Message-ID: <151936.c1000941603@nixpkgs.nixlore.dev>
-In-Reply-To: <151936@nixpkgs.nixlore.dev>
-References: <151936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
+Date: Fri, 24 Dec 2021 23:00:15 +0000
+Message-ID: <151909.rc775086959@nixpkgs.nixlore.dev>
+In-Reply-To: <151909.rc774887826@nixpkgs.nixlore.dev>
+References: <151909@nixpkgs.nixlore.dev> <151909.rc774887826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151936#issuecomment-1000941603
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#discussion_r775086959
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `yalexs` bump shouldn't have been part of #151329.
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -1,90 +1,280 @@
+> [...]
+> +      "--config=mkl_open_source_only"
+> +    ];
+> +
+> +    fetchAttrs = {
+> +      sha256 = if cudaSupport then
+> +        "0zzlwk25wsn6d0514hks7q1zcl6iybvpyrafsdgk7ykbays51l8c"
+> +      else
+> +        "1j94wxfx4cnql10cplykh7x0xpsp1jvg7275g5haryfxi7qkr2wg";
+
+Ah, gotcha. Thanks for explaining!
