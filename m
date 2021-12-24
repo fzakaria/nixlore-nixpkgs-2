@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powercap: 0.4.0 -> 0.5.0
-Date: Fri, 24 Dec 2021 10:51:20 +0000
-Message-ID: <151895.merged.1640343080@nixpkgs.nixlore.dev>
-In-Reply-To: <151895@nixpkgs.nixlore.dev>
-References: <151895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] coqPackages.mathcomp-word: init at 1.0
+Date: Fri, 24 Dec 2021 11:03:52 +0000
+Message-ID: <151997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151895
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151997
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 761b57221ea729d14b18064e1e24af2de3922e9b.
+Bot-based backport to `release-21.11`, triggered by a label in #151069.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/151997
+base-commit: 0cbeeeec5359aa55a1c3561ccf04997e91bc8419
