@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skawarePackages: Winter 2021-2022 release
-Date: Fri, 24 Dec 2021 17:39:15 +0000
-Message-ID: <152027.c1000906788@nixpkgs.nixlore.dev>
-In-Reply-To: <152027@nixpkgs.nixlore.dev>
-References: <152027@nixpkgs.nixlore.dev>
+Subject: Re: fish shell: can't cross-compile
+Date: Fri, 24 Dec 2021 17:45:09 +0000
+Message-ID: <151978.c1000907577@nixpkgs.nixlore.dev>
+In-Reply-To: <151978@nixpkgs.nixlore.dev>
+References: <151978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152027#issuecomment-1000906788
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151978#issuecomment-1000907577
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test skawarePackages
+Also cc @jtojnar -- I think you've done some CMake work in the past? Maybe you have any ideas?
