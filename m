@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gt: init at 2021-09-30
-Date: Fri, 24 Dec 2021 13:05:02 +0000
-Message-ID: <151919.r839908963@nixpkgs.nixlore.dev>
-In-Reply-To: <151919@nixpkgs.nixlore.dev>
-References: <151919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.simple-scan: 40.6 -> 40.7
+Date: Fri, 24 Dec 2021 13:05:45 +0000
+Message-ID: <151958.merged.1640351145@nixpkgs.nixlore.dev>
+In-Reply-To: <151958@nixpkgs.nixlore.dev>
+References: <151958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151919#pullrequestreview-839908963
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151958
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Formatting needs more space imo, the code looks so crammed with so few newlines.
+Merged into master as bf3c55095633ed6d504b10e3612e30a9a72fcb6e.
