@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.tuya-iot-py-sdk: 0.6.4 -> 0.6.6
-Date: Fri, 24 Dec 2021 15:46:59 +0000
-Message-ID: <152016.patch.072448b3c808@nixpkgs.nixlore.dev>
-In-Reply-To: <152016@nixpkgs.nixlore.dev>
-References: <152016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] geogebra: 5-0-662-0 -> 5-0-680-0
+Date: Fri, 24 Dec 2021 15:48:50 +0000
+Message-ID: <152013.r839958361@nixpkgs.nixlore.dev>
+In-Reply-To: <152013@nixpkgs.nixlore.dev>
+References: <152013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152016/commits/072448b3c808cf8995e515dec8ef6db31f8a08c2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152013#pullrequestreview-839958361
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tuya-iot-py-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/tuya-iot-py-sdk/default.nix b/pkgs/development/python-modules/tuya-iot-py-sdk/default.nix
-index bbe6bcfc3303..89db0e84f9e1 100644
---- a/pkgs/development/python-modules/tuya-iot-py-sdk/default.nix
-+++ b/pkgs/development/python-modules/tuya-iot-py-sdk/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tuya-iot-py-sdk";
--  version = "0.6.4";
-+  version = "0.6.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "tuya";
-     repo = "tuya-iot-python-sdk";
-     rev = "v${version}";
--    sha256 = "sha256-/rmCKRUfhpEwyUYZqIj73R8bGIx/VFqjQXg4aHIE4Q0=";
-+    sha256 = "sha256-KmSVa71CM/kNhzE4GznaxISGmIaV+UcTSn3v+fmxmrQ=";
-   };
- 
-   propagatedBuildInputs = [
+This is the configuration I tested originally.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
