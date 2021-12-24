@@ -1,27 +1,48 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
-Date: Fri, 24 Dec 2021 23:27:56 +0000
-Message-ID: <151909.rc775088685@nixpkgs.nixlore.dev>
-In-Reply-To: <151909.rc774891888@nixpkgs.nixlore.dev>
-References: <151909@nixpkgs.nixlore.dev> <151909.rc774891888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lib/modules: optimize byName
+Date: Fri, 24 Dec 2021 23:44:48 +0000
+Message-ID: <152046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#discussion_r775088685
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152046
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4019,7 +4019,16 @@ in {
-> [...]
->  
-> -  jaxlib = callPackage ../development/python-modules/jaxlib { };
-> +  jaxlib-bin = callPackage ../development/python-modules/jaxlib/bin.nix { };
-> +
-> +  jaxlib-build = callPackage ../development/python-modules/jaxlib {
-> +    cudaSupport = pkgs.config.cudaSupport or false;
-> +    cudatoolkit = pkgs.cudatoolkit_11_2;
-> +    cudnn = pkgs.cudnn_cudatoolkit_11_2;
+###### Motivation for this change
 
-oh good point! let's add a comment here that this should be kept in line with the TF CUDA versions for our future selves. even better if we can find a way to enforce them to be the same
+the foldl is equivalent to a zip with concat. list concatenation in nix
+is an O(n) operation, which makes this operation extremely inefficient
+when large numbers of modules are involved.
+
+this change reduces the number of list elements by 7 million on the
+system used to write this, total memory spent on lists by 58MB, and
+total memory allocated on the GC heap by almost 100MB (with a similar
+reduction in GC heap size). it's also slightly faster.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152046
+base-commit: 2262feb78d9bfb7ae528e1ff4873e31c518b69d0
