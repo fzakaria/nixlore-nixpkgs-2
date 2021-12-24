@@ -1,21 +1,20 @@
-From: "Steven0351" <Steven0351@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode rust-analyzer: fix for darwin
-Date: Fri, 24 Dec 2021 16:10:33 +0000
-Message-ID: <151719.c1000888537@nixpkgs.nixlore.dev>
-In-Reply-To: <151719@nixpkgs.nixlore.dev>
-References: <151719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] rnix-lsp: 0.2.1 -> 0.2.3
+Date: Fri, 24 Dec 2021 16:14:31 +0000
+Message-ID: <152019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151719#issuecomment-1000888537
-X-GitHub-Login: Steven0351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152019
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151719` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #152002.
 
-  1 package failed to build:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- vscode-extensions.matklad.rust-analyzer
-
-I made a [gist](https://gist.github.com/Steven0351/280dfa69c132be67a2c6294e2d18476e) with the full log output
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152019
+base-commit: d3a3d962c8ffb859672226e0aa77c8742ce1ef04
