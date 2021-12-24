@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
-Date: Fri, 24 Dec 2021 06:31:19 +0000
-Message-ID: <151909.rc774893961@nixpkgs.nixlore.dev>
-In-Reply-To: <151909.patch.2222081b7537@nixpkgs.nixlore.dev>
-References: <151909@nixpkgs.nixlore.dev> <151909.patch.2222081b7537@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mbtileserver:_0.7.0_=E2=86=92_0.8.0?=
+Date: Fri, 24 Dec 2021 06:32:59 +0000
+Message-ID: <151799.c1000680591@nixpkgs.nixlore.dev>
+In-Reply-To: <151799@nixpkgs.nixlore.dev>
+References: <151799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#discussion_r774893961
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151799#issuecomment-1000680591
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -1,90 +1,280 @@
-> [...]
->      done
->    '';
-> 
-> -  # pip dependencies and optionally cudatoolkit.
-> -  propagatedBuildInputs = [ absl-py flatbuffers scipy ] ++ lib.optional cudaSupport cudatoolkit_11;
-> +  nativeBuildInputs = lib.optional cudaSupport addOpenGLRunpath;
-> 
-> -  pythonImportsCheck = [ "jaxlib" ];
-
-Let's please keep `pythonImportsCheck`
+Tests are failing on aarch64, shall we disable test for them?
