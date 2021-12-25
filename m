@@ -1,41 +1,45 @@
-From: "chuahou" <chuahou@users.noreply.github.com>
+From: "Chua Hou" <human+github@chuahou.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fanficfare: 3.21.0 -> 4.8.0
-Date: Sat, 25 Dec 2021 07:54:16 +0000
-Message-ID: <152067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fanficfare: 3.21.0 -> 4.8.0
+Date: Sat, 25 Dec 2021 07:54:17 +0000
+Message-ID: <152067.patch.ace7e8a4faea@nixpkgs.nixlore.dev>
+In-Reply-To: <152067@nixpkgs.nixlore.dev>
+References: <152067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152067/commits/ace7e8a4faea0133a345014e8a005691ebb14b94
 X-GitHub-Login: chuahou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[v4.8.0](https://github.com/JimmXinu/FanFicFare/releases/tag/v4.8.0) is available, but the package has not been updated since v3.21.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152067
-base-commit: 253551b6a948b55ec84d647f47c17b65ca71b954
+ pkgs/tools/text/fanficfare/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/fanficfare/default.nix b/pkgs/tools/text/fanficfare/default.nix
+index 5fb70f63dc31..dec0a1949225 100644
+--- a/pkgs/tools/text/fanficfare/default.nix
++++ b/pkgs/tools/text/fanficfare/default.nix
+@@ -2,18 +2,20 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "FanFicFare";
+-  version = "3.21.0";
++  version = "4.8.0";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "16hklfbww6ibmjr32gg98nlnzl4dwanz6lm3fzg2x3vd7d54m92c";
++    sha256 = "0h20cw9z6k3z42fhl48pfxcqrk3i45zp4f4xm6pz7jqjzi17h9fk";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+     beautifulsoup4
+     chardet
++    cloudscraper
+     html5lib
+     html2text
++    requests-file
+   ];
+ 
+   doCheck = false; # no tests exist
