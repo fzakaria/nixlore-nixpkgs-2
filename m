@@ -1,62 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Jiuyang Liu" <liu@jiuyang.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] kdb: fix compilation
-Date: Sat, 25 Dec 2021 21:53:37 +0000
-Message-ID: <152145.patch.045b875b1fd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] gnupg23: fix on darwin (#151078)
+Date: Sat, 25 Dec 2021 21:53:38 +0000
+Message-ID: <152145.patch.3d457edf8e27@nixpkgs.nixlore.dev>
 In-Reply-To: <152145@nixpkgs.nixlore.dev>
 References: <152145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152145/commits/045b875b1fd76bb251b9e5b11e6b05f9aa0f43a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152145/commits/3d457edf8e27ec1598fb7d9dc23dddad90a53269
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kdb/default.nix | 29 +++++++++++++++++++---
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ pkgs/tools/security/gnupg/23.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/kdb/default.nix b/pkgs/development/libraries/kdb/default.nix
-index 03eabc6447b4..e3d340955405 100644
---- a/pkgs/development/libraries/kdb/default.nix
-+++ b/pkgs/development/libraries/kdb/default.nix
-@@ -1,7 +1,15 @@
--{
--  mkDerivation, lib, fetchurl,
--  extra-cmake-modules,
--  qtbase, qttranslations, kcoreaddons, python2, sqlite, postgresql, libmysqlclient
-+{ mkDerivation
-+, lib
-+, fetchurl
-+, fetchpatch
-+, extra-cmake-modules
-+, qtbase
-+, qttranslations
-+, kcoreaddons
-+, python2
-+, sqlite
-+, postgresql
-+, libmysqlclient
- }:
+diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
+index d423c3fe848e..f818dc7f11b0 100644
+--- a/pkgs/tools/security/gnupg/23.nix
++++ b/pkgs/tools/security/gnupg/23.nix
+@@ -26,8 +26,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config texinfo ];
+   buildInputs = [
+     libgcrypt libassuan libksba libiconv npth gettext
+-    readline libusb1 gnutls adns openldap zlib bzip2 sqlite tpm2-tss
+-  ];
++    readline libusb1 gnutls adns openldap zlib bzip2 sqlite
++  ] ++ optional (!stdenv.isDarwin) tpm2-tss ;
  
- mkDerivation rec {
-@@ -13,6 +21,19 @@ mkDerivation rec {
-     sha256 = "0s909x34a56n3xwhqz27irl2gbzidax0685w2kf34f0liny872cg";
-   };
- 
-+  patches = [
-+    # fix build with newer QT versions
-+    (fetchpatch {
-+      url = "https://github.com/KDE/kdb/commit/b36d74f13a1421437a725fb74502c993c359392a.patch";
-+      sha256 = "sha256-ENMZTUZ3yCKUhHPMUcDe1cMY2GLBz0G3ZvMRyj8Hfrw=";
-+    })
-+    # fix build with newer posgresql versions
-+    (fetchpatch {
-+      url = "https://github.com/KDE/kdb/commit/40cdaea4d7824cc1b0d26e6ad2dcb61fa2077911.patch";
-+      sha256 = "sha256-cZpX6L/NZX3vztnh0s2+v4J7kBcKgUdecY53LRp8CwM=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ extra-cmake-modules ];
- 
-   buildInputs = [ qttranslations kcoreaddons python2 sqlite postgresql libmysqlclient ];
+   patches = [
+     ./fix-libusb-include-path.patch
+@@ -52,8 +52,7 @@ stdenv.mkDerivation rec {
+     "--with-ksba-prefix=${libksba.dev}"
+     "--with-npth-prefix=${npth}"
+   ] ++ optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}"
+-  ++ optional (tpm2-tss != null) "--with-tss=intel";
+-
++  ++ optional ( (!stdenv.isDarwin) && (tpm2-tss != null) ) "--with-tss=intel";
+   postInstall = if enableMinimal
+   then ''
+     rm -r $out/{libexec,sbin,share}
