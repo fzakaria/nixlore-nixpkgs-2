@@ -1,90 +1,46 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python39Packages.tensorflowWithCuda fails to build: can't load dynamic library libcudart.so.11.0
-Date: Sat, 25 Dec 2021 06:00:42 +0000
-Message-ID: <152064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/stunnel: Make free-form
+Date: Sat, 25 Dec 2021 06:08:15 +0000
+Message-ID: <152065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152064
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152065
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Trying to build tensorFlowWithCuda fails.  tensorflow-bin works just fine.  I tried just using vanilla tensorflowWithCuda, and I've tried overriding tensorflow myself.  They both fail with the same error.
+###### Motivation for this change
+Allow the use of stunnel functionality beyond the very small (5%) subset explicitly supported by the NixOS configuration schema.
+Also, add some tests of core stunnel functionality.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. I'm using the following shell.nix with direnv:
-```
-{ pkgs ? import <nixpkgs> { config.allowUnfree = true; }}:
+This supersedes PR #96401, which proposed just adding a few more config directives rather than a general escape hatch.
 
-pkgs.mkShell {
-  nativeBuildInputs = with pkgs; [
-    python39
-    python39Packages.pandas
-    python39Packages.matplotlib
-    python39Packages.Keras
-    (python39Packages.tensorflow.override {
-      cudaSupport = true;
-      cudaCapabilities = [ "sm_86" "compute_86" ];
-      cudatoolkit = cudatoolkit_11_4;
-      cudnn = cudnn_cudatoolkit_11_4;
-    })
-  ];
-}
-```
-### Expected behavior
-I expect the build to succeed.
+###### Things done
 
-### Screenshots
-```
-[19,513 / 22,417] Compiling tensorflow/core/kernels/cwise_op_bitwise_or.cc; 20s local ... (16 actions, 15 running)
-[20,240 / 22,417] Compiling tensorflow/core/kernels/mkl/mkl_cwise_ops_common.cc; 64s local ... (16 actions, 15 running)
-[22,233 / 22,417] Compiling tensorflow/core/kernels/unique_op_gpu_2.cu.cc; 38s local ... (16 actions, 15 running)
-ERROR: /build/source/tensorflow/python/keras/api/BUILD:133:19: Executing genrule //tensorflow/python/keras/api:keras_python_api_gen_compat_v1 failed (Segmentation fault): bash failed: error executing command /nix/store/w784457wsj04v7fa7n7l62p5gpfh2dv6-bash/bin/bash -c ... (remaining 1 argument(s) skipped)
-2021-12-24 03:35:49.567682: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libcudart.so.11.0'; dlerror: libcudart.so.11.0: cannot open shared object file: No such file or directory
-2021-12-24 03:35:49.567705: I tensorflow/stream_executor/cuda/cudart_stub.cc:29] Ignore above cudart dlerror if you do not have a GPU set up on your machine.
-ERROR: /build/source/tensorflow/python/tools/BUILD:98:10 Executing genrule //tensorflow/python/keras/api:keras_python_api_gen_compat_v1 failed (Segmentation fault): bash failed: error executing command /nix/store/w784457wsj04v7fa7n7l62p5gpfh2dv6-bash/bin/bash -c ... (remaining 1 argument(s) skipped)
-INFO: Elapsed time: 2749.253s, Critical Path: 167.37s
-INFO: 22472 processes: 7712 internal, 14760 local.
-FAILED: Build did NOT complete successfully
-FAILED: Build did NOT complete successfully
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+    - I did this, but I noticed that `nix-build . -A stunnel.tests` _doesn't_ run the tests as the linked documentation suggests it should.  `nix-build . -A stunnel.tests.stunnel` does run the tests.
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-error: builder for '/nix/store/yyf7k1qf9l6mm7q14cvbda5h6l2dwav3-tensorflow-gpu-2.7.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > [22,233 / 22,417] Compiling tensorflow/core/kernels/unique_op_gpu_2.cu.cc; 38s local ... (16 actions, 15 running)
-       > ERROR: /build/source/tensorflow/python/keras/api/BUILD:133:19: Executing genrule //tensorflow/python/keras/api:keras_python_api_gen_compat_v1 failed (Segmentation fault): bash failed: error executing command /nix/store/w784457wsj04v7fa7n7l62p5gpfh2dv6-bash/bin/bash -c ... (remaining 1 argument(s) skipped)
-       > 2021-12-24 03:35:49.567682: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libcudart.so.11.0'; dlerror: libcudart.so.11.0: cannot open shared object file: No such file or directory
-       > 2021-12-24 03:35:49.567705: I tensorflow/stream_executor/cuda/cudart_stub.cc:29] Ignore above cudart dlerror if you do not have a GPU set up on your machine.
-       > ERROR: /build/source/tensorflow/python/tools/BUILD:98:10 Executing genrule //tensorflow/python/keras/api:keras_python_api_gen_compat_v1 failed (Segmentation fault): bash failed: error executing command /nix/store/w784457wsj04v7fa7n7l62p5gpfh2dv6-bash/bin/bash -c ... (remaining 1 argument(s) skipped)
-       > INFO: Elapsed time: 2749.253s, Critical Path: 167.37s
-       > INFO: 22472 processes: 7712 internal, 14760 local.
-       > FAILED: Build did NOT complete successfully
-       > FAILED: Build did NOT complete successfully
-       > 
-       For full logs, run 'nix log /nix/store/yyf7k1qf9l6mm7q14cvbda5h6l2dwav3-tensorflow-gpu-2.7.0.drv'.
-error: 1 dependencies of derivation '/nix/store/gyzm08gbvmh316fm7gwm4qcq4cqcm094-python3.9-tensorflow-gpu-2.7.0.drv' failed to build
-```
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@jyp @abbradar
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.84, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(douglas): `"home-manager"`
- - channels(root): `"nixos-22.05pre338911.03ec468b140"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+FYI: stunnel maintainer @thoughtpolice, stunnel NixOS module author @lschuermann.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/152064
+GitHub: https://github.com/NixOS/nixpkgs/pull/152065
+base-commit: 7e0169e26db412ac4efd93d72225d23ad32a5601
