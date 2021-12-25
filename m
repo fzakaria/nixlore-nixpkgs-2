@@ -1,15 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/mtp: init
-Date: Thu, 23 Dec 2021 19:08:42 +0000
-Message-ID: <146084.c1000481448@nixpkgs.nixlore.dev>
-In-Reply-To: <146084@nixpkgs.nixlore.dev>
-References: <146084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: disable systemd-gpt-auto-generator by default
+Date: Sat, 25 Dec 2021 10:06:19 +0000
+Message-ID: <146497.c1001000223@nixpkgs.nixlore.dev>
+In-Reply-To: <146497@nixpkgs.nixlore.dev>
+References: <146497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146084#issuecomment-1000481448
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146497#issuecomment-1001000223
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxalica KDE does not use GVFS, it uses `kiod5` which would be another unit to add to this test. Can you check if MTP via GVFS works in Gnome on the latest unstable?
+Just self merge it again, idc really
