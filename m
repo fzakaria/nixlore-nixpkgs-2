@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix-workspace: fix build dependency on glib-networking
-Date: Sat, 25 Dec 2021 13:07:29 +0000
-Message-ID: <151599.merged.1640437649@nixpkgs.nixlore.dev>
-In-Reply-To: <151599@nixpkgs.nixlore.dev>
-References: <151599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thanos: 0.23.1 -> 0.24.0
+Date: Sat, 25 Dec 2021 13:10:21 +0000
+Message-ID: <151969.merged.1640437821@nixpkgs.nixlore.dev>
+In-Reply-To: <151969@nixpkgs.nixlore.dev>
+References: <151969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151599
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151969
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0505d0eaf697b687bbb526d16a818f11c57be9f4.
+Merged into master as 5b7ae54bd2f683b59b775a19ef189b4f645ffb9b.
