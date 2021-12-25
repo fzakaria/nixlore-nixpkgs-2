@@ -1,43 +1,56 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "Julien Dehos" <dehos@univ-littoral.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wt: 4.5.0 -> 4.6.1
-Date: Sat, 25 Dec 2021 18:48:06 +0000
-Message-ID: <152128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wt: 4.5.0 -> 4.6.1
+Date: Sat, 25 Dec 2021 18:48:07 +0000
+Message-ID: <152128.patch.7a83f795e8d7@nixpkgs.nixlore.dev>
+In-Reply-To: <152128@nixpkgs.nixlore.dev>
+References: <152128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152128/commits/7a83f795e8d7359d8b8e46a2b2856d28c0b76000
 X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- 4.5.0 -> 4.6.1
-- 3.5.0 -> 3.7.1
-- fix  #151469 (wt3)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152128
-base-commit: ee16e9c9274cdf43d07f5e01c1aef54954f2681e
+ pkgs/development/libraries/wt/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/wt/default.nix b/pkgs/development/libraries/wt/default.nix
+index cb3ceeae2f1c..934369ac8e85 100644
+--- a/pkgs/development/libraries/wt/default.nix
++++ b/pkgs/development/libraries/wt/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, cmake, boost, pkg-config, doxygen, qt48Full, libharu
+ , pango, fcgi, firebird, libmysqlclient, postgresql, graphicsmagick, glew, openssl
+-, pcre, harfbuzz
++, pcre, harfbuzz, icu
+ }:
+ 
+ let
+@@ -21,7 +21,7 @@ let
+       buildInputs = [
+         boost doxygen qt48Full libharu
+         pango fcgi firebird libmysqlclient postgresql graphicsmagick glew
+-        openssl pcre harfbuzz
++        openssl pcre harfbuzz icu
+       ];
+ 
+       cmakeFlags = [
+@@ -45,12 +45,12 @@ let
+     };
+ in {
+   wt3 = generic {
+-    version = "3.5.0";
+-    sha256 = "1xcwzldbval5zrf7f3n2gkpscagg51cw2jp6p3q1yh6bi59haida";
++    version = "3.7.1";
++    sha256 = "19gf5lbrc5shpvcdyzjh20k8zdj4cybxqvkhwqfl9rvhw89qr11k";
+   };
+ 
+   wt4 = generic {
+-    version = "4.5.0";
+-    sha256 = "16svzdma2mc2ggnpy5z7m1ggzhd5nrccmmj8xnc7bd1dd3486xwv";
++    version = "4.6.1";
++    sha256 = "04pv4kb8d576bfnd9kjc3cfjls9cm3cgpaiabwb3iyq9z0w585gh";
+   };
+ }
