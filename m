@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfpm: 2.10.0 -> 2.11.2
-Date: Sat, 25 Dec 2021 15:30:11 +0000
-Message-ID: <152102.patch.640945195409@nixpkgs.nixlore.dev>
-In-Reply-To: <152102@nixpkgs.nixlore.dev>
-References: <152102@nixpkgs.nixlore.dev>
+Subject: sw_vers on the host and sw_vers from `darwin.DarwinTools` return different results when run on `macos-11`
+Date: Sat, 25 Dec 2021 15:37:08 +0000
+Message-ID: <152103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152102/commits/640945195409cd8805ef8ace8115ceb7f1092c9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152103
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nfpm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/tools/package-management/nfpm/default.nix b/pkgs/tools/package-management/nfpm/default.nix
-index 777aadfa96de..85d8c259d677 100644
---- a/pkgs/tools/package-management/nfpm/default.nix
-+++ b/pkgs/tools/package-management/nfpm/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "nfpm";
--  version = "2.10.0";
-+  version = "2.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZLlTcybBoLfiSWb0DKn+U+S/LbekZvTRyDV6b1q9FDU=";
-+    sha256 = "sha256-ycb5331o/ILz+eUGGipBrjI7/pYnmHUSDRc4UNpJO5s=";
-   };
- 
--  vendorSha256 = "sha256-uGpMOKqNgGOtgLU9ztg3GmR4FYBaldgZf6BZWxn08W8=";
-+  vendorSha256 = "sha256-RaAb8QDFp/7TolsNZqcXurozr3vvK0SRyyy2h8MPhnk=";
- 
-   doCheck = false;
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run `/usr/bin/sw_vers`
+2. Run `nix shell -f '<nixpkgs>' darwin.DarwinTools -c sw_vers
+
+### Expected behavior
+
+I expect the output of these two commands to be the same if running on the same host
+
+### Screenshots
+
+https://github.com/cpcloud/numbsql/runs/4632305086?check_suite_focus=true#step:5:11
+
+is a CI run where both results are printed out
+
+![image](https://user-images.githubusercontent.com/417981/147388341-7299f47b-4037-4dc0-91b9-ce894cf01d80.png)
+
+### Notify maintainers
+@matthewbauer
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.6.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.5.1`
+ - nixpkgs: `/nix/store/80lb3j2qn31cxnyazikmvlb39vkp7k21-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/152103
