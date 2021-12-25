@@ -1,19 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
-Date: Sat, 25 Dec 2021 12:56:44 +0000
-Message-ID: <151909.c1001014284@nixpkgs.nixlore.dev>
-In-Reply-To: <151909@nixpkgs.nixlore.dev>
-References: <151909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-workspace: fix build dependency on glib-networking
+Date: Sat, 25 Dec 2021 13:07:29 +0000
+Message-ID: <151599.merged.1640437649@nixpkgs.nixlore.dev>
+In-Reply-To: <151599@nixpkgs.nixlore.dev>
+References: <151599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#issuecomment-1001014284
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151599
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> c_toolchain_suite '@local_config_cc//:toolchain' does not contain a toolchain for cpu 'darwin_arm64'
-
-I think that's because of a bug in our `uname`, it's fixed by https://github.com/NixOS/nixpkgs/pull/151484, which has been merged, so maybe you just need to rebase this PR.
-
-There might another bug after that, I'm not sure we have any derivations building with bazel on `aarch64-darwin`.
+Merged into master as 0505d0eaf697b687bbb526d16a818f11c57be9f4.
