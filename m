@@ -1,39 +1,41 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {redshift,gammastep}: do not double wrap & redshift-wlr: remove
-Date: Sat, 25 Dec 2021 20:56:37 +0000
-Message-ID: <152137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] {redshift,gammastep}: do not double wrap
+Date: Sat, 25 Dec 2021 20:56:38 +0000
+Message-ID: <152137.patch.c77ee40389c6@nixpkgs.nixlore.dev>
+In-Reply-To: <152137@nixpkgs.nixlore.dev>
+References: <152137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152137/commits/c77ee40389c6f1f9e06a2e7228b0ffc5057e8427
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the app id will be wrong if double wrapped
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152137
-base-commit: fd421a9fd535a59cd5a4a832b4760c178dfebfc4
+ pkgs/applications/misc/redshift/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
+index 5798473db5e0..6bf3b32aa87e 100644
+--- a/pkgs/applications/misc/redshift/default.nix
++++ b/pkgs/applications/misc/redshift/default.nix
+@@ -64,7 +64,16 @@ let
+ 
+       preConfigure = "./bootstrap";
+ 
+-      postFixup = "wrapPythonPrograms";
++      dontWrapGApps = true;
++
++      preFixup = ''
++        makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++      '';
++
++      postFixup = ''
++        wrapPythonPrograms
++        wrapGApp $out/bin/${pname}
++      '';
+ 
+       # the geoclue agent may inspect these paths and expect them to be
+       # valid without having the correct $PATH set
