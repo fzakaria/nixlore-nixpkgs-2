@@ -1,39 +1,56 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "Romanos Skiadas" <rom.skiad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/earlyoom: expose prefer/avoid flags
-Date: Sat, 25 Dec 2021 13:13:35 +0000
-Message-ID: <152088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] modules/earlyoom: nixpkgs-fmt it
+Date: Sat, 25 Dec 2021 13:13:36 +0000
+Message-ID: <152088.patch.620e76e4ffe3@nixpkgs.nixlore.dev>
+In-Reply-To: <152088@nixpkgs.nixlore.dev>
+References: <152088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152088/commits/620e76e4ffe3315cc402a872e49d4b4bd85fbb8e
 X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152088
-base-commit: 5b7ae54bd2f683b59b775a19ef189b4f645ffb9b
+ nixos/modules/services/system/earlyoom.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
+index 452efc736439..254808be89de 100644
+--- a/nixos/modules/services/system/earlyoom.nix
++++ b/nixos/modules/services/system/earlyoom.nix
+@@ -39,7 +39,7 @@ in
+         '';
+       };
+ 
+-      useKernelOOMKiller= mkOption {
++      useKernelOOMKiller = mkOption {
+         type = types.bool;
+         default = false;
+         description = ''
+@@ -89,12 +89,18 @@ in
+ 
+   config = mkIf ecfg.enable {
+     assertions = [
+-      { assertion = ecfg.freeMemThreshold > 0 && ecfg.freeMemThreshold <= 100;
+-        message = "Needs to be a positive percentage"; }
+-      { assertion = ecfg.freeSwapThreshold > 0 && ecfg.freeSwapThreshold <= 100;
+-        message = "Needs to be a positive percentage"; }
+-      { assertion = !ecfg.useKernelOOMKiller || !ecfg.ignoreOOMScoreAdjust;
+-        message = "Both options in conjunction do not make sense"; }
++      {
++        assertion = ecfg.freeMemThreshold > 0 && ecfg.freeMemThreshold <= 100;
++        message = "Needs to be a positive percentage";
++      }
++      {
++        assertion = ecfg.freeSwapThreshold > 0 && ecfg.freeSwapThreshold <= 100;
++        message = "Needs to be a positive percentage";
++      }
++      {
++        assertion = !ecfg.useKernelOOMKiller || !ecfg.ignoreOOMScoreAdjust;
++        message = "Both options in conjunction do not make sense";
++      }
+     ];
+ 
+     warnings = optional (ecfg.notificationsCommand != null)
