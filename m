@@ -1,17 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] rewrite autoPatchelfHook in python
-Date: Sat, 25 Dec 2021 00:40:34 +0000
-Message-ID: <149731.r839996456@nixpkgs.nixlore.dev>
-In-Reply-To: <149731@nixpkgs.nixlore.dev>
-References: <149731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pentobi: 18.5 -> 19.0
+Date: Sat, 25 Dec 2021 04:14:36 +0000
+Message-ID: <149668.c1000970289@nixpkgs.nixlore.dev>
+In-Reply-To: <149668@nixpkgs.nixlore.dev>
+References: <149668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#pullrequestreview-839996456
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149668#issuecomment-1000970289
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly nitpicks from me, however I'm adding @svanderburg to the reviewers since he's built something similar for patching the Android SDK back then, which is why `autoPatchelfHook` can be used in a standalone way in order to support that use case. Since I'm not familiar with Android SDK packaging in nixpkgs, he's a better canidate for making sure that it still works after we merge this very pull request.
+![屏幕截图 2021-12-25 12 13 39](https://user-images.githubusercontent.com/20080233/147377223-68cc72e1-062e-41b0-a873-f836a73c45f5.png)
 
-See also his [blog post](http://sandervanderburg.blogspot.com/2018/10/auto-patching-prebuilt-binary-software.html), particularly the `Follow up` section.
+Launches and seems to work.
