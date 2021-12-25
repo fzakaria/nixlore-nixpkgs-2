@@ -1,15 +1,20 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] db: use pname and version instead of name
-Date: Sat, 25 Dec 2021 08:05:52 +0000
-Message-ID: <152063.c1000989223@nixpkgs.nixlore.dev>
-In-Reply-To: <152063@nixpkgs.nixlore.dev>
-References: <152063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] emacs: Add withPgtk argument
+Date: Sat, 25 Dec 2021 08:06:35 +0000
+Message-ID: <152068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152063#issuecomment-1000989223
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152068
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please target the staging branch due to the number of rebuilds.
+Bot-based backport to `release-21.11`, triggered by a label in #152033.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152068
+base-commit: 4c78062c4190e6cb595c54a0d3da6a108555af03
