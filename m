@@ -1,39 +1,31 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libbpf: fix passthru.tests
-Date: Sat, 25 Dec 2021 23:32:57 +0000
-Message-ID: <152156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libbpf: fix passthru.tests
+Date: Sat, 25 Dec 2021 23:32:58 +0000
+Message-ID: <152156.patch.e6b5dd88a715@nixpkgs.nixlore.dev>
+In-Reply-To: <152156@nixpkgs.nixlore.dev>
+References: <152156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152156/commits/e6b5dd88a715e0afd1d9f8cd0f3f6c8683b87de5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+b5158636c84e692ae4d2d1b5db2ffd332db77430
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152156
-base-commit: 9ec14cd78d0618d6e3b1e68e257da262e05a3023
+ pkgs/os-specific/linux/libbpf/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
+index 488498d9b570..daee83e61dbc 100644
+--- a/pkgs/os-specific/linux/libbpf/default.nix
++++ b/pkgs/os-specific/linux/libbpf/default.nix
+@@ -5,6 +5,7 @@
+ , stdenv
+ , zlib
+ , lib
++, nixosTests
+ }:
+ 
+ with builtins;
