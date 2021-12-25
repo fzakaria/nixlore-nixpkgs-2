@@ -1,17 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `gitlab-runner`s are broken using podman's docker socket
-Date: Sat, 25 Dec 2021 14:26:38 +0000
-Message-ID: <151108.c1001024457@nixpkgs.nixlore.dev>
-In-Reply-To: <151108@nixpkgs.nixlore.dev>
-References: <151108@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_scheherazade-new:_3.200_=E2=86=92_3.300?=
+Date: Sat, 25 Dec 2021 17:21:12 +0000
+Message-ID: <151186.merged.1640452872@nixpkgs.nixlore.dev>
+In-Reply-To: <151186@nixpkgs.nixlore.dev>
+References: <151186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151108#issuecomment-1001024457
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151186
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another possibility to solve this would be to change the `podman` module to make the socket accessible to the `docker` group if `dockerSocket.enable = true;`.
-
-This would make podman even more a drop in replacement for docker.
+Merged into master as 824f6f424c04628e1bce33c423e4a8a9f3e39566.
