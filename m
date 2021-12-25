@@ -1,12 +1,12 @@
 From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] xxh: init at 0.8.8
-Date: Sat, 25 Dec 2021 12:08:11 +0000
-Message-ID: <147189.rc775135253@nixpkgs.nixlore.dev>
+Date: Sat, 25 Dec 2021 12:14:47 +0000
+Message-ID: <147189.rc775135737@nixpkgs.nixlore.dev>
 In-Reply-To: <147189.rc756463695@nixpkgs.nixlore.dev>
 References: <147189@nixpkgs.nixlore.dev> <147189.rc756463695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147189#discussion_r775135253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147189#discussion_r775135737
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +  propagatedBuildInputs = [ pexpect pyyaml openssh ];
 
-Build fails with no module called xxh or xxh.xxh
+Similar issue arise with xde.
+At the end of the day the project itself is already running CI tests and it's python, so I'm not too worried
