@@ -1,54 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trivy: 0.21.2 -> 0.22.0
-Date: Sat, 25 Dec 2021 22:24:52 +0000
-Message-ID: <152150.patch.69dbc934e962@nixpkgs.nixlore.dev>
-In-Reply-To: <152150@nixpkgs.nixlore.dev>
-References: <152150@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] kicad: KICAD_SPICE build option defaults to ON
+Date: Sat, 25 Dec 2021 22:24:53 +0000
+Message-ID: <152149.patch.e54357a7d28b@nixpkgs.nixlore.dev>
+In-Reply-To: <152149@nixpkgs.nixlore.dev>
+References: <152149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152150/commits/69dbc934e962f1741e56446ed14742357ac6e201
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152149/commits/e54357a7d28ba3a69b0e13d5164815281bce0cc9
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and has apparently done so since it was added...
 ---
- pkgs/tools/admin/trivy/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/applications/science/electronics/kicad/base.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-index a7f57c088dab..957ad7f51efc 100644
---- a/pkgs/tools/admin/trivy/default.nix
-+++ b/pkgs/tools/admin/trivy/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "trivy";
--  version = "0.21.2";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-k8bjwKoAXt9XFQX7rHhdrcu3FoaU31Ra78PQHNVCfq0=";
-+    sha256 = "sha256-DH4vr6WiGwzT9zTMs/UqVoCHhpOSoT5t8P9plTPt8ZQ=";
-   };
- 
--  vendorSha256 = "sha256-rJvmY0557QOb8D1/LhN8w64ds3HwqolLmGdntS5CJPQ=";
-+  vendorSha256 = "sha256-1m3izHfxMUvUiz21NRjqdNS95sXf8Rwlu5TuQ411190=";
- 
-   excludedPackages = "misc";
- 
-@@ -24,7 +24,11 @@ buildGoModule rec {
-     "-X main.version=v${version}"
-   ];
- 
-+  # Tests requires network access
-+  doCheck = false;
-+
-   doInstallCheck = true;
-+
-   installCheckPhase = ''
-     runHook preInstallCheck
-     $out/bin/trivy --help
+diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
+index 78420bf1fae7..fdda40341eb1 100644
+--- a/pkgs/applications/science/electronics/kicad/base.nix
++++ b/pkgs/applications/science/electronics/kicad/base.nix
+@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
+   ++ optionals (!withScripting) [
+     "-DKICAD_SCRIPTING_WXPYTHON=OFF"
+   ]
+-  ++ optional (withNgspice) "-DKICAD_SPICE=ON"
++  ++ optional (!withNgspice) "-DKICAD_SPICE=OFF"
+   ++ optional (!withOCC) "-DKICAD_USE_OCC=OFF"
+   ++ optionals (withOCC) [
+     "-DKICAD_USE_OCC=ON"
