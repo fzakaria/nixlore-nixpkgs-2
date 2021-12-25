@@ -1,34 +1,20 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] linux_latest-libre: 18484 -> 18517
-Date: Sat, 25 Dec 2021 10:10:39 +0000
-Message-ID: <152075.patch.4c6ede108dc0@nixpkgs.nixlore.dev>
-In-Reply-To: <152075@nixpkgs.nixlore.dev>
-References: <152075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport release-21.11] Kernels 2021-12-22
+Date: Sat, 25 Dec 2021 10:10:41 +0000
+Message-ID: <152076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152075/commits/4c6ede108dc04f293739033ef6116440f771bb89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152076
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 387250dce577597ea0517bb5d838a439df5bcc3a)
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #151792.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 645364292638..443120ca6aba 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "18484";
--    sha256 = "0wyxpfzkpjwxsp4pqfjrpdr9vqgszsa31g1a5f9r7d1rkkw94f3s";
-+    rev = "18517";
-+    sha256 = "1i4gppn3lyi3aqzscrdhm2dsvfa84xqhymcc468sakn9in3g85gg";
-   }
- , ...
- }:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152076
+base-commit: 692c905f58b0f6de657abd2a79085994a89fc41a
