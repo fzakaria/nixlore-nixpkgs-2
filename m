@@ -1,24 +1,19 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice-gtk: 0.37 -> 0.39
-Date: Sat, 25 Dec 2021 12:15:46 +0000
-Message-ID: <152044.c1001010434@nixpkgs.nixlore.dev>
-In-Reply-To: <152044@nixpkgs.nixlore.dev>
-References: <152044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
+Date: Sat, 25 Dec 2021 12:56:44 +0000
+Message-ID: <151909.c1001014284@nixpkgs.nixlore.dev>
+In-Reply-To: <151909@nixpkgs.nixlore.dev>
+References: <151909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152044#issuecomment-1001010434
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#issuecomment-1001014284
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> c_toolchain_suite '@local_config_cc//:toolchain' does not contain a toolchain for cpu 'darwin_arm64'
 
-  6 packages built:
+I think that's because of a bug in our `uname`, it's fixed by https://github.com/NixOS/nixpkgs/pull/151484, which has been merged, so maybe you just need to rebase this PR.
 
-- gnome.gnome-boxes
-- remmina
-- spice-gtk
-- virt-manager
-- virt-manager-qt
-- virt-viewer
+There might another bug after that, I'm not sure we have any derivations building with bazel on `aarch64-darwin`.
