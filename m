@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.jc: 1.17.4 -> 1.17.5
-Date: Sat, 25 Dec 2021 11:03:20 +0000
-Message-ID: <152052.merged.1640430200@nixpkgs.nixlore.dev>
-In-Reply-To: <152052@nixpkgs.nixlore.dev>
-References: <152052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status: 2.13 -> 2.14
+Date: Sat, 25 Dec 2021 11:06:52 +0000
+Message-ID: <151626.merged.1640430412@nixpkgs.nixlore.dev>
+In-Reply-To: <151626@nixpkgs.nixlore.dev>
+References: <151626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152052
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151626
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5cf1fa0cc781d7a4f87847ad77a9ea8b142cec0.
+Merged into master as caec9da44d25de7ef460f41b4aaba8a727456b3e.
