@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bimmer-connected: 0.8.2 -> 0.8.5
-Date: Fri, 24 Dec 2021 22:15:59 +0000
-Message-ID: <148676.merged.1640384159@nixpkgs.nixlore.dev>
-In-Reply-To: <148676@nixpkgs.nixlore.dev>
-References: <148676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclap: 1.2.4 -> 1.2.5
+Date: Sat, 25 Dec 2021 05:32:46 +0000
+Message-ID: <149046.c1000977591@nixpkgs.nixlore.dev>
+In-Reply-To: <149046@nixpkgs.nixlore.dev>
+References: <149046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148676
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149046#issuecomment-1000977591
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 179757686e3a16d0d9d634bc4425fcf311c200e3.
+
+>  - Fixes compilation issue with GCC 11 and later
+>  - Improvements to the test framework
+
+Build result looks good to me
