@@ -1,13 +1,13 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zig: 0.8.1 -> 0.9.0
-Date: Sat, 25 Dec 2021 20:35:54 +0000
-Message-ID: <151518.rc775168341@nixpkgs.nixlore.dev>
+Date: Sat, 25 Dec 2021 20:37:34 +0000
+Message-ID: <151518.rc775168413@nixpkgs.nixlore.dev>
 In-Reply-To: <151518.rc775168294@nixpkgs.nixlore.dev>
 References: <151518@nixpkgs.nixlore.dev> <151518.rc775168294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151518#discussion_r775168341
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151518#discussion_r775168413
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    zig = zig_0_8_1;
 > +  };
 
-Isn't river 0.1.2 still in staging? And this PR is in `master`.
+I decided not to target staging, and wait for the wlroots update to hit master.
