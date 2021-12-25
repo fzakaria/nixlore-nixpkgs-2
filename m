@@ -1,23 +1,23 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature Request: boot.loader.systemd-boot.mirroredBoots
-Date: Sat, 25 Dec 2021 23:26:58 +0000
-Message-ID: <152155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fast-ssh: init at 0.3.1
+Date: Sat, 25 Dec 2021 23:28:06 +0000
+Message-ID: <152154.rc775178498@nixpkgs.nixlore.dev>
+In-Reply-To: <152154@nixpkgs.nixlore.dev>
+References: <152154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152155
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152154#discussion_r775178498
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am installing NixOS on ZFS mirror pool (with two disks), with an EFI partition on each disk.
-```
-Number  Start   End     Size    File system     Name     Flags
- 3      1049kB  537MB   536MB   fat32           ESP      boot, esp
- 1      537MB   45.1GB  44.6GB                  primary
- 2      45.1GB  53.7GB  8589MB  linux-swap(v1)  primary  swap
-```
-With GRUB, I could use the `boot.loader.grub.mirroredBoots` option, but I would prefer to use `systemd-boot`, so I am manually syncing the EFI partition on disk 1 to disk 2 after making changes.  It would be nice to have an equivalent to this option for `systemd-boot`.
+> diff --git a/pkgs/tools/security/step-cli/default.nix b/pkgs/tools/security/step-cli/default.nix
+> @@ -5,15 +5,17 @@
+>  
+>  buildGoModule rec {
+>    pname = "step-cli";
+> -  version = "0.17.7";
+> +  version = "0.18.0";
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/152155
+Included by accident?
