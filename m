@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgit2-glib: 0.99.0.1 -> 1.0.0.1
-Date: Sat, 25 Dec 2021 20:26:08 +0000
-Message-ID: <152133.patch.bed0ac43d36e@nixpkgs.nixlore.dev>
-In-Reply-To: <152133@nixpkgs.nixlore.dev>
-References: <152133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod: remove duplicate android kernel options, and enable WineSync
+Date: Sat, 25 Dec 2021 20:36:29 +0000
+Message-ID: <152122.rc775168353@nixpkgs.nixlore.dev>
+In-Reply-To: <152122.patch.de06c5e8e819@nixpkgs.nixlore.dev>
+References: <152122@nixpkgs.nixlore.dev> <152122.patch.de06c5e8e819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152133/commits/bed0ac43d36ef4221b24a01a64f4ecf2615065d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152122#discussion_r775168353
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgit2-glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+> @@ -51,16 +51,12 @@ buildLinux (args // rec {
+> [...]
+> -    ANDROID_BINDER_DEVICES = freeform "binder,hwbinder,vndbinder";
+> -
+>      # Futex WAIT_MULTIPLE implementation for Wine / Proton Fsync.
+>      FUTEX = yes;
+>      FUTEX_PI = yes;
+> +
+> +    # WineSync driver for fast kernel-backed Wine
+> +    WINESYNC = yes;
 
-diff --git a/pkgs/development/libraries/libgit2-glib/default.nix b/pkgs/development/libraries/libgit2-glib/default.nix
-index 56259814d8a5..2cd1be1fff2b 100644
---- a/pkgs/development/libraries/libgit2-glib/default.nix
-+++ b/pkgs/development/libraries/libgit2-glib/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgit2-glib";
--  version = "0.99.0.1";
-+  version = "1.0.0.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1pmrcnsa7qdda73c3dxf47733mwprmj5ljpw3acxbj6r8k27anp0";
-+    sha256 = "RgpdaTaVDKCNLYUYv8kMErsYfPbmdN5xX3BV/FgQK1c=";
-   };
- 
-   postPatch = ''
+is this needed in regular kernel aswell?
