@@ -1,37 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.websocket-client: 1.2.1 -> 1.2.2
-Date: Sat, 25 Dec 2021 21:52:27 +0000
-Message-ID: <152145.patch.f489618fb1e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.youtube-search-python: 1.5.2 -> 1.5.3
+Date: Sat, 25 Dec 2021 21:52:28 +0000
+Message-ID: <152145.patch.c2a7567d771b@nixpkgs.nixlore.dev>
 In-Reply-To: <152145@nixpkgs.nixlore.dev>
 References: <152145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152145/commits/f489618fb1e97e5cd3a3ce7ed13ba08ec54374e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152145/commits/c2a7567d771bc1af81bf9c73c8078a536dc7581f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/websocket-client/default.nix | 4 ++--
+ .../python-modules/youtube-search-python/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
-index 3a641ab2db3b..9622f10168f1 100644
---- a/pkgs/development/python-modules/websocket-client/default.nix
-+++ b/pkgs/development/python-modules/websocket-client/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/youtube-search-python/default.nix b/pkgs/development/python-modules/youtube-search-python/default.nix
+index ad23a6cc169d..7166e29c361e 100644
+--- a/pkgs/development/python-modules/youtube-search-python/default.nix
++++ b/pkgs/development/python-modules/youtube-search-python/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "websocket-client";
--  version = "1.2.1";
-+  version = "1.2.2";
+   pname = "youtube-search-python";
+-  version = "1.5.2";
++  version = "1.5.3";
+ 
    disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8dfb715d8a992f5712fff8c843adae94e22b22a99b2c5e6b0ec4a1a981cc4e0d";
-+    sha256 = "21861f8645eb5725d1becfe86d7e7ae1a31d98b72556f9d44fcc5100976353cf";
+-    sha256 = "33f0d58f4803b0b2badf860cd31fb83d3f7edecdd2c01dd09cd6511abbf0e6b9";
++    sha256 = "4bc39224d1f0915692101a7739289c41173de2eb88b445aabc7be284802b7489";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ httpx ];
