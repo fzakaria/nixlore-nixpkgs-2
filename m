@@ -1,27 +1,15 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nordzy-icon-theme: init at unstable-2021-12-14
-Date: Sat, 25 Dec 2021 10:05:29 +0000
-Message-ID: <150488.rc775127095@nixpkgs.nixlore.dev>
-In-Reply-To: <150488.rc775030801@nixpkgs.nixlore.dev>
-References: <150488@nixpkgs.nixlore.dev> <150488.rc775030801@nixpkgs.nixlore.dev>
+Date: Sat, 25 Dec 2021 10:05:51 +0000
+Message-ID: <150488.r840016331@nixpkgs.nixlore.dev>
+In-Reply-To: <150488@nixpkgs.nixlore.dev>
+References: <150488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150488#discussion_r775127095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150488#pullrequestreview-840016331
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/nordzy-icon-theme/default.nix b/pkgs/data/icons/nordzy-icon-theme/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "alvatip";
-> +    repo = "Nordzy-icon";
-> +    rev = "5c247a4f19cf9849615631d1bf77727b945b634e";
-> +    sha256 = "Jqn5CF80xlYJ7H4qI1VEj91vcKPPoMXP5+sPs0ksiC4=";
-> +  };
-> +
-> +  nativeBuildInputs = [ gtk3 ];
-
-Is that gtk cache even used? I thought another one was built when the system path is assembled. Maybe you can just not generate it here
+Changes requested.
