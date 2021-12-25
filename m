@@ -1,44 +1,29 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Flutter doesn't work after 2.8.0 update
-Date: Sat, 25 Dec 2021 08:34:44 +0000
-Message-ID: <152071@nixpkgs.nixlore.dev>
+Subject: Re: `jemalloc` build fails on aarch64-darwin
+Date: Sat, 25 Dec 2021 08:56:32 +0000
+Message-ID: <152056.c1000994561@nixpkgs.nixlore.dev>
+In-Reply-To: <152056@nixpkgs.nixlore.dev>
+References: <152056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152071
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152056#issuecomment-1000994561
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Running `flutter run` fails with the following error:
+Ah didn't realize this was a jemalloc failure at first. Sure, here's the result on https://github.com/NixOS/nixpkgs/commit/6bda212f691a94f5b16385a432e86b9e0c98cbf5:
 ```
-Target debug_android_application failed: FileSystemException: Cannot copy file to
-'/home/flexagoon/Documents/Code/flutter/fdc_meals_app/build/app/intermediates/flutter/debug/flutter_assets/fonts/MaterialIcons-Regular.otf', path =
-'/home/flexagoon/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf' (OS Error: No such file or directory, errno = 2)
+❯ nix-build -A jemalloc
+error: Package ‘compiler-rt-libc-10.0.1’ in /Users/samuelainsworth/dev/nixpkgs/pkgs/development/compilers/llvm/10/compiler-rt/default.nix:95 is marked as broken, refusing to evaluate.
 ```
-The issue is here: https://github.com/NixOS/nixpkgs/blob/f6da7b400708640ae1dae471b872f81164fe4e07/pkgs/development/compilers/flutter/patches/move-cache.patch#L23
-
-Before the 2.8.0 update, this line used to say
-https://github.com/NixOS/nixpkgs/blob/d05d2113bbd392c4b904f5942e0028bfd2276679/pkgs/development/compilers/flutter/patches/move-cache.patch#L26
-
-So, flutter copied the cache to `~/.cache/flutter`, which was fine. Now, however, it tries to copy the cache to `~/bin/cache`, which doesn't exist, so flutter throws an error.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Go do any flutter project
-2. Run `flutter run
-
-### Expected behavior
-Flutter builds the app and runs it on the device
-
-### Notify maintainers
-@ericdallo @babariviere 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-I cannot run it because I use flakes, so it just says `file 'nixpkgs' was not found in the Nix search path`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/152071
+Overriding with `NIXPKGS_ALLOW_BROKEN=1` gives me a more substantial failure:
+```
+...
+[ 87%] Building C object lib/builtins/CMakeFiles/clang_rt.builtins_arm64_osx.dir/clear_cache.c.o
+[ 87%] Linking C static library libclang_rt.builtins_arm64_osx.a
+[ 87%] Built target clang_rt.builtins_arm64_osx
+make: *** [Makefile:136: all] Error 2
+error: builder for '/nix/store/7fxzrv6n5fglzh4wjvcg7xqd7zd43rf1-compiler-rt-libc-10.0.1.drv' failed with exit code 2;
+```
+Full build log: https://gist.github.com/samuela/6679addeea17f965c00b6bce9392ad7c
