@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdman: 2020.11.17 -> 2021.12.21
-Date: Sat, 25 Dec 2021 11:47:20 +0000
-Message-ID: <151968.merged.1640432840@nixpkgs.nixlore.dev>
-In-Reply-To: <151968@nixpkgs.nixlore.dev>
-References: <151968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skawarePackages: Winter 2021-2022 release
+Date: Sat, 25 Dec 2021 12:03:14 +0000
+Message-ID: <152027.merged.1640433794@nixpkgs.nixlore.dev>
+In-Reply-To: <152027@nixpkgs.nixlore.dev>
+References: <152027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151968
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152027
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7883f6a958bd5c4b9de4f06dc67c28206607638c.
+Merged into master as eef4a51941579e52e02bca0900a8a07184d15f8e.
