@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lapack: add patch for CVE-2021-4048
-Date: Sat, 25 Dec 2021 22:00:53 +0000
-Message-ID: <150788.c1001075939@nixpkgs.nixlore.dev>
-In-Reply-To: <150788@nixpkgs.nixlore.dev>
-References: <150788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lxml: 4.6.4-5 -> 4.7.1
+Date: Sat, 25 Dec 2021 22:00:56 +0000
+Message-ID: <150913.merged.1640469656@nixpkgs.nixlore.dev>
+In-Reply-To: <150913@nixpkgs.nixlore.dev>
+References: <150913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150788#issuecomment-1001075939
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150913
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #152147 for `release-21.11`.
+Merged into staging as 9e9b71c11c67e5da9e6e0d3b45d9621e5b1f0e0b.
