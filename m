@@ -1,46 +1,38 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.pytest-forked: 1.3.0 -> 1.4.0
-Date: Sat, 25 Dec 2021 21:53:04 +0000
-Message-ID: <152145.patch.62b22697746e@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.pytest-xdist: 2.4.0 -> 2.5.0
+Date: Sat, 25 Dec 2021 21:53:05 +0000
+Message-ID: <152145.patch.cbee9da7f8fb@nixpkgs.nixlore.dev>
 In-Reply-To: <152145@nixpkgs.nixlore.dev>
 References: <152145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152145/commits/62b22697746e5afc35ef6a891d05c740e64ff781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152145/commits/cbee9da7f8fbe466be56bc4d2c6cc4d66ed73b61
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pytest-dev/pytest-forked/blob/v1.4.0/CHANGELOG.rst
+https://github.com/pytest-dev/pytest-xdist/blob/v2.5.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/pytest-forked/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pytest-xdist/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-forked/default.nix b/pkgs/development/python-modules/pytest-forked/default.nix
-index cbba86641c13..594a5efaa894 100644
---- a/pkgs/development/python-modules/pytest-forked/default.nix
-+++ b/pkgs/development/python-modules/pytest-forked/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, pythonOlder
- , fetchPypi
- , setuptools-scm
- , py
-@@ -9,11 +10,13 @@
+diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
+index f71522a40dc6..fa1b0f63fabc 100644
+--- a/pkgs/development/python-modules/pytest-xdist/default.nix
++++ b/pkgs/development/python-modules/pytest-xdist/default.nix
+@@ -13,12 +13,12 @@
  
  buildPythonPackage rec {
-   pname = "pytest-forked";
--  version = "1.3.0";
-+  version = "1.4.0";
-+
-+  disabled = pythonOlder "3.6";
+   pname = "pytest-xdist";
+-  version = "2.4.0";
++  version = "2.5.0";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6aa9ac7e00ad1a539c41bec6d21011332de671e938c7637378ec9710204e37ca";
-+    sha256 = "sha256-i2dYfI+Yy7rf3YBFOe1UVbbtA4AiA0hd0vU8FCLXRA4=";
+-    sha256 = "89b330316f7fc475f999c81b577c2b926c9569f3d397ae432c0c2e2496d61ff9";
++    sha256 = "sha256-RYDeyj/wTdsqxT66Oddstd1e3qwFDLb7x2iw3XErTt8=";
    };
  
    nativeBuildInputs = [ setuptools-scm ];
