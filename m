@@ -1,80 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.pytest-asyncio: enable tests
-Date: Sat, 25 Dec 2021 21:52:57 +0000
-Message-ID: <152145.patch.c1bdf9b7b503@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.pytest-benchmark: 3.2.2 -> 3.4.1
+Date: Sat, 25 Dec 2021 21:52:58 +0000
+Message-ID: <152145.patch.fc94f7aaa20b@nixpkgs.nixlore.dev>
 In-Reply-To: <152145@nixpkgs.nixlore.dev>
 References: <152145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152145/commits/c1bdf9b7b503f32e7120165bbb9982e713c3cadb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152145/commits/fc94f7aaa20b7c998f7c5ba845d26b95f20b7f6c
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-asyncio/default.nix | 42 ++++++++++++-------
- 1 file changed, 28 insertions(+), 14 deletions(-)
+ .../pytest-benchmark/default.nix              | 35 +++++++++++++------
+ 1 file changed, 25 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
-index 9e09724624c2..4059a3c12fbe 100644
---- a/pkgs/development/python-modules/pytest-asyncio/default.nix
-+++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
-@@ -1,29 +1,43 @@
--{ lib, buildPythonPackage, fetchPypi, pytest, isPy3k, isPy35, async_generator }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hypothesis
+diff --git a/pkgs/development/python-modules/pytest-benchmark/default.nix b/pkgs/development/python-modules/pytest-benchmark/default.nix
+index b84b42e351db..b9def8d834af 100644
+--- a/pkgs/development/python-modules/pytest-benchmark/default.nix
++++ b/pkgs/development/python-modules/pytest-benchmark/default.nix
+@@ -1,32 +1,47 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pytest
++, pathlib
+ , py-cpuinfo
 +, pytest
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
+ , pythonOlder
+-, pathlib
+ , statistics
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pytest-asyncio";
-   version = "0.16.0";
+   pname = "pytest-benchmark";
+-  version = "3.2.2";
++  version = "3.4.1";
 +  format = "setuptools";
  
--  disabled = !isPy3k;
-+  disabled = pythonOlder "3.6";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "7496c5977ce88c34379df64a66459fe395cd05543f0a2f837016e7144391fcfb";
-+  src = fetchFromGitHub {
-+    owner = "pytest-dev";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-4zMbzdDtiLRKo5C12wZRoBNguXLn3f26NuDwQ+pHA0I=";
+   src = fetchFromGitHub {
+     owner = "ionelmc";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1hslzzinpwc1zqhbpllqh3sllmiyk69pcycl7ahr0rz3micgwczj";
++    sha256 = "sha256-qc/8Epax5bPUZvhq42xSj6NUq0T4gbO5dDDS6omWBOU=";
    };
  
--  buildInputs = [ pytest ]
--    ++ lib.optionals isPy35 [ async_generator ];
+-  buildInputs = [ pytest ];
 +  buildInputs = [
 +    pytest
 +  ];
- 
--  # No tests in archive
--  doCheck = false;
-+  checkInputs = [
-+    hypothesis
-+    pytestCheckHook
++
++  propagatedBuildInputs = [
++    py-cpuinfo
++  ] ++ lib.optionals (pythonOlder "3.4") [
++    pathlib
++    statistics
 +  ];
++
++  # Circular dependency
++  doCheck = false;
  
--  # LICENSE file is not distributed. https://github.com/pytest-dev/pytest-asyncio/issues/92
--  postPatch = ''
--    substituteInPlace setup.cfg --replace "license_file = LICENSE" ""
--  '';
+-  propagatedBuildInputs = [ py-cpuinfo ] ++ lib.optionals (pythonOlder "3.4") [ pathlib statistics ];
 +  pythonImportsCheck = [
-+    "pytest_asyncio"
++    "pytest_benchmark"
 +  ];
  
-   meta = with lib; {
-     description = "library for testing asyncio code with pytest";
--    license = licenses.asl20;
-     homepage = "https://github.com/pytest-dev/pytest-asyncio";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
+-  meta = {
+-    description = "Py.test fixture for benchmarking code";
++  meta = with lib; {
++    description = "Pytest fixture for benchmarking code";
+     homepage = "https://github.com/ionelmc/pytest-benchmark";
+-    license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ costrouc ];
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ costrouc ];
    };
  }
