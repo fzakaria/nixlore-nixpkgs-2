@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lxml: 4.6.4-5 -> 4.7.1
-Date: Sat, 25 Dec 2021 22:00:56 +0000
-Message-ID: <150913.merged.1640469656@nixpkgs.nixlore.dev>
-In-Reply-To: <150913@nixpkgs.nixlore.dev>
-References: <150913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lirc: fix build against pyyaml-6.0
+Date: Sat, 25 Dec 2021 23:29:20 +0000
+Message-ID: <150902.c1001083029@nixpkgs.nixlore.dev>
+In-Reply-To: <150902@nixpkgs.nixlore.dev>
+References: <150902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150913
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150902#issuecomment-1001083029
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9e9b71c11c67e5da9e6e0d3b45d9621e5b1f0e0b.
+@ofborg eval
