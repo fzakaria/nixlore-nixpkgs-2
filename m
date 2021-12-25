@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: fix cross compilation
-Date: Sat, 25 Dec 2021 21:31:46 +0000
-Message-ID: <151184.c1001074034@nixpkgs.nixlore.dev>
-In-Reply-To: <151184@nixpkgs.nixlore.dev>
-References: <151184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matplotlib-inline: Don't depend on matplotlib -> smaller ipython closure
+Date: Sat, 25 Dec 2021 21:52:23 +0000
+Message-ID: <151253.c1001075425@nixpkgs.nixlore.dev>
+In-Reply-To: <151253@nixpkgs.nixlore.dev>
+References: <151253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151184#issuecomment-1001074034
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151253#issuecomment-1001075425
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When cross-building librsvg from master it compiles, so I'm not sure what this solves. Is this PR maybe obsoleted by some other change?
+> Thanks, it's much better. I also wondered about putting the release notes change in the same commit as the change itself, is there a preference for that?
+
+That's another option, I think that's left up to author preference. The two are highly coupled.
+
+I would do a separate commit just because the potential of merge conflicts, you're not likely to have one in the mathplotlib expression, but likely to get one with release notes.
