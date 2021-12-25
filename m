@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: introduce several new options
-Date: Sat, 25 Dec 2021 22:01:55 +0000
-Message-ID: <147973.merged.1640469715@nixpkgs.nixlore.dev>
-In-Reply-To: <147973@nixpkgs.nixlore.dev>
-References: <147973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.21.2 -> 3.22.1
+Date: Sat, 25 Dec 2021 22:06:52 +0000
+Message-ID: <147818.merged.1640470012@nixpkgs.nixlore.dev>
+In-Reply-To: <147818@nixpkgs.nixlore.dev>
+References: <147818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147973
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147818
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baa0e61569468570b07025c06443f7dc19dee105.
+Merged into staging as 653ff61cb6f891bf493035af81d16c8e002fdbee.
