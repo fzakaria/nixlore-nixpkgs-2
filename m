@@ -1,69 +1,26 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clang_{11,12,13,git}: enable RTTI
-Date: Sat, 25 Dec 2021 03:29:16 +0000
-Message-ID: <152054.patch.508623b37295@nixpkgs.nixlore.dev>
-In-Reply-To: <152054@nixpkgs.nixlore.dev>
-References: <152054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.jaxlib: refactor to support Nix-based builds
+Date: Sat, 25 Dec 2021 03:32:22 +0000
+Message-ID: <151909.c1000967394@nixpkgs.nixlore.dev>
+In-Reply-To: <151909@nixpkgs.nixlore.dev>
+References: <151909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152054/commits/508623b372953d1ceb9a1470c4685ed7428f2436
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151909#issuecomment-1000967394
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/11/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/12/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/13/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/git/clang/default.nix | 1 +
- 4 files changed, 4 insertions(+)
+I think that this PR might make it easier to add support for aarch64-darwin, so I poked around a little for fun. Ran into an error however:
+```
+ERROR: /private/tmp/nix-build-bazel-build-jaxlib-0.1.75-deps.tar.gz.drv-0/output/external/local_config_cc/BUILD:48:19: in cc_toolchain_suite rule @local_config_cc//:toolchain: cc_toolchain_suite '@local_config_cc//:toolchain' does not contain a toolchain for cpu 'darwin_arm64'
+Analyzing: target //build:build_wheel (33 packages loaded, 80 targets configur\
+ed)
+ERROR: Analysis of target '//build:build_wheel' failed; build aborted: Analysis of target '@local_config_cc//:toolchain' failed
+```
+Full logs here: https://gist.github.com/samuela/2cb1b5832f81289c1e9f1ba2aa5e38ff.
 
-diff --git a/pkgs/development/compilers/llvm/11/clang/default.nix b/pkgs/development/compilers/llvm/11/clang/default.nix
-index 9eed5269da6b..f2236aee45e5 100644
---- a/pkgs/development/compilers/llvm/11/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/11/clang/default.nix
-@@ -30,6 +30,7 @@ let
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++14"
-       "-DCLANGD_BUILD_XPC=OFF"
-+      "-DLLVM_ENABLE_RTTI=ON"
-       "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
-     ] ++ lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-diff --git a/pkgs/development/compilers/llvm/12/clang/default.nix b/pkgs/development/compilers/llvm/12/clang/default.nix
-index d6ee37524415..a41123495982 100644
---- a/pkgs/development/compilers/llvm/12/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/12/clang/default.nix
-@@ -31,6 +31,7 @@ let
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++14"
-       "-DCLANGD_BUILD_XPC=OFF"
-+      "-DLLVM_ENABLE_RTTI=ON"
-       "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
-     ] ++ lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-diff --git a/pkgs/development/compilers/llvm/13/clang/default.nix b/pkgs/development/compilers/llvm/13/clang/default.nix
-index ab826fa31526..242995839745 100644
---- a/pkgs/development/compilers/llvm/13/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/13/clang/default.nix
-@@ -21,6 +21,7 @@ let
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++14"
-       "-DCLANGD_BUILD_XPC=OFF"
-+      "-DLLVM_ENABLE_RTTI=ON"
-       "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
-     ] ++ lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
-index a775af3031b7..de2eff9f3e37 100644
---- a/pkgs/development/compilers/llvm/git/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/git/clang/default.nix
-@@ -21,6 +21,7 @@ let
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++14"
-       "-DCLANGD_BUILD_XPC=OFF"
-+      "-DLLVM_ENABLE_RTTI=ON"
-       "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
-     ] ++ lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
+Not a blocker in terms of getting this merged, but at the risk of getting off track I'd be curious if anyone has any ideas...
+
+cc @NixOS/darwin-maintainers
