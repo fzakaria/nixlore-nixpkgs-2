@@ -1,15 +1,18 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grammalecte: 0.6.5 -> 2.1.1
-Date: Sat, 25 Dec 2021 07:45:20 +0000
-Message-ID: <151075.merged.1640418320@nixpkgs.nixlore.dev>
-In-Reply-To: <151075@nixpkgs.nixlore.dev>
-References: <151075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vscode-with-extensions: allow extensions from user home
+Date: Sat, 25 Dec 2021 11:21:14 +0000
+Message-ID: <151219.c1001006044@nixpkgs.nixlore.dev>
+In-Reply-To: <151219@nixpkgs.nixlore.dev>
+References: <151219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151075
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151219#issuecomment-1001006044
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 291abb4e205b26c359f3607ab46288a1f63e11f7.
+Ok now:
+
+1. I've put the mountPosition parameter that indicates the position of the mount point compared to the home directory
+2. darwin now defaults to none, ie not mounting anything ( like before this pr)
