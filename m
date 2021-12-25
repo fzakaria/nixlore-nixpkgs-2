@@ -1,57 +1,76 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "kotatsuyaki" <kotatsuyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: makeDesktopItem files aren't executable
-Date: Sat, 25 Dec 2021 04:31:22 +0000
-Message-ID: <152059@nixpkgs.nixlore.dev>
+Subject: OpenCL error with mesa
+Date: Sat, 25 Dec 2021 04:33:11 +0000
+Message-ID: <152060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152059
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152060
+X-GitHub-Login: kotatsuyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KDE won't run .desktop files that aren't executable, but this usually doesn't matter because it also allows running files owned by root and these are.
-
-https://github.com/KDE/kdelibs/blob/1c5b25966136b6099665477616fb4d38a98fd7ef/kdecore/config/kdesktopfile.cpp#L170-L174
-
-Unfortunately if you are using a buildFHSUserEnv which uses bubblewrap, it will show files owned by root as being owned by nobody.
-
-So if you launch a game inside lutris or steam-run, and then that game runs xdg-open to open a web browser, and the .desktop entry for that browser is not executable but is owned by root KDE will no longer be able to tell it's owned by root and will pop up this error.
-
-![image](https://user-images.githubusercontent.com/782440/147321139-4d4cfbc9-2fad-4e7c-847a-c3142846302b.png)
-
-Clicking yes can't work as it's in the nix store.
-
-![image](https://user-images.githubusercontent.com/782440/147321290-4657d5ed-f8d1-42a6-a38e-ade5ef677ce4.png)
-
+### Describe the bug
+I got this error message when running `clinfo`, as well as OpenCL hello-world programs with mesa (restored in #136402), and it fails to compile OpenCL kernels.
+```
+<built-in>:1:10: fatal error: 'clc/clc.h' file not found
+```
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-Use pkgs.makeDesktopItem to make a .desktop file, check its executable bit.
-```
-$ ls -l /nix/store/dk0rv65i41kzsh991s2cj0v8wkkdg5vs-firefox.desktop/share/applications/firefox.desktop
--r--r--r-- 2 root root 203 Dec 31  1969 /nix/store/dk0rv65i41kzsh991s2cj0v8wkkdg5vs-firefox.desktop/share/applications/firefox.desktop
-```
-### Expected behavior
-$ ls -l /nix/store/dk0rv65i41kzsh991s2cj0v8wkkdg5vs-firefox.desktop/share/applications/firefox.desktop
--r-xr-xr-x 2 root root 203 Dec 31  1969 /nix/store/dk0rv65i41kzsh991s2cj0v8wkkdg5vs-firefox.desktop/share/applications/firefox.desktop
+1. Enable OpenCL by setting `hardware.opengl.extraPackages = [ pkgs.mesa.opencl ];`.
+2. Run `clinfo`. The error message shows up.
 
-A `#!/usr/bin/env xdg-open` shebang [should probably also be added.](https://unix.stackexchange.com/questions/373239/what-is-the-advantage-of-desktop-files-without-executable-bit-set)
+### Expected behavior
+The error shoudn't be shown, and compiling OpenCL kernels should work.
+
+### Additional context
+It seems that it tried to find that file, but the path is ill-formatted. See the repeated path `/nix/store/d902ifqzwfld7mjw3vxgy08l87055whr-libclc-11.0.1//nix/store/d902ifqzwfld7mjw3vxgy08l87055whr-libclc-11.0.1/include` in the strace below.
+
+ strace output
+```
+$ strace ./hello 2>&1 | rg clc
+newfstatat(AT_FDCWD, "/nix/store/d902ifqzwfld7mjw3vxgy08l87055whr-libclc-11.0.1//nix/store/d902ifqzwfld7mjw3vxgy08l87055whr-libclc-11.0.1/include", 0x7ffe2a5cf060, 0) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/d902ifqzwfld7mjw3vxgy08l87055whr-libclc-11.0.1/share/clc/polaris10-amdgcn-mesa-mesa3d.bc", O_RDONLY|O_CLOEXEC) = 8
+newfstatat(AT_FDCWD, "./clc", 0x7ffe2a5cde50, 0) = -1 ENOENT (No such file or directory)
+write(2, "<built-in>:1:10: fatal error: 'c"..., 57<built-in>:1:10: fatal error: 'clc/clc.h' file not found
+```
+The path is hardcoded in `libMesaOpenCL.so.1`.
+
+ xxd output
+```
+$ xxd -d /run/opengl-driver/lib/libMesaOpenCL.so.1 | rg libclc-11 -C 8
+31535136: 6c69 622f 6c69 622f 636c 616e 672f 3133  lib/lib/clang/13
+31535152: 2e30 2e30 2f69 6e63 6c75 6465 0000 0000  .0.0/include....
+31535168: 2f6e 6978 2f73 746f 7265 2f64 3930 3269  /nix/store/d902i
+31535184: 6671 7a77 666c 6437 6d6a 7733 7678 6779  fqzwfld7mjw3vxgy
+31535200: 3038 6c38 3730 3535 7768 722d 6c69 6263  08l87055whr-libc
+31535216: 6c63 2d31 312e 302e 312f 2f6e 6978 2f73  lc-11.0.1//nix/s
+31535232: 746f 7265 2f64 3930 3269 6671 7a77 666c  tore/d902ifqzwfl
+31535248: 6437 6d6a 7733 7678 6779 3038 6c38 3730  d7mjw3vxgy08l870
+31535264: 3535 7768 722d 6c69 6263 6c63 2d31 312e  55whr-libclc-11.
+31535280: 302e 312f 696e 636c 7564 652f 0000 0000  0.1/include/....
+31535296: 636c 5f63 6c61 6e67 5f73 746f 7261 6765  cl_clang_storage
+31535312: 5f63 6c61 7373 5f73 7065 6369 6669 6572  _class_specifier
+31535328: 7300 0000 0000 0000 2f6e 6978 2f73 746f  s......./nix/sto
+31535344: 7265 2f64 3930 3269 6671 7a77 666c 6437  re/d902ifqzwfld7
+31535360: 6d6a 7733 7678 6779 3038 6c38 3730 3535  mjw3vxgy08l87055
+31535376: 7768 722d 6c69 6263 6c63 2d31 312e 302e  whr-libclc-11.0.
+31535392: 312f 7368 6172 652f 636c 632f 006b 6572  1/share/clc/.ker
+31535408: 6e65 6c5f 6172 675f 7479 7065 002e 6c6c  nel_arg_type..ll
+31535424: 002e 6173 6d00 0000 0000 0000 0000 0000  ..asm...........
+31535440: 5374 3139 5f53 705f 6d61 6b65 5f73 6861  St19_Sp_make_sha
+31535456: 7265 645f 7461 6700 0000 0000 0000 0000  red_tag.........
+31535472: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+31535488: 2a5a 4e31 325f 474c 4f42 414c 5f5f 4e5f  *ZN12_GLOBAL__N_
+31535504: 3138 6f70 7469 6d69 7a65 4552 4e34 6c6c  18optimizeERN4ll
+```
+The wrong include directory is the `LIBCLC_INCLUDEDIR` [added by clover here](https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/gallium/frontends/clover/llvm/invocation.cpp#L297), which is generated by [this meson script](https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/gallium/frontends/clover/meson.build#L30). I'm not knowledgeable enough to fix it, but I think this is close to the root of the problem.
 
 ### Notify maintainers
+@primeos @vcunat
 
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-lun@hisame ~ ./rw
-$ nix-info -m
- - system: `0`
- - host os: `Linux 5.15.10, NixOS, 22.05 (Quokka)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.6.0pre20211217_6e6e998`
- - channels(root): `"nixos-22.05pre336298.bc5d68306b4"`
- - nixpkgs: `0`
-```
+I'm using flakes on nixos-21.11. The command `nix-shell -p nix-info --run "nix-info -m"` fails so it's not included.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/152059
+GitHub: https://github.com/NixOS/nixpkgs/issues/152060
