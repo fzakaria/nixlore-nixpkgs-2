@@ -1,15 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge staging-next into staging
-Date: Sat, 25 Dec 2021 21:53:28 +0000
-Message-ID: <152145.patch.c1c6899d0a70@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] luabind: fix wrong hash introduced in 82d629fc0a4e7b4e9b09a2cacf3bce1949062fb3
+Date: Sat, 25 Dec 2021 21:53:29 +0000
+Message-ID: <152145.patch.4de3613acd19@nixpkgs.nixlore.dev>
 In-Reply-To: <152145@nixpkgs.nixlore.dev>
 References: <152145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152145/commits/c1c6899d0a7014e0d458a4bd25360d05f8ac7d82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152145/commits/4de3613acd19faa5d95ee085ec1a28b5bd858ff4
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c1c6899d0a7014e0d458a4bd25360d05f8ac7d82 is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/luabind/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/luabind/default.nix b/pkgs/development/libraries/luabind/default.nix
+index 1e09353d3fa5..b36e6f34c826 100644
+--- a/pkgs/development/libraries/luabind/default.nix
++++ b/pkgs/development/libraries/luabind/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     owner = "luabind";
+     repo = "luabind";
+     rev = "v${version}";
+-    sha256 = "sha256-Dl6tUKB2aNKYiPL6b1MiD5AMiG5GosmcfoZWhC8F/y0=";
++    sha256 = "sha256-sK1ca2Oj9yXdmxyXeDO3k8YZ1g+HxIXLhvdTWdPDdag=";
+   };
+ 
+   patches = [ ./0.9.1_modern_boost_fix.patch ./0.9.1_boost_1.57_fix.patch ./0.9.1_discover_luajit.patch ];
