@@ -1,46 +1,186 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/stunnel: Make free-form
-Date: Sat, 25 Dec 2021 06:08:15 +0000
-Message-ID: <152065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tests/stunnel: init
+Date: Sat, 25 Dec 2021 06:08:16 +0000
+Message-ID: <152065.patch.61585d1cd7f6@nixpkgs.nixlore.dev>
+In-Reply-To: <152065@nixpkgs.nixlore.dev>
+References: <152065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152065/commits/61585d1cd7f699dd9187ade7c0b21735c96b53ee
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow the use of stunnel functionality beyond the very small (5%) subset explicitly supported by the NixOS configuration schema.
-Also, add some tests of core stunnel functionality.
-
-This supersedes PR #96401, which proposed just adding a few more config directives rather than a general escape hatch.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-    - I did this, but I noticed that `nix-build . -A stunnel.tests` _doesn't_ run the tests as the linked documentation suggests it should.  `nix-build . -A stunnel.tests.stunnel` does run the tests.
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-FYI: stunnel maintainer @thoughtpolice, stunnel NixOS module author @lschuermann.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152065
-base-commit: 7e0169e26db412ac4efd93d72225d23ad32a5601
+ nixos/tests/all-tests.nix                 |   1 +
+ nixos/tests/stunnel.nix                   | 126 ++++++++++++++++++++++
+ pkgs/tools/networking/stunnel/default.nix |   6 +-
+ 3 files changed, 132 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/stunnel.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 3fd4945ed352..06ebf53dd80b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -483,6 +483,7 @@ in
+   starship = handleTest ./starship.nix {};
+   step-ca = handleTestOn ["x86_64-linux"] ./step-ca.nix {};
+   strongswan-swanctl = handleTest ./strongswan-swanctl.nix {};
++  stunnel = handleTest ./stunnel.nix {};
+   sudo = handleTest ./sudo.nix {};
+   sway = handleTest ./sway.nix {};
+   switchTest = handleTest ./switch-test.nix {};
+diff --git a/nixos/tests/stunnel.nix b/nixos/tests/stunnel.nix
+new file mode 100644
+index 000000000000..e5e2b85ccbe2
+--- /dev/null
++++ b/nixos/tests/stunnel.nix
+@@ -0,0 +1,126 @@
++{ system ? builtins.currentSystem, config ? { }
++, pkgs ? import ../.. { inherit system config; } }:
++
++with import ../lib/testing-python.nix { inherit system pkgs; };
++with pkgs.lib;
++
++let
++  stunnelCommon = {
++    services.stunnel = {
++      enable = true;
++      user = "stunnel";
++    };
++    users.groups.stunnel = { };
++    users.users.stunnel = {
++      isSystemUser = true;
++      group = "stunnel";
++    };
++  };
++  makeCert = { config, pkgs, ... }: {
++    system.activationScripts.create-test-cert = stringAfter [ "users" ] ''
++      ${pkgs.openssl}/bin/openssl req -batch -x509 -newkey rsa -nodes -out /test-cert.pem -keyout /test-key.pem -subj /CN=${config.networking.hostName}
++      ( umask 077; cat /test-key.pem /test-cert.pem > /test-key-and-cert.pem )
++      chown stunnel /test-key.pem /test-key-and-cert.pem
++    '';
++  };
++  serverCommon = { pkgs, ... }: {
++    networking.firewall.allowedTCPPorts = [ 443 ];
++    services.stunnel.servers.https = {
++      accept = "443";
++      connect = 80;
++      cert = "/test-key-and-cert.pem";
++    };
++    systemd.services.simple-webserver = {
++      wantedBy = [ "multi-user.target" ];
++      script = ''
++        cd /etc/webroot
++        ${pkgs.python3}/bin/python -m http.server 80
++      '';
++    };
++  };
++  copyCert = src: dest: filename: ''
++    from shlex import quote
++    ${src}.wait_for_file("/test-key-and-cert.pem")
++    server_cert = ${src}.succeed("cat /test-cert.pem")
++    ${dest}.succeed("echo %s > ${filename}" % quote(server_cert))
++  '';
++
++in {
++  basicServer = makeTest {
++    name = "basicServer";
++
++    nodes = {
++      client = { };
++      server = {
++        imports = [ makeCert serverCommon stunnelCommon ];
++        environment.etc."webroot/index.html".text = "well met";
++      };
++    };
++
++    testScript = ''
++      start_all()
++
++      ${copyCert "server" "client" "/authorized-server-cert.crt"}
++
++      server.wait_for_unit("simple-webserver")
++      server.wait_for_unit("stunnel")
++
++      client.succeed("curl --fail --cacert /authorized-server-cert.crt https://server/ > out")
++      client.succeed('[[ "$(< out)" == "well met" ]]')
++    '';
++  };
++
++  serverAndClient = makeTest {
++    name = "serverAndClient";
++
++    nodes = {
++      client = {
++        imports = [ stunnelCommon ];
++        services.stunnel.clients = {
++          httpsClient = {
++            accept = "80";
++            connect = "server:443";
++            CAFile = "/authorized-server-cert.crt";
++          };
++          httpsClientWithHostVerify = {
++            accept = "81";
++            connect = "server:443";
++            CAFile = "/authorized-server-cert.crt";
++            verifyHostname = "server";
++          };
++          httpsClientWithHostVerifyFail = {
++            accept = "82";
++            connect = "server:443";
++            CAFile = "/authorized-server-cert.crt";
++            verifyHostname = "wronghostname";
++          };
++        };
++      };
++      server = {
++        imports = [ makeCert serverCommon stunnelCommon ];
++        environment.etc."webroot/index.html".text = "hello there";
++      };
++    };
++
++    testScript = ''
++      start_all()
++
++      ${copyCert "server" "client" "/authorized-server-cert.crt"}
++
++      server.wait_for_unit("simple-webserver")
++      server.wait_for_unit("stunnel")
++
++      # In case stunnel came up before we got the server's cert copied over
++      client.succeed("systemctl reload-or-restart stunnel")
++
++      client.succeed("curl --fail http://localhost/ > out")
++      client.succeed('[[ "$(< out)" == "hello there" ]]')
++
++      client.succeed("curl --fail http://localhost:81/ > out")
++      client.succeed('[[ "$(< out)" == "hello there" ]]')
++
++      client.fail("curl --fail http://localhost:82/ > out")
++      client.succeed('[[ "$(< out)" == "" ]]')
++    '';
++  };
++}
+diff --git a/pkgs/tools/networking/stunnel/default.nix b/pkgs/tools/networking/stunnel/default.nix
+index c42e78c933d9..b3ebacb27274 100644
+--- a/pkgs/tools/networking/stunnel/default.nix
++++ b/pkgs/tools/networking/stunnel/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, openssl }:
++{ lib, stdenv, fetchurl, openssl, nixosTests }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "stunnel";
+@@ -28,6 +28,10 @@ stdenv.mkDerivation rec {
+     "localstatedir=\${TMPDIR}"
+   ];
+ 
++  passthru.tests = {
++    stunnel = nixosTests.stunnel;
++  };
++
+   meta = {
+     description = "Universal tls/ssl wrapper";
+     homepage    = "https://www.stunnel.org/";
