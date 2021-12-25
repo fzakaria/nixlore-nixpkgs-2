@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python39Packages.azure-mgmt-recoveryservicesbackup: 3.0.0 -> 4.0.0
-Date: Sat, 25 Dec 2021 07:40:38 +0000
-Message-ID: <152066.patch.26b74eb5656b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] azure-cli: fix recoeryservicebackup sha
+Date: Sat, 25 Dec 2021 07:40:39 +0000
+Message-ID: <152066.patch.361f5f263faf@nixpkgs.nixlore.dev>
 In-Reply-To: <152066@nixpkgs.nixlore.dev>
 References: <152066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152066/commits/26b74eb5656bf3f8f5531acca5ec77e06fd20f25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152066/commits/361f5f263fafe4d139be8b01749a74282fc77935
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-recoveryservicesbackup/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/azure-cli/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix b/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
-index 67343337868a..0d3a4bfb2b33 100644
---- a/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
+index 1541e796272d..d0e57ab59669 100644
+--- a/pkgs/tools/admin/azure-cli/python-packages.nix
++++ b/pkgs/tools/admin/azure-cli/python-packages.nix
+@@ -149,7 +149,7 @@ let
+         "sha256-p9MTfVxGD1CsLUQGHWCnC08nedTKhEt3QZtXJeZeCb4=";
  
- buildPythonPackage rec {
-   pname = "azure-mgmt-recoveryservicesbackup";
--  version = "3.0.0";
-+  version = "4.0.0";
+       azure-mgmt-recoveryservicesbackup = overrideAzureMgmtPackage super.azure-mgmt-recoveryservicesbackup "3.0.0" "zip"
+-        "sha256-y5akbJdqXZsRi+mecq1opR1Ye9yTxNblGp/zjiXEqaY=";
++        "sha256-GZJIayjd1tT1l/0wBCF80sr09NyKDOcSJrWudnrOOhg=";
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "1992486b28ddd6d4f597fd3004217cd2caf4f4dc8a0ce71226b5ae767ace3a18";
-+    sha256 = "a848ac1d99c935e61dfb91ca3e1577904a3eff5820fce179eb6937df8e1019ec";
-   };
- 
-   propagatedBuildInputs = [
+       azure-mgmt-resource = overrideAzureMgmtPackage super.azure-mgmt-resource "19.0.0" "zip"
+         "bbb60bb9419633c2339569d4e097908638c7944e782b5aef0f5d9535085a9100";
