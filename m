@@ -1,41 +1,31 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "Eric Dallo" <ericdallo06@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flutter: fix move-cache patch
-Date: Sat, 25 Dec 2021 13:56:13 +0000
-Message-ID: <152094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flutter: fix move-cache patch
+Date: Sat, 25 Dec 2021 13:56:14 +0000
+Message-ID: <152094.patch.70bbf1e9b2e7@nixpkgs.nixlore.dev>
+In-Reply-To: <152094@nixpkgs.nixlore.dev>
+References: <152094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152094/commits/70bbf1e9b2e775e25095a9130f8b18c13553a9c8
 X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #152071
-Fix regression introduced on [latest flutter bump](https://github.com/NixOS/nixpkgs/pull/150280)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152094
-base-commit: aa13f192a6e6c4e86c2e474fc2443254c9e29dfe
+ pkgs/development/compilers/flutter/patches/move-cache.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/flutter/patches/move-cache.patch b/pkgs/development/compilers/flutter/patches/move-cache.patch
+index 533d2d5d8a66..701cab54d807 100644
+--- a/pkgs/development/compilers/flutter/patches/move-cache.patch
++++ b/pkgs/development/compilers/flutter/patches/move-cache.patch
+@@ -20,7 +20,7 @@ index ed42baea29..fee2fb1d62 100644
+          final Uri entryUri = _fileSystem.path.toUri(asset);
+          result.add(_Asset(
+ -          baseDir: _fileSystem.path.join(Cache.flutterRoot!, 'bin', 'cache', 'artifacts', 'material_fonts'),
+-+          baseDir: _fileSystem.path.join(globals.fsUtils.homeDirPath!, 'bin', 'cache', 'artifacts', 'material_fonts'),
+++          baseDir: _fileSystem.path.join(globals.fsUtils.homeDirPath!, '.cache', 'flutter', 'artifacts', 'material_fonts'),
+            relativeUri: Uri(path: entryUri.pathSegments.last),
+            entryUri: entryUri,
+            package: null,
