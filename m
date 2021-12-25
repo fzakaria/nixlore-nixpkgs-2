@@ -1,42 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fast-ssh: init at 0.3.1
-Date: Sat, 25 Dec 2021 23:21:54 +0000
-Message-ID: <152154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fast-ssh: init at 0.3.1
+Date: Sat, 25 Dec 2021 23:21:55 +0000
+Message-ID: <152154.patch.d03a75a45a21@nixpkgs.nixlore.dev>
+In-Reply-To: <152154@nixpkgs.nixlore.dev>
+References: <152154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152154/commits/d03a75a45a21d555610ae8cedce9b6249eb89c28
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-TUI tool to use the SSH config for connections
-
-https://github.com/julien-r44/fast-ssh
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152154
-base-commit: 9ec14cd78d0618d6e3b1e68e257da262e05a3023
+ pkgs/tools/networking/fast-ssh/default.nix | 29 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  4 +++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/networking/fast-ssh/default.nix
+
+diff --git a/pkgs/tools/networking/fast-ssh/default.nix b/pkgs/tools/networking/fast-ssh/default.nix
+new file mode 100644
+index 000000000000..912cac758650
+--- /dev/null
++++ b/pkgs/tools/networking/fast-ssh/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, Security
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "fast-ssh";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "julien-r44";
++    repo = "fast-ssh";
++    rev = "v${version}";
++    sha256 = "sha256-eHJdMe8RU6Meg/9+NCfIneD5BqNUc2yIiQ8Z5UqUBUI=";
++  };
++
++  cargoSha256 = "sha256-sIQNoH3UWX3SwCFCPZEREIFR7C28ml4oGsrq6wuOAT0=";
++
++  buildInputs = lib.optional stdenv.isDarwin Security;
++
++  meta = with lib; {
++    description = "TUI tool to use the SSH config for connections";
++    homepage = "https://github.com/julien-r44/fast-ssh";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 65d8b9e9648f..72c825c2e325 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2990,6 +2990,10 @@ with pkgs;
+ 
+   fast-cpp-csv-parser = callPackage ../development/libraries/fast-cpp-csv-parser { };
+ 
++  fast-ssh = callPackage ../tools/networking/fast-ssh {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   faudio = callPackage ../development/libraries/faudio { };
+ 
+   fd = callPackage ../tools/misc/fd { };
