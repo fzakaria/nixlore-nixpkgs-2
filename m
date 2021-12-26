@@ -1,39 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] calendar-cli: 0.12.0 -> 0.13.0
-Date: Sun, 26 Dec 2021 23:53:34 +0000
-Message-ID: <152295.patch.c8ae7e833504@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] radicale: 3.0.6 -> 3.1.0
+Date: Sun, 26 Dec 2021 23:53:35 +0000
+Message-ID: <152295.patch.a06f28189a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <152295@nixpkgs.nixlore.dev>
 References: <152295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152295/commits/c8ae7e83350464ec218cc4a1a0f63788b14eeeaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152295/commits/a06f28189a0e246729d21983af25ea981b62362e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tobixen/calendar-cli/releases/tag/v0.13.0
+https://github.com/Kozea/Radicale/blob/v3.1.0/NEWS.md
 ---
- pkgs/tools/networking/calendar-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/radicale/3.x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/calendar-cli/default.nix b/pkgs/tools/networking/calendar-cli/default.nix
-index 497b77b57ac0..b2a7b0bd0a13 100644
---- a/pkgs/tools/networking/calendar-cli/default.nix
-+++ b/pkgs/tools/networking/calendar-cli/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/servers/radicale/3.x.nix b/pkgs/servers/radicale/3.x.nix
+index 25f4d4b69c01..9d9fb16f4eb7 100644
+--- a/pkgs/servers/radicale/3.x.nix
++++ b/pkgs/servers/radicale/3.x.nix
+@@ -2,13 +2,13 @@
  
  python3.pkgs.buildPythonApplication rec {
-   pname = "calendar-cli";
--  version = "0.12.0";
-+  version = "0.13.0";
+   pname = "radicale";
+-  version = "3.0.6";
++  version = "3.1.0";
  
    src = fetchFromGitHub {
-     owner = "tobixen";
-     repo = "calendar-cli";
-     rev = "v${version}";
--    sha256 = "0qjld2m7hl3dx90491pqbjcja82c1f5gwx274kss4lkb8aw0kmlv";
-+    hash = "sha256-wGigrBl5PJL+fVfnFnHDJ5zyB+Rq3Fm+q9vMvLuBBys=";
+     owner = "Kozea";
+     repo = "Radicale";
+-    rev = version;
+-    sha256 = "1xlsvrmx6jhi71j6j8z9sli5vwxasivzjyqf8zq8r0l5p7350clf";
++    rev = "v${version}";
++    hash = "sha256-LtPv+3FQMGC2YP2+1cSPZVUIzrUhteJTl58+JdvGcQg=";
    };
  
-   propagatedBuildInputs = with python3.pkgs; [
+   postPatch = ''
