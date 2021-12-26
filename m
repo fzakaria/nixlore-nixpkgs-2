@@ -1,90 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.blockdiag: 2.0.1 -> 3.0.0
-Date: Sun, 26 Dec 2021 19:16:33 +0000
-Message-ID: <152267.patch.2c6684ad2056@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.nwdiag: 2.0.0 -> 3.0.0
+Date: Sun, 26 Dec 2021 19:16:34 +0000
+Message-ID: <152267.patch.a48f74326f09@nixpkgs.nixlore.dev>
 In-Reply-To: <152267@nixpkgs.nixlore.dev>
 References: <152267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152267/commits/2c6684ad2056fc22dd60423f9cab55abfc6a3fae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152267/commits/a48f74326f09e927aa4bd944c7c969680db002a8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/blockdiag/default.nix      | 52 ++++++++++++++++---
- 1 file changed, 45 insertions(+), 7 deletions(-)
+ .../python-modules/nwdiag/default.nix         | 45 +++++++++++++++----
+ 1 file changed, 36 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/blockdiag/default.nix b/pkgs/development/python-modules/blockdiag/default.nix
-index f5d8b93c4816..34245d93560c 100644
---- a/pkgs/development/python-modules/blockdiag/default.nix
-+++ b/pkgs/development/python-modules/blockdiag/default.nix
-@@ -1,22 +1,60 @@
--{ lib, buildPythonPackage, fetchFromGitHub
--, setuptools, funcparserlib, pillow, webcolors, reportlab, docutils
+diff --git a/pkgs/development/python-modules/nwdiag/default.nix b/pkgs/development/python-modules/nwdiag/default.nix
+index c8147d9d9a4e..637708e2c15b 100644
+--- a/pkgs/development/python-modules/nwdiag/default.nix
++++ b/pkgs/development/python-modules/nwdiag/default.nix
+@@ -1,22 +1,49 @@
+-{ lib, fetchurl, buildPythonPackage, pep8, nose, unittest2, docutils
+-, blockdiag, setuptools
 +{ lib
-+, buildPythonPackage
-+, docutils
++, blockdiag
 +, fetchFromGitHub
-+, funcparserlib
++, buildPythonPackage
 +, nose
-+, pillow
-+, ephem
-+, pythonOlder
 +, pytestCheckHook
-+, reportlab
 +, setuptools
-+, webcolors
-+, python
++, pythonOlder
  }:
  
  buildPythonPackage rec {
-   pname = "blockdiag";
--  version = "2.0.1";
-+  version = "3.0.0";
+   pname = "nwdiag";
+   version = "2.0.0";
 +  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "blockdiag";
-     repo = "blockdiag";
-     rev = version;
--    sha256 = "1cvcl66kf4wdh2n4fdk37zk59lp58wd2fhf84n7pbn0lilyksk5x";
-+    sha256 = "sha256-j8FoNUIJJOaahaol1MRPyY2jcPCEIlaAD4bmM2QKFFI=";
+-  src = fetchurl {
+-    url = "mirror://pypi/n/nwdiag/${pname}-${version}.tar.gz";
+-    sha256 = "1qkl1lq7cblr6fra2rjw3zlcccragp8384hpm4n7dkc5c3yzmmsw";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "blockdiag";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-PWLFJhXQeuUQQpGkXN2pEJs/1WECpJpUqWbGH3150TI=";
    };
  
--  propagatedBuildInputs = [ setuptools funcparserlib pillow webcolors reportlab docutils ];
+-  buildInputs = [ pep8 nose unittest2 docutils ];
 +  propagatedBuildInputs = [
++    blockdiag
 +    setuptools
-+    funcparserlib
-+    pillow
-+    webcolors
-+    reportlab
-+    docutils
 +  ];
 +
 +  checkInputs = [
-+    ephem
 +    nose
 +    pytestCheckHook
 +  ];
 +
 +  pytestFlagsArray = [
-+    "src/blockdiag/tests/"
-+  ];
-+
-+  disabledTests = [
-+    # Test require network access
-+    "test_app_cleans_up_images"
++    "src/nwdiag/tests/"
 +  ];
  
--  # require network and fail
+-  propagatedBuildInputs = [ blockdiag setuptools ];
++  disabledTests = [
++    # UnicodeEncodeError: 'latin-1' codec can't encode...
++    "test_setup_inline_svg_is_true_with_multibytes"
++  ];
+ 
+-  # tests fail
 -  doCheck = false;
 +  pythonImportsCheck = [
-+    "blockdiag"
++    "nwdiag"
 +  ];
  
    meta = with lib; {
-     description = "Generate block-diagram image from spec-text file (similar to Graphviz)";
+     description = "Generate network-diagram image from spec-text file (similar to Graphviz)";
