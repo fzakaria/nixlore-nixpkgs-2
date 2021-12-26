@@ -1,19 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.690 -> 2.0.692
-Date: Sun, 26 Dec 2021 09:12:22 +0000
-Message-ID: <152202.c1001135621@nixpkgs.nixlore.dev>
-In-Reply-To: <152202@nixpkgs.nixlore.dev>
-References: <152202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] boehmgc: revert "8.0.6 -> 8.2.0", experimental release
+Date: Sun, 26 Dec 2021 09:13:06 +0000
+Message-ID: <152205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152202#issuecomment-1001135621
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152205
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152202` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Revert also fixes build guile-3. Without it the build fails as:
 
-  1 package built:
+    error: builder for '/nix/store/v3vkr9vaxg278mdi6cv2a0jaqw8mn3xp-guile-3.0.7.drv' failed with exit code 2;
+       last 10 log lines:
+       >                  from alist.c:31:
+       > /nix/store/2dzi3ls093ffivpp6ykhb3wh33ngyaww-boehm-gc-8.2.0-dev/include/gc/gc.h:1784:11: fatal error: gc_pthread_redirects.h: No such file or directory
+       >  1784 | # include "gc_pthread_redirects.h"
+       >       |           ^~~~~~~~~~~~~~~~~~~~~~~~
 
-- checkov
+Upstream fixed it in master only.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152205
+base-commit: cacc9073e191e2a0fde77f56364fed061d222eaa
