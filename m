@@ -1,41 +1,43 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Mudlet: Update package and revert breaking change
-Date: Sun, 26 Dec 2021 17:38:16 +0000
-Message-ID: <152258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "mudlet: remove unneeded LUA_CPATH"
+Date: Sun, 26 Dec 2021 17:38:17 +0000
+Message-ID: <152258.patch.04fd2288300d@nixpkgs.nixlore.dev>
+In-Reply-To: <152258@nixpkgs.nixlore.dev>
+References: <152258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152258/commits/04fd2288300d491e7f711f866de614a4bbc16035
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@teto I reverted your change here since it indeed broke mudlet. It doesn't show up on startup of the application but start for example a game of avalon (just double click the icon on the popup window) and mudlet starts spewing lua issues in it's log.
-
+This reverts commit e9c921a301f76e4708d6361e5278651244791e35.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152258
-base-commit: fcb125441fdefeeea3e3f0a6dce725e7bce44fc7
+ pkgs/games/mudlet/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/mudlet/default.nix b/pkgs/games/mudlet/default.nix
+index 9d8898b119e1..139baece4a6f 100644
+--- a/pkgs/games/mudlet/default.nix
++++ b/pkgs/games/mudlet/default.nix
+@@ -2,9 +2,7 @@
+ , boost, libGLU, lua, cmake,  which, pkg-config, }:
+ 
+ let
+-  luaEnv = lua.withPackages(ps: with ps; [
+-    luazip luafilesystem lrexlib-pcre luasql-sqlite3 lua-yajl luautf8
+-  ]);
++  luaEnv = lua.withPackages(ps: with ps; [ luazip luafilesystem lrexlib-pcre luasql-sqlite3 lua-yajl luautf8 ]);
+ in
+ stdenv.mkDerivation rec {
+   pname = "mudlet";
+@@ -41,6 +39,8 @@ stdenv.mkDerivation rec {
+     cp -r ../mudlet.png $out/share/pixmaps/
+ 
+     makeQtWrapper $out/mudlet $out/bin/mudlet \
++      --set LUA_CPATH "${luaEnv}/lib/lua/${lua.luaversion}/?.so" \
++      --prefix LUA_PATH : "$NIX_LUA_PATH" \
+       --prefix LD_LIBRARY_PATH : "${libsForQt5.qtkeychain}/lib/" \
+       --run "cd $out";
+   '';
