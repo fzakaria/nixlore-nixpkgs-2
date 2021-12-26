@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clippy: fix build
-Date: Sun, 26 Dec 2021 10:53:42 +0000
-Message-ID: <152211.closed.1640516022@nixpkgs.nixlore.dev>
-In-Reply-To: <152211@nixpkgs.nixlore.dev>
-References: <152211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fast-ssh: init at 0.3.1
+Date: Sun, 26 Dec 2021 10:54:04 +0000
+Message-ID: <152154.r840071341@nixpkgs.nixlore.dev>
+In-Reply-To: <152154@nixpkgs.nixlore.dev>
+References: <152154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152211
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152154#pullrequestreview-840071341
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
