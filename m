@@ -1,38 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfis: 0.6.9 -> 0.6.10
-Date: Sun, 26 Dec 2021 08:50:38 +0000
-Message-ID: <152172.r840061634@nixpkgs.nixlore.dev>
-In-Reply-To: <152172@nixpkgs.nixlore.dev>
-References: <152172@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml-migrate-parsetree-2:_2.2.0_?= =?utf-8?q?=E2=86=92_2.3.0?=
+Date: Sun, 26 Dec 2021 08:51:00 +0000
+Message-ID: <152117.merged.1640508660@nixpkgs.nixlore.dev>
+In-Reply-To: <152117@nixpkgs.nixlore.dev>
+References: <152117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152172#pullrequestreview-840061634
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152117
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 152172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- alfis
-- alfis-nogui
-
-Result of `nixpkgs-review pr 152172` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- alfis
-- alfis-nogui
-
-Result of `nixpkgs-review pr 152172` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- alfis
-- alfis-nogui
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Merged into master as 6fcc9f249f38178ca29cd719dba9b2e62af41c89.
