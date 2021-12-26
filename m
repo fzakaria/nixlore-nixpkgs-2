@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scummvm: 2.5.0 -> 2.5.1
-Date: Sun, 26 Dec 2021 14:01:32 +0000
-Message-ID: <152232.patch.4bb52da8dffa@nixpkgs.nixlore.dev>
-In-Reply-To: <152232@nixpkgs.nixlore.dev>
-References: <152232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] sope: 5.3.0 -> 5.4.0
+Date: Sun, 26 Dec 2021 14:04:25 +0000
+Message-ID: <152233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152232/commits/4bb52da8dffaf2c72297cd12ea3485d96043ac27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152233
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/scummvm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #151754.
 
-diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
-index d7208265e39d..8de6206ecd08 100644
---- a/pkgs/games/scummvm/default.nix
-+++ b/pkgs/games/scummvm/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "scummvm";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchurl {
-     url = "http://scummvm.org/frs/scummvm/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256:08ynw1cmld41p4bwrw84gb1nv229va70i91qiqsjr3c2jnqy8zml";
-+    sha256 = "sha256-n9jbOORFYUS/jDTazffyBOdfGOjkSOwBzgjOgmoDXwE=";
-   };
- 
-   nativeBuildInputs = [ nasm ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152233
+base-commit: 9541cc36e3dd65759968b7d6b9056682d786fe7d
