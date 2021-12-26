@@ -1,16 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wt: 4.5.0 -> 4.6.1
-Date: Sun, 26 Dec 2021 03:57:56 +0000
-Message-ID: <152128.c1001103253@nixpkgs.nixlore.dev>
-In-Reply-To: <152128@nixpkgs.nixlore.dev>
-References: <152128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] KiCad: 5.1.12 -> 6.0.0; and a bunch of cleanup
+Date: Sun, 26 Dec 2021 04:06:44 +0000
+Message-ID: <152149.c1001103845@nixpkgs.nixlore.dev>
+In-Reply-To: <152149@nixpkgs.nixlore.dev>
+References: <152149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152128#issuecomment-1001103253
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152149#issuecomment-1001103845
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build wt4
-@ofborg build wt3
+i did a bunch more cleanup, most of it could have probably be a separate PR, but a lot of it ended up in the 6.0.0 update commit
