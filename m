@@ -1,42 +1,36 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mediathekview: libnotify missing?
-Date: Sun, 26 Dec 2021 17:34:38 +0000
-Message-ID: <152257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oonf-olsrd2: init at 0.15.1
+Date: Sun, 26 Dec 2021 17:37:45 +0000
+Message-ID: <152255.rc775268129@nixpkgs.nixlore.dev>
+In-Reply-To: <152255.patch.96931b60e984@nixpkgs.nixlore.dev>
+References: <152255@nixpkgs.nixlore.dev> <152255.patch.96931b60e984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152257
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152255#discussion_r775268129
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/tools/networking/oonf-olsrd2/default.nix b/pkgs/tools/networking/oonf-olsrd2/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "An adhoc wireless mesh routing daemon";
+> +    license = lib.licenses.bsd3;
+> +    homepage = "http://olsr.org/";
+> +    maintainers = with lib.maintainers; [ mkg20001 ];
+> +    platforms = with lib.platforms; linux;
+> +  };
 
-Running mediathekview produces the following error:
-
+```suggestion
+  meta = with lib; {
+    description = "An adhoc wireless mesh routing daemon";
+    license = licenses.bsd3;
+    homepage = "http://olsr.org/";
+    maintainers = with maintainers; [ mkg20001 ];
+    platforms = platforms.linux;
+  };
 ```
-...
-. failed to initialize libNotify
-java.lang.UnsatisfiedLinkError: Unable to load library 'libnotify.so.4':
-libnotify.so.4: cannot open shared object file: No such file or directory
-libnotify.so.4: cannot open shared object file: No such file or directory
-...
-```
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.80, NixOS, 21.05.4349.09650059d7f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"home-manager-21.11, lorri, mozilla-overlay, nixos-21.11.334797.6979c0e49bb, nixos-hardware, nixos-unstable-22.05pre340324.eac07edbd20, nixpkgs-21.11.334797.6979c0e49bb, nur"`
- - channels(addy): `"home-manager-21.11, lorri, mozilla-overlay, nixos-21.11.334797.6979c0e49bb, nixos-hardware, nixos-unstable-22.05pre340324.eac07edbd20, nixpkgs-21.11.334797.6979c0e49bb, nur"`
- - nixpkgs: `/home/addy/.nix-defexpr/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/152257
+Avoids the repetition of lib.
