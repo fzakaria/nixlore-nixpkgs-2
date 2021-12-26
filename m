@@ -1,57 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "felix-andreas" <felix-andreas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boehmgc: revert "8.0.6 -> 8.2.0", experimental release
-Date: Sun, 26 Dec 2021 09:13:07 +0000
-Message-ID: <152205.patch.3dce782b57cc@nixpkgs.nixlore.dev>
-In-Reply-To: <152205@nixpkgs.nixlore.dev>
-References: <152205@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_vala-language-server:_0.48.3_=E2=86=92_0.48.4?=
+Date: Sun, 26 Dec 2021 09:14:06 +0000
+Message-ID: <152206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152205/commits/3dce782b57ccc97a48e8a95893b1e9d35dbea00d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152206
+X-GitHub-Login: felix-andreas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert also fixes build guile-3. Without it the build fails as:
+###### Motivation for this change
 
-  error: builder for '/nix/store/v3vkr9vaxg278mdi6cv2a0jaqw8mn3xp-guile-3.0.7.drv' failed with exit code 2;
-       last 10 log lines:
-       >                  from alist.c:31:
-       > /nix/store/2dzi3ls093ffivpp6ykhb3wh33ngyaww-boehm-gc-8.2.0-dev/include/gc/gc.h:1784:11: fatal error: gc_pthread_redirects.h: No such file or directory
-       >  1784 | # include "gc_pthread_redirects.h"
-       >       |           ^~~~~~~~~~~~~~~~~~~~~~~~
+###### Things done
 
-Upstream fixed it in master only.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/boehm-gc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-index 4b53b74fa9fb..944fba33d6ec 100644
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ b/pkgs/development/libraries/boehm-gc/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl
- , autoreconfHook
--, enableLargeConfig ? false # doc: https://github.com/ivmai/bdwgc/blob/v8.2.0/doc/README.macros (LARGE_CONFIG)
-+, enableLargeConfig ? false # doc: https://github.com/ivmai/bdwgc/blob/v8.0.6/doc/README.macros (LARGE_CONFIG)
- , nix
- , nix_2_3
- , nixUnstable
-@@ -8,14 +8,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "boehm-gc";
--  version = "8.2.0";
-+  version = "8.0.6";
- 
-   src = fetchurl {
-     urls = [
-       "https://github.com/ivmai/bdwgc/releases/download/v${version}/gc-${version}.tar.gz"
-       "https://www.hboehm.info/gc/gc_source/gc-${version}.tar.gz"
-     ];
--    sha256 = "sha256-JUD3NWy3T2xbdTJsbTigZu3XljYf19TtJuSU2YVv7Y8=";
-+    sha256 = "3b4914abc9fa76593596773e4da671d7ed4d5390e3d46fbf2e5f155e121bea11";
-   };
- 
-   outputs = [ "out" "dev" "doc" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/152206
+base-commit: 6fcc9f249f38178ca29cd719dba9b2e62af41c89
