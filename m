@@ -1,13 +1,13 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nordzy-icon-theme: init at unstable-2021-12-14
-Date: Sun, 26 Dec 2021 13:04:18 +0000
-Message-ID: <150488.rc775239788@nixpkgs.nixlore.dev>
-In-Reply-To: <150488.patch.c42362918379@nixpkgs.nixlore.dev>
-References: <150488@nixpkgs.nixlore.dev> <150488.patch.c42362918379@nixpkgs.nixlore.dev>
+Date: Sun, 26 Dec 2021 14:29:51 +0000
+Message-ID: <150488.rc775249233@nixpkgs.nixlore.dev>
+In-Reply-To: <150488.rc775239788@nixpkgs.nixlore.dev>
+References: <150488@nixpkgs.nixlore.dev> <150488.rc775239788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150488#discussion_r775239788
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150488#discussion_r775249233
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +, lib
 > +, bash
 
-Maybe this can be removed from args?
+Oh yeah, makes sense after the change to `patchShebangs`
