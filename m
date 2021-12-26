@@ -1,17 +1,26 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `ocamlfind printconf destdir` is in `/nix/store` after 21.11 update
-Date: Sun, 26 Dec 2021 20:48:36 +0000
-Message-ID: <152028.c1001240158@nixpkgs.nixlore.dev>
-In-Reply-To: <152028@nixpkgs.nixlore.dev>
-References: <152028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nitransforms: init at 21.0.0
+Date: Sun, 26 Dec 2021 20:50:03 +0000
+Message-ID: <151901.r840111135@nixpkgs.nixlore.dev>
+In-Reply-To: <151901@nixpkgs.nixlore.dev>
+References: <151901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152028#issuecomment-1001240158
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151901#pullrequestreview-840111135
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the problem was introduced by https://github.com/NixOS/nixpkgs/pull/133008/commits/a3ab43d3a45338f845a0f8a12ed34e84c8b79dae
+Approved.
 
-Fixed in #152276
+LGTM :+1:
+
+Result of `nixpkgs-review pr 151901` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.nitransforms
+- python39Packages.nitransforms
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
