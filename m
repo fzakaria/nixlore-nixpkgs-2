@@ -1,40 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bimmer-connected: 0.8.5 -> 0.8.7
-Date: Sun, 26 Dec 2021 23:59:14 +0000
-Message-ID: <152296.patch.6ca3adacd3ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bimmer-connected: 0.8.5 -> 0.8.7
+Date: Sun, 26 Dec 2021 23:59:31 +0000
+Message-ID: <152296.c1001258995@nixpkgs.nixlore.dev>
 In-Reply-To: <152296@nixpkgs.nixlore.dev>
 References: <152296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152296/commits/6ca3adacd3ce69c326faeb7d8fbece601af83f0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152296#issuecomment-1001258995
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bimmer-connected/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
-index 2742d02d004f..004b7d4e3e09 100644
---- a/pkgs/development/python-modules/bimmer-connected/default.nix
-+++ b/pkgs/development/python-modules/bimmer-connected/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "bimmer-connected";
--  version = "0.8.5";
-+  version = "0.8.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "bimmerconnected";
-     repo = "bimmer_connected";
-     rev = version;
--    hash = "sha256-twVI84YCW+t9ar2vHN1OEiY5tT4/pHP29GnpWprdeHs=";
-+    hash = "sha256-nLZdaV341mULXIngkEqiLQeg4G2NDFGNg/AUozgJe74=";
-   };
- 
-   nativeBuildInputs = [
+@ofborg build home-assistant
