@@ -1,44 +1,61 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crystal: support aarch64-linux
-Date: Sun, 26 Dec 2021 21:35:40 +0000
-Message-ID: <152277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crystal: support aarch64-linux
+Date: Sun, 26 Dec 2021 21:35:41 +0000
+Message-ID: <152277.patch.8e9625ac2215@nixpkgs.nixlore.dev>
+In-Reply-To: <152277@nixpkgs.nixlore.dev>
+References: <152277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152277/commits/8e9625ac22151a1c223ffe5c9d382a5855c26ccd
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds `aarch64-linux` support for `crystal`.
-
-Upstream does not publish aarch64 bootstrap binaries, so grab them from Alpine.
-
-I tested running an aarch64-linux crystal program built from this for a few days and it worked ok.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream does not publish aarch64-linux bootstrap binaries, so grab
+them from Alpine
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152277
-base-commit: f5e0607ac1a6502092ce4ebfda7854f3ccb60348
+ pkgs/development/compilers/crystal/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+index 4ac820b7e015..280e0fdd2307 100644
+--- a/pkgs/development/compilers/crystal/default.nix
++++ b/pkgs/development/compilers/crystal/default.nix
+@@ -33,6 +33,7 @@ let
+     i686-linux = "linux-i686";
+     x86_64-darwin = "darwin-x86_64";
+     aarch64-darwin = "darwin-universal";
++    aarch64-linux = "linux-aarch64";
+   };
+ 
+   arch = archs.${stdenv.system} or (throw "system ${stdenv.system} not supported");
+@@ -40,13 +41,19 @@ let
+ 
+   checkInputs = [ git gmp openssl readline libxml2 libyaml ];
+ 
++  binaryUrl = version: rel:
++    if arch == archs.aarch64-linux then
++      "https://dev.alpinelinux.org/archive/crystal/crystal-${version}-aarch64-alpine-linux-musl.tar.gz"
++    else
++      "https://github.com/crystal-lang/crystal/releases/download/${version}/crystal-${version}-${toString rel}-${arch}.tar.gz";
++
+   genericBinary = { version, sha256s, rel ? 1 }:
+     stdenv.mkDerivation rec {
+       pname = "crystal-binary";
+       inherit version;
+ 
+       src = fetchurl {
+-        url = "https://github.com/crystal-lang/crystal/releases/download/${version}/crystal-${version}-${toString rel}-${arch}.tar.gz";
++        url = binaryUrl version rel;
+         sha256 = sha256s.${stdenv.system};
+       };
+ 
+@@ -225,6 +232,7 @@ rec {
+       x86_64-linux = "1949argajiyqyq09824yj3wjyv88gd8wbf20xh895saqfykiq880";
+       i686-linux = "0w0f4fwr2ijhx59i7ppicbh05hfmq7vffmgl7lal6im945m29vch";
+       x86_64-darwin = "01n0rf8zh551vv8wq3h0ifnsai0fz9a77yq87xx81y9dscl9h099";
++      aarch64-linux = "0sns7l4q3z82qi3dc2r4p63f4s8hvifqzgq56ykwyrvawynjhd53";
+     };
+   };
+ 
