@@ -1,24 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torrent7z: init at 1.3
-Date: Sun, 26 Dec 2021 17:41:03 +0000
-Message-ID: <152228.rc775268438@nixpkgs.nixlore.dev>
-In-Reply-To: <152228.patch.c033826f3960@nixpkgs.nixlore.dev>
-References: <152228@nixpkgs.nixlore.dev> <152228.patch.c033826f3960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitty: 0.3.0 -> 0.5.0
+Date: Sun, 26 Dec 2021 17:41:51 +0000
+Message-ID: <152241.c1001220168@nixpkgs.nixlore.dev>
+In-Reply-To: <152241@nixpkgs.nixlore.dev>
+References: <152241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152228#discussion_r775268438
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152241#issuecomment-1001220168
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/torrent7z/default.nix b/pkgs/tools/archivers/torrent7z/default.nix
-> @@ -0,0 +1,44 @@
-> +{ stdenv, fetchFromGitHub, fetchpatch, lib, ncurses }:
-
-```suggestion
-{ lib, stdenv, fetchFromGitHub, ncurses }:
-```
-`fetchpatch` is not used
-
-Arguments should be listed in the order used with the exception of lib, which always goes first
+duplicate of #152237
