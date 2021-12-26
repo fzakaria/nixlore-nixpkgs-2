@@ -1,15 +1,24 @@
-From: "dguenther" <dguenther@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.62.3 -> 1.63.0
-Date: Sun, 26 Dec 2021 20:52:39 +0000
-Message-ID: <150501.closed.1640551959@nixpkgs.nixlore.dev>
-In-Reply-To: <150501@nixpkgs.nixlore.dev>
-References: <150501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ammonite: 2.4.1 -> 2.5.0
+Date: Sun, 26 Dec 2021 22:53:28 +0000
+Message-ID: <150510.r840116077@nixpkgs.nixlore.dev>
+In-Reply-To: <150510@nixpkgs.nixlore.dev>
+References: <150510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150501
-X-GitHub-Login: dguenther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150510#pullrequestreview-840116077
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 150510 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- ammonite (ammonite_2_13)
+- ammonite_2_12
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
