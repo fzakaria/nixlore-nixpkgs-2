@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs: request to add withXinput2 argument. (--with-xinput2)
-Date: Sun, 26 Dec 2021 11:41:01 +0000
-Message-ID: <152216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monotone: ping boost_170 to fix build
+Date: Sun, 26 Dec 2021 11:44:08 +0000
+Message-ID: <152208.merged.1640519048@nixpkgs.nixlore.dev>
+In-Reply-To: <152208@nixpkgs.nixlore.dev>
+References: <152208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152216
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152208
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[See News](https://github.com/emacs-mirror/emacs/blob/97133fb3d0ae59e391a94c6189719318cb44a232/etc/NEWS#L59)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/152216
+Merged into master as ea7b03bf80a86cc1ef7ccd892898a8204032fc09.
