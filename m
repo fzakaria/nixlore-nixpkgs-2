@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-doc: 0.5.1 -> 0.5.2
-Date: Sun, 26 Dec 2021 03:48:22 +0000
-Message-ID: <152038.merged.1640490502@nixpkgs.nixlore.dev>
-In-Reply-To: <152038@nixpkgs.nixlore.dev>
-References: <152038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clapper: 0.4.0 -> 0.4.1
+Date: Sun, 26 Dec 2021 04:38:10 +0000
+Message-ID: <151962.r840049126@nixpkgs.nixlore.dev>
+In-Reply-To: <151962@nixpkgs.nixlore.dev>
+References: <151962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152038
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151962#pullrequestreview-840049126
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2f1ef8b476c07a025522df5809575e3736ed712.
+Approved.
+
+LGTM. Great instructions on how to test this locally. Handy bot!
+
+Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>
