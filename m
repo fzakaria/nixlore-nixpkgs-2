@@ -1,39 +1,39 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Octoprint not building on unstable/master for aarch64-linux due to sarge test failing
-Date: Sun, 26 Dec 2021 14:28:55 +0000
-Message-ID: <152226.c1001191316@nixpkgs.nixlore.dev>
-In-Reply-To: <152226@nixpkgs.nixlore.dev>
-References: <152226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitty: 0.3.0 -> 0.5.0
+Date: Sun, 26 Dec 2021 14:32:25 +0000
+Message-ID: <152237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152226#issuecomment-1001191316
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152237
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some further information:
+###### Motivation for this change
 
-`Python39Packages.sarge` doesn't build on aarch64-linux either:
-```
-nix build github:NixOS/nixpkgs/nixos-unstable#python39Packages.sarge
-error: builder for '/nix/store/rilwkgdy2sqb9dpr55l42vnwva2j12y2-python3.9-sarge-0.1.7.drv' failed with exit code 1;
-       last 10 log lines:
-       >   /build/source/test_sarge.py:374: DeprecationWarning: invalid escape sequence \
-       >     parse_command_line('abc \ "def"')
-       >
-       > <unknown>:374
-       >   <unknown>:374: DeprecationWarning: invalid escape sequence \
-       >
-       > -- Docs: https://docs.pytest.org/en/stable/warnings.html
-       > =========================== short test summary info ============================
-       > FAILED test_sarge.py::SargeTest::test_timeout - subprocess.TimeoutExpired: Co...
-       > ============= 1 failed, 58 passed, 2 warnings in 76.40s (0:01:16) ==============
-       For full logs, run 'nix log /nix/store/rilwkgdy2sqb9dpr55l42vnwva2j12y2-python3.9-sarge-0.1.7.drv'.
-```
-notice the same `nix log` path..
+###### Things done
 
-When looking at sarge I noticed a version bump from 0.1.7 to 0.1.7.post1 not long ago.
-Updating sarge locally enables me build sarge, as well as octoprint.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I'll post a PR later on today with an updated sarge.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152237
+base-commit: 9591b406c4d30d3a19c78b860deee6851730ec0b
