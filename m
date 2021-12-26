@@ -1,55 +1,33 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kalendar: Segmentation fault on startup
-Date: Sun, 26 Dec 2021 22:13:01 +0000
-Message-ID: <152284@nixpkgs.nixlore.dev>
+Subject: `vscode-extensions.matklad.rust-analyzer` broken on `aarch64-darwin` due to `keytar` dependency missing framework build inputs
+Date: Sun, 26 Dec 2021 22:22:15 +0000
+Message-ID: <152285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152284
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152285
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-The application `kalendar` segfaults on startup.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix-shell -p kalendar
-2. kalendar
-
-### Expected behavior
-Application starts
-
-### Additional context
+`vscode-extensions.matklad.rust-analyzer` has been broken on `aarch64-darwin` since #147373 with build log failures that look like (excerpting from <https://hydra.nixos.org/build/161724798/nixlog/2>):
 ```
-~ via ❄  impure (shell)
-» kalendar
-org.kde.pim.akonadicore: Unable to execute akonadi_control, falling back to D-Bus auto-launch
-org.kde.pim.akonadicore: Unable to execute akonadi_control, falling back to D-Bus auto-launch
-org.kde.pim.akonadicore: Unable to execute akonadi_control, falling back to D-Bus auto-launch
-kf.kirigami: Warning: Theme implementations should use Kirigami.BasicThemeDefinition for its root item
-kf.kirigami: Failed to find a Kirigami platform plugin
-qrc:/ScheduleView.qml:47: TypeError: Cannot read property 'item' of null
-qrc:/ScheduleView.qml:77: TypeError: Cannot read property 'firstDayOfMonth' of null
-qrc:/DatePicker.qml:27: TypeError: Cannot read property 'startDate' of null
-zsh: segmentation fault (core dumped)  kalendar
+...
+../src/keytar_mac.cc:1:10: fatal error: 'Security/Security.h' file not found
+#include <Security/Security.h>
+         ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make: *** [keytar.target.mk:129: Release/obj.target/keytar/src/keytar_mac.o] Error 1
 ```
+Another patch #149120, fixed a related issue but did not fix the keytar dependency on Darwin.
+
+Fortunately, adding the necessary frameworks as conditional-on-darwin nativeBuildInputs in a manner similar to the way that `lib secret` is added by #149120 fixes things here too.
+
+(PR incoming once I finish writing it up.)
+
 ### Notify maintainers
-@chuangzhu
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.87, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.1`
- - channels(root): `""`
- - channels(pinpox): `"home-manager"`
- - nixpkgs: `/nix/store/293cqgx8pcmkcn9mx5ln6i9nwvxv274r-source````
+@bkchr, @mweinelt (and @oxalica as a courtesy, though I know she has recently stepped down from maintaining the vscode extension)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/152284
+GitHub: https://github.com/NixOS/nixpkgs/issues/152285
