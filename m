@@ -1,40 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] radicale: 3.0.6 -> 3.1.0
-Date: Sun, 26 Dec 2021 23:53:35 +0000
-Message-ID: <152295.patch.a06f28189a0e@nixpkgs.nixlore.dev>
-In-Reply-To: <152295@nixpkgs.nixlore.dev>
-References: <152295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bimmer-connected: 0.8.5 -> 0.8.7
+Date: Sun, 26 Dec 2021 23:59:13 +0000
+Message-ID: <152296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152295/commits/a06f28189a0e246729d21983af25ea981b62362e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152296
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Kozea/Radicale/blob/v3.1.0/NEWS.md
----
- pkgs/servers/radicale/3.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/radicale/3.x.nix b/pkgs/servers/radicale/3.x.nix
-index 25f4d4b69c01..9d9fb16f4eb7 100644
---- a/pkgs/servers/radicale/3.x.nix
-+++ b/pkgs/servers/radicale/3.x.nix
-@@ -2,13 +2,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "radicale";
--  version = "3.0.6";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Kozea";
-     repo = "Radicale";
--    rev = version;
--    sha256 = "1xlsvrmx6jhi71j6j8z9sli5vwxasivzjyqf8zq8r0l5p7350clf";
-+    rev = "v${version}";
-+    hash = "sha256-LtPv+3FQMGC2YP2+1cSPZVUIzrUhteJTl58+JdvGcQg=";
-   };
- 
-   postPatch = ''
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152296
+base-commit: c7be038ad1da4196f0ea67899a745c101df36f4c
