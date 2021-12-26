@@ -1,65 +1,27 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/logrotate: rotate login/logout logs by default
-Date: Sun, 26 Dec 2021 12:25:40 +0000
-Message-ID: <152223.patch.f7ff512d6ddd@nixpkgs.nixlore.dev>
-In-Reply-To: <152223@nixpkgs.nixlore.dev>
-References: <152223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update Electron
+Date: Sun, 26 Dec 2021 12:40:50 +0000
+Message-ID: <152224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152223/commits/f7ff512d6dddfbbb9f02bc35cb2d1ef21137798e
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152224
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/logging/logrotate.nix | 22 ++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+###### Motivation for this change
+https://github.com/electron/electron/releases/tag/v14.2.3
 
-diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
-index 3467cdf5abf6..8cef4e8c083a 100644
---- a/nixos/modules/services/logging/logrotate.nix
-+++ b/nixos/modules/services/logging/logrotate.nix
-@@ -4,6 +4,7 @@ with lib;
- 
- let
-   cfg = config.services.logrotate;
-+  inherit (config.users) groups;
- 
-   pathOpts = { name, ... }:  {
-     options = {
-@@ -23,6 +24,8 @@ let
- 
-       path = mkOption {
-         type = with types; either str (listOf str);
-+        default = name;
-+        defaultText = "attribute name";
-         description = ''
-           The path to log files to be rotated.
-           Spaces are allowed and normal shell quoting rules apply,
-@@ -160,6 +163,25 @@ in
-       }
-     ) cfg.paths;
- 
-+    services.logrotate = {
-+      paths = {
-+        "/var/log/btmp" = {
-+          frequency = mkDefault "monthly";
-+          keep = mkDefault 1;
-+          extraConfig = ''
-+            create 0660 root ${groups.utmp.name}
-+          '';
-+        };
-+        "/var/log/wtmp" = {
-+          frequency = mkDefault "monthly";
-+          keep = mkDefault 1;
-+          extraConfig = ''
-+            create 0664 root ${groups.utmp.name}
-+          '';
-+        };
-+      };
-+    };
-+
-     systemd.services.logrotate = {
-       description = "Logrotate Service";
-       wantedBy = [ "multi-user.target" ];
+https://github.com/electron/electron/releases/tag/v15.3.4
+
+https://github.com/electron/electron/releases/tag/v16.0.5
+
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152224
+base-commit: ea7b03bf80a86cc1ef7ccd892898a8204032fc09
