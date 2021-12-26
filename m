@@ -1,15 +1,17 @@
-From: "nixinator" <nixinator@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdogs-dsl: mark as broken on darwin
-Date: Sun, 26 Dec 2021 00:57:57 +0000
-Message-ID: <151100.r840043962@nixpkgs.nixlore.dev>
-In-Reply-To: <151100@nixpkgs.nixlore.dev>
-References: <151100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: fix cross compilation
+Date: Sun, 26 Dec 2021 01:06:44 +0000
+Message-ID: <151184.c1001090102@nixpkgs.nixlore.dev>
+In-Reply-To: <151184@nixpkgs.nixlore.dev>
+References: <151184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151100#pullrequestreview-840043962
-X-GitHub-Login: nixinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151184#issuecomment-1001090102
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a bit late as it xmas...but LGTM. This may be able to run on darwin one day, but not today.
+> When cross-building librsvg from master it compiles, so I'm not sure what this solves. Is this PR maybe obsoleted by some other change?
+
+Rust targets only slightly differs from nixpkgs targets, thus for aarch64-linux it crosses out of the box, but that's not the case for riscv64-linux.
