@@ -1,15 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php74Packages.composer: 2.1.14 -> 2.2.1
-Date: Sun, 26 Dec 2021 17:49:40 +0000
-Message-ID: <152082.merged.1640540980@nixpkgs.nixlore.dev>
-In-Reply-To: <152082@nixpkgs.nixlore.dev>
-References: <152082@nixpkgs.nixlore.dev>
+Subject: Re: mediathekview: log4j backport needed
+Date: Sun, 26 Dec 2021 17:55:21 +0000
+Message-ID: <152259.c1001221840@nixpkgs.nixlore.dev>
+In-Reply-To: <152259@nixpkgs.nixlore.dev>
+References: <152259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152082
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152259#issuecomment-1001221840
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59b2ed7599c77be71f1d5a1bd05258c35aa28e89.
+Might work https://logging.apache.org/log4j/2.x/security.html:
+
+```
+Otherwise, in any release other than 2.16.0, you may remove the JndiLookup class from the classpath: zip -q -d log4j-core-*.jar org/apache/logging/log4j/core/lookup/JndiLookup.class
+```
