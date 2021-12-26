@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-plugins: 1.2.5 -> 1.2.6
-Date: Sun, 26 Dec 2021 11:10:22 +0000
-Message-ID: <151649.c1001158173@nixpkgs.nixlore.dev>
-In-Reply-To: <151649@nixpkgs.nixlore.dev>
-References: <151649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-yubikey: init at 0.2.0
+Date: Sun, 26 Dec 2021 11:42:46 +0000
+Message-ID: <152042.r840075014@nixpkgs.nixlore.dev>
+In-Reply-To: <152042@nixpkgs.nixlore.dev>
+References: <152042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151649#issuecomment-1001158173
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152042#pullrequestreview-840075014
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #151357
+Approved.
+
+Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
