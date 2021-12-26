@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compass: regenerate gem files
-Date: Thu, 16 Dec 2021 13:12:11 +0000
-Message-ID: <143468.merged.1639660331@nixpkgs.nixlore.dev>
-In-Reply-To: <143468@nixpkgs.nixlore.dev>
-References: <143468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agi: 2.1.0-dev-20210820 -> 2.1.0-dev-20210924
+Date: Sun, 26 Dec 2021 08:01:49 +0000
+Message-ID: <143262.c1001120798@nixpkgs.nixlore.dev>
+In-Reply-To: <143262@nixpkgs.nixlore.dev>
+References: <143262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143468
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143262#issuecomment-1001120798
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d40d29ab7f94f5c6ef4e9ee00b43f2bf52a8c0e.
+Result of `nixpkgs-review pr 143262` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- agi
