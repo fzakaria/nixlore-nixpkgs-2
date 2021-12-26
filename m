@@ -1,40 +1,86 @@
-From: "babbaj" <babbaj@users.noreply.github.com>
+From: "Babbaj" <babbaj45@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] looking-glass-client: B4 -> B5.0.1
-Date: Sun, 26 Dec 2021 02:16:21 +0000
-Message-ID: <152171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] looking-glass-client: B4 -> B5.0.1
+Date: Sun, 26 Dec 2021 02:16:22 +0000
+Message-ID: <152171.patch.e8f32285b8d1@nixpkgs.nixlore.dev>
+In-Reply-To: <152171@nixpkgs.nixlore.dev>
+References: <152171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152171/commits/e8f32285b8d1abefb527c9e436c01d26d86cec76
 X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.patreon.com/posts/looking-glass-5-60336916
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152171
-base-commit: eb9d896be031f146fc200e3e947f78f0234943ac
+ .../looking-glass-client/default.nix          | 37 +++++++++++++------
+ 1 file changed, 25 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
+index 0d158cc3f96f..5d2be06db0a3 100644
+--- a/pkgs/applications/virtualization/looking-glass-client/default.nix
++++ b/pkgs/applications/virtualization/looking-glass-client/default.nix
+@@ -1,8 +1,7 @@
+-
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, makeDesktopItem, cmake, pkg-config
+-, SDL, SDL2_ttf, freefont_ttf, spice-protocol, nettle, libbfd, fontconfig
+-, libXi, libXScrnSaver, libXinerama
+-, wayland, wayland-protocols
++{ stdenv, lib, fetchFromGitHub, makeDesktopItem, cmake, pkg-config
++, freefont_ttf, spice-protocol, nettle, libbfd, fontconfig, libffi, expat
++, libxkbcommon, libGL, libXext, libXrandr, libXi, libXScrnSaver, libXinerama
++, libXcursor, libXpresent, wayland, wayland-protocols
+ }:
+ 
+ let
+@@ -17,29 +16,43 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "looking-glass-client";
+-  version = "B4";
++  version = "B5.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gnif";
+     repo = "LookingGlass";
+     rev = version;
+-    sha256 = "0fwmz0l1dcfwklgvxmv0galgj2q3nss90kc3jwgf6n80x27rsnhf";
++    sha256 = "sha256-UzZQU5SzJ2mo9QBweQB0VJSnKfzgTG5QaKpIQN/6LCE=";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+   buildInputs = [
+-    SDL SDL2_ttf freefont_ttf spice-protocol
+-    libbfd nettle fontconfig
+-    libXi libXScrnSaver libXinerama
+-    wayland wayland-protocols
++    libGL
++    freefont_ttf
++    spice-protocol
++    expat
++    libbfd
++    nettle
++    fontconfig
++    libffi
++    libxkbcommon
++    libXi
++    libXScrnSaver
++    libXinerama
++    libXcursor
++    libXpresent
++    libXext
++    libXrandr
++    wayland
++    wayland-protocols
+   ];
+ 
+   NIX_CFLAGS_COMPILE = "-mavx"; # Fix some sort of AVX compiler problem.
+ 
+   postUnpack = ''
+-    echo $version > source/VERSION
++    echo ${src.rev} > source/VERSION
+     export sourceRoot="source/client"
+   '';
+ 
