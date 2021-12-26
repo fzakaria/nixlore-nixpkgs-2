@@ -1,84 +1,159 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.seqdiag: 2.0.0 -> 3.0.0
-Date: Sun, 26 Dec 2021 19:16:36 +0000
-Message-ID: <152267.patch.ed49185af1e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.sphinxcontrib-*diag: disable on older Python releases
+Date: Sun, 26 Dec 2021 19:16:37 +0000
+Message-ID: <152267.patch.0346175d0c2b@nixpkgs.nixlore.dev>
 In-Reply-To: <152267@nixpkgs.nixlore.dev>
 References: <152267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152267/commits/ed49185af1e5679d1c18d9646d21702846f0a91e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152267/commits/0346175d0c2b3d14a36e7b43176f71f1b9225aec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/seqdiag/default.nix        | 48 ++++++++++++++-----
- 1 file changed, 36 insertions(+), 12 deletions(-)
+ .../sphinxcontrib-actdiag/default.nix         | 16 ++++++++++++---
+ .../sphinxcontrib-nwdiag/default.nix          | 20 ++++++++++++++-----
+ .../sphinxcontrib-seqdiag/default.nix         | 20 ++++++++++++++-----
+ 3 files changed, 43 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/seqdiag/default.nix b/pkgs/development/python-modules/seqdiag/default.nix
-index 2ae9defc504e..c27a2eb2c91c 100644
---- a/pkgs/development/python-modules/seqdiag/default.nix
-+++ b/pkgs/development/python-modules/seqdiag/default.nix
-@@ -1,25 +1,49 @@
--{ lib, fetchurl, buildPythonPackage, isPy27, pep8, nose, unittest2, docutils
-+{ lib
+diff --git a/pkgs/development/python-modules/sphinxcontrib-actdiag/default.nix b/pkgs/development/python-modules/sphinxcontrib-actdiag/default.nix
+index 8f93a5364bb1..32470e98b4e0 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-actdiag/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-actdiag/default.nix
+@@ -4,25 +4,35 @@
+ , sphinx
+ , actdiag
  , blockdiag
-+, buildPythonPackage
-+, fetchFromGitHub
-+, nose
-+, pytestCheckHook
 +, pythonOlder
-+, setuptools
  }:
  
  buildPythonPackage rec {
-   pname = "seqdiag";
--  version = "2.0.0";
--  disabled = isPy27;
-+  version = "3.0.0";
+   pname = "sphinxcontrib-actdiag";
+   version = "3.0.0";
 +  format = "setuptools";
- 
--  src = fetchurl {
--    url = "mirror://pypi/s/seqdiag/${pname}-${version}.tar.gz";
--    sha256 = "0k7j4f9j3d0325piwvbv90nfh0wzfk2n6s73s6h6nsxmqshcgswk";
-+  disabled = pythonOlder "3.7";
 +
-+  src = fetchFromGitHub {
-+    owner = "blockdiag";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-Dh9JMx50Nexi0q39rYr9MpkKmQRAfT7lzsNOXoTuphg=";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-PFXUVP/Due/nwg8q2vAiGZuCVhLTLyAL6KSXqofg+B8=";
    };
  
--  buildInputs = [ pep8 nose unittest2 docutils ];
+-  propagatedBuildInputs = [ sphinx actdiag blockdiag ];
 +  propagatedBuildInputs = [
++    actdiag
 +    blockdiag
-+    setuptools
-+  ];
-+
-+  checkInputs = [
-+    nose
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [
-+    "src/seqdiag/tests/"
++    sphinx
 +  ];
  
--  propagatedBuildInputs = [ blockdiag ];
-+  disabledTests = [
-+    # UnicodeEncodeError: 'latin-1' codec can't encode...
-+    "test_setup_inline_svg_is_true_with_multibytes"
-+  ];
- 
--  # Tests fail:
--  #   ...
--  #   ERROR: Failure: OSError ([Errno 2] No such file or directory: '/tmp/nix-build-python2.7-seqdiag-0.9.0.drv-0/seqdiag-0.9.0/src/seqdiag/tests/diagrams/')
--  doCheck = false;
+-  pythonImportsCheck = [ "sphinxcontrib.actdiag" ];
 +  pythonImportsCheck = [
-+    "seqdiag"
++    "sphinxcontrib.actdiag"
 +  ];
  
    meta = with lib; {
-     description = "Generate sequence-diagram image from spec-text file (similar to Graphviz)";
+     description = "Sphinx actdiag extension";
+     homepage = "https://github.com/blockdiag/sphinxcontrib-actdiag";
+-    maintainers = with maintainers; [ davidtwco ];
+     license = licenses.bsd2;
++    maintainers = with maintainers; [ davidtwco ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/sphinxcontrib-nwdiag/default.nix b/pkgs/development/python-modules/sphinxcontrib-nwdiag/default.nix
+index 10963a73a912..47573ad609a8 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-nwdiag/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-nwdiag/default.nix
+@@ -1,28 +1,38 @@
+ { lib
++, blockdiag
+ , buildPythonPackage
+ , fetchPypi
+-, sphinx
+-, blockdiag
+ , nwdiag
++, pythonOlder
++, sphinx
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sphinxcontrib-nwdiag";
+   version = "2.0.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-bula1DutRv6NwfZRhciZfLHRZmXu42p+qvbeExN/+Fk=";
+   };
+ 
+-  propagatedBuildInputs = [ sphinx blockdiag nwdiag ];
++  propagatedBuildInputs = [
++    blockdiag
++    nwdiag
++    sphinx
++  ];
+ 
+-  pythonImportsCheck = [ "sphinxcontrib.nwdiag" ];
++  pythonImportsCheck = [
++    "sphinxcontrib.nwdiag"
++  ];
+ 
+   meta = with lib; {
+     description = "Sphinx nwdiag extension";
+     homepage = "https://github.com/blockdiag/sphinxcontrib-nwdiag";
+-    maintainers = with maintainers; [ davidtwco ];
+     license = licenses.bsd2;
++    maintainers = with maintainers; [ davidtwco ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix b/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix
+index 8d2541e62951..cc3a96086e4e 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix
+@@ -1,28 +1,38 @@
+ { lib
++, blockdiag
+ , buildPythonPackage
+ , fetchPypi
+-, sphinx
+-, blockdiag
++, pythonOlder
+ , seqdiag
++, sphinx
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sphinxcontrib-seqdiag";
+   version = "3.0.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-QH5IeXZz9x2Ujp/6BHFsrB2ZqeyPYW3jdk1C0DNBZXQ=";
+   };
+ 
+-  propagatedBuildInputs = [ sphinx blockdiag seqdiag ];
++  propagatedBuildInputs = [
++    blockdiag
++    seqdiag
++    sphinx
++  ];
+ 
+-  pythonImportsCheck = [ "sphinxcontrib.seqdiag" ];
++  pythonImportsCheck = [
++    "sphinxcontrib.seqdiag"
++  ];
+ 
+   meta = with lib; {
+     description = "Sphinx seqdiag extension";
+     homepage = "https://github.com/blockdiag/sphinxcontrib-seqdiag";
+-    maintainers = with maintainers; [ davidtwco ];
+     license = licenses.bsd2;
++    maintainers = with maintainers; [ davidtwco ];
+   };
+ }
