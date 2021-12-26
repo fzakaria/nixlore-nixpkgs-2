@@ -1,15 +1,21 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgetx: init at 2.6.0
-Date: Sun, 26 Dec 2021 19:47:55 +0000
-Message-ID: <152091.r840108501@nixpkgs.nixlore.dev>
-In-Reply-To: <152091@nixpkgs.nixlore.dev>
-References: <152091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarge: (0.1.7 -> 0.1.7.post1). Fix octoprint on raspberry (aarch64-linux)
+Date: Sun, 26 Dec 2021 19:49:49 +0000
+Message-ID: <152268.c1001232632@nixpkgs.nixlore.dev>
+In-Reply-To: <152268@nixpkgs.nixlore.dev>
+References: <152268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152091#pullrequestreview-840108501
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152268#issuecomment-1001232632
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 152268` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- octoprint
+- python38Packages.sarge
+- python39Packages.sarge
