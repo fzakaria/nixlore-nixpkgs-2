@@ -1,23 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] KiCad: 5.1.12 -> 6.0.0; and a bunch of cleanup
-Date: Sun, 26 Dec 2021 14:27:28 +0000
-Message-ID: <152149.rc775249044@nixpkgs.nixlore.dev>
-In-Reply-To: <152149.rc775195048@nixpkgs.nixlore.dev>
-References: <152149@nixpkgs.nixlore.dev> <152149.rc775195048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update Electron
+Date: Sun, 26 Dec 2021 14:28:28 +0000
+Message-ID: <152224.merged.1640528908@nixpkgs.nixlore.dev>
+In-Reply-To: <152224@nixpkgs.nixlore.dev>
+References: <152224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152149#discussion_r775249044
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152224
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
-> @@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
->    ++ optionals (!withScripting) [
->      "-DKICAD_SCRIPTING_WXPYTHON=OFF"
->    ]
-> -  ++ optional (withNgspice) "-DKICAD_SPICE=ON"
-> +  ++ optional (!withNgspice) "-DKICAD_SPICE=OFF"
-
-why would i do that if i can make it work instead?
+Merged into master as 9591b406c4d30d3a19c78b860deee6851730ec0b.
