@@ -1,43 +1,21 @@
-From: "lagunoff" <lagunoff@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Problem with RDRAND on AMD Ryzen
-Date: Sun, 26 Dec 2021 19:57:39 +0000
-Message-ID: <152270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarge: (0.1.7 -> 0.1.7.post1). Fix octoprint on raspberry (aarch64-linux)
+Date: Sun, 26 Dec 2021 19:59:44 +0000
+Message-ID: <152268.c1001233563@nixpkgs.nixlore.dev>
+In-Reply-To: <152268@nixpkgs.nixlore.dev>
+References: <152268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152270
-X-GitHub-Login: lagunoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152268#issuecomment-1001233563
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When I try to upgrade the system from nixos-20.09 it won't start with following error:
-```
-terminate called after throwing an instance of 'std::runtime_error'
-  what():  random_device: rdrand failed
-```
-Same thing if I try to install something from unstable (`https://nixos.org/channels/nixos-unstable`) . 
-```console
-$ nix-channel --list
-nixos https://nixos.org/channels/nixos-20.09
-unstable https://nixos.org/channels/nixos-unstable
-$ nix-env -iA unstable.tdesktop
-$ telegram-desktop
-terminate called after throwing an instance of 'std::runtime_error'
-  what():  random_device: rdrand failed
-[1]    28708 abort (core dumped)  telegram-desktop
-```
-Currently running `nixos-20.09` on `AMD Ryzen 9 5950X` it seems nixos-20.09 is the last release that can work with Ryzen processors 
+Result of `nixpkgs-review pr 152268` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-1. Running  nixos-20.09 on AMD Ryzen try to upgrade it to  nixos-21.11
-2. It won't upgrade showing this error message:
-```console
-building Nix...
-building the system configuration...
-terminate called after throwing an instance of 'std::runtime_error'
-  what():  random_device: rdrand fail
-```
+  3 packages failed to build:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/152270
+- octoprint
+- python38Packages.sarge
+- python39Packages.sarge
