@@ -1,53 +1,46 @@
-From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scikitimage: 0.18.3 -> 0.19.1
-Date: Sun, 26 Dec 2021 11:54:58 +0000
-Message-ID: <152219.patch.1f4d200fd6b0@nixpkgs.nixlore.dev>
-In-Reply-To: <152219@nixpkgs.nixlore.dev>
-References: <152219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modules/nixos-containers: add forceHostPath option for bindMounts
+Date: Sun, 26 Dec 2021 12:01:51 +0000
+Message-ID: <152220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152219/commits/1f4d200fd6b0eabc71f02b609cd08a93c9f09e96
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152220
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scikit-image/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+###### Motivation for this change
+I have a service that communicates with host's other service with a unix domain socket in `/run/myservice/myservice.sock`.
+For security purposes, I didn't want to bindMount the entire `/run` directory (I actually tried anyway and nix refuses because of some special folders) so I tried to only mount `/run/myservice` directory.
 
-diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
-index b06c1cb5db48..813de009290f 100644
---- a/pkgs/development/python-modules/scikit-image/default.nix
-+++ b/pkgs/development/python-modules/scikit-image/default.nix
-@@ -4,6 +4,7 @@
- , buildPythonPackage
- , python
- , cython
-+, pythran
- , numpy
- , scipy
- , matplotlib
-@@ -22,18 +23,19 @@ let
-   installedPackageRoot = "${builtins.placeholder "out"}/${python.sitePackages}";
- in buildPythonPackage rec {
-   pname = "scikit-image";
--  version = "0.18.3";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0a2h3bw5rkk23k4r04qc9maccg00nddssd7lfsps8nhp5agk1vyh";
-+    sha256 = "09wy21zcq03grb0lj35pp46l44qp08a9q9ijkglqa428f3wp7nma";
-   };
- 
-   patches = [ ./add-testing-data.patch ];
- 
--  nativeBuildInputs = [ cython ];
-+  # pythran isn't necessary for building but is imported in `setup.py`.
-+  nativeBuildInputs = [ cython pythran ];
- 
-   propagatedBuildInputs = [
-     cloudpickle
+Problem is that this is in `/run` so it gets deleted at reboot. And it doesn't exist anymore when rebooting the container.
+
+So nixos-container complains about the hostPath of the bindMount being non-existent and fails.
+
+###### Things done
+Added an option `containers.<name>.bindMounts.<name>.forceHostPath` to force the container's preStartScript to create the hostPath if non-existent.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152220
+base-commit: 8dc7ffb1f24ccd818301b7971edc85b8ddecb707
