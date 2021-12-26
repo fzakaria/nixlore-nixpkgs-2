@@ -1,46 +1,49 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modules/nixos-containers: add forceHostPath option for bindMounts
-Date: Sun, 26 Dec 2021 12:01:51 +0000
-Message-ID: <152220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildPerlPackage: use LINKTYPE=static when building statically
+Date: Sun, 26 Dec 2021 12:01:52 +0000
+Message-ID: <152220.patch.b32186a27a8e@nixpkgs.nixlore.dev>
+In-Reply-To: <152220@nixpkgs.nixlore.dev>
+References: <152220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152220/commits/b32186a27a8e3b9438d9ced9bb41534b49c32262
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I have a service that communicates with host's other service with a unix domain socket in `/run/myservice/myservice.sock`.
-For security purposes, I didn't want to bindMount the entire `/run` directory (I actually tried anyway and nix refuses because of some special folders) so I tried to only mount `/run/myservice` directory.
-
-Problem is that this is in `/run` so it gets deleted at reboot. And it doesn't exist anymore when rebooting the container.
-
-So nixos-container complains about the hostPath of the bindMount being non-existent and fails.
-
-###### Things done
-Added an option `containers.<name>.bindMounts.<name>.forceHostPath` to force the container's preStartScript to create the hostPath if non-existent.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152220
-base-commit: 8dc7ffb1f24ccd818301b7971edc85b8ddecb707
+ pkgs/development/perl-modules/generic/builder.sh  | 6 +++++-
+ pkgs/development/perl-modules/generic/default.nix | 2 ++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/perl-modules/generic/builder.sh b/pkgs/development/perl-modules/generic/builder.sh
+index 9b42401fc4dc..a527785d830a 100644
+--- a/pkgs/development/perl-modules/generic/builder.sh
++++ b/pkgs/development/perl-modules/generic/builder.sh
+@@ -22,7 +22,11 @@ preConfigure() {
+         fi
+     done
+ 
+-    perl Makefile.PL PREFIX=$out INSTALLDIRS=site $makeMakerFlags PERL=$(type -P perl) FULLPERL=\"$fullperl/bin/perl\"
++    if [ "$LINKTYPE" = "static" ]; then
++        perl Makefile.PL PREFIX=$out INSTALLDIRS=site $makeMakerFlags PERL=$(type -P perl) FULLPERL=\"$fullperl/bin/perl\" LINKTYPE=static
++    else
++        perl Makefile.PL PREFIX=$out INSTALLDIRS=site $makeMakerFlags PERL=$(type -P perl) FULLPERL=\"$fullperl/bin/perl\"
++    fi
+ }
+ 
+ if test -n "$perlPreHook"; then
+diff --git a/pkgs/development/perl-modules/generic/default.nix b/pkgs/development/perl-modules/generic/default.nix
+index 9beacd65a646..5d07e006d0db 100644
+--- a/pkgs/development/perl-modules/generic/default.nix
++++ b/pkgs/development/perl-modules/generic/default.nix
+@@ -17,6 +17,8 @@ toPerlModule(stdenv.mkDerivation (
+ 
+     checkTarget = "test";
+ 
++    LINKTYPE = if stdenv.targetPlatform.isStatic then "static" else "dynamic";
++
+     # Prevent CPAN downloads.
+     PERL_AUTOINSTALL = "--skipdeps";
+ 
