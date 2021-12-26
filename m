@@ -1,20 +1,20 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.einops: fixed tests
-Date: Sun, 26 Dec 2021 23:32:40 +0000
-Message-ID: <152291.c1001256668@nixpkgs.nixlore.dev>
-In-Reply-To: <152291@nixpkgs.nixlore.dev>
-References: <152291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] root: fix installation of bin/rootcint and bin/genreflex
+Date: Sun, 26 Dec 2021 23:34:45 +0000
+Message-ID: <152292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152291#issuecomment-1001256668
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152292
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152291` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #152186.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python38Packages.einops
-- python39Packages.einops
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152292
+base-commit: 4104aaa7386cad089efda832536e4ee8f2fd45a9
