@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "storvik" <storvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] boehmgc: revert "8.0.6 -> 8.2.0", experimental release
-Date: Sun, 26 Dec 2021 10:13:22 +0000
-Message-ID: <152205.merged.1640513602@nixpkgs.nixlore.dev>
-In-Reply-To: <152205@nixpkgs.nixlore.dev>
-References: <152205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplctag: 2.4.6 -> 2.4.7
+Date: Sun, 26 Dec 2021 10:16:53 +0000
+Message-ID: <152146.r840068568@nixpkgs.nixlore.dev>
+In-Reply-To: <152146@nixpkgs.nixlore.dev>
+References: <152146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152205
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152146#pullrequestreview-840068568
+X-GitHub-Login: storvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0826392b3a0314a9db40078a81968c4848ea9652.
+Approved.
+
+LGTM
+
+Reviewed-by: storvik <storvik@users.noreply.github.com>
