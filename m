@@ -1,41 +1,79 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby_3_1: init at 3.1.0
-Date: Sun, 26 Dec 2021 02:06:42 +0000
-Message-ID: <152169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby_3_1: init at 3.1.0
+Date: Sun, 26 Dec 2021 02:06:43 +0000
+Message-ID: <152169.patch.a2d81a897724@nixpkgs.nixlore.dev>
+In-Reply-To: <152169@nixpkgs.nixlore.dev>
+References: <152169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152169/commits/a2d81a8977240a3575cf05ba08a6fec834fcc6a7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://www.ruby-lang.org/en/news/2021/12/25/ruby-3-1-0-released/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152169
-base-commit: c9d69430a5058280ce134e42794ee44b2dbd6a59
+ pkgs/development/interpreters/ruby/default.nix   | 10 +++++++++-
+ pkgs/development/interpreters/ruby/patchsets.nix |  2 ++
+ pkgs/top-level/all-packages.nix                  |  4 +++-
+ 3 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 76346e168459..8a20fa92857e 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -99,7 +99,7 @@ let
+             inherit patchSet useRailsExpress ops fetchpatch;
+             patchLevel = ver.patchLevel;
+           }).${ver.majMinTiny}
+-          ++ [ ./do-not-regenerate-revision.h.patch ]
++          ++ op (lib.versionOlder ver.majMin "3.1") ./do-not-regenerate-revision.h.patch
+           ++ op (atLeast30 && useRailsExpress) ./do-not-update-gems-baseruby.patch
+           # Ruby prior to 3.0 has a bug the installer (tools/rbinstall.rb) but
+           # the resulting error was swallowed. Newer rubygems no longer swallows
+@@ -265,4 +265,12 @@ in {
+       git = "1q19w5i1jkfxn7qq6f9v9ngax9h52gxwijk7hp312dx6amwrkaim";
+     };
+   };
++
++  ruby_3_1 = generic {
++    version = rubyVersion "3" "1" "0" "";
++    sha256 = {
++      src = "sha256-UKBQTG7ctNYc5rjP292qlXBxlfqw7Ne16SZUsqlBKFQ=";
++      git = "sha256-TcsoWY+zVZeue1/ypV1L0WERp1UVK35WtVtYPYiJh4c=";
++    };
++  };
+ }
+diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
+index 31a9a9f1c08d..2e51670a9f81 100644
+--- a/pkgs/development/interpreters/ruby/patchsets.nix
++++ b/pkgs/development/interpreters/ruby/patchsets.nix
+@@ -10,4 +10,6 @@
+     "${patchSet}/patches/ruby/3.0/head/railsexpress/01-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/3.0/head/railsexpress/02-malloc-trim.patch"
+   ];
++  "3.1.0" = ops useRailsExpress [ # no patches yet (2021-12-25)
++  ];
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ae344fb0e1bd..c395caf2e41c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13804,13 +13804,15 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Foundation;
+   })
+     ruby_2_7
+-    ruby_3_0;
++    ruby_3_0
++    ruby_3_1;
+ 
+   ruby = ruby_2_7;
+   rubyPackages = rubyPackages_2_7;
+ 
+   rubyPackages_2_7 = recurseIntoAttrs ruby_2_7.gems;
+   rubyPackages_3_0 = recurseIntoAttrs ruby_3_0.gems;
++  rubyPackages_3_1 = recurseIntoAttrs ruby_3_1.gems;
+ 
+   mruby = callPackage ../development/compilers/mruby { };
+ 
