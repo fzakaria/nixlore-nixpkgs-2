@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ysndr" <ysndr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: 2.33-59 -> 2.33-62
-Date: Sun, 26 Dec 2021 15:16:21 +0000
-Message-ID: <152235.c1001199071@nixpkgs.nixlore.dev>
-In-Reply-To: <152235@nixpkgs.nixlore.dev>
-References: <152235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoxide: 0.7.9 -> 0.8.0
+Date: Sun, 26 Dec 2021 15:30:44 +0000
+Message-ID: <152193.r840093953@nixpkgs.nixlore.dev>
+In-Reply-To: <152193@nixpkgs.nixlore.dev>
+References: <152193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152235#issuecomment-1001199071
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152193#pullrequestreview-840093953
+X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes [CVE-2021-27645](https://www.cvedetails.com/cve/CVE-2021-27645), maybe more.
+Approved.
+
+Reviewed-by: ysndr <ysndr@users.noreply.github.com>
