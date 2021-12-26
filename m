@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: 0.6.0 -> 0.6.1
-Date: Sat, 25 Dec 2021 23:53:47 +0000
-Message-ID: <150514.c1001084328@nixpkgs.nixlore.dev>
-In-Reply-To: <150514@nixpkgs.nixlore.dev>
-References: <150514@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2021-44228 (Apache log4j) tracking issue
+Date: Sun, 26 Dec 2021 02:48:58 +0000
+Message-ID: <150288.c1001099292@nixpkgs.nixlore.dev>
+In-Reply-To: <150288@nixpkgs.nixlore.dev>
+References: <150288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150514#issuecomment-1001084328
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150288#issuecomment-1001099292
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ofborg` [doesn't evaluate `passthru`](https://github.com/NixOS/ofborg/issues/524) but IIRC it would have errored on hydra.
+Another PR for Jmeter:
+
+https://github.com/NixOS/nixpkgs/pull/152176
