@@ -1,25 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sagetex: init at 3.6
-Date: Sun, 26 Dec 2021 20:53:25 +0000
-Message-ID: <151876.rc775283925@nixpkgs.nixlore.dev>
-In-Reply-To: <151876.patch.35fa5b5ee620@nixpkgs.nixlore.dev>
-References: <151876@nixpkgs.nixlore.dev> <151876.patch.35fa5b5ee620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.7.8 -> 1.7.9
+Date: Sun, 26 Dec 2021 20:55:02 +0000
+Message-ID: <151762.merged.1640552102@nixpkgs.nixlore.dev>
+In-Reply-To: <151762@nixpkgs.nixlore.dev>
+References: <151762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151876#discussion_r775283925
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151762
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/sagetex/default.nix b/pkgs/misc/sagetex/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, pkgs, lib, ... }:
-
-Individual derivations shouldn't reference `pkgs`, but instead the packages it needs.
-```suggestion
-{ lib
-, stdenv
-, fetchurl
-}:
-```
+Merged into master as 0218d8e792be583d5806fb70eb0cdced5b8d5f07.
