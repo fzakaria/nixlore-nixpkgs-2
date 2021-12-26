@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: disable debug info on aarch64-linux
-Date: Sun, 26 Dec 2021 14:34:04 +0000
-Message-ID: <152218.c1001191999@nixpkgs.nixlore.dev>
-In-Reply-To: <152218@nixpkgs.nixlore.dev>
-References: <152218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitty: 0.3.0 -> 0.5.0
+Date: Sun, 26 Dec 2021 14:34:44 +0000
+Message-ID: <152237.c1001192084@nixpkgs.nixlore.dev>
+In-Reply-To: <152237@nixpkgs.nixlore.dev>
+References: <152237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152218#issuecomment-1001191999
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152237#issuecomment-1001192084
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, 20% increase in .debug isn't negligible.  Maybe the very different design of the instruction set is related.
+Result of `nixpkgs-review pr 152237` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gitty
