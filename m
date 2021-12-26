@@ -1,37 +1,20 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "cirno-999" <cirno-999@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Have a version of `toYAML` that outputs pretty YAML.
-Date: Sun, 26 Dec 2021 18:09:08 +0000
-Message-ID: <152262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torrent7z: init at 1.3
+Date: Sun, 26 Dec 2021 18:12:30 +0000
+Message-ID: <152228.r840104063@nixpkgs.nixlore.dev>
+In-Reply-To: <152228@nixpkgs.nixlore.dev>
+References: <152228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152262
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152228#pullrequestreview-840104063
+X-GitHub-Login: cirno-999
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`generators.toYAML` currently just outputs JSON:
-https://github.com/NixOS/nixpkgs/blob/59b2ed7599c77be71f1d5a1bd05258c35aa28e89/lib/generators.nix#L198
+Thanks for the review, I agree with your points - it's my first PR so it did get quite messy. Perhaps you can also guide me in the direction of how I should clean up the commits.
 
-While this is technically valid, it makes for some very hard to read config files.
-To fix this, I've been copy-pasting this little package around:
+Edit:
+>It would be great if the commit adding the maintainer could be named maintainers: add cirno-999
 
-`to-yaml-file.nix`
-```
-{ stdenv, writeText, haskellPackages }:
-name:
-config:
-stdenv.mkDerivation {
-  name = name;
-  buildInputs = [ haskellPackages.json2yaml ];
-  src = "${writeText "${name}.yaml" (builtins.toJSON config)}";
-  buildCommand = ''
-    json2yaml $src > $out
-  '';
-}
-```
-
-Is there any interest to upstream this?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/152262
+done
