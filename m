@@ -1,15 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.nix-thunk: Document patches
-Date: Sun, 26 Dec 2021 23:18:34 +0000
-Message-ID: <152282.merged.1640560714@nixpkgs.nixlore.dev>
-In-Reply-To: <152282@nixpkgs.nixlore.dev>
-References: <152282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] haskellPackages.nix-thunk: Document patches
+Date: Sun, 26 Dec 2021 23:23:39 +0000
+Message-ID: <152290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152282
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152290
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67006a148548d18ad84a595015a52527e6758cfd.
+Bot-based backport to `release-21.11`, triggered by a label in #152282.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152290
+base-commit: 4104aaa7386cad089efda832536e4ee8f2fd45a9
