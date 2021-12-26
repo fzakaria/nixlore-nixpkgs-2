@@ -1,20 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "derjohn" <derjohn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala-lint: unstable-2021-02-17 -> unstable-2021-11-18
-Date: Sun, 26 Dec 2021 14:38:30 +0000
-Message-ID: <152231.c1001192561@nixpkgs.nixlore.dev>
-In-Reply-To: <152231@nixpkgs.nixlore.dev>
-References: <152231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ferdi: 5.6.4 -> 5.6.5
+Date: Sun, 26 Dec 2021 14:40:41 +0000
+Message-ID: <152239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152231#issuecomment-1001192561
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152239
+X-GitHub-Login: derjohn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Update Ferdi 5.6.4 => 5.6.5
 
-  2 packages built:
-
-- akira-unstable
-- vala-lint
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152239
+base-commit: 3f50bcc9175796fdcc30d6ade83bfdc18b7e3656
