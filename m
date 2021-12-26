@@ -1,15 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] headsetcontrol: init at 2.6
-Date: Sun, 26 Dec 2021 20:40:53 +0000
-Message-ID: <152003.r840110280@nixpkgs.nixlore.dev>
-In-Reply-To: <152003@nixpkgs.nixlore.dev>
-References: <152003@nixpkgs.nixlore.dev>
+Subject: Re: `ocamlfind printconf destdir` is in `/nix/store` after 21.11 update
+Date: Sun, 26 Dec 2021 20:48:36 +0000
+Message-ID: <152028.c1001240158@nixpkgs.nixlore.dev>
+In-Reply-To: <152028@nixpkgs.nixlore.dev>
+References: <152028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152003#pullrequestreview-840110280
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152028#issuecomment-1001240158
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I think the problem was introduced by https://github.com/NixOS/nixpkgs/pull/133008/commits/a3ab43d3a45338f845a0f8a12ed34e84c8b79dae
+
+Fixed in #152276
