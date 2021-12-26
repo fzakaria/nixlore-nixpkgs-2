@@ -1,42 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.blockdiag: 2.0.1 -> 3.0.0, python3Packages.{nw,act,seq}diag: 2.0.0 -> 3.0.0
-Date: Sun, 26 Dec 2021 19:19:57 +0000
-Message-ID: <152267.c1001229918@nixpkgs.nixlore.dev>
-In-Reply-To: <152267@nixpkgs.nixlore.dev>
-References: <152267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.schema-salad: 8.2.20211116214159 -> 8.2.20211222191353
+Date: Sun, 26 Dec 2021 19:20:50 +0000
+Message-ID: <152221.merged.1640546450@nixpkgs.nixlore.dev>
+In-Reply-To: <152221@nixpkgs.nixlore.dev>
+References: <152221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152267#issuecomment-1001229918
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152221
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152267` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  24 packages built:
-
-- actdiag (python39Packages.actdiag)
-- asciidoc-full-with-plugins
-- blockdiag (python39Packages.blockdiag)
-- hy
-- nwdiag (python39Packages.nwdiag)
-- python38Packages.actdiag
-- python38Packages.blockdiag
-- python38Packages.funcparserlib
-- python38Packages.graphite_beacon
-- python38Packages.hy
-- python38Packages.nwdiag
-- python38Packages.seqdiag
-- python38Packages.sphinxcontrib-actdiag
-- python38Packages.sphinxcontrib-blockdiag
-- python38Packages.sphinxcontrib-nwdiag
-- python38Packages.sphinxcontrib-seqdiag
-- python39Packages.funcparserlib
-- python39Packages.graphite_beacon
-- python39Packages.hy
-- seqdiag (python39Packages.seqdiag)
-- python39Packages.sphinxcontrib-actdiag
-- python39Packages.sphinxcontrib-blockdiag
-- python39Packages.sphinxcontrib-nwdiag
-- python39Packages.sphinxcontrib-seqdiag
+Merged into master as 9b31b5bde6fb86fe8d8a43b70959cebe18cb3798.
