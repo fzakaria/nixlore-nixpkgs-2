@@ -1,19 +1,22 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "cirno-999" <cirno-999@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mediathekview: log4j backport needed
-Date: Sun, 26 Dec 2021 17:55:21 +0000
-Message-ID: <152259.c1001221840@nixpkgs.nixlore.dev>
-In-Reply-To: <152259@nixpkgs.nixlore.dev>
-References: <152259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torrent7z: init at 1.3
+Date: Sun, 26 Dec 2021 18:05:10 +0000
+Message-ID: <152228.rc775270547@nixpkgs.nixlore.dev>
+In-Reply-To: <152228.rc775268679@nixpkgs.nixlore.dev>
+References: <152228@nixpkgs.nixlore.dev> <152228.rc775268679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152259#issuecomment-1001221840
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152228#discussion_r775270547
+X-GitHub-Login: cirno-999
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might work https://logging.apache.org/log4j/2.x/security.html:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10264,6 +10264,8 @@ with pkgs;
+>  
+>    touchegg = callPackage ../tools/inputmethods/touchegg { };
+>  
+> +  torrent7z = ../tools/archivers/torrent7z { };
 
-```
-Otherwise, in any release other than 2.16.0, you may remove the JndiLookup class from the classpath: zip -q -d log4j-core-*.jar org/apache/logging/log4j/core/lookup/JndiLookup.class
-```
+oops, big mistake. thanks for mentioning
