@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] sope: 5.3.0 -> 5.4.0
-Date: Sun, 26 Dec 2021 14:56:32 +0000
-Message-ID: <152233.merged.1640530592@nixpkgs.nixlore.dev>
-In-Reply-To: <152233@nixpkgs.nixlore.dev>
-References: <152233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala-lint: unstable-2021-02-17 -> unstable-2021-11-18
+Date: Sun, 26 Dec 2021 15:02:23 +0000
+Message-ID: <152231.merged.1640530943@nixpkgs.nixlore.dev>
+In-Reply-To: <152231@nixpkgs.nixlore.dev>
+References: <152231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152233
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152231
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 562d520bf8ffb0e930bd3a54004a6016e9d458fd.
+Merged into master as fa5e153653a1b48e4a21a14b341e2e01835ba8b5.
