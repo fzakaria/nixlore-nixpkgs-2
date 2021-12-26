@@ -1,36 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.django_compressor: 2.4.1 -> 3.1
+Subject: [PATCH 1/1] vala-lint: unstable-2021-02-17 -> unstable-2021-11-18
 Date: Sun, 26 Dec 2021 13:58:05 +0000
-Message-ID: <152230.patch.778264a172ae@nixpkgs.nixlore.dev>
-In-Reply-To: <152230@nixpkgs.nixlore.dev>
-References: <152230@nixpkgs.nixlore.dev>
+Message-ID: <152231.patch.729053d2e8e8@nixpkgs.nixlore.dev>
+In-Reply-To: <152231@nixpkgs.nixlore.dev>
+References: <152231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152230/commits/778264a172aeaf757d68d4eaadff4da180ca2d41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152231/commits/729053d2e8e8f819ee7e5be08a60c01b5469e168
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django_compressor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/vala-lint/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django_compressor/default.nix b/pkgs/development/python-modules/django_compressor/default.nix
-index 61a32e2561a3..a8204eab5fad 100644
---- a/pkgs/development/python-modules/django_compressor/default.nix
-+++ b/pkgs/development/python-modules/django_compressor/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/tools/vala-lint/default.nix b/pkgs/development/tools/vala-lint/default.nix
+index bc0d24f4b594..9e6962dca3d5 100644
+--- a/pkgs/development/tools/vala-lint/default.nix
++++ b/pkgs/development/tools/vala-lint/default.nix
+@@ -10,21 +10,22 @@
+ , vala
+ , gettext
+ , wrapGAppsHook
++, unstableGitUpdater
+ }:
  
- buildPythonPackage rec {
-     pname = "django_compressor";
--    version = "2.4.1";
-+    version = "3.1";
+ stdenv.mkDerivation rec {
+-  pname = "vala-lint-unstable";
+-  version = "2021-02-17";
++  pname = "vala-lint";
++  version = "unstable-2021-11-18";
  
-     src = fetchPypi {
-       inherit pname version;
--      sha256 = "3358077605c146fdcca5f9eaffb50aa5dbe15f238f8854679115ebf31c0415e0";
-+      sha256 = "c4a87bf65f9a534cfaf1c321a000a229c24e50c6d62ba6ab089482db42e819d9";
-     };
-     postPatch = ''
-       substituteInPlace setup.py \
+   src = fetchFromGitHub {
+     owner = "vala-lang";
+     repo = "vala-lint";
+-    rev = "5b06cc2341ae7e9f7f8c35c542ef78c36e864c30";
+-    sha256 = "KwJ5sCp9ZrrxIqc6qi2+ZdHBt1esNOO1+uDkS+d9mW8=";
++    rev = "2db018056befba76136e6c69a78d905a128a6165";
++    sha256 = "sha256-bQaj2bETzl6ykgrpE2iLAvx691aGDLFteL/ulfoKuEk=";
+   };
+ 
+   patches = [
+-    # Fix build against vala-0.54+. Pull fix pending upstream
++    # Fix build against vala-0.54.3+. Pull fix pending upstream
+     # inclusion: https://github.com/vala-lang/vala-lint/pull/155
+     (fetchpatch {
+       name = "vala-0.54.patch";
+@@ -48,6 +49,12 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  passthru = {
++    updateScript = unstableGitUpdater {
++      url = "https://github.com/vala-lang/vala-lint.git";
++    };
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/vala-lang/vala-lint";
+     description = "Check Vala code files for code-style errors";
+@@ -58,5 +65,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+     maintainers = teams.pantheon.members;
++    mainProgram = "io.elementary.vala-lint";
+   };
+ }
