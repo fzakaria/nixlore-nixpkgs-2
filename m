@@ -1,70 +1,41 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild fails: error: attribute 'name' missing
-Date: Sun, 26 Dec 2021 23:46:29 +0000
-Message-ID: <152294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] radicale: 3.0.6 -> 3.1.0
+Date: Sun, 26 Dec 2021 23:53:32 +0000
+Message-ID: <152295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152294
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152295
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
 
-Wall of text https://gist.github.com/davidak/add525b5aeb38e852918d4fa4db38e1e
+###### Motivation for this change
+https://github.com/Kozea/Radicale/blob/v3.1.0/NEWS.md
 
-Seem to be related to `services.cpupower-gui` which is not used anymore in my config. My config is not referenced at all in the error, only nixpkgs code.
+###### Things done
 
-### Steps To Reproduce
-
-Maybe reproducible with
-
-1. add `services.cpupower-gui.enable = true;` to config
-2. `nixos-rebuild switch`
-3. remove `services.cpupower-gui.enable = true;`
-4. `nixos-rebuild switch`
-
-### Expected behavior
-`nixos-rebuild switch` should work without errors
-
-### Additional context
-When trying to rebuild from unstable channel, the error formatting is nicer, but i still get the same cryptic error:
-
-```
-error: attribute 'name' missing
-
-       at /nix/store/2wcwa3hszhxkh68glwx4479n27gf3kcs-nixos-22.05pre340469.cb372c3b888/nixos/pkgs/servers/x11/xorg/overrides.nix:628:69:
-
-          627|             meta.platforms = lib.platforms.unix;
-          628|         } else throw "unsupported xorg abiCompat ${abiCompat} for ${attrs_passed.name}";
-             |                                                                     ^
-          629|
-```
-
-full trace: https://gist.github.com/davidak/d95d04ce61bce111635a366e47f7f93b
-
-also broken in:
-
-- nixpkgs-21.11pre334139.1bd4bbd49be
-- nixpkgs-21.11pre334461.982457a29a0
-- nixpkgs-21.11pre334639.9ab7d12287c
-- nixpkgs-21.11pre334684.1158f346391
-- nixpkgs-21.11pre333896.a640d8394f3
-- nixpkgs-21.11pre333771.8e6b3914626
-- nixpkgs-21.11pre325514.a4bf4434570
-
-### Notify maintainers
-@unode
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.10, NixOS, 21.11 (Porcupine)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"home-manager-21.11, nixos-21.11.334797.6979c0e49bb, nixos-hardware, nixos-unstable-22.05pre340469.cb372c3b888"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/152294
+GitHub: https://github.com/NixOS/nixpkgs/pull/152295
+base-commit: c7be038ad1da4196f0ea67899a745c101df36f4c
