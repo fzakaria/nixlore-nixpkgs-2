@@ -1,19 +1,36 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torrent7z: init at 1.3
-Date: Sun, 26 Dec 2021 21:46:03 +0000
-Message-ID: <152228.r840109630@nixpkgs.nixlore.dev>
-In-Reply-To: <152228@nixpkgs.nixlore.dev>
-References: <152228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svtplay-dl: 4.9 -> 4.10
+Date: Sun, 26 Dec 2021 21:50:03 +0000
+Message-ID: <152278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152228#pullrequestreview-840109630
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152278
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Other than this LGTM, and builds
+Bump
 
-Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152278
+base-commit: bd241e39f366eb7a41ea94f04f7af5c9508da632
