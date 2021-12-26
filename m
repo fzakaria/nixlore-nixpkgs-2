@@ -1,19 +1,20 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem with RDRAND on AMD Ryzen
-Date: Sun, 26 Dec 2021 22:29:40 +0000
-Message-ID: <152270.c1001249671@nixpkgs.nixlore.dev>
-In-Reply-To: <152270@nixpkgs.nixlore.dev>
-References: <152270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flux-led: 0.27.13 -> 0.27.17
+Date: Sun, 26 Dec 2021 22:37:22 +0000
+Message-ID: <152280.c1001250346@nixpkgs.nixlore.dev>
+In-Reply-To: <152280@nixpkgs.nixlore.dev>
+References: <152280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152270#issuecomment-1001249671
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152280#issuecomment-1001250346
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rdrand shipped broken on some AMD processors, is your firmware up to date?
+Result of `nixpkgs-review pr 152280` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Might also be able to fix with `hardware.cpu.amd.updateMicrocode = true;`in your config on the old version before upgrading.
+  2 packages built:
 
-There may also be a more recent issue and I'm not sure if it's patched: Looking at https://github.com/systemd/systemd/issues/18184#issuecomment-758155962
+- python38Packages.flux-led
+- python39Packages.flux-led
