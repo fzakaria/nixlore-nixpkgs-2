@@ -1,27 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "hirenashah" <hirenashah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.blockdiag: 2.0.1 -> 3.0.0, python3Packages.{nw,act,seq}diag: 2.0.0 -> 3.0.0
-Date: Sun, 26 Dec 2021 19:44:25 +0000
-Message-ID: <152267.rc775278499@nixpkgs.nixlore.dev>
-In-Reply-To: <152267.patch.1f53dff2a6a3@nixpkgs.nixlore.dev>
-References: <152267@nixpkgs.nixlore.dev> <152267.patch.1f53dff2a6a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfizz: 0.5.1 -> 1.1.1
+Date: Sun, 26 Dec 2021 19:46:22 +0000
+Message-ID: <152092.rc775278673@nixpkgs.nixlore.dev>
+In-Reply-To: <152092.patch.e45c8b84a087@nixpkgs.nixlore.dev>
+References: <152092@nixpkgs.nixlore.dev> <152092.patch.e45c8b84a087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152267#discussion_r775278499
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152092#discussion_r775278673
+X-GitHub-Login: hirenashah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/funcparserlib/default.nix b/pkgs/development/python-modules/funcparserlib/default.nix
-> @@ -1,31 +1,52 @@
+> diff --git a/pkgs/applications/audio/sfizz/default.nix b/pkgs/applications/audio/sfizz/default.nix
+> @@ -37,18 +35,18 @@ stdenv.mkDerivation rec {
 > [...]
+> +    pango
+>    ];
+>    nativeBuildInputs = [ cmake pkg-config ];
 >  
-> -  # Tests are Python 2.x only judging from SyntaxError
-> -  doCheck = !(isPy3k);
-> +  patches = [
-> +    # Support for poetry-core, https://github.com/vlasovskikh/funcparserlib/pull/73
-> +    (fetchpatch {
-> +      name = "support-poetry-core.patch";
-> +      url = "https://github.com/vlasovskikh/funcparserlib/commit/61ed558fc146b7a30879919325dfa8aae77be556.patch";
+>    postPatch = ''
+> -  substituteInPlace editor/external/vstgui4/vstgui/lib/platform/linux/x11fileselector.cpp \
+> -    --replace '"/usr/bin/zenity' '"${gnome.zenity}/bin/zenity'
+> +    substituteInPlace plugins/editor/external/vstgui4/vstgui/lib/platform/linux/x11fileselector.cpp \
 
-IMHO, given that the PR hasn't been merged yet, I don't think it's a good idea to reference it in nixpkgs. What if the PR gets rebased (or closed)?
+> I've also ried to update, but ran into [sfztools/sfizz#505 (comment)](https://github.com/sfztools/sfizz/issues/505#issuecomment-988868693). This PR has the same issue: when zenity is not in the path, the plugin isn't able to call it, even with the patching.
+
+I had zenity available system wide which is why I didn't notice the problem. I think I've somehow fixed the issue with the file dialog not showing but the fix on this line doesn't seem correct.
