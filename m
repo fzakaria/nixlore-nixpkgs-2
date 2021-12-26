@@ -1,19 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mudlet: Update package and revert breaking change
-Date: Sun, 26 Dec 2021 17:42:53 +0000
-Message-ID: <152258.c1001220509@nixpkgs.nixlore.dev>
-In-Reply-To: <152258@nixpkgs.nixlore.dev>
-References: <152258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: disable debug info on aarch64-linux
+Date: Sun, 26 Dec 2021 17:43:55 +0000
+Message-ID: <152218.merged.1640540635@nixpkgs.nixlore.dev>
+In-Reply-To: <152218@nixpkgs.nixlore.dev>
+References: <152218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152258#issuecomment-1001220509
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152218
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152258` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mudlet
+Merged into master as ac169ec6371f0d835542db654a65e0f2feb07838.
