@@ -1,21 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: Make drop-ins less strict
-Date: Sun, 26 Dec 2021 18:38:35 +0000
-Message-ID: <150897.r840105418@nixpkgs.nixlore.dev>
+Date: Sun, 26 Dec 2021 18:47:47 +0000
+Message-ID: <150897.c1001226853@nixpkgs.nixlore.dev>
 In-Reply-To: <150897@nixpkgs.nixlore.dev>
 References: <150897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150897#pullrequestreview-840105418
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150897#issuecomment-1001226853
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Now that the code has been approved by two people it's probably a good time to tell that I'm likely not going to continue this effort. As mentioned by @primeos the logic is quite a lot more complicated and a private discussion with @andir led to me not wanting to go this route anymore. Instead of doing the fingerprinting this way, we should properly parse the unit and its overrides properly and see if the contents match. This would prevent restarting from changed option order, comments, stdenv rebuilds, …. Also this would allow us to refine the reload logic by having `X-Reload-Triggers` that reload the unit when changed as opposed to restarting it.
 
-Thanks, LGTM. For the record I'll note that this still isn't complete (template units, dashes, etc. - systemd's override logic is quite sophisticated...) but it's clearly a step in the right direction :)
-
-PS: It's a big horrifying to look at the existing code (Perl, redundancies, lack of comments, bad variable names, etc.) but that's outside the scope of this PR anyway.
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+As with the motivation that you found lacking - there was never really any. My only goal was to be more correct and not impose unnecessary restrictions for developers of modules.
