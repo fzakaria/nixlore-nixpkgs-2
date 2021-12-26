@@ -1,27 +1,15 @@
-From: "broke" <broke@users.noreply.github.com>
+From: "dmayle" <dmayle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmerfem: 8.4 -> 9.0
-Date: Sun, 26 Dec 2021 19:34:18 +0000
-Message-ID: <152250.rc775277751@nixpkgs.nixlore.dev>
-In-Reply-To: <152250.rc775273783@nixpkgs.nixlore.dev>
-References: <152250@nixpkgs.nixlore.dev> <152250.rc775273783@nixpkgs.nixlore.dev>
+Subject: Re: python39Packages.tensorflowWithCuda fails to build: can't load dynamic library libcudart.so.11.0
+Date: Sun, 26 Dec 2021 19:36:42 +0000
+Message-ID: <152064.c1001231498@nixpkgs.nixlore.dev>
+In-Reply-To: <152064@nixpkgs.nixlore.dev>
+References: <152064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152250#discussion_r775277751
-X-GitHub-Login: broke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152064#issuecomment-1001231498
+X-GitHub-Login: dmayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/physics/elmerfem/default.nix b/pkgs/applications/science/physics/elmerfem/default.nix
-> @@ -32,15 +32,11 @@ stdenv.mkDerivation rec {
-> [...]
-> -  ];
-> -
->    meta = with lib; {
->      homepage = "https://elmerfem.org/";
->      description = "A finite element software for multiphysical problems";
->      platforms = platforms.unix;
-> -    maintainers = [ maintainers.wulfsta ];
-> +    maintainers = [ maintainers.wulfsta maintainers.broke ];
-
-Thanks for the hint. The change is now included in the PR.
+@ndl that was it.  I updated to `cb372c3b888` (latest unstable as of today) , and it compiles just fine.
