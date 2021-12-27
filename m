@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghidra: init at 10.1.1
-Date: Mon, 27 Dec 2021 22:48:02 +0000
-Message-ID: <152021.c1001788081@nixpkgs.nixlore.dev>
-In-Reply-To: <152021@nixpkgs.nixlore.dev>
-References: <152021@nixpkgs.nixlore.dev>
+Subject: Re: Gajim 1.3.3 does not build
+Date: Mon, 27 Dec 2021 22:58:52 +0000
+Message-ID: <151767.c1001790084@nixpkgs.nixlore.dev>
+In-Reply-To: <151767@nixpkgs.nixlore.dev>
+References: <151767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152021#issuecomment-1001788081
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151767#issuecomment-1001790084
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs for me on macos 10.15 with the above changes.
+Yup, can confirm. Works again, now.
