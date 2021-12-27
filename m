@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nanosaur: init at unstable-2021-12-03
-Date: Mon, 27 Dec 2021 13:44:54 +0000
-Message-ID: <150746.merged.1640612694@nixpkgs.nixlore.dev>
-In-Reply-To: <150746@nixpkgs.nixlore.dev>
-References: <150746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lirc: fix build against pyyaml-6.0
+Date: Mon, 27 Dec 2021 14:32:57 +0000
+Message-ID: <150902.c1001596640@nixpkgs.nixlore.dev>
+In-Reply-To: <150902@nixpkgs.nixlore.dev>
+References: <150902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150746
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150902#issuecomment-1001596640
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7248ffef9562a8503705d8790f7ff94e28e27671.
+@ofborg build lirc
