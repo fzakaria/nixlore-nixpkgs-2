@@ -1,38 +1,37 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] sacc: 1.04 -> 1.05
-Date: Mon, 27 Dec 2021 12:12:40 +0000
-Message-ID: <152338.patch.8e13e19956d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] mpich: 3.4.2 -> 3.4.3
+Date: Mon, 27 Dec 2021 12:12:41 +0000
+Message-ID: <152338.patch.52d9b2e0e199@nixpkgs.nixlore.dev>
 In-Reply-To: <152338@nixpkgs.nixlore.dev>
 References: <152338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/8e13e19956d99da7037ec3ec650a4d7f7be494dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/52d9b2e0e199b7daab03a3a67852bb8340e7a1ec
 X-GitHub-Login: PeterHindes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f13eb927bb50488a3214391408319545e517ce3c)
+(cherry picked from commit 47e354b1059f4632bd472d7bcc4922bfd8a75e44)
 ---
- pkgs/applications/networking/gopher/sacc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/mpich/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/gopher/sacc/default.nix b/pkgs/applications/networking/gopher/sacc/default.nix
-index 64f58daec765..5252fe59c098 100644
---- a/pkgs/applications/networking/gopher/sacc/default.nix
-+++ b/pkgs/applications/networking/gopher/sacc/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+index 3aed0d288527..7fe1dc33134b 100644
+--- a/pkgs/development/libraries/mpich/default.nix
++++ b/pkgs/development/libraries/mpich/default.nix
+@@ -11,11 +11,11 @@ assert (ch4backend.pname == "ucx" || ch4backend.pname == "libfabric");
  
- stdenv.mkDerivation rec {
-   pname = "sacc";
--  version = "1.04";
-+  version = "1.05";
+ stdenv.mkDerivation  rec {
+   pname = "mpich";
+-  version = "3.4.2";
++  version = "3.4.3";
  
    src = fetchurl {
--    url = "ftp://bitreich.org/releases/sacc/sacc-${version}.tgz";
--    sha512 = "1rjxs77a5k2mgpwr2ln1czn64fmss9yw59g0k60r25c2ny2la6ddfcl5zclawcikk346na6m96jrfwssmka0axr2spwpl61wm0lijnk";
-+    url = "ftp://bitreich.org/releases/sacc/sacc-${version}.tar.gz";
-+    sha512 = "080vpacipdis396lrw3fxc1z7h2d0njm2zi63kvlk0n2m1disv97c968zx8dp76kfw1s03nvvr6v3vnpfkkywiz1idjc92s5rgcbsk1";
+     url = "https://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
+-    sha256 = "1gw7qpb27mhsj7ip0hhljshgpwvz2hmyhizhlp6793afp2lbw6aw";
++    sha256 = "1msg5i2mcmjix5pvpa84dwmlqpqm3206frl1060k342i62gxhm41";
    };
  
-   inherit patches;
+   configureFlags = [
