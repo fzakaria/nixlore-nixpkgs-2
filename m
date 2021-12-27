@@ -1,47 +1,40 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gramps: fix map view
-Date: Mon, 27 Dec 2021 23:28:17 +0000
-Message-ID: <152395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gramps: fix map view
+Date: Mon, 27 Dec 2021 23:28:18 +0000
+Message-ID: <152395.patch.60dc767577bb@nixpkgs.nixlore.dev>
+In-Reply-To: <152395@nixpkgs.nixlore.dev>
+References: <152395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152395/commits/60dc767577bb36b4d9967a4731c8fa34f9718c0b
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The OSM map view in `gramps` does not work due to  missing dependency.
-
-To reproduce: start `gramps`, do not load a family tree, select the "Geography" panel, try to load new places on the map (it might use tiles from cache). No (new) tiles are loaded and `gramps` outputs a warning message to the terminal:
-```
-(.gramps-wrapped:1042320): OsmGpsMap-WARNING **: 00:07:59.851: Error downloading tile: 6 - TLS/SSL support not available; install glib-networking
-```
-Fix in this PR: conditionally add a `glib-networking` dependency if OSM map support is enabled.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152395
-base-commit: d8807d2e2cd92c13f8b75a72f2d3143f65cc6812
+ pkgs/applications/misc/gramps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
+index b22a09691bb3..531ce4237371 100644
+--- a/pkgs/applications/misc/gramps/default.nix
++++ b/pkgs/applications/misc/gramps/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchFromGitHub, gtk3, pythonPackages, intltool, gexiv2,
+   pango, gobject-introspection, wrapGAppsHook, gettext,
+ # Optional packages:
+- enableOSM ? true, osm-gps-map,
++ enableOSM ? true, osm-gps-map, glib-networking,
+  enableGraphviz ? true, graphviz,
+  enableGhostscript ? true, ghostscript
+  }:
+@@ -15,7 +15,7 @@ in buildPythonApplication rec {
+   nativeBuildInputs = [ wrapGAppsHook intltool gettext ];
+   buildInputs = [ gtk3 gobject-introspection pango gexiv2 ]
+     # Map support
+-    ++ lib.optional enableOSM osm-gps-map
++    ++ lib.optionals enableOSM [ osm-gps-map glib-networking ]
+     # Graphviz support
+     ++ lib.optional enableGraphviz graphviz
+     # Ghostscript support
