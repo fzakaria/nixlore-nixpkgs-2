@@ -1,41 +1,47 @@
-From: "uniquepointer" <uniquepointer@users.noreply.github.com>
+From: "uniquepointer" <uniquepointer@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reaper: 6.38 -> 6.43
-Date: Mon, 27 Dec 2021 23:25:08 +0000
-Message-ID: <152394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reaper: 6.38 -> 6.43
+Date: Mon, 27 Dec 2021 23:25:09 +0000
+Message-ID: <152394.patch.216af462f672@nixpkgs.nixlore.dev>
+In-Reply-To: <152394@nixpkgs.nixlore.dev>
+References: <152394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152394/commits/216af462f672510de6e5e781ab13b98089f43da3
 X-GitHub-Login: uniquepointer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-6.43 the updates between 6.38 and 6.43 include a big amount of bug fixes and small feature additions.
-
-###### Things done
-Bumped version
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152394
-base-commit: 013cde1d9dd5908a1c550cbddd4ce9d4e28abed7
+ pkgs/applications/audio/reaper/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
+index a7063b9f3e25..b7f6bb3ee373 100644
+--- a/pkgs/applications/audio/reaper/default.nix
++++ b/pkgs/applications/audio/reaper/default.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "reaper";
+-  version = "6.38";
++  version = "6.43";
+ 
+   src = fetchurl {
+     url = "https://www.reaper.fm/files/${lib.versions.major version}.x/reaper${builtins.replaceStrings ["."] [""] version}_linux_${stdenv.hostPlatform.qemuArch}.tar.xz";
+     hash = {
+-      x86_64-linux = "sha256-K5EnrmzP8pyW9dR1fbMzkPzpS6aHm8JF1+m3afnH4rU=";
+-      aarch64-linux = "sha256-6wNWDXjQNyfU2l9Xi9JtmAuoKtHuIY5cvNMjYkwh2Sk=";
++      x86_64-linux = "sha256-VQ91px9YZWbrw31fFQxS+H/6fsjkLDrYU6FtI8eSq6E=";
++      aarch64-linux = "sha256-x6z5+H7ASWiuNL0maNGK05VmJptHdFGRiFf6DgwlZDw=";
+     }.${stdenv.hostPlatform.system};
+   };
+ 
+@@ -78,6 +78,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.reaper.fm/";
+     license = licenses.unfree;
+     platforms = [ "x86_64-linux" "aarch64-linux" ];
+-    maintainers = with maintainers; [ jfrankenau ilian orivej ];
++    maintainers = with maintainers; [ jfrankenau ilian orivej uniquepointer ];
+   };
+ }
