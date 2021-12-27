@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/webhook: init
-Date: Mon, 27 Dec 2021 13:33:57 +0000
-Message-ID: <152333.r840369261@nixpkgs.nixlore.dev>
-In-Reply-To: <152333@nixpkgs.nixlore.dev>
-References: <152333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torrent7z: init at 1.3
+Date: Mon, 27 Dec 2021 13:34:13 +0000
+Message-ID: <152228.c1001573012@nixpkgs.nixlore.dev>
+In-Reply-To: <152228@nixpkgs.nixlore.dev>
+References: <152228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152333#pullrequestreview-840369261
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152228#issuecomment-1001573012
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The linux directory has some man-files, can we install those or are they from normal 7z?
