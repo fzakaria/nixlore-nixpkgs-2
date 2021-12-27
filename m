@@ -1,45 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.rich: 10.14.0 -> 10.16.1, python3Packages.censys: 2.0.9 -> 2.1.0
-Date: Mon, 27 Dec 2021 23:44:49 +0000
-Message-ID: <152399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.rich: 10.14.0 -> 10.16.1
+Date: Mon, 27 Dec 2021 23:44:50 +0000
+Message-ID: <152399.patch.02f5a25a790f@nixpkgs.nixlore.dev>
+In-Reply-To: <152399@nixpkgs.nixlore.dev>
+References: <152399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152399/commits/02f5a25a790fc040ff2ce86d43a46201cf789634
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/willmcgugan/rich/releases/tag/v10.16.1
-https://github.com/willmcgugan/rich/releases/tag/v10.16.0
-https://github.com/willmcgugan/rich/releases/tag/v10.15.1
-https://github.com/willmcgugan/rich/releases/tag/v10.15.0
-
-https://github.com/censys/censys-python/releases/tag/v2.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152399
-base-commit: 013cde1d9dd5908a1c550cbddd4ce9d4e28abed7
+ pkgs/development/python-modules/rich/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
+index 98c26c7a7ff3..6517d15df579 100644
+--- a/pkgs/development/python-modules/rich/default.nix
++++ b/pkgs/development/python-modules/rich/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "rich";
+-  version = "10.14.0";
++  version = "10.16.1";
+   format = "pyproject";
+   disabled = pythonOlder "3.6";
+ 
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "willmcgugan";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1j1m1064gmy07ah4crds5sd0k7dcwvf2b1z6rvjfvq4v9fx962qv";
++    sha256 = "sha256-smeRZTMIDbK9pZRRj42BGj8ifQw9bTTE90rGaV/Up/4=";
+   };
+ 
+   nativeBuildInputs = [ poetry-core ];
