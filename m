@@ -1,21 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles: 2021.7.28-treviso-2 -> 2021.12.14-treviso-4
-Date: Mon, 27 Dec 2021 21:30:42 +0000
-Message-ID: <152015.c1001768297@nixpkgs.nixlore.dev>
-In-Reply-To: <152015@nixpkgs.nixlore.dev>
-References: <152015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: 2.8.0.beta9 -> 2.8.0.beta10; update plugins
+Date: Mon, 27 Dec 2021 21:51:00 +0000
+Message-ID: <151650.r840571878@nixpkgs.nixlore.dev>
+In-Reply-To: <151650@nixpkgs.nixlore.dev>
+References: <151650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152015#issuecomment-1001768297
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151650#pullrequestreview-840571878
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Approved.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+Thanks! Code changes look good to me, upgraded my test system from 2.8.0.beta9 and NixOS Discourse staging is running it, both NixOS 21.11. Tested basic posting functionality, backups and the following plugins: discourse-assign, discourse-canned-replies, discourse-docs, discourse-spoiler-alert, discourse-voting.
 
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Reviewed-by: dpausp <dpausp@users.noreply.github.com>
