@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb2 service: don't use dynamic user
-Date: Mon, 27 Dec 2021 17:31:27 +0000
-Message-ID: <151613.merged.1640626287@nixpkgs.nixlore.dev>
-In-Reply-To: <151613@nixpkgs.nixlore.dev>
-References: <151613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.isodate: 0.6.0 -> 0.6.1
+Date: Mon, 27 Dec 2021 17:37:09 +0000
+Message-ID: <151670.c1001671518@nixpkgs.nixlore.dev>
+In-Reply-To: <151670@nixpkgs.nixlore.dev>
+References: <151670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151613
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151670#issuecomment-1001671518
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9027a59f7a8b776377c2020bd1444fc9c6ac3627.
+@ofborg build python39.pkgs.isodate python310.pkgs.isodate
