@@ -1,82 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.siosocks: init at 0.2.0
-Date: Mon, 27 Dec 2021 22:54:54 +0000
-Message-ID: <152386.patch.7072bf18b717@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aioftp: 0.19.0 -> 0.20.0
+Date: Mon, 27 Dec 2021 22:54:55 +0000
+Message-ID: <152386.patch.8c1aa8d02d71@nixpkgs.nixlore.dev>
 In-Reply-To: <152386@nixpkgs.nixlore.dev>
 References: <152386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152386/commits/7072bf18b717cd7dc0a44dd3b8022e3c451ed240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152386/commits/8c1aa8d02d715f05f6d8dc2b9f7c5c095b248ec3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/siosocks/default.nix       | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/siosocks/default.nix
+ .../python-modules/aioftp/default.nix         | 36 ++++++++++---------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/siosocks/default.nix b/pkgs/development/python-modules/siosocks/default.nix
-new file mode 100644
-index 000000000000..2a4803ef8bd2
---- /dev/null
-+++ b/pkgs/development/python-modules/siosocks/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytest-asyncio
-+, pytest-trio
+diff --git a/pkgs/development/python-modules/aioftp/default.nix b/pkgs/development/python-modules/aioftp/default.nix
+index 76335c7af2d3..e9988249e270 100644
+--- a/pkgs/development/python-modules/aioftp/default.nix
++++ b/pkgs/development/python-modules/aioftp/default.nix
+@@ -1,43 +1,47 @@
+ { lib
++, async-timeout
+ , buildPythonPackage
+ , fetchPypi
+-, isPy27
+-, pytest
+ , pytest-asyncio
+ , pytest-cov
 +, pytestCheckHook
 +, pythonOlder
-+, trio
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "siosocks";
-+  version = "0.2.0";
++, siosocks
+ , trustme
+-, async-timeout
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aioftp";
+-  version = "0.19.0";
+-  disabled = isPy27;
++  version = "0.20.0";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-k2+qTtxkF0rT5LLPW8icePbf9jNopdo9uDp3NPA9SRo=";
-+  };
-+
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d1c2571764c48e6de1b02952022c3c3b3da1f10806cb342ec7b1fa9b109e9902";
++    sha256 = "sha256-N8qiKsWPaFT/t5p1eSHS0BydoXv4AL6y8gP4z4P9fsE=";
+   };
+ 
 +  propagatedBuildInputs = [
-+    trio
++    siosocks
 +  ];
 +
-+  checkInputs = [
-+    pytest-asyncio
+   checkInputs = [
+-    pytest
++    async-timeout
+     pytest-asyncio
+     pytest-cov
 +    pytestCheckHook
-+    pytest-trio
-+  ];
-+
+     trustme
+-    async-timeout
+   ];
+ 
+-  doCheck = false; # requires siosocks, not packaged yet
+-  checkPhase = ''
+-    pytest
+-  '';
+-
+-  pythonImportsCheck = [ "aioftp" ];
 +  pythonImportsCheck = [
-+    "siosocks"
++    "aioftp"
 +  ];
-+
-+  meta = with lib; {
-+    description = "Python socks 4/5 client/server library/framework";
-+    homepage = "https://github.com/pohmelie/siosocks";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d35623b12c50..f33e84b9aca2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8875,6 +8875,8 @@ in {
  
-   signify = callPackage ../development/python-modules/signify { };
- 
-+  siosocks = callPackage ../development/python-modules/siosocks { };
-+
-   sip = callPackage ../development/python-modules/sip { };
- 
-   sip_4 = callPackage ../development/python-modules/sip/4.x.nix { };
+   meta = with lib; {
+-    description = "Ftp client/server for asyncio";
++    description = "Python FTP client/server for asyncio";
+     homepage = "https://github.com/aio-libs/aioftp";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
