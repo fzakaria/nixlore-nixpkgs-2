@@ -1,42 +1,50 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/dovecot: make ssl_dh optional
-Date: Mon, 27 Dec 2021 20:25:32 +0000
-Message-ID: <152367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/dovecot: make ssl_dh optional
+Date: Mon, 27 Dec 2021 20:25:33 +0000
+Message-ID: <152367.patch.c6683b4f2723@nixpkgs.nixlore.dev>
+In-Reply-To: <152367@nixpkgs.nixlore.dev>
+References: <152367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152367/commits/c6683b4f2723a018d9f66063dafa2444061387fc
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-this is basically a revert of 851d5d72a3c87d06d26dd78f8b3a421537fc8a52
-
-this hasn't been needed since 2.3.3, in fact it is encouraged not to use such cipher suites anymore
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+hasn't been needed since 2.3.3, in fact it is encouraged not to use such cipher suites anymore
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152367
-base-commit: 31e5b8dc2198eacec3e009e21fc8226486aa674e
+ nixos/modules/services/mail/dovecot.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+index c39827c5b867..7b2a91338788 100644
+--- a/nixos/modules/services/mail/dovecot.nix
++++ b/nixos/modules/services/mail/dovecot.nix
+@@ -38,7 +38,7 @@ let
+         ssl_cert = <${cfg.sslServerCert}
+         ssl_key = <${cfg.sslServerKey}
+         ${optionalString (cfg.sslCACert != null) ("ssl_ca = <" + cfg.sslCACert)}
+-        ssl_dh = <${config.security.dhparams.params.dovecot2.path}
++        ${optionalString cfg.enableDHE ''ssl_dh = <${config.security.dhparams.params.dovecot2.path}''}
+         disable_plaintext_auth = yes
+       ''
+     )
+@@ -322,6 +322,8 @@ in
+       description = "Whether to create a own Dovecot PAM service and configure PAM user logins.";
+     };
+ 
++    enableDHE = mkEnableOption "enable ssl_dh and generation of primes for the key exchange." // { default = true; };
++
+     sieveScripts = mkOption {
+       type = types.attrsOf types.path;
+       default = {};
+@@ -376,7 +378,7 @@ in
+   config = mkIf cfg.enable {
+     security.pam.services.dovecot2 = mkIf cfg.enablePAM {};
+ 
+-    security.dhparams = mkIf (cfg.sslServerCert != null) {
++    security.dhparams = mkIf (cfg.sslServerCert != null && cfg.enableDHE) {
+       enable = true;
+       params.dovecot2 = {};
+     };
