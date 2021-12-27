@@ -1,44 +1,58 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bcachefs: 2021-11 -> 2021-12
-Date: Mon, 27 Dec 2021 23:35:52 +0000
-Message-ID: <152398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_testing-bcachefs: 2021-11-06 -> 2021-12-26
+Date: Mon, 27 Dec 2021 23:35:53 +0000
+Message-ID: <152398.patch.40f050728802@nixpkgs.nixlore.dev>
+In-Reply-To: <152398@nixpkgs.nixlore.dev>
+References: <152398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152398/commits/40f050728802aeab0f3c2ea29f69bc0b2839f392
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The long awaited Christmas update!
-Billions of NixOS users have been waiting for this!
-Truly, the Dark Souls of filesystems.
-...
-Jokes aside, it's a bug squash update.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152398
-base-commit: 013cde1d9dd5908a1c550cbddd4ce9d4e28abed7
+ .../linux/kernel/linux-testing-bcachefs.nix            | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index 37b03bc28ff9..e417ee6d389b 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -1,9 +1,9 @@
+ { lib
+ , fetchpatch
+ , kernel
+-, date ? "2021-11-06"
+-, commit ? "10669a2c540de3276c8d2fc0e43be62f2886f377"
+-, diffHash ? "1rn72wd8jg919j74x8banl70b2bdd6r9fgvnw693j20dq96j5cnw"
++, date ? "2021-12-26"
++, commit ? "b034dfb24fece43a7677b9a29781495aeb62767f"
++, diffHash ? "0m7qrnfrcx3dki9lmsq3jk3mcrfm99djh83gwwjh401ql0cycx5p"
+ , kernelPatches # must always be defined in bcachefs' all-packages.nix entry because it's also a top-level attribute supplied by callPackage
+ , argsOverride ? {}
+ , ...
+@@ -13,6 +13,7 @@
+ (kernel.override ( args // {
+   argsOverride = {
+     version = "${kernel.version}-bcachefs-unstable-${date}";
++
+     extraMeta = {
+       branch = "master";
+       maintainers = with lib.maintainers; [ davidak chiiruno ];
+@@ -21,12 +22,13 @@
+ 
+   kernelPatches = [ {
+       name = "bcachefs-${commit}";
++
+       patch = fetchpatch {
+         name = "bcachefs-${commit}.diff";
+         url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.majorMinor kernel.version}";
+         sha256 = diffHash;
+       };
++
+       extraConfig = "BCACHEFS_FS m";
+     } ] ++ kernelPatches;
+-
+ }))
