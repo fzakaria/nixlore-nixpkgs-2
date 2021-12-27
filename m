@@ -1,54 +1,41 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_12.llvm: create fix-llvm-issue-49955.patch
-Date: Mon, 27 Dec 2021 05:49:32 +0000
-Message-ID: <152321.patch.afca44c06419@nixpkgs.nixlore.dev>
-In-Reply-To: <152321@nixpkgs.nixlore.dev>
-References: <152321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kalendar: fix #152284 segfault and pim sources
+Date: Mon, 27 Dec 2021 06:23:25 +0000
+Message-ID: <152322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152321/commits/afca44c064196df9f0271e680bd5fb0373a0becb
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152322
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch addresses llvm/llvm-project#49955
----
- pkgs/development/compilers/llvm/12/llvm/default.nix |  3 +++
- .../llvm/12/llvm/fix-llvm-issue-49955.patch         | 13 +++++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/compilers/llvm/12/llvm/fix-llvm-issue-49955.patch
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/llvm/12/llvm/default.nix b/pkgs/development/compilers/llvm/12/llvm/default.nix
-index 04321b3598cf..2c035ee67a9e 100644
---- a/pkgs/development/compilers/llvm/12/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/12/llvm/default.nix
-@@ -63,6 +63,9 @@ in stdenv.mkDerivation (rec {
-     # a native libLLVM.so (which would fail) we force llvm-config to be linked
-     # statically against the necessary LLVM components always.
-     ../../llvm-config-link-static.patch
-+    # Fix llvm being miscompiled by some gccs. See llvm/llvm-project#49955
-+    # Fix llvm being miscompiled by some gccs. See https://github.com/llvm/llvm-project/issues/49955
-+    ./fix-llvm-issue-49955.patch
- 
-     ./gnu-install-dirs.patch
-     # On older CPUs (e.g. Hydra/wendy) we'd be getting an error in this test.
-diff --git a/pkgs/development/compilers/llvm/12/llvm/fix-llvm-issue-49955.patch b/pkgs/development/compilers/llvm/12/llvm/fix-llvm-issue-49955.patch
-new file mode 100644
-index 000000000000..b515583a0c42
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/12/llvm/fix-llvm-issue-49955.patch
-@@ -0,0 +1,13 @@
-+diff --git a/lib/CodeGen/AsmPrinter/CMakeLists.txt b/lib/CodeGen/AsmPrinter/CMakeLists.txt
-+index eb924282..c77c140b 100644
-+--- a/lib/CodeGen/AsmPrinter/CMakeLists.txt
-++++ b/lib/CodeGen/AsmPrinter/CMakeLists.txt
-+@@ -44,3 +44,8 @@ add_llvm_component_library(LLVMAsmPrinter
-+   Support
-+   Target
-+   )
-++
-++if (CMAKE_COMPILER_IS_GNUCXX)
-++  set_source_files_properties(DwarfCompileUnit.cpp PROPERTIES
-++                              COMPILE_FLAGS -fno-strict-aliasing)
-++endif()
+Fix #152284 segfaults by wrapping the application with `akonadi` in path. Fix PIM calendar sources not displayed in settings by adding `kdepim-runtime` to `buildInputs`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152322
+base-commit: 41a11ec584d61033b8adae4e66e424e3350c15b7
