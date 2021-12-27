@@ -1,49 +1,66 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] lumina.lumina: 1.6.1 -> 1.6.2
-Date: Mon, 27 Dec 2021 19:53:07 +0000
-Message-ID: <152363.patch.20c863185da8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lumina.lumina: lumina-checkpass is postponned by upstream
+Date: Mon, 27 Dec 2021 19:53:08 +0000
+Message-ID: <152363.patch.a31ae59bb2ec@nixpkgs.nixlore.dev>
 In-Reply-To: <152363@nixpkgs.nixlore.dev>
 References: <152363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152363/commits/20c863185da8cb54d5b3a2c30d1d227dd42dba48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152363/commits/a31ae59bb2ec853955f4442a1761f59b716a818a
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lumina/lumina/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/desktop-managers/lumina.nix | 6 ------
+ pkgs/desktops/lumina/lumina/default.nix                | 6 ------
+ 2 files changed, 12 deletions(-)
 
+diff --git a/nixos/modules/services/x11/desktop-managers/lumina.nix b/nixos/modules/services/x11/desktop-managers/lumina.nix
+index 1ab61953e735..419f5055d8be 100644
+--- a/nixos/modules/services/x11/desktop-managers/lumina.nix
++++ b/nixos/modules/services/x11/desktop-managers/lumina.nix
+@@ -38,11 +38,5 @@ in
+       "/share"
+     ];
+ 
+-    security.wrappers.lumina-checkpass-wrapped = {
+-      source = "${pkgs.lumina.lumina}/bin/lumina-checkpass";
+-      owner = "root";
+-      group = "root";
+-    };
+-
+   };
+ }
 diff --git a/pkgs/desktops/lumina/lumina/default.nix b/pkgs/desktops/lumina/lumina/default.nix
-index b56e9c4bc2f8..3fc7ee6fd29b 100644
+index 3fc7ee6fd29b..61a3b5386622 100644
 --- a/pkgs/desktops/lumina/lumina/default.nix
 +++ b/pkgs/desktops/lumina/lumina/default.nix
-@@ -18,13 +18,13 @@
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , fluxbox
+ , libarchive
+-, linux-pam
+ , numlockx
+ , qmake
+ , qtbase
+@@ -36,7 +35,6 @@ mkDerivation rec {
+   buildInputs = [
+     fluxbox # window manager for Lumina DE
+     libarchive # make `bsdtar` available for lumina-archiver
+-    linux-pam
+     numlockx # required for changing state of numlock at login
+     qtbase
+     qtmultimedia
+@@ -65,10 +63,6 @@ mkDerivation rec {
+     substituteInPlace src-qt5/OS-detect.pri \
+       --replace L_SESSDIR=/usr/share/xsessions '#L_SESSDIR=/usr/share/xsessions'
  
- mkDerivation rec {
-   pname = "lumina";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "lumina-desktop";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0wc8frhw1yv07n05r33c4zilq5lgn5gw07a9n37g6nyn5sgrbp4f";
-+    sha256 = "1llr65gilcf0k88f9mbwzlalqwdnjy4nv2jq7w154z0xmd6iarfq";
-   };
- 
-   nativeBuildInputs = [
-@@ -81,6 +81,10 @@ mkDerivation rec {
-     substituteInPlace src-qt5/desktop-utils/lumina-archiver/TarBackend.cpp \
-       --replace '"bsdtar"' '"${lib.getBin libarchive}/bin/bsdtar"'
- 
-+    # Fix installation path of lumina-sudo
-+    substituteInPlace src-qt5/desktop-utils/lumina-sudo/lumina-sudo.pro \
-+      --replace "/usr/bin" "$out/bin"
-+
-     # Fix desktop files
-     for i in $(grep -lir 'OnlyShowIn=Lumina' src-qt5); do
-       substituteInPlace $i --replace 'OnlyShowIn=Lumina' 'OnlyShowIn=X-Lumina'
+-    # Do not set special permission
+-    substituteInPlace src-qt5/core/lumina-checkpass/lumina-checkpass.pro \
+-      --replace "chmod 4555" "chmod 555"
+-
+     # Fix plugin dir
+     substituteInPlace src-qt5/core/lumina-theme-engine/lthemeengine.pri \
+       --replace "\$\$[QT_INSTALL_PLUGINS]" "$out/$qtPluginPrefix"
