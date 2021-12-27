@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_17: enable on x86_64-darwin
-Date: Tue, 14 Dec 2021 02:01:33 +0000
-Message-ID: <144644.c993084485@nixpkgs.nixlore.dev>
-In-Reply-To: <144644@nixpkgs.nixlore.dev>
-References: <144644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtstyleplugin-kvantum-qt4: 0.20.1 -> 0.20.2
+Date: Mon, 27 Dec 2021 13:42:09 +0000
+Message-ID: <144556.merged.1640612529@nixpkgs.nixlore.dev>
+In-Reply-To: <144556@nixpkgs.nixlore.dev>
+References: <144556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144644#issuecomment-993084485
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144556
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/missing-go-1-17-on-x86-64-darwin/15032/3
+Merged into master as 5c3d39da0ca55b4e49e098b0be39fbb214eeafab.
