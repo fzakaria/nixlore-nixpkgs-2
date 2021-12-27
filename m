@@ -1,16 +1,16 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] llama: init at 1.0.1
-Date: Mon, 27 Dec 2021 13:19:14 +0000
-Message-ID: <150472.c1001566574@nixpkgs.nixlore.dev>
-In-Reply-To: <150472@nixpkgs.nixlore.dev>
-References: <150472@nixpkgs.nixlore.dev>
+Subject: Re: lxqt keyboard layout issue
+Date: Mon, 27 Dec 2021 14:44:05 +0000
+Message-ID: <150390.c1001600553@nixpkgs.nixlore.dev>
+In-Reply-To: <150390@nixpkgs.nixlore.dev>
+References: <150390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150472#issuecomment-1001566574
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150390#issuecomment-1001600553
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, can you squash the merge commit? While you're at it, it would also be great if the maintainers commit could be before the package one
-That's easily done by only reordering the lines in `git rebase`
+@cas1no
+Please, test the fix in https://github.com/NixOS/nixpkgs/pull/152345
