@@ -1,41 +1,42 @@
-From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
+From: "joachimschmidt557" <joachim.schmidt557@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timew-sync-server: 1.0.0 -> 1.1.0
-Date: Mon, 27 Dec 2021 11:00:00 +0000
-Message-ID: <152334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timew-sync-server: 1.0.0 -> 1.1.0
+Date: Mon, 27 Dec 2021 11:00:01 +0000
+Message-ID: <152334.patch.e0473babe796@nixpkgs.nixlore.dev>
+In-Reply-To: <152334@nixpkgs.nixlore.dev>
+References: <152334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152334/commits/e0473babe7961c8dce41a5ac563518ca9c80225e
 X-GitHub-Login: joachimschmidt557
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release of `timew-sync-server`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152334
-base-commit: dd32786e23b978b4df70d5e12515151d860b7865
+ pkgs/applications/misc/timew-sync-server/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/timew-sync-server/default.nix b/pkgs/applications/misc/timew-sync-server/default.nix
+index 86a428df38f6..8fb6bb3a1043 100644
+--- a/pkgs/applications/misc/timew-sync-server/default.nix
++++ b/pkgs/applications/misc/timew-sync-server/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "timew-sync-server";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "timewarrior-synchronize";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "041j618c2bcryhgi2j2w5zlfcxcklgbir2xj3px4w7jxbbg6p68n";
++    sha256 = "GaDcnPJBcDJ3AQaHzifDgdl0QT4GSbAOIqp4RrAcO3M=";
+   };
+ 
+-  vendorSha256 = "0wbd4cpswgbr839sk8qwly8gjq4lqmq448m624akll192mzm9wj7";
++  vendorSha256 = "iROqiRWkHG6N6kivUmgmu6sg14JDdG4f98BdR7CL1gs=";
+ 
+   meta = with lib; {
+     homepage = "https://github.com/timewarrior-synchronize/timew-sync-server";
