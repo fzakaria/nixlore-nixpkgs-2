@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weylus: add pipewire gst plugins to GST_PLUGIN_PATH
-Date: Mon, 27 Dec 2021 13:47:17 +0000
-Message-ID: <145051.merged.1640612837@nixpkgs.nixlore.dev>
-In-Reply-To: <145051@nixpkgs.nixlore.dev>
-References: <145051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.4.11 -> 1.4.14
+Date: Mon, 27 Dec 2021 16:39:13 +0000
+Message-ID: <144724.c1001649101@nixpkgs.nixlore.dev>
+In-Reply-To: <144724@nixpkgs.nixlore.dev>
+References: <144724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145051
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144724#issuecomment-1001649101
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73f18ebfff5aabd9035517341a05a0c04a66c29a.
+Could this be considered for backporting to 21.11? The one in 21.11 has the out-of-memory problems.
