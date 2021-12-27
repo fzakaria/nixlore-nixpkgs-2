@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] radicale: 3.0.6 -> 3.1.0
-Date: Mon, 27 Dec 2021 14:58:08 +0000
-Message-ID: <152295.r840414399@nixpkgs.nixlore.dev>
-In-Reply-To: <152295@nixpkgs.nixlore.dev>
-References: <152295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csview: 0.3.9 -> 0.3.10
+Date: Mon, 27 Dec 2021 15:06:52 +0000
+Message-ID: <152313.c1001609586@nixpkgs.nixlore.dev>
+In-Reply-To: <152313@nixpkgs.nixlore.dev>
+References: <152313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152295#pullrequestreview-840414399
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152313#issuecomment-1001609586
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` reveals no new failures, macos 10.15, nixos x86_64. `radicale` builds, nixos aarch64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+@ofborg eval
