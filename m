@@ -1,40 +1,30 @@
-From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] pulseaudio: add libintl to fix darwin build
-Date: Mon, 27 Dec 2021 15:49:28 +0000
-Message-ID: <152348.patch.edf7532cf0e0@nixpkgs.nixlore.dev>
-In-Reply-To: <152348@nixpkgs.nixlore.dev>
-References: <152348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: init
+Date: Mon, 27 Dec 2021 15:53:01 +0000
+Message-ID: <152333.rc775554968@nixpkgs.nixlore.dev>
+In-Reply-To: <152333.patch.37e759d9c861@nixpkgs.nixlore.dev>
+References: <152333@nixpkgs.nixlore.dev> <152333.patch.37e759d9c861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152348/commits/edf7532cf0e0f9fa0ea13996961d1ba702767248
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152333#discussion_r775554968
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pulseaudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-servers/webhook.nix b/nixos/modules/services/web-servers/webhook.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +      type = with types; listOf package;
+> +    };
+> +
+> +    extraOptions = mkOption {
+> +      default = "-verbose";
+> +      description = "Which flags to append to the command";
+> +      example = "-debug -port 12345";
+> +      type = types.str;
 
-diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-index b0ccd5f76354..1b98c2e32c47 100644
---- a/pkgs/servers/pulseaudio/default.nix
-+++ b/pkgs/servers/pulseaudio/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, fetchpatch, pkg-config
- , libsndfile, libtool, makeWrapper, perlPackages
- , xorg, libcap, alsa-lib, glib, dconf
--, avahi, libjack2, libasyncns, lirc, dbus
-+, avahi, libjack2, libasyncns, lirc, libintl, dbus
- , sbc, bluez5, udev, openssl, fftwFloat
- , soxr, speexdsp, systemd, webrtc-audio-processing
- , check, meson, ninja, m4
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [ libtool libsndfile soxr speexdsp fftwFloat check ]
-     ++ lib.optionals stdenv.isLinux [ glib dbus ]
--    ++ lib.optionals stdenv.isDarwin [ AudioUnit Cocoa CoreServices ]
-+    ++ lib.optionals stdenv.isDarwin [ AudioUnit Cocoa CoreServices libintl ]
-     ++ lib.optionals (!libOnly) (
-       [ libasyncns webrtc-audio-processing ]
-       ++ lib.optional jackaudioSupport libjack2
+this should be a list to enable merging.
+```suggestion
+      type = types.listOf types.str;
+```
