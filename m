@@ -1,32 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python310Packages.tensorflow-bin: disable on 3.10
-Date: Mon, 27 Dec 2021 02:51:54 +0000
-Message-ID: <152307.patch.0ee332cf46fb@nixpkgs.nixlore.dev>
-In-Reply-To: <152307@nixpkgs.nixlore.dev>
-References: <152307@nixpkgs.nixlore.dev>
+Subject: Re: Network connectivity unstable with dhcpcd privsep enabled
+Date: Mon, 27 Dec 2021 02:52:40 +0000
+Message-ID: <152288.c1001302261@nixpkgs.nixlore.dev>
+In-Reply-To: <152288@nixpkgs.nixlore.dev>
+References: <152288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152307/commits/0ee332cf46fb8cb8e0ddb039ae23297518fd26bb
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152288#issuecomment-1001302261
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no wheel available for this CPython release yet.
----
- pkgs/development/python-modules/tensorflow/bin.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-index 221c75112b9b..2556a8039c1b 100644
---- a/pkgs/development/python-modules/tensorflow/bin.nix
-+++ b/pkgs/development/python-modules/tensorflow/bin.nix
-@@ -48,6 +48,8 @@ in buildPythonPackage {
-   inherit (packages) version;
-   format = "wheel";
- 
-+  disabled = pythonAtLeast "3.10";
-+
-   src = let
-     pyVerNoDot = lib.strings.stringAsChars (x: if x == "." then "" else x) python.pythonVersion;
-     platform = if stdenv.isDarwin then "mac" else "linux";
+we know nothing about NM other than that it has always annoyed us. it might be possible, but no idea how to implement it if it is.
