@@ -1,17 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: patch for uname to show the correct arch on arm macos
-Date: Mon, 27 Dec 2021 13:46:49 +0000
-Message-ID: <151484.c1001577769@nixpkgs.nixlore.dev>
-In-Reply-To: <151484@nixpkgs.nixlore.dev>
-References: <151484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] papermc: added multiple versions
+Date: Mon, 27 Dec 2021 14:00:04 +0000
+Message-ID: <151474.c1001582379@nixpkgs.nixlore.dev>
+In-Reply-To: <151474@nixpkgs.nixlore.dev>
+References: <151474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151484#issuecomment-1001577769
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151474#issuecomment-1001582379
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't being Rosetta aware mean reporting x86 when running under Rosetta? And therefore be desirable for the targeting x86 case?
-
-EDIT: s/away/aware/, wanted to avoid ambiguity in a question asking for clarification.
+I'm not sure I like this, https://github.com/NixOS/nixpkgs/pull/150197 takes a lot cleaner approach for adding and maintaining everything. @jyooru also mentioned that he created the update script with papermc in mind, so maybe he has some better plans.
