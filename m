@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME 41 starts in X11 by default
-Date: Mon, 27 Dec 2021 10:47:14 +0000
-Message-ID: <142882.c1001503506@nixpkgs.nixlore.dev>
-In-Reply-To: <142882@nixpkgs.nixlore.dev>
-References: <142882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Linux bump default LLVM to 11
+Date: Mon, 27 Dec 2021 14:53:50 +0000
+Message-ID: <142593.c1001604134@nixpkgs.nixlore.dev>
+In-Reply-To: <142593@nixpkgs.nixlore.dev>
+References: <142593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142882#issuecomment-1001503506
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142593#issuecomment-1001604134
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a few updates of the system and tweaks to the kernel, GNOME starts properly in Wayland. Not sure what the cause was in the first place, but it seems to be fixed now.
-
-However, I've got a new small issue, being that whenever I log in, I have to wait for a few seconds before the Shell pops up. I've checked `journalctl` but not sure what I should be looking for. I'll open a separate issue if it's outside the scope of this one.
+@sternenseemann, yep, what number of failures would be considered good enough? Should I rebase this on master or staging-next again to get a more recent comparison? The staging-next evaluation this one is based on has even more failures [when compared to trunk](https://hydra.nixos.org/eval/1732110?compare=trunk&full=0).
