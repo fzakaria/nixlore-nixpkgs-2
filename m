@@ -2,14 +2,14 @@ From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos: mutually exclusive services; application to acme
 Date: Mon, 27 Dec 2021 15:31:37 +0000
-Message-ID: <102387.c1001622302@nixpkgs.nixlore.dev>
+Message-ID: <102387.closed.1640619097@nixpkgs.nixlore.dev>
 In-Reply-To: <102387@nixpkgs.nixlore.dev>
 References: <102387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102387#issuecomment-1001622302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102387
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This actually only works for Type=oneshot services.
+Closed without merging.
