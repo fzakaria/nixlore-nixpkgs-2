@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python38Packages.django_compressor: 2.4.1 -> 3.1
-Date: Mon, 27 Dec 2021 17:08:15 +0000
-Message-ID: <152230.r840480722@nixpkgs.nixlore.dev>
+Date: Mon, 27 Dec 2021 17:08:57 +0000
+Message-ID: <152230.r840480962@nixpkgs.nixlore.dev>
 In-Reply-To: <152230@nixpkgs.nixlore.dev>
 References: <152230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152230#pullrequestreview-840480722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152230#pullrequestreview-840480962
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
