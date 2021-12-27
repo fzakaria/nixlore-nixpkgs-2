@@ -1,42 +1,73 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python39Packages.argh: fix tests
-Date: Mon, 27 Dec 2021 22:48:47 +0000
-Message-ID: <152383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python39Packages.argh: fix tests
+Date: Mon, 27 Dec 2021 22:48:48 +0000
+Message-ID: <152383.patch.c3928d527cc4@nixpkgs.nixlore.dev>
+In-Reply-To: <152383@nixpkgs.nixlore.dev>
+References: <152383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152383/commits/c3928d527cc4927e24430a495a803666e74055a7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/neithere/argh/issues/148
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @trofi
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152383
-base-commit: 0e55ad3ddc5717f47998a2906e20c37ddefb1340
+ .../python-modules/argh/default.nix           | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/argh/default.nix b/pkgs/development/python-modules/argh/default.nix
+index bbe120ec14fe..fd9ff184000f 100644
+--- a/pkgs/development/python-modules/argh/default.nix
++++ b/pkgs/development/python-modules/argh/default.nix
+@@ -1,11 +1,10 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytest
+-, py
+-, mock
+-, glibcLocales
++, fetchpatch
+ , iocapture
++, mock
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,18 +16,27 @@ buildPythonPackage rec {
+     sha256 = "e9535b8c84dc9571a48999094fda7f33e63c3f1b74f3e5f3ac0105a58405bb65";
+   };
+ 
+-  checkInputs = [ pytest py mock glibcLocales iocapture ];
++  patches = [
++    # https://github.com/neithere/argh/issues/148
++    (fetchpatch {
++      name = "argh-0.26.2-fix-py3.9-msgs.patch";
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-python/argh/files/argh-0.26.2-fix-py3.9-msgs.patch?id=6f194f12a2e30aad7da347848f7b0187e188f983";
++      sha256 = "nBmhF2PXVeS7cBNujzip6Bb601LRHrjmhlGKFr/++Oo=";
++    })
++  ];
+ 
+-  checkPhase = ''
+-    export LANG="en_US.UTF-8"
+-    py.test
+-  '';
++  checkInputs = [
++    iocapture
++    mock
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "argh" ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/neithere/argh/";
++    homepage = "https://github.com/neithere/argh";
+     description = "An unobtrusive argparse wrapper with natural syntax";
+-    license = licenses.lgpl2;
++    license = licenses.lgpl3Plus;
+     maintainers = with maintainers; [ domenkozar ];
+   };
+-
+ }
