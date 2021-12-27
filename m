@@ -1,51 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epson-escpr2: 1.1.42 -> 1.1.45
-Date: Mon, 27 Dec 2021 07:33:44 +0000
-Message-ID: <152324.patch.87ee865bd694@nixpkgs.nixlore.dev>
-In-Reply-To: <152324@nixpkgs.nixlore.dev>
-References: <152324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcfly: 0.5.10 -> 0.5.11
+Date: Mon, 27 Dec 2021 07:41:05 +0000
+Message-ID: <152129.merged.1640590865@nixpkgs.nixlore.dev>
+In-Reply-To: <152129@nixpkgs.nixlore.dev>
+References: <152129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152324/commits/87ee865bd6947974af6e8c0357b0d396c3c04ac2
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152129
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New upstream release.
-
-Also dropped the `web.archive.org`-usage: when I took over maintainership
-over the package I continued to update that, but actually it's not
-strictly needed because `copy-tarballs.pl` already takes care of copying
-the src to `tarballs.nixos.org` (since it's redistributable).
----
- pkgs/misc/drivers/epson-escpr2/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/misc/drivers/epson-escpr2/default.nix b/pkgs/misc/drivers/epson-escpr2/default.nix
-index 395d504e136f..44c6e8a4c610 100644
---- a/pkgs/misc/drivers/epson-escpr2/default.nix
-+++ b/pkgs/misc/drivers/epson-escpr2/default.nix
-@@ -2,19 +2,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.1.42";
-+  version = "1.1.45";
- 
-   src = fetchurl {
-     # To find new versions, visit
-     # http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX and search for
-     # some printer like for instance "WF-7210" to get to the most recent
-     # version.
--    # NOTE: Don't forget to update the webarchive link too!
--    urls = [
--      "https://download3.ebz.epson.net/dsc/f/03/00/13/07/72/df79cc238a167b9526f70cc123459c6bbe1edbad/epson-inkjet-printer-escpr2-1.1.42-1lsb3.2.src.rpm"
--      "https://web.archive.org/web/20211029093638/https://download3.ebz.epson.net/dsc/f/03/00/13/07/72/df79cc238a167b9526f70cc123459c6bbe1edbad/epson-inkjet-printer-escpr2-1.1.42-1lsb3.2.src.rpm"
--    ];
--    sha256 = "sha256-CsZUurwwoXNWONZKAIkRd0ztmAr5wLWZhirCzJWWqMA=";
-+    url = "https://download3.ebz.epson.net/dsc/f/03/00/13/38/11/01e244e8529c5cbcec8d39220a9512d5e6c08eec/epson-inkjet-printer-escpr2-1.1.45-1lsb3.2.src.rpm";
-+    sha256 = "sha256-MZXn1fsD3D6W5vlX+NwRkwLtaBRqQwe9lwnJC2L9Lfk=";
-   };
- 
-   unpackPhase = ''
+Merged into master as 309fb1ea791ccf9cdf4cec283cf65d5dceb0334c.
