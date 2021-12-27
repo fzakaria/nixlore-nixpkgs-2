@@ -1,48 +1,43 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Add/fix darwin support for various virt-manager dependencies
-Date: Mon, 27 Dec 2021 15:49:18 +0000
-Message-ID: <152348@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] libvirt-glib: fix darwin build
+Date: Mon, 27 Dec 2021 15:49:19 +0000
+Message-ID: <152348.patch.6dfe145113a8@nixpkgs.nixlore.dev>
+In-Reply-To: <152348@nixpkgs.nixlore.dev>
+References: <152348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152348/commits/6dfe145113a8eeb62ed407f6026eb1f8c1ac360f
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I am planning to get virt-manager up and running on Darwin.
-
-Supersedes bunch of changes in stale-ish PRs:
-- #113306
-- #128767
-
-Depends on:
-- #152371
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152348
-base-commit: efa2b95e0e0cf949abc94bf8db29d7537b81cbdd
+ pkgs/development/libraries/libvirt-glib/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvirt-glib/default.nix b/pkgs/development/libraries/libvirt-glib/default.nix
+index f86edf1bfbcb..84b66f05be79 100644
+--- a/pkgs/development/libraries/libvirt-glib/default.nix
++++ b/pkgs/development/libraries/libvirt-glib/default.nix
+@@ -46,10 +46,11 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    libcap_ng
+     libvirt
+     libxml2
+     gobject-introspection
++  ] ++ lib.optionals stdenv.isLinux [
++    libcap_ng
+   ];
+ 
+   strictDeps = true;
+@@ -66,6 +67,6 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://libvirt.org/";
+     license = licenses.lgpl2Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
