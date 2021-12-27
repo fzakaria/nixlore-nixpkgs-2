@@ -1,42 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pydicom: 2.1.2 -> 2.2.2, python3Packages.pynetdicom: 2.0.0 -> 2.0.0
-Date: Mon, 27 Dec 2021 22:20:43 +0000
-Message-ID: <152381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pydicom: 2.1.2 -> 2.2.2
+Date: Mon, 27 Dec 2021 22:20:44 +0000
+Message-ID: <152381.patch.984c39373e41@nixpkgs.nixlore.dev>
+In-Reply-To: <152381@nixpkgs.nixlore.dev>
+References: <152381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152381/commits/984c39373e41574b0f473d753d834ecc90de1d2b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/pydicom/pydicom/releases/tag/v2.2.2
-
-https://github.com/pydicom/pynetdicom/releases/tag/v2.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152381
-base-commit: 7efd936e4fbe267dbb3c1b572a4a381282ac2bac
+ .../python-modules/pydicom/default.nix        | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
+index 69d0a538de0b..5c7d5ab92ab4 100644
+--- a/pkgs/development/python-modules/pydicom/default.nix
++++ b/pkgs/development/python-modules/pydicom/default.nix
+@@ -11,13 +11,13 @@
+ 
+ let
+   pname = "pydicom";
+-  version = "2.1.2";
++  version = "2.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "${pname}";
+     repo = "${pname}";
+     rev = "v${version}";
+-    sha256 = "sha256-iExy+mUs1uqs/u9N6btlqyP6/TvoPVsuOuzs56zZAS8=";
++    sha256 = "sha256-p5hJAUsactv6UEvbVaF+zk4iapx98eYkC9Zo+lzFATA=";
+   };
+ 
+   # Pydicom needs pydicom-data to run some tests. If these files aren't downloaded
+@@ -34,9 +34,15 @@ buildPythonPackage {
+   inherit pname version src;
+   disabled = pythonOlder "3.6";
+ 
+-  propagatedBuildInputs = [ numpy pillow setuptools ];
++  propagatedBuildInputs = [
++    numpy
++    pillow
++    setuptools
++  ];
+ 
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+   # Setting $HOME to prevent pytest to try to create a folder inside
+   # /homeless-shelter which is read-only.
+@@ -58,9 +64,13 @@ buildPythonPackage {
+     "test_time_check"
+   ];
+ 
++  pythonImportsCheck = [
++    "pydicom"
++  ];
++
+   meta = with lib; {
++    description = "Python package for working with DICOM files";
+     homepage = "https://pydicom.github.io";
+-    description = "Pure-Python package for working with DICOM files";
+     license = licenses.mit;
+     maintainers = with maintainers; [ bcdarwin ];
+   };
