@@ -1,46 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python310Packages.pytest: fix tests
-Date: Mon, 27 Dec 2021 02:51:53 +0000
-Message-ID: <152307.patch.d7191aa1ff9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python310Packages.tensorflow-bin: disable on 3.10
+Date: Mon, 27 Dec 2021 02:51:54 +0000
+Message-ID: <152307.patch.0ee332cf46fb@nixpkgs.nixlore.dev>
 In-Reply-To: <152307@nixpkgs.nixlore.dev>
 References: <152307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152307/commits/d7191aa1ff9dd4d4efeb66768225da228e6aa97c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152307/commits/0ee332cf46fb8cb8e0ddb039ae23297518fd26bb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There is no wheel available for this CPython release yet.
 ---
- pkgs/development/python-modules/pytest/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/tensorflow/bin.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index ac036936b991..0b1bb2b02030 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -1,4 +1,5 @@
- { lib, buildPythonPackage, pythonOlder, fetchPypi, isPy3k, isPyPy
-+, pythonAtLeast, fetchpatch
- , atomicwrites
- , attrs
- , hypothesis
-@@ -27,10 +28,13 @@ buildPythonPackage rec {
-     sha256 = "131b36680866a76e6781d13f101efb86cf674ebb9762eb70d3082b6f29889e89";
-   };
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index 221c75112b9b..2556a8039c1b 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -48,6 +48,8 @@ in buildPythonPackage {
+   inherit (packages) version;
+   format = "wheel";
  
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "pluggy>=0.12,<1.0.0a1" "pluggy>=0.23,<2.0"
--  '';
-+  patches = lib.optionals (pythonAtLeast "3.10") [
-+    (fetchpatch {
-+      # Fix test_errors_in_xfail_skip_expressions for Python 3.10.1, remove after 6.2.5
-+      url = "https://github.com/pytest-dev/pytest/commit/913439f5e5691f391e2969b3c8f0a49e50dce43a.patch";
-+      sha256 = "0hsl3lww6bx5k99cp8gj0fy9rg02kcfbwiiwjx2y8vbhwd5ns41p";
-+    })
-+  ];
- 
-   nativeBuildInputs = [ setuptools-scm ];
- 
++  disabled = pythonAtLeast "3.10";
++
+   src = let
+     pyVerNoDot = lib.strings.stringAsChars (x: if x == "." then "" else x) python.pythonVersion;
+     platform = if stdenv.isDarwin then "mac" else "linux";
