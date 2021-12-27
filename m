@@ -1,10 +1,12 @@
-From: "arachnist" <arachnist@users.noreply.github.com>
+From: "Robert Gerus" <ar@bash.org.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kea: fixes for the systemd units
-Date: Mon, 27 Dec 2021 03:52:58 +0000
-Message-ID: <152311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kea: fixes for the systemd units
+Date: Mon, 27 Dec 2021 03:52:59 +0000
+Message-ID: <152311.patch.6faa7ad3fc2f@nixpkgs.nixlore.dev>
+In-Reply-To: <152311@nixpkgs.nixlore.dev>
+References: <152311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152311/commits/6faa7ad3fc2fe556324c225bd704fef3a7fb2003
 X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +18,52 @@ access a lockfile under /var/run/kea path, which is prevented by
 systemd's ProtectSystem (or one of the other Protect*) mechanism.
 kea-dhcp-ddns-server doesn't react to updates from dhcp4 server at all
 without it.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152311
-base-commit: d308cb25703ad3385e26c2af9e3140edac464135
+ nixos/modules/services/networking/kea.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/kea.nix b/nixos/modules/services/networking/kea.nix
+index b11402204aec..4da47f575f79 100644
+--- a/nixos/modules/services/networking/kea.nix
++++ b/nixos/modules/services/networking/kea.nix
+@@ -236,6 +236,7 @@ in
+ 
+       environment = {
+         KEA_PIDFILE_DIR = "/run/kea";
++        KEA_LOCKFILE_DIR = "/run/kea";
+       };
+ 
+       restartTriggers = [
+@@ -271,6 +272,7 @@ in
+ 
+       environment = {
+         KEA_PIDFILE_DIR = "/run/kea";
++        KEA_LOCKFILE_DIR = "/run/kea";
+       };
+ 
+       restartTriggers = [
+@@ -313,6 +315,7 @@ in
+ 
+       environment = {
+         KEA_PIDFILE_DIR = "/run/kea";
++        KEA_LOCKFILE_DIR = "/run/kea";
+       };
+ 
+       restartTriggers = [
+@@ -353,6 +356,7 @@ in
+ 
+       environment = {
+         KEA_PIDFILE_DIR = "/run/kea";
++        KEA_LOCKFILE_DIR = "/run/kea";
+       };
+ 
+       restartTriggers = [
+@@ -361,7 +365,7 @@ in
+ 
+       serviceConfig = {
+         ExecStart = "${package}/bin/kea-dhcp-ddns -c /etc/kea/dhcp-ddns.conf ${lib.escapeShellArgs cfg.dhcp-ddns.extraArgs}";
+-        AmbientCapabilites = [
++        AmbientCapabilities = [
+           "CAP_NET_BIND_SERVICE"
+         ];
+         CapabilityBoundingSet = [
