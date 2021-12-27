@@ -1,15 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tests for perl library `DBIx-Class` fail (which causes `hydra-unstable` to not be able to be built)
-Date: Mon, 27 Dec 2021 17:47:54 +0000
-Message-ID: <152319.c1001674982@nixpkgs.nixlore.dev>
-In-Reply-To: <152319@nixpkgs.nixlore.dev>
-References: <152319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] commit format: add optional footer to indicate breaking changes
+Date: Mon, 27 Dec 2021 17:48:27 +0000
+Message-ID: <152358.rc775592710@nixpkgs.nixlore.dev>
+In-Reply-To: <152358.patch.de8d15699617@nixpkgs.nixlore.dev>
+References: <152358@nixpkgs.nixlore.dev> <152358.patch.de8d15699617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152319#issuecomment-1001674982
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152358#discussion_r775592710
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed by #152207
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -17,6 +17,8 @@ under the terms of [COPYING](COPYING), which is an MIT-like license.
+>    (pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
+> 
+>    (Motivation for change. Additional information.)
+> +
+> +  (breaks things: <A brief description of what breakage is introduced.>)
+
+i'm suggesting `breaks things:` because that string currently does not occur in any nixpkgs commit (as reported by `git log --grep "breaks things:"`)
