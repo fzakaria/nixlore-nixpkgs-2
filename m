@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discourse: 2.8.0.beta9 -> 2.8.0.beta10; update plugins
-Date: Mon, 27 Dec 2021 22:04:49 +0000
-Message-ID: <151650.c1001776919@nixpkgs.nixlore.dev>
-In-Reply-To: <151650@nixpkgs.nixlore.dev>
-References: <151650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghidra: init at 10.1.1
+Date: Mon, 27 Dec 2021 22:06:38 +0000
+Message-ID: <152021.c1001777509@nixpkgs.nixlore.dev>
+In-Reply-To: <152021@nixpkgs.nixlore.dev>
+References: <152021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151650#issuecomment-1001776919
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152021#issuecomment-1001777509
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #152380 for `release-21.11`.
+Think I've just about got it building on macos now, with quite a few tweaks. Will gather them together when I know they work...
