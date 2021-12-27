@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gvfs: fix libmtp udev package path
-Date: Mon, 27 Dec 2021 02:35:17 +0000
-Message-ID: <152289.c1001298599@nixpkgs.nixlore.dev>
-In-Reply-To: <152289@nixpkgs.nixlore.dev>
-References: <152289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
+Date: Mon, 27 Dec 2021 02:37:59 +0000
+Message-ID: <152113.c1001299218@nixpkgs.nixlore.dev>
+In-Reply-To: <152113@nixpkgs.nixlore.dev>
+References: <152113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152289#issuecomment-1001298599
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#issuecomment-1001299218
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #152306 for `release-21.11`.
+I also successfully tested it with Nvidia 1050 TI.
+
+The amdgpu-pro does not work at all for me.
