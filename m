@@ -1,15 +1,29 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torrent7z: init at 1.3
-Date: Mon, 27 Dec 2021 14:09:59 +0000
-Message-ID: <152228.merged.1640614199@nixpkgs.nixlore.dev>
-In-Reply-To: <152228@nixpkgs.nixlore.dev>
-References: <152228@nixpkgs.nixlore.dev>
+Subject: Package Homer
+Date: Mon, 27 Dec 2021 14:11:55 +0000
+Message-ID: <152343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152228
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152343
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faa2652e689a7a5ccc63a5583843a8b59bc8c982.
+**Project description**
+> A dead simple static HOMepage for your servER to keep your services on hand, from a simple yaml configuration file.
+>
+> https://raw.github.com/bastienwirtz/homer/main/docs/screenshot.png
+
+Homer is a homepage to link to other hosted services.
+As the configuration is all done in YAML, it shouldn't be too hard to represent in a Nix derivation.
+
+**Metadata**
+
+* homepage URL: https://github.com/bastienwirtz/homer
+* source URL: https://github.com/bastienwirtz/homer
+* license: Apache-2.0
+* platforms: linux, maybe unix & darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/152343
