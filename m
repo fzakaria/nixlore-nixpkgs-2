@@ -1,37 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] babashka: 0.6.8 -> 0.7.0
-Date: Mon, 27 Dec 2021 23:29:22 +0000
-Message-ID: <152396.patch.a233b208b139@nixpkgs.nixlore.dev>
-In-Reply-To: <152396@nixpkgs.nixlore.dev>
-References: <152396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pydicom: 2.1.2 -> 2.2.2, python3Packages.pynetdicom: 2.0.0 -> 2.0.0
+Date: Mon, 27 Dec 2021 23:29:30 +0000
+Message-ID: <152381.c1001798748@nixpkgs.nixlore.dev>
+In-Reply-To: <152381@nixpkgs.nixlore.dev>
+References: <152381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152396/commits/a233b208b1395cd324f157acc420e353d0e32bd1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152381#issuecomment-1001798748
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ebbae489082ad71fe10f02087f1b4b02c3cd5d2e)
----
- pkgs/development/interpreters/clojure/babashka.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 152381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
-index 7b1080fb0f8a..ffb33713a913 100644
---- a/pkgs/development/interpreters/clojure/babashka.nix
-+++ b/pkgs/development/interpreters/clojure/babashka.nix
-@@ -2,11 +2,11 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "babashka";
--  version = "0.6.8";
-+  version = "0.7.0";
- 
-   src = fetchurl {
-     url = "https://github.com/babashka/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
--    sha256 = "sha256-GIJXXWJZ77n2FBOLKqRSlueo63JMxo0a49dDhneO6oo=";
-+    sha256 = "sha256-zSjiHacetJ68U0GciIbuGET9I/51EM8JnPPUGemDfEI=";
-   };
- 
-   executable = "bb";
+  4 packages marked as broken and skipped:
+
+- python38Packages.nipype
+- python38Packages.pybids
+- python39Packages.nipype
+- python39Packages.pybids
+
+  21 packages built:
+
+- expliot
+- intensity-normalization (python39Packages.intensity-normalization)
+- python38Packages.dicom2nifti
+- python38Packages.dipy
+- python38Packages.intensity-normalization
+- python38Packages.nibabel
+- python38Packages.nilearn
+- python38Packages.nipy
+- python38Packages.nitime
+- python38Packages.nitransforms
+- python38Packages.pydicom
+- python38Packages.pynetdicom
+- python39Packages.dicom2nifti
+- python39Packages.dipy
+- python39Packages.nibabel
+- python39Packages.nilearn
+- python39Packages.nipy
+- python39Packages.nitime
+- python39Packages.nitransforms
+- python39Packages.pydicom
+- python39Packages.pynetdicom
