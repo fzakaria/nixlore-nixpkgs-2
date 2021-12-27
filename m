@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] fltk*: Bump
-Date: Mon, 27 Dec 2021 10:12:20 +0000
-Message-ID: <151782.merged.1640599940@nixpkgs.nixlore.dev>
-In-Reply-To: <151782@nixpkgs.nixlore.dev>
-References: <151782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.frozendict: fix build on non-x86_64 systems
+Date: Mon, 27 Dec 2021 11:37:10 +0000
+Message-ID: <151753.c1001525134@nixpkgs.nixlore.dev>
+In-Reply-To: <151753@nixpkgs.nixlore.dev>
+References: <151753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151782
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151753#issuecomment-1001525134
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c91a7683ca3db45125485f98155abf51ccb6e06.
+The only issue with this is you're pointing at a commit that's not on any branch of the target repo. And none of the commits that made it into the upstream master are quite appropriate as a replacement. Seeing as it's just the removal of a single file, do you think it might be better to replace it with a `postPatch` `rm` command?
