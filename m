@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.homeassistant: build homeassistant package (proposal)
-Date: Mon, 27 Dec 2021 17:24:34 +0000
-Message-ID: <152331.c1001667136@nixpkgs.nixlore.dev>
-In-Reply-To: <152331@nixpkgs.nixlore.dev>
-References: <152331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] radicale: 3.0.6 -> 3.1.0
+Date: Mon, 27 Dec 2021 17:39:52 +0000
+Message-ID: <152295.c1001672411@nixpkgs.nixlore.dev>
+In-Reply-To: <152295@nixpkgs.nixlore.dev>
+References: <152295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152331#issuecomment-1001667136
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152295#issuecomment-1001672411
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you are misunderstanding how custom components are integrated.
-
-Home Assistant allows you to drop custom components into a `custom_components` directory below your config directory, it will import these automatically.
-
-Sadly we are currently lacking options for integrating custom components or lovelace modules easily from the module surface.
+@ofborg test radicale
