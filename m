@@ -1,44 +1,82 @@
 From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] vte: fix darwin build
-Date: Mon, 27 Dec 2021 15:58:20 +0000
-Message-ID: <152350.patch.ec8db285ff20@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] spice-gtk: fix darwin build
+Date: Mon, 27 Dec 2021 15:58:21 +0000
+Message-ID: <152350.patch.806ceb4e3778@nixpkgs.nixlore.dev>
 In-Reply-To: <152350@nixpkgs.nixlore.dev>
 References: <152350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152350/commits/ec8db285ff20e96aab6539b551a853caa9531241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152350/commits/806ceb4e37785171b4a21e976b8c1a717d2a9d0b
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/vte/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../development/libraries/spice-gtk/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
-index 9e9442082901..0267cdb50e66 100644
---- a/pkgs/development/libraries/vte/default.nix
-+++ b/pkgs/development/libraries/vte/default.nix
-@@ -45,6 +45,12 @@ stdenv.mkDerivation rec {
-       url = "https://git.alpinelinux.org/aports/plain/community/vte3/fix-W_EXITCODE.patch?id=4d35c076ce77bfac7655f60c4c3e4c86933ab7dd";
-       sha256 = "FkVyhsM0mRUzZmS2Gh172oqwcfXv6PyD6IEgjBhy2uU=";
-     })
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # https://gitlab.gnome.org/GNOME/vte/-/issues/2544
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/vte/-/commit/22c815f3556450b37596bad48f03aef48d397f45.patch";
-+      sha256 = "sha256-hS6KN0YYvS6TszGn/oabmbaufecl4lnm0c6cXj7kWOg=";
-+    })
-   ];
+diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
+index db5db61c6e99..8d914ed35bec 100644
+--- a/pkgs/development/libraries/spice-gtk/default.nix
++++ b/pkgs/development/libraries/spice-gtk/default.nix
+@@ -33,7 +33,7 @@
+ , vala
+ , wayland-protocols
+ , zlib
+-, withPolkit ? true
++, withPolkit ? (!stdenv.isDarwin)
+ }:
  
+ # If this package is built with polkit support (withPolkit=true),
+@@ -78,6 +78,8 @@ stdenv.mkDerivation rec {
+       "# meson.add_install_script('../build-aux/setcap-or-suid',"
+   '';
+ 
++  NIX_CFLAGS_COMPILE = if stdenv.isDarwin then "-Wno-unused-function -Wno-missing-field-initializers" else null;
++
    nativeBuildInputs = [
-@@ -78,6 +84,8 @@ stdenv.mkDerivation rec {
+     docbook_xsl
+     gettext
+@@ -104,20 +106,18 @@ stdenv.mkDerivation rec {
+     gtk3
+     json-glib
+     libcacard
+-    libcap_ng
+-    libdrm
+     libjpeg_turbo
+     libopus
+     libusb1
+     lz4
+     openssl
+-    phodav
+     pixman
+     spice-protocol
+     usbredir
+-    wayland-protocols
+     zlib
+-  ] ++ lib.optionals withPolkit [ polkit acl ] ;
++  ]
++  ++ lib.optionals withPolkit [ polkit acl ]
++  ++ lib.optionals (!stdenv.isDarwin) [ libcap_ng libdrm phodav wayland-protocols ];
  
-   mesonFlags = lib.optionals (!systemdSupport) [
-     "-D_systemd=false"
+   PKG_CONFIG_POLKIT_GOBJECT_1_POLICYDIR = "${placeholder "out"}/share/polkit-1/actions";
+ 
+@@ -126,6 +126,9 @@ stdenv.mkDerivation rec {
+     "-Dusb-ids-path=${hwdata}/share/hwdata/usb.ids"
+   ] ++ lib.optionals (!withPolkit) [
+     "-Dpolkit=disabled"
 +  ] ++ lib.optionals stdenv.isDarwin [
-+    "-D_b_symbolic_functions=false"
++    "-Dwebdav=disabled" # no phodav
++    "-Dlibcap-ng=disabled"
    ];
  
-   postPatch = ''
+   meta = with lib; {
+@@ -140,6 +143,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.spice-space.org/";
+     license = licenses.lgpl21;
+     maintainers = [ maintainers.xeji ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
