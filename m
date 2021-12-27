@@ -1,71 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pydicom: 2.1.2 -> 2.2.2
-Date: Mon, 27 Dec 2021 22:20:44 +0000
-Message-ID: <152381.patch.984c39373e41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pynetdicom: 2.0.0 -> 2.0.0
+Date: Mon, 27 Dec 2021 22:20:45 +0000
+Message-ID: <152381.patch.89738f45293a@nixpkgs.nixlore.dev>
 In-Reply-To: <152381@nixpkgs.nixlore.dev>
 References: <152381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152381/commits/984c39373e41574b0f473d753d834ecc90de1d2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152381/commits/89738f45293ac71b0f917c2be9085721849253bb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydicom/default.nix        | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ .../python-modules/pynetdicom/default.nix           | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
-index 69d0a538de0b..5c7d5ab92ab4 100644
---- a/pkgs/development/python-modules/pydicom/default.nix
-+++ b/pkgs/development/python-modules/pydicom/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/pynetdicom/default.nix b/pkgs/development/python-modules/pynetdicom/default.nix
+index bd27ff7fde6c..49068fec5d57 100644
+--- a/pkgs/development/python-modules/pynetdicom/default.nix
++++ b/pkgs/development/python-modules/pynetdicom/default.nix
+@@ -6,17 +6,21 @@
+ , pyfakefs
+ , pytestCheckHook
+ , sqlalchemy
++, pythonOlder
+ }:
  
- let
-   pname = "pydicom";
--  version = "2.1.2";
-+  version = "2.2.2";
+ buildPythonPackage rec {
+   pname = "pynetdicom";
+-  version = "1.5.7";
++  version = "2.0.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "${pname}";
-     repo = "${pname}";
+     owner = "pydicom";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-iExy+mUs1uqs/u9N6btlqyP6/TvoPVsuOuzs56zZAS8=";
-+    sha256 = "sha256-p5hJAUsactv6UEvbVaF+zk4iapx98eYkC9Zo+lzFATA=";
+-    sha256 = "0wr6nh0xrhzwf05gnf3dwg5r3lhn9nfwch3l16zkbj6fli871brc";
++    sha256 = "sha256-Kfcfk76au2ymbX+nl0PhuuCd+t6dYRbTurGlW6msv3Y=";
    };
  
-   # Pydicom needs pydicom-data to run some tests. If these files aren't downloaded
-@@ -34,9 +34,15 @@ buildPythonPackage {
-   inherit pname version src;
-   disabled = pythonOlder "3.6";
- 
--  propagatedBuildInputs = [ numpy pillow setuptools ];
-+  propagatedBuildInputs = [
-+    numpy
-+    pillow
-+    setuptools
-+  ];
- 
--  checkInputs = [ pytestCheckHook ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   # Setting $HOME to prevent pytest to try to create a folder inside
-   # /homeless-shelter which is read-only.
-@@ -58,9 +64,13 @@ buildPythonPackage {
-     "test_time_check"
+   propagatedBuildInputs = [
+@@ -33,6 +37,7 @@ buildPythonPackage rec {
+     # Some tests needs network capabilities
+     "test_str_types_empty"
+     "test_associate_reject"
++    "TestAEGoodAssociation"
+     "TestEchoSCP"
+     "TestEchoSCPCLI"
+     "TestFindSCP"
+@@ -50,7 +55,9 @@ buildPythonPackage rec {
+     "TestState"
    ];
  
+-  pythonImportsCheck = [ "pynetdicom" ];
 +  pythonImportsCheck = [
-+    "pydicom"
++    "pynetdicom"
 +  ];
-+
+ 
    meta = with lib; {
-+    description = "Python package for working with DICOM files";
-     homepage = "https://pydicom.github.io";
--    description = "Pure-Python package for working with DICOM files";
-     license = licenses.mit;
-     maintainers = with maintainers; [ bcdarwin ];
-   };
+     description = "Python implementation of the DICOM networking protocol";
