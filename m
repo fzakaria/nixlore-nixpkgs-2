@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yamlfix: 0.7.2 -> 0.8.0
-Date: Mon, 27 Dec 2021 12:34:47 +0000
-Message-ID: <152287.c1001548923@nixpkgs.nixlore.dev>
-In-Reply-To: <152287@nixpkgs.nixlore.dev>
-References: <152287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.homeassistant: build homeassistant package (proposal)
+Date: Mon, 27 Dec 2021 12:43:05 +0000
+Message-ID: <152331.c1001551729@nixpkgs.nixlore.dev>
+In-Reply-To: <152331@nixpkgs.nixlore.dev>
+References: <152331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152287#issuecomment-1001548923
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152331#issuecomment-1001551729
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.yamlfix
-- yamlfix (python39Packages.yamlfix)
+Can you explain what you need this for? I'm not aware of any components, that need to `import homeassistant`.
