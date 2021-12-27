@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] firefox-esr-91-unwrapped: 91.4.0esr -> 91.4.1esr
-Date: Mon, 27 Dec 2021 12:12:49 +0000
-Message-ID: <152338.patch.b30058394376@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_073/100]_ocamlPackages.iter:_1.2.1_=E2=86=92_1.3?=
+Date: Mon, 27 Dec 2021 12:12:50 +0000
+Message-ID: <152338.patch.fa8aa7ff5995@nixpkgs.nixlore.dev>
 In-Reply-To: <152338@nixpkgs.nixlore.dev>
 References: <152338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/b30058394376c66c3d7006ee01212d73641c9603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/fa8aa7ff5995d539aabc6f6a009dfcc1e3fd33a8
 X-GitHub-Login: PeterHindes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5ae25b97ad658d5c2f5f65cb8558af9c7cd96924)
+(cherry picked from commit 2b38c5c549dd810009b8d1ba7926ca003d001129)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/iter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 9bda1485d077..20374339b0dc 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -32,10 +32,10 @@ rec {
+diff --git a/pkgs/development/ocaml-modules/iter/default.nix b/pkgs/development/ocaml-modules/iter/default.nix
+index 34e14baea7c9..4fa7e42c5d51 100644
+--- a/pkgs/development/ocaml-modules/iter/default.nix
++++ b/pkgs/development/ocaml-modules/iter/default.nix
+@@ -4,15 +4,15 @@
  
-   firefox-esr-91 = common rec {
-     pname = "firefox-esr";
--    version = "91.4.0esr";
-+    version = "91.4.1esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "781bf62a0e1215cad7d90de7c822978997bfeaf71bde4e7124a732921d130762c6654417c708a299726039d1603ff5e0796106118ad4b2ddef4e9dac84887765";
-+      sha512 = "1b9f17c4e58e3753f8507754bba93e3b7f76df5b6845d6173719fbdd98b70af2a90242df42fe274217f56d0280e5dbae17962f5b6bf111421260790f770f5337";
-     };
+ buildDunePackage rec {
+   pname = "iter";
+-  version = "1.2.1";
++  version = "1.3";
  
-     meta = {
+   useDune2 = true;
+ 
+   src = fetchFromGitHub {
+     owner = "c-cube";
+     repo = pname;
+-    rev = version;
+-    sha256 = "0j2sg50byn0ppmf6l36ksip7zx1d3gv7sc4hbbxs2rmx39jr7vxh";
++    rev = "v${version}";
++    sha256 = "sha256:0xgkplpbi41sw0yv1wfd12cfbybls6cal8qxddmd9x8khgk5s3vx";
+   };
+ 
+   buildInputs = [ dune-configurator ];
