@@ -1,33 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "NelsonJeppesen" <NelsonJeppesen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.django_compressor: 2.4.1 -> 3.1
-Date: Mon, 27 Dec 2021 17:08:57 +0000
-Message-ID: <152230.r840480962@nixpkgs.nixlore.dev>
-In-Reply-To: <152230@nixpkgs.nixlore.dev>
-References: <152230@nixpkgs.nixlore.dev>
+Subject: Re: kanagawa.nvim
+Date: Mon, 27 Dec 2021 17:11:09 +0000
+Message-ID: <152165.c1001661613@nixpkgs.nixlore.dev>
+In-Reply-To: <152165@nixpkgs.nixlore.dev>
+References: <152165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152230#pullrequestreview-840480962
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152165#issuecomment-1001661613
+X-GitHub-Login: NelsonJeppesen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 152230 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
-
-- mailman-web (python39Packages.mailman-web)
-- python38Packages.django-mailman3
-- python38Packages.django_compressor
-- python38Packages.hyperkitty
-- python38Packages.mailman-web
-- python38Packages.postorius
-- python38Packages.seahub (python39Packages.seahub)
-- python39Packages.django-mailman3
-- python39Packages.django_compressor
-- python39Packages.hyperkitty
-- python39Packages.postorius
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged
