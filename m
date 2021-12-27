@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echidna: 1.7.2 -> 1.7.3
-Date: Sun, 26 Dec 2021 22:53:57 +0000
-Message-ID: <149395.r840116095@nixpkgs.nixlore.dev>
-In-Reply-To: <149395@nixpkgs.nixlore.dev>
-References: <149395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimap2: 2.22 -> 2.23
+Date: Mon, 27 Dec 2021 10:04:49 +0000
+Message-ID: <149379.c1001484349@nixpkgs.nixlore.dev>
+In-Reply-To: <149379@nixpkgs.nixlore.dev>
+References: <149379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149395#pullrequestreview-840116095
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149379#issuecomment-1001484349
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 149395 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- echidna
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Change looks good to me. [Already failed to build on aarch64-linux](https://hydra.nixos.org/job/nixpkgs/trunk/minimap2.aarch64-linux)
