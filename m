@@ -1,24 +1,48 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] commit format: add optional footer to indicate breaking changes
-Date: Mon, 27 Dec 2021 20:54:07 +0000
-Message-ID: <152358.rc775642936@nixpkgs.nixlore.dev>
-In-Reply-To: <152358.rc775592710@nixpkgs.nixlore.dev>
-References: <152358@nixpkgs.nixlore.dev> <152358.rc775592710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: validate the values of systemd.services.<name>.after
+Date: Mon, 27 Dec 2021 20:54:23 +0000
+Message-ID: <152372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152358#discussion_r775642936
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152372
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -17,6 +17,8 @@ under the terms of [COPYING](COPYING), which is an MIT-like license.
->    (pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
-> 
->    (Motivation for change. Additional information.)
-> +
-> +  (breaks things: <A brief description of what breakage is introduced.>)
+and similar options. Notably check that they end with one of .service,
+.target, etc.
 
-hmm, @joepie91 mentioned https://www.conventionalcommits.org/en/v1.0.0/
-1 commit with a `BREAKING CHANGE:` footer already exists, and there are no other uses of that string
+###### Motivation for this change
+
+I often forget to add .service especially when doing loops like `systemd.services = mapAttr (name: { after = "${name}-setup"; }) cfg.foo`
+
+tested with systemd nixos test
+
+cc systemd maintainers @andir @edolstra @flokli @Kloenk
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152372
+base-commit: ad86f7d78fa8e48a0ee096b2bdf7d6f842ca9317
