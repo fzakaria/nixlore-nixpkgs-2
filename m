@@ -1,43 +1,31 @@
 From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] libvirt-glib: fix darwin build
-Date: Mon, 27 Dec 2021 15:49:19 +0000
-Message-ID: <152348.patch.6dfe145113a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] libosinfo: mark supported on darwin
+Date: Mon, 27 Dec 2021 15:49:20 +0000
+Message-ID: <152348.patch.fcfc9c1d3b02@nixpkgs.nixlore.dev>
 In-Reply-To: <152348@nixpkgs.nixlore.dev>
 References: <152348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152348/commits/6dfe145113a8eeb62ed407f6026eb1f8c1ac360f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152348/commits/fcfc9c1d3b021ccd120deb4a80cc9a34e98bcc82
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libvirt-glib/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libosinfo/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libvirt-glib/default.nix b/pkgs/development/libraries/libvirt-glib/default.nix
-index f86edf1bfbcb..84b66f05be79 100644
---- a/pkgs/development/libraries/libvirt-glib/default.nix
-+++ b/pkgs/development/libraries/libvirt-glib/default.nix
-@@ -46,10 +46,11 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    libcap_ng
-     libvirt
-     libxml2
-     gobject-introspection
-+  ] ++ lib.optionals stdenv.isLinux [
-+    libcap_ng
-   ];
- 
-   strictDeps = true;
-@@ -66,6 +67,6 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://libvirt.org/";
+diff --git a/pkgs/development/libraries/libosinfo/default.nix b/pkgs/development/libraries/libosinfo/default.nix
+index a1dd23357dec..e999ddd4b6b9 100644
+--- a/pkgs/development/libraries/libosinfo/default.nix
++++ b/pkgs/development/libraries/libosinfo/default.nix
+@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://libosinfo.org/";
+     changelog = "https://gitlab.com/libosinfo/libosinfo/-/blob/v${version}/NEWS";
      license = licenses.lgpl2Plus;
 -    platforms = platforms.linux;
 +    platforms = platforms.unix;
+     maintainers = [ maintainers.bjornfor ];
    };
  }
