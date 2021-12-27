@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] haskellPackages.{github,nix-thunk}: Fix
-Date: Sun, 26 Dec 2021 22:07:21 +0000
-Message-ID: <150915.merged.1640556441@nixpkgs.nixlore.dev>
-In-Reply-To: <150915@nixpkgs.nixlore.dev>
-References: <150915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.{github,nix-thunk}: Fix
+Date: Mon, 27 Dec 2021 01:37:58 +0000
+Message-ID: <150635.rc775306769@nixpkgs.nixlore.dev>
+In-Reply-To: <150635.rc770152144@nixpkgs.nixlore.dev>
+References: <150635@nixpkgs.nixlore.dev> <150635.rc770152144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150915
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150635#discussion_r775306769
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 4104aaa7386cad089efda832536e4ee8f2fd45a9.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1695,12 +1695,16 @@ self: super: {
+> [...]
+> +    (pkgs.fetchpatch {
+> +      url = "https://github.com/obsidiansystems/nix-thunk/commit/49d27a85dd39cd9413c99958c67e596756a502b5.patch";
+> +      sha256 = "1p1n0123yrbdqyfk4kx3gq6bdv65l1bxgbsg51ckcwclg54xp2p5";
+> +    })
+> +    (pkgs.fetchpatch {
+> +      url = "https://github.com/obsidiansystems/nix-thunk/commit/512867c651977265d5d8f456b538f7a364ec8a8b.patch";
+> +      sha256 = "121yg26y4g28k8xv7y1j6c3pxm17vsjn3vi62kkc8g928c47yd02";
+> +    })
+
+Thanks!
