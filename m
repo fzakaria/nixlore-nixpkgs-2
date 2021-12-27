@@ -1,27 +1,24 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-spellcheck: 0.8.14 -> 0.9.6
-Date: Mon, 27 Dec 2021 16:23:23 +0000
-Message-ID: <152320.rc775565273@nixpkgs.nixlore.dev>
-In-Reply-To: <152320.rc775377822@nixpkgs.nixlore.dev>
-References: <152320@nixpkgs.nixlore.dev> <152320.rc775377822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 0.11.4 -> 0.11.5
+Date: Mon, 27 Dec 2021 16:26:58 +0000
+Message-ID: <152222.r840458984@nixpkgs.nixlore.dev>
+In-Reply-To: <152222@nixpkgs.nixlore.dev>
+References: <152222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152320#discussion_r775565273
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152222#pullrequestreview-840458984
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-spellcheck/default.nix b/pkgs/development/tools/rust/cargo-spellcheck/default.nix
-> @@ -8,23 +8,25 @@
-> [...]
->  
->    buildInputs = lib.optional stdenv.isDarwin Security;
->  
->    LIBCLANG_PATH = "${libclang.lib}/lib";
->  
->    checkFlags = [
->      "--skip checker::hunspell::tests::hunspell_binding_is_sane"
-> +    # requires write access to home directory
+Approved.
 
-I did not know that was an option, thank you!  Fixed.
+LGTM
+
+Result of nixpkgs-review pr 152222 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- openai (python39Packages.openai)
+- python38Packages.openai
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
