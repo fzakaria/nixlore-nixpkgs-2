@@ -1,42 +1,46 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_073/100]_ocamlPackages.iter:_1.2.1_=E2=86=92_1.3?=
-Date: Mon, 27 Dec 2021 12:12:50 +0000
-Message-ID: <152338.patch.fa8aa7ff5995@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] remote-touchpad: 1.0.2 -> 1.0.4
+Date: Mon, 27 Dec 2021 12:12:51 +0000
+Message-ID: <152338.patch.de8c45602184@nixpkgs.nixlore.dev>
 In-Reply-To: <152338@nixpkgs.nixlore.dev>
 References: <152338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/fa8aa7ff5995d539aabc6f6a009dfcc1e3fd33a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/de8c45602184282f2ea1b28ac4ab0cfbc5a48695
 X-GitHub-Login: PeterHindes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2b38c5c549dd810009b8d1ba7926ca003d001129)
+(cherry picked from commit fbee1459e67723ea91503c2d583fa38b79d7bb25)
 ---
- pkgs/development/ocaml-modules/iter/default.nix | 6 +++---
+ pkgs/tools/inputmethods/remote-touchpad/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/iter/default.nix b/pkgs/development/ocaml-modules/iter/default.nix
-index 34e14baea7c9..4fa7e42c5d51 100644
---- a/pkgs/development/ocaml-modules/iter/default.nix
-+++ b/pkgs/development/ocaml-modules/iter/default.nix
-@@ -4,15 +4,15 @@
+diff --git a/pkgs/tools/inputmethods/remote-touchpad/default.nix b/pkgs/tools/inputmethods/remote-touchpad/default.nix
+index 90a438adb73a..6606f1f0011f 100644
+--- a/pkgs/tools/inputmethods/remote-touchpad/default.nix
++++ b/pkgs/tools/inputmethods/remote-touchpad/default.nix
+@@ -9,19 +9,19 @@
  
- buildDunePackage rec {
-   pname = "iter";
--  version = "1.2.1";
-+  version = "1.3";
- 
-   useDune2 = true;
+ buildGoModule rec {
+   pname = "remote-touchpad";
+-  version = "1.0.2";
++  version = "1.0.4";
  
    src = fetchFromGitHub {
-     owner = "c-cube";
+     owner = "unrud";
      repo = pname;
--    rev = version;
--    sha256 = "0j2sg50byn0ppmf6l36ksip7zx1d3gv7sc4hbbxs2rmx39jr7vxh";
-+    rev = "v${version}";
-+    sha256 = "sha256:0xgkplpbi41sw0yv1wfd12cfbybls6cal8qxddmd9x8khgk5s3vx";
+     rev = "v${version}";
+-    sha256 = "09a252z69msy4wd5kazpca8dcn0a2djdw0vs663062fl977p73qs";
++    sha256 = "sha256-VgTjQXjJn17+BhREew62RTjNo8UWc4Fn9x+924nGD+I=";
    };
  
-   buildInputs = [ dune-configurator ];
+   buildInputs = [ libX11 libXi libXt libXtst ];
+   tags = [ "portal,x11" ];
+ 
+-  vendorSha256 = "1pgj0m67g759mcs4s34h4pq3mc7gni643z5cp6ffq4rrn8mdi060";
++  vendorSha256 = "sha256-Cw4uMnID0nDhSl+ijHMo1VcXLdY1bHFpEkqDQDJOJOw=";
+ 
+   meta = with lib; {
+     description = "Control mouse and keyboard from the webbrowser of a smartphone.";
