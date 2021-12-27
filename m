@@ -1,15 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sof-firmware: 1.9.3 -> 2.0
-Date: Mon, 27 Dec 2021 13:19:23 +0000
-Message-ID: <152240.merged.1640611163@nixpkgs.nixlore.dev>
-In-Reply-To: <152240@nixpkgs.nixlore.dev>
-References: <152240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: init
+Date: Mon, 27 Dec 2021 13:20:27 +0000
+Message-ID: <152333.rc775496561@nixpkgs.nixlore.dev>
+In-Reply-To: <152333.patch.37e759d9c861@nixpkgs.nixlore.dev>
+References: <152333@nixpkgs.nixlore.dev> <152333.patch.37e759d9c861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152240
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152333#discussion_r775496561
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e83c7692e6deb40c7c3118470b77353bc198ddc5.
+> diff --git a/nixos/modules/services/web-servers/webhook.nix b/nixos/modules/services/web-servers/webhook.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +in {
+> +  options.services.webhook = {
+> +
+> +    enable = mkOption {
+> +      default = false;
+> +      description = "Enable webhook service.";
+> +      type = types.bool;
+> +    };
+
+```suggestion
+    enable = mkEnableOption "the webhook service";
+```
