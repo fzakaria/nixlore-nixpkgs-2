@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.homeassistant: build homeassistant package (proposal)
-Date: Mon, 27 Dec 2021 12:43:05 +0000
-Message-ID: <152331.c1001551729@nixpkgs.nixlore.dev>
-In-Reply-To: <152331@nixpkgs.nixlore.dev>
-References: <152331@nixpkgs.nixlore.dev>
+Subject: Re: Network connectivity unstable with dhcpcd privsep enabled
+Date: Mon, 27 Dec 2021 12:47:51 +0000
+Message-ID: <152288.c1001553399@nixpkgs.nixlore.dev>
+In-Reply-To: <152288@nixpkgs.nixlore.dev>
+References: <152288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152331#issuecomment-1001551729
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152288#issuecomment-1001553399
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you explain what you need this for? I'm not aware of any components, that need to `import homeassistant`.
+if you're satisfied the issue is resolved and the root cause analysis so far is correct, sure why not :)
