@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.11] gmp, gmp5: add patch for CVE-2021-43618
-Date: Mon, 27 Dec 2021 11:27:50 +0000
-Message-ID: <152153.r840316556@nixpkgs.nixlore.dev>
-In-Reply-To: <152153@nixpkgs.nixlore.dev>
-References: <152153@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gimp:_2.10.28_=E2=86=92_2.10.30?=
+Date: Mon, 27 Dec 2021 11:33:03 +0000
+Message-ID: <152245.merged.1640604783@nixpkgs.nixlore.dev>
+In-Reply-To: <152245@nixpkgs.nixlore.dev>
+References: <152245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152153#pullrequestreview-840316556
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152245
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Successfully built `gmp`, `gmp5` on nixos x86_64 & macos 10.15
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as 998234e12e971670ebdc071ca5c8c0aae08a76aa.
