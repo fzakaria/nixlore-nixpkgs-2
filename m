@@ -1,32 +1,70 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] starship: build with notification support
-Date: Mon, 27 Dec 2021 12:12:07 +0000
-Message-ID: <152338.patch.10a3629901ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] mednaffe: remove gtk2
+Date: Mon, 27 Dec 2021 12:12:08 +0000
+Message-ID: <152338.patch.1a4ec50e7dd1@nixpkgs.nixlore.dev>
 In-Reply-To: <152338@nixpkgs.nixlore.dev>
 References: <152338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/10a3629901ec49e447aef8a8ea6d0b41f384c75b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/1a4ec50e7dd136fe2affb46cfa4436d171129130
 X-GitHub-Login: PeterHindes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e57ef4569e04e2db61a2f1057491dae52079b338)
----
- pkgs/tools/misc/starship/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Upstream has removed support for it.
 
-diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-index 47a81989cde6..753a25eb3561 100644
---- a/pkgs/tools/misc/starship/default.nix
-+++ b/pkgs/tools/misc/starship/default.nix
-@@ -25,6 +25,8 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = lib.optionals stdenv.isLinux [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
+(cherry picked from commit c061809b07fdddd5db20ff789adf95e62f6f947a)
+---
+ pkgs/misc/emulators/mednaffe/default.nix | 12 +++---------
+ pkgs/top-level/all-packages.nix          |  4 +---
+ 2 files changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/misc/emulators/mednaffe/default.nix b/pkgs/misc/emulators/mednaffe/default.nix
+index e92836ae34d5..c8363b8d6041 100644
+--- a/pkgs/misc/emulators/mednaffe/default.nix
++++ b/pkgs/misc/emulators/mednaffe/default.nix
+@@ -4,8 +4,7 @@
+ , autoreconfHook
+ , pkg-config
+ , mednafen
+-, gtk2 ? null
+-, gtk3 ? null
++, gtk3
+ , wrapGAppsHook
+ }:
  
-+  buildFeatures = lib.optional (!stdenv.isDarwin) "notify-rust";
-+
+@@ -21,16 +20,11 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config wrapGAppsHook ];
+-  buildInputs = [ gtk2 gtk3 mednafen ];
+-
+-  configureFlags = [ (lib.enableFeature (gtk3 != null) "gtk3") ];
+-
+-  dontWrapGApps = true;
++  buildInputs = [ gtk3 mednafen ];
+ 
    postInstall = ''
-     for shell in bash fish zsh; do
-       STARSHIP_CACHE=$TMPDIR $out/bin/starship completions $shell > starship.$shell
+     wrapProgram $out/bin/mednaffe \
+-      --prefix PATH ':' "${mednafen}/bin" \
+-      "''${gappsWrapperArgs[@]}"
++      --prefix PATH ':' "${mednafen}/bin"
+    '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 254052c0838c..01f9bdcef9fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7548,9 +7548,7 @@ with pkgs;
+ 
+   mednafen-server = callPackage ../misc/emulators/mednafen/server.nix { };
+ 
+-  mednaffe = callPackage ../misc/emulators/mednaffe {
+-    gtk2 = null;
+-  };
++  mednaffe = callPackage ../misc/emulators/mednaffe { };
+ 
+   megacli = callPackage ../tools/misc/megacli { };
+ 
