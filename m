@@ -1,19 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inav-configurator: init at 3.0.2
-Date: Mon, 27 Dec 2021 14:08:38 +0000
-Message-ID: <147367.r840391065@nixpkgs.nixlore.dev>
-In-Reply-To: <147367@nixpkgs.nixlore.dev>
-References: <147367@nixpkgs.nixlore.dev>
+Subject: Re: ACME: Removing extraDomain from certificate does not work
+Date: Mon, 27 Dec 2021 16:37:49 +0000
+Message-ID: <147540.closed.1640623069@nixpkgs.nixlore.dev>
+In-Reply-To: <147540@nixpkgs.nixlore.dev>
+References: <147540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147367#pullrequestreview-840391065
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147540
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs, although I can't test it any further than that
-
-Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
+Closed.
