@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] lapack: add patch for CVE-2021-4048
-Date: Mon, 27 Dec 2021 02:06:13 +0000
-Message-ID: <152147.r840133474@nixpkgs.nixlore.dev>
-In-Reply-To: <152147@nixpkgs.nixlore.dev>
-References: <152147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] domoticz: mark as broken on darwin
+Date: Mon, 27 Dec 2021 02:24:26 +0000
+Message-ID: <152265.c1001295975@nixpkgs.nixlore.dev>
+In-Reply-To: <152265@nixpkgs.nixlore.dev>
+References: <152265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152147#pullrequestreview-840133474
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152265#issuecomment-1001295975
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Actually personally I prefer mentioning the trunk jobset but :woman_shrugging:
