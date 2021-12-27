@@ -1,42 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick: 7.1.0-17 -> 7.1.0-19
-Date: Mon, 27 Dec 2021 00:24:45 +0000
-Message-ID: <152298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 7.1.0-17 -> 7.1.0-19
+Date: Mon, 27 Dec 2021 00:24:46 +0000
+Message-ID: <152298.patch.33031122521a@nixpkgs.nixlore.dev>
+In-Reply-To: <152298@nixpkgs.nixlore.dev>
+References: <152298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152298/commits/33031122521a59baf7b2dee117b180b9adba30e7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-> possible DoS for certain SVG constructs (reference https://github.com/ImageMagick/ImageMagick/issues/4626)
-
-https://github.com/ImageMagick/ImageMagick/blob/main/ChangeLog
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152298
-base-commit: 8ec05144147f56505013fa6324911055d382e731
+ pkgs/applications/graphics/ImageMagick/7.0.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index 2207618d9b50..54f838499956 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, libtool
++{ lib, stdenv, fetchurl, pkg-config, libtool
+ , bzip2, zlib, libX11, libXext, libXt, fontconfig, freetype, ghostscript, libjpeg, djvulibre
+ , lcms2, openexr, libjxl, libpng, liblqr1, libraw, librsvg, libtiff, libxml2, openjpeg, libwebp, libheif
+ , ApplicationServices
+@@ -18,13 +18,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "7.1.0-17";
++  version = "7.1.0-19";
+ 
+-  src = fetchFromGitHub {
+-    owner = "ImageMagick";
+-    repo = "ImageMagick";
+-    rev = version;
+-    sha256 = "sha256-P6w7dDDvY8r55qN3hnsuzO8kp85gxp2t6vShmhoPOgs=";
++  src = fetchurl {
++    url = "https://download.imagemagick.org/ImageMagick/download/releases/ImageMagick-${version}.tar.xz";
++    hash = "sha256-P9eRdKsPMLwWQ68+ZU8dL/zDqVVCY5gRVWiLT0n3/Xc=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
