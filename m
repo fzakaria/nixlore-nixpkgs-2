@@ -1,12 +1,12 @@
 From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neo: init at 0.6
-Date: Mon, 27 Dec 2021 17:13:01 +0000
-Message-ID: <150981.rc775582496@nixpkgs.nixlore.dev>
+Date: Mon, 27 Dec 2021 17:13:27 +0000
+Message-ID: <150981.rc775582613@nixpkgs.nixlore.dev>
 In-Reply-To: <150981.patch.16f9d42ea318@nixpkgs.nixlore.dev>
 References: <150981@nixpkgs.nixlore.dev> <150981.patch.16f9d42ea318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150981#discussion_r775582496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150981#discussion_r775582613
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/neo/default.nix b/pkgs/applications/misc/neo/default.nix
 > @@ -0,0 +1,26 @@
 > [...]
+> +    sha256 = "sha256-skXLT1td4dGdsu+wbX44Z2u5sDEOKXYVVys4Q6RayIk=";
+> +  };
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "neo";
-> +  version = "0.6";
+> +  buildInputs = [ ncurses ];
 > +
-> +  src = fetchurl {
-> +    url =
-> +      "https://github.com/st3w/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
+> +  meta = with lib; {
+> +    description = ''Simulates the digital rain from "The Matrix"'';
+> +    license = licenses.gpl3;
 
-```suggestion
-    url = "https://github.com/st3w/neo/releases/download/v${version}/neo-${version}.tar.gz";
-```
-Url on one line is more consistent with formatting in nixpkgs. 
-
-Substituting the name with `pname` only makes it more unreadable imo and it's longer than the 3 letters `neo` has.
+gpl3Only or gpl3Plus?
