@@ -1,16 +1,20 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] KiCad: 5.1.12 -> 6.0.0; and a bunch of cleanup
-Date: Mon, 27 Dec 2021 18:25:13 +0000
-Message-ID: <152149.c1001690170@nixpkgs.nixlore.dev>
-In-Reply-To: <152149@nixpkgs.nixlore.dev>
-References: <152149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] roon-server: 1.8-850 -> 1.8-880
+Date: Mon, 27 Dec 2021 18:26:09 +0000
+Message-ID: <152360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152149#issuecomment-1001690170
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152360
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests disabled (mostly because the current nixpkgs channel doesn't provide kicad due to that failure)
-despite newer kicad master branch commits building, i'm sticking to the latest kicad-unstable which passes all those tests
+Bot-based backport to `release-21.11`, triggered by a label in #152251.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152360
+base-commit: d887ac7aee92e8fc54dde9060d60d927afae9d69
