@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "alarsyo" <alarsyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkquake: 1.12.1 -> 1.12.2
-Date: Mon, 27 Dec 2021 13:16:07 +0000
-Message-ID: <151952.merged.1640610967@nixpkgs.nixlore.dev>
-In-Reply-To: <151952@nixpkgs.nixlore.dev>
-References: <151952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless-ng: use own redis instance
+Date: Mon, 27 Dec 2021 13:36:38 +0000
+Message-ID: <151812.rc775502126@nixpkgs.nixlore.dev>
+In-Reply-To: <151812.rc775478143@nixpkgs.nixlore.dev>
+References: <151812@nixpkgs.nixlore.dev> <151812.rc775478143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151952
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151812#discussion_r775502126
+X-GitHub-Login: alarsyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec5ee15a523ecdab1bf00097d92460ac157f4248.
+> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
+> @@ -30,7 +36,7 @@ let
+>        "-/etc/hosts"
+>        "-/etc/localtime"
+>        "-/run/postgresql"
+> -    ];
+> +    ] ++ (optional (!hasCustomRedis) config.services.redis.servers.paperless.unixSocket);
+
+Thanks! Fixed by adding `after = [ "redis-paperless-ng.service" ];`, which I think is a cleaner fix since the server could still fail if it doesn't find the redis socket when starting
