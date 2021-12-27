@@ -1,34 +1,37 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] emacs: Ignore large file warnings for native compilation
-Date: Mon, 27 Dec 2021 12:12:55 +0000
-Message-ID: <152338.patch.2962c28d568f@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] melpa2nix: Ignore large file warnings
+Date: Mon, 27 Dec 2021 12:12:56 +0000
+Message-ID: <152338.patch.1a1ba3cdd57b@nixpkgs.nixlore.dev>
 In-Reply-To: <152338@nixpkgs.nixlore.dev>
 References: <152338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/2962c28d568f7b7a3b929a910ce182007de24338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/1a1ba3cdd57b0337c32851bcac037df5eceab749
 X-GitHub-Login: PeterHindes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was blocking building phps-mode with native compilation enabled.
+While we haven't encountered any problems related to this in MELPA
+it's just a matter of time (this just happened for an ELPA package
+(phps-mode)).
 
-(cherry picked from commit 9a86a53ec5104966717a4963e3f759304120e6c9)
+(cherry picked from commit 4192dce5385453340ee6ba0dc664ddbfa99d55b5)
 ---
- pkgs/build-support/emacs/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/emacs/melpa2nix.el | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/build-support/emacs/generic.nix b/pkgs/build-support/emacs/generic.nix
-index ef154982ad06..1b81dbcf9ed7 100644
---- a/pkgs/build-support/emacs/generic.nix
-+++ b/pkgs/build-support/emacs/generic.nix
-@@ -86,7 +86,7 @@ stdenv.mkDerivation ({
+diff --git a/pkgs/build-support/emacs/melpa2nix.el b/pkgs/build-support/emacs/melpa2nix.el
+index bd2aadd5aeb5..383423af0818 100644
+--- a/pkgs/build-support/emacs/melpa2nix.el
++++ b/pkgs/build-support/emacs/melpa2nix.el
+@@ -8,6 +8,9 @@
+ (setq package-build-archive-dir (expand-file-name "packages/"))
+ (setq package-build-recipes-dir (expand-file-name "recipes/"))
  
-     find $out/share/emacs -type f -name '*.el' -print0 \
-       | xargs -0 -n 1 -I {} -P $NIX_BUILD_CORES sh -c \
--          "emacs --batch -f batch-native-compile {} || true"
-+          "emacs --batch --eval '(setq large-file-warning-threshold nil)' -f batch-native-compile {} || true"
-   '';
- }
- 
++;; Allow installing package tarfiles larger than 10MB
++(setq large-file-warning-threshold nil)
++
+ (defun melpa2nix-build-package ()
+   (if (not noninteractive)
+       (error "`melpa2nix-build-package' is to be used only with -batch"))
