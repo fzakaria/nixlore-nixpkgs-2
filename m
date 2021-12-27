@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] emacs: Add withXinput2 argument
-Date: Mon, 27 Dec 2021 20:15:17 +0000
-Message-ID: <152364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Add withXinput2 argument
+Date: Mon, 27 Dec 2021 20:15:18 +0000
+Message-ID: <152328.c1001727960@nixpkgs.nixlore.dev>
+In-Reply-To: <152328@nixpkgs.nixlore.dev>
+References: <152328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152328#issuecomment-1001727960
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #152328.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/152364
-base-commit: d887ac7aee92e8fc54dde9060d60d927afae9d69
+Successfully created backport PR #152364 for `release-21.11`.
