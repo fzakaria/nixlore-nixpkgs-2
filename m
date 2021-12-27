@@ -1,40 +1,20 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gramps: fix map view
-Date: Mon, 27 Dec 2021 23:28:18 +0000
-Message-ID: <152395.patch.60dc767577bb@nixpkgs.nixlore.dev>
-In-Reply-To: <152395@nixpkgs.nixlore.dev>
-References: <152395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] babashka: 0.6.8 -> 0.7.0
+Date: Mon, 27 Dec 2021 23:29:21 +0000
+Message-ID: <152396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152395/commits/60dc767577bb36b4d9967a4731c8fa34f9718c0b
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152396
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gramps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #150331.
 
-diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
-index b22a09691bb3..531ce4237371 100644
---- a/pkgs/applications/misc/gramps/default.nix
-+++ b/pkgs/applications/misc/gramps/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchFromGitHub, gtk3, pythonPackages, intltool, gexiv2,
-   pango, gobject-introspection, wrapGAppsHook, gettext,
- # Optional packages:
-- enableOSM ? true, osm-gps-map,
-+ enableOSM ? true, osm-gps-map, glib-networking,
-  enableGraphviz ? true, graphviz,
-  enableGhostscript ? true, ghostscript
-  }:
-@@ -15,7 +15,7 @@ in buildPythonApplication rec {
-   nativeBuildInputs = [ wrapGAppsHook intltool gettext ];
-   buildInputs = [ gtk3 gobject-introspection pango gexiv2 ]
-     # Map support
--    ++ lib.optional enableOSM osm-gps-map
-+    ++ lib.optionals enableOSM [ osm-gps-map glib-networking ]
-     # Graphviz support
-     ++ lib.optional enableGraphviz graphviz
-     # Ghostscript support
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152396
+base-commit: e2ef8c5427b29e8cfad33534335bd574ac96e977
