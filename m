@@ -1,40 +1,39 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] linux/hardened/patches/5.4: 5.4.164-hardened1 -> 5.4.167-hardened1
-Date: Mon, 27 Dec 2021 12:12:33 +0000
-Message-ID: <152338.patch.24d5141fba73@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] waf: 2.0.22 -> 2.0.23
+Date: Mon, 27 Dec 2021 12:12:34 +0000
+Message-ID: <152338.patch.0350e81da5ed@nixpkgs.nixlore.dev>
 In-Reply-To: <152338@nixpkgs.nixlore.dev>
 References: <152338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/24d5141fba73bf6c406cef340943921742d6495b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152338/commits/0350e81da5ed0569b2ac4e521517909a3649acd6
 X-GitHub-Login: PeterHindes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d4c0567235f84bb4b15c05884fc14e586ce93ed)
+(cherry picked from commit 228e362c92210d718b98ba7a4a11463f2b237321)
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/build-managers/waf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index d7a10acac4a7..1242aa8eba5a 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -42,11 +42,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.164-hardened1.patch",
--            "sha256": "1kynk3979jx7b03gkan7b92vf3719wvkdzn5dmdrliy1g5pzx87k",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.164-hardened1/linux-hardened-5.4.164-hardened1.patch"
-+            "name": "linux-hardened-5.4.167-hardened1.patch",
-+            "sha256": "03mj8nncfpqf5j6l66239saxv251rh5infhl0jjyx1znhfzavg0p",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.167-hardened1/linux-hardened-5.4.167-hardened1.patch"
-         },
--        "sha256": "0142nic300xjdz9s6w1cp6cyhk2c2wpks9wxzqca6jz4da7k0l9r",
--        "version": "5.4.164"
-+        "sha256": "19x5f3s5f4nqzjb61g22rs0hnmk43q4b7sm7mc4j1q3y44b33r5l",
-+        "version": "5.4.167"
-     }
- }
+diff --git a/pkgs/development/tools/build-managers/waf/default.nix b/pkgs/development/tools/build-managers/waf/default.nix
+index 65ea525d5afa..c0707a1cd935 100644
+--- a/pkgs/development/tools/build-managers/waf/default.nix
++++ b/pkgs/development/tools/build-managers/waf/default.nix
+@@ -8,13 +8,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "waf";
+-  version = "2.0.22";
++  version = "2.0.23";
+ 
+   src = fetchFromGitLab {
+     owner = "ita1024";
+     repo = "waf";
+     rev = "${pname}-${version}";
+-    sha256 = "sha256-WGGyhvQdFYmC0NOA5VVqCRMF1fvfPcTI42x1nHvz0W0=";
++    sha256 = "sha256-AASjkXb3eCVjbuT0GOwhagoNHxG7/XP1Mj0i1U4j13Q=";
+   };
+ 
+   nativeBuildInputs = [ python3 ensureNewerSourcesForZipFilesHook ];
