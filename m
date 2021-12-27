@@ -1,22 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcoap: 4.2.1 -> 4.3.0
-Date: Mon, 27 Dec 2021 14:19:25 +0000
-Message-ID: <152325.rc775517404@nixpkgs.nixlore.dev>
-In-Reply-To: <152325.rc775493938@nixpkgs.nixlore.dev>
-References: <152325@nixpkgs.nixlore.dev> <152325.rc775493938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deep-translator: 1.5.5 -> 1.6.0
+Date: Mon, 27 Dec 2021 14:21:04 +0000
+Message-ID: <152194.r840396998@nixpkgs.nixlore.dev>
+In-Reply-To: <152194@nixpkgs.nixlore.dev>
+References: <152194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152325#discussion_r775517404
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152194#pullrequestreview-840396998
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/libcoap/default.nix b/pkgs/applications/networking/libcoap/default.nix
-> @@ -1,26 +1,29 @@
-> -{ fetchFromGitHub, automake, autoconf, which, pkg-config, libtool, lib, stdenv }:
-> +{ fetchFromGitHub, automake, autoconf, which, pkg-config, libtool, lib, stdenv, gnutls, asciidoc, doxygen
-> +, tls ? true
-> +, docs ? true
+Approved.
 
-Yes, I think "with" is slightly more common.
+Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
