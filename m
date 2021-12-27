@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "arachnist" <arachnist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Network connectivity unstable with dhcpcd privsep enabled
-Date: Mon, 27 Dec 2021 12:47:52 +0000
-Message-ID: <152288.closed.1640609272@nixpkgs.nixlore.dev>
-In-Reply-To: <152288@nixpkgs.nixlore.dev>
-References: <152288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kea: fixes for the systemd units
+Date: Mon, 27 Dec 2021 12:51:06 +0000
+Message-ID: <152311.c1001554496@nixpkgs.nixlore.dev>
+In-Reply-To: <152311@nixpkgs.nixlore.dev>
+References: <152311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152288
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152311#issuecomment-1001554496
+X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@mweinelt Please take a look.
