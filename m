@@ -1,45 +1,112 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] binutils: add patches for CVE-2021-3487 & CVE-2021-45078
-Date: Mon, 27 Dec 2021 16:16:43 +0000
-Message-ID: <152353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] binutils: patch CVE-2021-3487
+Date: Mon, 27 Dec 2021 16:16:44 +0000
+Message-ID: <152353.patch.ed69a1f7580d@nixpkgs.nixlore.dev>
+In-Reply-To: <152353@nixpkgs.nixlore.dev>
+References: <152353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152353/commits/ed69a1f7580d9cf805923bfc306c0a567b834b4f
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-3487
-https://nvd.nist.gov/vuln/detail/CVE-2021-45078
-
-Backport of #151658 and partial #142012.
-
-Can't help but think we should also be backporting the 2.35.2 bump too before we put 21.05 to bed. Fixes 3 vulnerabilities of its own.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 745023e01a287d8833b6c95a7a12f675dfef6d45)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152353
-base-commit: 206cd2521f674fd72da77edf5e9b1a7fe561edf2
+ .../tools/misc/binutils/CVE-2021-3487.patch   | 73 +++++++++++++++++++
+ .../tools/misc/binutils/default.nix           |  1 +
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/binutils/CVE-2021-3487.patch
+
+diff --git a/pkgs/development/tools/misc/binutils/CVE-2021-3487.patch b/pkgs/development/tools/misc/binutils/CVE-2021-3487.patch
+new file mode 100644
+index 000000000000..004271bd45ab
+--- /dev/null
++++ b/pkgs/development/tools/misc/binutils/CVE-2021-3487.patch
+@@ -0,0 +1,73 @@
++From: Nick Clifton <nickc@redhat.com>
++Date: Thu, 26 Nov 2020 17:08:33 +0000 (+0000)
++Subject: Prevent a memory allocation failure when parsing corrupt DWARF debug sections.
++X-Git-Tag: binutils-2_36~485
++X-Git-Url: https://sourceware.org/git/?p=binutils-gdb.git;a=commitdiff_plain;h=647cebce12a6b0a26960220caff96ff38978cf24;hp=239ca5e497dda2c151009d664d500086a5c2173a
++
++Prevent a memory allocation failure when parsing corrupt DWARF debug sections.
++
++	PR 26946
++	* dwarf2.c (read_section): Check for debug sections with excessive
++	sizes.
++---
++
++diff --git a/bfd/dwarf2.c b/bfd/dwarf2.c
++index 977bf43a6a1..8bbfc81d3e7 100644
++--- a/bfd/dwarf2.c
+++++ b/bfd/dwarf2.c
++@@ -531,22 +531,24 @@ read_section (bfd *	      abfd,
++ 	      bfd_byte **     section_buffer,
++ 	      bfd_size_type * section_size)
++ {
++-  asection *msec;
++   const char *section_name = sec->uncompressed_name;
++   bfd_byte *contents = *section_buffer;
++-  bfd_size_type amt;
++ 
++   /* The section may have already been read.  */
++   if (contents == NULL)
++     {
+++      bfd_size_type amt;
+++      asection *msec;
+++      ufile_ptr filesize;
+++
++       msec = bfd_get_section_by_name (abfd, section_name);
++-      if (! msec)
+++      if (msec == NULL)
++ 	{
++ 	  section_name = sec->compressed_name;
++ 	  if (section_name != NULL)
++ 	    msec = bfd_get_section_by_name (abfd, section_name);
++ 	}
++-      if (! msec)
+++      if (msec == NULL)
++ 	{
++ 	  _bfd_error_handler (_("DWARF error: can't find %s section."),
++ 			      sec->uncompressed_name);
++@@ -554,12 +556,23 @@ read_section (bfd *	      abfd,
++ 	  return FALSE;
++ 	}
++ 
++-      *section_size = msec->rawsize ? msec->rawsize : msec->size;
+++      amt = bfd_get_section_limit_octets (abfd, msec);
+++      filesize = bfd_get_file_size (abfd);
+++      if (amt >= filesize)
+++	{
+++	  /* PR 26946 */
+++	  _bfd_error_handler (_("DWARF error: section %s is larger than its filesize! (0x%lx vs 0x%lx)"),
+++			      section_name, (long) amt, (long) filesize);
+++	  bfd_set_error (bfd_error_bad_value);
+++	  return FALSE;
+++	}
+++      *section_size = amt;
++       /* Paranoia - alloc one extra so that we can make sure a string
++ 	 section is NUL terminated.  */
++-      amt = *section_size + 1;
+++      amt += 1;
++       if (amt == 0)
++ 	{
+++	  /* Paranoia - this should never happen.  */
++ 	  bfd_set_error (bfd_error_no_memory);
++ 	  return FALSE;
++ 	}
++
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index a4233886a854..89c40c44fa8f 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -62,6 +62,7 @@ stdenv.mkDerivation {
+     ./always-search-rpath.patch
+ 
+     ./CVE-2020-35448.patch
++    ./CVE-2021-3487.patch
+   ] ++ lib.optional stdenv.targetPlatform.isiOS ./support-ios.patch
+     ++ # This patch was suggested by Nick Clifton to fix
+        # https://sourceware.org/bugzilla/show_bug.cgi?id=16177
