@@ -1,41 +1,60 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "polykernel" <81340136+polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/attrset: various function optimizations
-Date: Mon, 27 Dec 2021 23:15:57 +0000
-Message-ID: <152392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/attrset: optimize element access in recursiveUpdateUntil
+Date: Mon, 27 Dec 2021 23:15:58 +0000
+Message-ID: <152392.patch.a54f2231c9c4@nixpkgs.nixlore.dev>
+In-Reply-To: <152392@nixpkgs.nixlore.dev>
+References: <152392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152392/commits/a54f2231c9c4ea9e456511e855df11fe7df5ba71
 X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`recursiveUpdateUntil` unnecessarily copies the tuple attribute values at each depth, in addition it occurs twice for every comparison. Even though only a singleton list is copied each time, the overhead compounds for deep attribute set. This PR replace the `head (tail xs)` pattern with `elemAt xs 1`, this is possible as the structure of values is always a 2-tuple. Other functions were eta reduced. ~~The fallback function for `catAttrs` was optimized to use `concatMap` instead of `concatLists (map f xs)`~~(this is not possible as concatMap was introduced at a later time).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Eta reduce formal arguments of `recursiveUpdate'.
+- Access elements in `recursiveUpdateUntil` using `elemAt` and `head`
+  directly instead of `head (tail xs)` which copies a singleton unnecessarily.
+  (`elemAt` is used instead of `last` to save a primitive call to `length`,
+  this is possible because the 2-tuple structure is guranteed)
+- Use `length` instead of comparison to empty list to save a copy.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152392
-base-commit: 886452eed877c48279a827d6118bcfbc17f3f7a0
+ lib/attrsets.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 812521ce6d1c..4e88601dbd3e 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -369,7 +369,7 @@ rec {
+       value = f name (catAttrs name sets);
+     }) names);
+ 
+-  /* Implementation note: Common names  appear multiple times in the list of
++  /* Implementation note: Common names appear multiple times in the list of
+      names, hopefully this does not affect the system because the maximal
+      laziness avoid computing twice the same expression and listToAttrs does
+      not care about duplicated attribute names.
+@@ -419,8 +419,8 @@ rec {
+     let f = attrPath:
+       zipAttrsWith (n: values:
+         let here = attrPath ++ [n]; in
+-        if tail values == []
+-        || pred here (head (tail values)) (head values) then
++        if length values == 1
++        || pred here (elemAt values 1) (head values) then
+           head values
+         else
+           f here values
+@@ -446,10 +446,7 @@ rec {
+        }
+ 
+      */
+-  recursiveUpdate = lhs: rhs:
+-    recursiveUpdateUntil (path: lhs: rhs:
+-      !(isAttrs lhs && isAttrs rhs)
+-    ) lhs rhs;
++  recursiveUpdate = recursiveUpdateUntil (path: lhs: rhs: !(isAttrs lhs && isAttrs rhs));
+ 
+   /* Returns true if the pattern is contained in the set. False otherwise.
+ 
