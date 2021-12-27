@@ -1,36 +1,41 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mautrix: 0.12.4 -> 0.14.0
-Date: Mon, 27 Dec 2021 17:17:16 +0000
-Message-ID: <152357.patch.c9e62ed5394e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mautrix-signal: 2021-11-12 -> 2021-12-25, use buildPythonApplication
+Date: Mon, 27 Dec 2021 17:17:17 +0000
+Message-ID: <152357.patch.d94a381b20c4@nixpkgs.nixlore.dev>
 In-Reply-To: <152357@nixpkgs.nixlore.dev>
 References: <152357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152357/commits/c9e62ed5394e547b7c1a91c6c359b6e240ef65c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152357/commits/d94a381b20c4c2bf07d41a988917b36a314aad55
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mautrix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mautrix-signal/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index 3fa2875d984f..43212bde0362 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
+index 6b11b386421e..6231192c02e9 100644
+--- a/pkgs/servers/mautrix-signal/default.nix
++++ b/pkgs/servers/mautrix-signal/default.nix
+@@ -1,14 +1,14 @@
+ { lib, python3, fetchFromGitHub }:
  
- buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.12.4";
-+  version = "0.14.0";
+-python3.pkgs.buildPythonPackage rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "mautrix-signal";
+-  version = "unstable-2021-11-12";
++  version = "unstable-2021-12-25";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c8d226a96e57d52bb532d7e572ba5670d2e2143f720063a4bbd04a77049030d4";
-+    sha256 = "sha256-WtBOh7zzHrNHn908q9UIKyVwE+XAD2s2lTmitYSvra8=";
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "signal";
+-    rev = "2e57810e964c1701df2e69273c2f8cebbe021464";
+-    sha256 = "sha256-xgn01nbY3LR4G1Yk2MgUhq116/wEhG+5vLH6HKqZE+8=";
++    rev = "a0ac8956b84600b69197513aee4ceb4e9ae402dd";
++    sha256 = "sha256-ryIjEHuEX7T+ASLS1oxkYV7E6CNjedForOWC+bo8khg=";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = with python3.pkgs; [
