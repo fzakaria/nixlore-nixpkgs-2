@@ -1,32 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python38Packages: Stop recursing into package set
-Date: Mon, 27 Dec 2021 02:51:52 +0000
-Message-ID: <152307.patch.4015f6df2c82@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python310Packages.pytest: fix tests
+Date: Mon, 27 Dec 2021 02:51:53 +0000
+Message-ID: <152307.patch.d7191aa1ff9d@nixpkgs.nixlore.dev>
 In-Reply-To: <152307@nixpkgs.nixlore.dev>
 References: <152307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152307/commits/4015f6df2c82e2413b309f512c73183a152a143b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152307/commits/d7191aa1ff9dd4d4efeb66768225da228e6aa97c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support for NixOS 22.05 has shifted to python39 and python310.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pytest/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 595ee4f029bc..0fd335338905 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13685,7 +13685,7 @@ with pkgs;
-   # Python package sets.
-   python27Packages = python27.pkgs;
-   python37Packages = python37.pkgs;
--  python38Packages = recurseIntoAttrs python38.pkgs;
-+  python38Packages = python38.pkgs;
-   python39Packages = recurseIntoAttrs python39.pkgs;
-   python310Packages = recurseIntoAttrs python310.pkgs;
-   python311Packages = python311.pkgs;
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index ac036936b991..0b1bb2b02030 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -1,4 +1,5 @@
+ { lib, buildPythonPackage, pythonOlder, fetchPypi, isPy3k, isPyPy
++, pythonAtLeast, fetchpatch
+ , atomicwrites
+ , attrs
+ , hypothesis
+@@ -27,10 +28,13 @@ buildPythonPackage rec {
+     sha256 = "131b36680866a76e6781d13f101efb86cf674ebb9762eb70d3082b6f29889e89";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "pluggy>=0.12,<1.0.0a1" "pluggy>=0.23,<2.0"
+-  '';
++  patches = lib.optionals (pythonAtLeast "3.10") [
++    (fetchpatch {
++      # Fix test_errors_in_xfail_skip_expressions for Python 3.10.1, remove after 6.2.5
++      url = "https://github.com/pytest-dev/pytest/commit/913439f5e5691f391e2969b3c8f0a49e50dce43a.patch";
++      sha256 = "0hsl3lww6bx5k99cp8gj0fy9rg02kcfbwiiwjx2y8vbhwd5ns41p";
++    })
++  ];
+ 
+   nativeBuildInputs = [ setuptools-scm ];
+ 
