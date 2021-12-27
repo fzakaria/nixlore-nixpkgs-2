@@ -1,22 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] btop: Add darwin support
-Date: Mon, 27 Dec 2021 23:12:23 +0000
-Message-ID: <151976.rc775668625@nixpkgs.nixlore.dev>
-In-Reply-To: <151976.patch.0aaf5768e5f6@nixpkgs.nixlore.dev>
-References: <151976@nixpkgs.nixlore.dev> <151976.patch.0aaf5768e5f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghidra: init at 10.1.1
+Date: Mon, 27 Dec 2021 23:13:38 +0000
+Message-ID: <152021.rc775668795@nixpkgs.nixlore.dev>
+In-Reply-To: <152021.rc775663305@nixpkgs.nixlore.dev>
+References: <152021@nixpkgs.nixlore.dev> <152021.rc775663305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151976#discussion_r775668625
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152021#discussion_r775668795
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
-> @@ -14,14 +17,36 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-uKR1ogQwEoyxyWBiLnW8BsOsYgTpeIpKrKspq0JwYjY=";
->    };
->  
-> +  nativeBuildInputs = lib.optionals stdenv.isDarwin [ gcc11 ];
+> diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +    outputHash = "sha256-tiJpctga2ddPJbO9qvYQBpDmpEn6ncCjfDIxg8YWs5U=";
+> +  };
+> +
+> +  fixedDeps = stdenv.mkDerivation {
+> +    pname = "${pname}-fixeddeps";
+> +    inherit version;
+> +
+> +    nativeBuildInputs = [ autoPatchelfHook ];
 
-When a darwin package requires gcc we tend to achieve this by switching out the `stdenv` for a `gccStdenv` e.g. `gcc11Stdenv`. Supplying gcc as an additional input results in a funny environment that has access to both compilers. See usages of `gccStdenv` in `all-packages.nix` for examples.
+Hmm. So this is a bit of a kludge (which I should really document). It's used to patch the `protoc` binary that's given to us by maven. Basically in the maven repo, there's a prebuilt protoc binary that is used during the build, and we use autoPatchelfHook to fix it up for nixos usage. Ideally we should use our own protoc binary, but I haven't found where in gradle to pass our own binary. I think it's only prebuilt for x86 and arm platforms.
+
+As for why it's not necessary on macos, well macos has all the necessary native libraries, so it's not really necessary to fix it up.
