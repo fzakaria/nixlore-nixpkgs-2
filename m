@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant: 2021.12.4 -> 2021.12.5
-Date: Mon, 27 Dec 2021 12:31:21 +0000
-Message-ID: <151936.c1001547710@nixpkgs.nixlore.dev>
-In-Reply-To: <151936@nixpkgs.nixlore.dev>
-References: <151936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkquake: 1.12.1 -> 1.12.2
+Date: Mon, 27 Dec 2021 12:41:15 +0000
+Message-ID: <151952.r840352087@nixpkgs.nixlore.dev>
+In-Reply-To: <151952@nixpkgs.nixlore.dev>
+References: <151952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151936#issuecomment-1001547710
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151952#pullrequestreview-840352087
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 151936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  9 packages built:
+Played a bit, runs fine
 
-- home-assistant
-- python38Packages.aiohue
-- python38Packages.aiopvpc
-- python38Packages.pytile
-- python38Packages.xknx
-- python39Packages.aiohue
-- python39Packages.aiopvpc
-- python39Packages.pytile
-- python39Packages.xknx
+Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
