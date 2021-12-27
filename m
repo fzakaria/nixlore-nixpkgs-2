@@ -1,32 +1,27 @@
-From: "Eken-beep" <Eken-beep@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cubiomes
-Date: Mon, 27 Dec 2021 15:07:13 +0000
-Message-ID: <152346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.einops: fixed tests
+Date: Mon, 27 Dec 2021 15:08:55 +0000
+Message-ID: <152291.rc775535804@nixpkgs.nixlore.dev>
+In-Reply-To: <152291.rc775526269@nixpkgs.nixlore.dev>
+References: <152291@nixpkgs.nixlore.dev> <152291.rc775526269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152346
-X-GitHub-Login: Eken-beep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152291#discussion_r775535804
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Cubiomes Viewer provides a graphical interface for the efficient and flexible seed-finding utilities provided by cubiomes and a map viewer for the Minecraft biomes and structure generation.
+> diff --git a/pkgs/development/python-modules/einops/default.nix b/pkgs/development/python-modules/einops/default.nix
+> @@ -43,8 +43,15 @@ buildPythonPackage rec {
+> [...]
+> +    export home_backup=$HOME
+> +    export HOME=$(mktemp -d)
+> +
+>      nosetests -v -w tests
+> +
+> +    rm -rf $HOME
+> +    export HOME=$home_backup
+> +    unset home_backup
 
-The tool is designed for high performance and supports Minecraft Java Edition main releases 1.0 - 1.18.
-
-**Metadata**
-what does this mean?
-
-* homepage URL:
-  https://github.com/Cubitect/cubiomes-viewer 
-
-* source URL:
-  https://github.com/Cubitect/cubiomes-viewer 
-
-* license: GPL-3.0
-
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/152346
+I've been wondering about that, why is that needed? Does python add something to those phases, or is it for easier overriding?
