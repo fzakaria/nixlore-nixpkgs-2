@@ -1,31 +1,28 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] CONTRIBUTING.md: add optional commit breakage footer
-Date: Mon, 27 Dec 2021 17:45:47 +0000
-Message-ID: <152358.patch.de8d15699617@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] PULL_REQUEST_TEMPLATE.md: add checklist breaking footer reminder
+Date: Mon, 27 Dec 2021 17:45:48 +0000
+Message-ID: <152358.patch.1b20ab744848@nixpkgs.nixlore.dev>
 In-Reply-To: <152358@nixpkgs.nixlore.dev>
 References: <152358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152358/commits/de8d156996172d5b0c36d8434b067f63c7e58c7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152358/commits/1b20ab7448485ba21433557f57c67a4b8a8c7e25
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- CONTRIBUTING.md | 2 ++
- 1 file changed, 2 insertions(+)
+ .github/PULL_REQUEST_TEMPLATE.md | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index e3a18c6e7eb4..28f9933d3e84 100644
---- a/CONTRIBUTING.md
-+++ b/CONTRIBUTING.md
-@@ -17,6 +17,8 @@ under the terms of [COPYING](COPYING), which is an MIT-like license.
-   (pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
- 
-   (Motivation for change. Additional information.)
-+
-+  (breaks things: <A brief description of what breakage is introduced.>)
-   ```
- 
-   For consistency, there should not be a period at the end of the commit message's summary line (the first line of the commit message).
+diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+index 268b1594de71..320f9903541b 100644
+--- a/.github/PULL_REQUEST_TEMPLATE.md
++++ b/.github/PULL_REQUEST_TEMPLATE.md
+@@ -33,4 +33,5 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
+   - [ ] (Module updates) Added a release notes entry if the change is significant
+   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+   - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
++  - [ ] (Breaking change) Added a `breaks things:` footer to each commit that breaks compatibility (see [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes))
+ - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
