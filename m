@@ -1,15 +1,26 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-blosc: 1.21.0 -> 1.21.1
-Date: Sat, 25 Dec 2021 22:09:35 +0000
-Message-ID: <143562.merged.1640470175@nixpkgs.nixlore.dev>
-In-Reply-To: <143562@nixpkgs.nixlore.dev>
-References: <143562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spike: move test to installCheck phase
+Date: Mon, 27 Dec 2021 12:47:46 +0000
+Message-ID: <143832.c1001553370@nixpkgs.nixlore.dev>
+In-Reply-To: <143832@nixpkgs.nixlore.dev>
+References: <143832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143562
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143832#issuecomment-1001553370
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b44c9edd22cb9e6094c0c5edf3dbbd3f33e8fc75.
+This bit:
+
+```nix
+let
+  riscvPkgs = import ../../../.. { crossSystem = lib.systems.examples.riscv64-embedded; };
+in
+  # ...
+```
+
+Breaks completely in pure evaluation mode, because it doesn't pass `localSystem` and `builtins.currentSystem` is unavailable, rendering the spike package unusable for, e.g., flakes users unless `--impure` is turned on.
+
+Any idea on how we should be fixing this? Depending on `pkgsCross.riscv64-embedded.{riscv-pk,hello}` is an idea, but this is the first time I've ever encountered something like this.
