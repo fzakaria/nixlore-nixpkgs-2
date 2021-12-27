@@ -1,31 +1,19 @@
-From: "jan-kouba" <jan-kouba@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lens: Always break .config/Lens permissions on exit
-Date: Thu, 23 Dec 2021 16:35:25 +0000
-Message-ID: <135852.c1000413681@nixpkgs.nixlore.dev>
-In-Reply-To: <135852@nixpkgs.nixlore.dev>
-References: <135852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny: init at 1.6.1
+Date: Mon, 27 Dec 2021 13:03:37 +0000
+Message-ID: <136033.r840361591@nixpkgs.nixlore.dev>
+In-Reply-To: <136033@nixpkgs.nixlore.dev>
+References: <136033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135852#issuecomment-1000413681
-X-GitHub-Login: jan-kouba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136033#pullrequestreview-840361591
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is still not fixed and I'm still seeing exactly the same error message as described in this issue, just with newer version.
-It seems that Lens try to re-create extension directories on every start, but they create the extension directories without write permission. Then, on next start, when they try to delete files from the directories, it fails.
+Approved.
 
-```
-[node1:~/.config/Lens/extensions]$ ls -la
-total 0
-drwxr-xr-x 1 honza honza 240 23. pro 17.17 .
-drwx------ 1 honza honza 992 23. pro 17.20 ..
-dr-xr-xr-x 1 honza honza 128 23. pro 17.17 kube-object-event-status
-dr-xr-xr-x 1 honza honza  50 23. pro 17.17 lenscloud-lens-extension
-dr-xr-xr-x 1 honza honza 104 23. pro 17.17 license-menu-item
-dr-xr-xr-x 1 honza honza 136 23. pro 17.17 metrics-cluster-feature
-dr-xr-xr-x 1 honza honza 108 23. pro 17.17 node-menu
-dr-xr-xr-x 1 honza honza 106 23. pro 17.17 pod-menu
-dr-xr-xr-x 1 honza honza 102 23. pro 17.17 survey
-dr-xr-xr-x 1 honza honza 108 23. pro 17.17 telemetry
-```
+Could chat with my other account by building it and then `python3 -m http.server` serving it with a simple http server
+
+Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
