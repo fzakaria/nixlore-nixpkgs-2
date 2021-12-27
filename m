@@ -1,21 +1,15 @@
-From: "pmenke-de" <pmenke-de@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] citrix_workspace: 21.09.0.25 -> 21.12.0.18
-Date: Mon, 27 Dec 2021 21:52:59 +0000
-Message-ID: <151928.r840572287@nixpkgs.nixlore.dev>
-In-Reply-To: <151928@nixpkgs.nixlore.dev>
-References: <151928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: 2.8.0.beta9 -> 2.8.0.beta10; update plugins
+Date: Mon, 27 Dec 2021 22:00:41 +0000
+Message-ID: <151650.merged.1640642441@nixpkgs.nixlore.dev>
+In-Reply-To: <151650@nixpkgs.nixlore.dev>
+References: <151650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151928#pullrequestreview-840572287
-X-GitHub-Login: pmenke-de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151650
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Checked diff and `nixpkgs-review`.
-Looks good to me.
-Thanks for your contribution.
-
-Reviewed-by: pmenke-de <pmenke-de@users.noreply.github.com>
+Merged into master as aefbed05023eb4be939e9d10fd1805296e422df6.
