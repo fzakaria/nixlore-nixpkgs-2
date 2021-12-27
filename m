@@ -1,88 +1,42 @@
-From: "Olivier Richard" <olivier.richard@imag.fr>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add Dear PyGui Python module, an interface toolkit based on Imgui
-Date: Mon, 27 Dec 2021 11:38:54 +0000
-Message-ID: <152335.patch.475bb2a607c4@nixpkgs.nixlore.dev>
-In-Reply-To: <152335@nixpkgs.nixlore.dev>
-References: <152335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hydra: Removing self as maintainer
+Date: Mon, 27 Dec 2021 11:41:43 +0000
+Message-ID: <152336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152335/commits/475bb2a607c4f3fa4c8007b0770fa3fbb54ea882
-X-GitHub-Login: augu5te
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152336
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dearpygui/default.nix      | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/dearpygui/default.nix
+###### Motivation for this change
+It seems like I was erroneously added as a maintainer for hydra tests a few years ago. I have no expertise in this area whatsoever, so I'm removing myself.
 
-diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
-new file mode 100644
-index 000000000000..36dbfa329373
---- /dev/null
-+++ b/pkgs/development/python-modules/dearpygui/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, stdenv
-+, python
-+, cmake
-+, glfw3
-+, libX11
-+}:
-+
-+let
-+  # DearPyGui is not synced with last stable Imgui's version.
-+  imgui = fetchFromGitHub {
-+    owner = "ocornut";
-+    repo = "imgui";
-+    rev = "1b435ae3e07ca813eb3ef40aaabe7053f5570fae";
-+    sha256 = "sha256-4UqRKgwaERUz2GQdEZbGmWOj8tAaP+thSlaOBRt06Ho=";
-+  };
-+in
-+buildPythonPackage rec {
-+  pname = "DearPyGui";
-+  version = "v1.1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "hoffstadt";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "asJAHXg3bsP/6uimSIhfVeDzCEXA9F702YpYUYzsyMw=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ glfw3 libX11 ];
-+
-+  prePatch = ''
-+    sed -i "/add_subdirectory(\"Dependencies\")/d" CMakeLists.txt
-+    cp -r ${imgui}/* Dependencies/imgui
-+  '';
-+
-+  # CMake needs to be run by setuptools rather than by its hook
-+  dontUseCmakeConfigure = true;
-+
-+  meta = with lib; {
-+    description = "Cross-platform graphical user interface toolkit(GUI) for Python";
-+    homepage = "https://github.com/hoffstadt/DearPyGui";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ augu5te ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d35623b12c50..81e10edb9037 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2016,6 +2016,8 @@ in {
- 
-   deap = callPackage ../development/python-modules/deap { };
- 
-+  dearpygui = callPackage ../development/python-modules/dearpygui { };
-+
-   debian = callPackage ../development/python-modules/debian { };
- 
-   debian-inspector = callPackage ../development/python-modules/debian-inspector { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+/cc @nlewo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152336
+base-commit: 998234e12e971670ebdc071ca5c8c0aae08a76aa
