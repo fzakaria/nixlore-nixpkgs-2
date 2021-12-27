@@ -1,48 +1,147 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: validate the values of systemd.services.<name>.after
-Date: Mon, 27 Dec 2021 20:54:23 +0000
-Message-ID: <152372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: validate the values of systemd.services.<name>.after
+Date: Mon, 27 Dec 2021 20:54:24 +0000
+Message-ID: <152372.patch.2a37dd8ab3c9@nixpkgs.nixlore.dev>
+In-Reply-To: <152372@nixpkgs.nixlore.dev>
+References: <152372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152372/commits/2a37dd8ab3c9fd8f703c7268de3ca3f130904bf8
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and similar options. Notably check that they end with one of .service,
+and similar option. Notably check that they end with one of .service,
 .target, etc.
-
-###### Motivation for this change
-
-I often forget to add .service especially when doing loops like `systemd.services = mapAttr (name: { after = "${name}-setup"; }) cfg.foo`
-
-tested with systemd nixos test
-
-cc systemd maintainers @andir @edolstra @flokli @Kloenk
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152372
-base-commit: ad86f7d78fa8e48a0ee096b2bdf7d6f842ca9317
+ nixos/lib/systemd-lib.nix          |  3 +++
+ nixos/lib/systemd-unit-options.nix | 24 ++++++++++++------------
+ 2 files changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+index 6c4d27018eed..52b33af9322a 100644
+--- a/nixos/lib/systemd-lib.nix
++++ b/nixos/lib/systemd-lib.nix
+@@ -11,6 +11,9 @@ in rec {
+ 
+   mkPathSafeName = lib.replaceChars ["@" ":" "\\" "[" "]"] ["-" "-" "-" "" ""];
+ 
++  # a type for options that take a unit name
++  unitNameType = types.strMatching "[a-zA-Z0-9@%:_.\\-]+[.](service|socket|device|mount|automount|swap|target|path|timer|scope|slice)";
++
+   makeUnit = name: unit:
+     if unit.enable then
+       pkgs.runCommand "unit-${mkPathSafeName name}"
+diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+index 01f954a4d3e0..14d64e65038c 100644
+--- a/nixos/lib/systemd-unit-options.nix
++++ b/nixos/lib/systemd-unit-options.nix
+@@ -45,7 +45,7 @@ in rec {
+ 
+     requiredBy = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = ''
+         Units that require (i.e. depend on and need to go down with)
+         this unit. The discussion under <literal>wantedBy</literal>
+@@ -56,7 +56,7 @@ in rec {
+ 
+     wantedBy = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = ''
+         Units that want (i.e. depend on) this unit. The standard way
+         to make a unit start by default at boot is to set this option
+@@ -73,7 +73,7 @@ in rec {
+ 
+     aliases = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = "Aliases of that unit.";
+     };
+ 
+@@ -110,7 +110,7 @@ in rec {
+ 
+     requires = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = ''
+         Start the specified units when this unit is started, and stop
+         this unit when the specified units are stopped or fail.
+@@ -119,7 +119,7 @@ in rec {
+ 
+     wants = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = ''
+         Start the specified units when this unit is started.
+       '';
+@@ -127,7 +127,7 @@ in rec {
+ 
+     after = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = ''
+         If the specified units are started at the same time as
+         this unit, delay this unit until they have started.
+@@ -136,7 +136,7 @@ in rec {
+ 
+     before = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = ''
+         If the specified units are started at the same time as
+         this unit, delay them until this unit has started.
+@@ -145,7 +145,7 @@ in rec {
+ 
+     bindsTo = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = ''
+         Like ‘requires’, but in addition, if the specified units
+         unexpectedly disappear, this unit will be stopped as well.
+@@ -154,7 +154,7 @@ in rec {
+ 
+     partOf = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = ''
+         If the specified units are stopped or restarted, then this
+         unit is stopped or restarted as well.
+@@ -163,7 +163,7 @@ in rec {
+ 
+     conflicts = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = ''
+         If the specified units are started, then this unit is stopped
+         and vice versa.
+@@ -172,7 +172,7 @@ in rec {
+ 
+     requisite = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = ''
+         Similar to requires. However if the units listed are not started,
+         they will not be started and the transaction will fail.
+@@ -203,7 +203,7 @@ in rec {
+ 
+     onFailure = mkOption {
+       default = [];
+-      type = types.listOf types.str;
++      type = types.listOf unitNameType;
+       description = ''
+         A list of one or more units that are activated when
+         this unit enters the "failed" state.
