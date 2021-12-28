@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] zap: 2.10.0 -> 2.11.1
-Date: Tue, 28 Dec 2021 01:07:31 +0000
-Message-ID: <150295.merged.1640653651@nixpkgs.nixlore.dev>
-In-Reply-To: <150295@nixpkgs.nixlore.dev>
-References: <150295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] convos: 6.26 -> 6.42
+Date: Tue, 28 Dec 2021 01:10:26 +0000
+Message-ID: <150538.c1001818992@nixpkgs.nixlore.dev>
+In-Reply-To: <150538@nixpkgs.nixlore.dev>
+References: <150538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150295
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150538#issuecomment-1001818992
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 7bca80140fc7732c7357b26002db3d87b3ba4c61.
+Successfully created backport PR #152407 for `release-21.11`.
