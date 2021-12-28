@@ -1,43 +1,132 @@
-From: "TilCreator" <TilCreator@users.noreply.github.com>
+From: "tilcreator" <tilcreator@tc-j.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] realesrgan-ncnn-vulkan: init at 0.1.3.2
-Date: Tue, 28 Dec 2021 17:08:14 +0000
-Message-ID: <152474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ncnn: init at 20211208
+Date: Tue, 28 Dec 2021 17:08:15 +0000
+Message-ID: <152474.patch.7d8a22436c3a@nixpkgs.nixlore.dev>
+In-Reply-To: <152474@nixpkgs.nixlore.dev>
+References: <152474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152474/commits/7d8a22436c3af77843729d0552ac6f245e2944f8
 X-GitHub-Login: TilCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I want to use Real-ESRGAN-ncnn-vulkan
-
-###### Things done
-glslang: 11.1.0 -> 11.7.0, also added a workaround
-ncnn: init at 20211208
-realesrgan-ncnn-vulkan: init at 0.1.3.2
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ncnn: Enable vulkan support
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152474
-base-commit: 6050831fbb48ec350f30dcb6db22176de1492e2f
+ .../libraries/ncnn/cmakelists.patch           | 13 +++++
+ pkgs/development/libraries/ncnn/default.nix   | 50 +++++++++++++++++++
+ .../libraries/ncnn/gpu-include.patch          | 13 +++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 4 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/libraries/ncnn/cmakelists.patch
+ create mode 100644 pkgs/development/libraries/ncnn/default.nix
+ create mode 100644 pkgs/development/libraries/ncnn/gpu-include.patch
+
+diff --git a/pkgs/development/libraries/ncnn/cmakelists.patch b/pkgs/development/libraries/ncnn/cmakelists.patch
+new file mode 100644
+index 000000000000..23499a1b9922
+--- /dev/null
++++ b/pkgs/development/libraries/ncnn/cmakelists.patch
+@@ -0,0 +1,13 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 98611276..989350bb 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -260,6 +260,8 @@ if(NCNN_VULKAN)
++                 include("${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
++             endif()
++             include("${GLSLANG_TARGET_DIR}/glslangTargets.cmake")
+++            include("${GLSLANG_TARGET_DIR}/SPIRV-Tools/SPIRV-ToolsTarget.cmake")
+++            include("${GLSLANG_TARGET_DIR}/SPIRV-Tools-opt/SPIRV-Tools-optTargets.cmake")
++             include("${GLSLANG_TARGET_DIR}/SPIRVTargets.cmake")
++ 
++             if (NOT TARGET glslang OR NOT TARGET SPIRV)
+diff --git a/pkgs/development/libraries/ncnn/default.nix b/pkgs/development/libraries/ncnn/default.nix
+new file mode 100644
+index 000000000000..d53e0d9b42ea
+--- /dev/null
++++ b/pkgs/development/libraries/ncnn/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, vulkan-headers
++, vulkan-loader
++, glslang
++, opencv
++, protobuf
++}:
++
++stdenv.mkDerivation rec {
++  pname = "ncnn";
++  version = "20211208";
++
++  src = fetchFromGitHub {
++    owner = "Tencent";
++    repo = pname;
++    rev = version;
++    sha256 = "1c9axrnafksnks7v5fmi6nzs0qim9n6j5kh5d0vfl3b4r22irhqr";
++  };
++
++  patches = [
++    ./cmakelists.patch
++    ./gpu-include.patch
++  ];
++
++  cmakeFlags = [
++    "-DNCNN_CMAKE_VERBOSE=1" # Only for debugging the build
++    "-DNCNN_SHARED_LIB=1"
++    "-DNCNN_ENABLE_LTO=1"
++    "-DNCNN_VULKAN=1"
++    "-DNCNN_BUILD_EXAMPLES=0"
++    "-DNCNN_BUILD_TOOLS=0"
++    "-DNCNN_SYSTEM_GLSLANG=1"
++    "-DNCNN_PYTHON=0" # Should be an attribute
++
++    "-DGLSLANG_TARGET_DIR=${glslang}/lib/cmake"
++  ];
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ vulkan-headers vulkan-loader glslang opencv protobuf ];
++
++  meta = with lib; {
++    description = "ncnn is a high-performance neural network inference framework optimized for the mobile platform";
++    homepage = "https://github.com/Tencent/ncnn";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ tilcreator ];
++  };
++}
+diff --git a/pkgs/development/libraries/ncnn/gpu-include.patch b/pkgs/development/libraries/ncnn/gpu-include.patch
+new file mode 100644
+index 000000000000..8f751c769947
+--- /dev/null
++++ b/pkgs/development/libraries/ncnn/gpu-include.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/gpu.cpp b/src/gpu.cpp
++index 51cd7f95..bf7ed828 100644
++--- a/src/gpu.cpp
+++++ b/src/gpu.cpp
++@@ -21,7 +21,7 @@
++ #include <vulkan/vulkan.h>
++ 
++ #include "glslang/SPIRV/GlslangToSpv.h"
++-#include "glslang/glslang/Public/ShaderLang.h"
+++#include "glslang/Public/ShaderLang.h"
++ 
++ #include "command.h"
++ #include "layer.h"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c3c1cc49c8c8..73a2c80bbba8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18990,6 +18990,8 @@ with pkgs;
+ 
+   nanovna-saver = libsForQt5.callPackage ../applications/science/electronics/nanovna-saver { };
+ 
++  ncnn = callPackage ../development/libraries/ncnn { };
++
+   ndpi = callPackage ../development/libraries/ndpi { };
+ 
+   nemo-qml-plugin-dbus = libsForQt5.callPackage ../development/libraries/nemo-qml-plugin-dbus { };
