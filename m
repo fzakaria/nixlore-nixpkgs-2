@@ -1,27 +1,15 @@
 From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/webhook: init
-Date: Tue, 28 Dec 2021 15:15:07 +0000
-Message-ID: <152333.rc775954409@nixpkgs.nixlore.dev>
-In-Reply-To: <152333.rc775925318@nixpkgs.nixlore.dev>
-References: <152333@nixpkgs.nixlore.dev> <152333.rc775925318@nixpkgs.nixlore.dev>
+Date: Tue, 28 Dec 2021 15:17:50 +0000
+Message-ID: <152333.c1002154126@nixpkgs.nixlore.dev>
+In-Reply-To: <152333@nixpkgs.nixlore.dev>
+References: <152333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152333#discussion_r775954409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152333#issuecomment-1002154126
 X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/webhook.nix b/nixos/modules/services/web-servers/webhook.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +        '';
-> +      };
-> +    };
-> +
-> +    users = {
-> +      users = mkIf (cfg.user == null) {
-> +        webhook.isSystemUser = true;
-> +        inherit group;
-
-I've changed it back to `webhook:webhook`.
+I'll write a test, might take a bit though, I haven't done it often.
