@@ -1,15 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python39Packages.argh: fix tests
-Date: Tue, 28 Dec 2021 12:17:41 +0000
-Message-ID: <152383.merged.1640693861@nixpkgs.nixlore.dev>
-In-Reply-To: <152383@nixpkgs.nixlore.dev>
-References: <152383@nixpkgs.nixlore.dev>
+Subject: gvm-libs: 21.4.2 -> 21.4.3
+Date: Tue, 28 Dec 2021 12:18:26 +0000
+Message-ID: <152449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152383
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152449
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1692997153e4b8300ce708ae20d37e268804a0fb.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: gvm-libs
+
+current version:  21.4.2
+desired version: 21.4.3
+
+###### Notify maintainers
+
+maintainers: @fabaff
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/152449
