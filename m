@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4: 2020.1.2007551 -> 2021.2.220112
-Date: Tue, 28 Dec 2021 14:53:05 +0000
-Message-ID: <152439.c1002142486@nixpkgs.nixlore.dev>
-In-Reply-To: <152439@nixpkgs.nixlore.dev>
-References: <152439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] gegl_0_4: 0.4.30 -> 0.4.34
+Date: Tue, 28 Dec 2021 14:59:01 +0000
+Message-ID: <152459.c1002145009@nixpkgs.nixlore.dev>
+In-Reply-To: <152459@nixpkgs.nixlore.dev>
+References: <152459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152439#issuecomment-1002142486
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152459#issuecomment-1002145009
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 these links will keep breaking.  I'd suggest using something like archive.org as in #110168.
+On second thoughts I think I'd prefer to patch this one as the patch looks really clean.
