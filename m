@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdrtools: fix aarch64-darwin build
-Date: Tue, 28 Dec 2021 05:13:23 +0000
-Message-ID: <152347.c1001873437@nixpkgs.nixlore.dev>
-In-Reply-To: <152347@nixpkgs.nixlore.dev>
-References: <152347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.11] poetry2nix: 1.21.0 -> 1.24.1
+Date: Tue, 28 Dec 2021 05:16:06 +0000
+Message-ID: <152418.c1001874131@nixpkgs.nixlore.dev>
+In-Reply-To: <152418@nixpkgs.nixlore.dev>
+References: <152418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152347#issuecomment-1001873437
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152418#issuecomment-1001874131
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build cdrtools
+Manually tested since ofborg has gone on holiday, all good.
