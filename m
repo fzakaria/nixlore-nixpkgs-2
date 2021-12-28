@@ -1,38 +1,25 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugdom: init at 1.3.1
-Date: Tue, 28 Dec 2021 15:37:07 +0000
-Message-ID: <152454.rc775963820@nixpkgs.nixlore.dev>
-In-Reply-To: <152454.patch.4f209920e3af@nixpkgs.nixlore.dev>
-References: <152454@nixpkgs.nixlore.dev> <152454.patch.4f209920e3af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.identify: 2.4.0 -> 2.4.1
+Date: Tue, 28 Dec 2021 15:37:33 +0000
+Message-ID: <152432.r840959891@nixpkgs.nixlore.dev>
+In-Reply-To: <152432@nixpkgs.nixlore.dev>
+References: <152432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152454#discussion_r775963820
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152432#pullrequestreview-840959891
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/bugdom/default.nix b/pkgs/games/bugdom/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  buildInputs = [
-> +    SDL2
-> +    cmake
-> +    makeWrapper
-> +  ];
+Approved.
 
-Only SDL2 is needed at runtime, the rest is only needed at buildtime.
+LGTM
 
-```suggestion
-  buildInputs = [
-    SDL2
-  ];
-  
-  nativeBuildInputs = [
-    cmake
-    makeWrapper
-  ];
-```
+Result of nixpkgs-review pr 152432 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- pre-commit
+- python38Packages.identify
+- python39Packages.identify
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
