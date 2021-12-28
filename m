@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGraalvmNativeImage: fix meta
-Date: Tue, 28 Dec 2021 07:24:56 +0000
-Message-ID: <152384.merged.1640676296@nixpkgs.nixlore.dev>
-In-Reply-To: <152384@nixpkgs.nixlore.dev>
-References: <152384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] buildGraalvmNativeImage: fix meta
+Date: Tue, 28 Dec 2021 07:29:07 +0000
+Message-ID: <152426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152384
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152426
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c1898ff348904ce4e7b5e93b10473e04fafb119.
+Bot-based backport to `release-21.11`, triggered by a label in #152384.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152426
+base-commit: 25e4939b6d9b1c6c4eeffe6ce0f63e1921b4a353
