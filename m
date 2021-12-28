@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipydatawidgets: fix build
-Date: Tue, 28 Dec 2021 16:01:40 +0000
-Message-ID: <152378.c1002173490@nixpkgs.nixlore.dev>
-In-Reply-To: <152378@nixpkgs.nixlore.dev>
-References: <152378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-mapnik: use boost175
+Date: Tue, 28 Dec 2021 16:02:41 +0000
+Message-ID: <152448.r840973547@nixpkgs.nixlore.dev>
+In-Reply-To: <152448@nixpkgs.nixlore.dev>
+References: <152448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152378#issuecomment-1002173490
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152448#pullrequestreview-840973547
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes a build, merging
+Approved.
+
+Thanks!
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
