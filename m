@@ -1,15 +1,24 @@
-From: "PeterHindes" <PeterHindes@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optifine: 1.16.5_HD_U_G8 -> 1.18.1_HD_U_H4
-Date: Tue, 28 Dec 2021 03:45:09 +0000
-Message-ID: <152414.c1001853163@nixpkgs.nixlore.dev>
-In-Reply-To: <152414@nixpkgs.nixlore.dev>
-References: <152414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-runner update to 2.286.0 with dotnet sdk 6.0
+Date: Tue, 28 Dec 2021 03:45:28 +0000
+Message-ID: <152387.c1001853243@nixpkgs.nixlore.dev>
+In-Reply-To: <152387@nixpkgs.nixlore.dev>
+References: <152387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152414#issuecomment-1001853163
-X-GitHub-Login: PeterHindes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152387#issuecomment-1001853243
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad its my first comit and I was being lazy thanks for the heads up
+Have now updated deps.nix. But postConfigure fails. `crossgen` do not longer exist in this location. Have looked around but can not find it. Do somebody with dotnet knowledge know how to solve this. Have 'crossgen' change name or got replaced?
+```
+  postConfigure = ''
+    # `crossgen` dependency is called during build
+    patchelf \
+      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+      --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}" \
+      $HOME/.nuget/packages/microsoft.netcore.app.runtime.${runtimeId}/*/tools/crossgen
+  '';
+```
