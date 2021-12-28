@@ -1,17 +1,17 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] papermc: added multiple versions
-Date: Tue, 28 Dec 2021 08:30:36 +0000
-Message-ID: <151474.c1001936744@nixpkgs.nixlore.dev>
-In-Reply-To: <151474@nixpkgs.nixlore.dev>
-References: <151474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmbootstrap: 1.39.2 > 1.40.0
+Date: Tue, 28 Dec 2021 10:07:24 +0000
+Message-ID: <151547.c1001983739@nixpkgs.nixlore.dev>
+In-Reply-To: <151547@nixpkgs.nixlore.dev>
+References: <151547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151474#issuecomment-1001936744
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151547#issuecomment-1001983739
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already have some working code, so I might add it if that's alright. I won't be adding it until #150197 gets merged.
+> @onny Kindly change maintainership to yourself as my pmOS device is no longer working and I would not be validate changes going forward, thanks.
 
-You're welcome to contribute to my flake if you want though.
+done :)
