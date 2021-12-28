@@ -1,31 +1,19 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kturtle: update homepage
-Date: Tue, 28 Dec 2021 18:06:55 +0000
-Message-ID: <152490.patch.441a30ab24d8@nixpkgs.nixlore.dev>
-In-Reply-To: <152490@nixpkgs.nixlore.dev>
-References: <152490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireless: disable SAE by default
+Date: Tue, 28 Dec 2021 18:08:35 +0000
+Message-ID: <152443.c1002223817@nixpkgs.nixlore.dev>
+In-Reply-To: <152443@nixpkgs.nixlore.dev>
+References: <152443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152490/commits/441a30ab24d87d9efa64a1fb6a4ef2eb96d2aa11
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152443#issuecomment-1002223817
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kturtle.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> and we should instead make the user set this value explicitly
 
-diff --git a/pkgs/applications/kde/kturtle.nix b/pkgs/applications/kde/kturtle.nix
-index d178f6515450..cf4b2c91ffed 100644
---- a/pkgs/applications/kde/kturtle.nix
-+++ b/pkgs/applications/kde/kturtle.nix
-@@ -3,7 +3,7 @@
- mkDerivation {
-   pname = "kturtle";
-   meta = with lib; {
--    homepage = "https://kde.org/applications/en/utilities/org.kde.kturtle";
-+    homepage = "https://invent.kde.org/education/kturtle";
-     description = "An educational programming environment for learning how to program";
-     maintainers = with maintainers; [ freezeboy ];
-     license = licenses.gpl2Plus;
+Though most users probably don't care and shouldn't need to know about key management protocols (as explicited by the original issue reporter).
+
+If we decide to officially drop support for old hardware by requiring PMF by default, that's fine I guess. However, I don't think expecting users to configure these details is a good idea.
