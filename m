@@ -1,16 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gramps: fix map view
-Date: Tue, 28 Dec 2021 07:18:06 +0000
-Message-ID: <152395.c1001906999@nixpkgs.nixlore.dev>
-In-Reply-To: <152395@nixpkgs.nixlore.dev>
-References: <152395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] mediathekview: CVE-2021-45105 (log4j) mitigation
+Date: Tue, 28 Dec 2021 07:20:16 +0000
+Message-ID: <152424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152395#issuecomment-1001906999
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152424
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please change pull request to master. We only put changes causing mass-rebuilds in staging.
-Thanks.
+Bot-based backport to `release-21.05`, triggered by a label in #152261.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152424
+base-commit: 7bca80140fc7732c7357b26002db3d87b3ba4c61
