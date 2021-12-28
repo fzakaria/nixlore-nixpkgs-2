@@ -1,10 +1,12 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: =?utf-8?q?Mihai-Drosi_C=C3=A2ju?= <cajum.bugs@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/waydroid: Misc fixes
-Date: Tue, 28 Dec 2021 03:28:16 +0000
-Message-ID: <152413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/waydroid: Misc fixes
+Date: Tue, 28 Dec 2021 03:28:17 +0000
+Message-ID: <152413.patch.13342a0bbdce@nixpkgs.nixlore.dev>
+In-Reply-To: <152413@nixpkgs.nixlore.dev>
+References: <152413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152413/commits/13342a0bbdce65c9c602f701bc32007d08acae3c
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +18,31 @@ Content-Transfer-Encoding: 8bit
 
 * Make sure /var/lib/misc exists when starting waydroid. As required
   by dnsmasq
-
-###### Motivation for this change
-Bug fixes
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152413
-base-commit: 886452eed877c48279a827d6118bcfbc17f3f7a0
+ nixos/modules/virtualisation/waydroid.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/waydroid.nix b/nixos/modules/virtualisation/waydroid.nix
+index 4fc798ff39f8..2c0b658948dd 100644
+--- a/nixos/modules/virtualisation/waydroid.nix
++++ b/nixos/modules/virtualisation/waydroid.nix
+@@ -56,8 +56,6 @@ in
+ 
+       wantedBy = [ "multi-user.target" ];
+ 
+-      path = with pkgs; [ getent iptables iproute kmod nftables util-linux which ];
+-
+       unitConfig = {
+         ConditionPathExists = "/var/lib/waydroid/lxc/waydroid";
+       };
+@@ -68,6 +66,10 @@ in
+         ExecStopPost = "${pkgs.waydroid}/bin/waydroid session stop";
+       };
+     };
++
++    systemd.tmpfiles.rules = [
++      "d /var/lib/misc 0755 root root -" # for dnsmasq.leases
++    ];
+   };
+ 
+ }
