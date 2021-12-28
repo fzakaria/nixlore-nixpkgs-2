@@ -1,15 +1,20 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cffi: disable tests on aarch64-darwin
-Date: Tue, 28 Dec 2021 19:00:03 +0000
-Message-ID: <152166.c1002241096@nixpkgs.nixlore.dev>
-In-Reply-To: <152166@nixpkgs.nixlore.dev>
-References: <152166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] luaPackages.ldoc: update homepage
+Date: Tue, 28 Dec 2021 19:02:22 +0000
+Message-ID: <152500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152166#issuecomment-1002241096
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152500
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobrik, thank you for taking care of my mess!
+Bot-based backport to `release-21.11`, triggered by a label in #152496.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152500
+base-commit: 4fe043fcc2ed10aea1c3073efb351fab045eed9d
