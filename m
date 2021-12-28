@@ -1,53 +1,38 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] convos: 6.26 -> 6.42
-Date: Tue, 28 Dec 2021 01:10:29 +0000
-Message-ID: <152407.patch.5442929a8eb1@nixpkgs.nixlore.dev>
-In-Reply-To: <152407@nixpkgs.nixlore.dev>
-References: <152407@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/28] haskellPackages: update stackage and hackage
+Date: Tue, 28 Dec 2021 01:15:44 +0000
+Message-ID: <152408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152407/commits/5442929a8eb15ea49de6bf419a237cce4bdbcbe1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152408
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e7b7042e424c494ab5434083498bbe67374347d5)
----
- pkgs/applications/networking/irc/convos/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+### This Merge
 
-diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
-index 762fdf78ce3f..275cf4c726e7 100644
---- a/pkgs/applications/networking/irc/convos/default.nix
-+++ b/pkgs/applications/networking/irc/convos/default.nix
-@@ -6,23 +6,24 @@ with lib;
- 
- perlPackages.buildPerlPackage rec {
-   pname = "convos";
--  version = "6.26";
-+  version = "6.42";
- 
-   src = fetchFromGitHub {
-     owner = "convos-chat";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1wh3ryhd4b7nanh0yp2nycmhky5afw8lpfx34858p6wfimsv9794";
-+    sha256 = "sha256-W7ZVZUCNllpFIQpNz2m/8VFOXDZfuppB+g3qibY6wt8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ]
-     ++ optional stdenv.isDarwin [ shortenPerlShebang ];
- 
-   buildInputs = with perlPackages; [
--    CryptEksblowfish FileHomeDir FileReadBackwards HTTPAcceptLanguage
-+    CryptPassphrase CryptPassphraseArgon2 CryptPassphraseBcrypt
-+    FileHomeDir FileReadBackwards HTTPAcceptLanguage
-     IOSocketSSL IRCUtils JSONValidator LinkEmbedder ModuleInstall
--    Mojolicious MojoliciousPluginOpenAPI MojoliciousPluginWebpack
--    ParseIRC TextMarkdown TimePiece UnicodeUTF8
-+    Mojolicious MojoliciousPluginOpenAPI MojoliciousPluginSyslog MojoliciousPluginWebpack
-+    ParseIRC TextMarkdownHoedown TimePiece UnicodeUTF8
-     CpanelJSONXS EV
-   ];
- 
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #151578. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152408
+base-commit: a4bd74abde9ccb9cbcc02cc160ad52ab1d104daf
