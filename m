@@ -1,43 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newsboat: 2.25 -> 2.26
-Date: Tue, 28 Dec 2021 00:09:00 +0000
-Message-ID: <152403.patch.1e374a750f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <152403@nixpkgs.nixlore.dev>
-References: <152403@nixpkgs.nixlore.dev>
+Subject: Failure to build pkgsMusl.libredirect
+Date: Tue, 28 Dec 2021 00:14:40 +0000
+Message-ID: <152404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152403/commits/1e374a750f2c09da6b7c8f829fcb288e6fb12ca8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152404
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/newsboat/newsboat/blob/r2.26/CHANGELOG.md
----
- .../networking/feedreaders/newsboat/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Attribute `pkgsMusl.libredirect` fails to build:
 
-diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-index 65835aa10cf3..8c9587254d7a 100644
---- a/pkgs/applications/networking/feedreaders/newsboat/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "newsboat";
--  version = "2.25";
-+  version = "2.26";
- 
-   src = fetchFromGitHub {
-     owner = "newsboat";
-     repo = "newsboat";
-     rev = "r${version}";
--    sha256 = "sha256-TAnGDxTKYl4niouS6nYdJDaIngAPsPHr9Bw9L3cR2Xk=";
-+    hash = "sha256-VFeKj8X7gEyxsdsOK6UYJ6xB24gsuzb1Wm4GK5AJCHc=";
-   };
- 
--  cargoSha256 = "sha256-MxoyYBLbrCuLVa0p8JrYKSKu2oFPnXMwab42lhhAu48=";
-+  cargoHash = "sha256-pr/Vzm321/uX4fIGt3kuWrtcgsnDRbeK3AvNO19NDwQ=";
- 
-   # TODO: Check if that's still needed
-   postPatch = lib.optionalString stdenv.isDarwin ''
+```
+$ uname -a
+Linux (none) 5.15.7 #1 SMP Sat Dec 11 21:04:53 UTC 2021 x86_64 GNU/Linux
+$ git log --format='%ci %H' -1
+2021-12-26 15:50:06 -0500 28e6997f6f7c6b31fe7f341de3eb0aab1872262a
+$ nix-instantiate -A pkgsMusl.libredirect
+[...]
+[01m[Klibredirect.c:166:17:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[Kfopen[m[K’
+  166 | WRAPPER(FILE *, [01;31m[Kfopen64[m[K)(const char * path, const char * mode)
+      |                 [01;31m[K^~~~~~~[m[K
+[01m[Klibredirect.c:28:34:[m[K [01;36m[Knote: [m[Kin definition of macro ‘[01m[KWRAPPER[m[K’
+   28 |   #define WRAPPER(ret, name) ret [01;36m[Kname[m[K
+      |                                  [01;36m[K^~~~[m[K
+In file included from [01m[Klibredirect.c:2[m[K:
+[01m[K/nix/store/mlijpwqjym7x7ch81jzmb85n3s1s5l9r-musl-1.2.2-dev/include/stdio.h:68:7:[m[K [01;36m[Knote: [m[Kprevious definition of ‘[01m[Kfopen[m[K’ was here
+   68 | FILE *[01;36m[Kfopen[m[K(const char *__restrict, const char *__restrict);
+      |       [01;36m[K^~~~~[m[K
+```
+
+Full build log is available here: https://gist.github.com/5b1c00e9c3d7b8d3cdc2a2ca40536670
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/152404
