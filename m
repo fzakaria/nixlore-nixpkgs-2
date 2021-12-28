@@ -1,19 +1,25 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: Create symlinks for each config individually
-Date: Mon, 27 Dec 2021 15:24:27 +0000
-Message-ID: <149323.r840432099@nixpkgs.nixlore.dev>
-In-Reply-To: <149323@nixpkgs.nixlore.dev>
-References: <149323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scorecard: 3.0.1 -> 3.2.1
+Date: Tue, 28 Dec 2021 09:23:39 +0000
+Message-ID: <149141.r840754758@nixpkgs.nixlore.dev>
+In-Reply-To: <149141@nixpkgs.nixlore.dev>
+References: <149141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149323#pullrequestreview-840432099
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149141#pullrequestreview-840754758
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-This works with the module included in a system configuration for 21.11. Thanks for making that configuration possible!
+Work as expected on my end
 
-Reviewed-by: sbruder <sbruder@users.noreply.github.com>
+Result of `nixpkgs-review pr 149141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- scorecard
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
