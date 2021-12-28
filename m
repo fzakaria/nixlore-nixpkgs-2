@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: add missing ifaddr
-Date: Tue, 28 Dec 2021 21:55:24 +0000
-Message-ID: <152462.c1002296607@nixpkgs.nixlore.dev>
-In-Reply-To: <152462@nixpkgs.nixlore.dev>
-References: <152462@nixpkgs.nixlore.dev>
+Subject: libreoffice has implicit dependencies on grep, sed and coreutils
+Date: Tue, 28 Dec 2021 21:57:48 +0000
+Message-ID: <152506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152462#issuecomment-1002296607
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152506
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152462` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  1 package built:
+```
+$ git log --format=%H -1
+eaeea6e9337b93d2acb7c2aa27e3f4617408375a
+$ nix-build -A libreoffice
+/nix/store/g33sl8d7ja46skl3515rwjwcwp5jz3fy-libreoffice-7.1.8.1
+$ ./result/bin/libreoffice --help > /dev/null
+$ /usr/bin/env -i ./result/bin/libreoffice --help > /dev/null
+./result/bin/libreoffice: line 5: uname: command not found
+./result/bin/libreoffice: line 5: grep: command not found
+./result/bin/libreoffice: line 28: basename: command not found
+./result/bin/libreoffice: line 28: /nix/store/h76ql0ka27mdlfs5rv4jfz5wvbwvskp9-libreoffice-7.1.8.1/bin/: Is a directory
+```
 
-- home-assistant
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/152506
