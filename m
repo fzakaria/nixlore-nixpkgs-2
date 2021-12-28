@@ -1,13 +1,13 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Update mongodb to 4.4/5.0
-Date: Tue, 28 Dec 2021 17:59:43 +0000
-Message-ID: <137939.rc776018310@nixpkgs.nixlore.dev>
-In-Reply-To: <137939.patch.1be4226669a5@nixpkgs.nixlore.dev>
-References: <137939@nixpkgs.nixlore.dev> <137939.patch.1be4226669a5@nixpkgs.nixlore.dev>
+Date: Tue, 28 Dec 2021 18:02:48 +0000
+Message-ID: <137939.rc776019280@nixpkgs.nixlore.dev>
+In-Reply-To: <137939.rc776018310@nixpkgs.nixlore.dev>
+References: <137939@nixpkgs.nixlore.dev> <137939.rc776018310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137939#discussion_r776018310
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137939#discussion_r776019280
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sasl = cyrus_sasl;
 > +    boost = boost176.override { enableShared = false; };
 
-Is this still necessary? 1.77 is default in master now and per your previous comment mongo is apparently building with 1.77.
+Just mentioned this above. Previous versions seem to have always used the minimum required boost, so I wanted to be consistent with that. Happy to change that, but I think we have to keep the override to force static linking.
