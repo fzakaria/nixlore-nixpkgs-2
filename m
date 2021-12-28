@@ -1,17 +1,16 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amdgpu-pro: 17.40 -> 21.30
-Date: Tue, 28 Dec 2021 00:26:55 +0000
-Message-ID: <151019.c1001810016@nixpkgs.nixlore.dev>
-In-Reply-To: <151019@nixpkgs.nixlore.dev>
-References: <151019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: add passthru.fetch-deps
+Date: Tue, 28 Dec 2021 05:11:56 +0000
+Message-ID: <150587.c1001873126@nixpkgs.nixlore.dev>
+In-Reply-To: <150587@nixpkgs.nixlore.dev>
+References: <150587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151019#issuecomment-1001810016
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150587#issuecomment-1001873126
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak could you share the output of your Xorg log?  e.g. `/var/log/X.0.log`
-
-Thanks
+This seems to break custom `passthru`'s of derivations. See the failing tests on [this PR](https://github.com/NixOS/nixpkgs/pull/148541). 
+https://github.com/NixOS/nixpkgs/runs/4647348126?check_suite_focus=true
