@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcetrail: use boost16x
-Date: Tue, 28 Dec 2021 05:12:01 +0000
-Message-ID: <152375.merged.1640668321@nixpkgs.nixlore.dev>
-In-Reply-To: <152375@nixpkgs.nixlore.dev>
-References: <152375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdrtools: fix aarch64-darwin build
+Date: Tue, 28 Dec 2021 05:13:23 +0000
+Message-ID: <152347.c1001873437@nixpkgs.nixlore.dev>
+In-Reply-To: <152347@nixpkgs.nixlore.dev>
+References: <152347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152347#issuecomment-1001873437
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26d184a231b308a9fef6b157faa8b74a0e7384a3.
+@ofborg build cdrtools
