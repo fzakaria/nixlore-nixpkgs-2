@@ -1,17 +1,21 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/webhook: init
-Date: Tue, 28 Dec 2021 14:14:28 +0000
-Message-ID: <152333.r840904208@nixpkgs.nixlore.dev>
-In-Reply-To: <152333@nixpkgs.nixlore.dev>
-References: <152333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Quake: init 0.3.0
+Date: Tue, 28 Dec 2021 14:15:50 +0000
+Message-ID: <152339.r840912478@nixpkgs.nixlore.dev>
+In-Reply-To: <152339@nixpkgs.nixlore.dev>
+References: <152339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152333#pullrequestreview-840904208
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152339#pullrequestreview-840912478
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updating the changelog in the commit that makes the mentioned change is totally fine. some might argue it's better than splitting them because reverting something will also clear its changelog entry :)
+Approved.
 
-no idea how involved webhook is, but it would be nice to also have a little nixos test for it just to ensure that it doesn't break down the line without being noticed.
+https://user-images.githubusercontent.com/20080233/147575027-6ab4eb38-cbb4-46e4-9979-4298aac51268.png
+
+Diff looks good to me, builds and prints help menu.
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
