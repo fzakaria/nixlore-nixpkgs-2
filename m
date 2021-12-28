@@ -1,38 +1,53 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/minecraft-server: systemd unit hardening
-Date: Tue, 28 Dec 2021 13:02:57 +0000
-Message-ID: <152455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/minecraft-server: systemd unit hardening
+Date: Tue, 28 Dec 2021 13:02:58 +0000
+Message-ID: <152455.patch.650945df314e@nixpkgs.nixlore.dev>
+In-Reply-To: <152455@nixpkgs.nixlore.dev>
+References: <152455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152455/commits/650945df314e58a40e6f4dab7be3448301929f5f
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This increases the isolation of Minecraft server service.
-I have been using these parameters with a vanilla Minecraft server and with a Fabric server.
-
-This patch does not set `MemoryDenyWriteExecute` as OpenJDK need to mark memory page as executable. This patch does not set `ProcSubset` as `/proc/cpuinfo` and `/proc/meminfo` are needed.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Does not set MemoryDenyWriteExecute as OpenJDK need to mark memory page as
+executable. Does not set ProcSubset as /proc/cpuinfo and /proc/meminfo
+are needed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152455
-base-commit: c5d7d1a314270ccf32f941883e3cbb190e31dfa5
+ .../services/games/minecraft-server.nix       | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
+index ddbe9508a4dc..5bb8eff57629 100644
+--- a/nixos/modules/services/games/minecraft-server.nix
++++ b/nixos/modules/services/games/minecraft-server.nix
+@@ -182,6 +182,27 @@ in {
+         Restart = "always";
+         User = "minecraft";
+         WorkingDirectory = cfg.dataDir;
++        # Hardening
++        CapabilityBoundingSet = [ "" ];
++        DeviceAllow = [ "" ];
++        LockPersonality = true;
++        PrivateDevices = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        UMask = "0077";
+       };
+ 
+       preStart = ''
