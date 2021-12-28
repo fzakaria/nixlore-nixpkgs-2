@@ -1,15 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfilezilla: 0.34.2 -> 0.35.0
-Date: Tue, 28 Dec 2021 01:10:19 +0000
-Message-ID: <152138.merged.1640653819@nixpkgs.nixlore.dev>
-In-Reply-To: <152138@nixpkgs.nixlore.dev>
-References: <152138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-21.11] convos: 6.26 -> 6.42
+Date: Tue, 28 Dec 2021 01:10:24 +0000
+Message-ID: <152407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152138
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152407
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdc567bc2bb666d89b45c4c5a5ea65ab064d3ed6.
+Bot-based backport to `release-21.11`, triggered by a label in #150538.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152407
+base-commit: e2ef8c5427b29e8cfad33534335bd574ac96e977
