@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] ghidra: 10.1 -> 10.1.1
-Date: Tue, 28 Dec 2021 10:09:46 +0000
-Message-ID: <152340.merged.1640686186@nixpkgs.nixlore.dev>
-In-Reply-To: <152340@nixpkgs.nixlore.dev>
-References: <152340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.teslajsonpy: 1.4.1 -> 1.4.2
+Date: Tue, 28 Dec 2021 10:10:15 +0000
+Message-ID: <152436.c1001985625@nixpkgs.nixlore.dev>
+In-Reply-To: <152436@nixpkgs.nixlore.dev>
+References: <152436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152340
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152436#issuecomment-1001985625
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 97e780b5dc6f9668cb87ca33b0e47abfc8d4c489.
+Result of `nixpkgs-review pr 152436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.teslajsonpy
+- python39Packages.teslajsonpy
