@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.isodate: 0.6.0 -> 0.6.1
-Date: Mon, 27 Dec 2021 23:58:00 +0000
-Message-ID: <151670.merged.1640649480@nixpkgs.nixlore.dev>
-In-Reply-To: <151670@nixpkgs.nixlore.dev>
-References: <151670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: Add settings option
+Date: Tue, 28 Dec 2021 00:13:42 +0000
+Message-ID: <152029.r840594999@nixpkgs.nixlore.dev>
+In-Reply-To: <152029@nixpkgs.nixlore.dev>
+References: <152029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151670
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152029#pullrequestreview-840594999
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8efd318b108e44673cfcb0643ddd1fd224e25dc1.
+Approved.
+
+Reviewed-by: lunik1 <lunik1@users.noreply.github.com>
