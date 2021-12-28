@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: mutually exclusive services; application to acme
-Date: Mon, 27 Dec 2021 15:31:37 +0000
-Message-ID: <102387.closed.1640619097@nixpkgs.nixlore.dev>
-In-Reply-To: <102387@nixpkgs.nixlore.dev>
-References: <102387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptouch-print: init at 1.4.3
+Date: Tue, 28 Dec 2021 16:53:38 +0000
+Message-ID: <102155.c1002195310@nixpkgs.nixlore.dev>
+In-Reply-To: <102155@nixpkgs.nixlore.dev>
+References: <102155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102387
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102155#issuecomment-1002195310
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It looks like this homepage and source has fallen off the internet.
