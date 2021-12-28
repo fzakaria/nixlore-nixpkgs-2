@@ -1,41 +1,40 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scalafmt: 3.2.1 -> 3.3.0
-Date: Tue, 28 Dec 2021 04:46:22 +0000
-Message-ID: <152417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scalafmt: 3.2.1 -> 3.3.0
+Date: Tue, 28 Dec 2021 04:46:23 +0000
+Message-ID: <152417.patch.373bbd8d968f@nixpkgs.nixlore.dev>
+In-Reply-To: <152417@nixpkgs.nixlore.dev>
+References: <152417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152417/commits/373bbd8d968f99c3d8a82761bbee81ce5c718d72
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump to latest release
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152417
-base-commit: 959104e58cd30224a02bdd2ef3e8fbac7ac79b72
+ pkgs/development/tools/scalafmt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/scalafmt/default.nix b/pkgs/development/tools/scalafmt/default.nix
+index 0b4f2f405480..3b3e5be296fe 100644
+--- a/pkgs/development/tools/scalafmt/default.nix
++++ b/pkgs/development/tools/scalafmt/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   baseName = "scalafmt";
+-  version = "3.2.1";
++  version = "3.3.0";
+   deps = stdenv.mkDerivation {
+     name = "${baseName}-deps-${version}";
+     buildCommand = ''
+@@ -13,7 +13,7 @@ let
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash     = "v1IODq88Wpjm7IxSKmD9Nub3r4XNP+jNT0A6ApX3Cas=";
++    outputHash     = "PlLQVNn2HomcR9grqGFgaXYWxg9EU7ihd28wXruZiBs=";
+   };
+ in
+ stdenv.mkDerivation {
