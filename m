@@ -1,31 +1,17 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnotify: update homepage
-Date: Tue, 28 Dec 2021 18:11:43 +0000
-Message-ID: <152493.patch.b5996f37ca71@nixpkgs.nixlore.dev>
-In-Reply-To: <152493@nixpkgs.nixlore.dev>
-References: <152493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cffi: disable tests on aarch64-darwin
+Date: Tue, 28 Dec 2021 18:11:54 +0000
+Message-ID: <152166.c1002225014@nixpkgs.nixlore.dev>
+In-Reply-To: <152166@nixpkgs.nixlore.dev>
+References: <152166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152493/commits/b5996f37ca712ae7e4e77e9c00555dfbc16df28f
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152166#issuecomment-1002225014
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libnotify/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Looks good, most of the packages after the staging-next merge recovered:
 
-diff --git a/pkgs/development/libraries/libnotify/default.nix b/pkgs/development/libraries/libnotify/default.nix
-index 40089e3d7e9e..d3b857d76739 100644
---- a/pkgs/development/libraries/libnotify/default.nix
-+++ b/pkgs/development/libraries/libnotify/default.nix
-@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with lib; {
--    homepage = "https://developer.gnome.org/notification-spec/";
-+    homepage = "https://gitlab.gnome.org/GNOME/libnotify";
-     description = "A library that sends desktop notifications to a notification daemon";
-     platforms = platforms.unix;
-     maintainers = teams.gnome.members;
+![image](https://user-images.githubusercontent.com/89186/147594759-2ed034fa-51ac-47d0-8860-3704b3248d7a.png)
