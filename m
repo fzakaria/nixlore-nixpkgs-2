@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] pirate-get: 0.4.0 -> 0.4.1
-Date: Tue, 28 Dec 2021 12:55:45 +0000
-Message-ID: <152453.merged.1640696145@nixpkgs.nixlore.dev>
-In-Reply-To: <152453@nixpkgs.nixlore.dev>
-References: <152453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seafile: add optional seafdav service
+Date: Tue, 28 Dec 2021 12:58:17 +0000
+Message-ID: <152069.rc775896174@nixpkgs.nixlore.dev>
+In-Reply-To: <152069.patch.70359744ca07@nixpkgs.nixlore.dev>
+References: <152069@nixpkgs.nixlore.dev> <152069.patch.70359744ca07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152453
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152069#discussion_r775896174
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as e6413c7f29fc05e4917732ab9eda47ca0aee59d9.
+> diff --git a/pkgs/development/python-modules/seafobj/setuptools.patch b/pkgs/development/python-modules/seafobj/setuptools.patch
+> @@ -0,0 +1,24 @@
+> [...]
+> ++from setuptools import setup, find_packages
+> ++
+> ++__version__ = '6.2.10'
+> ++
+> ++
+> ++setup(name='seafobj',
+> ++      version=__version__,
+> ++      license='BSD',
+
+This should probably be ASL2, see [upstream license](https://github.com/haiwen/seafobj/blob/master/LICENSE.txt).
