@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fe25519: 1.0.0 -> 1.1.0, python3Packages.ge25519: 1.0.0 -> 1.1.0
-Date: Tue, 28 Dec 2021 16:32:22 +0000
-Message-ID: <152430.r840989541@nixpkgs.nixlore.dev>
-In-Reply-To: <152430@nixpkgs.nixlore.dev>
-References: <152430@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-21.11]_gimp:_2.10.28_?= =?utf-8?q?=E2=86=92_2.10.30?=
+Date: Tue, 28 Dec 2021 16:47:39 +0000
+Message-ID: <152450.c1002192724@nixpkgs.nixlore.dev>
+In-Reply-To: <152450@nixpkgs.nixlore.dev>
+References: <152450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152430#pullrequestreview-840989541
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152450#issuecomment-1002192724
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 152430 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-
-- python38Packages.fe25519
-- python38Packages.fountains
-- python38Packages.ge25519
-- python39Packages.fe25519
-- python39Packages.fountains
-- python39Packages.ge25519
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
