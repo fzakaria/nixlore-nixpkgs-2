@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/73] nixos/sourcehut: updates, fixes, hardening
-Date: Sun, 26 Dec 2021 14:06:47 +0000
-Message-ID: <133984.c1001188505@nixpkgs.nixlore.dev>
+Date: Tue, 28 Dec 2021 22:20:37 +0000
+Message-ID: <133984.c1002304306@nixpkgs.nixlore.dev>
 In-Reply-To: <133984@nixpkgs.nixlore.dev>
 References: <133984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#issuecomment-1001188505
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#issuecomment-1002304306
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, my intention was to give people a bit of time with the Redis PR and then merge this. It would be easier to get buildsrht working by merging. I’d be okay with a merge now. @ju1m thanks for all the work and sticking with it for the long process!
+- [X] Update to latest upstream versions (`pkgs/applications/version-management/sourcehut/update.sh`)
