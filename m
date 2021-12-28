@@ -1,15 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcacard: 2.7.0 -> 2.8.1
-Date: Tue, 28 Dec 2021 01:07:05 +0000
-Message-ID: <150024.merged.1640653625@nixpkgs.nixlore.dev>
-In-Reply-To: <150024@nixpkgs.nixlore.dev>
-References: <150024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 6.5.0 -> 7.0.0
+Date: Tue, 28 Dec 2021 05:33:31 +0000
+Message-ID: <149805.r840655825@nixpkgs.nixlore.dev>
+In-Reply-To: <149805@nixpkgs.nixlore.dev>
+References: <149805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150024
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149805#pullrequestreview-840655825
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b14affd46308f17fe9bc432afb3da576a8cd716.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 149805 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.mcstatus
+- python39Packages.mcstatus
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
