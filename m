@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.blockdiag: 2.0.1 -> 3.0.0, python3Packages.{nw,act,seq}diag: 2.0.0 -> 3.0.0
-Date: Tue, 28 Dec 2021 16:22:15 +0000
-Message-ID: <152267.r840984491@nixpkgs.nixlore.dev>
-In-Reply-To: <152267@nixpkgs.nixlore.dev>
-References: <152267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bugdom: init at 1.3.1
+Date: Tue, 28 Dec 2021 16:23:54 +0000
+Message-ID: <152454.rc775983839@nixpkgs.nixlore.dev>
+In-Reply-To: <152454.rc775964347@nixpkgs.nixlore.dev>
+References: <152454@nixpkgs.nixlore.dev> <152454.rc775964347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152267#pullrequestreview-840984491
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152454#discussion_r775983839
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/bugdom/default.nix b/pkgs/games/bugdom/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  configurePhase = ''
+> +    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+> +  '';
+> +
+> +  buildPhase = ''
+> +    cmake --build build
+> +  '';
+> +
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I remember trying to remove those snippets in their other package, but it not building then. Might be misremembering though
