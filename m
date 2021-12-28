@@ -1,17 +1,25 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohttp-socks: 0.6.0 -> 0.7.1
-Date: Tue, 28 Dec 2021 18:12:23 +0000
-Message-ID: <148599.c1002225182@nixpkgs.nixlore.dev>
-In-Reply-To: <148599@nixpkgs.nixlore.dev>
-References: <148599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: support cross-compilation
+Date: Tue, 28 Dec 2021 20:45:51 +0000
+Message-ID: <148618.rc776067405@nixpkgs.nixlore.dev>
+In-Reply-To: <148618.rc775960677@nixpkgs.nixlore.dev>
+References: <148618@nixpkgs.nixlore.dev> <148618.rc775960677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148599#issuecomment-1002225182
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148618#discussion_r776067405
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is this closed? The commit you mentioned does not go to `master`. Since we already have `python-socks` 2.0, which breaks requirement of `aiohttp-socks` 0.6.0 and cause all downstream packages failed to build, including `electrum`.
+> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+> @@ -178,6 +189,10 @@ stdenv.mkDerivation rec {
+>  
+>      chmod +x ''${files[@]}
+>      patchShebangs ''${files[@]}
+> +  '' + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+> +    # Tell the post-install script to use the build platform binaries rather than the host binaries.
+> +    substituteInPlace meson.build \
+> +      --replace "join_paths(gtk_prefix, get_option('bindir'))," "'${buildPackages.gtk3}/bin',"
 
-Should I reopen it?
+I changed it to use a patch.
