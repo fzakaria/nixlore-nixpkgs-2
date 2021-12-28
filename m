@@ -1,31 +1,29 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.lgi: update homepage
-Date: Tue, 28 Dec 2021 18:29:27 +0000
-Message-ID: <152497.patch.8ee0a5f4bfbb@nixpkgs.nixlore.dev>
-In-Reply-To: <152497@nixpkgs.nixlore.dev>
-References: <152497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] krill: init at 0.9.4
+Date: Tue, 28 Dec 2021 18:35:00 +0000
+Message-ID: <152487.rc776029113@nixpkgs.nixlore.dev>
+In-Reply-To: <152487.patch.7ef341275ea1@nixpkgs.nixlore.dev>
+References: <152487@nixpkgs.nixlore.dev> <152487.patch.7ef341275ea1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152497/commits/8ee0a5f4bfbbca6268d38b58320d858d5c227bb8
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152487#discussion_r776029113
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/generated-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/servers/krill/default.nix b/pkgs/servers/krill/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256:1w5s4vmr126k5lnxsv3hfxx1yz2c1gp3hmwfz5jn4lar78r5kidy";
+> +  };
+> +
+> +  cargoSha256 = "sha256:0ksh68giq3yd8k7vynxdl13ccysl6i5ag2nz9nknbnrvpv201c88";
+> +
+> + buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index d4d0a02d81bd..c181af451f5b 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -605,7 +605,7 @@ buildLuarocksPackage {
-   propagatedBuildInputs = [ lua ];
- 
-   meta = {
--    homepage = "http://github.com/pavouk/lgi";
-+    homepage = "https://github.com/pavouk/lgi";
-     description = "Lua bindings to GObject libraries";
-     license.fullName = "MIT/X11";
-   };
+```suggestion
+ buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
+```
