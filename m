@@ -1,44 +1,50 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiohttp-socks: 0.6.0 -> 0.7.1
-Date: Tue, 28 Dec 2021 22:30:41 +0000
-Message-ID: <152512.patch.2b1b9f36bc5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.matrix-nio: Fix build by updating aiohttp-socks
+Date: Tue, 28 Dec 2021 22:30:42 +0000
+Message-ID: <152512.patch.7932e132ffe6@nixpkgs.nixlore.dev>
 In-Reply-To: <152512@nixpkgs.nixlore.dev>
 References: <152512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152512/commits/2b1b9f36bc5e2fc8f36ec71b00a93d9ce681daaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152512/commits/7932e132ffe61cffdd68632eb91bf962412bc489
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiohttp-socks/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/matrix-nio/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp-socks/default.nix b/pkgs/development/python-modules/aiohttp-socks/default.nix
-index 4e75f56a8dab..e782eed49b7f 100644
---- a/pkgs/development/python-modules/aiohttp-socks/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-socks/default.nix
-@@ -2,18 +2,19 @@
+diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
+index 96f333fcf8a6..69721aeb8280 100644
+--- a/pkgs/development/python-modules/matrix-nio/default.nix
++++ b/pkgs/development/python-modules/matrix-nio/default.nix
+@@ -41,12 +41,14 @@ buildPythonPackage rec {
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace 'aiofiles = "^0.6.0"' 'aiofiles = "*"'
++    # Remove after https://github.com/poljar/matrix-nio/pull/288
++    substituteInPlace pyproject.toml \
++      --replace 'aiohttp-socks = "^0.6.0"' 'aiohttp-socks = "^0.7.0"'
+   '';
  
- buildPythonPackage rec {
-   pname = "aiohttp-socks";
--  version = "0.6.0";
-+  version = "0.7.1";
+   nativeBuildInputs = [
+     git
+     poetry-core
+-    pytestCheckHook
+   ];
  
-   src = fetchPypi {
-     inherit version;
-     pname = "aiohttp_socks";
--    sha256 = "04w010bvi719ifpc3sshav95k10hf9nq8czn9yglkj206yxcypdr";
-+    sha256 = "sha256-IhXKxIke8/oUt9YA7TQ+0PCmcMI7EOQUKqhis9sgNBo=";
-   };
+   propagatedBuildInputs = [
+@@ -73,8 +75,11 @@ buildPythonPackage rec {
+     hypothesis
+     pytest-aiohttp
+     pytest-benchmark
++    pytestCheckHook
+   ];
  
-   propagatedBuildInputs = [ aiohttp attrs python-socks ];
- 
-   # Checks needs internet access
-   doCheck = false;
-+  pythonImportsCheck = [ "aiohttp_socks" ];
- 
-   disabled = pythonOlder "3.5.3";
- 
++  pytestFlagsArray = [ "--benchmark-disable" ];
++
+   disabledTests = [
+     # touches network
+     "test_connect_wrapper"
