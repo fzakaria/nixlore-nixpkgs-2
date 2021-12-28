@@ -1,40 +1,22 @@
-From: "Yevhen Shymotiuk" <yevhenshymotiuk@pm.me>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pipx: 0.16.5 -> 0.17.0
-Date: Tue, 28 Dec 2021 23:39:17 +0000
-Message-ID: <152526.patch.85785b1583cd@nixpkgs.nixlore.dev>
-In-Reply-To: <152526@nixpkgs.nixlore.dev>
-References: <152526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: add missing ifaddr
+Date: Tue, 28 Dec 2021 23:42:27 +0000
+Message-ID: <152462.rc776105050@nixpkgs.nixlore.dev>
+In-Reply-To: <152462.rc775979526@nixpkgs.nixlore.dev>
+References: <152462@nixpkgs.nixlore.dev> <152462.rc775979526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152526/commits/85785b1583cd42bdb4d18247f1cc4f8674738013
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152462#discussion_r776105050
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pipx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -331,6 +331,7 @@ in with py.pkgs; buildPythonApplication rec {
+>      voluptuous
+>      voluptuous-serialize
+>      yarl
+> +    ifaddr
 
-diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
-index 86091820a1dc..2f80806c431a 100644
---- a/pkgs/development/python-modules/pipx/default.nix
-+++ b/pkgs/development/python-modules/pipx/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pipx";
--  version = "0.16.5";
-+  version = "0.17.0";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "pipxproject";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-gBeaHEig47XWKoPx3jzvgk/jJPJXtr5R5qUL0LgvbDg=";
-+    sha256 = "sha256-vR/tKV+ZB0nZaxEcB83dwoSI7kBC1rA+6fo30rizroM=";
-   };
- 
-   propagatedBuildInputs = [
+#152508 has this in the right place FWIW!
