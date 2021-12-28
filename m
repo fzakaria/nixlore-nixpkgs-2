@@ -1,49 +1,46 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pydicom: 2.1.2 -> 2.2.2, python3Packages.pynetdicom: 2.0.0 -> 2.0.0
-Date: Tue, 28 Dec 2021 19:07:56 +0000
-Message-ID: <152381.r841054329@nixpkgs.nixlore.dev>
-In-Reply-To: <152381@nixpkgs.nixlore.dev>
-References: <152381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-analyzer: 2021-12-13 -> 2021-12-27
+Date: Tue, 28 Dec 2021 19:08:40 +0000
+Message-ID: <152501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152381#pullrequestreview-841054329
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152501
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+Regular version bump.
 
-Result of nixpkgs-review pr 152381 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages marked as broken and skipped:
+https://rust-analyzer.github.io/thisweek/2021/12/20/changelog-108.html
+https://rust-analyzer.github.io/thisweek/2021/12/27/changelog-109.html
 
-- python38Packages.nipype
-- python38Packages.pybids
-- python39Packages.nipype
-- python39Packages.pybids    1 package failed to build:
+Tested via neovim.
 
-- python38Packages.pynetdicom    20 packages built:
+###### Things done
 
-- expliot
-- intensity-normalization (python39Packages.intensity-normalization)
-- python38Packages.dicom2nifti
-- python38Packages.dipy
-- python38Packages.intensity-normalization
-- python38Packages.nibabel
-- python38Packages.nilearn
-- python38Packages.nipy
-- python38Packages.nitime
-- python38Packages.nitransforms
-- python38Packages.pydicom
-- python39Packages.dicom2nifti
-- python39Packages.dipy
-- python39Packages.nibabel
-- python39Packages.nilearn
-- python39Packages.nipy
-- python39Packages.nitime
-- python39Packages.nitransforms
-- python39Packages.pydicom
-- python39Packages.pynetdicom
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152501
+base-commit: d53978239b265066804a45b7607b010b9cb4c50c
