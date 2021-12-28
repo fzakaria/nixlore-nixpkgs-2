@@ -1,48 +1,23 @@
-From: =?utf-8?q?Mihai-Drosi_C=C3=A2ju?= <cajum.bugs@yandex.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/waydroid: Misc fixes
-Date: Tue, 28 Dec 2021 03:28:17 +0000
-Message-ID: <152413.patch.13342a0bbdce@nixpkgs.nixlore.dev>
-In-Reply-To: <152413@nixpkgs.nixlore.dev>
-References: <152413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: support aarch64-linux
+Date: Tue, 28 Dec 2021 03:29:10 +0000
+Message-ID: <152277.c1001850126@nixpkgs.nixlore.dev>
+In-Reply-To: <152277@nixpkgs.nixlore.dev>
+References: <152277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152413/commits/13342a0bbdce65c9c602f701bc32007d08acae3c
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152277#issuecomment-1001850126
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* With the upgrade to waydroid to 1.2.0, dependencies that previously
-  were shipped in the service's path have been moved to the waydroid
-  package.
+I don't have a good understanding of either Crystal's or Alpine's build processes.
 
-* Make sure /var/lib/misc exists when starting waydroid. As required
-  by dnsmasq
----
- nixos/modules/virtualisation/waydroid.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Here's Alpine's script that does the build: https://git.alpinelinux.org/aports/tree/community/crystal/APKBUILD
 
-diff --git a/nixos/modules/virtualisation/waydroid.nix b/nixos/modules/virtualisation/waydroid.nix
-index 4fc798ff39f8..2c0b658948dd 100644
---- a/nixos/modules/virtualisation/waydroid.nix
-+++ b/nixos/modules/virtualisation/waydroid.nix
-@@ -56,8 +56,6 @@ in
- 
-       wantedBy = [ "multi-user.target" ];
- 
--      path = with pkgs; [ getent iptables iproute kmod nftables util-linux which ];
--
-       unitConfig = {
-         ConditionPathExists = "/var/lib/waydroid/lxc/waydroid";
-       };
-@@ -68,6 +66,10 @@ in
-         ExecStopPost = "${pkgs.waydroid}/bin/waydroid session stop";
-       };
-     };
-+
-+    systemd.tmpfiles.rules = [
-+      "d /var/lib/misc 0755 root root -" # for dnsmasq.leases
-+    ];
-   };
- 
- }
+It looks like during their build, they download the previous version (`_bootver`) for use during compilation. Then, then upload a statically linked build of the  current version to their server (in `snapshot()`) for use in the next version.
+
+Some extra context:
+Upstream does not provide aarch64-linux binaries: https://github.com/crystal-lang/crystal/issues/8401
+Provenance of the Alpine builds: https://github.com/crystal-lang/crystal/issues/5689
