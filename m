@@ -1,27 +1,19 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Update mongodb to 4.4/5.0
-Date: Tue, 28 Dec 2021 18:05:11 +0000
-Message-ID: <137939.rc776019964@nixpkgs.nixlore.dev>
-In-Reply-To: <137939.rc776018310@nixpkgs.nixlore.dev>
-References: <137939@nixpkgs.nixlore.dev> <137939.rc776018310@nixpkgs.nixlore.dev>
+Date: Tue, 28 Dec 2021 18:44:58 +0000
+Message-ID: <137939.r841045508@nixpkgs.nixlore.dev>
+In-Reply-To: <137939@nixpkgs.nixlore.dev>
+References: <137939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137939#discussion_r776019964
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137939#pullrequestreview-841045508
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21435,6 +21436,20 @@ with pkgs;
-> [...]
-> +    boost = boost170.override { enableShared = false; };
-> +    inherit (darwin) cctools;
-> +    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-> +  };
-> +
-> +  mongodb-5_0 = callPackage ../servers/nosql/mongodb/v5_0.nix {
-> +    sasl = cyrus_sasl;
-> +    boost = boost176.override { enableShared = false; };
+Approved.
 
-No worries. I'll bump to 1.77
+LGTM
+
+Reviewed-by: hjones2199 <hjones2199@users.noreply.github.com>
