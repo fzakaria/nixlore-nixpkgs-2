@@ -1,15 +1,26 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libffi: Run test suite
-Date: Tue, 28 Dec 2021 01:07:58 +0000
-Message-ID: <151066.merged.1640653678@nixpkgs.nixlore.dev>
-In-Reply-To: <151066@nixpkgs.nixlore.dev>
-References: <151066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beancount-ing-diba: init 0.5.0
+Date: Tue, 28 Dec 2021 13:02:45 +0000
+Message-ID: <151216.rc775897923@nixpkgs.nixlore.dev>
+In-Reply-To: <151216.patch.641913bdb644@nixpkgs.nixlore.dev>
+References: <151216@nixpkgs.nixlore.dev> <151216.patch.641913bdb644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151066
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151216#discussion_r775897923
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4aaf4c256b94f8789e116473e7f86201002ecf2f.
+> diff --git a/pkgs/applications/office/beancount/beancount-ing-diba.nix b/pkgs/applications/office/beancount/beancount-ing-diba.nix
+> @@ -0,0 +1,30 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, python3Packages
+> +, poetry }:
+
+```suggestion
+, poetry
+}:
+```
