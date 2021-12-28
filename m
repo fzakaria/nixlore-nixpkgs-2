@@ -1,29 +1,19 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/maddy: Better description, user and group handling
-Date: Tue, 28 Dec 2021 19:47:01 +0000
-Message-ID: <150846.rc776050577@nixpkgs.nixlore.dev>
-In-Reply-To: <150846.patch.71c423671bce@nixpkgs.nixlore.dev>
-References: <150846@nixpkgs.nixlore.dev> <150846.patch.71c423671bce@nixpkgs.nixlore.dev>
+Date: Tue, 28 Dec 2021 19:50:16 +0000
+Message-ID: <150846.c1002257753@nixpkgs.nixlore.dev>
+In-Reply-To: <150846@nixpkgs.nixlore.dev>
+References: <150846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150846#discussion_r776050577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150846#issuecomment-1002257753
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/maddy.nix b/nixos/modules/services/mail/maddy.nix
-> @@ -131,22 +140,34 @@ let
-> [...]
-> -          Name of the user under which maddy will run. If not specified, a
-> -          default user will be created.
-> +          User account under which maddy runs.
-> +
-> +          <note><para>
-> +          If left as the default value this user will automatically be created
-> +          on system activation, otherwise the sysadmin is responsible for
-> +          ensuring the user exists before the naddy service starts.
+> I'm struggling to squash the commits since they include merge commits :(
 
-```suggestion
-          ensuring the user exists before the maddy service starts.
-```
+You should do rebase instead. I would suggest rewriting your history at this point. Drop the merge commit, iterate through the history and fixup as needed?
+
+If you're having issues and want to work through this you could hop on discord or matrix and find someone to walk through it with you. If you catch me at the right time I'd be happy to.
