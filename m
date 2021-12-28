@@ -1,17 +1,22 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-spellcheck: 0.8.14 -> 0.9.6
-Date: Tue, 28 Dec 2021 13:51:01 +0000
-Message-ID: <152320.r840898500@nixpkgs.nixlore.dev>
-In-Reply-To: <152320@nixpkgs.nixlore.dev>
-References: <152320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libcoap: 4.2.1 -> 4.3.0
+Date: Tue, 28 Dec 2021 13:51:41 +0000
+Message-ID: <152325.rc775918069@nixpkgs.nixlore.dev>
+In-Reply-To: <152325.rc775493938@nixpkgs.nixlore.dev>
+References: <152325@nixpkgs.nixlore.dev> <152325.rc775493938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152320#pullrequestreview-840898500
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152325#discussion_r775918069
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/libcoap/default.nix b/pkgs/applications/networking/libcoap/default.nix
+> @@ -1,26 +1,29 @@
+> -{ fetchFromGitHub, automake, autoconf, which, pkg-config, libtool, lib, stdenv }:
+> +{ fetchFromGitHub, automake, autoconf, which, pkg-config, libtool, lib, stdenv, gnutls, asciidoc, doxygen
+> +, tls ? true
+> +, docs ? true
 
-Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
+I'm using `with` now.
