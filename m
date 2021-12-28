@@ -1,45 +1,31 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] vmTools.buildRPM: properly derive source name
-Date: Tue, 28 Dec 2021 14:21:45 +0000
-Message-ID: <152458.patch.55b883448ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] vmTools/test: give pan build more memory
+Date: Tue, 28 Dec 2021 14:21:46 +0000
+Message-ID: <152458.patch.80b5b4917cfe@nixpkgs.nixlore.dev>
 In-Reply-To: <152458@nixpkgs.nixlore.dev>
 References: <152458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152458/commits/55b883448ef0bec402b28a8db9172aaf41c0a941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152458/commits/80b5b4917cfe353d1092c00a7f141b5ce244d7a2
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes e.g. building the rpm of patchelf as in
-pkgs/build-support/vm/test.nix.  The glob won't work if there are
-multiple spec files but I don't think rpmbuild would work in that case
-either.
 ---
- pkgs/build-support/vm/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/build-support/vm/test.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index a3e7f5f8c556..e466ff7ecce8 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -511,7 +511,6 @@ rec {
+diff --git a/pkgs/build-support/vm/test.nix b/pkgs/build-support/vm/test.nix
+index 7e3402af1deb..886b319763e3 100644
+--- a/pkgs/build-support/vm/test.nix
++++ b/pkgs/build-support/vm/test.nix
+@@ -9,7 +9,7 @@ with vmTools;
  
-   buildRPM = attrs: runInLinuxImage (stdenv.mkDerivation ({
-     prePhases = [ "prepareImagePhase" "sysInfoPhase" ];
--    dontUnpack = true;
-     dontConfigure = true;
+   buildHelloInVM = runInLinuxVM hello;
  
-     outDir = "rpms/${attrs.diskImage.name}";
-@@ -536,9 +535,7 @@ rec {
-     buildPhase = ''
-       eval "$preBuild"
+-  buildPanInVM = runInLinuxVM pan;
++  buildPanInVM = runInLinuxVM (pan // { memSize = 2048; });
  
--      # Hacky: RPM looks for <basename>.spec inside the tarball, so
--      # strip off the hash.
--      srcName="$(stripHash "$src")"
-+      srcName="$(rpmspec --srpm -q --qf '%{source}' *.spec)"
-       cp "$src" "$srcName" # `ln' doesn't work always work: RPM requires that the file is owned by root
  
-       export HOME=/tmp/home
+   testRPMImage = makeImageTestScript diskImages.fedora27x86_64;
