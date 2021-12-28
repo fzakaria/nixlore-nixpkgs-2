@@ -1,59 +1,40 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_testing-bcachefs: 2021-11-06 -> 2021-12-26
-Date: Tue, 28 Dec 2021 01:48:30 +0000
-Message-ID: <152410.patch.76798dba5de3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bcachefs-tools: 2021-11-06 -> 2021-12-25
+Date: Tue, 28 Dec 2021 01:48:31 +0000
+Message-ID: <152410.patch.b350289df2db@nixpkgs.nixlore.dev>
 In-Reply-To: <152410@nixpkgs.nixlore.dev>
 References: <152410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152410/commits/76798dba5de3b03bc7b46be02d29ba435f1d240d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152410/commits/b350289df2db586a59d4fbcdda29d8abc308b81e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 40f050728802aeab0f3c2ea29f69bc0b2839f392)
+(cherry picked from commit 1595230f47dae2ab0479c3a9ee0e771e804dc2de)
 ---
- .../linux/kernel/linux-testing-bcachefs.nix            | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 37b03bc28ff9..e417ee6d389b 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,9 +1,9 @@
- { lib
- , fetchpatch
- , kernel
--, date ? "2021-11-06"
--, commit ? "10669a2c540de3276c8d2fc0e43be62f2886f377"
--, diffHash ? "1rn72wd8jg919j74x8banl70b2bdd6r9fgvnw693j20dq96j5cnw"
-+, date ? "2021-12-26"
-+, commit ? "b034dfb24fece43a7677b9a29781495aeb62767f"
-+, diffHash ? "0m7qrnfrcx3dki9lmsq3jk3mcrfm99djh83gwwjh401ql0cycx5p"
- , kernelPatches # must always be defined in bcachefs' all-packages.nix entry because it's also a top-level attribute supplied by callPackage
- , argsOverride ? {}
- , ...
-@@ -13,6 +13,7 @@
- (kernel.override ( args // {
-   argsOverride = {
-     version = "${kernel.version}-bcachefs-unstable-${date}";
-+
-     extraMeta = {
-       branch = "master";
-       maintainers = with lib.maintainers; [ davidak chiiruno ];
-@@ -21,12 +22,13 @@
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index b8742075dd84..cb8d74aa1618 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -22,13 +22,13 @@
  
-   kernelPatches = [ {
-       name = "bcachefs-${commit}";
-+
-       patch = fetchpatch {
-         name = "bcachefs-${commit}.diff";
-         url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.majorMinor kernel.version}";
-         sha256 = diffHash;
-       };
-+
-       extraConfig = "BCACHEFS_FS m";
-     } ] ++ kernelPatches;
--
- }))
+ stdenv.mkDerivation {
+   pname = "bcachefs-tools";
+-  version = "unstable-2021-11-06";
++  version = "unstable-2021-12-25";
+ 
+   src = fetchFromGitHub {
+     owner = "koverstreet";
+     repo = "bcachefs-tools";
+-    rev = "5b84952401146fec9a181a40877352f7faf9ee7b";
+-    sha256 = "09zs2h3vzqn163v4i9lrvgy9gcjlw24lld7715j3kyyxnc5vav32";
++    rev = "07b18011cc885f0ef5cadc299d0321322f442388";
++    sha256 = "0yvdbjasl05w1afiszygrfv7hn39fxx7kcy42vk39rb6fb3xpvzy";
+   };
+ 
+   postPatch = ''
