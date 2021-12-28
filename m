@@ -1,43 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "inty" <interruptinuse@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] torsocks: 2.3.0 -> 2.3.0-20210222
-Date: Tue, 28 Dec 2021 20:57:49 +0000
-Message-ID: <152504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] torsocks: 2.3.0 -> 2.3.0-20210222
+Date: Tue, 28 Dec 2021 20:57:50 +0000
+Message-ID: <152504.patch.789729b9aea6@nixpkgs.nixlore.dev>
+In-Reply-To: <152504@nixpkgs.nixlore.dev>
+References: <152504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152504/commits/789729b9aea69efdf73d32ae833713937ea6d2fc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update torsocks to Git master (2021.02.22, `67cee6c7976b4e103e6f9c3a70e767ffe54368e0`).
-
-###### Motivation for this change
-
-Fixes the issue with torsocks failing on unknown syscalls (torsocks has been adapted to `getdents`/`getdents64`, and will also pass through unknown syscalls in `67cee6c`).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Update torsocks to master.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152504
-base-commit: d53978239b265066804a45b7607b010b9cb4c50c
+ pkgs/tools/security/tor/torsocks.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/tor/torsocks.nix b/pkgs/tools/security/tor/torsocks.nix
+index 22cfa51d4e52..0d0486f878bf 100644
+--- a/pkgs/tools/security/tor/torsocks.nix
++++ b/pkgs/tools/security/tor/torsocks.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "torsocks";
+-  version = "2.3.0";
++  version = "2.3.0-20210222";
+ 
+   src = fetchgit {
+     url    = meta.repositories.git;
+-    rev    = "refs/tags/v${version}";
+-    sha256 = "0x0wpcigf22sjxg7bm0xzqihmsrz51hl4v8xf91qi4qnmr4ny1hb";
++    rev    = "67cee6c7976b4e103e6f9c3a70e767ffe54368e0";
++    sha256 = "1bh50qx49928d7j7qql28wk2z1pndrz7hgirf08zm3f2zsxkg575";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
