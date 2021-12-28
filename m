@@ -1,40 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.iso4217: 1.6 -> 1.7
-Date: Tue, 28 Dec 2021 23:18:32 +0000
-Message-ID: <152522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.iso4217: 1.6 -> 1.7
+Date: Tue, 28 Dec 2021 23:18:33 +0000
+Message-ID: <152522.patch.8e80accc639e@nixpkgs.nixlore.dev>
+In-Reply-To: <152522@nixpkgs.nixlore.dev>
+References: <152522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152522/commits/8e80accc639e823715f141fb82ea567498caba66
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152522
-base-commit: eaeea6e9337b93d2acb7c2aa27e3f4617408375a
+ .../python-modules/iso4217/default.nix        | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/iso4217/default.nix b/pkgs/development/python-modules/iso4217/default.nix
+index 58d9ef5ffbd5..b1438f29a017 100644
+--- a/pkgs/development/python-modules/iso4217/default.nix
++++ b/pkgs/development/python-modules/iso4217/default.nix
+@@ -2,27 +2,34 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , fetchurl
++, importlib-resources
+ , pytestCheckHook
+ , python
++, pythonOlder
+ }:
+ let
+   table = fetchurl {
+-    # See https://github.com/dahlia/iso4217/blob/main/setup.py#L18
++    # See https://github.com/dahlia/iso4217/blob/main/setup.py#L19
+     url = "http://www.currency-iso.org/dam/downloads/lists/list_one.xml";
+-    sha256 = "0frhicc7s8gqglr41hzx61fic3ckvr4sg773ahp1s28n5by3y7ac";
++    hash = "sha256-bp8uTMR1YRaI2cJLo0kdt9xD4nNaWK+LdlheWQ26qy0=";
+   };
+ in
+ buildPythonPackage rec {
+   pname = "iso4217";
+-  version = "1.6";
++  version = "1.7";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "dahlia";
+     repo = pname;
+     rev = version;
+-    sha256 = "0mdpf5a0xr5lrcfgvqi1sdn7ln2w6pkc3lg0laqkbx5mhxky0fla";
++    hash = "sha256-Ih2l6bGM7i5TUkzJPkgx8EOOL4a3/qE28SUZS6M4sQc=";
+   };
+ 
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.9") [
++    importlib-resources
++  ];
++
+   checkInputs = [
+     pytestCheckHook
+   ];
+@@ -39,9 +46,13 @@ buildPythonPackage rec {
+     cp -r ${table} $out/${python.sitePackages}/$pname/table.xml
+   '';
+ 
+-  pytestFlagsArray = [ "$pname/test.py" ];
++  pytestFlagsArray = [
++    "$pname/test.py"
++  ];
+ 
+-  pythonImportsCheck = [ "iso4217" ];
++  pythonImportsCheck = [
++    "iso4217"
++  ];
+ 
+   meta = with lib; {
+     description = "ISO 4217 currency data package for Python";
