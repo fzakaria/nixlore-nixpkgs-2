@@ -1,30 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wapiti: 3.0.7 -> 3.0.9
-Date: Tue, 28 Dec 2021 18:36:28 +0000
-Message-ID: <152405.r841042272@nixpkgs.nixlore.dev>
-In-Reply-To: <152405@nixpkgs.nixlore.dev>
-References: <152405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] krill: init at 0.9.4
+Date: Tue, 28 Dec 2021 18:37:33 +0000
+Message-ID: <152487.rc776029785@nixpkgs.nixlore.dev>
+In-Reply-To: <152487.patch.7ef341275ea1@nixpkgs.nixlore.dev>
+References: <152487@nixpkgs.nixlore.dev> <152487.patch.7ef341275ea1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152405#pullrequestreview-841042272
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152487#discussion_r776029785
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/krill/default.nix b/pkgs/servers/krill/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    longDescription = ''
+> +      Krill is a free, open source RPKI Certificate Authority that lets you run
+> +      delegated RPKI under one or multiple Regional Internet Registries (RIRs).
+> +      Through its built-in publication server, Krill can publish Route Origin
+> +      Authorisations (ROAs) on your own servers or with a third party.
+> +    '';
+> +    homepage = "https://github.com/NLnetLabs/${pname}";
+> +    changelog = "https://github.com/NLnetLabs/${pname}/blob/v${version}/Changelog.md";
 
-LGTM
-
-failures are broken on target branch
+```suggestion
+    homepage = "https://github.com/NLnetLabs/krill";
+    changelog = "https://github.com/NLnetLabs/krill/blob/v${version}/Changelog.md";
 ```
-https://github.com/NixOS/nixpkgs/pull/152405
-
-1 package failed to build:
-opsdroid
-
-52 packages built:
-agda-pkg gnome-keysign klaus magic-wormhole pg_activity pgcli python38Packages.cassandra-driver python38Packages.delorean python38Packages.flask-common python38Packages.flower python38Packages.gehomesdk python38Packages.gekitchen python38Packages.gremlinpython python38Packages.humanize python38Packages.karton-mwdb-reporter python38Packages.klaus python38Packages.magic-wormhole python38Packages.maya python38Packages.mwdblib python38Packages.pgcli python38Packages.pycron python38Packages.radish-bdd python38Packages.secure python39Packages.cassandra-driver python39Packages.delorean python39Packages.flask-common python39Packages.flower python39Packages.gehomesdk python39Packages.gekitchen python39Packages.gremlinpython python39Packages.humanize python39Packages.karton-mwdb-reporter python39Packages.maya python39Packages.mwdblib python39Packages.pycron python39Packages.radish-bdd python39Packages.secure sourcehut.buildsrht sourcehut.coresrht sourcehut.dispatchsrht sourcehut.gitsrht sourcehut.hgsrht sourcehut.hubsrht sourcehut.listssrht sourcehut.mansrht sourcehut.metasrht sourcehut.pastesrht sourcehut.todosrht tahoelafs terraform-compliance todoman twtxt
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Substituting the name only makes things harder to read imo, and you can't click the links in github.
