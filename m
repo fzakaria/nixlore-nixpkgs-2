@@ -1,27 +1,29 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k40-whisperer: init at 0.59
-Date: Tue, 28 Dec 2021 20:01:17 +0000
-Message-ID: <152471.rc776054632@nixpkgs.nixlore.dev>
-In-Reply-To: <152471.rc776049051@nixpkgs.nixlore.dev>
-References: <152471@nixpkgs.nixlore.dev> <152471.rc776049051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] krill: init at 0.9.4
+Date: Tue, 28 Dec 2021 20:03:23 +0000
+Message-ID: <152487.rc776055333@nixpkgs.nixlore.dev>
+In-Reply-To: <152487.rc776029785@nixpkgs.nixlore.dev>
+References: <152487@nixpkgs.nixlore.dev> <152487.rc776029785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152471#discussion_r776054632
-X-GitHub-Login: fooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152487#discussion_r776055333
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/k40-whisperer/default.nix b/pkgs/applications/misc/k40-whisperer/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/servers/krill/default.nix b/pkgs/servers/krill/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +    pyusb
-> +    pillow
-> +    pyclipper
-> +    tkinter
-> +  ]);
-> +
-> +  udevRule = writeText "k40-whisperer.rules" ''
-> +    SUBSYSTEM=="usb", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="5512", ENV{DEVTYPE}=="usb_device", MODE="0664", GROUP="users"
+> +    longDescription = ''
+> +      Krill is a free, open source RPKI Certificate Authority that lets you run
+> +      delegated RPKI under one or multiple Regional Internet Registries (RIRs).
+> +      Through its built-in publication server, Krill can publish Route Origin
+> +      Authorisations (ROAs) on your own servers or with a third party.
+> +    '';
+> +    homepage = "https://github.com/NLnetLabs/${pname}";
+> +    changelog = "https://github.com/NLnetLabs/${pname}/blob/v${version}/Changelog.md";
 
-Should a package depend on a config module?
+Version is ok, it makes sense to substitute it because it's less work to update the derivation then.
+
+Substituting name only makes things more unreadable, and the homepage link unclickable.
