@@ -1,41 +1,105 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] singular: backport patch to fix docbuilding with >= 64 cpus
-Date: Tue, 28 Dec 2021 01:45:35 +0000
-Message-ID: <152409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singular: backport patch to fix docbuilding with >= 64 cpus
+Date: Tue, 28 Dec 2021 01:45:36 +0000
+Message-ID: <152409.patch.ec0c4a001f48@nixpkgs.nixlore.dev>
+In-Reply-To: <152409@nixpkgs.nixlore.dev>
+References: <152409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152409/commits/ec0c4a001f48aea7570bfe96592c418a83964707
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport the fix to https://github.com/Singular/Singular/issues/1117. Last week I included this patch in the draft Sage 9.5 update PR, but Sage 9.4 is currently broken on nixos-unstable because it was assigned a builder that has >= 64 CPUs. I'm not sure if the infra just got upgraded or if we just got really unlucky, but since we need to trigger a Sage rebuild we might as well fix this properly.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152409
-base-commit: 8ad39e205888dd5ddc85452714b7cd0899f7b750
+ .../science/math/singular/default.nix         |  7 ++--
+ .../singular/disable-vspace-on-aarch64.patch  | 15 --------
+ .../math/singular/vspace-MAX_PROCESS.patch    | 35 +++++++++++++++++++
+ 3 files changed, 39 insertions(+), 18 deletions(-)
+ delete mode 100644 pkgs/applications/science/math/singular/disable-vspace-on-aarch64.patch
+ create mode 100644 pkgs/applications/science/math/singular/vspace-MAX_PROCESS.patch
+
+diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
+index df298aab2114..b543252e8712 100644
+--- a/pkgs/applications/science/math/singular/default.nix
++++ b/pkgs/applications/science/math/singular/default.nix
+@@ -47,12 +47,13 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patches = [
++    # fix timeouts when docbuilding with >= 64 cpus
++    # https://github.com/Singular/Singular/issues/1117
++    ./vspace-MAX_PROCESS.patch
++
+     # add aarch64 support to cpu-check.m4. copied from redhat.
+     ./redhat-aarch64.patch
+ 
+-    # vspace causes hangs in modstd and other libraries on aarch64
+-    ./disable-vspace-on-aarch64.patch
+-
+     # the newest version of ax-prog-cc-for-build.m4 seems to trigger
+     # linker errors. see
+     # https://github.com/alsa-project/alsa-firmware/issues/3 for a
+diff --git a/pkgs/applications/science/math/singular/disable-vspace-on-aarch64.patch b/pkgs/applications/science/math/singular/disable-vspace-on-aarch64.patch
+deleted file mode 100644
+index 3e51b7fb2cec..000000000000
+--- a/pkgs/applications/science/math/singular/disable-vspace-on-aarch64.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/kernel/mod2.h b/kernel/mod2.h
+-index 867fcae47..2abd84f23 100644
+---- a/kernel/mod2.h
+-+++ b/kernel/mod2.h
+-@@ -60,8 +60,10 @@
+- 
+- /* define for parallel processes with shared memory */
+- #ifndef __CCYGWIN__
+-+#ifndef SI_CPU_AARCH64
+- #define HAVE_VSPACE 1
+- #endif
+-+#endif
+- 
+- /*#define PROFILING*/
+- #ifdef PROFILING
+diff --git a/pkgs/applications/science/math/singular/vspace-MAX_PROCESS.patch b/pkgs/applications/science/math/singular/vspace-MAX_PROCESS.patch
+new file mode 100644
+index 000000000000..78d658f926ee
+--- /dev/null
++++ b/pkgs/applications/science/math/singular/vspace-MAX_PROCESS.patch
+@@ -0,0 +1,35 @@
++diff --git a/kernel/GBEngine/kChinese.cc b/kernel/GBEngine/kChinese.cc
++index 829a66609..84655caf2 100644
++--- a/kernel/GBEngine/kChinese.cc
+++++ b/kernel/GBEngine/kChinese.cc
++@@ -209,6 +209,8 @@ ideal id_ChineseRemainder_0(ideal *xx, number *q, int rl, const ring r)
++     return NULL;
++   }
++   int cpus=(int)(long)feOptValue(FE_OPT_CPUS);
+++  if (cpus>=vspace::internals::MAX_PROCESS)
+++    cpus=vspace::internals::MAX_PROCESS-1;
++   if ((cpus==1) || (2*cpus>=cnt))
++     /* at least 2 polys for each process, or switch to seriell version */
++     return id_ChineseRemainder(xx,q,rl,r);
++@@ -295,6 +297,8 @@ ideal id_Farey_0(ideal x, number N, const ring r)
++ {
++   int cnt=IDELEMS(x)*x->nrows;
++   int cpus=(int)(long)feOptValue(FE_OPT_CPUS);
+++  if (cpus>=vspace::internals::MAX_PROCESS)
+++    cpus=vspace::internals::MAX_PROCESS-1;
++   if (2*cpus>=cnt) /* at least 2 polys for each process, 
++                      or switch to seriell version */
++     return id_Farey(x,N,r);
++diff --git a/kernel/GBEngine/kverify.cc b/kernel/GBEngine/kverify.cc
++index 909d84994..aa06d6624 100644
++--- a/kernel/GBEngine/kverify.cc
+++++ b/kernel/GBEngine/kverify.cc
++@@ -176,6 +176,8 @@ BOOLEAN kVerify2(ideal F, ideal Q)
++   /*---------------------------------------------------------------------*/
++   BOOLEAN all_okay=TRUE;
++   int cpus=(int)(long)feOptValue(FE_OPT_CPUS);
+++  if (cpus>=vspace::internals::MAX_PROCESS)
+++    cpus=vspace::internals::MAX_PROCESS-1;
++   int parent_pid=getpid();
++   using namespace vspace;
++   vmem_init();
