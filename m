@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/generic: introduce shellDryRun
-Date: Tue, 28 Dec 2021 12:22:40 +0000
-Message-ID: <151371.c1002070666@nixpkgs.nixlore.dev>
-In-Reply-To: <151371@nixpkgs.nixlore.dev>
-References: <151371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] papermc: added multiple versions
+Date: Tue, 28 Dec 2021 12:56:12 +0000
+Message-ID: <151474.closed.1640696172@nixpkgs.nixlore.dev>
+In-Reply-To: <151474@nixpkgs.nixlore.dev>
+References: <151474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151371#issuecomment-1002070666
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151474
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed without merging.
