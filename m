@@ -1,13 +1,13 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Update mongodb to 4.4/5.0
-Date: Tue, 28 Dec 2021 18:02:50 +0000
-Message-ID: <137939.rc776019288@nixpkgs.nixlore.dev>
+Date: Tue, 28 Dec 2021 18:05:11 +0000
+Message-ID: <137939.rc776019964@nixpkgs.nixlore.dev>
 In-Reply-To: <137939.rc776018310@nixpkgs.nixlore.dev>
 References: <137939@nixpkgs.nixlore.dev> <137939.rc776018310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137939#discussion_r776019288
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137939#discussion_r776019964
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sasl = cyrus_sasl;
 > +    boost = boost176.override { enableShared = false; };
 
-I'm of the opinion you should always point to the most recent boost library the program works with, not sure why you would want to use the oldest possible.
+No worries. I'll bump to 1.77
