@@ -1,15 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "justin-gerhardt" <justin-gerhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_ACME_=E2=80=9Eupdates=E2=80=9D_my_Let's_encrypt_certificate?= =?utf-8?q?_daily_making_electron_apps_unable_to_connect_to_my_server?=
-Date: Mon, 27 Dec 2021 17:04:26 +0000
-Message-ID: <140906.closed.1640624666@nixpkgs.nixlore.dev>
-In-Reply-To: <140906@nixpkgs.nixlore.dev>
-References: <140906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ZFS: fix selective decryption for non-root pools
+Date: Tue, 28 Dec 2021 15:51:34 +0000
+Message-ID: <140974.closed.1640706694@nixpkgs.nixlore.dev>
+In-Reply-To: <140974@nixpkgs.nixlore.dev>
+References: <140974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140906
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140974
+X-GitHub-Login: justin-gerhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
