@@ -1,32 +1,20 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtksourceviewmm4: update homepage
-Date: Wed, 29 Dec 2021 03:29:25 +0000
-Message-ID: <152551.patch.fe339e7bb3b4@nixpkgs.nixlore.dev>
-In-Reply-To: <152551@nixpkgs.nixlore.dev>
-References: <152551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] gtksourceviewmm: update homepage
+Date: Wed, 29 Dec 2021 03:29:46 +0000
+Message-ID: <152552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152551/commits/fe339e7bb3b454880129c1d276fc8bb76254ed73
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152552
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-previous homepage no longer exists
----
- pkgs/development/libraries/gtksourceviewmm/4.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #152480.
 
-diff --git a/pkgs/development/libraries/gtksourceviewmm/4.x.nix b/pkgs/development/libraries/gtksourceviewmm/4.x.nix
-index 5bdcc029c5c8..d6e7dfd3db56 100644
---- a/pkgs/development/libraries/gtksourceviewmm/4.x.nix
-+++ b/pkgs/development/libraries/gtksourceviewmm/4.x.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     platforms = platforms.linux;
--    homepage = "https://developer.gnome.org/gtksourceviewmm/";
-+    homepage = "https://gitlab.gnome.org/GNOME/gtksourceviewmm";
-     description = "C++ wrapper for gtksourceview";
-     license = licenses.lgpl2;
-     maintainers = teams.gnome.members;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152552
+base-commit: 4502db003bc7c20dfac0d41fa211680d16a95e42
