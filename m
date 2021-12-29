@@ -1,19 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguardhome: Add settings option
-Date: Tue, 28 Dec 2021 22:21:44 +0000
-Message-ID: <152029.r841118354@nixpkgs.nixlore.dev>
-In-Reply-To: <152029@nixpkgs.nixlore.dev>
-References: <152029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sagetex: init at 3.6
+Date: Wed, 29 Dec 2021 00:58:20 +0000
+Message-ID: <151876.c1002345911@nixpkgs.nixlore.dev>
+In-Reply-To: <151876@nixpkgs.nixlore.dev>
+References: <151876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152029#pullrequestreview-841118354
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151876#issuecomment-1002345911
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I didn't try installing this package, but with Sage installed and `st_example.tex` from https://doc.sagemath.org/html/en/tutorial/sagetex.html, the following works if I have upstream's `sagetex.py` and `sagetex.sty` in the same directory as `st_example.tex`:
 
-Looks good 👍
+```
+$ pdflatex st_example.tex
+$ sage st_example.sagetex.sage
+$ pdflatex st_example.tex
+```
 
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Judging by the "it is not possible to build the outputs of the .sagetex.sage file", I think we are using different workflows. What breaks in your case? I understand why importing sage from Python would be a good thing to support in general, though, and hopefully we'll be able to do that next year.
