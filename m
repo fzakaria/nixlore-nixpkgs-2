@@ -1,17 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib-ng: 2.0.5 -> 2.0.6
-Date: Wed, 29 Dec 2021 06:33:48 +0000
-Message-ID: <152196.r841207584@nixpkgs.nixlore.dev>
-In-Reply-To: <152196@nixpkgs.nixlore.dev>
-References: <152196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-runner update to 2.286.0 with dotnet sdk 6.0
+Date: Wed, 29 Dec 2021 06:36:30 +0000
+Message-ID: <152387.c1002419542@nixpkgs.nixlore.dev>
+In-Reply-To: <152387@nixpkgs.nixlore.dev>
+References: <152387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152196#pullrequestreview-841207584
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152387#issuecomment-1002419542
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Having the PR tested on `aarch64-linux` would also be great (maybe @newAM).
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Also, I'd very much welcome you as an additional maintainer, if you don't mind, @kfollesdal 🙂
