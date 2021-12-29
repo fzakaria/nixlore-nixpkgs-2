@@ -1,60 +1,53 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.{django-redis,redis,hiredis,packaging,lz4}: update and refactor
-Date: Wed, 29 Dec 2021 02:34:13 +0000
-Message-ID: <152550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.django-redis: 5.1.0 -> 5.2.0
+Date: Wed, 29 Dec 2021 02:34:14 +0000
+Message-ID: <152550.patch.da650817b8d5@nixpkgs.nixlore.dev>
+In-Reply-To: <152550@nixpkgs.nixlore.dev>
+References: <152550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152550/commits/da650817b8d533e71bd4ead3c5e378bd8f1e0d5a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-django-redis
-- https://github.com/jazzband/django-redis/releases/tag/5.2.0
-
-packaging
-- https://github.com/pypa/packaging/releases/tag/21.3
-- https://github.com/pypa/packaging/releases/tag/21.2
-- https://github.com/pypa/packaging/releases/tag/21.1
-- https://github.com/pypa/packaging/releases/tag/21.0
-
-hiredis
-- does not depend on redis anymore, but redis optionally depends on hiredis, removing redis dependency solves infinite recursion
-
-redis
-- https://github.com/redis/redis-py/releases/tag/v4.1.0
-- https://github.com/redis/redis-py/releases/tag/v4.0.2
-- https://github.com/redis/redis-py/releases/tag/v4.0.1
-- https://github.com/redis/redis-py/releases/tag/v4.0.0
-
-lz4
-- https://github.com/python-lz4/python-lz4/releases/tag/v3.1.12
-- https://github.com/python-lz4/python-lz4/releases/tag/v3.1.11
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Kill redis to fix the test hanging on darwin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152550
-base-commit: 36839cd87b76e8aa9f29dda4a54aa2d6e51bcdaf
+ pkgs/development/python-modules/django-redis/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-redis/default.nix b/pkgs/development/python-modules/django-redis/default.nix
+index b088876b3e4a..1ad52e22d0ff 100644
+--- a/pkgs/development/python-modules/django-redis/default.nix
++++ b/pkgs/development/python-modules/django-redis/default.nix
+@@ -19,7 +19,7 @@
+ 
+ let
+   pname = "django-redis";
+-  version = "5.1.0";
++  version = "5.2.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -30,7 +30,7 @@ buildPythonPackage {
+     owner = "jazzband";
+     repo = "django-redis";
+     rev = version;
+-    sha256 = "sha256-S94qH2W5e65yzGfPxpwBUKhvvVS0Uc/zSyo66bnvzf4=";
++    sha256 = "sha256-e8wCgfxBT+WKFY4H83CTMirTpQym3QAoeWnXbRCDO90=";
+   };
+ 
+   postPatch = ''
+@@ -53,6 +53,11 @@ buildPythonPackage {
+ 
+   preCheck = ''
+     ${pkgs.redis}/bin/redis-server &
++    REDIS_PID=$!
++  '';
++
++  postCheck = ''
++    kill $REDIS_PID
+   '';
+ 
+   checkInputs = [
