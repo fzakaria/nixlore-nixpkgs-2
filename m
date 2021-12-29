@@ -1,33 +1,38 @@
-From: "Adam Oliver Zsigmond" <6388483+zsedem@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: update scalameta.metals plugin 1.10.4 to 1.10.15
-Date: Wed, 29 Dec 2021 19:39:42 +0000
-Message-ID: <152613.patch.5d8cc5d0e6f2@nixpkgs.nixlore.dev>
-In-Reply-To: <152613@nixpkgs.nixlore.dev>
-References: <152613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine{Unstable,Staging}: 7.0-rc2 -> 7.0-rc5
+Date: Wed, 29 Dec 2021 19:43:52 +0000
+Message-ID: <152602.c1002750603@nixpkgs.nixlore.dev>
+In-Reply-To: <152602@nixpkgs.nixlore.dev>
+References: <152602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152613/commits/5d8cc5d0e6f257d2ad4fdb0ca46d8f802160357e
-X-GitHub-Login: zsedem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152602#issuecomment-1002750603
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 152602` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 45ecb7e3b023..df7e7989792c 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1349,8 +1349,8 @@ let
-         mktplcRef = {
-           name = "metals";
-           publisher = "scalameta";
--          version = "1.10.4";
--          sha256 = "0q6zjpdi98png4vpzz39q85nxmsh3h1nnan58saz5rr83d6jgj89";
-+          version = "1.10.15";
-+          sha256 = "1yzvwdxipilxpg50sh1glm6p2mmn75pzq8kadk7cyl1kqlqd40ii";
-         };
-         meta = {
-           license = lib.licenses.asl20;
+  20 packages built:
+
+- grapejuice
+- lutris
+- lutris-free
+- lutris-unwrapped
+- pipelight
+- winbox
+- wine-staging (winePackages.stagingFull)
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- winePackages.staging
+- winePackages.unstable
+- winePackages.unstableFull
+- wineWowPackages.staging
+- wineWowPackages.stagingFull
+- wineWowPackages.unstable
+- wineWowPackages.unstableFull
+- yabridge
+- yabridgectl
