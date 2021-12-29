@@ -1,19 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snallygaster: 0.0.10 -> 0.0.11
-Date: Wed, 29 Dec 2021 12:38:13 +0000
-Message-ID: <152529.c1002574687@nixpkgs.nixlore.dev>
+Date: Wed, 29 Dec 2021 12:43:50 +0000
+Message-ID: <152529.r841381529@nixpkgs.nixlore.dev>
 In-Reply-To: <152529@nixpkgs.nixlore.dev>
 References: <152529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152529#issuecomment-1002574687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152529#pullrequestreview-841381529
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/152529#issuecomment-1002574687)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-- snallygaster
+```bash
+...ew/pr-152529]$ ./results/snallygaster/bin/snallygaster www.nixos.org
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
