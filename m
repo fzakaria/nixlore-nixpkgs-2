@@ -1,33 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ormar: init at 0.10.23
-Date: Wed, 29 Dec 2021 23:24:15 +0000
-Message-ID: <152630.rc776523248@nixpkgs.nixlore.dev>
-In-Reply-To: <152630.patch.6eb1bf561fda@nixpkgs.nixlore.dev>
-References: <152630@nixpkgs.nixlore.dev> <152630.patch.6eb1bf561fda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "buildDotnetModule: add passthru.fetch-deps"
+Date: Wed, 29 Dec 2021 23:26:44 +0000
+Message-ID: <152617.c1002812063@nixpkgs.nixlore.dev>
+In-Reply-To: <152617@nixpkgs.nixlore.dev>
+References: <152617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152630#discussion_r776523248
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152617#issuecomment-1002812063
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ormar/default.nix b/pkgs/development/python-modules/ormar/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    psycopg2
-> +    aiomysql
-> +    aiosqlite
-> +    cryptography
-> +
-> +    orjson
-> +    typing-extensions
-> +    importlib-metadata
-
-```suggestion
-  ] ++ lib.optionals (pythonOlder "3.8") [
-    typing-extensions
-    importlib-metadata
-```
-
-see [here](https://github.com/collerek/ormar/blob/master/pyproject.toml#L59-L61) and [here](https://github.com/collerek/ormar/blob/master/pyproject.toml#L63-L65).
+I'd be better if we tried to fix the problem instead of just reverting the commit.
