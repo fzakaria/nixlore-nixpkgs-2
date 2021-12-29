@@ -1,83 +1,41 @@
-From: "Lux" <lux@lux.name>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otto-matic: init at 4.0.0
-Date: Wed, 29 Dec 2021 21:09:28 +0000
-Message-ID: <152623.patch.bcc86206fb03@nixpkgs.nixlore.dev>
-In-Reply-To: <152623@nixpkgs.nixlore.dev>
-References: <152623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytradfri: 7.2.1 -> 8.0.0
+Date: Wed, 29 Dec 2021 21:22:10 +0000
+Message-ID: <152624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152623/commits/bcc86206fb03c6c25547a5531cc63abccbadd190
-X-GitHub-Login: luxzeitlos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152624
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/otto-matic/default.nix | 44 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/games/otto-matic/default.nix
 
-diff --git a/pkgs/games/otto-matic/default.nix b/pkgs/games/otto-matic/default.nix
-new file mode 100644
-index 000000000000..e213deabe859
---- /dev/null
-+++ b/pkgs/games/otto-matic/default.nix
-@@ -0,0 +1,44 @@
-+{ lib, stdenv, fetchFromGitHub, SDL2, cmake, makeWrapper }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "OttoMatic";
-+  version = "4.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jorio";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256:1yd4clks7kr2hn69c4q1ykc92sw6axbspambm03viapr834bjz3q";
-+    fetchSubmodules = true;
-+  };
-+
-+  buildInputs = [
-+    SDL2
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeWrapper
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/OttoMatic
-+    mv Data $out/share/OttoMatic
-+    install -Dm755 {.,$out/bin}/OttoMatic
-+    wrapProgram $out/bin/OttoMatic --run "cd $out/share/OttoMatic"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A port of Otto Matic, a 2001 Macintosh game by Pangea Software, for modern operating systems";
-+    homepage = "https://github.com/jorio/OttoMatic";
-+    license = with licenses; [
-+      cc-by-sa-40
-+    ];
-+    maintainers = with maintainers; [ lux ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 15186d004ddf..378c2ae651ab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32011,6 +32011,8 @@ with pkgs;
- 
-   otter = callPackage ../applications/science/logic/otter {};
- 
-+  otto-matic = callPackage ../games/otto-matic { };
-+
-   picosat = callPackage ../applications/science/logic/picosat {};
- 
-   libpoly = callPackage ../applications/science/logic/poly {};
+###### Motivation for this change
+https://github.com/home-assistant-libs/pytradfri/releases/tag/8.0.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152624
+base-commit: 3197830cbed3cb93e76f171ad320c97be13293d5
