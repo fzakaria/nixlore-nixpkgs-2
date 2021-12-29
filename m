@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "equill" <equill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goredo: init at 1.21.0
-Date: Wed, 29 Dec 2021 10:25:40 +0000
-Message-ID: <141769.rc776255332@nixpkgs.nixlore.dev>
-In-Reply-To: <141769.patch.4b960ba99593@nixpkgs.nixlore.dev>
-References: <141769@nixpkgs.nixlore.dev> <141769.patch.4b960ba99593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotwell: 0.31.3 -> 0.30.14
+Date: Wed, 29 Dec 2021 11:07:23 +0000
+Message-ID: <141605.c1002540319@nixpkgs.nixlore.dev>
+In-Reply-To: <141605@nixpkgs.nixlore.dev>
+References: <141605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141769#discussion_r776255332
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141605#issuecomment-1002540319
+X-GitHub-Login: equill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/goredo/fix-tests.diff b/pkgs/development/tools/build-managers/goredo/fix-tests.diff
-> @@ -0,0 +1,36 @@
-> [...]
-> +diff -ur goredo-1.4.1/t/redo-sh.tests/clean.do goredo-1.4.1.new/t/redo-sh.tests/clean.do
-> +--- goredo-1.4.1/t/redo-sh.tests/clean.do	2021-04-29 14:03:11.000000000 +0200
-> ++++ goredo-1.4.1.new/t/redo-sh.tests/clean.do	2021-05-10 15:02:41.607562802 +0200
-> +@@ -1,4 +1,4 @@
-> + for f in * ; do
-> +     [ -d $f ] || continue
-> +-    find $f ! -name test -delete
-> ++    find $f ! -name test -delete || true
-
-If this line fails all the time we can also remove it altogether.
+@lovesegfault FWIW I'm working on automating the migration to Darktable, via https://github.com/equill/Shotwell_migration - my Shotwell DB is far too big to feasibly migrate by hand, and it's about time I learned to drive Lua anyway. It's at an early stage, but feel free to use/fork/adapt it if it looks useful.
