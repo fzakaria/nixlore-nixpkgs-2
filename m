@@ -1,39 +1,19 @@
-From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
-Date: Wed, 29 Dec 2021 20:28:27 +0000
-Message-ID: <152113.rc776484201@nixpkgs.nixlore.dev>
-In-Reply-To: <152113.patch.36e9995603c6@nixpkgs.nixlore.dev>
-References: <152113@nixpkgs.nixlore.dev> <152113.patch.36e9995603c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bugdom: init at 1.3.1
+Date: Wed, 29 Dec 2021 21:03:45 +0000
+Message-ID: <152454.c1002775403@nixpkgs.nixlore.dev>
+In-Reply-To: <152454@nixpkgs.nixlore.dev>
+References: <152454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#discussion_r776484201
-X-GitHub-Login: PAI5REECHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152454#issuecomment-1002775403
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-> @@ -0,0 +1,179 @@
-> [...]
-> +          USERAGENT = builtins.concatStringsSep " " [
-> +            "User-Agent: Mozilla/5.0 (X11; Linux ${targetPlatform.linuxArch})"
-> +            "AppleWebKit/537.36 (KHTML, like Gecko)"
-> +            "Chrome/77.0.3865.75"
-> +            "Safari/537.36"
-> +          ];
-> +
-> +          REQJSON = ''
+Sorry, one of my suggestions had whitespace where there shouldn't be any. :sweat:
 
-This is a completely unnecessary suggestion, but maybe instead use:
-```nix
-REQJSON = builtins.toJSON {
-  "firstname" = "NixOS";
-  "lastname" = "Linux";
-  "email" = "someone@nixos.org";
-  "phone" = "202-555-0194";
-  "country" = "us";
-  "state" = "New York";
-  "city" = "AUR";
-  "product" = "DaVinci Resolve";
-};
-```
+Between `buildInputs` and `nativeBuildInputs`, the whitespace on the blank line needs to be removed:
+
+![Bildschirmfoto von 2021-12-29 22-02-05](https://user-images.githubusercontent.com/23431373/147703180-863b10bd-1fa2-4b91-8b1a-e2a99967c595.png)
