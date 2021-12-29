@@ -1,12 +1,12 @@
 From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goredo: init at 1.21.0
-Date: Wed, 29 Dec 2021 14:18:49 +0000
-Message-ID: <141769.rc776348239@nixpkgs.nixlore.dev>
-In-Reply-To: <141769.rc776254879@nixpkgs.nixlore.dev>
-References: <141769@nixpkgs.nixlore.dev> <141769.rc776254879@nixpkgs.nixlore.dev>
+Date: Wed, 29 Dec 2021 14:19:50 +0000
+Message-ID: <141769.rc776348721@nixpkgs.nixlore.dev>
+In-Reply-To: <141769.rc776254116@nixpkgs.nixlore.dev>
+References: <141769@nixpkgs.nixlore.dev> <141769.rc776254116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141769#discussion_r776348239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141769#discussion_r776348721
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/build-managers/goredo/default.nix b/pkgs/development/tools/build-managers/goredo/default.nix
 > @@ -0,0 +1,56 @@
 > [...]
-> +    cp goredo.info "$out/share/info"
-> +  '';
 > +
 > +  outputs = [ "out" "info" ];
 > +
 > +  meta = with lib; {
 > +    description = "djb's redo, a system for building files from source files. Written in Go";
 > +    homepage = "https://www.goredo.cypherpunks.ru";
+> +    license = licenses.gpl3;
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-Same problem.
+Never knew, these were the defaults. :)
