@@ -1,34 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hedgedoc can not open note
-Date: Wed, 29 Dec 2021 05:31:11 +0000
-Message-ID: <152558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] kturtle: update homepage
+Date: Wed, 29 Dec 2021 06:08:55 +0000
+Message-ID: <152559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152558
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152559
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+Bot-based backport to `release-21.11`, triggered by a label in #152490.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install a HedgeDoc instance from nixpkgs master
-2. Try to open a note
-
-### Expected behavior
-The editor window should appear
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/86169957/147630257-59320600-fb34-48b9-a0d6-de8685c9b5da.png)
-
-### Additional context
-Probably #151331
-
-### Notify maintainers
-@Ma27
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/152558
+GitHub: https://github.com/NixOS/nixpkgs/pull/152559
+base-commit: 2652561e3e7e8c27fe47cc25c1e1078025742443
