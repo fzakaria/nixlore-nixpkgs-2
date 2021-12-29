@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: 2.3.3op2 -> 2.4.0
-Date: Tue, 28 Dec 2021 22:43:08 +0000
-Message-ID: <148611.merged.1640731388@nixpkgs.nixlore.dev>
-In-Reply-To: <148611@nixpkgs.nixlore.dev>
-References: <148611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.croniter: 1.0.15 -> 1.1.0
+Date: Wed, 29 Dec 2021 13:56:40 +0000
+Message-ID: <148753.c1002606461@nixpkgs.nixlore.dev>
+In-Reply-To: <148753@nixpkgs.nixlore.dev>
+References: <148753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148611
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148753#issuecomment-1002606461
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7f431c8cc5c224ae0b704262c9241b1d342482cc.
+already in staging-next: 4940c5b17be8a278c2e20067184982aa23c7181e
