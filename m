@@ -1,31 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiohttp-socks: 0.6.0 -> 0.7.1
-Date: Wed, 29 Dec 2021 09:59:03 +0000
-Message-ID: <152512.c1002512664@nixpkgs.nixlore.dev>
-In-Reply-To: <152512@nixpkgs.nixlore.dev>
-References: <152512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-runner update to 2.286.0 with dotnet sdk 6.0
+Date: Wed, 29 Dec 2021 10:09:48 +0000
+Message-ID: <152387.rc776248626@nixpkgs.nixlore.dev>
+In-Reply-To: <152387.rc776169212@nixpkgs.nixlore.dev>
+References: <152387@nixpkgs.nixlore.dev> <152387.rc776169212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152512#issuecomment-1002512664
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152387#discussion_r776248626
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+> @@ -276,6 +273,34 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +      mkdir nuget_pkgs
+> +
+> +      printf "\n* Restore ${pname} dotnet project\n"
+> +      dotnet restore src/ActionsRunner.sln --packages nuget_pkgs --no-cache --force --runtime linux-x64
+> +
+> +      printf "\n* Make deps.nix file\n"
+> +      deps_file="/tmp/${pname}-deps.nix"
 
-  13 packages built:
-
-- electrum
-- electrum-ltc
-- maigret
-- matrix-commander
-- mirage-im
-- opsdroid
-- pantalaimon
-- pantalaimon-headless
-- python38Packages.aiohttp-socks
-- python38Packages.matrix-nio
-- python39Packages.aiohttp-socks
-- python39Packages.matrix-nio
-- weechatScripts.weechat-matrix
+Very good idea.
