@@ -1,27 +1,16 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] rewrite autoPatchelfHook in python
-Date: Wed, 29 Dec 2021 10:20:35 +0000
-Message-ID: <149731.rc776253146@nixpkgs.nixlore.dev>
-In-Reply-To: <149731.rc775227762@nixpkgs.nixlore.dev>
-References: <149731@nixpkgs.nixlore.dev> <149731.rc775227762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterbridge: 1.22.3 -> 1.23.2
+Date: Wed, 29 Dec 2021 19:40:24 +0000
+Message-ID: <149971.c1002749651@nixpkgs.nixlore.dev>
+In-Reply-To: <149971@nixpkgs.nixlore.dev>
+References: <149971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#discussion_r776253146
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149971#issuecomment-1002749651
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
-> @@ -0,0 +1,328 @@
-> [...]
-> +import pprint
-> +import subprocess
-> +import sys
-> +
-> +
-> +
-> +@contextmanager
-> +def open_elf(path):
-
-The `path` argument actually has type `Path`
+/marvin opt-in
+/status needs_reviewer
