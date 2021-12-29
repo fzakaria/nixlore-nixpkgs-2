@@ -1,17 +1,27 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] github-runner update to 2.286.0 with dotnet sdk 6.0
-Date: Wed, 29 Dec 2021 23:36:57 +0000
-Message-ID: <152387.c1002814010@nixpkgs.nixlore.dev>
-In-Reply-To: <152387@nixpkgs.nixlore.dev>
-References: <152387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmymoney: 5.1.1 -> 5.1.2
+Date: Wed, 29 Dec 2021 23:43:24 +0000
+Message-ID: <152521.rc776526336@nixpkgs.nixlore.dev>
+In-Reply-To: <152521.patch.f78a223b27dc@nixpkgs.nixlore.dev>
+References: <152521@nixpkgs.nixlore.dev> <152521.patch.f78a223b27dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152387#issuecomment-1002814010
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152521#discussion_r776526336
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I updated the script to fetch the dependencies of all supported systems: [veehaitch@8ccf49f](https://github.com/veehaitch/nixpkgs/commit/8ccf49fb2705c2f03e7f43a45ccf370b8ace8e9a)
+> diff --git a/pkgs/applications/office/kmymoney/pythonpath.patch b/pkgs/applications/office/kmymoney/pythonpath.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/kmymoney/plugins/weboob/interface/weboobinterface.cpp
+> ++++ b/kmymoney/plugins/weboob/interface/weboobinterface.cpp
+> +@@ -65,6 +65,8 @@ WeboobInterface::WeboobInterface() :
+> + 
+> +         PyObject *sys = PyImport_ImportModule("sys");
+> +         PyObject *path = PyObject_GetAttrString(sys, "path");
+> ++        PyObject *pythonpath = PyUnicode_FromString("@pythonpath@");
+> ++        PyList_Append(path, pythonpath);
 
-Very nice, I cherry picked it into to this PR. Ok? Or do you want it in a separate PR.
+I really wonder why this doesn't work either.
