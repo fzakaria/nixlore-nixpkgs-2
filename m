@@ -1,41 +1,67 @@
-From: "max-niederman" <max-niederman@users.noreply.github.com>
+From: "Max Niederman" <max@maxniederman.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perseus-cli: init at 0.3.0
-Date: Wed, 29 Dec 2021 15:35:46 +0000
-Message-ID: <152595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perseus-cli: init at 0.3.0
+Date: Wed, 29 Dec 2021 15:35:47 +0000
+Message-ID: <152595.patch.29cf34c45567@nixpkgs.nixlore.dev>
+In-Reply-To: <152595@nixpkgs.nixlore.dev>
+References: <152595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152595/commits/29cf34c45567e1090d68b80d76000b28fc1d2018
 X-GitHub-Login: max-niederman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Perseus](https://github.com/arctic-hen7/perseus)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152595
-base-commit: 12f1b91685be3f259051bcc9bf7f5480e6007621
+ .../development/tools/perseus-cli/default.nix | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/perseus-cli/default.nix
+
+diff --git a/pkgs/development/tools/perseus-cli/default.nix b/pkgs/development/tools/perseus-cli/default.nix
+new file mode 100644
+index 000000000000..9ec8aa21e2d3
+--- /dev/null
++++ b/pkgs/development/tools/perseus-cli/default.nix
+@@ -0,0 +1,28 @@
++{ lib, rustPlatform, fetchCrate, makeWrapper, wasm-pack }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "perseus-cli";
++  version = "0.3.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-YyQQjuxNUxuo2PFluGyT/CpG22tgjRCfmFKA5MFRgHo=";
++  };
++
++  cargoSha256 = "sha256-SKxPsltXFH+ENexn/KDD43hGLSTgvtU9hv9Vdi2oeFA=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/perseus \
++      --prefix PATH : "${lib.makeBinPath [ wasm-pack ]}"
++  '';
++
++  meta = with lib; {
++    homepage = "https://arctic-hen7.github.io/perseus";
++    description = "A high-level web development framework for Rust with full support for server-side rendering and static generation";
++    maintainers = with maintainers; [ max-niederman ];
++    license = with licenses; [ mit ];
++    mainProgram = "perseus";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 15186d004ddf..e536b0c6cce0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -519,6 +519,8 @@ with pkgs;
+ 
+   packr = callPackage ../development/libraries/packr { };
+ 
++  perseus-cli = callPackage ../development/tools/perseus-cli { };
++
+   pet = callPackage ../development/tools/pet { };
+ 
+   pkger = callPackage ../development/libraries/pkger { };
