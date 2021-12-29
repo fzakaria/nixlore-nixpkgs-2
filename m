@@ -1,19 +1,48 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/logrotate: enable multiple paths per entry
-Date: Wed, 29 Dec 2021 00:08:01 +0000
-Message-ID: <152223.c1002330271@nixpkgs.nixlore.dev>
-In-Reply-To: <152223@nixpkgs.nixlore.dev>
-References: <152223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keeweb: fix open & save crashing the application
+Date: Wed, 29 Dec 2021 00:14:01 +0000
+Message-ID: <152527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152223#issuecomment-1002330271
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152527
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even erasing everything on boot doesn't get you close enough when some systems have years of uptime... which is bad in itself because no kernel update yes I agree but they still happen quite a bit of everywhere; I think it's orthogonal really. And if you didn't care that it wasn't here, you likely won't care either that it is here.
+###### Motivation for this change
 
-(I'm the one who brought up wtmp/btmp growing to @ju1m in the first place, thanks for this PR!)
+In KeeWeb, each time the user would try to _Open a file from disk_ or _Save a file to disk,_ the application would crash with the following log:
+```
+No GSettings schemas are installed on the system
+```
+###### Technical details
 
-To add a second point in favor of on-by-default, if `services.logrotate.enable` gets enabled by default I'll also add the few other paths I've noticed to the appropriate services (e.g. in services.nginx I'd add /var/log/nginx/*.log), but if it doesn't make it default I don't really see the point as people would likely not benefit from it: either they're enabling it themselves in which case they'll probably have the paths they need added or they don't and nothing happens.
+* Tried to use `wrapGAppsHook` as per #108216, but did not know how to fit it in the context of `appimageTools.wrapType2` instead of `stdenv.mkDerivation`.
+* Found in #91454 a solution to this which is applicable for KeeWeb as well.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152527
+base-commit: a0bf6b28dff054b4d95f28ff7e2d7b99b60aa027
