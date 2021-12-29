@@ -1,17 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: Fix apparmor syntax error
-Date: Wed, 29 Dec 2021 14:35:21 +0000
-Message-ID: <146937.r841444377@nixpkgs.nixlore.dev>
-In-Reply-To: <146937@nixpkgs.nixlore.dev>
-References: <146937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tetrd: init at 1.0.4
+Date: Wed, 29 Dec 2021 20:16:20 +0000
+Message-ID: <146795.c1002761196@nixpkgs.nixlore.dev>
+In-Reply-To: <146795@nixpkgs.nixlore.dev>
+References: <146795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146937#pullrequestreview-841444377
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146795#issuecomment-1002761196
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+If there's no further issues, can we get this merged?
