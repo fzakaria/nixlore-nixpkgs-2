@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nixos-generate-config: add networkmanager to template
-Date: Mon, 27 Dec 2021 02:15:46 +0000
-Message-ID: <146642.c1001293496@nixpkgs.nixlore.dev>
-In-Reply-To: <146642@nixpkgs.nixlore.dev>
-References: <146642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Fix apparmor syntax error
+Date: Wed, 29 Dec 2021 14:35:21 +0000
+Message-ID: <146937.r841444377@nixpkgs.nixlore.dev>
+In-Reply-To: <146937@nixpkgs.nixlore.dev>
+References: <146937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146642#issuecomment-1001293496
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146937#pullrequestreview-841444377
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dropped the user generation from this pr, the code for it can still be found at https://github.com/Artturin/nixpkgs/tree/nixosgenerateconfig2-orig
+Approved.
+
+Reviewed-by: ju1m <ju1m@users.noreply.github.com>
