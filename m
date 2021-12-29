@@ -1,32 +1,25 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kafka: update homepage
-Date: Wed, 29 Dec 2021 01:23:33 +0000
-Message-ID: <152542.patch.57f4493c9938@nixpkgs.nixlore.dev>
-In-Reply-To: <152542@nixpkgs.nixlore.dev>
-References: <152542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphene: fix homepage
+Date: Wed, 29 Dec 2021 01:23:34 +0000
+Message-ID: <152479.rc776119510@nixpkgs.nixlore.dev>
+In-Reply-To: <152479.patch.4892198bc873@nixpkgs.nixlore.dev>
+References: <152479@nixpkgs.nixlore.dev> <152479.patch.4892198bc873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152542/commits/57f4493c9938cab684c35d8b0dc8360f66d95606
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152479#discussion_r776119510
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a37bebd666041783f5d9d08cb043fc49f1fc2547)
----
- pkgs/servers/apache-kafka/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/graphene/default.nix b/pkgs/development/libraries/graphene/default.nix
+> @@ -94,7 +94,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with lib; {
+>      description = "A thin layer of graphic data types";
+> -    homepage = "https://ebassi.github.com/graphene";
+> +    homepage = "https://github.com/ebassi/graphene";
 
-diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-index e2db02f0def2..d086c2b922c3 100644
---- a/pkgs/servers/apache-kafka/default.nix
-+++ b/pkgs/servers/apache-kafka/default.nix
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    homepage = "http://kafka.apache.org";
-+    homepage = "https://kafka.apache.org";
-     description = "A high-throughput distributed messaging system";
-     license = licenses.asl20;
-     maintainers = [ maintainers.ragge ];
+```suggestion
+    homepage = "https://ebassi.github.io/graphene/";
+```
