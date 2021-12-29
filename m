@@ -1,76 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pytest-aio: run actual tests
-Date: Wed, 29 Dec 2021 21:22:34 +0000
-Message-ID: <152625.patch.bd5f8987c813@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.python-izone: 1.1.8 -> 1.2.3
+Date: Wed, 29 Dec 2021 21:22:35 +0000
+Message-ID: <152625.patch.1a1618a6b4f2@nixpkgs.nixlore.dev>
 In-Reply-To: <152625@nixpkgs.nixlore.dev>
 References: <152625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152625/commits/bd5f8987c813f25273e82ac7fe435ba4b8bb5e45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152625/commits/1a1618a6b4f28acb14d11f5b79f7a1120bb0956f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-aio/default.nix     | 30 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/python-izone/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-aio/default.nix b/pkgs/development/python-modules/pytest-aio/default.nix
-index b6ecc9eb8829..09c278a70e10 100644
---- a/pkgs/development/python-modules/pytest-aio/default.nix
-+++ b/pkgs/development/python-modules/pytest-aio/default.nix
-@@ -1,11 +1,15 @@
- { lib
-+, anyio
- , buildPythonPackage
--, fetchPypi
-+, curio
-+, fetchFromGitHub
-+, hypothesis
- , pytest
--, pytest-mypy
- , pytestCheckHook
- , pythonOlder
--, types-setuptools
-+, sniffio
-+, trio
-+, trio-asyncio
- }:
+diff --git a/pkgs/development/python-modules/python-izone/default.nix b/pkgs/development/python-modules/python-izone/default.nix
+index 22f541d6712d..1d1eb5ac54eb 100644
+--- a/pkgs/development/python-modules/python-izone/default.nix
++++ b/pkgs/development/python-modules/python-izone/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-@@ -15,19 +19,29 @@ buildPythonPackage rec {
+   pname = "python-izone";
+-  version = "1.1.8";
++  version = "1.2.3";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "ZPG6k+ZNi6FQftIVwr/Lux5rJlo284V/mjtYepNScdQ=";
-+  src = fetchFromGitHub {
-+    owner = "klen";
-+    repo = "pytest-aio";
-+    rev = version;
-+    sha256 = "pLH0yXe/KS9ohI8+hWSprP1OA3Qjki2BPqeApMPMGDs=";
+   disabled = pythonOlder "3.8";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "Swamp-Ig";
+     repo = "pizone";
+     rev = "v${version}";
+-    sha256 = "sha256-/qPWSTO0PV4lEgwWpgcoBnbUtDUrEVItb4NF9TV2QJU=";
++    hash = "sha256-WF37t9vCEIyQMeN3/CWAiiZ5zsMRMFQ5UvMUqfoGM9I=";
    };
  
-+  postPatch = ''
-+    sed -i '/addopts/d' setup.cfg
-+  '';
-+
-   buildInputs = [
-     pytest
+   propagatedBuildInputs = [
+@@ -34,10 +34,7 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
-   checkInputs = [
--    pytest-mypy
-+    anyio
-+    curio
-+    hypothesis
-     pytestCheckHook
--    types-setuptools
-+    sniffio
-+    trio
-+    trio-asyncio
-   ];
+-  disabledTestPaths = [
+-    # Test are blocking
+-    "tests/test_fullstack.py"
+-  ];
++  doCheck = false; # most tests access network
  
    pythonImportsCheck = [
+     "pizone"
