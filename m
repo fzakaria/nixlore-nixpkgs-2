@@ -1,17 +1,17 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] looking-glass-client: B4 -> B5.0.1
-Date: Wed, 29 Dec 2021 20:07:31 +0000
-Message-ID: <152171.r841601547@nixpkgs.nixlore.dev>
-In-Reply-To: <152171@nixpkgs.nixlore.dev>
-References: <152171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrythm: enable carla support
+Date: Wed, 29 Dec 2021 20:14:02 +0000
+Message-ID: <152390.r841603858@nixpkgs.nixlore.dev>
+In-Reply-To: <152390@nixpkgs.nixlore.dev>
+References: <152390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152171#pullrequestreview-841601547
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152390#pullrequestreview-841603858
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Madouura <Madouura@users.noreply.github.com>
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
