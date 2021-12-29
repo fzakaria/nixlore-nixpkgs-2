@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/duplicati: Add dataDir to service
-Date: Wed, 29 Dec 2021 20:05:01 +0000
-Message-ID: <152043.merged.1640808301@nixpkgs.nixlore.dev>
-In-Reply-To: <152043@nixpkgs.nixlore.dev>
-References: <152043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] frr: init at 8.1; libyang: init at 2.0.112
+Date: Wed, 29 Dec 2021 20:59:13 +0000
+Message-ID: <151946.r841619319@nixpkgs.nixlore.dev>
+In-Reply-To: <151946@nixpkgs.nixlore.dev>
+References: <151946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152043
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151946#pullrequestreview-841619319
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ceea6850a28fa3ad4d922f8676ba87c383f3d25.
+Approved.
+
+I didn't run yet, but it looks good to me and very well written, high quality modules <3 !
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
