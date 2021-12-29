@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] kafka: update homepage
-Date: Wed, 29 Dec 2021 01:23:32 +0000
-Message-ID: <152542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafka: update homepage
+Date: Wed, 29 Dec 2021 01:23:33 +0000
+Message-ID: <152484.c1002351753@nixpkgs.nixlore.dev>
+In-Reply-To: <152484@nixpkgs.nixlore.dev>
+References: <152484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152484#issuecomment-1002351753
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #152484.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/152542
-base-commit: c6b57e0cdc4691d860ac1659cc4bb711a3cd328e
+Successfully created backport PR #152542 for `release-21.11`.
