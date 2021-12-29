@@ -1,22 +1,19 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `security.wrappers` pull in c compiler even if it's not needed
-Date: Wed, 29 Dec 2021 09:06:35 +0000
-Message-ID: <152570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddosify: 0.6.0 -> 0.7.1
+Date: Wed, 29 Dec 2021 09:49:06 +0000
+Message-ID: <152568.c1002508543@nixpkgs.nixlore.dev>
+In-Reply-To: <152568@nixpkgs.nixlore.dev>
+References: <152568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152570
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152568#issuecomment-1002508543
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 152568` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-When enabling apparmor on a nixos system, eg. via the `hardened` profile, the `security.wrappers` pull in the `stdenv`s [c compiler](https://github.com/NixOS/nixpkgs/blob/0699530f08290f34c532beedd66046825d9756fa/nixos/modules/security/wrappers/default.nix#L247) by default.
-When deploying to a server via eg. `nixops` where the build machine is not the equivalent to the runtime machine, this is most certainly undesirable as a functionioning C compiler is probably the last thing you'd expect to be installed on a hardened server.
+  1 package built:
 
-### Notify maintainers
-@ju1m
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/152570
+- ddosify
