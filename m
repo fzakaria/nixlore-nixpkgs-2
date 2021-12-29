@@ -1,42 +1,22 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bcachefs multi-device stage-1 waiting
-Date: Wed, 29 Dec 2021 08:20:52 +0000
-Message-ID: <152569@nixpkgs.nixlore.dev>
+Subject: `security.wrappers` pull in c compiler even if it's not needed
+Date: Wed, 29 Dec 2021 09:06:35 +0000
+Message-ID: <152570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152569
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152570
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-``/dev/sdXX:/dev/sdXX:/dev/sdXX`` is obviously not a valid device in most cases, so it times out and then mounts anyway.
-Ideally, we would skip the timer for bcachefs and just mount anyway.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use a multi-device bcachefs root
+When enabling apparmor on a nixos system, eg. via the `hardened` profile, the `security.wrappers` pull in the `stdenv`s [c compiler](https://github.com/NixOS/nixpkgs/blob/0699530f08290f34c532beedd66046825d9756fa/nixos/modules/security/wrappers/default.nix#L247) by default.
+When deploying to a server via eg. `nixops` where the build machine is not the equivalent to the runtime machine, this is most certainly undesirable as a functionioning C compiler is probably the last thing you'd expect to be installed on a hardened server.
 
-### Expected behavior
-Not having to wait for timeout to mount.
-
-### Additional context
-Likely need to add a condition check if the mount/unlock we're waiting on is a colon-seperated line and/or bcachefs, and just skip waiting. (eg: ``/dev/sda1:/dev/sda2:/dev/sda3``)
-https://github.com/NixOS/nixpkgs/blob/3239e947d1bfb7cfef6fdc1a88753059d4847aaa/nixos/modules/system/boot/stage-1-init.sh#L85
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.11, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(mado): `"home-manager-21.11, nixos-21.11.334821.d887ac7aee9, nixos-small-21.11.334860.4fe043fcc2e"`
- - channels(root): `"nixos-21.11.334821.d887ac7aee9, home-manager-21.11, nixos-small-21.11.334860.4fe043fcc2e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+### Notify maintainers
+@ju1m
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/152569
+GitHub: https://github.com/NixOS/nixpkgs/issues/152570
