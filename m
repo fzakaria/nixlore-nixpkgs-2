@@ -1,25 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] stdenv: enable failglob
-Date: Tue, 28 Dec 2021 15:29:05 +0000
-Message-ID: <142860.c1002159153@nixpkgs.nixlore.dev>
+Date: Wed, 29 Dec 2021 06:14:32 +0000
+Message-ID: <142860.c1002414073@nixpkgs.nixlore.dev>
 In-Reply-To: <142860@nixpkgs.nixlore.dev>
 References: <142860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#issuecomment-1002159153
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#issuecomment-1002414073
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I feel like `nullglob` is the correct one, and what bash is missing is a distinction like `*` vs `+` in (extended posix) regexes.
-> 
-> I wonder if we could upstream such a thing in to bash?
-> 
+@xaverdh that is why `+` would b used, more often then one likes. For other things like for loops, `*` really would work I think this is nicer than toggling the settings, especially if functions are called in the for loop in which case we run into "dynamic scope" type problems.
 
-While I completely agree that this is the only natural (even in formal sense of the word) choice, the bash "ecosystem" is not very friendly to the category theory point of view. For example
-```sh
-cp -t directory/
-```
-will error instead of just not copying anything.
-So a glob as in `cp -t directory/ foo*` that doesn't match anything will still cause the whole command to fail unfortunately.
+Also it occurred to me this is *not* like `+` vs `*`, because it is indeed as @ncfavier said about how many different matches there are, and not how long the each match is. Guess I better pick a different token!
