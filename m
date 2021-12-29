@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-airflow: avoid https redirect
-Date: Wed, 29 Dec 2021 01:15:00 +0000
-Message-ID: <152467.c1002349870@nixpkgs.nixlore.dev>
-In-Reply-To: <152467@nixpkgs.nixlore.dev>
-References: <152467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] ant: fix redirect
+Date: Wed, 29 Dec 2021 01:15:25 +0000
+Message-ID: <152541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152467#issuecomment-1002349870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152541
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #152540 for `release-21.11`.
+Bot-based backport to `release-21.11`, triggered by a label in #152466.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152541
+base-commit: 796c321709a895353e4174e92af38b6ce84d72ab
