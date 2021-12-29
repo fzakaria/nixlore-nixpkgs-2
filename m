@@ -1,20 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audacity: 3.0.2 -> 3.1.3
-Date: Wed, 29 Dec 2021 01:33:10 +0000
-Message-ID: <152273.c1002353853@nixpkgs.nixlore.dev>
-In-Reply-To: <152273@nixpkgs.nixlore.dev>
-References: <152273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot_fts_xapian: mark as broken on darwin
+Date: Wed, 29 Dec 2021 01:34:26 +0000
+Message-ID: <152523.merged.1640741666@nixpkgs.nixlore.dev>
+In-Reply-To: <152523@nixpkgs.nixlore.dev>
+References: <152523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152273#issuecomment-1002353853
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152523
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> $ ./result/bin/audacity
-> ./result/bin/audacity: error while loading shared libraries: lib-uuid.so: cannot open shared object file: No such file or directory
-> ```
-
-For that I'd look at the output of `ldd ./result/bin/audacity`
+Merged into master as d855f0b5c3c678b25470ba57ac40029ed751cb65.
