@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ant: fix redirect
-Date: Wed, 29 Dec 2021 01:15:27 +0000
-Message-ID: <152466.c1002349955@nixpkgs.nixlore.dev>
-In-Reply-To: <152466@nixpkgs.nixlore.dev>
-References: <152466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] ant: fix redirect
+Date: Wed, 29 Dec 2021 01:17:36 +0000
+Message-ID: <152541.merged.1640740656@nixpkgs.nixlore.dev>
+In-Reply-To: <152541@nixpkgs.nixlore.dev>
+References: <152541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152466#issuecomment-1002349955
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152541
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #152541 for `release-21.11`.
+Merged into release-21.11 as b02af431a8f9ec00de7ab0578b0f85426c27ef29.
