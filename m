@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.2.27 -> 0.2.28
-Date: Wed, 29 Dec 2021 22:01:41 +0000
-Message-ID: <151869.merged.1640815301@nixpkgs.nixlore.dev>
-In-Reply-To: <151869@nixpkgs.nixlore.dev>
-References: <151869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.frozendict: fix build on non-x86_64 systems
+Date: Wed, 29 Dec 2021 22:02:09 +0000
+Message-ID: <151753.r841638048@nixpkgs.nixlore.dev>
+In-Reply-To: <151753@nixpkgs.nixlore.dev>
+References: <151753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151869
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151753#pullrequestreview-841638048
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51243e9d8c32e2a34e44031d52758c9e8e1e7728.
+Approved.
+
+`nixpkgs-review` reveals no new failures, nixos x86_64 & aarch64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
