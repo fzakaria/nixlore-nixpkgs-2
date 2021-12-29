@@ -1,32 +1,15 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghidra: update homepage
-Date: Wed, 29 Dec 2021 06:13:00 +0000
-Message-ID: <152564.patch.ece61aa2f49e@nixpkgs.nixlore.dev>
-In-Reply-To: <152564@nixpkgs.nixlore.dev>
-References: <152564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] ammonite: fix homepage
+Date: Wed, 29 Dec 2021 06:13:16 +0000
+Message-ID: <152563.merged.1640758396@nixpkgs.nixlore.dev>
+In-Reply-To: <152563@nixpkgs.nixlore.dev>
+References: <152563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152564/commits/ece61aa2f49e3539c8365d924fcb058cf28b8268
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152563
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df1c411c2a5e91830c8b0f6317b5b705f52373da)
----
- pkgs/tools/security/ghidra/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
-index 3aaa3ca44c5d..e57f60637e25 100644
---- a/pkgs/tools/security/ghidra/default.nix
-+++ b/pkgs/tools/security/ghidra/default.nix
-@@ -70,7 +70,7 @@ in stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A software reverse engineering (SRE) suite of tools developed by NSA's Research Directorate in support of the Cybersecurity mission";
--    homepage = "https://ghidra-sre.org/";
-+    homepage = "https://github.com/NationalSecurityAgency/ghidra";
-     platforms = [ "x86_64-linux" "x86_64-darwin" ];
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ck3d govanify mic92 ];
+Merged into release-21.11 as 751ed1f569650c2a08a646c3979f4e137efa4e79.
