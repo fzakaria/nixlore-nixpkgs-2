@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.matklad.rust-analyzer: fix on Darwin
-Date: Wed, 29 Dec 2021 10:22:08 +0000
-Message-ID: <151608.c1002522119@nixpkgs.nixlore.dev>
-In-Reply-To: <151608@nixpkgs.nixlore.dev>
-References: <151608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: Add settings option
+Date: Wed, 29 Dec 2021 11:10:51 +0000
+Message-ID: <152029.r841337076@nixpkgs.nixlore.dev>
+In-Reply-To: <152029@nixpkgs.nixlore.dev>
+References: <152029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151608#issuecomment-1002522119
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152029#pullrequestreview-841337076
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> huh, checked again and indeed, it's failing in sandbox :(
+Approved.
 
-Darwin sandbox is always a bit tricky and sometimes half broken. The frameworks are missing anyway and this can be merged without it working in sandbox.
+Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
