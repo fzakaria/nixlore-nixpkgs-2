@@ -1,40 +1,50 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Speedcrunch fixups
-Date: Wed, 29 Dec 2021 17:06:55 +0000
-Message-ID: <152605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] speedcrunch: use proper fetcher
+Date: Wed, 29 Dec 2021 17:06:56 +0000
+Message-ID: <152605.patch.5ca1d45da35a@nixpkgs.nixlore.dev>
+In-Reply-To: <152605@nixpkgs.nixlore.dev>
+References: <152605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152605/commits/5ca1d45da35a6c564fb69e29ba584fe9d8681530
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Small improvements to SpeedCrunch
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152605
-base-commit: 0d9c34ee3f34820623afe41b995565c495933294
+ .../science/math/speedcrunch/default.nix             | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/science/math/speedcrunch/default.nix b/pkgs/applications/science/math/speedcrunch/default.nix
+index 4bb39ab73f5f..a4745c9ab922 100644
+--- a/pkgs/applications/science/math/speedcrunch/default.nix
++++ b/pkgs/applications/science/math/speedcrunch/default.nix
+@@ -1,13 +1,13 @@
+-{ mkDerivation, lib, fetchgit, cmake, qtbase, qttools }:
++{ mkDerivation, lib, fetchFromBitbucket, cmake, qtbase, qttools }:
+ 
+ mkDerivation rec {
+   pname = "speedcrunch";
+   version = "0.12.0";
+ 
+-  src = fetchgit {
+-    # the tagging is not standard, so you probably need to check this when updating
+-    rev = "refs/tags/release-${version}";
+-    url = "https://bitbucket.org/heldercorreia/speedcrunch";
++  src = fetchFromBitbucket {
++    owner = "heldercorreia";
++    repo = pname;
++    rev = "release-${version}";
+     sha256 = "0vh7cd1915bjqzkdp3sk25ngy8cq624mkh8c53c5bnzk357kb0fk";
+   };
+ 
+@@ -29,7 +29,7 @@ mkDerivation rec {
+       precisions, unlimited variable storage, intelligent automatic completion
+       full keyboard-friendly and more than 15 built-in math function.
+     '';
+-    maintainers = with maintainers; [ gebner ];
++    maintainers = with maintainers; [ gebner j0hax ];
+     inherit (qtbase.meta) platforms;
+     # works with qt 5.6 and qt 5.8
+     broken = builtins.compareVersions qtbase.version "5.7.0" == 0;
