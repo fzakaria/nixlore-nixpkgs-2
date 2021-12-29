@@ -1,21 +1,26 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 3.4.10 -> 3.6.1
-Date: Wed, 29 Dec 2021 13:26:28 +0000
-Message-ID: <152520.r841404323@nixpkgs.nixlore.dev>
-In-Reply-To: <152520@nixpkgs.nixlore.dev>
-References: <152520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkgmap: 4835 -> 4837 (fix build)
+Date: Wed, 29 Dec 2021 13:27:53 +0000
+Message-ID: <152446.rc776325791@nixpkgs.nixlore.dev>
+In-Reply-To: <152446.patch.104d418b2da8@nixpkgs.nixlore.dev>
+References: <152446@nixpkgs.nixlore.dev> <152446.patch.104d418b2da8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152520#pullrequestreview-841404323
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152446#discussion_r776325791
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error you get when building comes from this line
-`cp ../epan/wmem/*.h $dev/include/epan/wmem/`
+> diff --git a/pkgs/applications/misc/mkgmap/default.nix b/pkgs/applications/misc/mkgmap/default.nix
+> @@ -14,11 +14,11 @@ let
+>  in
+>  stdenv.mkDerivation rec {
+>    pname = "mkgmap";
+> -  version = "4835";
+> +  version = "4837";
+>  
+>    src = fetchurl {
+>      url = "https://www.mkgmap.org.uk/download/mkgmap-r${version}-src.tar.gz";
 
-I think the `*.h` matches a directory and therefore does not proceed copying. You can fix it with:
-`cp -r ../epan/wmem/*.h $dev/include/epan/wmem/`
-
-Edit: At a closer look there is no ``epan/wmem/`` in the source for version `3.6.0` so every reference to the `wmem` folder must be removed
+It looks like we should switch to `fetchsvn`, since upstream provides tarball only for latest version, e.g. https://www.mkgmap.org.uk/download/mkgmap-r4835-src.tar.gz is no longer available.
