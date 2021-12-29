@@ -1,67 +1,41 @@
-From: "niknetniko" <niknetniko@users.noreply.github.com>
+From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot enable bluetooth from KDE settings
-Date: Wed, 29 Dec 2021 20:59:47 +0000
-Message-ID: <152622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] otto-matic: init at 4.0.0
+Date: Wed, 29 Dec 2021 21:09:27 +0000
+Message-ID: <152623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152622
-X-GitHub-Login: niknetniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152623
+X-GitHub-Login: luxzeitlos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When bluetooth is disabled, I cannot enable it from the KDE settings.
-I can, however, enable it using blueman. Afterwards, I can manage using KDE settings fine, but I have to enable using blueman first.
+###### Motivation for this change
 
-(I'm pretty new to linux/nixos, so excuse me if the wrong terms are used here)
+Add [Otto Matic](https://github.com/jorio/OttoMatic) package.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have bluetooth disabled.
-2. Go to KDE system settings (or launch `kcmshell5 bluetooth`)
-3. Press the button to enable bluetooth
+###### Things done
 
-### Expected behavior
-Bluetooth should be enabled, just like with blueman.
-
-### Additional context
-When running from the console, this error is printed:
-```console
-$ kcmshell5 bluetooth
-kf.kirigami: Units.devicePixelRatio is deprecated (since 5.86 ): This returns 1 when using Qt HiDPI scaling.
-file:///nix/store/sknfvzd3wd7kqwxkcy55ijq8l0waqsb3-bluedevil-5.23.4/share/kpackage/kcms/kcm_bluetooth/contents/ui/Bluetooth.qml:83:13: QML InlineMessage: Cannot anchor to an item that isn't a parent or sibling.
-kf.bluezqt: Cannot open /dev/rfkill for writing!
-```
-When in this state, `rfkill` lists:
-```console
-$ rfkill
-ID TYPE      DEVICE              SOFT      HARD
- 0 wlan      dell-wifi      unblocked unblocked
- 1 bluetooth dell-bluetooth   blocked unblocked
- 2 wlan      phy0           unblocked unblocked
-```
-However, once I turned on bluetooth using blueman, I can manage it from the KDE settings just fine.
-The same error is printed though, so I'm not sure what's happening.
-
-### Notify maintainers
-
-@ttuegel @nyanloutre  (sorry if not the correct maintainers, unsure where the issue is exactly)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.11, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.1`
- - channels(niko): `""`
- - channels(root): `"nixos-22.05pre341453.ac169ec6371, android, nix-ld"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-I'm on nixos-unstable, Plasma 5.23.4, KDE Frameworks 5.87.0, QT 5.13.3
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/152622
+GitHub: https://github.com/NixOS/nixpkgs/pull/152623
+base-commit: 4ceea6850a28fa3ad4d922f8676ba87c383f3d25
