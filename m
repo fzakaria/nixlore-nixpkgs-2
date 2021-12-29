@@ -1,40 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.xarray: 0.20.1 -> 0.20.2
-Date: Wed, 29 Dec 2021 17:18:22 +0000
-Message-ID: <152606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.xarray: 0.20.1 -> 0.20.2
+Date: Wed, 29 Dec 2021 17:18:23 +0000
+Message-ID: <152606.patch.fe2dbc4647f5@nixpkgs.nixlore.dev>
+In-Reply-To: <152606@nixpkgs.nixlore.dev>
+References: <152606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152606/commits/fe2dbc4647f5f841a4e5da49a002024bb3de8e4c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/pydata/xarray/releases/tag/v0.20.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152606
-base-commit: 7895497b11cba5d83817e0413b5c6aec9602cbe3
+ .../python-modules/xarray/default.nix         | 40 +++++++++++++------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
+index 602bbac89aec..37fb5edf7011 100644
+--- a/pkgs/development/python-modules/xarray/default.nix
++++ b/pkgs/development/python-modules/xarray/default.nix
+@@ -1,34 +1,48 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytestCheckHook
+ , numpy
+ , pandas
++, pytestCheckHook
++, pythonOlder
+ , setuptools
+-, isPy3k
+-, setuptools-scm
++, setuptoolsBuildHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "xarray";
+-  version = "0.20.1";
+-  disabled = !isPy3k;
++  version = "0.20.2";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9c0bffd8b55fdef277f8f6c817153eb51fa4e58653a7ad92eaed9984164b7bdb";
++    sha256 = "sha256-wuvoDKgbEKAkH2h23MNKyWluXFzc30dY2nz0vXMsQfc=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
+-  propagatedBuildInputs = [ numpy pandas setuptools ];
+-  checkInputs = [ pytestCheckHook ];
++  nativeBuildInputs = [
++    setuptoolsBuildHook
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++    pandas
++    setuptools
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  pythonImportsCheck = [ "xarray" ];
++  pythonImportsCheck = [
++    "xarray"
++  ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "N-D labeled arrays and datasets in Python";
+     homepage = "https://github.com/pydata/xarray";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ fridh ];
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fridh ];
+   };
+ }
