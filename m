@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lfe: update homepage
-Date: Wed, 29 Dec 2021 00:49:28 +0000
-Message-ID: <152491.merged.1640738968@nixpkgs.nixlore.dev>
-In-Reply-To: <152491@nixpkgs.nixlore.dev>
-References: <152491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] luaPackages.lgi: update homepage
+Date: Wed, 29 Dec 2021 00:49:48 +0000
+Message-ID: <152531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152491
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152531
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e58cc58867af0ec1bece9762ee3472ee86ebbcc6.
+Bot-based backport to `release-21.11`, triggered by a label in #152497.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152531
+base-commit: 35f6f91a2e03e3a218300326bcd5a831336fbbcc
