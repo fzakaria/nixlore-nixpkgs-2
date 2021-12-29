@@ -1,15 +1,26 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codec2: 1.0.1 -> 1.0.3
-Date: Wed, 29 Dec 2021 14:37:34 +0000
-Message-ID: <152516.merged.1640788654@nixpkgs.nixlore.dev>
-In-Reply-To: <152516@nixpkgs.nixlore.dev>
-References: <152516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtstyleplugin-kvantum: 0.20.2 -> 1.0.0
+Date: Wed, 29 Dec 2021 14:43:43 +0000
+Message-ID: <152341.c1002628319@nixpkgs.nixlore.dev>
+In-Reply-To: <152341@nixpkgs.nixlore.dev>
+References: <152341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152516
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152341#issuecomment-1002628319
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 271721504c3cf54365452716ebc438a30095b2f9.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 152341` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- libsForQt512.qtstyleplugin-kvantum
+- libsForQt514.qtstyleplugin-kvantum
+
+1 package built:
+
+- libsForQt5.qtstyleplugin-kvantum
