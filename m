@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] luaPackages.lgi: update homepage
-Date: Wed, 29 Dec 2021 00:49:48 +0000
-Message-ID: <152531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lgi: update homepage
+Date: Wed, 29 Dec 2021 00:49:49 +0000
+Message-ID: <152497.c1002342943@nixpkgs.nixlore.dev>
+In-Reply-To: <152497@nixpkgs.nixlore.dev>
+References: <152497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152497#issuecomment-1002342943
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #152497.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/152531
-base-commit: 35f6f91a2e03e3a218300326bcd5a831336fbbcc
+Successfully created backport PR #152531 for `release-21.11`.
