@@ -1,12 +1,12 @@
 From: "steamwalker" <steamwalker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] krill: init at 0.9.4
-Date: Wed, 29 Dec 2021 15:50:58 +0000
-Message-ID: <152487.rc776389488@nixpkgs.nixlore.dev>
+Date: Wed, 29 Dec 2021 15:51:36 +0000
+Message-ID: <152487.rc776389735@nixpkgs.nixlore.dev>
 In-Reply-To: <152487.rc776386730@nixpkgs.nixlore.dev>
 References: <152487@nixpkgs.nixlore.dev> <152487.rc776386730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152487#discussion_r776389488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152487#discussion_r776389735
 X-GitHub-Login: steamwalker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildNoDefaultFeatures = true;
 
-I took this from routinator, another package (maintained by someone else) from the same developers.
+pkgs/servers/routinator/default.nix
