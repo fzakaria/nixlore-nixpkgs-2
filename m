@@ -1,40 +1,44 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginxQuic: 0ee56d2eac44 -> 10522e8dea41
-Date: Wed, 29 Dec 2021 06:30:14 +0000
-Message-ID: <152566.patch.77549658a64e@nixpkgs.nixlore.dev>
-In-Reply-To: <152566@nixpkgs.nixlore.dev>
-References: <152566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rekor-cli, rekor-server: install shell completions
+Date: Wed, 29 Dec 2021 08:05:13 +0000
+Message-ID: <152567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152566/commits/77549658a64e7fc70ddaf96183b51e582feed0c5
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152567
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/quic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/pkgs/servers/http/nginx/quic.nix b/pkgs/servers/http/nginx/quic.nix
-index 3217b859bc82..5173b4c68902 100644
---- a/pkgs/servers/http/nginx/quic.nix
-+++ b/pkgs/servers/http/nginx/quic.nix
-@@ -6,8 +6,8 @@
- callPackage ./generic.nix args {
-   src = fetchhg {
-     url = "https://hg.nginx.org/nginx-quic";
--    rev = "0ee56d2eac44"; # branch=quic
--    sha256 = "sha256-ErJa71aOzcjcBl1P9+g5kzs5sr0JdjrPwYKZ9VAvQus=";
-+    rev = "10522e8dea41"; # branch=quic
-+    sha256 = "sha256-BnAhnJKq2uHAp0WqVWIk+Hw0GXF/rAOxKCTwwsiiZdo=";
-   };
- 
-   preConfigure = ''
-@@ -19,5 +19,5 @@ callPackage ./generic.nix args {
-     "--with-stream_quic_module"
-   ];
- 
--  version = "1.21.4-quic";
-+  version = "1.21.5-quic";
- }
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- rekor-cli
+- rekor-server
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152567
+base-commit: cec978d12ead753a8a38e91de743674d7d5cb6fe
