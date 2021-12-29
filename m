@@ -1,24 +1,17 @@
 From: "LeUlukai" <LeUlukai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] super-productivity: 7.6.0 -> 7.9.1
-Date: Wed, 29 Dec 2021 20:44:54 +0000
-Message-ID: <148162.rc776488400@nixpkgs.nixlore.dev>
-In-Reply-To: <148162.rc760390268@nixpkgs.nixlore.dev>
-References: <148162@nixpkgs.nixlore.dev> <148162.rc760390268@nixpkgs.nixlore.dev>
+Date: Wed, 29 Dec 2021 20:46:54 +0000
+Message-ID: <148162.c1002770850@nixpkgs.nixlore.dev>
+In-Reply-To: <148162@nixpkgs.nixlore.dev>
+References: <148162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148162#discussion_r776488400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148162#issuecomment-1002770850
 X-GitHub-Login: LeUlukai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/super-productivity/default.nix b/pkgs/applications/office/super-productivity/default.nix
-> @@ -1,15 +1,15 @@
-> -{ stdenv , lib , fetchurl , appimageTools , makeWrapper , electron_11 }:
-> +{ stdenv , lib , fetchurl , appimageTools , makeWrapper , electron_12 }:
->  
->  let
-> -  electron = electron_11;
-> +  electron = electron_12;
+Using Electron 13 seems to work seamlessly; thus, I have changed the configuration to use `electron_13`.
 
-Done :-)
+In the meantime, Super Productivity received some updates; therfore, I have added a commit to update it to the current version (7.9.1).
