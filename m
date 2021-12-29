@@ -1,27 +1,24 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "LeUlukai" <LeUlukai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
-Date: Wed, 29 Dec 2021 20:19:03 +0000
-Message-ID: <148541.rc776481312@nixpkgs.nixlore.dev>
-In-Reply-To: <148541.rc776467105@nixpkgs.nixlore.dev>
-References: <148541@nixpkgs.nixlore.dev> <148541.rc776467105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] super-productivity: 7.6.0 -> 7.9.1
+Date: Wed, 29 Dec 2021 20:44:54 +0000
+Message-ID: <148162.rc776488400@nixpkgs.nixlore.dev>
+In-Reply-To: <148162.rc760390268@nixpkgs.nixlore.dev>
+References: <148162@nixpkgs.nixlore.dev> <148162.rc760390268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#discussion_r776481312
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148162#discussion_r776488400
+X-GitHub-Login: LeUlukai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
-> @@ -0,0 +1,231 @@
-> [...]
-> +            description =
-> +              "Web-UI package to use. Contents must be in lib/dist.";
-> +          };
-> +        };
-> +      };
-> +      default = {
-> +        enable = true;
-> +        package = pkgs.ArchiSteamFarm.ui;
+> diff --git a/pkgs/applications/office/super-productivity/default.nix b/pkgs/applications/office/super-productivity/default.nix
+> @@ -1,15 +1,15 @@
+> -{ stdenv , lib , fetchurl , appimageTools , makeWrapper , electron_11 }:
+> +{ stdenv , lib , fetchurl , appimageTools , makeWrapper , electron_12 }:
+>  
+>  let
+> -  electron = electron_11;
+> +  electron = electron_12;
 
-https://github.com/NixOS/nixpkgs/pull/152617 reverts the PR that broke it
+Done :-)
