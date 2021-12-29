@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] kipi-plugins: update homepage
-Date: Wed, 29 Dec 2021 02:19:18 +0000
-Message-ID: <152549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kipi-plugins: update homepage
+Date: Wed, 29 Dec 2021 02:19:19 +0000
+Message-ID: <152549.patch.ff811eabec12@nixpkgs.nixlore.dev>
+In-Reply-To: <152549@nixpkgs.nixlore.dev>
+References: <152549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152549/commits/ff811eabec12d125eb214e3985a6110a6a97bfa2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #152486.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 73bcd3556e204d4757e894356e82af408d8b47b5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152549
-base-commit: 92ceedc645caddd800664c55f43482b74cc2d21c
+ pkgs/applications/kde/kipi-plugins.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/kde/kipi-plugins.nix b/pkgs/applications/kde/kipi-plugins.nix
+index d79980a3a6f1..8dde231b7cec 100644
+--- a/pkgs/applications/kde/kipi-plugins.nix
++++ b/pkgs/applications/kde/kipi-plugins.nix
+@@ -17,7 +17,7 @@ mkDerivation {
+   meta = {
+     description = "Plugins for KDE-based image applications";
+     license = lib.licenses.gpl2;
+-    homepage = "https://cgit.kde.org/kipi-plugins.git";
++    homepage = "https://github.com/KDE/kipi-plugins";
+     maintainers = with lib.maintainers; [ ttuegel ];
+   };
+ }
