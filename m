@@ -1,65 +1,43 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
+From: "an-empty-string" <an-empty-string@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.formbox: init at 0.1.0
-Date: Wed, 29 Dec 2021 14:24:37 +0000
-Message-ID: <152589.patch.6155a32db2f1@nixpkgs.nixlore.dev>
-In-Reply-To: <152589@nixpkgs.nixlore.dev>
-References: <152589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amfora: 1.9.0 -> 1.9.2
+Date: Wed, 29 Dec 2021 14:29:15 +0000
+Message-ID: <152590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152589/commits/6155a32db2f113d3ef0ba4d4fe6883fe524b4fdf
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152590
+X-GitHub-Login: an-empty-string
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/formbox/default.nix        | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/formbox/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/formbox/default.nix b/pkgs/development/python-modules/formbox/default.nix
-new file mode 100644
-index 000000000000..d099b7454544
---- /dev/null
-+++ b/pkgs/development/python-modules/formbox/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, pythonOlder, fetchFromSourcehut, bleach, markdown }:
-+
-+buildPythonPackage rec {
-+  pname = "formbox";
-+  version = "0.1.0";
-+  format = "flit";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~cnx";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-6OzmYqUC3mmrAMeMExI4rdVGUoWrxRuBfjKFYbHUlgE=";
-+  };
-+
-+  propagatedBuildInputs = [ bleach markdown ];
-+  doCheck = false; # there's no test
-+  pythonImportsCheck = [ "formbox" ];
-+
-+  meta = with lib; {
-+    description = "A script to format mbox as HTML/XML";
-+    homepage = "https://sr.ht/~cnx/formbox";
-+    license = licenses.agpl3Plus;
-+    maintainers = [ maintainers.McSinyx ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d35623b12c50..31f98ae8f075 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2980,6 +2980,8 @@ in {
- 
-   forecast-solar = callPackage ../development/python-modules/forecast-solar { };
- 
-+  formbox = callPackage ../development/python-modules/formbox { };
-+
-   fortiosapi = callPackage ../development/python-modules/fortiosapi { };
- 
-   FormEncode = callPackage ../development/python-modules/FormEncode { };
+Upstream has released bugfix releases [1.9.1](https://github.com/makeworld-the-better-one/amfora/releases/tag/v1.9.1) and [1.9.2](https://github.com/makeworld-the-better-one/amfora/releases/tag/v1.9.2).
+
+Closes #151933
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable: (checkPhase / go tests pass)
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152590
+base-commit: 9d6fd49ad6efed0243259e1222f683d8d85322f0
