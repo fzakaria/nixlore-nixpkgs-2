@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: graalvm-ce: `native-image --static --libc=musl` doesn't work
-Date: Tue, 28 Dec 2021 01:18:16 +0000
-Message-ID: <142392.closed.1640654296@nixpkgs.nixlore.dev>
-In-Reply-To: <142392@nixpkgs.nixlore.dev>
-References: <142392@nixpkgs.nixlore.dev>
+Subject: Re: [element-desktop] "Cannot reach homeserver"
+Date: Wed, 29 Dec 2021 23:28:27 +0000
+Message-ID: <142453.c1002812433@nixpkgs.nixlore.dev>
+In-Reply-To: <142453@nixpkgs.nixlore.dev>
+References: <142453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142392
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142453#issuecomment-1002812433
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please try this again. I made an account and signed in just fine. My homeserver is default `matrix.org`.
