@@ -1,15 +1,17 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/beesd: requres mount for the mount point specified
-Date: Wed, 29 Dec 2021 18:27:41 +0000
-Message-ID: <152246.c1002724982@nixpkgs.nixlore.dev>
-In-Reply-To: <152246@nixpkgs.nixlore.dev>
-References: <152246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2021.1113.0 -> 2021.1225.0 && use buildDotnetModule
+Date: Wed, 29 Dec 2021 18:27:49 +0000
+Message-ID: <152260.r841557668@nixpkgs.nixlore.dev>
+In-Reply-To: <152260@nixpkgs.nixlore.dev>
+References: <152260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152246#issuecomment-1002724982
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152260#pullrequestreview-841557668
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @charles-dyfis-net
+Changes requested.
+
+The game runs well though. Here's some advice.
