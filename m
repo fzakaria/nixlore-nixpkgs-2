@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kvark" <kvark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nginxMainline: enable ktls support
-Date: Fri, 24 Dec 2021 10:23:18 +0000
-Message-ID: <147027.merged.1640341398@nixpkgs.nixlore.dev>
-In-Reply-To: <147027@nixpkgs.nixlore.dev>
-References: <147027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bikeshed: init at 3.3.2 & its dependencies
+Date: Wed, 29 Dec 2021 16:38:55 +0000
+Message-ID: <147036.c1002680236@nixpkgs.nixlore.dev>
+In-Reply-To: <147036@nixpkgs.nixlore.dev>
+References: <147036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147027
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036#issuecomment-1002680236
+X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0f154fd440bdf43a483b8ca46020d7d6cec5fbf.
+@SuperSandro2000 I enabled testing for bikeshed and uri-template, also rebased on latest. Please take a look!
