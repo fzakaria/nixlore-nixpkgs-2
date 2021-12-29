@@ -1,32 +1,27 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] inherd-quake: update cargoSha256
-Date: Wed, 29 Dec 2021 02:11:45 +0000
-Message-ID: <152548.patch.e9e69631394d@nixpkgs.nixlore.dev>
-In-Reply-To: <152548@nixpkgs.nixlore.dev>
-References: <152548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seafile: add optional seafdav service
+Date: Wed, 29 Dec 2021 02:12:22 +0000
+Message-ID: <152069.rc776127099@nixpkgs.nixlore.dev>
+In-Reply-To: <152069.rc775896174@nixpkgs.nixlore.dev>
+References: <152069@nixpkgs.nixlore.dev> <152069.rc775896174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152548/commits/e9e69631394d51628e7df1e30aca572b9da35b25
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152069#discussion_r776127099
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cdf40cdec5612376cc94665116620278337027fb)
----
- pkgs/applications/misc/inherd-quake/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/seafobj/setuptools.patch b/pkgs/development/python-modules/seafobj/setuptools.patch
+> @@ -0,0 +1,24 @@
+> [...]
+> ++from setuptools import setup, find_packages
+> ++
+> ++__version__ = '6.2.10'
+> ++
+> ++
+> ++setup(name='seafobj',
+> ++      version=__version__,
+> ++      license='BSD',
 
-diff --git a/pkgs/applications/misc/inherd-quake/default.nix b/pkgs/applications/misc/inherd-quake/default.nix
-index c45eec3bb0b8..1b0de8a65811 100644
---- a/pkgs/applications/misc/inherd-quake/default.nix
-+++ b/pkgs/applications/misc/inherd-quake/default.nix
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "1f7k68g18g3dpnrsmhgmz753bly1i3f4lmsljiyp9ap0c6w8ahgg";
-   };
- 
--  cargoSha256 = "1yqj9rq770j116138bqn4ycggy13vvym1cz50myfddb9rjjzafrl";
-+  cargoSha256 = "17q9sjypa331gdfvmx1kbcbvnj34rnsf37b9rnji4jrqfysgrs5w";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+I don't love this method to add the setup.py, because it means I'd have to maintain the patch too. Is there a better way to package a python library without a setup.py?
