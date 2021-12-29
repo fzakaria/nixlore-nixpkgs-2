@@ -1,27 +1,27 @@
 From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goredo: init at 1.21.0
-Date: Wed, 29 Dec 2021 14:18:22 +0000
-Message-ID: <141769.rc776348055@nixpkgs.nixlore.dev>
-In-Reply-To: <141769.rc776255332@nixpkgs.nixlore.dev>
-References: <141769@nixpkgs.nixlore.dev> <141769.rc776255332@nixpkgs.nixlore.dev>
+Date: Wed, 29 Dec 2021 14:18:49 +0000
+Message-ID: <141769.rc776348239@nixpkgs.nixlore.dev>
+In-Reply-To: <141769.rc776254879@nixpkgs.nixlore.dev>
+References: <141769@nixpkgs.nixlore.dev> <141769.rc776254879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141769#discussion_r776348055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141769#discussion_r776348239
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/goredo/fix-tests.diff b/pkgs/development/tools/build-managers/goredo/fix-tests.diff
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/development/tools/build-managers/goredo/default.nix b/pkgs/development/tools/build-managers/goredo/default.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +diff -ur goredo-1.4.1/t/redo-sh.tests/clean.do goredo-1.4.1.new/t/redo-sh.tests/clean.do
-> +--- goredo-1.4.1/t/redo-sh.tests/clean.do	2021-04-29 14:03:11.000000000 +0200
-> ++++ goredo-1.4.1.new/t/redo-sh.tests/clean.do	2021-05-10 15:02:41.607562802 +0200
-> +@@ -1,4 +1,4 @@
-> + for f in * ; do
-> +     [ -d $f ] || continue
-> +-    find $f ! -name test -delete
-> ++    find $f ! -name test -delete || true
+> +    cp goredo.info "$out/share/info"
+> +  '';
+> +
+> +  outputs = [ "out" "info" ];
+> +
+> +  meta = with lib; {
+> +    description = "djb's redo, a system for building files from source files. Written in Go";
+> +    homepage = "https://www.goredo.cypherpunks.ru";
 
-It does always fail during a single build, but removing the line would impede testing during incremental development.
+Same problem.
