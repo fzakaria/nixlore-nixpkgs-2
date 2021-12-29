@@ -1,36 +1,65 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3.pkgs.mautrix: 0.12.4 -> 0.14.0
-Date: Wed, 29 Dec 2021 04:42:24 +0000
-Message-ID: <152557.patch.d00d1bd6e479@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] heisenbridge: override to mautrix 0.13.x
+Date: Wed, 29 Dec 2021 04:42:25 +0000
+Message-ID: <152557.patch.de5d1928246b@nixpkgs.nixlore.dev>
 In-Reply-To: <152557@nixpkgs.nixlore.dev>
 References: <152557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152557/commits/d00d1bd6e47975d0b477fd620a4d4af78a0cdad2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152557/commits/de5d1928246bc9a187e41ec3b2e36e88b56b7fe4
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mautrix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/heisenbridge/default.nix | 25 ++++++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index 3fa2875d984f..1be685e013b4 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
+index c7afb03afc09..0bc7bdb0bdfd 100644
+--- a/pkgs/servers/heisenbridge/default.nix
++++ b/pkgs/servers/heisenbridge/default.nix
+@@ -1,6 +1,21 @@
+-{ lib, fetchFromGitHub, fetchpatch, python3Packages }:
++{ lib, fetchFromGitHub, fetchpatch, python3 }:
  
- buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.12.4";
-+  version = "0.14.0";
+-python3Packages.buildPythonApplication rec {
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      mautrix_0_13 = self.mautrix.overridePythonAttrs (oldAttrs: rec {
++        version = "0.13.3";
++        src = oldAttrs.src.override {
++          inherit (oldAttrs) pname;
++          inherit version;
++          sha256 = "1e4a292469f3e200c182aaa5bf693a5c3834b2a0cfb3d29e4c9a1559db7740e3";
++        };
++      });
++    };
++  };
++in
++
++python.pkgs.buildPythonApplication rec {
+   pname = "heisenbridge";
+   version = "1.8.2";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c8d226a96e57d52bb532d7e572ba5670d2e2143f720063a4bbd04a77049030d4";
-+    sha256 = "5ad04e87bcf31eb3479fdd3cabd5082b257013e5c00f6b369539a2b584afadaf";
-   };
+@@ -15,15 +30,15 @@ python3Packages.buildPythonApplication rec {
+     echo "${version}" > heisenbridge/version.txt
+   '';
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = with python3Packages; [
++  propagatedBuildInputs = with python.pkgs; [
+     aiohttp
+     irc
+-    mautrix
++    mautrix_0_13
+     python-socks
+     pyyaml
+   ];
+ 
+-  checkInputs = with python3Packages; [
++  checkInputs = with python.pkgs; [
+     pytestCheckHook
+   ];
+ 
