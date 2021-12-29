@@ -1,33 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: mark versions older than 12 as vulnerable
-Date: Wed, 29 Dec 2021 14:01:36 +0000
-Message-ID: <152587.patch.a16bef3139ae@nixpkgs.nixlore.dev>
-In-Reply-To: <152587@nixpkgs.nixlore.dev>
-References: <152587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.semantics: add 8.14.0
+Date: Wed, 29 Dec 2021 14:21:42 +0000
+Message-ID: <152588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152587/commits/a16bef3139aece1f667697ea2f1cdb0a0e05ed96
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152588
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NodeJS 10 has reached EOL since 2021/04.
+###### Motivation for this change
 
-(cherry picked from commit f0b48706406b789a85f021c6860a7fea61b9ac34)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/web/nodejs/nodejs.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 56c83e38c4ff..72615b356222 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -181,6 +181,7 @@ let
-       maintainers = with maintainers; [ goibhniu gilligan cko marsam ];
-       platforms = platforms.linux ++ platforms.darwin;
-       mainProgram = "node";
-+      knownVulnerabilities = optional (versionOlder version "12") "This NodeJS release has reached its end of life. See https://nodejs.org/en/about/releases/.";
-     };
- 
-     passthru.python = python; # to ensure nodeEnv uses the same version
+GitHub: https://github.com/NixOS/nixpkgs/pull/152588
+base-commit: 9d6fd49ad6efed0243259e1222f683d8d85322f0
