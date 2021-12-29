@@ -1,15 +1,15 @@
-From: "max-niederman" <max-niederman@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perseus-cli: init at 0.3.0
-Date: Wed, 29 Dec 2021 20:20:09 +0000
-Message-ID: <152595.c1002762464@nixpkgs.nixlore.dev>
+Date: Wed, 29 Dec 2021 20:30:43 +0000
+Message-ID: <152595.c1002766183@nixpkgs.nixlore.dev>
 In-Reply-To: <152595@nixpkgs.nixlore.dev>
 References: <152595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152595#issuecomment-1002762464
-X-GitHub-Login: max-niederman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152595#issuecomment-1002766183
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice catch. I only tested actual building in a dev shell with `wasm-pack` already installed, so I didn't notice. I'll update this PR as soon as I'm at my computer.
+Can you share the dev shell you used to get a working wasm rust compiler? I'm not very experienced with all the rust tooling, and honestly find it a bit confusing
