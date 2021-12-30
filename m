@@ -1,19 +1,21 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CockroachDB: 20.1.8 -> {20.2.18, 21.1.13, 21.2.4}
-Date: Thu, 30 Dec 2021 10:25:16 +0000
-Message-ID: <152626.rc776663861@nixpkgs.nixlore.dev>
-In-Reply-To: <152626@nixpkgs.nixlore.dev>
-References: <152626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynetdicom: 2.0.0 -> 2.0.1
+Date: Thu, 30 Dec 2021 10:25:34 +0000
+Message-ID: <152664.c1002965165@nixpkgs.nixlore.dev>
+In-Reply-To: <152664@nixpkgs.nixlore.dev>
+References: <152664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152626#discussion_r776663861
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152664#issuecomment-1002965165
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/cockroachdb/gopkg.nix b/pkgs/servers/sql/cockroachdb/gopkg.nix
-> @@ -0,0 +1,70 @@
-> +# old way of building cockroach with go packages
+Result of `nixpkgs-review pr 152664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is this file still used? It seems you're using `generic.nix` to build 20.2.
+  3 packages built:
+
+- expliot
+- python38Packages.pynetdicom
+- python39Packages.pynetdicom
