@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schickling" <schickling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jmol: 14.32.2 -> 14.32.6
-Date: Thu, 30 Dec 2021 21:36:41 +0000
-Message-ID: <152811.patch.edceb1ed2401@nixpkgs.nixlore.dev>
-In-Reply-To: <152811@nixpkgs.nixlore.dev>
-References: <152811@nixpkgs.nixlore.dev>
+Subject: buildGoModule: `buildFlags` is still required in some cases that are not `ldflags` or `tags`
+Date: Thu, 30 Dec 2021 21:41:44 +0000
+Message-ID: <152812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152811/commits/edceb1ed2401ea620682c2ebc31188e327292729
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152812
+X-GitHub-Login: schickling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/jmol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When building Golang modules via `buildGoModule`, the `buildFlags` option is still required in some cases that are not `ldflags` or `tags`. Currently when it's used it results in a warning:
+```
+trace: warning: Use the `ldflags` and/or `tags` attributes instead of `buildFlags`/`buildFlagsArray`
+```
+My use case for the `buildFlags` option is to set `-mod=readonly` (e.g. see screenshot below)
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-index b379439916f9..20b665792ac4 100644
---- a/pkgs/applications/science/chemistry/jmol/default.nix
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -17,14 +17,14 @@ let
-   };
- in
- stdenv.mkDerivation rec {
--  version = "14.32.2";
-+  version = "14.32.6";
-   pname = "jmol";
- 
-   src = let
-     baseVersion = "${lib.versions.major version}.${lib.versions.minor version}";
-   in fetchurl {
-     url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
--    sha256 = "sha256-JETS1mxlDyWPC8ngtmYujmfWIdrW9HzkqpX/VZpIMBE=";
-+    sha256 = "sha256-b9E/IJfqeA8rBSQogb/ZVBMW3y9bc2dBj/BIl0HWFR8=";
-   };
- 
-   patchPhase = ''
+https://user-images.githubusercontent.com/1567498/147789665-3a7ab134-3246-49c5-ab8d-d277c8594ee8.png
+
+---
+
+This seems to be a regression introduced with the following commits:
+
+- https://github.com/NixOS/nixpkgs/commit/3360a376cb905ac40e77d5424089d4893e9cd157#diff-3bd7a4c69ac3233f905d7a35364e4337a30261c93ee025491538ca7236a2d2a1
+- https://github.com/NixOS/nixpkgs/commit/cb7d80dcaf926a38e80044c29a8210e69f27bb80#diff-3bd7a4c69ac3233f905d7a35364e4337a30261c93ee025491538ca7236a2d2a1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/152812
