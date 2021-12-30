@@ -1,12 +1,12 @@
 From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] vsce/xadillax.viml: init at 1.0.1
-Date: Thu, 30 Dec 2021 07:07:31 +0000
-Message-ID: <152646.patch.faba7254a6ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] vsce/rioj7.commandOnAllFiles: init at 0.3.0
+Date: Thu, 30 Dec 2021 07:07:32 +0000
+Message-ID: <152646.patch.f0ee5a13f7b1@nixpkgs.nixlore.dev>
 In-Reply-To: <152646@nixpkgs.nixlore.dev>
 References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/faba7254a6eeadb0da39c94ea63f90d49eea32ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/f0ee5a13f7b1bca2cae2f9d7be5cd42488e0f174
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +17,25 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 9e0a4e633dd7..d81e9a6304f8 100644
+index d81e9a6304f8..eb4f3e3fdd9d 100644
 --- a/pkgs/misc/vscode-extensions/default.nix
 +++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1724,6 +1724,18 @@ let
+@@ -1266,6 +1266,18 @@ let
          };
        };
  
-+      xadillax.viml = buildVscodeMarketplaceExtension {
++      rioj7.commandOnAllFiles = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          name = "viml";
-+          publisher = "xadillax";
-+          version = "1.0.1";
-+          sha256 = "sha256-mzf2PBSbvmgPjchyKmTaf3nASUi5/S9Djpoeh0y8gH0=";
++          name = "commandOnAllFiles";
++          publisher = "rioj7";
++          version = "0.3.0";
++          sha256 = "sha256-tNFHrgFJ22YGQgkYw+0l4G6OtlUYVn9brJPLnsvSwRE=";
 +        };
-+        meta = with lib; {
-+          license = licenses.mit;
++        meta = {
++          license = lib.licenses.mit;
 +        };
 +      };
 +
-       xaver.clang-format = buildVscodeMarketplaceExtension {
+       rubymaniac.vscode-paste-and-indent = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "clang-format";
+           name = "vscode-paste-and-indent";
