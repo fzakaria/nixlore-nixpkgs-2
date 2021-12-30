@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightburn: 1.0.04 -> 1.0.06
-Date: Thu, 30 Dec 2021 19:37:10 +0000
-Message-ID: <152782.patch.561614728a00@nixpkgs.nixlore.dev>
-In-Reply-To: <152782@nixpkgs.nixlore.dev>
-References: <152782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
+Date: Thu, 30 Dec 2021 19:37:46 +0000
+Message-ID: <152733.rc776846504@nixpkgs.nixlore.dev>
+In-Reply-To: <152733.rc776838035@nixpkgs.nixlore.dev>
+References: <152733@nixpkgs.nixlore.dev> <152733.rc776838035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152782/commits/561614728a009c5b46406c20453a34d12908dfc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r776846504
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/lightburn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://launchpad.net/soundconverter/trunk/${version}/+download/${pname}-${version}.tar.gz";
+> +    sha256 = "sha256-hzIG/4LD3705erPYvXb7uoRwF9LtKKIKB3jrhpYMsZ0=";
+> +  };
+> +
+> +  # FIXME: Tests still fail with:
+> +  # 'No GSettings schemas are installed on the system'
 
-diff --git a/pkgs/applications/graphics/lightburn/default.nix b/pkgs/applications/graphics/lightburn/default.nix
-index 63dbbd791450..4dc5506aed65 100644
---- a/pkgs/applications/graphics/lightburn/default.nix
-+++ b/pkgs/applications/graphics/lightburn/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lightburn";
--  version = "1.0.04";
-+  version = "1.0.06";
- 
-   nativeBuildInputs = [
-     p7zip
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/LightBurnSoftware/deployment/releases/download/${version}/LightBurn-Linux64-v${version}.7z";
--    sha256 = "sha256-3uuYxDxlBlu3/4BhII36s+PsLJCmHDIE3fRAz6GO/js=";
-+    sha256 = "sha256-2Wlyt9Xw/FNaFkN1Q6utXdGzp42piebESQARhfpvRhM=";
-   };
- 
-   buildInputs = [
+I managed to get a bit forward with tests using this:
+```nix
+{
+  preCheck = let
+    gst = pkgs.gsettings-desktop-schemas;
+  in ''
+    addToSearchPath XDG_DATA_DIRS "${gst}/share/gsettings-schemas/${gst.name}"
+    addToSearchPath XDG_DATA_DIRS "$out/share/gsettings-schemas/${pname}-${version}"
+  '';
+}
+```
+But now I'm getting these:
+```
+ERROR: Disabling flac-enc output. Do you have "gst-plugins-good" installed?
+ERROR: Disabling wav-enc output. Do you have "gst-plugins-good" installed?
+ERROR: Disabling vorbis-enc output. Do you have "gst-plugins-base" installed?
+ERROR: Disabling vorbis-mux output. Do you have "gst-plugins-base" installed?
+ERROR: Disabling mp3-id-tags output. Do you have "gst-plugins-good" installed?
+ERROR: Disabling mp3-vbr-tags output. Do you have "gst-plugins-ugly" installed?
+ERROR: Disabling mp3-enc output. Do you have "gst-plugins-good" installed?
+ERROR: Disabling aac-mux output. Do you have "gst-plugins-good" installed?
+ERROR: Disabling opus-enc output. Do you have "gst-plugins-base" installed?
+ERROR: Disabling aac-enc output. Do you have "gst-plugins-bad" installed?
+```
+Tests seem to be harder to get to work then the app itself.
