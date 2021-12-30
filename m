@@ -1,39 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Arnout Kroeze" <git@arnoutkroeze.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] ivan: 058 -> 059
-Date: Thu, 30 Dec 2021 07:07:17 +0000
-Message-ID: <152646.patch.75a86ab9f569@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] maintainers: add arnoutkroeze
+Date: Thu, 30 Dec 2021 07:07:18 +0000
+Message-ID: <152646.patch.e6e1bb9be8b3@nixpkgs.nixlore.dev>
 In-Reply-To: <152646@nixpkgs.nixlore.dev>
 References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/75a86ab9f5691930f79de6c72e9f80eb280cf2dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/e6e1bb9be8b381201c26c7000e6308bfe835aebc
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(#152750)
 ---
- pkgs/games/ivan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/games/ivan/default.nix b/pkgs/games/ivan/default.nix
-index f16aa7526327..36490cd582e3 100644
---- a/pkgs/games/ivan/default.nix
-+++ b/pkgs/games/ivan/default.nix
-@@ -4,13 +4,13 @@
- stdenv.mkDerivation rec {
- 
-   pname = "ivan";
--  version = "058";
-+  version = "059";
- 
-   src = fetchFromGitHub {
-     owner = "Attnam";
-     repo = "ivan";
-     rev = "v${version}";
--    sha256 = "04jzs8wad2b3g9hvnijr4r89iiw6b1i44zdzkg0dy447lrw6l6xc";
-+    sha256 = "sha256-5Ijy28LLx1TGnZE6ZNQXPYfvW2KprF+91fKx2MzLEms=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c78ac6d69b43..04fc86ef97c8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -946,6 +946,12 @@
+     githubId = 59696216;
+     name = "Arnold Farkas";
    };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
++  arnoutkroeze = {
++    email = "nixpkgs@arnoutkroeze.nl";
++    github = "arnoutkroeze";
++    githubId = 37151054;
++    name = "Arnout Kroeze";
++  };
+   arobyn = {
+     email = "shados@shados.net";
+     github = "shados";
