@@ -1,41 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.importlib-metadata: 4.8.2 -> 4.10.0
-Date: Thu, 30 Dec 2021 09:32:04 +0000
-Message-ID: <152660.patch.2a0966e8165f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.typing-extensions: 3.10.0.2 -> 4.0.1
+Date: Thu, 30 Dec 2021 09:32:05 +0000
+Message-ID: <152660.patch.580d3db631fe@nixpkgs.nixlore.dev>
 In-Reply-To: <152660@nixpkgs.nixlore.dev>
 References: <152660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152660/commits/2a0966e8165fe41efe4d150dc0bd95c7b2d67256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152660/commits/580d3db631fe0772ff4db82458153962232ee801
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/importlib-metadata/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../typing-extensions/default.nix             | 46 ++++++++++++-------
+ 1 file changed, 30 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
-index e13f73616775..a607de5eb114 100644
---- a/pkgs/development/python-modules/importlib-metadata/default.nix
-+++ b/pkgs/development/python-modules/importlib-metadata/default.nix
-@@ -10,15 +10,15 @@
+diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
+index 939ca25eb1a3..1e29bc9a6160 100644
+--- a/pkgs/development/python-modules/typing-extensions/default.nix
++++ b/pkgs/development/python-modules/typing-extensions/default.nix
+@@ -1,27 +1,41 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy3k, python, typing }:
+-let
+-  testDir = if isPy3k then "src_py3" else "src_py2";
++{ lib
++, buildPythonPackage
++, fetchPypi
++, flit-core
++, python
++, pythonOlder
++}:
  
- buildPythonPackage rec {
-   pname = "importlib-metadata";
--  version = "4.8.2";
-+  version = "4.10.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
+-in buildPythonPackage rec {
+-  pname = "typing_extensions";
+-  version = "3.10.0.2";
++buildPythonPackage rec {
++  pname = "typing-extensions";
++  version = "4.0.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
-     pname = "importlib_metadata";
-     inherit version;
--    sha256 = "sha256-db3sFMOX9ShyTBv9lwnWYLM6TS53OHozWPILhIu15fs=";
-+    hash = "sha256-kqi1jOc0sqRJSHjg7PfXnM16EotfxgFMQB4LYfAG8PY=";
+-    inherit pname version;
+-    sha256 = "49f75d16ff11f1cd258e1b988ccff82a3ca5570217d7ad8c5f48205dd99a677e";
++    pname = "typing_extensions";
++    inherit version;
++    hash = "sha256-TKCR3qFJ+UXsVq+0ja5xTyHoaS7yKjlSI7zTKJYbag4=";
    };
  
-   nativeBuildInputs = [
+-  checkInputs = lib.optional (pythonOlder "3.5") typing;
+-
+-  # Error for Python3.6: ImportError: cannot import name 'ann_module'
+-  # See https://github.com/python/typing/pull/280
+-  doCheck = pythonOlder "3.6";
++  nativeBuildInputs = [
++    flit-core
++  ];
+ 
+-  checkPhase = ''
+-    cd ${testDir}
+-    ${python.interpreter} -m unittest discover
++  postPatch = ''
++    # Remove metadata for README which are outdated
++    sed -i -e '11,24d' pyproject.toml
+   '';
+ 
++  # Tests are not part of PyPI releases. GitHub source can't be used
++  # as it ends with an infinite recursion
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "typing_extensions"
++  ];
++
+   meta = with lib; {
+     description = "Backported and Experimental Type Hints for Python 3.5+";
+     homepage = "https://github.com/python/typing";
