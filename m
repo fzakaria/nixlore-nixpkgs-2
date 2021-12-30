@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchYarnDeps: support more url types
-Date: Thu, 30 Dec 2021 10:13:25 +0000
-Message-ID: <150029.merged.1640859205@nixpkgs.nixlore.dev>
-In-Reply-To: <150029@nixpkgs.nixlore.dev>
-References: <150029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: 16.2.6 -> 16.2.7
+Date: Thu, 30 Dec 2021 10:16:02 +0000
+Message-ID: <149766.c1002961677@nixpkgs.nixlore.dev>
+In-Reply-To: <149766@nixpkgs.nixlore.dev>
+References: <149766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150029
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149766#issuecomment-1002961677
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c420487e0bfe1cac628adb8477e24778a74b7f23.
+> The problem is actually that LevelDB got updated 
+
+Ah, thanks. I'll be able to fix this temporarily with an override.
