@@ -1,26 +1,26 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libnacl: fix build on 32-bit platforms
-Date: Thu, 30 Dec 2021 21:43:41 +0000
-Message-ID: <152749.rc776873866@nixpkgs.nixlore.dev>
-In-Reply-To: <152749.rc776833117@nixpkgs.nixlore.dev>
-References: <152749@nixpkgs.nixlore.dev> <152749.rc776833117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.{brother-ql,packbits}: init
+Date: Thu, 30 Dec 2021 21:46:05 +0000
+Message-ID: <152807.rc776874295@nixpkgs.nixlore.dev>
+In-Reply-To: <152807.patch.5d65afd247d6@nixpkgs.nixlore.dev>
+References: <152807@nixpkgs.nixlore.dev> <152807.patch.5d65afd247d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152749#discussion_r776873866
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152807#discussion_r776874295
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libnacl/default.nix b/pkgs/development/python-modules/libnacl/default.nix
-> @@ -17,6 +18,15 @@ buildPythonPackage rec {
->      sha256 = "sha256-nttR9PQimhqd2pByJ5IJzJ4RmSI4y7lcX7a7jcK+vqc=";
->    };
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1320,6 +1320,8 @@ in {
 >  
-> +  patches = [
-> +    # Fixes build on 32-bit platforms
-> +    (fetchpatch {
-> +      name = "fix-crypto_kdf_derive_from_key-32bit.patch";
-> +      url = "https://patch-diff.githubusercontent.com/raw/saltstack/libnacl/pull/130.diff";
+>    brother = callPackage ../development/python-modules/brother { };
+>  
+> +  brother_ql = callPackage ../development/python-modules/brother_ql { };
 
-@marsam Thanks, updated the PR.
+```suggestion
+  brother-ql = callPackage ../development/python-modules/brother-ql { };
+```
+
+Please normalize the attribute name. According to the [python contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines), package names within nix should follow [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names)
