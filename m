@@ -1,39 +1,32 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forge: fix build
-Date: Thu, 30 Dec 2021 23:12:12 +0000
-Message-ID: <152825.patch.b915810e3451@nixpkgs.nixlore.dev>
-In-Reply-To: <152825@nixpkgs.nixlore.dev>
-References: <152825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Packaged extra JAX libs
+Date: Thu, 30 Dec 2021 23:13:36 +0000
+Message-ID: <152754.rc776888730@nixpkgs.nixlore.dev>
+In-Reply-To: <152754.patch.02a65ca5752c@nixpkgs.nixlore.dev>
+References: <152754@nixpkgs.nixlore.dev> <152754.patch.02a65ca5752c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152825/commits/b915810e34517ce48febc1ad451e80ff223ada21
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152754#discussion_r776888730
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build was failing due to mismatched libstdc++ between
-stdenv.cc and cudatoolkit.cc. This can be fixed by bumping
-the build-time cudatoolkit to 11, which is able to use the
-same cc as stdenv.
+> diff --git a/pkgs/development/python-modules/treeo/default.nix b/pkgs/development/python-modules/treeo/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    repo = "${pname}";
+> +    rev = "${version}";
+> +    sha256 = "0jfqj5150braj4ybnifc6b8mp0w2j93li6bm20lcd7a19qs0lkk2";
+> +  };
+> +
+> +  buildInputs = [
+> +    poetry
+> +  ];
 
-(cherry picked from commit e263bdd82b3c91b0ad47412ac348a7dba3d0cb20)
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f32f2cf8f796..2a30a56f8cd9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16163,7 +16163,9 @@ with pkgs;
- 
-   fflas-ffpack = callPackage ../development/libraries/fflas-ffpack { };
- 
--  forge = callPackage ../development/libraries/forge { };
-+  forge = callPackage ../development/libraries/forge {
-+    cudatoolkit = buildPackages.cudatoolkit_11;
-+  };
- 
-   linbox = callPackage ../development/libraries/linbox { };
- 
+```suggestion
+  nativeBuildInputs = [
+    poetry-core
+  ];
+```
+https://github.com/cgarciae/treeo/blob/a402f3f69557840cfbee4d7804964b8e2c47e3f7/pyproject.toml#L30
