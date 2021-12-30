@@ -1,19 +1,21 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tlauncher: init at 2.839
-Date: Thu, 30 Dec 2021 17:10:33 +0000
-Message-ID: <152744.c1003113095@nixpkgs.nixlore.dev>
+Date: Thu, 30 Dec 2021 17:11:43 +0000
+Message-ID: <152744.r842013625@nixpkgs.nixlore.dev>
 In-Reply-To: <152744@nixpkgs.nixlore.dev>
 References: <152744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152744#issuecomment-1003113095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152744#pullrequestreview-842013625
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152744` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Code-wise LGTM, and the launcher works fine.
 
-- tlauncher
+Would like another review from someone who actually knows about Minecraft, thought.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
