@@ -1,28 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
-Date: Thu, 30 Dec 2021 18:09:36 +0000
-Message-ID: <148541.rc776824497@nixpkgs.nixlore.dev>
-In-Reply-To: <148541.rc776467105@nixpkgs.nixlore.dev>
-References: <148541@nixpkgs.nixlore.dev> <148541.rc776467105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg-portals: add portals to systemPackages
+Date: Thu, 30 Dec 2021 23:37:31 +0000
+Message-ID: <148344.rc776891783@nixpkgs.nixlore.dev>
+In-Reply-To: <148344.rc769198008@nixpkgs.nixlore.dev>
+References: <148344@nixpkgs.nixlore.dev> <148344.rc769198008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#discussion_r776824497
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#discussion_r776891783
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
-> @@ -0,0 +1,231 @@
+> diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
+> @@ -54,13 +54,14 @@ with lib;
 > [...]
-> +            description =
-> +              "Web-UI package to use. Contents must be in lib/dist.";
-> +          };
-> +        };
-> +      };
-> +      default = {
-> +        enable = true;
-> +        package = pkgs.ArchiSteamFarm.ui;
+> +        { assertion =  cfg.extraPortals != [];
+> +          message = "Setting xdg.portal.enable to true requires a portal implementation in xdg.portal.extraPortals such as xdg-desktop-portal-gtk or xdg-desktop-portal-kde.";
+>          }
+>        ];
+>  
+>        services.dbus.packages  = packages;
+>        systemd.packages = packages;
+> +      environment.systemPackages= packages;
 
-https://github.com/NixOS/nixpkgs/pull/152758 properly fixes it.
-Thanks @IvarWithoutBones!
+Could it be related to the desktop file mentioned in the xdg-desktop-portal-gtk PR linked in the comment?
