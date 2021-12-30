@@ -1,33 +1,39 @@
-From: "Fabian Hauser" <fabian@fh2.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] vscode-extensions.dbaeumer.vscode-eslint: 2.1.14 -> 2.2.2
-Date: Thu, 30 Dec 2021 07:06:32 +0000
-Message-ID: <152646.patch.d1f228919825@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] kdeltachat: unstable-2021-11-14 -> unstable-2021-12-26
+Date: Thu, 30 Dec 2021 07:06:33 +0000
+Message-ID: <152646.patch.0f6098ff060c@nixpkgs.nixlore.dev>
 In-Reply-To: <152646@nixpkgs.nixlore.dev>
 References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/d1f228919825f47bda1484bdb97169601ddc0fcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/0f6098ff060c342c0d3fdc4b6b188a9bfa048536
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/kdeltachat/default.nix    | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index ba3919c6cfdb..9e0a4e633dd7 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -388,8 +388,8 @@ let
-         mktplcRef = {
-           name = "vscode-eslint";
-           publisher = "dbaeumer";
--          version = "2.1.14";
--          sha256 = "sha256-bVGmp871yu1Llr3uJ+CCosDsrxJtD4b1+CR+omMUfIQ=";
-+          version = "2.2.2";
-+          sha256 = "sha256-llalyQXl+k/ugZq+Ti9mApHRqAGu6QyoMP51GtZnRJ4=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+diff --git a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
+index 5fc8b0527b31..133355e074e2 100644
+--- a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
+@@ -14,13 +14,13 @@
+ 
+ mkDerivation rec {
+   pname = "kdeltachat";
+-  version = "unstable-2021-11-14";
++  version = "unstable-2021-12-26";
+ 
+   src = fetchFromSourcehut {
+     owner = "~link2xt";
+     repo = "kdeltachat";
+-    rev = "796b5ce8a11e294e6325dbe92cd1834d140368ff";
+-    hash = "sha256-Zjh83TrAm9pWieqz1e+Wzoy6g/xfsjhI/3Ll73iJoD4=";
++    rev = "aabe9421cb26f8e2537d49df5392e428bca8d72d";
++    hash = "sha256-5ql4KGMie9EbhHbPSNHIUQrvNpO//WgpTDIK6ETwdkg=";
+   };
+ 
+   nativeBuildInputs = [
