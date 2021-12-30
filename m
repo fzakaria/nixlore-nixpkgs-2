@@ -1,17 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ormar: init at 0.10.23
-Date: Thu, 30 Dec 2021 17:26:52 +0000
-Message-ID: <152630.r842019104@nixpkgs.nixlore.dev>
-In-Reply-To: <152630@nixpkgs.nixlore.dev>
-References: <152630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.python-lzo: 1.12 -> 1.14
+Date: Thu, 30 Dec 2021 17:27:23 +0000
+Message-ID: <152654.r842019281@nixpkgs.nixlore.dev>
+In-Reply-To: <152654@nixpkgs.nixlore.dev>
+References: <152654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152630#pullrequestreview-842019104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152654#pullrequestreview-842019281
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
+Approved.
 
- `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/152654
+
+1 package failed to build:
+tebreak
+
+5 packages built:
+python38Packages.bx-python python38Packages.python-lzo python39Packages.bx-python python39Packages.python-lzo ubidump
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
