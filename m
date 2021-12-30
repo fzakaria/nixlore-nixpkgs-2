@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libplctag: 2.4.7 -> 2.4.8
-Date: Thu, 30 Dec 2021 19:14:36 +0000
-Message-ID: <152778.patch.e988c9c253bf@nixpkgs.nixlore.dev>
-In-Reply-To: <152778@nixpkgs.nixlore.dev>
-References: <152778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-python: fix cross compilation
+Date: Thu, 30 Dec 2021 19:22:17 +0000
+Message-ID: <152698.c1003153278@nixpkgs.nixlore.dev>
+In-Reply-To: <152698@nixpkgs.nixlore.dev>
+References: <152698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152778/commits/e988c9c253bf523d8c3e22295bad2de74d962870
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152698#issuecomment-1003153278
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libplctag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libplctag/default.nix b/pkgs/development/libraries/libplctag/default.nix
-index 5276b8523d61..334fc61fc3d6 100644
---- a/pkgs/development/libraries/libplctag/default.nix
-+++ b/pkgs/development/libraries/libplctag/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libplctag";
--  version = "2.4.7";
-+  version = "2.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "libplctag";
-     repo = "libplctag";
-     rev = "v${version}";
--    sha256 = "sha256-DLx9VBmyn5L30i6qPK4LD+3cOo7zG2YLOui6+krU9So=";
-+    sha256 = "sha256-GVYG+ioqGo0k6ClrJu2mijtuBBFc9l6dNexNDNyh5+8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This appears to be the recommended way. https://github.com/freedesktop/dbus-python/blob/012f0e3adbe3bebf73d983b3a0a8eb8138e06548/NEWS :+1:
