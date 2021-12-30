@@ -1,78 +1,247 @@
-From: "cherryblossom" <31467609+cherryblossom000@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] elvish: move test to `installCheckPhase`
-Date: Thu, 30 Dec 2021 07:07:10 +0000
-Message-ID: <152646.patch.fae46e66a5df@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] vlc: refactor
+Date: Thu, 30 Dec 2021 07:07:11 +0000
+Message-ID: <152646.patch.2f1a2e2e5722@nixpkgs.nixlore.dev>
 In-Reply-To: <152646@nixpkgs.nixlore.dev>
 References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/fae46e66a5df220327b45e0d7c27c6961cf922ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/2f1a2e2e5722ae25d354ea4080aabc30ad67160b
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/elvish/default.nix | 40 ++++++++++++++++++----------------
- 1 file changed, 21 insertions(+), 19 deletions(-)
+Split long lines, one attribute per line, refactor the Aarch flag and other
+minor things.
 
-diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
-index 66d14b9b9ff5..ba03ffb4f455 100644
---- a/pkgs/shells/elvish/default.nix
-+++ b/pkgs/shells/elvish/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, runCommand, elvish }:
-+{ lib, buildGoModule, fetchFromGitHub, runCommand }:
- 
- buildGoModule rec {
-   pname = "elvish";
-@@ -19,6 +19,25 @@ buildGoModule rec {
- 
-   doCheck = false;
- 
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
+Also, remove the indiscriminated use of `with lib;`.
+---
+ pkgs/applications/video/vlc/default.nix | 191 +++++++++++++++++++-----
+ 1 file changed, 156 insertions(+), 35 deletions(-)
+
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index 43f6c8115374..d3d853ba87de 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -1,28 +1,87 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, fetchpatch
+-, libarchive, perl, xorg, libdvdnav, libbluray
+-, zlib, a52dec, libmad, faad2, ffmpeg, alsa-lib
+-, pkg-config, dbus, fribidi, freefont_ttf, libebml, libmatroska
+-, libvorbis, libtheora, speex, lua5, libgcrypt, libgpg-error, libupnp
+-, libcaca, libpulseaudio, flac, schroedinger, libxml2, librsvg
+-, mpeg2dec, systemd, gnutls, avahi, libcddb, libjack2, SDL, SDL_image
+-, libmtp, unzip, taglib, libkate, libtiger, libv4l, samba, libssh2, liboggz
+-, libass, libva, libdvbpsi, libdc1394, libraw1394, libopus
+-, libvdpau, libsamplerate, libspatialaudio, live555, fluidsynth
+-, wayland, wayland-protocols, ncurses, srt
+-, onlyLibVLC ? false
+-, withQt5 ? true, qtbase, qtsvg, qtx11extras, wrapQtAppsHook
++{ lib
++, stdenv
++, fetchurl
++, fetchpatch
++, SDL
++, SDL_image
++, a52dec
++, alsa-lib
++, autoreconfHook
++, avahi
++, dbus
++, faad2
++, ffmpeg
++, flac
++, fluidsynth
++, freefont_ttf
++, fribidi
++, gnutls
++, libarchive
++, libass
++, libbluray
++, libcaca
++, libcddb
++, libdc1394
++, libdvbpsi
++, libdvdnav
++, libebml
++, libgcrypt
++, libgpg-error
++, libjack2
++, libkate
++, libmad
++, libmatroska
++, libmtp
++, liboggz
++, libopus
++, libpulseaudio
++, libraw1394
++, librsvg
++, libsamplerate
++, libspatialaudio
++, libssh2
++, libtheora
++, libtiger
++, libupnp
++, libv4l
++, libva
++, libvdpau
++, libvorbis
++, libxml2
++, live555
++, lua5
++, mpeg2dec
++, ncurses
++, perl
++, pkg-config
++, removeReferencesTo
++, samba
++, schroedinger
++, speex
++, srt
++, systemd
++, taglib
++, unzip
++, wayland
++, wayland-protocols
++, xorg
++, zlib
 +
-+    $out${passthru.shellPath} -c "
-+      fn expect {|key expected|
-+        var actual = \$buildinfo[\$key]
-+        if (not-eq \$actual \$expected) {
-+          fail '\$buildinfo['\$key']: expected '(to-string \$expected)', got '(to-string \$actual)
-+        }
-+      }
-+
-+      expect version ${version}
-+      expect reproducible \$true
-+    "
-+
-+    runHook postInstallCheck
-+  '';
-+
-   meta = with lib; {
-     description = "A friendly and expressive command shell";
-     longDescription = ''
-@@ -31,22 +50,5 @@ buildGoModule rec {
-     maintainers = with maintainers; [ vrthra AndersonTorres ];
-   };
++, chromecastSupport ? true, libmicrodns, protobuf
+ , jackSupport ? false
++, onlyLibVLC ? false
+ , skins2Support ? !onlyLibVLC, freetype
+-, removeReferencesTo
+-, chromecastSupport ? true, protobuf, libmicrodns
++, withQt5 ? true, qtbase, qtsvg, qtx11extras, wrapQtAppsHook
+ }:
  
--  passthru = {
--    shellPath = "/bin/elvish";
--    tests = runCommand "${pname}-buildinfo-test" {} ''
--      mkdir $out
+ # chromecastSupport requires TCP port 8010 to be open for it to work.
+ # If your firewall is enabled, make sure to have something like:
+ #   networking.firewall.allowedTCPPorts = [ 8010 ];
+ 
+-with lib;
 -
--      ${elvish}/bin/elvish -c "
--        fn expect {|key expected|
--          var actual = \$buildinfo[\$key]
--          if (not-eq \$actual \$expected) {
--            fail '\$buildinfo['\$key']: expected '(to-string \$expected)', got '(to-string \$actual)
--          }
--        }
++let
++  inherit (lib) optionalString optional optionals;
++  hostIsAarch = stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64;
++in
+ stdenv.mkDerivation rec {
+   pname = "${optionalString onlyLibVLC "lib"}vlc";
+   version = "3.0.16";
+@@ -36,26 +95,88 @@ stdenv.mkDerivation rec {
+   # which are not included here for no other reason that nobody has mentioned
+   # needing them
+   buildInputs = [
+-    zlib a52dec libmad faad2 ffmpeg alsa-lib libdvdnav libdvdnav.libdvdread
+-    libbluray dbus fribidi libvorbis libtheora speex lua5 libgcrypt libgpg-error
+-    libupnp libcaca libpulseaudio flac schroedinger libxml2 librsvg mpeg2dec
+-    systemd gnutls avahi libcddb SDL SDL_image libmtp taglib libarchive
+-    libkate libtiger libv4l samba libssh2 liboggz libass libdvbpsi libva
+-    xorg.xlibsWrapper xorg.libXv xorg.libXvMC xorg.libXpm xorg.xcbutilkeysyms
+-    libdc1394 libraw1394 libopus libebml libmatroska libvdpau libsamplerate
+-    libspatialaudio fluidsynth wayland wayland-protocols ncurses srt
+-  ] ++ optional (!stdenv.hostPlatform.isAarch64 && !stdenv.hostPlatform.isAarch32) live555
+-    ++ optionals withQt5    [ qtbase qtsvg qtx11extras ]
+-    ++ optionals skins2Support (with xorg; [ libXpm freetype libXext libXinerama ])
+-    ++ optional jackSupport libjack2
+-    ++ optionals chromecastSupport [ protobuf libmicrodns ];
 -
--        expect version ${version}
--        expect reproducible \$true
--      "
--    '';
--  };
-+  passthru.shellPath = "/bin/elvish";
- }
+-  nativeBuildInputs = [ autoreconfHook perl pkg-config removeReferencesTo unzip ]
+-    ++ optionals withQt5 [ wrapQtAppsHook ];
++    SDL
++    SDL_image
++    a52dec
++    alsa-lib
++    avahi
++    dbus
++    faad2
++    ffmpeg
++    flac
++    fluidsynth
++    fribidi
++    gnutls
++    libarchive
++    libass
++    libbluray
++    libcaca
++    libcddb
++    libdc1394
++    libdvbpsi
++    libdvdnav
++    libdvdnav.libdvdread
++    libebml
++    libgcrypt
++    libgpg-error
++    libkate
++    libmad
++    libmatroska
++    libmtp
++    liboggz
++    libopus
++    libpulseaudio
++    libraw1394
++    librsvg
++    libsamplerate
++    libspatialaudio
++    libssh2
++    libtheora
++    libtiger
++    libupnp
++    libv4l
++    libva
++    libvdpau
++    libvorbis
++    libxml2
++    lua5
++    mpeg2dec
++    ncurses
++    samba
++    schroedinger
++    speex
++    srt
++    systemd
++    taglib
++    wayland
++    wayland-protocols
++    zlib
++  ]
++  ++ (with xorg; [
++    libXpm
++    libXv
++    libXvMC
++    xcbutilkeysyms
++    xlibsWrapper
++  ])
++  ++ optional (!hostIsAarch) live555
++  ++ optional jackSupport libjack2
++  ++ optionals chromecastSupport [ libmicrodns protobuf ]
++  ++ optionals skins2Support (with xorg; [ freetype libXext libXinerama libXpm ])
++  ++ optionals withQt5 [ qtbase qtsvg qtx11extras ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    perl
++    pkg-config
++    removeReferencesTo
++    unzip
++  ]
++  ++ optionals withQt5 [ wrapQtAppsHook ];
+ 
+   enableParallelBuilding = true;
+ 
+-  LIVE555_PREFIX = if (!stdenv.hostPlatform.isAarch64 && !stdenv.hostPlatform.isAarch32) then live555 else null;
++  LIVE555_PREFIX = if hostIsAarch then null else live555;
+ 
+   # vlc depends on a c11-gcc wrapper script which we don't have so we need to
+   # set the path to the compiler
+@@ -87,8 +208,8 @@ stdenv.mkDerivation rec {
+   # Most of the libraries are auto-detected so we don't need to set a bunch of
+   # "--enable-foo" flags here
+   configureFlags = [
+-    "--with-kde-solid=$out/share/apps/solid/actions"
+     "--enable-srt" # Explicit enable srt to ensure the patch is applied.
++    "--with-kde-solid=$out/share/apps/solid/actions"
+   ] ++ optional onlyLibVLC "--disable-vlc"
+     ++ optional skins2Support "--enable-skins2"
+     ++ optionals chromecastSupport [
