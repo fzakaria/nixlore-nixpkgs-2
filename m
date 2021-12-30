@@ -1,42 +1,37 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] electrs: 0.9.3 -> 0.9.4
-Date: Thu, 30 Dec 2021 07:07:07 +0000
-Message-ID: <152646.patch.839cab1c9c03@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] postman: 9.6.1 -> 9.7.1
+Date: Thu, 30 Dec 2021 07:07:08 +0000
+Message-ID: <152646.patch.fffeab2a0535@nixpkgs.nixlore.dev>
 In-Reply-To: <152646@nixpkgs.nixlore.dev>
 References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/839cab1c9c03290e72a2fa84da635524d4f732e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/fffeab2a053510a0de0e93394026ca54535a85e3
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ (#153107)
 ---
- pkgs/applications/blockchains/electrs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/web/postman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/electrs/default.nix b/pkgs/applications/blockchains/electrs/default.nix
-index ace5ec94c639..4d7943df778d 100644
---- a/pkgs/applications/blockchains/electrs/default.nix
-+++ b/pkgs/applications/blockchains/electrs/default.nix
-@@ -12,16 +12,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "electrs";
--  version = "0.9.3";
-+  version = "0.9.4";
+diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
+index 5896bbf336e3..efed625cd2fa 100644
+--- a/pkgs/development/web/postman/default.nix
++++ b/pkgs/development/web/postman/default.nix
+@@ -7,11 +7,11 @@
  
-   src = fetchFromGitHub {
-     owner = "romanz";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-sTQ/dX1uXJkEmrNZ47qjBlrexO50y0NGNhw71rHc9bw=";
-+    hash = "sha256-37KTcLFVzuXlLpz9INXbasUdzuY+T34ef8EtfczQ+D8=";
+ stdenv.mkDerivation rec {
+   pname = "postman";
+-  version = "9.6.1";
++  version = "9.7.1";
+ 
+   src = fetchurl {
+     url = "https://dl.pstmn.io/download/version/${version}/linux64";
+-    sha256 = "sha256-4nnOMMfxk4VP8t5eLGHrlHEIeDA+Tp1Hqfe8EWaXUik=";
++    sha256 = "sha256-Ioh2FfcKkpLGQdYmRnJC5cj7bNCwCMkg/gsXwPdQa1U=";
+     name = "${pname}.tar.gz";
    };
  
--  cargoHash = "sha256-1ZQt8LaqgxNxFfgCVCK0GVwbcVfX3v9iz7tHvzgyI0g=";
-+  cargoHash = "sha256-aOSCpvejMUfSZCDwShqMPEc3vXw9ri2QvTaCuHODTwA=";
- 
-   # needed for librocksdb-sys
-   nativeBuildInputs = [ llvmPackages.clang ];
