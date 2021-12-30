@@ -1,45 +1,44 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfido2: split outputs & remove static archive
-Date: Thu, 30 Dec 2021 16:33:46 +0000
-Message-ID: <152743.patch.c05389b3c595@nixpkgs.nixlore.dev>
-In-Reply-To: <152743@nixpkgs.nixlore.dev>
-References: <152743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tlauncher: init at 2.839
+Date: Thu, 30 Dec 2021 16:35:45 +0000
+Message-ID: <152744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152743/commits/c05389b3c595e7ba9d103f5c0924fb3f00722c37
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152744
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This helps cut down the closure of depending programs by a tiny but. We
-don't need the static library or the binaries in every closure of a
-program that depends on the library. We can bring back the static
-library as-needed (if needed).
----
- pkgs/development/libraries/libfido2/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
-index 13bbd246c64a..7e859db53c04 100644
---- a/pkgs/development/libraries/libfido2/default.nix
-+++ b/pkgs/development/libraries/libfido2/default.nix
-@@ -28,13 +28,17 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DUDEV_RULES_DIR=${placeholder "out"}/etc/udev/rules.d"
--    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_LIBDIR=${placeholder "lib"}/lib"
-+    "-DBUILD_SHARED=ON"
-+    "-DBUILD_STATIC=OFF"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "-DUSE_HIDAPI=1"
-   ] ++ lib.optionals stdenv.isLinux [
-     "-DNFC_LINUX=1"
-   ];
- 
-+  outputs = [ "out" "lib" "dev" ];
-+
-   meta = with lib; {
-     description = ''
-       Provides library functionality for FIDO 2.0, including communication with a device over USB.
+###### Motivation for this change
+- Missing package
+- Solves #114571
+- Dealing with quirks caused by how TLauncher and Minecraft bootstraps it's JVMs (Shiginima hasn't this problem)
+
+###### Things done
+- Packaged the tlauncher Minecraft launcher
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152744
+base-commit: 4e576bf94595f034e64c956b993299e5205fbfbc
