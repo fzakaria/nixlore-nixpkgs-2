@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] terraform-providers.lxd: remove separate derivation
-Date: Thu, 30 Dec 2021 08:50:34 +0000
-Message-ID: <152652.patch.7fa26a422a5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] terraform-providers.vercel: remove separate derivation
+Date: Thu, 30 Dec 2021 08:50:35 +0000
+Message-ID: <152652.patch.7866b8d07ebe@nixpkgs.nixlore.dev>
 In-Reply-To: <152652@nixpkgs.nixlore.dev>
 References: <152652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152652/commits/7fa26a422a5d1fcb30a3f071839dc195326faf91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152652/commits/7866b8d07ebe67ed20eb9f0b610765e57a4fb6ed
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../cluster/terraform-providers/default.nix   |  1 -
- .../terraform-providers/lxd/default.nix       | 27 -------------------
- .../terraform-providers/providers.json        |  9 +++++++
- 3 files changed, 9 insertions(+), 28 deletions(-)
- delete mode 100644 pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix
+ .../terraform-providers/providers.json        |  9 ++++++++
+ .../terraform-providers/vercel/default.nix    | 23 -------------------
+ 3 files changed, 9 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/terraform-providers/vercel/default.nix
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 862c8e800be8..d4ce235a92dc 100644
+index d4ce235a92dc..23df0f174117 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
 +++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -55,7 +55,6 @@ let
-     # Packages that don't fit the default model
-     gandi = callPackage ./gandi { };
+@@ -57,7 +57,6 @@ let
      libvirt = callPackage ./libvirt { };
--    lxd = callPackage ./lxd { };
      teleport = callPackage ./teleport { };
      vpsadmin = callPackage ./vpsadmin { };
-     vercel = callPackage ./vercel { };
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix b/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix
+-    vercel = callPackage ./vercel { };
+   } // (lib.optionalAttrs (config.allowAliases or false) {
+     kubernetes-alpha = throw "This has been merged as beta into the kubernetes provider. See https://www.hashicorp.com/blog/beta-support-for-crds-in-the-terraform-provider-for-kubernetes for details";
+   });
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index d8e1c4e3231d..efdcd6088960 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1193,6 +1193,15 @@
+     "sha256": "06nk5c7lxs8fc04sz97lc3yk1zk1b9phkzw6fj9fnmpgaak87bj9",
+     "version": "0.9.2"
+   },
++  "vercel": {
++    "owner": "ondrejsika",
++    "provider-source-address": "registry.terraform.io/ondrejsika/vercel",
++    "repo": "terraform-provider-vercel",
++    "rev": "v2.1.0",
++    "sha256": "06lskp3mmax7g0lchq6jaxavycj7snkhip9madzqkr552qvz5cgw",
++    "vendorSha256": "0s0kf1v2217q9hfmc7r2yybcfk33k566dfvs2jiq63kyjnadhb0k",
++    "version": "2.1.0"
++  },
+   "vra7": {
+     "owner": "terraform-providers",
+     "repo": "terraform-provider-vra7",
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/vercel/default.nix b/pkgs/applications/networking/cluster/terraform-providers/vercel/default.nix
 deleted file mode 100644
-index 4ea2194a03a3..000000000000
---- a/pkgs/applications/networking/cluster/terraform-providers/lxd/default.nix
+index f37d1ac5d87a..000000000000
+--- a/pkgs/applications/networking/cluster/terraform-providers/vercel/default.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
+@@ -1,23 +0,0 @@
 -{ lib, buildGoModule, fetchFromGitHub }:
 -
 -buildGoModule rec {
--  pname = "terraform-provider-lxd";
--  version = "1.6.0";
+-  pname = "terraform-provider-vercel";
+-  version = "2.1.0";
 -
 -  src = fetchFromGitHub {
--    owner = "sl1pm4t";
--    repo = "terraform-provider-lxd";
+-    owner = "ondrejsika";
+-    repo = pname;
 -    rev = "v${version}";
--    sha256 = "sha256-fl9sYoyrVV6LvnIrnyAXy18QLLazQajjcLO1JWsqAR4=";
+-    sha256 = "06lskp3mmax7g0lchq6jaxavycj7snkhip9madzqkr552qvz5cgw";
 -  };
 -
--  vendorSha256 = "sha256-ervfG/BAaF4M+BXsp0eCDM6nPWQOS3pthClhArsUoYc=";
+-  vendorSha256 = "0s0kf1v2217q9hfmc7r2yybcfk33k566dfvs2jiq63kyjnadhb0k";
 -
--  doCheck = false;
--
--  postBuild = "mv ../go/bin/terraform-provider-lxd{,_v${version}}";
+-  postInstall = "mv $out/bin/terraform-provider-vercel{,_v${version}}";
 -
 -  meta = with lib; {
--    homepage = "https://github.com/sl1pm4t/terraform-provider-lxd";
--    description = "Terraform provider for lxd";
--    platforms = platforms.linux;
--    license = licenses.mpl20;
--    maintainers = with maintainers; [ gila ];
+-    homepage = "https://github.com/ondrejsika/terraform-provider-vercel";
+-    description = "Terraform provider for Vercel";
+-    maintainers = with maintainers; [ mmahut ];
 -  };
 -}
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 9da71a722698..d8e1c4e3231d 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -666,6 +666,15 @@
-     "sha256": "00d8qx95cxaif636dyh935nv9nn6lmb1ybxy7n4myy9g80y50ap1",
-     "version": "1.3.0"
-   },
-+  "lxd": {
-+    "owner": "terraform-lxd",
-+    "provider-source-address": "registry.terraform.io/terraform-lxd/lxd",
-+    "repo": "terraform-provider-lxd",
-+    "rev": "v1.6.0",
-+    "sha256": "07h159mjbddkf3ishhdknqn10pyb2wh9yavjps5mwmdbiii6qpvy",
-+    "vendorSha256": "11x12jxh4q99hinpljqfchysgkhch93sgv0mz065ws20y0dxzfvs",
-+    "version": "1.6.0"
-+  },
-   "mailgun": {
-     "owner": "terraform-providers",
-     "repo": "terraform-provider-mailgun",
