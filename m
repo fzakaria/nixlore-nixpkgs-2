@@ -1,46 +1,42 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "nixbitcoin" <nixbitcoin@i2pmail.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightning-loop: 0.15.0 -> 0.16.0
-Date: Thu, 30 Dec 2021 13:59:23 +0000
-Message-ID: <152709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightning-loop: 0.15.0 -> 0.16.0
+Date: Thu, 30 Dec 2021 13:59:24 +0000
+Message-ID: <152709.patch.0ad49b56a771@nixpkgs.nixlore.dev>
+In-Reply-To: <152709@nixpkgs.nixlore.dev>
+References: <152709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152709/commits/0ad49b56a771e97957c7c4cbc3a1b875ade2c5ea
 X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package Update.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-You can GPG verify the hash with [this script](https://gist.github.com/nixbitcoin/d51a554330d0ca93e3e0ed15eb21cae7). Just execute `./script 0.16.0-beta`
-You can run the tests with [this self-contained script](https://gist.github.com/nixbitcoin/587b7fa2708b85d704ff4687722dc5bd).
-
-@prusnak
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152709
-base-commit: 96dae085537e87d2d08551fced6bd404b6c2864b
+ pkgs/applications/blockchains/lightning-loop/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/lightning-loop/default.nix b/pkgs/applications/blockchains/lightning-loop/default.nix
+index f33b005cdd93..85ec49f3be50 100644
+--- a/pkgs/applications/blockchains/lightning-loop/default.nix
++++ b/pkgs/applications/blockchains/lightning-loop/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "lightning-loop";
+-  version = "0.15.0-beta";
++  version = "0.16.0-beta";
+ 
+   src = fetchFromGitHub {
+     owner = "lightninglabs";
+     repo = "loop";
+     rev = "v${version}";
+-    sha256 = "1yjc04jiam3836w7vn3b1jqj1dq1k8wwfnccir0vh29cn6v0cf63";
++    sha256 = "0q4lk338mr30frilgnjr43gd55z7ryj2s260437b4pnp03hmbf10";
+   };
+ 
+-  vendorSha256 = "0c3ly0s438sr9iql2ps4biaswphp7dfxshddyw5fcm0ajqzvhrmw";
++  vendorSha256 = "14862603rrss14p537j9i7iwflaaprwrnslmqm9hpb7hj52bxqfv";
+ 
+   subPackages = [ "cmd/loop" "cmd/loopd" ];
+ 
