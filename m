@@ -1,82 +1,39 @@
-From: =?utf-8?q?J=C5=8Dshin?= <git@wholezero.org>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] secp256k1: bump revision
-Date: Thu, 30 Dec 2021 04:06:07 +0000
-Message-ID: <152639.patch.0d8581f03fc3@nixpkgs.nixlore.dev>
-In-Reply-To: <152639@nixpkgs.nixlore.dev>
-References: <152639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka: 11.0.1 -> 11.2.4
+Date: Thu, 30 Dec 2021 05:36:08 +0000
+Message-ID: <152640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152639/commits/0d8581f03fc36ed7f0325858e259e651174a8ca0
-X-GitHub-Login: mrdomino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152640
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There have been some API changes; in particular
-secp256k1_schnorrsig_sign no longer takes a noncefp argument, and
-secp256k1_schnorrsig_sign_custom has been added to support taking a
-noncefp argument.
+###### Motivation for this change
 
-The specified revision is the latest upstream commit as of this commit's
-date.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../manual/from_md/release-notes/rl-2205.section.xml   | 10 ++++++++++
- nixos/doc/manual/release-notes/rl-2205.section.md      |  2 ++
- pkgs/tools/security/secp256k1/default.nix              |  6 +++---
- 3 files changed, 15 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 4a68bc941860..d9a537c0c3a4 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -149,6 +149,16 @@
-           migration guide</link> for more details.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <literal>secp256k1</literal> has been upgraded to the latest
-+          upstream commit. It includes some backwards-incompatible
-+          changes in the schnorr signatures module; code that depends on
-+          it will need to be updated to either use
-+          <literal>secp256k1_schnorr_sign_custom</literal> or not pass a
-+          <literal>noncefp</literal> parameter.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           For <literal>pkgs.python3.pkgs.ipython</literal>, its direct
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 556552723100..7203e1275503 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -53,6 +53,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - The `autorestic` package has been upgraded from 1.3.0 to 1.5.0 which introduces breaking changes in config file, check [their migration guide](https://autorestic.vercel.app/migration/1.4_1.5) for more details.
- 
-+- `secp256k1` has been upgraded to the latest upstream commit. It includes some backwards-incompatible changes in the schnorr signatures module; code that depends on it will need to be updated to either use `secp256k1_schnorr_sign_custom` or not pass a `noncefp` parameter.
-+
- - For `pkgs.python3.pkgs.ipython`, its direct dependency `pkgs.python3.pkgs.matplotlib-inline`
-   (which is really an adapter to integrate matplotlib in ipython if it is installed) does
-   not depend on `pkgs.python3.pkgs.matplotlib` anymore.
-diff --git a/pkgs/tools/security/secp256k1/default.nix b/pkgs/tools/security/secp256k1/default.nix
-index e88187f84651..b39277b8af80 100644
---- a/pkgs/tools/security/secp256k1/default.nix
-+++ b/pkgs/tools/security/secp256k1/default.nix
-@@ -9,13 +9,13 @@ stdenv.mkDerivation {
- 
-   # I can't find any version numbers, so we're just using the date of the
-   # last commit.
--  version = "unstable-2021-06-06";
-+  version = "unstable-2021-12-25";
- 
-   src = fetchFromGitHub {
-     owner = "bitcoin-core";
-     repo = "secp256k1";
--    rev = "7973576f6e3ab27d036a09397152b124d747f4ae";
--    sha256 = "0vjk55dv0mkph4k6bqgkykmxn05ngzvhc4rzjnvn33xzi8dzlvah";
-+    rev = "39a36db94a6f733398d4eefd4e89bcaaeb063551";
-+    sha256 = "1xss16608cvjaivlz7y4wzj229f1411hcbfw0lnrznl4rz4r4ah1";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/152640
+base-commit: 7d0688ab90a67ca78550281937a33a5ee778cd3b
