@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] log4j-vuln-scanner: 0.10 -> 0.11
-Date: Thu, 30 Dec 2021 19:56:03 +0000
-Message-ID: <152788.patch.14149b0157fd@nixpkgs.nixlore.dev>
-In-Reply-To: <152788@nixpkgs.nixlore.dev>
-References: <152788@nixpkgs.nixlore.dev>
+Subject: Re: libredirect fails to build on aarch64-darwin
+Date: Thu, 30 Dec 2021 19:56:16 +0000
+Message-ID: <152667.c1003162874@nixpkgs.nixlore.dev>
+In-Reply-To: <152667@nixpkgs.nixlore.dev>
+References: <152667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152788/commits/14149b0157fdbbb2d821b22933cf38e4d1b008bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152667#issuecomment-1003162874
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/log4j-vuln-scanner/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> On linux, the most trouble it causes is if something is reading the output of the program and it chokes on the unexpected warning/error, and I'm eyeing up the patch @ https://sourceware.org/bugzilla/show_bug.cgi?id=20172 to possibly work around that.
 
-diff --git a/pkgs/tools/security/log4j-vuln-scanner/default.nix b/pkgs/tools/security/log4j-vuln-scanner/default.nix
-index 0cd6534f9091..67bfa89ad2eb 100644
---- a/pkgs/tools/security/log4j-vuln-scanner/default.nix
-+++ b/pkgs/tools/security/log4j-vuln-scanner/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "log4j-vuln-scanner";
--  version = "0.10";
-+  version = "0.11";
- 
-   src = fetchFromGitHub {
-     owner = "hillu";
-     repo = "local-log4j-vuln-scanner";
-     rev = "v${version}";
--    sha256 = "sha256-w3S+OxSTRgmFJOODDOoK33ddckv18LNnZyx7/HBTl9I=";
-+    sha256 = "sha256-YGo2dhfqLPNP8O9gdRJfxKmEK/pKd17WNTXQ2cq78qg=";
-   };
- 
--  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
-+  vendorSha256 = null;
- 
-   postInstall = ''
-     mv $out/bin/scanner $out/bin/$pname
+LD_PRELOAD warnings aren't the only problem on Linux, and there's also argv[0]. I have #143060 to address both.
