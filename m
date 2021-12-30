@@ -1,67 +1,46 @@
-From: "cherryblossom" <31467609+cherryblossom000@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] elvish: properly set buildinfo via `ldflags`
-Date: Thu, 30 Dec 2021 07:06:07 +0000
-Message-ID: <152646.patch.5773043ac144@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] nixos/doc: Fix typo in release notes
+Date: Thu, 30 Dec 2021 07:06:08 +0000
+Message-ID: <152646.patch.238bf44f81e2@nixpkgs.nixlore.dev>
 In-Reply-To: <152646@nixpkgs.nixlore.dev>
 References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/5773043ac1445a0e9904d6618d337b32891db210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/238bf44f81e28283d56e98e64541031a2edecb3d
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of [this commit][1] (v0.16.0), the module path of Elvish changed from
-`github.com/elves/elvish` to `src.elv.sh`. This is also reflected in the
-updated [packaging instructions][2].
-
-This commit updates the `ldflags` in the derivation to use the new
-module path so that `buildinfo.Reproducible` is correctly set to `true`.
-
-[1]: https://github.com/elves/elvish/commit/196eea21d4f185d6ac203e7f9a4fa9a9c4d680f4
-[2]: https://github.com/elves/elvish/blob/master/PACKAGING.md
+Broken in f10aea24347a7246a020aa6498ba857de463fd5d.
 ---
- pkgs/shells/elvish/default.nix | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 2 +-
+ nixos/doc/manual/release-notes/rl-2205.section.md          | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
-index e94354d68045..66d14b9b9ff5 100644
---- a/pkgs/shells/elvish/default.nix
-+++ b/pkgs/shells/elvish/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, runCommand, elvish }:
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 4b3eea55290e..4a2e86a60b92 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -288,7 +288,7 @@
+       <listitem>
+         <para>
+           The option
+-          <link linkend="opt-services.ssh.enableAskPassword">services.ssh.enableAskPassword</link>
++          <link linkend="opt-programs.ssh.enableAskPassword">programs.ssh.enableAskPassword</link>
+           was added, decoupling the setting of
+           <literal>SSH_ASKPASS</literal> from
+           <literal>services.xserver.enable</literal>. This allows easy
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index b4caca17f720..2a062d0573b5 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -108,7 +108,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+   will now correctly remove those domains during rebuild/renew.
  
- buildGoModule rec {
-   pname = "elvish";
-@@ -6,7 +6,7 @@ buildGoModule rec {
- 
-   subPackages = [ "cmd/elvish" ];
- 
--  ldflags = [ "-s" "-w" "-X github.com/elves/elvish/pkg/buildinfo.Version==${version}" "-X github.com/elves/elvish/pkg/buildinfo.Reproducible=true" ];
-+  ldflags = [ "-s" "-w" "-X src.elv.sh/pkg/buildinfo.Version==${version}" "-X src.elv.sh/pkg/buildinfo.Reproducible=true" ];
- 
-   src = fetchFromGitHub {
-     owner = "elves";
-@@ -33,5 +33,20 @@ buildGoModule rec {
- 
-   passthru = {
-     shellPath = "/bin/elvish";
-+    tests = runCommand "${pname}-buildinfo-test" {} ''
-+      mkdir $out
-+
-+      ${elvish}/bin/elvish -c "
-+        fn expect {|key expected|
-+          var actual = \$buildinfo[\$key]
-+          if (not-eq \$actual \$expected) {
-+            fail '\$buildinfo['\$key']: expected '(to-string \$expected)', got '(to-string \$actual)
-+          }
-+        }
-+
-+        expect version ${version}
-+        expect reproducible \$true
-+      "
-+    '';
-   };
- }
+ - The option
+-  [services.ssh.enableAskPassword](#opt-services.ssh.enableAskPassword) was
++  [programs.ssh.enableAskPassword](#opt-programs.ssh.enableAskPassword) was
+   added, decoupling the setting of `SSH_ASKPASS` from
+   `services.xserver.enable`. This allows easy usage in non-X11 environments,
+   e.g. Wayland.
