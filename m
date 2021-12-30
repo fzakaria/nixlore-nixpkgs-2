@@ -1,15 +1,15 @@
-From: "lutzmor" <lutzmor@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A call for Darwin maintainers
-Date: Thu, 30 Dec 2021 14:33:55 +0000
-Message-ID: <145230.c1003055298@nixpkgs.nixlore.dev>
-In-Reply-To: <145230@nixpkgs.nixlore.dev>
-References: <145230@nixpkgs.nixlore.dev>
+Subject: Re: kodi: web interface doesn't work
+Date: Thu, 30 Dec 2021 14:48:30 +0000
+Message-ID: <145116.c1003060997@nixpkgs.nixlore.dev>
+In-Reply-To: <145116@nixpkgs.nixlore.dev>
+References: <145116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-1003055298
-X-GitHub-Login: lutzmor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145116#issuecomment-1003060997
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey i'm also a nix user on a macbook pro ( intel ) and a macbook air m1 :). Would love to help :).
+Hi @jfly, thanks to spend some time on this, I've yet to check your PR, but the solution seems appropriate even if not optimal because of the copy.... Can I ask you how you found out where the issue was in the code ? It does seem to log anything only when the url matches the blacklist....
