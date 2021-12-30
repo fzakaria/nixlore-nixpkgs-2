@@ -1,19 +1,21 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joystickwake: 0.2.5 -> 0.3
-Date: Thu, 30 Dec 2021 17:54:32 +0000
-Message-ID: <152757.r842029475@nixpkgs.nixlore.dev>
-In-Reply-To: <152757@nixpkgs.nixlore.dev>
-References: <152757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pysimplegui: init at 4.55.1
+Date: Thu, 30 Dec 2021 17:56:55 +0000
+Message-ID: <152756.c1003128113@nixpkgs.nixlore.dev>
+In-Reply-To: <152756@nixpkgs.nixlore.dev>
+References: <152756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152757#pullrequestreview-842029475
-X-GitHub-Login: bertof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152756#issuecomment-1003128113
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> They doesn't split each variation in it's own package [1]
 
-I can't do a complete test it right now (missing a physical gamepad) but the application runs and the derivation seems correct to me.
+And this: https://pypi.org/project/PySimpleGUIQt/ ?
 
-Reviewed-by: bertof <bertof@users.noreply.github.com>
+> And for some reason the importing of the other variations doesn't work here, just the main PySimpleGUI
+
+Isn't it because it is lacking PySide or PyQt (for the Qt side)?
