@@ -1,41 +1,38 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] btcpayserver: fix update script
-Date: Thu, 30 Dec 2021 15:32:33 +0000
-Message-ID: <152729.patch.fa7999d954bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] btcpayserver: 1.3.6 -> 1.3.7
+Date: Thu, 30 Dec 2021 15:32:34 +0000
+Message-ID: <152729.patch.5b98e3826527@nixpkgs.nixlore.dev>
 In-Reply-To: <152729@nixpkgs.nixlore.dev>
 References: <152729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152729/commits/fa7999d954bcc7d16a72196238466f9a962921d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152729/commits/5b98e38265272b0db54ff385486596df3521c972
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The script was broken when nixpkgs-unstable was in NIX_PATH, which
-resulted in nix 2.5 being used instead of 2.3.
-It now works with nixpkgs-unstable and `nixpkgs-21.*`.
 ---
- pkgs/applications/blockchains/nbxplorer/util/update-common.sh | 4 ++--
+ pkgs/applications/blockchains/btcpayserver/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/nbxplorer/util/update-common.sh b/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
-index ed5076222405..8899bdd181de 100755
---- a/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
-+++ b/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p coreutils curl jq common-updater-scripts dotnet-sdk_3 git gnupg nix
-+#!nix-shell -i bash -p coreutils curl jq common-updater-scripts dotnet-sdk_3 git gnupg nixFlakes
- set -euo pipefail
+diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
+index 725bc8f2e9c5..691979c4de5d 100644
+--- a/pkgs/applications/blockchains/btcpayserver/default.nix
++++ b/pkgs/applications/blockchains/btcpayserver/default.nix
+@@ -3,13 +3,13 @@
  
- # This script uses the following env vars:
-@@ -17,7 +17,7 @@ scriptDir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
- nixpkgs=$(realpath "$scriptDir"/../../../../..)
+ buildDotnetModule rec {
+   pname = "btcpayserver";
+-  version = "1.3.6";
++  version = "1.3.7";
  
- evalNixpkgs() {
--  nix eval --raw "(with import \"$nixpkgs\" {}; $1)"
-+  nix eval --impure --raw --expr "(with import \"$nixpkgs\" {}; $1)"
- }
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-8SWbbdPx/cC7EWTkSbB/YqR13jaL76fFIjHPGL4rFyk=";
++    sha256 = "sha256-W8WRw42hMNUaQZlfrl73REGIvLcj6Vso9Axx53ENkx0=";
+   };
  
- getRepo() {
+   projectFile = "BTCPayServer/BTCPayServer.csproj";
