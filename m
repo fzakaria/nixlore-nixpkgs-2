@@ -1,17 +1,28 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sw_vers on the host and sw_vers from `darwin.DarwinTools` return different results when run on `macos-11`
-Date: Thu, 30 Dec 2021 11:34:41 +0000
-Message-ID: <152103.c1002990557@nixpkgs.nixlore.dev>
-In-Reply-To: <152103@nixpkgs.nixlore.dev>
-References: <152103@nixpkgs.nixlore.dev>
+Subject: Re: `jemalloc` build fails on aarch64-darwin
+Date: Thu, 30 Dec 2021 11:45:18 +0000
+Message-ID: <152056.c1002993714@nixpkgs.nixlore.dev>
+In-Reply-To: <152056@nixpkgs.nixlore.dev>
+References: <152056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152103#issuecomment-1002990557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152056#issuecomment-1002993714
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is essentially a duplicate of https://github.com/NixOS/nixpkgs/issues/101229 - we need to update the macOS SDK on x86_64 from 10.12 to something more recent.
+From `all-packages.nix`:
 
-sw_vers on aarch64-darwin works as expected (because we are at SDK 11.x there)
+```
+17291   jemalloc = callPackage ../development/libraries/jemalloc {
+17292     # tests fail with LLVM 11+
+17293     # https://github.com/jemalloc/jemalloc/issues/2091
+17294     stdenv = if stdenv.cc.isClang then llvmPackages_10.stdenv else stdenv;
+17295   };
+```
+
+
+LLVM 10.x is not compatible with aarch64-darwin and we can't use LLVM 11.x or later because of this upstream bug.
+
+So this issue is blocked until the upstream fixes https://github.com/jemalloc/jemalloc/issues/2091
