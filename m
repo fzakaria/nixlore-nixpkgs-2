@@ -1,76 +1,80 @@
 From: "Alexander Tsvyashchenko" <ndl@endl.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.dm-haiku: init at 0.0.5
-Date: Thu, 30 Dec 2021 17:23:17 +0000
-Message-ID: <152754.patch.2ac64bcc774a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.deepdish: init at 0.3.7
+Date: Thu, 30 Dec 2021 17:23:18 +0000
+Message-ID: <152754.patch.687e427f65eb@nixpkgs.nixlore.dev>
 In-Reply-To: <152754@nixpkgs.nixlore.dev>
 References: <152754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152754/commits/2ac64bcc774a47c22f529508abb9bbe1f10ed49e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152754/commits/687e427f65eb2a73c754dbb75ea99f5198577abe
 X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dm-haiku/default.nix       | 37 +++++++++++++++++++
+ .../python-modules/deepdish/default.nix       | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/dm-haiku/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deepdish/default.nix
 
-diff --git a/pkgs/development/python-modules/dm-haiku/default.nix b/pkgs/development/python-modules/dm-haiku/default.nix
+diff --git a/pkgs/development/python-modules/deepdish/default.nix b/pkgs/development/python-modules/deepdish/default.nix
 new file mode 100644
-index 000000000000..3453da7cf029
+index 000000000000..6ae9316a0f6d
 --- /dev/null
-+++ b/pkgs/development/python-modules/dm-haiku/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/deepdish/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
-+, fetchFromGitHub
++, fetchPypi
 +, buildPythonPackage
-+, jmp
-+, tabulate
++, numpy
++, scipy
++, tables
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dm-haiku";
-+  version = "0.0.5";
++  pname = "deepdish";
++  version = "0.3.7";
 +
-+  src = fetchFromGitHub {
-+    owner = "deepmind";
-+    repo = "dm-haiku";
-+    rev = "v${version}";
-+    sha256 = "1mdqjcka0m1div63ngba8w8z94id4c1h8xqmnq1xpmgkc79224wa";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1wqzwh3y0mjdyba5kfbvlamn561d3afz50zi712c7klkysz3mzva";
 +  };
 +
 +  propagatedBuildInputs = [
-+    jmp
-+    tabulate
++    numpy
++    scipy
++    tables
 +  ];
 +
 +  pythonImportsCheck = [
-+    "haiku"
++    "deepdish"
 +  ];
 +
-+  # Broken tests: `AttributeError: module 'haiku' has no attribute '_src'` + claims to require lots of specific dependencies like TF-nightly.
++  # checkInputs = [
++  #   pandas
++  # ];
++
++  # The tests are broken: `ModuleNotFoundError: No module named 'deepdish.six.conf'`
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Haiku is a simple neural network library for JAX developed by some of the authors of Sonnet.";
-+    homepage = "https://github.com/deepmind/dm-haiku";
++    description = "Flexible HDF5 saving/loading and other data science tools from the University of Chicago.";
++    homepage = "https://github.com/uchicago-cs/deepdish";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ ndl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index faf6d7be37a7..139747e87861 100644
+index 139747e87861..f091bab02e36 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2319,6 +2319,8 @@ in {
+@@ -2044,6 +2044,8 @@ in {
  
-   dmenu-python = callPackage ../development/python-modules/dmenu { };
+   deepdiff = callPackage ../development/python-modules/deepdiff { };
  
-+  dm-haiku = callPackage ../development/python-modules/dm-haiku { };
++  deepdish = callPackage ../development/python-modules/deepdish { };
 +
-   dm-sonnet = callPackage ../development/python-modules/dm-sonnet { };
+   deepmerge = callPackage ../development/python-modules/deepmerge { };
  
-   dm-tree = callPackage ../development/python-modules/dm-tree { };
+   deeptoolsintervals = callPackage ../development/python-modules/deeptoolsintervals { };
