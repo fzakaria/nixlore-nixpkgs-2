@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blinkpy: 0.17.1 -> 0.18.0
-Date: Thu, 30 Dec 2021 17:34:12 +0000
-Message-ID: <152740.r842021949@nixpkgs.nixlore.dev>
-In-Reply-To: <152740@nixpkgs.nixlore.dev>
-References: <152740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "buildDotnetModule: add passthru.fetch-deps"
+Date: Thu, 30 Dec 2021 17:34:13 +0000
+Message-ID: <152617.closed.1640885653@nixpkgs.nixlore.dev>
+In-Reply-To: <152617@nixpkgs.nixlore.dev>
+References: <152617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152740#pullrequestreview-842021949
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152617
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 152740 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.blinkpy
-- python39Packages.blinkpy
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Closed without merging.
