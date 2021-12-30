@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil: 0.9.5 -> 0.9.6
-Date: Thu, 30 Dec 2021 13:32:20 +0000
-Message-ID: <152696.merged.1640871140@nixpkgs.nixlore.dev>
-In-Reply-To: <152696@nixpkgs.nixlore.dev>
-References: <152696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc450: drop package
+Date: Thu, 30 Dec 2021 13:32:42 +0000
+Message-ID: <152681.r841908132@nixpkgs.nixlore.dev>
+In-Reply-To: <152681@nixpkgs.nixlore.dev>
+References: <152681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152696
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152681#pullrequestreview-841908132
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c923ed078cd7e4d66a2d20243ef86e7accbcd041.
+Approved.
+
+Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
