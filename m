@@ -1,43 +1,67 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pysimplegui: init at 4.55.1
-Date: Thu, 30 Dec 2021 17:26:37 +0000
-Message-ID: <152756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pysimplegui: init at 4.55.1
+Date: Thu, 30 Dec 2021 17:26:38 +0000
+Message-ID: <152756.patch.ef6096748dde@nixpkgs.nixlore.dev>
+In-Reply-To: <152756@nixpkgs.nixlore.dev>
+References: <152756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152756/commits/ef6096748ddea775e8e17f7d2b02ee3d3c18d4fc
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
-
-###### Motivation for this change
-- This lib provides a way to make GUIs easily in Python, thing that will be useful for NixOS mass adoption
-
-###### Things done
-- Package PySimpleGUI
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152756
-base-commit: 5f27768650034ef645dae68b84994d3c947aad59
+ .../python-modules/pysimplegui/default.nix    | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysimplegui/default.nix
+
+diff --git a/pkgs/development/python-modules/pysimplegui/default.nix b/pkgs/development/python-modules/pysimplegui/default.nix
+new file mode 100644
+index 000000000000..9542ffe1b3bb
+--- /dev/null
++++ b/pkgs/development/python-modules/pysimplegui/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, tkinter
++}:
++buildPythonPackage rec {
++  pname = "PySimpleGUI";
++  version = "4.55.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-nUDAoMK0w9Luk1hU5I1yT1CK5oEj9LrIByYS3Z5wfew=";
++  };
++
++  pythonImportsCheck = [ "PySimpleGUI" ];
++
++  propagatedBuildInputs = [
++    tkinter
++  ];
++
++  meta = with lib; {
++    description = "Python GUIs for Humans.";
++    homepage = "https://github.com/PySimpleGUI/PySimpleGUI";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ lucasew ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e44ce2f45e82..639e2b14eb43 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7359,6 +7359,8 @@ in {
+ 
+   pysigset = callPackage ../development/python-modules/pysigset { };
+ 
++  pysimplegui = callPackage ../development/python-modules/pysimplegui { };
++
+   pysingleton = callPackage ../development/python-modules/pysingleton { };
+ 
+   pyslurm = callPackage ../development/python-modules/pyslurm {
