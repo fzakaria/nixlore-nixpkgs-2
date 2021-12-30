@@ -1,22 +1,20 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.{brother-ql,packbits}: init
-Date: Thu, 30 Dec 2021 21:56:17 +0000
-Message-ID: <152807.rc776876218@nixpkgs.nixlore.dev>
-In-Reply-To: <152807.rc776874295@nixpkgs.nixlore.dev>
-References: <152807@nixpkgs.nixlore.dev> <152807.rc776874295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] epson-escpr2: 1.1.42 -> 1.1.45
+Date: Thu, 30 Dec 2021 22:00:35 +0000
+Message-ID: <152815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152807#discussion_r776876218
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152815
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1320,6 +1320,8 @@ in {
->  
->    brother = callPackage ../development/python-modules/brother { };
->  
-> +  brother_ql = callPackage ../development/python-modules/brother_ql { };
+Bot-based backport to `release-21.11`, triggered by a label in #152324.
 
-Done, thanks!
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152815
+base-commit: c7295777c97308ba7b0399c23d1e8bf15a1c7815
