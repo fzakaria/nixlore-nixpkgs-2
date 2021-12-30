@@ -1,30 +1,19 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] entt: add platforms
-Date: Thu, 30 Dec 2021 10:24:10 +0000
-Message-ID: <152668.patch.f13cf8468152@nixpkgs.nixlore.dev>
-In-Reply-To: <152668@nixpkgs.nixlore.dev>
-References: <152668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CockroachDB: 20.1.8 -> {20.2.18, 21.1.13, 21.2.4}
+Date: Thu, 30 Dec 2021 10:25:16 +0000
+Message-ID: <152626.rc776663861@nixpkgs.nixlore.dev>
+In-Reply-To: <152626@nixpkgs.nixlore.dev>
+References: <152626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152668/commits/f13cf84681527f7fcce1cf514b9a032e3f207b3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152626#discussion_r776663861
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/entt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/servers/sql/cockroachdb/gopkg.nix b/pkgs/servers/sql/cockroachdb/gopkg.nix
+> @@ -0,0 +1,70 @@
+> +# old way of building cockroach with go packages
 
-diff --git a/pkgs/development/libraries/entt/default.nix b/pkgs/development/libraries/entt/default.nix
-index f8d1bce9fc88..c514e3d78003 100644
---- a/pkgs/development/libraries/entt/default.nix
-+++ b/pkgs/development/libraries/entt/default.nix
-@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/skypjack/entt";
-     description = "A header-only, tiny and easy to use library for game programming and much more written in modern C++";
-     maintainers = with maintainers; [ twey ];
-+    platforms = platforms.all;
-     license = licenses.mit;
-   };
- }
+Is this file still used? It seems you're using `generic.nix` to build 20.2.
