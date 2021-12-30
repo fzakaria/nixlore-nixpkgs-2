@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] funkwhale: init at 1.2.1
-Date: Thu, 30 Dec 2021 04:11:12 +0000
-Message-ID: <152160.rc776562148@nixpkgs.nixlore.dev>
-In-Reply-To: <152160.patch.1bddc1d80050@nixpkgs.nixlore.dev>
-References: <152160@nixpkgs.nixlore.dev> <152160.patch.1bddc1d80050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: fix aarch64 test
+Date: Thu, 30 Dec 2021 05:32:02 +0000
+Message-ID: <152422.c1002879582@nixpkgs.nixlore.dev>
+In-Reply-To: <152422@nixpkgs.nixlore.dev>
+References: <152422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152160#discussion_r776562148
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152422#issuecomment-1002879582
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/funkwhale/default.nix b/pkgs/servers/web-apps/funkwhale/default.nix
-> @@ -0,0 +1,158 @@
-> [...]
-> +  ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/lib
-> +    cp -r $src/api $out/lib/funkwhale
-> +
-> +    chmod +w $out/lib/funkwhale
-> +    cp -r ${frontend}/ $out/lib/funkwhale/front
+> Do you have a link to a failing test or some more explanation of why audit is needed in PATH? I don't see anything calling audit directly in there.. Even moreso if that is only required for aarch64.
 
-This breaks eval tests 🤷
+You can see that only x86_64 does not need it:
+
+https://github.com/iovisor/bcc/blob/b82de2db5eece171decc5205f8a426cf8790d19e/src/python/bcc/syscall.py#L384
