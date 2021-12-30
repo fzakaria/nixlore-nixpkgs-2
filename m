@@ -1,17 +1,17 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: install bundled Node.js scripts
-Date: Wed, 29 Dec 2021 23:59:31 +0000
-Message-ID: <152596.r841661066@nixpkgs.nixlore.dev>
-In-Reply-To: <152596@nixpkgs.nixlore.dev>
-References: <152596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "buildDotnetModule: add passthru.fetch-deps"
+Date: Thu, 30 Dec 2021 00:19:07 +0000
+Message-ID: <152617.c1002822386@nixpkgs.nixlore.dev>
+In-Reply-To: <152617@nixpkgs.nixlore.dev>
+References: <152617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152596#pullrequestreview-841661066
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152617#issuecomment-1002822386
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Agreed, I talked with Ivar, and they said that they would try to find a fix in the next few days. Until then they agreed that it would be best to revert it. 
 
-Reviewed-by: kfollesdal <kfollesdal@users.noreply.github.com>
+If I knew why this would be happening I would have submitted a patch for that, but this code is definitely at fault. When I uncommented it, then my own passthru attribute worked as expected
