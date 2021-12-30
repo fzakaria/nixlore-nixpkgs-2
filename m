@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cogitri" <Cogitri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgbrd-grabber: 7.5.1 -> 7.7.0
-Date: Thu, 30 Dec 2021 16:21:58 +0000
-Message-ID: <152738.patch.d4c3973092ac@nixpkgs.nixlore.dev>
-In-Reply-To: <152738@nixpkgs.nixlore.dev>
-References: <152738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-text-editor: init at 41.1
+Date: Thu, 30 Dec 2021 16:25:05 +0000
+Message-ID: <152739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152738/commits/d4c3973092acda3f7a342d7690c2de5b946823ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152739
+X-GitHub-Login: Cogitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/imgbrd-grabber/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/imgbrd-grabber/default.nix b/pkgs/applications/graphics/imgbrd-grabber/default.nix
-index e9f415f722dc..561e41d1de14 100644
---- a/pkgs/applications/graphics/imgbrd-grabber/default.nix
-+++ b/pkgs/applications/graphics/imgbrd-grabber/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "imgbrd-grabber";
--  version = "7.5.1";
-+  version = "7.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "Bionus";
-     repo = "imgbrd-grabber";
-     rev = "v${version}";
--    sha256 = "sha256-40JCdtRhAQpz2lBGmYh2MgA9rRzHmOZx7lWW0IbfjP4=";
-+    sha256 = "sha256-Mym/fuV9YVyj5w8U9KlZ/wuwnnC3K5TGNo9RrAFHI5g=";
-     fetchSubmodules = true;
-   };
- 
+GNOME is working on a new text editor that's scheduled to become the default one eventually, replacing GEdit. If the GNOME team would rather not adopt maintainership for this already, I can take maintainership of it for now.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152739
+base-commit: 9cfd3f123084ad47d6e968a8df369d1009d3be7e
