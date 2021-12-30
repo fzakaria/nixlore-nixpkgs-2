@@ -1,42 +1,45 @@
-From: "squarepear" <squarepear@users.noreply.github.com>
+From: "Jeffrey Harmon" <16364318+SquarePear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openrgb: 0.6 -> 0.7
-Date: Thu, 30 Dec 2021 14:26:51 +0000
-Message-ID: <152714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrgb: 0.6 -> 0.7
+Date: Thu, 30 Dec 2021 14:26:52 +0000
+Message-ID: <152714.patch.5edad5a05a87@nixpkgs.nixlore.dev>
+In-Reply-To: <152714@nixpkgs.nixlore.dev>
+References: <152714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152714/commits/5edad5a05a87ab997896cf1992945ab8a85b04ec
 X-GitHub-Login: squarepear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update package for newest features.
-
-I haven't contributed a package update before. I'm pretty sure I did the hash correctly, but please let me know if I missed something.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152714
-base-commit: ed6414333dd73e93810bcd2e3f2c21c241a0ac57
+ pkgs/applications/misc/openrgb/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
+index eeff215679ad..284339b13ee5 100644
+--- a/pkgs/applications/misc/openrgb/default.nix
++++ b/pkgs/applications/misc/openrgb/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, mkDerivation, fetchFromGitLab, qmake, libusb1, hidapi, pkg-config, coreutils }:
++{ lib, mkDerivation, fetchFromGitLab, qmake, libusb1, hidapi, pkg-config, coreutils, mbedtls }:
+ 
+ mkDerivation rec {
+   pname = "openrgb";
+-  version = "0.6";
++  version = "0.7";
+ 
+   src = fetchFromGitLab {
+     owner = "CalcProgrammer1";
+     repo = "OpenRGB";
+     rev = "release_${version}";
+-    sha256 = "sha256-x/wGD39Jm/kmcTEZP3BnLXxyv/jkPOJd6mLCO0dp5wM=";
++    sha256 = "0xhfaz0b74nfnh7il2cz5c0338xlzay00g6hc2h3lsncarj8d5n7";
+   };
+ 
+   nativeBuildInputs = [ qmake pkg-config ];
+-  buildInputs = [ libusb1 hidapi ];
++  buildInputs = [ libusb1 hidapi mbedtls ];
+ 
+   installPhase = ''
+     runHook preInstall
