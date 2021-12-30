@@ -1,64 +1,41 @@
 From: "Ivan Jager" <aij+git@mrph.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/hardware/hackrf: new module
-Date: Thu, 30 Dec 2021 18:40:52 +0000
-Message-ID: <152770.patch.ca0fbf9739e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/hardware/rtl-sdr: Fix description
+Date: Thu, 30 Dec 2021 18:40:53 +0000
+Message-ID: <152770.patch.0d7fc6f090aa@nixpkgs.nixlore.dev>
 In-Reply-To: <152770@nixpkgs.nixlore.dev>
 References: <152770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152770/commits/ca0fbf9739e0b214b7e3f74c1bdfa4d258b827ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152770/commits/0d7fc6f090aa5e66f39578fc67ea238f1daa9ef0
 X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a very this module to enable the
-hackrf udev rules and ensure the "plugdev"
-group they use exists.
 ---
- nixos/modules/hardware/hackrf.nix | 23 +++++++++++++++++++++++
- nixos/modules/module-list.nix     |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 nixos/modules/hardware/hackrf.nix
+ nixos/modules/hardware/rtl-sdr.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/hardware/hackrf.nix b/nixos/modules/hardware/hackrf.nix
-new file mode 100644
-index 000000000000..7f03b765bbda
---- /dev/null
-+++ b/nixos/modules/hardware/hackrf.nix
-@@ -0,0 +1,23 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg = config.hardware.hackrf;
-+
-+in
-+{
-+  options.hardware.hackrf = {
+diff --git a/nixos/modules/hardware/rtl-sdr.nix b/nixos/modules/hardware/rtl-sdr.nix
+index 9605c7967f61..e85fc04e29bb 100644
+--- a/nixos/modules/hardware/rtl-sdr.nix
++++ b/nixos/modules/hardware/rtl-sdr.nix
+@@ -5,10 +5,14 @@ let
+ 
+ in {
+   options.hardware.rtl-sdr = {
+-    enable = lib.mkEnableOption ''
+-      Enables rtl-sdr udev rules, ensures 'plugdev' group exists, and blacklists DVB kernel modules.
+-      This is a prerequisite to using devices supported by rtl-sdr without being root, since rtl-sdr USB descriptors will be owned by plugdev through udev.
+-    '';
 +    enable = lib.mkOption {
 +      type = lib.types.bool;
 +      default = false;
 +      description = ''
-+        Enables hackrf udev rules and ensures 'plugdev' group exists.
-+        This is a prerequisite to using HackRF devices without being root, since HackRF USB descriptors will be owned by plugdev through udev.
-+      '';
++        Enables rtl-sdr udev rules, ensures 'plugdev' group exists, and blacklists DVB kernel modules.
++        This is a prerequisite to using devices supported by rtl-sdr without being root, since rtl-sdr USB descriptors will be owned by plugdev through udev.
++       '';
 +    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    services.udev.packages = [ pkgs.hackrf ];
-+    users.groups.plugdev = { };
-+  };
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 30ad0db459ef..de270a149ee1 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -53,6 +53,7 @@
-   ./hardware/flirc.nix
-   ./hardware/gpgsmartcards.nix
-   ./hardware/i2c.nix
-+  ./hardware/hackrf.nix
-   ./hardware/sensor/hddtemp.nix
-   ./hardware/sensor/iio.nix
-   ./hardware/keyboard/teck.nix
+   };
+ 
+   config = lib.mkIf cfg.enable {
