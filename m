@@ -1,35 +1,39 @@
-From: "Arnout Kroeze" <git@arnoutkroeze.nl>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] maintainers: add arnoutkroeze
-Date: Thu, 30 Dec 2021 07:07:18 +0000
-Message-ID: <152646.patch.e6e1bb9be8b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] interactsh: 0.0.6 -> 0.0.7
+Date: Thu, 30 Dec 2021 07:07:19 +0000
+Message-ID: <152646.patch.b0779163d20c@nixpkgs.nixlore.dev>
 In-Reply-To: <152646@nixpkgs.nixlore.dev>
 References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/e6e1bb9be8b381201c26c7000e6308bfe835aebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/b0779163d20cbf1eeb5cd7eba538a1194fb40155
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ (#152747)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/misc/interactsh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c78ac6d69b43..04fc86ef97c8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -946,6 +946,12 @@
-     githubId = 59696216;
-     name = "Arnold Farkas";
+diff --git a/pkgs/tools/misc/interactsh/default.nix b/pkgs/tools/misc/interactsh/default.nix
+index 7da2a7fe729e..39511f567fd3 100644
+--- a/pkgs/tools/misc/interactsh/default.nix
++++ b/pkgs/tools/misc/interactsh/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "interactsh";
+-  version = "0.0.6";
++  version = "0.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-9h2RdP0rVmStl+obMbBHcbfiOBiJ/2sbk2XvH3YaHRo=";
++    sha256 = "sha256-TP2U2gQHmpAFHr5uh7MCNXZ22k8+U4h0bBxkMiMzof0=";
    };
-+  arnoutkroeze = {
-+    email = "nixpkgs@arnoutkroeze.nl";
-+    github = "arnoutkroeze";
-+    githubId = 37151054;
-+    name = "Arnout Kroeze";
-+  };
-   arobyn = {
-     email = "shados@shados.net";
-     github = "shados";
+ 
+   vendorSha256 = "sha256-9ehliyOCrWSDHVtmuUFBdw4BY6ygOvr2JxxJ3TvmSFU=";
