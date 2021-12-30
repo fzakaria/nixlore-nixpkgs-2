@@ -1,15 +1,60 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-gmmlib: 21.3.3 -> 22.0.1, intel-media-driver: 21.4.3 -> 22.1.0
-Date: Thu, 30 Dec 2021 14:46:40 +0000
-Message-ID: <150138.merged.1640875600@nixpkgs.nixlore.dev>
-In-Reply-To: <150138@nixpkgs.nixlore.dev>
-References: <150138@nixpkgs.nixlore.dev>
+Subject: Re: lxqt keyboard layout issue
+Date: Thu, 30 Dec 2021 18:21:21 +0000
+Message-ID: <150390.c1003135668@nixpkgs.nixlore.dev>
+In-Reply-To: <150390@nixpkgs.nixlore.dev>
+References: <150390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150138
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150390#issuecomment-1003135668
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09930ec7d090cdffd0f66783c94c98c7f7529bfc.
+Usually I test changes to desktop environments with a virtual machine.
+
+1. First I need a local copy of the nixpkgs repository.
+   ```console
+   $ git clone https://github.com/NixOS/nixpkgs.git
+   $ cd nixpkgs
+   ```
+2. Then I get a copy of the PR branch
+   ```console
+   $ git checkout -b romildo-upd.lxqt-config master
+   $ git pull https://github.com/romildo/nixpkgs.git upd.lxqt-config
+   ```
+4. I also prepare a configuration file for a basic machine: `configuration-lxqt.nix`
+   ```nix
+   { config, pkgs, ... }:
+
+   {
+     fileSystems."/" = { device = "/dev/sda1"; fsType = "ext4"; };
+       
+     boot.loader.systemd-boot.enable = true;
+     boot.loader.efi.canTouchEfiVariables = true;
+
+     environment.systemPackages = with pkgs; [
+       vim
+     ];
+
+     services.xserver.enable = true;
+     services.xserver.displayManager.lightdm.enable = true;
+     services.xserver.desktopManager.lxqt.enable = true;
+
+     users.extraUsers.guest = {
+       isNormalUser = true;
+       uid = 1100;
+       initialPassword = "g";
+       extraGroups = [ "wheel" ];
+     };
+   }
+   ```
+4. Then I build the system as a virtual machine:
+   ```console
+   $ nixos-rebuild build-vm --option sandbox true -I nixpkgs=. -I nixos-config=configuration-lxqt.nix
+   ```
+5. And finally I run the virtual machine:
+   ```console
+   $ QEMU_OPTS="-m 1G,slots=3,maxmem=4G" result/bin/run-nixos-vm
+   ```
