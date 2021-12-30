@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cherryblossom000" <cherryblossom000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Add vcpkg
-Date: Wed, 29 Dec 2021 15:06:37 +0000
-Message-ID: <151096.c1002638909@nixpkgs.nixlore.dev>
-In-Reply-To: <151096@nixpkgs.nixlore.dev>
-References: <151096@nixpkgs.nixlore.dev>
+Subject: Re: Idris2: compiled executables are broken on Mac
+Date: Thu, 30 Dec 2021 00:59:08 +0000
+Message-ID: <151223.c1002830011@nixpkgs.nixlore.dev>
+In-Reply-To: <151223@nixpkgs.nixlore.dev>
+References: <151223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151096#issuecomment-1002638909
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151223#issuecomment-1002830011
+X-GitHub-Login: cherryblossom000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/installing-vcpkg-on-macos-using-nix/16852/1
+Another workaround it to symlink the `libidris2_support.dylib` into `/usr/local/lib` (`ln -s /nix/store/3c286s013wsbb6f5mx3vpskfag8w6ql7-idris2-0.5.1/lib/libidris2_support.dylib /usr/local/lib/libidris2_support.dylib`). That way the `:exec` command in the REPL works as well.
