@@ -1,36 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?=E2=99=AA_hiljusti_=F0=9F=8E=AE?= <hiljusti@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python38Packages.pywbem: 1.3.0 -> 1.4.0
-Date: Thu, 30 Dec 2021 07:07:37 +0000
-Message-ID: <152646.patch.3447ac99bb23@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] sigi: init at 2.1.1
+Date: Thu, 30 Dec 2021 07:07:38 +0000
+Message-ID: <152646.patch.bea08efd6853@nixpkgs.nixlore.dev>
 In-Reply-To: <152646@nixpkgs.nixlore.dev>
 References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/3447ac99bb23d8ce98a454e2bafe91230b1012a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/bea08efd6853a54b31152b52cbc84ea824fdf1f0
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pywbem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/sigi/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/misc/sigi/default.nix
 
-diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
-index 3e1f37d26b06..db7bd82b652b 100644
---- a/pkgs/development/python-modules/pywbem/default.nix
-+++ b/pkgs/development/python-modules/pywbem/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/applications/misc/sigi/default.nix b/pkgs/applications/misc/sigi/default.nix
+new file mode 100644
+index 000000000000..2d64883d0083
+--- /dev/null
++++ b/pkgs/applications/misc/sigi/default.nix
+@@ -0,0 +1,24 @@
++{ lib, rustPlatform, fetchFromGitHub, testVersion, sigi }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "sigi";
++  version = "2.1.1";
++
++  src = fetchFromGitHub {
++    owner = "hiljusti";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-y0m1AQE5qoUfPZjJfo7w5h+zZ1pbz8FkLFDM13MTWvQ=";
++  };
++
++  cargoSha256 = "sha256-NTjL57Y1Uzk5F34BW3lB3xUpD60Opt0fGWuXHQU5L3g=";
++
++  passthru.tests.version = testVersion { package = sigi; };
++
++  meta = with lib; {
++    description = "CLI tool for organization and planning";
++    homepage = "https://github.com/hiljusti/sigi";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ hiljusti ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9e8217db9ab..36b931400b31 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9618,6 +9618,8 @@ with pkgs;
  
- buildPythonPackage rec {
-   pname = "pywbem";
--  version = "1.3.0";
-+  version = "1.4.0";
+   sigal = callPackage ../applications/misc/sigal { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5df0af28f81891a3914a12f3a30b11b1981f7b30e09c5a42c011797e7fce9b6a";
-+    sha256 = "52f668f7ee1f03bdd80485692b648588b3e1909e2dc0754dceca497f5e9cf059";
-   };
++  sigi = callPackage ../applications/misc/sigi { };
++
+   sigil = libsForQt5.callPackage ../applications/editors/sigil { };
  
-   propagatedBuildInputs = [
+   signald = callPackage ../applications/networking/instant-messengers/signald { };
