@@ -1,28 +1,25 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.datafusion: init at 0.4.0
-Date: Thu, 30 Dec 2021 23:57:44 +0000
-Message-ID: <152763.rc776894404@nixpkgs.nixlore.dev>
-In-Reply-To: <152763.patch.114f62060dbf@nixpkgs.nixlore.dev>
-References: <152763@nixpkgs.nixlore.dev> <152763.patch.114f62060dbf@nixpkgs.nixlore.dev>
+Date: Thu, 30 Dec 2021 23:58:18 +0000
+Message-ID: <152763.rc776894443@nixpkgs.nixlore.dev>
+In-Reply-To: <152763.patch.07d4a931fe69@nixpkgs.nixlore.dev>
+References: <152763@nixpkgs.nixlore.dev> <152763.patch.07d4a931fe69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152763#discussion_r776894404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152763#discussion_r776894443
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/datafusion/default.nix b/pkgs/development/python-modules/datafusion/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  checkInputs = [ pytest ];
-> +  pythonImportsCheck = [ "datafusion" ];
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -213,6 +214,12 @@ stdenv.mkDerivation rec {
+>        ];
+>      in
+>      lib.optionalString doInstallCheck "-${builtins.concatStringsSep ":" filteredTests}";
 > +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    pytest --pyargs "${pname}"
-> +    runHook postCheck
-> +  '';
+> +  preInstallCheck = ''
+> +    export HOME
+> +    HOME="$(mktemp -d)"
 
-```suggestion
-```
+Why?
