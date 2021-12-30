@@ -1,40 +1,35 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "Carl Richard Theodor" <carl.schneider+github@ruhr-uni-bochum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] kup: init at 0.9.1
-Date: Thu, 30 Dec 2021 07:06:01 +0000
-Message-ID: <152646@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] slic3r: use boost172 (#153276)
+Date: Thu, 30 Dec 2021 07:06:02 +0000
+Message-ID: <152646.patch.a2531855aaf8@nixpkgs.nixlore.dev>
+In-Reply-To: <152646@nixpkgs.nixlore.dev>
+References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/a2531855aaf857139ec0583eed720f38d6b24261
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add package for KDE backup application **Kup**
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This fixes the regression due to a boost version bump.
+It pins the used version to boost172.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152646
-base-commit: c4377767bb43e6c52efa7aadc86b6fb68178acf5
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86a1b3aeedc2..b9e5be50243c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28562,7 +28562,9 @@ with pkgs;
+ 
+   ly = callPackage ../applications/display-managers/ly { };
+ 
+-  slic3r = callPackage ../applications/misc/slic3r { };
++  slic3r = callPackage ../applications/misc/slic3r {
++    boost = boost172; # Building fails with Boost >1.72 due to boost/detail/endian.hpp missing
++  };
+ 
+   curaengine_stable = callPackage ../applications/misc/curaengine/stable.nix { };
+   cura_stable = callPackage ../applications/misc/cura/stable.nix {
