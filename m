@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgui: 1.85 -> 1.86
-Date: Thu, 30 Dec 2021 16:32:50 +0000
-Message-ID: <152742.patch.1e83d7ddcddb@nixpkgs.nixlore.dev>
-In-Reply-To: <152742@nixpkgs.nixlore.dev>
-References: <152742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: fix version info
+Date: Thu, 30 Dec 2021 16:33:45 +0000
+Message-ID: <152705.merged.1640882025@nixpkgs.nixlore.dev>
+In-Reply-To: <152705@nixpkgs.nixlore.dev>
+References: <152705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152742/commits/1e83d7ddcddbadde82e8378059dcdf399a69be3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152705
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/imgui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/imgui/default.nix b/pkgs/development/libraries/imgui/default.nix
-index 94dd9f95d390..038c5a036200 100644
---- a/pkgs/development/libraries/imgui/default.nix
-+++ b/pkgs/development/libraries/imgui/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "imgui";
--  version = "1.85";
-+  version = "1.86";
- 
-   src = fetchFromGitHub {
-     owner = "ocornut";
-     repo = "imgui";
-     rev = "v${version}";
--    sha256 = "sha256-HQsGlsvmf3ikqhGnJHf/d6SRCY/QDeW7XUTwXQH/JYE=";
-+    sha256 = "sha256-NuyWrtD+/bRkMlsvU0gNkQhDJVlSPPWhBELN/AtYRwk=";
-   };
- 
-   dontBuild = true;
+Merged into master as 197390f0a4186b3c44abb98f104f896e08e71232.
