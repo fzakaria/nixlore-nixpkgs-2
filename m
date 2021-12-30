@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-21.11] python3Packages.angr, python3Packages.keystone-engine: fix build for non-x86 linux
-Date: Thu, 30 Dec 2021 06:07:56 +0000
-Message-ID: <152642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.angr: fix build for non-x86 linux
+Date: Thu, 30 Dec 2021 06:07:57 +0000
+Message-ID: <152642.patch.7c7f755a66bc@nixpkgs.nixlore.dev>
+In-Reply-To: <152642@nixpkgs.nixlore.dev>
+References: <152642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152642/commits/7c7f755a66bc61e298129eee912f647a068357e3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #152634.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 6a733a18fd45acc72a87ddcbd606ac8b6e0918cb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152642
-base-commit: cec1018ccafab162e811a2d00413cec1549375df
+ pkgs/development/python-modules/angr/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index c85c5d6bd639..140806df09fa 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , ailment
+ , archinfo
+ , buildPythonPackage
+@@ -54,6 +55,8 @@ buildPythonPackage rec {
+     sha256 = "sha256-lRoJZX7HPZE6y7v5AuU1C6sjOIXXefv8M/qPiNQtobw=";
+   };
+ 
++  setupPyBuildFlags = lib.optionals stdenv.isLinux [ "--plat-name" "linux" ];
++
+   propagatedBuildInputs = [
+     ailment
+     archinfo
