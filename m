@@ -1,43 +1,90 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/openrgb: init module
-Date: Thu, 30 Dec 2021 20:02:18 +0000
-Message-ID: <152791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/openrgb: init module
+Date: Thu, 30 Dec 2021 20:02:19 +0000
+Message-ID: <152791.patch.a2bcf8564d43@nixpkgs.nixlore.dev>
+In-Reply-To: <152791@nixpkgs.nixlore.dev>
+References: <152791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152791/commits/a2bcf8564d4367c4210e060dd8b3b75acb4c96ed
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To celebrate 0.7. Also to make a video on how to create a nixos module
-
-closes: https://github.com/NixOS/nixpkgs/pull/125413
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152791
-base-commit: 859516a1a5af797ab11ac7597aa77a670877d87f
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/hardware/openrgb.nix | 52 +++++++++++++++++++++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/openrgb.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5568577909b9..50446e3ee598 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -455,6 +455,7 @@
+   ./services/hardware/lcd.nix
+   ./services/hardware/lirc.nix
+   ./services/hardware/nvidia-optimus.nix
++  ./services/hardware/openrgb.nix
+   ./services/hardware/pcscd.nix
+   ./services/hardware/pommed.nix
+   ./services/hardware/power-profiles-daemon.nix
+diff --git a/nixos/modules/services/hardware/openrgb.nix b/nixos/modules/services/hardware/openrgb.nix
+new file mode 100644
+index 000000000000..12438f01e524
+--- /dev/null
++++ b/nixos/modules/services/hardware/openrgb.nix
+@@ -0,0 +1,52 @@
++{ pkgs, lib, config, ... }:
++
++with lib;
++
++let
++  cfg = config.services.hardware.openrgb;
++in {
++  options.services.hardware.openrgb = {
++    enable = mkEnableOption (lib.mdDoc "OpenRGB server");
++
++    package = mkOption {
++      type = types.package;
++      default = pkgs.openrgb;
++      defaultText = literalMD "pkgs.openrgb";
++      description = lib.mdDoc "Set version of openrgb package to use.";
++    };
++
++    motherboard = mkOption {
++      type = types.nullOr (types.enum [ "amd" "intel" ]);
++      default = null;
++      description = lib.mdDoc "CPU family of motherboard. Allows for addition motherboard i2c support.";
++    };
++
++    server.port = mkOption {
++      type = types.port;
++      default = 6742;
++      description = lib.mdDoc "Set server port of openrgb.";
++    };
++
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    services.udev.packages = [ cfg.package ];
++
++    boot.kernelModules = [ "i2c-dev" ]
++     ++ lib.optionals (cfg.motherboard == "amd") [ "i2c-piix" ]
++     ++ lib.optionals (cfg.motherboard == "intel") [ "i2c-i801" ];
++
++    systemd.services.openrgb = {
++      description = "OpenRGB server daemon";
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        ExecStart = "${cfg.package}/bin/openrgb --server --server-port ${toString cfg.server.port}";
++        Restart = "always";
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ jonringer ];
++}
