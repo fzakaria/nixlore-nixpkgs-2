@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tartan: init at unstable-2020-06-18
-Date: Thu, 30 Dec 2021 15:30:22 +0000
-Message-ID: <151368.merged.1640878222@nixpkgs.nixlore.dev>
-In-Reply-To: <151368@nixpkgs.nixlore.dev>
-References: <151368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Add timetagger
+Date: Thu, 30 Dec 2021 21:39:47 +0000
+Message-ID: <151364.r842097143@nixpkgs.nixlore.dev>
+In-Reply-To: <151364@nixpkgs.nixlore.dev>
+References: <151364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151368
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151364#pullrequestreview-842097143
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdb0e1fa360e83b21d49e720fe994fda33c3ec54.
+Approved.
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
