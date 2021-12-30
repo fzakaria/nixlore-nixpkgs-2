@@ -1,56 +1,24 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vimPlugins.statix: Duplicated vim plugin
-Date: Thu, 30 Dec 2021 23:31:48 +0000
-Message-ID: <152828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pglast: 3.7 -> 3.8
+Date: Thu, 30 Dec 2021 23:33:23 +0000
+Message-ID: <152777.r842118020@nixpkgs.nixlore.dev>
+In-Reply-To: <152777@nixpkgs.nixlore.dev>
+References: <152777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152828
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152777#pullrequestreview-842118020
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Approved.
 
-When adding `vimPlugins.statix` as a `neovim` plugin I get: `ERROR - Duplicated vim plugin: statix`.
+LGTM
 
-### Steps To Reproduce
+Result of nixpkgs-review pr 152777 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-```nix
-{
-  home-manager.users.austin = { pkgs, ... }: {
-    programs.neovim = {
-      enable = true;
-      plugins = with pkgs.vimPlugins; [ statix ];
-    };
-  };
-}
-```
+- python38Packages.pglast
+- python39Packages.pglast
 
-### Expected behavior
-
-`nixos-rebuild` completes without issue.
-
-### Additional context
-
-I have plenty of other vim plugins added in the exact same manner without issue.
-
-### Notify maintainers
-
-@jlesquembre @figsoda @nerdypepper 
-
-### Metadata
-
-```yaml
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.11, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.6.0pre20211217_6e6e998`
- - channels(root): `"home-manager, nixos"`
- - channels(austin): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/152828
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
