@@ -1,32 +1,37 @@
-From: "Alexander Tsvyashchenko" <ndl@endl.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.tensorboardx: fix build (#152974)
-Date: Thu, 30 Dec 2021 07:06:10 +0000
-Message-ID: <152646.patch.1f57bd1d1f1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python38Packages.types-decorator: 5.1.1 -> 5.1.2
+Date: Thu, 30 Dec 2021 07:06:11 +0000
+Message-ID: <152646.patch.fbcb4ccb71b0@nixpkgs.nixlore.dev>
 In-Reply-To: <152646@nixpkgs.nixlore.dev>
 References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/1f57bd1d1f1d1c95080faeeff77ce8df2b6f63ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/fbcb4ccb71b0dcf6414e64974a6ef935e346e547
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tensorboardx/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/types-decorator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
-index 603d2a1cc2b2..2127d2275678 100644
---- a/pkgs/development/python-modules/tensorboardx/default.nix
-+++ b/pkgs/development/python-modules/tensorboardx/default.nix
-@@ -63,6 +63,9 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # we are not interested in linting errors
-     "tests/test_lint.py"
-+    # breaks with `RuntimeError: cannot schedule new futures after interpreter shutdown`
-+    # Upstream tracking bug: https://github.com/lanpa/tensorboardX/issues/652
-+    "tests/test_pr_curve.py"
-   ];
+diff --git a/pkgs/development/python-modules/types-decorator/default.nix b/pkgs/development/python-modules/types-decorator/default.nix
+index 5d162f1c3f7a..4436c5a2a6a4 100644
+--- a/pkgs/development/python-modules/types-decorator/default.nix
++++ b/pkgs/development/python-modules/types-decorator/default.nix
+@@ -5,12 +5,12 @@
  
-   meta = with lib; {
+ buildPythonPackage rec {
+   pname = "types-decorator";
+-  version = "5.1.1";
++  version = "5.1.2";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-WBcQj9v71OppsQcrG1fJpyakF4z9CBYMtb1PmTdptsE=";
++    sha256 = "b3dd9027af1131b4e55ccd09248b7accc7a02d567139e2009ed20db13cf90600";
+   };
+ 
+   # Modules doesn't have tests
