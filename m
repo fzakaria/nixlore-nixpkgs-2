@@ -1,37 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htmldoc: 1.9.13 -> 1.9.14
-Date: Thu, 30 Dec 2021 15:51:41 +0000
-Message-ID: <152734.patch.bac8033044a7@nixpkgs.nixlore.dev>
-In-Reply-To: <152734@nixpkgs.nixlore.dev>
-References: <152734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btcpayserver: 1.3.6 -> 1.3.7
+Date: Thu, 30 Dec 2021 15:55:31 +0000
+Message-ID: <152729.r841980481@nixpkgs.nixlore.dev>
+In-Reply-To: <152729@nixpkgs.nixlore.dev>
+References: <152729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152734/commits/bac8033044a70894d6d18e05ce191bf425e8a571
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152729#pullrequestreview-841980481
+X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/htmldoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/typesetting/htmldoc/default.nix b/pkgs/tools/typesetting/htmldoc/default.nix
-index e29447011bc3..cd48a3fd8765 100644
---- a/pkgs/tools/typesetting/htmldoc/default.nix
-+++ b/pkgs/tools/typesetting/htmldoc/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "htmldoc";
--  version = "1.9.13";
-+  version = "1.9.14";
-   src = fetchFromGitHub {
-     owner = "michaelrsweet";
-     repo = "htmldoc";
-     rev = "v${version}";
--    sha256 = "sha256-wAqH3BKNYbOXMbnaRhz4QZ/49stxC2Qf+yatKBv0i68=";
-+    sha256 = "sha256-mPykntRKu2NrIIGYGNCATUC3k/dvRmVkjHyhBeFfQ2U=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+```
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+ACK 5b98e38265272b0db54ff385486596df3521c972
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEiDOlIkszv4ojhh+OtgROy6La5dAFAmHN06UACgkQtgROy6La
+5dCbzBAAlc/kUp1AMWmmnxNsRajo1aOAy5XHVIA0/KgtEu8Rxg+JYJWH3TVw6eB2
+KQvFmjMcHTy54+D+FtrdCd+4SlKxf1dBl2FKO5/DJAPXlLMFP+RnNcsaX28Vq9yU
+dXzm6jI9APxS6qv25wcY2rc2ZJni426UKDkcXdmyn7DY2bk+AVI8yLmBfXyOCKMu
+Pe8CgD9ieH6th9CTj0LzM55v7jIE5UZxstDpHyAsjllA71atngeFX+vWZ21CguMK
+3FVVkvcT3UR2wwG+JkOfmN8tY+WsnCfMQYQLwE+Hh0Ml6+5IK3FkJCIzJ8owUu3X
+QQpetv04Yd/rLrigk7B8mLmBk0Ig0mpQZwXgqXgYtyMGMrs8fRA/xbV2vZReZMpL
+0NgS9IwaJz1z7Yr9ylI2Cq0/fJEjaOIS4rNXTrcN9rwoQg5OlmU79jv2tbvvBc8J
+bbrTs18IE9RqgQHOjIgoc3IZluSn0U4lbviGEY/werc+/pbq4S5hGKD11Z+VAlIn
+eZyjpRNHWAFxanse0M/yYXhb/KhoglDIZ9m+oC4m10rfGLSsdo0FmrCAnxinCKpi
+wOdNJhT8F0pxEoEEOhZk3RDDlJUnS90A57qXDFJDZHrt8+FoknimzCU46qqGo0XK
+rVwcfSeuJaLI98f67P8yx7KflQfQS7SV+EBi2WViv6phaFrx3f0=
+=58TB
+-----END PGP SIGNATURE-----
+```
+
+Reviewed-by: nixbitcoin <nixbitcoin@users.noreply.github.com>
