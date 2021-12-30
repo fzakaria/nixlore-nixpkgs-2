@@ -1,28 +1,49 @@
 From: "lutzmor" <moritz.lutz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] fix for broken build of jetbrains sdk on darwin
-Date: Thu, 30 Dec 2021 15:09:44 +0000
-Message-ID: <152723.patch.46e2832977e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] fix whitespaces
+Date: Thu, 30 Dec 2021 15:09:45 +0000
+Message-ID: <152723.patch.d56f2c07b8b8@nixpkgs.nixlore.dev>
 In-Reply-To: <152723@nixpkgs.nixlore.dev>
 References: <152723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152723/commits/46e2832977e88fc2bc876118ff1ecececceae887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152723/commits/d56f2c07b8b85c77b136bd7e72d9ad1aece4d5b0
 X-GitHub-Login: lutzmor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../compilers/jetbrains-jdk/prebuild.nix       | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4dc6591c158..f286f59dc9b3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1,4 +1,4 @@
--\/* The top-level package collection of nixpkgs.
-+/* The top-level package collection of nixpkgs.
-  * It is sorted by categories corresponding to the folder names
-  * in the /pkgs folder. Inside the categories packages are roughly
-  * sorted by alphabet, but strict sorting has been long lost due
+diff --git a/pkgs/development/compilers/jetbrains-jdk/prebuild.nix b/pkgs/development/compilers/jetbrains-jdk/prebuild.nix
+index e243d4815c51..35d38d20aebf 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/prebuild.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/prebuild.nix
+@@ -22,17 +22,17 @@ openjdk11.overrideAttrs (oldAttrs: rec {
+   meta = with lib; {
+     description = "An OpenJDK fork to better support Jetbrains's products.";
+     longDescription = ''
+-     JetBrains Runtime is a runtime environment for running IntelliJ Platform
+-     based products on Windows, Mac OS X, and Linux. JetBrains Runtime is
+-     based on OpenJDK project with some modifications. These modifications
+-     include: Subpixel Anti-Aliasing, enhanced font rendering on Linux, HiDPI
+-     support, ligatures, some fixes for native crashes not presented in
+-     official build, and other small enhancements.
++      JetBrains Runtime is a runtime environment for running IntelliJ Platform
++      based products on Windows, Mac OS X, and Linux. JetBrains Runtime is
++      based on OpenJDK project with some modifications. These modifications
++      include: Subpixel Anti-Aliasing, enhanced font rendering on Linux, HiDPI
++      support, ligatures, some fixes for native crashes not presented in
++      official build, and other small enhancements.
+ 
+-     JetBrains Runtime is not a certified build of OpenJDK. Please, use at
+-     your own risk.
++      JetBrains Runtime is not a certified build of OpenJDK. Please, use at
++      your own risk.
+     '';
+-    homepage = "https://confluence.jetbrains.com/display/JBR/JetBrains+Runtime";
++    homepage = "https://confßluence.jetbrains.com/display/JBR/JetBrains+Runtime";
+     inherit (openjdk11.meta) license platforms mainProgram;
+     maintainers = with maintainers; [ edwtjo petabyteboy ];
+   };
