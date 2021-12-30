@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_stog:_0.18.0_=E2=86=92_0.20.0?=
-Date: Thu, 30 Dec 2021 07:23:23 +0000
-Message-ID: <151884.merged.1640849003@nixpkgs.nixlore.dev>
-In-Reply-To: <151884@nixpkgs.nixlore.dev>
-References: <151884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libb64: fix cross compilation
+Date: Thu, 30 Dec 2021 08:32:57 +0000
+Message-ID: <151977.merged.1640853177@nixpkgs.nixlore.dev>
+In-Reply-To: <151977@nixpkgs.nixlore.dev>
+References: <151977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151884
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151977
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d50c9666ca2b96b4488551ec968babe4cc45c52b.
+Merged into master as 6604f227796d2670a66813642752f7afa3dc5687.
