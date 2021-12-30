@@ -1,40 +1,66 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btcpayserver: 1.3.6 -> 1.3.7
-Date: Thu, 30 Dec 2021 15:55:31 +0000
-Message-ID: <152729.r841980481@nixpkgs.nixlore.dev>
-In-Reply-To: <152729@nixpkgs.nixlore.dev>
-References: <152729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
+Date: Thu, 30 Dec 2021 15:55:40 +0000
+Message-ID: <152733.c1003086671@nixpkgs.nixlore.dev>
+In-Reply-To: <152733@nixpkgs.nixlore.dev>
+References: <152733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152729#pullrequestreview-841980481
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#issuecomment-1003086671
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
+Actually, I got this working without using `strictDeps = false` like this:
+```diff
+diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
+index 3a3a73c5c72..87810c7d11e 100644
+--- a/pkgs/applications/audio/soundconverter/default.nix
++++ b/pkgs/applications/audio/soundconverter/default.nix
+@@ -14,18 +14,22 @@ python3Packages.buildPythonApplication rec {
+   doCheck = false;
+ 
+   buildInputs = with pkgs; [
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-ugly
+     gtk3
+-    intltool
+     python3Packages.distutils_extra
+     wrapGAppsHook
+   ];
+ 
++  nativeBuildInputs = with pkgs; [
++    intltool
++    gobject-introspection
++  ];
++
+   propagatedBuildInputs = with pkgs; [
+     gobject-introspection
+-    gst_all_1.gst-plugins-bad
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-ugly
+     python3Packages.pygobject3
+   ];
+ 
+@@ -35,8 +39,6 @@ python3Packages.buildPythonApplication rec {
+       "DATA_PATH = '$out/share/soundconverter'"
+   '';
+ 
+-  strictDeps = false;
+-
+   meta = with lib; {
+     homepage = "https://soundconverter.org/";
+     description = "Leading audio file converter for the GNOME Desktop";
 ```
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA512
-
-ACK 5b98e38265272b0db54ff385486596df3521c972
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCgAdFiEEiDOlIkszv4ojhh+OtgROy6La5dAFAmHN06UACgkQtgROy6La
-5dCbzBAAlc/kUp1AMWmmnxNsRajo1aOAy5XHVIA0/KgtEu8Rxg+JYJWH3TVw6eB2
-KQvFmjMcHTy54+D+FtrdCd+4SlKxf1dBl2FKO5/DJAPXlLMFP+RnNcsaX28Vq9yU
-dXzm6jI9APxS6qv25wcY2rc2ZJni426UKDkcXdmyn7DY2bk+AVI8yLmBfXyOCKMu
-Pe8CgD9ieH6th9CTj0LzM55v7jIE5UZxstDpHyAsjllA71atngeFX+vWZ21CguMK
-3FVVkvcT3UR2wwG+JkOfmN8tY+WsnCfMQYQLwE+Hh0Ml6+5IK3FkJCIzJ8owUu3X
-QQpetv04Yd/rLrigk7B8mLmBk0Ig0mpQZwXgqXgYtyMGMrs8fRA/xbV2vZReZMpL
-0NgS9IwaJz1z7Yr9ylI2Cq0/fJEjaOIS4rNXTrcN9rwoQg5OlmU79jv2tbvvBc8J
-bbrTs18IE9RqgQHOjIgoc3IZluSn0U4lbviGEY/werc+/pbq4S5hGKD11Z+VAlIn
-eZyjpRNHWAFxanse0M/yYXhb/KhoglDIZ9m+oC4m10rfGLSsdo0FmrCAnxinCKpi
-wOdNJhT8F0pxEoEEOhZk3RDDlJUnS90A57qXDFJDZHrt8+FoknimzCU46qqGo0XK
-rVwcfSeuJaLI98f67P8yx7KflQfQS7SV+EBi2WViv6phaFrx3f0=
-=58TB
------END PGP SIGNATURE-----
+Not sure why but it appears `gobject-introspection` needs to be both in `nativeBuildInputs` and `propagatedBuildInputs` because if it's not in `propagatedBuildInputs` I get:
 ```
-
-Reviewed-by: nixbitcoin <nixbitcoin@users.noreply.github.com>
+soundconverter needs GTK >= 3.0 (Error: "Namespace GstPbutils not available")
+```
+And if it's not in `nativeBuildInputs`, then I get:
+```
+GLib-GIO-ERROR **: 16:53:53.141: No GSettings schemas are installed on the system
+```
