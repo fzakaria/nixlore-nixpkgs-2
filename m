@@ -1,60 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pytenable: 1.4.2 -> 1.4.3
-Date: Thu, 30 Dec 2021 09:32:03 +0000
-Message-ID: <152660.patch.8ddf066c1f19@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.importlib-metadata: 4.8.2 -> 4.10.0
+Date: Thu, 30 Dec 2021 09:32:04 +0000
+Message-ID: <152660.patch.2a0966e8165f@nixpkgs.nixlore.dev>
 In-Reply-To: <152660@nixpkgs.nixlore.dev>
 References: <152660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152660/commits/8ddf066c1f193302cba66fb45fcf7ba2a11c48d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152660/commits/2a0966e8165fe41efe4d150dc0bd95c7b2d67256
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pytenable/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/importlib-metadata/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
-index af3c2c9b6514..e4417139bfa3 100644
---- a/pkgs/development/python-modules/pytenable/default.nix
-+++ b/pkgs/development/python-modules/pytenable/default.nix
-@@ -9,6 +9,7 @@
- , pytestCheckHook
- , python-box
- , python-dateutil
-+, pythonOlder
- , requests
- , requests-pkcs12
- , responses
-@@ -19,13 +20,16 @@
+diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
+index e13f73616775..a607de5eb114 100644
+--- a/pkgs/development/python-modules/importlib-metadata/default.nix
++++ b/pkgs/development/python-modules/importlib-metadata/default.nix
+@@ -10,15 +10,15 @@
  
  buildPythonPackage rec {
-   pname = "pytenable";
--  version = "1.4.2";
-+  version = "1.4.3";
-+  format = "setuptools";
-+
+   pname = "importlib-metadata";
+-  version = "4.8.2";
++  version = "4.10.0";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.6";
 +  disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "tenable";
-     repo = "pyTenable";
-     rev = version;
--    sha256 = "sha256-qljoJ+nYFVS5VHr/M4mITtO9Czuyb4HLzVjhprhyJIs=";
-+    hash = "sha256-p9d3wZkOMhNQWJN6tCNUlW15A3irU8QN/nm7PLGTE/M=";
+   src = fetchPypi {
+     pname = "importlib_metadata";
+     inherit version;
+-    sha256 = "sha256-db3sFMOX9ShyTBv9lwnWYLM6TS53OHozWPILhIu15fs=";
++    hash = "sha256-kqi1jOc0sqRJSHjg7PfXnM16EotfxgFMQB4LYfAG8PY=";
    };
  
-   propagatedBuildInputs = [
-@@ -59,7 +63,9 @@ buildPythonPackage rec {
-     "test_uploads_docker_push_cs_tag_typeerror"
-   ];
- 
--  pythonImportsCheck = [ "tenable" ];
-+  pythonImportsCheck = [
-+    "tenable"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library for the Tenable.io and TenableSC API";
+   nativeBuildInputs = [
