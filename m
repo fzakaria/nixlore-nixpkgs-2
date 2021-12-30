@@ -1,41 +1,101 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/dokuwiki: Drop deprecated old interface
-Date: Thu, 30 Dec 2021 11:15:46 +0000
-Message-ID: <152676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/dokuwiki: Drop deprecated old interface
+Date: Thu, 30 Dec 2021 11:15:47 +0000
+Message-ID: <152676.patch.af10294aaa01@nixpkgs.nixlore.dev>
+In-Reply-To: <152676@nixpkgs.nixlore.dev>
+References: <152676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152676/commits/af10294aaa018ed05a5b9989d20151acbf005550
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR drops the old deprecated interface used before NixOS 21.11. The syntax `services.dokuwiki."hostname.local" was changed to `services.dokuwiki.sites."hostname.local"`. A deprecation notice was added to the NixOS 21.11 release notes.
-It would be good to drop the old interface to cleanup the Dokuwiki module with NixOS 22.05.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152676
-base-commit: 632ca37b278832e605a7b4721d84a2ad63749f82
+ .../from_md/release-notes/rl-2205.section.xml   |  8 ++++++++
+ .../doc/manual/release-notes/rl-2205.section.md |  3 +++
+ nixos/modules/services/web-apps/dokuwiki.nix    | 17 +++--------------
+ 3 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index d5e3190bf288..f54c5a40daf7 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -122,6 +122,14 @@
+           <literal>virtualisation.docker.daemon.settings</literal>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The backward compatibility in
++          <literal>services.dokuwiki</literal> to configure sites with
++          the old interface has been removed. Please use
++          <literal>services.dokuwiki.sites</literal> instead.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.05-notable-changes">
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 98709455ae74..14e845ebe3cf 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -45,6 +45,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - If you previously used `/etc/docker/daemon.json`, you need to incorporate the changes into the new option `virtualisation.docker.daemon.settings`.
+ 
++- The backward compatibility in `services.dokuwiki` to configure sites with the
++  old interface has been removed. Please use `services.dokuwiki.sites` instead.
++
+ ## Other Notable Changes {#sec-release-22.05-notable-changes}
+ 
+ - The option [services.redis.servers](#opt-services.redis.servers) was added
+diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
+index 9b9ae931f9a7..392748a93e0a 100644
+--- a/nixos/modules/services/web-apps/dokuwiki.nix
++++ b/nixos/modules/services/web-apps/dokuwiki.nix
+@@ -1,20 +1,14 @@
+ { config, pkgs, lib, ... }:
+ 
+-let
+-  inherit (lib) mkDefault mkEnableOption mkForce mkIf mkMerge mkOption types maintainers recursiveUpdate;
+-  inherit (lib) any attrValues concatMapStrings concatMapStringsSep flatten literalExpression;
+-  inherit (lib) filterAttrs mapAttrs mapAttrs' mapAttrsToList nameValuePair optional optionalAttrs optionalString;
++with lib;
+ 
+-  cfg = migrateOldAttrs config.services.dokuwiki;
++let
++  cfg = config.services.dokuwiki;
+   eachSite = cfg.sites;
+   user = "dokuwiki";
+   webserver = config.services.${cfg.webserver};
+   stateDir = hostName: "/var/lib/dokuwiki/${hostName}/data";
+ 
+-  # Migrate config.services.dokuwiki.<hostName> to config.services.dokuwiki.sites.<hostName>
+-  oldSites = filterAttrs (o: _: o != "sites" && o != "webserver");
+-  migrateOldAttrs = cfg: cfg // { sites = cfg.sites // oldSites cfg; };
+-
+   dokuwikiAclAuthConfig = hostName: cfg: pkgs.writeText "acl.auth-${hostName}.php" ''
+     # acl.auth.php
+     # <?php exit()?>
+@@ -257,10 +251,7 @@ in
+   options = {
+     services.dokuwiki = mkOption {
+       type = types.submodule {
+-        # Used to support old interface
+-        freeformType = types.attrsOf (types.submodule siteOpts);
+ 
+-        # New interface
+         options.sites = mkOption {
+           type = types.attrsOf (types.submodule siteOpts);
+           default = {};
+@@ -301,8 +292,6 @@ in
+     }
+     ]) eachSite);
+ 
+-    warnings = mapAttrsToList (hostName: _: ''services.dokuwiki."${hostName}" is deprecated use services.dokuwiki.sites."${hostName}"'') (oldSites cfg);
+-
+     services.phpfpm.pools = mapAttrs' (hostName: cfg: (
+       nameValuePair "dokuwiki-${hostName}" {
+         inherit user;
