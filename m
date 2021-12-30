@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "peterwilli" <peterwilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/maddy: Better description, user and group handling
-Date: Thu, 30 Dec 2021 13:19:01 +0000
-Message-ID: <150846.c1003025792@nixpkgs.nixlore.dev>
-In-Reply-To: <150846@nixpkgs.nixlore.dev>
-References: <150846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system-tray-extensions: init at 0.1
+Date: Thu, 30 Dec 2021 14:19:20 +0000
+Message-ID: <150945.c1003049757@nixpkgs.nixlore.dev>
+In-Reply-To: <150945@nixpkgs.nixlore.dev>
+References: <150945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150846#issuecomment-1003025792
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150945#issuecomment-1003049757
+X-GitHub-Login: peterwilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay added it :)
+> Could you please add `inputs` as pip3 dependency because I will be adding a new effect using keyboard strokes? It would be better if you can parse the requirements file for python dependencies in general.
+
+Sure, I'll add it!
