@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles: 2021.7.28-treviso-2 -> 2021.12.28-treviso
-Date: Thu, 30 Dec 2021 06:52:15 +0000
-Message-ID: <151224.merged.1640847135@nixpkgs.nixlore.dev>
-In-Reply-To: <151224@nixpkgs.nixlore.dev>
-References: <151224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beancount-ing-diba: init 0.5.0
+Date: Thu, 30 Dec 2021 18:13:58 +0000
+Message-ID: <151216.r842036257@nixpkgs.nixlore.dev>
+In-Reply-To: <151216@nixpkgs.nixlore.dev>
+References: <151216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151224
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151216#pullrequestreview-842036257
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 417225acdd9054f2ae08079caa0f46f31fd1b650.
+Approved.
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
