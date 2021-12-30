@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: add bladerf support
-Date: Thu, 30 Dec 2021 08:22:56 +0000
-Message-ID: <152361.merged.1640852576@nixpkgs.nixlore.dev>
-In-Reply-To: <152361@nixpkgs.nixlore.dev>
-References: <152361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: fix aarch64 test
+Date: Thu, 30 Dec 2021 08:34:31 +0000
+Message-ID: <152422.r841766028@nixpkgs.nixlore.dev>
+In-Reply-To: <152422@nixpkgs.nixlore.dev>
+References: <152422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152361
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152422#pullrequestreview-841766028
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8374e8a380095b2661d9db0e9ff7e1c49f381f88.
+Approved.
+
+Reviewed-by: martinetd <martinetd@users.noreply.github.com>
