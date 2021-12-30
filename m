@@ -1,140 +1,40 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlauncher: init at 2.839
-Date: Thu, 30 Dec 2021 16:35:46 +0000
-Message-ID: <152744.patch.ed4ece3f4437@nixpkgs.nixlore.dev>
-In-Reply-To: <152744@nixpkgs.nixlore.dev>
-References: <152744@nixpkgs.nixlore.dev>
+Subject: elmPackages - broken nodejs builds
+Date: Thu, 30 Dec 2021 16:38:41 +0000
+Message-ID: <152745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152744/commits/ed4ece3f4437749aacdae7e5c7d109dc52489826
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152745
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/games/tlauncher/default.nix | 100 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |   2 +
- 2 files changed, 102 insertions(+)
- create mode 100644 pkgs/games/tlauncher/default.nix
+Nodejs packages packaged using node2nix in `elmPackages` are currently broken (master/unstable). Issue seems to be similar to https://github.com/svanderburg/node2nix/issues/236
 
-diff --git a/pkgs/games/tlauncher/default.nix b/pkgs/games/tlauncher/default.nix
-new file mode 100644
-index 000000000000..48cfac1f582c
---- /dev/null
-+++ b/pkgs/games/tlauncher/default.nix
-@@ -0,0 +1,100 @@
-+{ lib
-+, stdenv
-+, openjdk8
-+, buildFHSUserEnv
-+, fetchzip
-+, fetchurl
-+, copyDesktopItems
-+, makeDesktopItem
-+}:
-+let
-+  version = "2.839";
-+  src = stdenv.mkDerivation {
-+    pname = "tlauncher";
-+    inherit version;
-+    src = fetchzip {
-+      name = "tlauncher.zip";
-+      url = "https://dl2.tlauncher.org/f.php?f=files%2FTLauncher-${version}.zip";
-+      sha256 = "sha256-KphpNuTucpuJhXspKxqDyYQN6vbpY0XCB3GAd5YCGbc=";
-+      stripRoot = false;
-+    };
-+    installPhase = ''
-+      cp $src/*.jar $out
-+    '';
-+  };
-+  fhs = buildFHSUserEnv {
-+    name = "tlauncher";
-+    runScript = ''
-+      ${openjdk8}/bin/java -jar "${src}" "$@"
-+    '';
-+    targetPkgs = pkgs: with pkgs; [
-+      alsa-lib
-+      cpio
-+      cups
-+      file
-+      fontconfig
-+      freetype
-+      giflib
-+      glib
-+      gnome2.GConf
-+      gnome2.gnome_vfs
-+      gtk2
-+      libjpeg
-+      libGL
-+      openjdk8-bootstrap
-+      perl
-+      which
-+      xorg.libICE
-+      xorg.libX11
-+      xorg.libXcursor
-+      xorg.libXext
-+      xorg.libXi
-+      xorg.libXinerama
-+      xorg.libXrandr
-+      xorg.xrandr
-+      xorg.libXrender
-+      xorg.libXt
-+      xorg.libXtst
-+      xorg.libXtst
-+      xorg.libXxf86vm
-+      zip
-+      zlib
-+    ];
-+  };
-+  desktopItem = makeDesktopItem {
-+    name = "tlauncher";
-+    exec = "tlauncher";
-+    icon = fetchurl {
-+      url = "https://styles.redditmedia.com/t5_2o8oax/styles/communityIcon_gu5r5v8eaiq51.png";
-+      sha256 = "sha256-ma8zxaUxdAw5VYfOK8i8s1kjwMgs80Eomq43Cb0HZWw=";
-+    };
-+    comment = "Minecraft launcher";
-+    desktopName = "TLauncher";
-+    categories = "Game;";
-+  };
-+in stdenv.mkDerivation {
-+  pname = "tlauncher-wrapper";
-+  inherit version;
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out/{bin,share/applications} -p
-+    install ${fhs}/bin/tlauncher $out/bin
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeBuildInputs = [ copyDesktopItems ];
-+  desktopItems = [ desktopItem ];
-+
-+  meta = with lib; {
-+    description = "Minecraft launcher that already deal with forge, optifine and mods";
-+    homepage = "https://tlauncher.org/";
-+    maintainers = with maintainers; [ lucasew ];
-+    license = licenses.unfree;
-+    platforms = openjdk8.meta.platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f55236979167..71b39749def1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30761,6 +30761,8 @@ with pkgs;
- 
-   portmod = callPackage ../games/portmod { };
- 
-+  tlauncher = callPackage ../games/tlauncher {};
-+
-   tr-patcher = callPackage ../games/tr-patcher { };
- 
-   tes3cmd = callPackage ../games/tes3cmd { };
+Full error
+```
+npm ERR! code ENOTCACHED
+npm ERR! request to https://registry.npmjs.org/elm-review failed: cache mode is 'only-if-cached' but no cached response is available.
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     /build/.npm/_logs/2021-12-30T16_17_28_553Z-debug.log
+
+error: builder for '/nix/store/sf6nk3pxrh7jb7h6k5dsaj1aakrav81c-elm-test-0.19.1-revision7.drv' failed with exit code 1;
+       last 10 log lines:
+       > npm WARN old lockfile     at async fetch (/nix/store/8acnc0m7m0m8jxcdhxdvyfqq8hav0a4f-nodejs-16.13.1/lib/node_modules/npm/node_modules/make-fetch-happen/lib/fetch.js:82:7)
+       > npm WARN old lockfile     at async Array.<anonymous> (/nix/store/8acnc0m7m0m8jxcdhxdvyfqq8hav0a4f-nodejs-16.13.1/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:741:9) {
+       > npm WARN old lockfile   code: 'ENOTCACHED'
+       > npm WARN old lockfile }
+       > npm ERR! code ENOTCACHED
+       > npm ERR! request to https://registry.npmjs.org/elm-review failed: cache mode is 'only-if-cached' but no cached response is available.
+       > 
+       > npm ERR! A complete log of this run can be found in:
+       > npm ERR!     /build/.npm/_logs/2021-12-30T16_17_28_553Z-debug.log
+       > 
+       For full logs, run 'nix log /nix/store/sf6nk3pxrh7jb7h6k5dsaj1aakrav81c-elm-test-0.19.1-revision7.drv'.
+```
+It seems that npm is trying to download dependencies over network.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/152745
