@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unicorn: 2.0.0-rc4 -> 2.0.0-rc5
-Date: Thu, 30 Dec 2021 06:03:39 +0000
-Message-ID: <152614.merged.1640844219@nixpkgs.nixlore.dev>
-In-Reply-To: <152614@nixpkgs.nixlore.dev>
-References: <152614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] python3Packages.angr, python3Packages.keystone-engine: fix build for non-x86 linux
+Date: Thu, 30 Dec 2021 06:07:56 +0000
+Message-ID: <152642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152614
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152642
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dacde85b5ab1891d1c5c568aee54f5312ad6ee0a.
+Bot-based backport to `release-21.11`, triggered by a label in #152634.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152642
+base-commit: cec1018ccafab162e811a2d00413cec1549375df
