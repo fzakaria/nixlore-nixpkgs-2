@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ryan Burns" <52847440+r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python38Packages.types-decorator: 5.1.1 -> 5.1.2
-Date: Thu, 30 Dec 2021 07:06:11 +0000
-Message-ID: <152646.patch.fbcb4ccb71b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] aws-c-s3: 0.1.27 -> 0.1.30 (#153146)
+Date: Thu, 30 Dec 2021 07:06:12 +0000
+Message-ID: <152646.patch.c4fa88a91b31@nixpkgs.nixlore.dev>
 In-Reply-To: <152646@nixpkgs.nixlore.dev>
 References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/fbcb4ccb71b0dcf6414e64974a6ef935e346e547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/c4fa88a91b315df08666c4c95c84116f5ddede78
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-decorator/default.nix | 4 ++--
+ pkgs/development/libraries/aws-c-s3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-decorator/default.nix b/pkgs/development/python-modules/types-decorator/default.nix
-index 5d162f1c3f7a..4436c5a2a6a4 100644
---- a/pkgs/development/python-modules/types-decorator/default.nix
-+++ b/pkgs/development/python-modules/types-decorator/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/development/libraries/aws-c-s3/default.nix b/pkgs/development/libraries/aws-c-s3/default.nix
+index 514fdee1d4e2..bd8ac2365a41 100644
+--- a/pkgs/development/libraries/aws-c-s3/default.nix
++++ b/pkgs/development/libraries/aws-c-s3/default.nix
+@@ -12,13 +12,13 @@
  
- buildPythonPackage rec {
-   pname = "types-decorator";
--  version = "5.1.1";
-+  version = "5.1.2";
-   format = "setuptools";
+ stdenv.mkDerivation rec {
+   pname = "aws-c-s3";
+-  version = "0.1.27";
++  version = "0.1.30";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-WBcQj9v71OppsQcrG1fJpyakF4z9CBYMtb1PmTdptsE=";
-+    sha256 = "b3dd9027af1131b4e55ccd09248b7accc7a02d567139e2009ed20db13cf90600";
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-c-s3";
+     rev = "v${version}";
+-    sha256 = "sha256-GtBUC5cKMN9rd5GQbYoipVvxrUCCNKbb5vhHUGQpeH8=";
++    sha256 = "sha256-vsKQJPYdaBveb9kpZitmXFTqEeWWA4h0BkqxRzdOu28=";
    };
  
-   # Modules doesn't have tests
+   nativeBuildInputs = [
