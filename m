@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `lib.showOption` doesn't quote attributes with periods
-Date: Thu, 30 Dec 2021 08:13:52 +0000
-Message-ID: <152649.c1002918954@nixpkgs.nixlore.dev>
-In-Reply-To: <152649@nixpkgs.nixlore.dev>
-References: <152649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-setuptools: 57.4.4 -> 57.4.5
+Date: Thu, 30 Dec 2021 08:18:10 +0000
+Message-ID: <152600.merged.1640852290@nixpkgs.nixlore.dev>
+In-Reply-To: <152600@nixpkgs.nixlore.dev>
+References: <152600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152649#issuecomment-1002918954
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152600
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that my suggested regex takes advantage of the fact that `builtins.match` doesn't seem to be unicode-aware, in that `builtins.match "[^[:punct:]]+" "«"` succeeds. This seems like a bug, so if Nix ever gains unicode support here, this might have to be modified to explicitly allow either common placeholder chars or just all non-ASCII chars.
+Merged into master as 735c34a2224516e69101316a75107ce38a4cfb35.
