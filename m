@@ -1,15 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Don't use bundled ripgrep by default
-Date: Thu, 30 Dec 2021 19:52:21 +0000
-Message-ID: <151918.c1003161849@nixpkgs.nixlore.dev>
-In-Reply-To: <151918@nixpkgs.nixlore.dev>
-References: <151918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] btop: Add darwin support
+Date: Thu, 30 Dec 2021 20:56:32 +0000
+Message-ID: <151976.r842086060@nixpkgs.nixlore.dev>
+In-Reply-To: <151976@nixpkgs.nixlore.dev>
+References: <151976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151918#issuecomment-1003161849
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151976#pullrequestreview-842086060
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this applicable to `vscodium` as well?
+Approved.
+
+WFM macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
