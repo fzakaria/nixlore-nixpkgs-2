@@ -1,57 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.restfly: disable on older Python releeases
-Date: Thu, 30 Dec 2021 09:32:02 +0000
-Message-ID: <152660.patch.36032dfafc7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pytenable: 1.4.2 -> 1.4.3
+Date: Thu, 30 Dec 2021 09:32:03 +0000
+Message-ID: <152660.patch.8ddf066c1f19@nixpkgs.nixlore.dev>
 In-Reply-To: <152660@nixpkgs.nixlore.dev>
 References: <152660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152660/commits/36032dfafc7f48f2a28970e43dcf502e361f6527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152660/commits/8ddf066c1f193302cba66fb45fcf7ba2a11c48d2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/restfly/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../development/python-modules/pytenable/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/restfly/default.nix b/pkgs/development/python-modules/restfly/default.nix
-index 8b47183dcfd3..073297412494 100644
---- a/pkgs/development/python-modules/restfly/default.nix
-+++ b/pkgs/development/python-modules/restfly/default.nix
-@@ -6,18 +6,22 @@
- , pytest-vcr
+diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
+index af3c2c9b6514..e4417139bfa3 100644
+--- a/pkgs/development/python-modules/pytenable/default.nix
++++ b/pkgs/development/python-modules/pytenable/default.nix
+@@ -9,6 +9,7 @@
  , pytestCheckHook
  , python-box
+ , python-dateutil
 +, pythonOlder
  , requests
- }:
+ , requests-pkcs12
+ , responses
+@@ -19,13 +20,16 @@
  
  buildPythonPackage rec {
-   pname = "restfly";
-   version = "1.4.4";
+   pname = "pytenable";
+-  version = "1.4.2";
++  version = "1.4.3";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "stevemcgrath";
-     repo = pname;
+     owner = "tenable";
+     repo = "pyTenable";
      rev = version;
--    sha256 = "sha256-T5NfG+Vuguh6xZ/Rdx3a1vMDgXPcl/OYhOkxb76yEXg=";
-+    hash = "sha256-T5NfG+Vuguh6xZ/Rdx3a1vMDgXPcl/OYhOkxb76yEXg=";
+-    sha256 = "sha256-qljoJ+nYFVS5VHr/M4mITtO9Czuyb4HLzVjhprhyJIs=";
++    hash = "sha256-p9d3wZkOMhNQWJN6tCNUlW15A3irU8QN/nm7PLGTE/M=";
    };
  
    propagatedBuildInputs = [
-@@ -37,7 +41,9 @@ buildPythonPackage rec {
-     "test_session_ssl_error"
+@@ -59,7 +63,9 @@ buildPythonPackage rec {
+     "test_uploads_docker_push_cs_tag_typeerror"
    ];
  
--  pythonImportsCheck = [ "restfly" ];
+-  pythonImportsCheck = [ "tenable" ];
 +  pythonImportsCheck = [
-+    "restfly"
++    "tenable"
 +  ];
  
    meta = with lib; {
-     description = "Python RESTfly API Library Framework";
+     description = "Python library for the Tenable.io and TenableSC API";
