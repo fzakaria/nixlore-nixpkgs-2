@@ -1,23 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] obs-studio: 27.0.1 -> 27.2.0
-Date: Thu, 30 Dec 2021 13:52:25 +0000
-Message-ID: <152697.rc776734784@nixpkgs.nixlore.dev>
-In-Reply-To: <152697.rc776732575@nixpkgs.nixlore.dev>
-References: <152697@nixpkgs.nixlore.dev> <152697.rc776732575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc450: drop package
+Date: Thu, 30 Dec 2021 13:52:34 +0000
+Message-ID: <152681.c1003038305@nixpkgs.nixlore.dev>
+In-Reply-To: <152681@nixpkgs.nixlore.dev>
+References: <152681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152697#discussion_r776734784
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152681#issuecomment-1003038305
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-> @@ -59,7 +61,7 @@ mkDerivation rec {
->      ./Enable-file-access-and-universal-access-for-file-URL.patch
->  
->      # Lets obs-browser build against CEF 91.1.0+
-> -    ./Change-product_version-to-user_agent_product.patch
-> +    # ./Change-product_version-to-user_agent_product.patch
+> You can now merge common.nix and default.nix
 
-It does run. Forgot about removing this patch. Fixed. :)
+Done in abc618a
