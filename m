@@ -1,19 +1,20 @@
-From: "dramaturg" <dramaturg@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exoscale-cli: 1.49.1 -> 1.49.2
-Date: Thu, 30 Dec 2021 14:00:51 +0000
-Message-ID: <152672.r841922315@nixpkgs.nixlore.dev>
-In-Reply-To: <152672@nixpkgs.nixlore.dev>
-References: <152672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-21.05] Kernels 2021-12-29
+Date: Thu, 30 Dec 2021 14:03:38 +0000
+Message-ID: <152710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152672#pullrequestreview-841922315
-X-GitHub-Login: dramaturg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152710
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.05`, triggered by a label in #152597.
 
-builds and runs fine
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: dramaturg <dramaturg@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152710
+base-commit: b7516e083a910092c2c58a4b6b5987c83a6a8ed9
