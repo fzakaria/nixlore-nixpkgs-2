@@ -1,17 +1,15 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/beesd: requres mount for the mount point specified
-Date: Thu, 30 Dec 2021 00:48:17 +0000
-Message-ID: <152246.r841667215@nixpkgs.nixlore.dev>
-In-Reply-To: <152246@nixpkgs.nixlore.dev>
-References: <152246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: fix aarch64 test
+Date: Thu, 30 Dec 2021 00:53:40 +0000
+Message-ID: <152422.c1002828945@nixpkgs.nixlore.dev>
+In-Reply-To: <152422@nixpkgs.nixlore.dev>
+References: <152422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152246#pullrequestreview-841667215
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152422#issuecomment-1002828945
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: charles-dyfis-net <charles-dyfis-net@users.noreply.github.com>
+Do you have a link to a failing test or some more explanation of why audit is needed in PATH? I don't see anything calling audit directly in there.. Even moreso if that is only required for aarch64.
