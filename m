@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] forge: fix build
-Date: Thu, 30 Dec 2021 23:12:02 +0000
-Message-ID: <152824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forge: fix build
+Date: Thu, 30 Dec 2021 23:12:03 +0000
+Message-ID: <152824.patch.17e610c5d729@nixpkgs.nixlore.dev>
+In-Reply-To: <152824@nixpkgs.nixlore.dev>
+References: <152824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152824/commits/17e610c5d72958c485a6947105f4a2ea4e2e7b77
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #147984.
+The build was failing due to mismatched libstdc++ between
+stdenv.cc and cudatoolkit.cc. This can be fixed by bumping
+the build-time cudatoolkit to 11, which is able to use the
+same cc as stdenv.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit e263bdd82b3c91b0ad47412ac348a7dba3d0cb20)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152824
-base-commit: b7516e083a910092c2c58a4b6b5987c83a6a8ed9
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab121c5b6af5..2d9c25fd0974 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14711,7 +14711,9 @@ in
+ 
+   fflas-ffpack = callPackage ../development/libraries/fflas-ffpack { };
+ 
+-  forge = callPackage ../development/libraries/forge { };
++  forge = callPackage ../development/libraries/forge {
++    cudatoolkit = buildPackages.cudatoolkit_11;
++  };
+ 
+   linbox = callPackage ../development/libraries/linbox { };
+ 
