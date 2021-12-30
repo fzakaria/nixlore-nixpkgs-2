@@ -1,81 +1,76 @@
 From: "Alexander Tsvyashchenko" <ndl@endl.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python3Packages.jmp: init at 0.0.2
-Date: Thu, 30 Dec 2021 17:23:16 +0000
-Message-ID: <152754.patch.02f2a63a74dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python3Packages.dm-haiku: init at 0.0.5
+Date: Thu, 30 Dec 2021 17:23:17 +0000
+Message-ID: <152754.patch.2ac64bcc774a@nixpkgs.nixlore.dev>
 In-Reply-To: <152754@nixpkgs.nixlore.dev>
 References: <152754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152754/commits/02f2a63a74dc6cc536dff58cd8474d222b97ff17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152754/commits/2ac64bcc774a47c22f529508abb9bbe1f10ed49e
 X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jmp/default.nix            | 42 +++++++++++++++++++
+ .../python-modules/dm-haiku/default.nix       | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/jmp/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dm-haiku/default.nix
 
-diff --git a/pkgs/development/python-modules/jmp/default.nix b/pkgs/development/python-modules/jmp/default.nix
+diff --git a/pkgs/development/python-modules/dm-haiku/default.nix b/pkgs/development/python-modules/dm-haiku/default.nix
 new file mode 100644
-index 000000000000..b05a53bb5cf4
+index 000000000000..3453da7cf029
 --- /dev/null
-+++ b/pkgs/development/python-modules/jmp/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/dm-haiku/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, fetchFromGitHub
 +, buildPythonPackage
-+, jax
-+, jaxlib
++, jmp
++, tabulate
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jmp";
-+  version = "0.0.2";
++  pname = "dm-haiku";
++  version = "0.0.5";
 +
 +  src = fetchFromGitHub {
 +    owner = "deepmind";
-+    repo = "jmp";
++    repo = "dm-haiku";
 +    rev = "v${version}";
-+    sha256 = "1kah1m3v08gmhk1q81iwpyb5q5rxcc0wln7w0kr5zvpml61k7gxp";
++    sha256 = "1mdqjcka0m1div63ngba8w8z94id4c1h8xqmnq1xpmgkc79224wa";
 +  };
 +
-+  # Wheel requires only `numpy`, but the import needs both `jax` and `jaxlib`.
 +  propagatedBuildInputs = [
-+    jax
-+    jaxlib
++    jmp
++    tabulate
 +  ];
 +
 +  pythonImportsCheck = [
-+    "jmp"
++    "haiku"
 +  ];
 +
-+  # checkInputs = [
-+  #   pytest
-+  # ];
-+
-+  # The tests are currently broken both for release and `master`: `AttributeError: module 'jmp' has no attribute '_src'`
++  # Broken tests: `AttributeError: module 'haiku' has no attribute '_src'` + claims to require lots of specific dependencies like TF-nightly.
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "This library implements support for mixed precision training in JAX.";
-+    homepage = "https://github.com/deepmind/jmp";
++    description = "Haiku is a simple neural network library for JAX developed by some of the authors of Sonnet.";
++    homepage = "https://github.com/deepmind/dm-haiku";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ ndl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 79b0df6758cd..faf6d7be37a7 100644
+index faf6d7be37a7..139747e87861 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4113,6 +4113,8 @@ in {
+@@ -2319,6 +2319,8 @@ in {
  
-   jmespath = callPackage ../development/python-modules/jmespath { };
+   dmenu-python = callPackage ../development/python-modules/dmenu { };
  
-+  jmp = callPackage ../development/python-modules/jmp { };
++  dm-haiku = callPackage ../development/python-modules/dm-haiku { };
 +
-   joblib = callPackage ../development/python-modules/joblib { };
+   dm-sonnet = callPackage ../development/python-modules/dm-sonnet { };
  
-   johnnycanencrypt = callPackage ../development/python-modules/johnnycanencrypt {
+   dm-tree = callPackage ../development/python-modules/dm-tree { };
