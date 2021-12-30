@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: 20210722 -> 20211215
-Date: Thu, 30 Dec 2021 14:41:28 +0000
-Message-ID: <151299.merged.1640875288@nixpkgs.nixlore.dev>
-In-Reply-To: <151299@nixpkgs.nixlore.dev>
-References: <151299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tartan: init at unstable-2020-06-18
+Date: Thu, 30 Dec 2021 15:30:22 +0000
+Message-ID: <151368.merged.1640878222@nixpkgs.nixlore.dev>
+In-Reply-To: <151368@nixpkgs.nixlore.dev>
+References: <151368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151299
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151368
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 65a3131950eceef429908dd8d4e750e958868e3e.
+Merged into master as bdb0e1fa360e83b21d49e720fe994fda33c3ec54.
