@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmctl: 6.2.1 -> 6.3.0
-Date: Thu, 30 Dec 2021 21:08:30 +0000
-Message-ID: <152808.patch.be0b0486ba90@nixpkgs.nixlore.dev>
-In-Reply-To: <152808@nixpkgs.nixlore.dev>
-References: <152808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openrgb: init module
+Date: Thu, 30 Dec 2021 21:09:06 +0000
+Message-ID: <152791.rc776866817@nixpkgs.nixlore.dev>
+In-Reply-To: <152791.patch.a2bcf8564d43@nixpkgs.nixlore.dev>
+References: <152791@nixpkgs.nixlore.dev> <152791.patch.a2bcf8564d43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152808/commits/be0b0486ba9068e734d99782dd55e047b1d5fb2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152791#discussion_r776866817
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mmctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/hardware/openrgb.nix b/nixos/modules/services/hardware/openrgb.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +      defaultText = "pkgs.openrgb";
+> +      description = "Set version of openrgb package to use.";
+> +    };
+> +
+> +    motherboard = mkOption {
+> +      type = types.nullOr (types.enum [ "amd" "intel" ]);
+> +      default = null;
+> +      defaultText = "null";
 
-diff --git a/pkgs/tools/misc/mmctl/default.nix b/pkgs/tools/misc/mmctl/default.nix
-index 50648716e1c3..0e2db1b986a2 100644
---- a/pkgs/tools/misc/mmctl/default.nix
-+++ b/pkgs/tools/misc/mmctl/default.nix
-@@ -1,13 +1,13 @@
- { lib, fetchFromGitHub, buildGoModule }:
- buildGoModule rec {
-   pname = "mmctl";
--  version = "6.2.1";
-+  version = "6.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mmctl";
-     rev = "v${version}";
--    sha256 = "sha256-DhkBiczQ+4iwoufHMuy6Fn3a4q7gvkKGXTfLcUCCKis=";
-+    sha256 = "sha256-hrNVDHM8AweAdda9SC29EGhkOhdiLD0EE1BLPhwe5SI=";
-   };
- 
-   vendorSha256 = null;
+defaultText for literals isn't needed, and i'd argue it makes things less maintainable. (even that defaultText *always* makes things less maintainable, but sometimes it's necessary)
