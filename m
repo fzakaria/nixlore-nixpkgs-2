@@ -1,41 +1,42 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] libredirect: fix musl build
-Date: Thu, 30 Dec 2021 23:33:54 +0000
-Message-ID: <152829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libredirect: fix musl build
+Date: Thu, 30 Dec 2021 23:33:55 +0000
+Message-ID: <152829.patch.830900ff6aca@nixpkgs.nixlore.dev>
+In-Reply-To: <152829@nixpkgs.nixlore.dev>
+References: <152829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152829/commits/830900ff6acaed219002c037b023b1883be1374b
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #152404 (cc @KAction)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152829
-base-commit: 36839cd87b76e8aa9f29dda4a54aa2d6e51bcdaf
+ pkgs/build-support/libredirect/libredirect.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
+index 7dac4684722f..9dde78c74922 100644
+--- a/pkgs/build-support/libredirect/libredirect.c
++++ b/pkgs/build-support/libredirect/libredirect.c
+@@ -112,7 +112,8 @@ WRAPPER(int, open)(const char * path, int flags, ...)
+ }
+ WRAPPER_DEF(open)
+ 
+-#ifndef __APPLE__
++// In musl libc, open64 is simply a macro for open
++#if !defined(__APPLE__) && !defined(open64)
+ WRAPPER(int, open64)(const char * path, int flags, ...)
+ {
+     int (*open64_real) (const char *, int, mode_t) = LOOKUP_REAL(open64);
+@@ -162,7 +163,8 @@ WRAPPER(FILE *, __nss_files_fopen)(const char * path)
+ WRAPPER_DEF(__nss_files_fopen)
+ #endif
+ 
+-#ifndef __APPLE__
++// In musl libc, fopen64 is simply a macro for fopen
++#if !defined(__APPLE__) && !defined(fopen64)
+ WRAPPER(FILE *, fopen64)(const char * path, const char * mode)
+ {
+     FILE * (*fopen64_real) (const char *, const char *) = LOOKUP_REAL(fopen64);
