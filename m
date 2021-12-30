@@ -1,17 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ethminer: only pull in cudatoolkit when needed
-Date: Thu, 30 Dec 2021 23:08:59 +0000
-Message-ID: <150446.r842114394@nixpkgs.nixlore.dev>
-In-Reply-To: <150446@nixpkgs.nixlore.dev>
-References: <150446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/systemd-boot: Add `extraEntries` and `extraFiles` options
+Date: Thu, 30 Dec 2021 23:23:13 +0000
+Message-ID: <150408.c1003210714@nixpkgs.nixlore.dev>
+In-Reply-To: <150408@nixpkgs.nixlore.dev>
+References: <150408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150446#pullrequestreview-842114394
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150408#issuecomment-1003210714
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+@pennae you might be interested in taking a look at the newest commit I just made. Found this bug when doing a fresh install of NixOS using this branch :smile:
