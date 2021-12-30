@@ -1,38 +1,42 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] vlc: nullify libcaca attribute
-Date: Thu, 30 Dec 2021 07:07:06 +0000
-Message-ID: <152646.patch.86d00329cb91@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] electrs: 0.9.3 -> 0.9.4
+Date: Thu, 30 Dec 2021 07:07:07 +0000
+Message-ID: <152646.patch.839cab1c9c03@nixpkgs.nixlore.dev>
 In-Reply-To: <152646@nixpkgs.nixlore.dev>
 References: <152646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/86d00329cb911133aeb7cc4c790d131867f49dcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152646/commits/839cab1c9c03290e72a2fa84da635524d4f732e0
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newest libcaca changed the API, and libvlc didn't catch it. Until next version
-of VLC arrives, it is safer to disable it.
 ---
- pkgs/top-level/all-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/blockchains/electrs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c64fa5fe5757..9c510ae5942f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29275,7 +29275,12 @@ with pkgs;
+diff --git a/pkgs/applications/blockchains/electrs/default.nix b/pkgs/applications/blockchains/electrs/default.nix
+index ace5ec94c639..4d7943df778d 100644
+--- a/pkgs/applications/blockchains/electrs/default.nix
++++ b/pkgs/applications/blockchains/electrs/default.nix
+@@ -12,16 +12,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "electrs";
+-  version = "0.9.3";
++  version = "0.9.4";
  
-   vkeybd = callPackage ../applications/audio/vkeybd {};
+   src = fetchFromGitHub {
+     owner = "romanz";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-sTQ/dX1uXJkEmrNZ47qjBlrexO50y0NGNhw71rHc9bw=";
++    hash = "sha256-37KTcLFVzuXlLpz9INXbasUdzuY+T34ef8EtfczQ+D8=";
+   };
  
--  vlc = libsForQt5.callPackage ../applications/video/vlc {};
-+  vlc = libsForQt5.callPackage ../applications/video/vlc {
-+    # Newest libcaca changed the API, and libvlc didn't catch it. Until next
-+    # version arrives, it is safer to disable it.
-+    # Upstream thread: https://code.videolan.org/videolan/vlc/-/issues/26389
-+    libcaca = null;
-+  };
+-  cargoHash = "sha256-1ZQt8LaqgxNxFfgCVCK0GVwbcVfX3v9iz7tHvzgyI0g=";
++  cargoHash = "sha256-aOSCpvejMUfSZCDwShqMPEc3vXw9ri2QvTaCuHODTwA=";
  
-   vlc_qt5 = vlc;
- 
+   # needed for librocksdb-sys
+   nativeBuildInputs = [ llvmPackages.clang ];
