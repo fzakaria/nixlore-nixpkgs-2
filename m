@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.Nikola: 8.1.3 -> 8.2.0
-Date: Thu, 30 Dec 2021 18:53:25 +0000
-Message-ID: <152774.patch.95f2232c2fd7@nixpkgs.nixlore.dev>
-In-Reply-To: <152774@nixpkgs.nixlore.dev>
-References: <152774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-text-editor: init at 41.1
+Date: Thu, 30 Dec 2021 18:55:39 +0000
+Message-ID: <152739.r842008907@nixpkgs.nixlore.dev>
+In-Reply-To: <152739@nixpkgs.nixlore.dev>
+References: <152739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152774/commits/95f2232c2fd7196010857401525112a4b20ca915
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152739#pullrequestreview-842008907
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Nikola/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks, I had this on my to-do list for past two releases (https://github.com/NixOS/nixpkgs/projects/40).
 
-diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
-index 364e50c1024c..faa17a838396 100644
---- a/pkgs/development/python-modules/Nikola/default.nix
-+++ b/pkgs/development/python-modules/Nikola/default.nix
-@@ -41,12 +41,12 @@
- 
- buildPythonPackage rec {
-   pname = "Nikola";
--  version = "8.1.3";
-+  version = "8.2.0";
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "05eac356bb4273cdd05d2dd6ad676226133496c457af91987c3f0d40e2fe57ef";
-+    sha256 = "9998fedfcb932e19e3b54faeb497a49cde8b15163af764c5afe5847fef5ec1ff";
-   };
- 
-   propagatedBuildInputs = [
+---
+
+On startup, I see the following in console:
+
+```
+(gnome-text-editor:123250): editor-preferences-spin-WARNING **: 18:52:40.042: Failed to locate schema org.gnome.TextEditor
+```
+
+Not sure if it is an issue.
+
+It also does not seem to occur with [main branch](https://gitlab.gnome.org/GNOME/gnome-text-editor/-/commit/9710dd66fc791f29c1b037fc25d404fc53688ce6). **Edit:** bisected the fix to [aa2f5063cfa302f26710eea055faebd1b13651b9](https://gitlab.gnome.org/GNOME/gnome-text-editor/-/commit/aa2f5063cfa302f26710eea055faebd1b13651b9).
