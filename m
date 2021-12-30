@@ -1,97 +1,75 @@
 From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] obs-studio: 27.1.3 -> 27.2.0
-Date: Thu, 30 Dec 2021 13:14:08 +0000
-Message-ID: <152697.patch.2d7494e53ff3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] obs-studio-plugins.obs-websocket: 4.9.1 -> 5.0.0-alpha3
+Date: Thu, 30 Dec 2021 13:14:09 +0000
+Message-ID: <152697.patch.4e68a4175b2d@nixpkgs.nixlore.dev>
 In-Reply-To: <152697@nixpkgs.nixlore.dev>
 References: <152697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152697/commits/2d7494e53ff35b14ef83ccc4cf0f0cb77b0f8966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152697/commits/4e68a4175b2da8e8dcf14c366b624934b0cf2076
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is required to build against OBS Studio 27.2.
 ---
- ...roduct_version-to-user_agent_product.patch | 26 -------------------
- .../applications/video/obs-studio/default.nix |  9 +++----
- 2 files changed, 4 insertions(+), 31 deletions(-)
- delete mode 100644 pkgs/applications/video/obs-studio/Change-product_version-to-user_agent_product.patch
+ .../obs-studio/plugins/obs-websocket.nix      | 30 +++++++++++++++++--
+ 1 file changed, 27 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/Change-product_version-to-user_agent_product.patch b/pkgs/applications/video/obs-studio/Change-product_version-to-user_agent_product.patch
-deleted file mode 100644
-index 0bc796248607..000000000000
---- a/pkgs/applications/video/obs-studio/Change-product_version-to-user_agent_product.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--From 635772c4c5ecf11a0f84e6c9fc273dce6b9a5688 Mon Sep 17 00:00:00 2001
--From: V <v@anomalous.eu>
--Date: Thu, 10 Jun 2021 18:36:22 +0200
--Subject: [PATCH] Change product_version to user_agent_product
--
--This is its name as of CEF 91.1.0.
-----
-- obs-browser-plugin.cpp | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/obs-browser-plugin.cpp b/obs-browser-plugin.cpp
--index 1a6a009..5eb379e 100644
----- a/plugins/obs-browser/obs-browser-plugin.cpp
--+++ b/plugins/obs-browser/obs-browser-plugin.cpp
--@@ -298,7 +298,7 @@ static void BrowserInit(void)
-- 	prod_ver << std::to_string(obs_maj) << "." << std::to_string(obs_min)
-- 		 << "." << std::to_string(obs_pat);
-- 
---	CefString(&settings.product_version) = prod_ver.str();
--+	CefString(&settings.user_agent_product) = prod_ver.str();
-- 
-- #ifdef USE_QT_LOOP
-- 	settings.external_message_pump = true;
---- 
--2.31.1
--
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index b0b5ea884cd9..925c21328661 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -34,6 +34,7 @@
- , pulseaudioSupport ? config.pulseaudio or stdenv.isLinux
- , libpulseaudio
- , libcef
-+, pciutils
- , pipewireSupport ? stdenv.isLinux
- , pipewire
- , libdrm
-@@ -45,22 +46,19 @@ let
- in
- mkDerivation rec {
-   pname = "obs-studio";
--  version = "27.1.3";
-+  version = "27.2.0";
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-websocket.nix b/pkgs/applications/video/obs-studio/plugins/obs-websocket.nix
+index 5c13d33ae466..d747268cc556 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-websocket.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-websocket.nix
+@@ -4,24 +4,48 @@
+ , fetchpatch
+ , cmake
+ , qtbase
++, qtsvg
+ , obs-studio
+ , asio_1_10
+ , websocketpp
++, nlohmann_json
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "obs-websocket";
+-  version = "4.9.1";
++
++  # We have updated to the alpha version when OBS Studio 27.2 was
++  # released, because this is the only version of obs-websocket that
++  # builds against the new OBS Studio.
++  version = "5.0.0-alpha3";
  
    src = fetchFromGitHub {
-     owner = "obsproject";
-     repo = "obs-studio";
+     owner = "Palakis";
+     repo = "obs-websocket";
      rev = version;
--    sha256 = "EmBzxJHai++cvdYBYuR6mQJapSTDvaiqhxGbNnJWsdk=";
-+    sha256 = "KZgwAtyxv2vXDW7vF1eArF5Mqw45NngwChc+5OnXuXg=";
-     fetchSubmodules = true;
+-    sha256 = "sha256-XCiSNWTiA/u+3IbYlhIc5bCjKjLHDRVjYIG5MEoYnr0=";
++    sha256 = "Lr6SBj5rRTAWmn9Tnlu4Sl7SAkOCRCTP6sFWSp4xB+I=";
++    fetchSubmodules = true;
    };
  
-   patches = [
-     # Lets obs-browser build against CEF 90.1.0+
-     ./Enable-file-access-and-universal-access-for-file-URL.patch
--
--    # Lets obs-browser build against CEF 91.1.0+
--    # ./Change-product_version-to-user_agent_product.patch
-   ];
++  patches = [
++    # This patch can be dropped when obs-websocket is updated to the
++    # next version.
++    (fetchpatch {
++      url = "https://github.com/obsproject/obs-websocket/commit/13c7b83c34eb67b2ee80af05071d81f10d0d2997.patch";
++      sha256 = "TNap/T8+058vhfWzRRr4vmlblFk9tHMUNyG6Ob5PwiM=";
++      name = "obs-addref-werror-fix.patch";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ qtbase obs-studio asio_1_10 websocketpp ];
++  buildInputs = [
++    qtbase
++    qtsvg
++    obs-studio
++    asio_1_10
++    websocketpp
++    nlohmann_json
++  ];
  
-   nativeBuildInputs = [
-@@ -90,6 +88,7 @@ mkDerivation rec {
-     x264
-     libvlc
-     mbedtls
-+    pciutils
-   ]
-   ++ optionals scriptingSupport [ luajit python3 ]
-   ++ optional alsaSupport alsa-lib
+   dontWrapQtApps = true;
+ 
