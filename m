@@ -1,44 +1,64 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "Konstantin Alekseev" <mail@kalekseev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromedriver: add support for aarch64-darwin
-Date: Thu, 30 Dec 2021 20:30:16 +0000
-Message-ID: <152800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromedriver: add support for aarch64-darwin
+Date: Thu, 30 Dec 2021 20:30:17 +0000
+Message-ID: <152800.patch.6e0a2c1c5422@nixpkgs.nixlore.dev>
+In-Reply-To: <152800@nixpkgs.nixlore.dev>
+References: <152800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152800/commits/6e0a2c1c5422706447a34f71c48f6c37f0a6542d
 X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Provide binary for Apple Silicon
-
-###### Things done
-
-Haven't tested `update.py` script but change is straightforward.
-That change can be incorporated into the next chrome version bump, to make sure that everything works as expected.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152800
-base-commit: 00f75082753fed6a3b2d2ca9c76035e893408b60
+ pkgs/applications/networking/browsers/chromium/update.py     | 3 ++-
+ .../networking/browsers/chromium/upstream-info.json          | 3 ++-
+ pkgs/development/tools/selenium/chromedriver/default.nix     | 5 +++++
+ 3 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
+index f13bda6f5075..3ea5dea50cd6 100755
+--- a/pkgs/applications/networking/browsers/chromium/update.py
++++ b/pkgs/applications/networking/browsers/chromium/update.py
+@@ -68,7 +68,8 @@ def get_matching_chromedriver(version):
+         return {
+             'version': chromedriver_version,
+             'sha256_linux': nix_prefetch_url(get_chromedriver_url('linux64')),
+-            'sha256_darwin': nix_prefetch_url(get_chromedriver_url('mac64'))
++            'sha256_darwin': nix_prefetch_url(get_chromedriver_url('mac64')),
++            'sha256_darwin_aarch64': nix_prefetch_url(get_chromedriver_url('mac64_m1'))
+         }
+ 
+ 
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 1ca7fcff31b7..d132b2b75455 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -14,7 +14,8 @@
+     "chromedriver": {
+       "version": "96.0.4664.45",
+       "sha256_linux": "15wybxlh38sw7f2bzalf9ivfp8262cpcvhq08nw9d2cj3j39f13m",
+-      "sha256_darwin": "0r3b8wgbd8xjb09f4vc402gp77y2aqjk9hpqvvr6xgdr7nqym20f"
++      "sha256_darwin": "0r3b8wgbd8xjb09f4vc402gp77y2aqjk9hpqvvr6xgdr7nqym20f",
++      "sha256_darwin_aarch64": "1yynw8ngs2655blnf1s6r9flbxlwgaybdvgl6r6h7ppl974dl7rm"
+     }
+   },
+   "beta": {
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index 4df279f73133..c47cddea5867 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -17,6 +17,11 @@ let
+       system = "mac64";
+       sha256 = upstream-info.sha256_darwin;
+     };
++
++    aarch64-darwin = {
++      system = "mac64_m1";
++      sha256 = upstream-info.sha256_darwin_aarch64;
++    };
+   };
+ 
+   spec = allSpecs.${stdenv.hostPlatform.system}
