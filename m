@@ -1,29 +1,26 @@
-From: "schickling" <schickling@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildGoModule: `buildFlags` is still required in some cases that are not `ldflags` or `tags`
-Date: Thu, 30 Dec 2021 21:41:44 +0000
-Message-ID: <152812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libnacl: fix build on 32-bit platforms
+Date: Thu, 30 Dec 2021 21:43:41 +0000
+Message-ID: <152749.rc776873866@nixpkgs.nixlore.dev>
+In-Reply-To: <152749.rc776833117@nixpkgs.nixlore.dev>
+References: <152749@nixpkgs.nixlore.dev> <152749.rc776833117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152812
-X-GitHub-Login: schickling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152749#discussion_r776873866
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building Golang modules via `buildGoModule`, the `buildFlags` option is still required in some cases that are not `ldflags` or `tags`. Currently when it's used it results in a warning:
-```
-trace: warning: Use the `ldflags` and/or `tags` attributes instead of `buildFlags`/`buildFlagsArray`
-```
-My use case for the `buildFlags` option is to set `-mod=readonly` (e.g. see screenshot below)
+> diff --git a/pkgs/development/python-modules/libnacl/default.nix b/pkgs/development/python-modules/libnacl/default.nix
+> @@ -17,6 +18,15 @@ buildPythonPackage rec {
+>      sha256 = "sha256-nttR9PQimhqd2pByJ5IJzJ4RmSI4y7lcX7a7jcK+vqc=";
+>    };
+>  
+> +  patches = [
+> +    # Fixes build on 32-bit platforms
+> +    (fetchpatch {
+> +      name = "fix-crypto_kdf_derive_from_key-32bit.patch";
+> +      url = "https://patch-diff.githubusercontent.com/raw/saltstack/libnacl/pull/130.diff";
 
-https://user-images.githubusercontent.com/1567498/147789665-3a7ab134-3246-49c5-ab8d-d277c8594ee8.png
-
----
-
-This seems to be a regression introduced with the following commits:
-
-- https://github.com/NixOS/nixpkgs/commit/3360a376cb905ac40e77d5424089d4893e9cd157#diff-3bd7a4c69ac3233f905d7a35364e4337a30261c93ee025491538ca7236a2d2a1
-- https://github.com/NixOS/nixpkgs/commit/cb7d80dcaf926a38e80044c29a8210e69f27bb80#diff-3bd7a4c69ac3233f905d7a35364e4337a30261c93ee025491538ca7236a2d2a1
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/152812
+@marsam Thanks, updated the PR.
