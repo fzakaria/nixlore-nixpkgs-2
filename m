@@ -1,24 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "babashka: 0.7.0 -> 0.7.2"
-Date: Thu, 30 Dec 2021 02:03:35 +0000
-Message-ID: <152637.c1002841272@nixpkgs.nixlore.dev>
-In-Reply-To: <152637@nixpkgs.nixlore.dev>
-References: <152637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.scala-lang.scala: 0.5.3 -> 0.5.5
+Date: Thu, 30 Dec 2021 02:28:07 +0000
+Message-ID: <152616.c1002846034@nixpkgs.nixlore.dev>
+In-Reply-To: <152616@nixpkgs.nixlore.dev>
+References: <152616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152637#issuecomment-1002841272
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152616#issuecomment-1002846034
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152637` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- babashka
-- clojure-lsp
-- neil
-- vscode-extensions.betterthantomorrow.calva
-
-Just confirming that reverting `babashka` to 0.7.0 fixes the build issue with `clojure-lsp`.
+@ofborg build vscode-extensions.scala-lang.scala
