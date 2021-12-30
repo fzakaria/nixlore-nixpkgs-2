@@ -1,29 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: switch to fetchFromGitHub
-Date: Thu, 30 Dec 2021 03:29:21 +0000
-Message-ID: <152297.rc776556801@nixpkgs.nixlore.dev>
-In-Reply-To: <152297.patch.cb88231ce764@nixpkgs.nixlore.dev>
-References: <152297@nixpkgs.nixlore.dev> <152297.patch.cb88231ce764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] funkwhale: init at 1.2.1
+Date: Thu, 30 Dec 2021 04:11:12 +0000
+Message-ID: <152160.rc776562148@nixpkgs.nixlore.dev>
+In-Reply-To: <152160.patch.1bddc1d80050@nixpkgs.nixlore.dev>
+References: <152160@nixpkgs.nixlore.dev> <152160.patch.1bddc1d80050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152297#discussion_r776556801
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152160#discussion_r776562148
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/libsmf/default.nix b/pkgs/development/libraries/audio/libsmf/default.nix
-> @@ -1,11 +1,14 @@
+> diff --git a/pkgs/servers/web-apps/funkwhale/default.nix b/pkgs/servers/web-apps/funkwhale/default.nix
+> @@ -0,0 +1,158 @@
 > [...]
-> -  src = fetchurl {
-> -    url = "https://github.com/stump/libsmf/archive/${pname}-${version}.tar.gz";
-> -    sha256 = "1527pcc1vd0l5iks2yw8m0bymcrnih2md5465lwpzw0wgy4rky7n";
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "stump";
-> +    repo = "libsmf";
-> +    rev = "libsmf-1.3";
+> +  installPhase = ''
+> +    mkdir -p $out/lib
+> +    cp -r $src/api $out/lib/funkwhale
+> +
+> +    chmod +w $out/lib/funkwhale
+> +    cp -r ${frontend}/ $out/lib/funkwhale/front
 
-```suggestion
-    rev = "libsmf-${version)";
-```
+This breaks eval tests 🤷
