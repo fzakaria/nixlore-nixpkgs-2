@@ -1,41 +1,49 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ffmpeg: enable libzimg
-Date: Fri, 31 Dec 2021 15:57:48 +0000
-Message-ID: <152960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ffmpeg: enable libzimg
+Date: Fri, 31 Dec 2021 15:57:49 +0000
+Message-ID: <152960.patch.e47436066458@nixpkgs.nixlore.dev>
+In-Reply-To: <152960@nixpkgs.nixlore.dev>
+References: <152960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152960/commits/e47436066458df65cb57bc82ac843433e6ace057
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Enable building with libzimg support which is required for the zscale video filter (http://underpop.online.fr/f/ffmpeg/help/zscale.htm.gz).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this is needed for the zscale video filter (http://underpop.online.fr/f/ffmpeg/help/zscale.htm.gz)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152960
-base-commit: 088277aafba9c94c3e311a1b712b7426b447d916
+ pkgs/development/libraries/ffmpeg/generic.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 876910da6d25..2382dd64bcb7 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, buildPackages, fetchurl, pkg-config, addOpenGLRunpath, perl, texinfo, yasm
+ , alsa-lib, bzip2, fontconfig, freetype, gnutls, libiconv, lame, libass, libogg
+ , libssh, libtheora, libva, libdrm, libvorbis, libvpx, xz, libpulseaudio, soxr
+-, x264, x265, xvidcore, zlib, libopus, speex, nv-codec-headers, dav1d
++, x264, x265, xvidcore, zimg, zlib, libopus, speex, nv-codec-headers, dav1d
+ , srt ? null
+ , openglSupport ? false, libGLU ? null, libGL ? null
+ , libmfxSupport ? false, intel-media-sdk ? null
+@@ -152,6 +152,7 @@ stdenv.mkDerivation rec {
+       (ifMinVer "1.2" "--enable-libsoxr")
+       "--enable-libx264"
+       "--enable-libxvid"
++      "--enable-libzimg"
+       "--enable-zlib"
+       (ifMinVer "2.8" "--enable-libopus")
+       "--enable-libspeex"
+@@ -174,7 +175,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     bzip2 fontconfig freetype gnutls libiconv lame libass libogg libssh libtheora
+-    libvorbis xz soxr x264 x265 xvidcore zlib libopus speex srt nv-codec-headers
++    libvorbis xz soxr x264 x265 xvidcore zimg zlib libopus speex srt nv-codec-headers
+   ] ++ optionals openglSupport [ libGL libGLU ]
+     ++ optional libmfxSupport intel-media-sdk
+     ++ optional libaomSupport libaom
