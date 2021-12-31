@@ -1,25 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wraithm" <wraithm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.datafusion: init at 0.4.0
-Date: Thu, 30 Dec 2021 23:58:18 +0000
-Message-ID: <152763.rc776894443@nixpkgs.nixlore.dev>
-In-Reply-To: <152763.patch.07d4a931fe69@nixpkgs.nixlore.dev>
-References: <152763@nixpkgs.nixlore.dev> <152763.patch.07d4a931fe69@nixpkgs.nixlore.dev>
+Subject: Re: ADRgen
+Date: Fri, 31 Dec 2021 00:00:57 +0000
+Message-ID: <152638.c1003216746@nixpkgs.nixlore.dev>
+In-Reply-To: <152638@nixpkgs.nixlore.dev>
+References: <152638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152763#discussion_r776894443
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152638#issuecomment-1003216746
+X-GitHub-Login: wraithm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -213,6 +214,12 @@ stdenv.mkDerivation rec {
->        ];
->      in
->      lib.optionalString doInstallCheck "-${builtins.concatStringsSep ":" filteredTests}";
-> +
-> +  preInstallCheck = ''
-> +    export HOME
-> +    HOME="$(mktemp -d)"
+> I've created a pull request which adds it: #152813
 
-Why?
+Thank you @IvarWithoutBones!
