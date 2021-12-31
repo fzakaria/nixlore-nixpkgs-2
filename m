@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argo: 3.2.4 -> 3.2.6
-Date: Fri, 31 Dec 2021 16:50:05 +0000
-Message-ID: <152966.patch.233cc0d59389@nixpkgs.nixlore.dev>
-In-Reply-To: <152966@nixpkgs.nixlore.dev>
-References: <152966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python39Packages.opensfm: init at 0.5.2
+Date: Fri, 31 Dec 2021 16:53:15 +0000
+Message-ID: <152957.c1003417040@nixpkgs.nixlore.dev>
+In-Reply-To: <152957@nixpkgs.nixlore.dev>
+References: <152957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152966/commits/233cc0d593890f1c57b30e1b0752ecb51016482e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957#issuecomment-1003417040
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/argo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
-index b57181ce4a25..766f9b9292c0 100644
---- a/pkgs/applications/networking/cluster/argo/default.nix
-+++ b/pkgs/applications/networking/cluster/argo/default.nix
-@@ -19,16 +19,16 @@ let
- in
- buildGoModule rec {
-   pname = "argo";
--  version = "3.2.4";
-+  version = "3.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo";
-     rev = "v${version}";
--    sha256 = "sha256-uymE+Eq4jsqWIhDsbALzV+xAKF22DddPFzKtn3tV2EA=";
-+    sha256 = "sha256-QyjG+/zXbZ7AS/+yXNV0PocXJaSKeJNN+1F7EMv1LOI=";
-   };
- 
--  vendorSha256 = "sha256-2b+PvD5IKgobBzFrubjRl2NvFxw91dXYpnWO8dqDG+U=";
-+  vendorSha256 = "sha256-hxSr0sNlz93JxOxnE2SnR6/OgCGK8DrJZxqQtSxfbj8=";
- 
-   doCheck = false;
- 
+https://discourse.nixos.org/t/prs-ready-for-review/3032/672
