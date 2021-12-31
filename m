@@ -1,17 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Don't use bundled ripgrep by default
-Date: Thu, 30 Dec 2021 23:35:10 +0000
-Message-ID: <151918.c1003212841@nixpkgs.nixlore.dev>
-In-Reply-To: <151918@nixpkgs.nixlore.dev>
-References: <151918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: 1.1.2 -> 1.1.3
+Date: Fri, 31 Dec 2021 05:21:56 +0000
+Message-ID: <151628.c1003273469@nixpkgs.nixlore.dev>
+In-Reply-To: <151628@nixpkgs.nixlore.dev>
+References: <151628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151918#issuecomment-1003212841
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151628#issuecomment-1003273469
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this applicable to `vscodium` as well?
-
-Good catch, I've added the same flag to `vscodium` :+1:
+Successfully created backport PR #152876 for `release-21.11`.
