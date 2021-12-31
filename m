@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "luizribeiro" <luizribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zpool-iostat-viz: init at unstable-2021-11-13
-Date: Thu, 30 Dec 2021 22:51:34 +0000
-Message-ID: <148565.c1003204656@nixpkgs.nixlore.dev>
-In-Reply-To: <148565@nixpkgs.nixlore.dev>
-References: <148565@nixpkgs.nixlore.dev>
+Subject: Re: collectd cannot be installed on non x86_64-linux because of xen
+Date: Fri, 31 Dec 2021 05:42:15 +0000
+Message-ID: <148961.c1003276382@nixpkgs.nixlore.dev>
+In-Reply-To: <148961@nixpkgs.nixlore.dev>
+References: <148961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148565#issuecomment-1003204656
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148961#issuecomment-1003276382
+X-GitHub-Login: luizribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I put up a PR for this to get this to build again, as I was also running into it.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/431
+Should we consider ways of splitting this package further? I'm fairly new to nix, but because all of these are `buildInputs` to `collectd`, aren't we dragging along a ton of dependencies just to install `collectd`?
