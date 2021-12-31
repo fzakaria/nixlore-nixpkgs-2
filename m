@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightburn: 1.0.04 -> 1.0.06
-Date: Fri, 31 Dec 2021 13:04:40 +0000
-Message-ID: <152782.merged.1640955880@nixpkgs.nixlore.dev>
-In-Reply-To: <152782@nixpkgs.nixlore.dev>
-References: <152782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers: misc updates
+Date: Fri, 31 Dec 2021 13:04:46 +0000
+Message-ID: <152930.closed.1640955886@nixpkgs.nixlore.dev>
+In-Reply-To: <152930@nixpkgs.nixlore.dev>
+References: <152930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152782
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152930
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d1c42d7b2e340d073d6ebe84f4dc95724aee3be.
+Closed without merging.
