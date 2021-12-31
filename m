@@ -1,17 +1,37 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] obs-studio: 27.0.1 -> 27.2.0
-Date: Fri, 31 Dec 2021 12:58:16 +0000
-Message-ID: <152697.c1003370599@nixpkgs.nixlore.dev>
-In-Reply-To: <152697@nixpkgs.nixlore.dev>
-References: <152697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popsicle: init at unstable-2021-12-20
+Date: Fri, 31 Dec 2021 13:03:29 +0000
+Message-ID: <152856.rc777001350@nixpkgs.nixlore.dev>
+In-Reply-To: <152856.patch.d2e6d89ba704@nixpkgs.nixlore.dev>
+References: <152856@nixpkgs.nixlore.dev> <152856.patch.d2e6d89ba704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152697#issuecomment-1003370599
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152856#discussion_r777001350
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-obs-nvfbc just worked after updating it.
+> diff --git a/pkgs/tools/misc/popsicle/default.nix b/pkgs/tools/misc/popsicle/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  ]);
+> +
+> +  installPhase = ''
+> +    make install PREFIX=$out DESTDIR=$out
+> +
+> +    mv $out/usr/local/* $out
+> +    rm $out/usr  -rf
+> +  '';
 
-obs-websocket is a bit more problematic, because the patches to make it build with the new OBS Studio are hard to backport to their latest release. The do have an alpha version out that does build against the new OBS, but according to their docs, this has no supported clients yet, so users will find that pretty useless. I've updated it nevertheless for now.
+```suggestion
+  makeFlags = [ 
+    "PREFIX=${placeholder "out"
+    "DESTDIR=${placeholder "out"}"
+  ];
+
+  postInstall = ''
+    mv $out/usr/local/* $out
+    rm $out/usr  -rf
+  '';
+```
