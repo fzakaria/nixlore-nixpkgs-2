@@ -1,39 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Have a good time" <i@niconiconi.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdlib: 1.7.12 -> 1.8.0
-Date: Fri, 31 Dec 2021 11:19:43 +0000
-Message-ID: <152913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tdlib: 1.7.12 -> 1.8.0
+Date: Fri, 31 Dec 2021 11:19:44 +0000
+Message-ID: <152913.patch.3b4a44c5d90f@nixpkgs.nixlore.dev>
+In-Reply-To: <152913@nixpkgs.nixlore.dev>
+References: <152913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152913/commits/3b4a44c5d90f81b20b21bfda49a031e3d271f709
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152913
-base-commit: fe92c39ced30676adf018302212057f044b8d77a
+ pkgs/development/libraries/tdlib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
+index 089fd70f19d5..79895a63a34c 100644
+--- a/pkgs/development/libraries/tdlib/default.nix
++++ b/pkgs/development/libraries/tdlib/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tdlib";
+-  version = "1.7.12";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tdlib";
+     repo = "td";
+     # https://github.com/tdlib/td/issues/1790
+-    rev = "a69030239c53951db8a1b0af6408f24d63f5dcb7";
+-    sha256 = "tqytmjij79YzvBP1abbA/Oavx28mvEGESn39b3HYAMg=";
++    rev = "b3ab664a18f8611f4dfcd3054717504271eeaa7a";
++    sha256 = "OBgzFBi+lIBbKnHDm5D/F3Xi4s1x4geb+1OoBP3F+qY=";
+   };
+ 
+   buildInputs = [ gperf openssl readline zlib ];
