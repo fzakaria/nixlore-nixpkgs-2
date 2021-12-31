@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.7.7 -> 2.8.0
-Date: Fri, 31 Dec 2021 06:07:44 +0000
-Message-ID: <151766.r842165372@nixpkgs.nixlore.dev>
-In-Reply-To: <151766@nixpkgs.nixlore.dev>
-References: <151766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.renault-api: 0.1.5 -> 0.1.6
+Date: Fri, 31 Dec 2021 06:07:49 +0000
+Message-ID: <151731.r842165387@nixpkgs.nixlore.dev>
+In-Reply-To: <151731@nixpkgs.nixlore.dev>
+References: <151731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151766#pullrequestreview-842165372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151731#pullrequestreview-842165387
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 151766 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 151731 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package failed to build:
 
-- tautulli
+- home-assistant    2 packages built:
+
+- python38Packages.renault-api
+- python39Packages.renault-api
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
