@@ -1,32 +1,20 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] security/wrappers: remove C compiler from the nixos/security.wrappers AppArmor profile
-Date: Fri, 31 Dec 2021 14:13:42 +0000
-Message-ID: <152940.patch.65e5ccc9f9a3@nixpkgs.nixlore.dev>
-In-Reply-To: <152940@nixpkgs.nixlore.dev>
-References: <152940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] mutt: 2.1.4 -> 2.1.5
+Date: Fri, 31 Dec 2021 14:13:53 +0000
+Message-ID: <152941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152940/commits/65e5ccc9f9a3487c21aefeee9ad72dfc25082a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152941
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0e5611e0bec892dfff082aea596d2f1e1ccd75a6)
----
- nixos/modules/security/wrappers/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #152897.
 
-diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index a47de7e04f7a..66a47bcaab6c 100644
---- a/nixos/modules/security/wrappers/default.nix
-+++ b/nixos/modules/security/wrappers/default.nix
-@@ -244,8 +244,6 @@ in
-     security.apparmor.includes."nixos/security.wrappers" = ''
-       include "${pkgs.apparmorRulesFromClosure { name="security.wrappers"; } [
-         securityWrapper
--        pkgs.stdenv.cc.cc
--        pkgs.stdenv.cc.libc
-       ]}"
-     '';
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152941
+base-commit: 00fa9c23cf4c2b97281852395bc9f7360141eb08
