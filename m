@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.05] gmp, gmp5: add patch for CVE-2021-43618
-Date: Fri, 31 Dec 2021 01:45:46 +0000
-Message-ID: <152152.merged.1640915146@nixpkgs.nixlore.dev>
-In-Reply-To: <152152@nixpkgs.nixlore.dev>
-References: <152152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-runner update to 2.286.0 with dotnet sdk 6.0
+Date: Fri, 31 Dec 2021 03:42:01 +0000
+Message-ID: <152387.r842147164@nixpkgs.nixlore.dev>
+In-Reply-To: <152387@nixpkgs.nixlore.dev>
+References: <152387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152152
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152387#pullrequestreview-842147164
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as cb284f78dbcfae0a06e5a6d8a9cbed763cc83d5a.
+Approved.
+
+Works on aarch64-linux.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
