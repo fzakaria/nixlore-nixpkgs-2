@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsStatic.libredirect: build empty outputs on static stdenv
-Date: Fri, 31 Dec 2021 12:59:55 +0000
-Message-ID: <152452.c1003370920@nixpkgs.nixlore.dev>
-In-Reply-To: <152452@nixpkgs.nixlore.dev>
-References: <152452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapmaker-luban: 4.1.1 -> 4.1.2
+Date: Fri, 31 Dec 2021 13:00:27 +0000
+Message-ID: <152229.merged.1640955627@nixpkgs.nixlore.dev>
+In-Reply-To: <152229@nixpkgs.nixlore.dev>
+References: <152229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152452#issuecomment-1003370920
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152229
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well one would rather do `nix edit libredirect` than `nix edit pkgsStatic.libredirect` so it's not really an issue.
+Merged into master as b2f387e5c088ebe337655cfad35899a447efb73f.
