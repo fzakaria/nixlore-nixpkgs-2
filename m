@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gede: 2.18.1 -> 2.18.2
-Date: Fri, 31 Dec 2021 04:18:17 +0000
-Message-ID: <152868.patch.4144e371dd36@nixpkgs.nixlore.dev>
-In-Reply-To: <152868@nixpkgs.nixlore.dev>
-References: <152868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-text-editor: init at 41.1
+Date: Fri, 31 Dec 2021 04:19:41 +0000
+Message-ID: <152739.rc776921969@nixpkgs.nixlore.dev>
+In-Reply-To: <152739.patch.87b3239e9f73@nixpkgs.nixlore.dev>
+References: <152739@nixpkgs.nixlore.dev> <152739.patch.87b3239e9f73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152868/commits/4144e371dd366ba2c20458f03166df80ee335645
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152739#discussion_r776921969
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/gede/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/gnome/apps/gnome-text-editor/default.nix b/pkgs/desktops/gnome/apps/gnome-text-editor/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    patchShebangs build-aux/meson/postinstall.py
+> +  '';
+> +
+> +
+> +  passthru = {
+> +    updateScript = gnome.updateScript {
+> +      packageName = "gnome-text-editor";
+> +      attrPath = "gnome-text-editor";
 
-diff --git a/pkgs/development/tools/misc/gede/default.nix b/pkgs/development/tools/misc/gede/default.nix
-index 172592902628..e56910bb132b 100644
---- a/pkgs/development/tools/misc/gede/default.nix
-+++ b/pkgs/development/tools/misc/gede/default.nix
-@@ -2,11 +2,11 @@
- 
- mkDerivation rec {
-   pname = "gede";
--  version = "2.18.1";
-+  version = "2.18.2";
- 
-   src = fetchurl {
-     url = "http://gede.dexar.se/uploads/source/${pname}-${version}.tar.xz";
--    sha256 = "sha256-iIP4QYBiowRs9vjgF73JVKKle8f7ig2exaIp1+ozRp0=";
-+    sha256 = "sha256-QWrDHV+2trl+wKKibWiDa+kVREN116OwQ6DomaKj3LY=";
-   };
- 
-   nativeBuildInputs = [ qmake makeWrapper python3 ];
+You can remove this line since it will default to `packageName`.
