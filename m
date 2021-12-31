@@ -1,17 +1,24 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-shepherd: init at 0.8.1
-Date: Fri, 31 Dec 2021 19:49:27 +0000
-Message-ID: <152982.c1003442307@nixpkgs.nixlore.dev>
-In-Reply-To: <152982@nixpkgs.nixlore.dev>
-References: <152982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jmp: init at unstable-2021-10-03
+Date: Fri, 31 Dec 2021 19:49:32 +0000
+Message-ID: <152972.rc777050035@nixpkgs.nixlore.dev>
+In-Reply-To: <152972.patch.1bd5991c2b24@nixpkgs.nixlore.dev>
+References: <152972@nixpkgs.nixlore.dev> <152972.patch.1bd5991c2b24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152982#issuecomment-1003442307
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152972#discussion_r777050035
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It either runs if you create that folder, or if you override the socket path with `-s <socket>` (usually needs `-I` if you don't look after your permissions).
+> diff --git a/pkgs/development/python-modules/jmp/default.nix b/pkgs/development/python-modules/jmp/default.nix
+> @@ -0,0 +1,42 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, buildPythonPackage
+> +, jax
+> +, jaxlib
+> +}:
 
-I did run it on my m1 Mac. (Although I'm trying to understand how to create a service, so yet only looked at `herd status` after starting the daemon)
+nit: alphabetize
