@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lfs: 1.3.0 -> 1.3.1
-Date: Fri, 31 Dec 2021 13:25:10 +0000
-Message-ID: <152773.merged.1640957110@nixpkgs.nixlore.dev>
-In-Reply-To: <152773@nixpkgs.nixlore.dev>
-References: <152773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] buildGoModule: use proxyVendor instead of runVend
+Date: Fri, 31 Dec 2021 13:28:51 +0000
+Message-ID: <152935.c1003377537@nixpkgs.nixlore.dev>
+In-Reply-To: <152935@nixpkgs.nixlore.dev>
+References: <152935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152773
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152935#issuecomment-1003377537
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75684e336c406f373a35d279e634eb4cf32a9a43.
+This PR just flips the switch and can go straight to master, I'll do cleanup in a follow up PR as it'll trigger a rebuild of all `buildGoModule` packages.
