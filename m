@@ -1,116 +1,83 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/9]_libportal:_0.4_=E2=86=92_0.5?=
-Date: Fri, 31 Dec 2021 15:11:00 +0000
-Message-ID: <152948.patch.5038552e28b1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/9]_gnome.gnome-todo:_41.0_=E2=86=92_unstable-2022-01-0?= =?utf-8?q?1?=
+Date: Fri, 31 Dec 2021 15:11:01 +0000
+Message-ID: <152948.patch.09e03d0544a4@nixpkgs.nixlore.dev>
 In-Reply-To: <152948@nixpkgs.nixlore.dev>
 References: <152948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152948/commits/5038552e28b13e82cfbad70791275ebc313e4d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152948/commits/09e03d0544a448e92186f47c58549c37207781e9
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/flatpak/libportal/releases/tag/0.5
+https://gitlab.gnome.org/GNOME/gnome-todo/-/compare/41.0...4a6be8c38510d909a9f94ec34c4da1f31ac9f1ab
 ---
- .../libraries/libportal/default.nix           | 46 ++++++++++++++-----
- pkgs/top-level/all-packages.nix               |  3 ++
- 2 files changed, 38 insertions(+), 11 deletions(-)
+ .../gnome/apps/gnome-todo/default.nix         | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/libportal/default.nix b/pkgs/development/libraries/libportal/default.nix
-index 97c5303eabe7..b261c0395e6d 100644
---- a/pkgs/development/libraries/libportal/default.nix
-+++ b/pkgs/development/libraries/libportal/default.nix
-@@ -4,42 +4,66 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-todo/default.nix b/pkgs/desktops/gnome/apps/gnome-todo/default.nix
+index f3dde6585aeb..32eb07fbd62b 100644
+--- a/pkgs/desktops/gnome/apps/gnome-todo/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-todo/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitLab
+ , fetchpatch
  , meson
  , ninja
- , pkg-config
--, gtk-doc
--, docbook-xsl-nons
--, docbook_xml_dtd_45
-+, gobject-introspection
-+, vala
-+, gi-docgen
- , glib
-+, gtk3
-+, gtk4
-+, libsForQt5
-+, variant ? null
+@@ -16,21 +16,25 @@
+ , libpeas
+ , gnome-online-accounts
+ , gsettings-desktop-schemas
+-, libportal
++, libportal-gtk4
+ , evolution-data-server
+ , libical
+ , librest
+ , json-glib
+ , itstool
++, unstableGitUpdater
  }:
  
-+assert variant == null || variant == "gtk3" || variant == "gtk4" || variant == "qt5";
-+
  stdenv.mkDerivation rec {
--  pname = "libportal";
--  version = "0.4";
-+  pname = "libportal" + lib.optionalString (variant != null) "-${variant}";
-+  version = "0.5";
+   pname = "gnome-todo";
+-  version = "41.0";
++  version = "unstable-2022-01-01";
  
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchFromGitHub {
-     owner = "flatpak";
--    repo = pname;
-+    repo = "libportal";
-     rev = version;
--    sha256 = "fuYZWGkdazq6H0rThqpF6KIcvwgc17o+CiISb1LjBso=";
-+    sha256 = "oPPO2f6NNeok0SGh4jELkkOP6VUxXZiwPM/n6CUHm0Q=";
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "1r94880d4khbjhhfnhaba3y3d4hv2bri82rzfzxn27s5iybpqras";
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = "gnome-todo";
++    rev = "4a6be8c38510d909a9f94ec34c4da1f31ac9f1ab";
++    sha256 = "5UGo9vMb8scPWK91gftYOjqkJs9tGMiH1lqyEqedF2A=";
    };
  
-   nativeBuildInputs = [
-     meson
-     ninja
-     pkg-config
--    gtk-doc
--    docbook-xsl-nons
--    docbook_xml_dtd_45
-+    gi-docgen
-+  ] ++ lib.optionals (variant != "qt5") [
-+    gobject-introspection
-+    vala
-   ];
+   patches = [
+@@ -64,7 +68,7 @@ stdenv.mkDerivation rec {
+     gnome.adwaita-icon-theme
  
-   propagatedBuildInputs = [
-     glib
-+  ] ++ lib.optionals (variant == "gtk3") [
-+    gtk3
-+  ] ++ lib.optionals (variant == "gtk4") [
-+    gtk4
-+  ] ++ lib.optionals (variant == "qt5") [
-+    libsForQt5.qtbase
-+  ];
-+
-+  mesonFlags = [
-+    "-Dbackends=${lib.optionalString (variant != null) variant}"
-+    "-Dvapi=${if variant != "qt5" then "true" else "false"}"
-+    "-Dintrospection=${if variant != "qt5" then "true" else "false"}"
-   ];
+     # Plug-ins
+-    libportal # background
++    libportal-gtk4 # background
+     evolution-data-server # eds
+     libical
+     librest # todoist
+@@ -77,9 +81,8 @@ stdenv.mkDerivation rec {
+   '';
  
-+  postFixup = ''
-+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-+    moveToOutput "share/doc" "$devdoc"
-+  '';
-+
-   meta = with lib; {
-     description = "Flatpak portal library";
-     homepage = "https://github.com/flatpak/libportal";
--    license = licenses.lgpl2Plus;
-+    license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ jtojnar ];
-     platforms = platforms.linux;
+   passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = pname;
+-      attrPath = "gnome.${pname}";
++    updateScript = unstableGitUpdater {
++      url = "https://gitlab.gnome.org/GNOME/gnome-todo.git";
+     };
    };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 69fd1ed61946..c239c34f6ba1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7452,6 +7452,9 @@ with pkgs;
-   libpointmatcher = callPackage ../development/libraries/libpointmatcher { };
- 
-   libportal = callPackage ../development/libraries/libportal { };
-+  libportal-gtk3 = libportal.override { variant = "gtk3"; };
-+  libportal-gtk4 = libportal.override { variant = "gtk4"; };
-+  libportal-qt5 = libportal.override { variant = "qt5"; };
- 
-   libmicrodns = callPackage ../development/libraries/libmicrodns { };
  
