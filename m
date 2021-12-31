@@ -1,33 +1,15 @@
-From: "Finn Behrens" <me@kloenk.dev>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pleroma: digest static files at build time
-Date: Fri, 31 Dec 2021 15:49:05 +0000
-Message-ID: <152956.patch.99fc898a9396@nixpkgs.nixlore.dev>
-In-Reply-To: <152956@nixpkgs.nixlore.dev>
-References: <152956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libnacl: fix build on 32-bit platforms
+Date: Fri, 31 Dec 2021 15:49:11 +0000
+Message-ID: <152749.merged.1640965751@nixpkgs.nixlore.dev>
+In-Reply-To: <152749@nixpkgs.nixlore.dev>
+References: <152749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152956/commits/99fc898a93964480ec4340eace064a2f826ae143
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152749
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pleroma/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
-index 5419ad97633b..1a5bbb742c08 100644
---- a/pkgs/servers/pleroma/default.nix
-+++ b/pkgs/servers/pleroma/default.nix
-@@ -199,6 +199,10 @@ beamPackages.mixRelease rec {
-     });
-   };
- 
-+  postBuild = ''
-+    mix phx.digest --no-deps-check
-+  '';
-+
-   passthru = {
-     tests.pleroma = nixosTests.pleroma;
-     inherit mixNixDeps;
+Merged into master as 00ed6dd217c13afaa5972480620f2b899beda643.
