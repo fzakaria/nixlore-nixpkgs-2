@@ -1,33 +1,47 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cleeyv" <cleeyv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia_17-bin: add support for aarch64-darwin
-Date: Fri, 31 Dec 2021 05:30:18 +0000
-Message-ID: <152840.c1003274827@nixpkgs.nixlore.dev>
-In-Reply-To: <152840@nixpkgs.nixlore.dev>
-References: <152840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Update of all Jitsi Meet components
+Date: Fri, 31 Dec 2021 05:31:36 +0000
+Message-ID: <152877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152840#issuecomment-1003274827
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152877
+X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu 30 Dec 2021, Samuel Ainsworth wrote:
-> 
-> Sure, I'd be happy to add myself as a maintainer if you'd like!
+###### Motivation for this change
 
-Well, you have stuck around testing things out and patching for at least a year. I think you seem like a worthy candidate to handle macOS, no? =)
+Two new stable versions of all the Jitsi Meet components were released by upstream in early December: https://download.jitsi.org/stable/
 
-> > You will need to disable *individual* failing tests by patching them out for macOS – as we have done in the past for Linux [1]. Make sure to reference the upstream issue in the patch(es) so that other maintainers can more easily determine when the patches can safely be removed. Disabling the entire test suite is needlessly risky given the number of Julia-related failures we have seen on macOS in particular.
-> 
-> This is not impossible, though it is quite onerous as the number of failing tests is non-trivial. I'll take a stab and see what I can come up with.
+Automatic update PRs were generated for the first of these releases for the packages that are in Nixpkgs (except Jibri): https://github.com/NixOS/nixpkgs/pull/149267, https://github.com/NixOS/nixpkgs/pull/149269, https://github.com/NixOS/nixpkgs/pull/149592, https://github.com/NixOS/nixpkgs/pull/149597. There are not yet PRs for the second release (on December 10th, the latest updates), nor for the new version of Jibri. These are the updates included in this PR, bringing all Jitsi Meet components in Nixpkgs to their latest stable versions.
 
-Yeah, I know it *really* is not fun most of the time and hunting down these issues is about 90% of the time I spend packaging Julia. But as packagers we have to be good citizens and ensure that our end-users get the correct results when running Julia code or we are doing them a disservice by including broken software – a reasonable way to try to accomplish this is to pass the test suite. Likewise, when repackaging Julia we must ensure that end-users do not get the impression that Julia itself is unstable or we risk painting the upstream project in a bad light (this is one of the reasons why repackaging Julia is somewhat frowned upon in the community as several operating systems have repackaged Julia *really* poorly in the past). Lastly, there are really two kinds of bugs: those caused by our environment (Nix) and those that are upstream. For the former, it is our duty as packagers to produce patches for them. For the latter, we *must* report them and confirm that they are indeed upstream bugs as to be good citizens (while also of course determining that it is not our own environment that is causing them).
+###### Things done
 
-On the note of bugs, after writing the previous paragraph I spotted that aarch64-darwin is considered to have Tier 3 support by the upstream: “Tier 3: Julia may or may not build. If it does, it is unlikely to pass tests. Binaries may be available in some cases. When they are, they should be considered experimental. Ongoing support is dependent on community efforts.” Could @7c6f434c or someone else that is more senior than I in the Nixpkgs community weigh in on whether this is something that we flag to our end-users? References to how other packages have done this would be welcome. My current intuition tells we that it should probably be marked as broken until the upstream gets into a workable state.
+I deployed Jitsi Meet using the branch for this PR and did basic testing without any problems. I also successfully built `nixos/tests/jitsi-meet.nix` and `nixos/tests/jibri.nix` using the updated components. The jibri test initially failed, and I determined that this was because the wording of a log message used in the test had changed in the newer version. Once the test was updated to reflect the new wording of the log message https://github.com/NixOS/nixpkgs/commit/ea0276523a26f661d7f783f7d036d113cc6e1d5e, it completed successfully.
 
-> > Lastly, would it be possible to add macOS support for julia_16-bin to the PR as well? It feels odd if we would support macOS for Stable, but not the LTS.
-> 
-> I'd be happy to take a stab at aarch64-darwin support for julia_16-bin as well. In the spirit of keeping PRs small, would you mind if we did that in a separate PR though?
+In reviewing some of the changes that were made to the Jitsi Meet components in these new releases, I noticed that the most significant feature that has been added is support for Breakout Rooms. However, this feature is not enabled by default, and it appears as though to do so will require modifications to the module for Jitsi Meet (and possibly others, I haven't confirmed). Those modifications are not included in this PR, though if anyone is interested more info is available here: https://community.jitsi.org/t/new-feature-breakout-rooms-how-to-enable/108918
 
-Just saw that aarch64-darwin is not supported for v1.6.x, so scratch that request. You are right, aarch64-darwin should absolutely be a separate PR.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152877
+base-commit: 8dd46a932cb7abde67913dba45dce627165a0433
