@@ -1,31 +1,43 @@
-From: "Cleeyv" <cleeyv@riseup.net>
+From: "luizribeiro" <luizribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/tests/jibri: updated test with a new log message
-Date: Fri, 31 Dec 2021 05:31:42 +0000
-Message-ID: <152877.patch.ea0276523a26@nixpkgs.nixlore.dev>
-In-Reply-To: <152877@nixpkgs.nixlore.dev>
-References: <152877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/collectd: Disable xencpu plugin on aarch64
+Date: Fri, 31 Dec 2021 05:34:18 +0000
+Message-ID: <152878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152877/commits/ea0276523a26f661d7f783f7d036d113cc6e1d5e
-X-GitHub-Login: cleeyv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152878
+X-GitHub-Login: luizribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/jibri.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/jibri.nix b/nixos/tests/jibri.nix
-index 3dd28e6aac1a..af20e639d30e 100644
---- a/nixos/tests/jibri.nix
-+++ b/nixos/tests/jibri.nix
-@@ -63,7 +63,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         """sleep 15 && curl -H "Content-Type: application/json" -X POST http://localhost:2222/jibri/api/v1.0/stopService -d '{"sessionId": "RecordTest","callParams":{"callUrlInfo":{"baseUrl": "https://machine","callName": "TestCall"}},"callLoginParams":{"domain": "recorder.machine", "username": "recorder", "password": "'"$(cat /var/lib/jitsi-meet/jibri-recorder-secret)"'" },"sinkType": "file"}'"""
-     )
-     machine.wait_until_succeeds(
--        "cat /var/log/jitsi/jibri/log.0.txt | grep -q 'Recording finalize script finished with exit value 0'", timeout=36
-+        "cat /var/log/jitsi/jibri/log.0.txt | grep -q 'Finalize script finished with exit value 0'", timeout=36
-     )
-   '';
- })
+`collectd` currently cannot be built on `aarch64` because `xen` isn't available on that platform. `xen` isn't actually a dependency for `collectd`, but just for the `xencpu` plugin - so this disables the plugin to get `collectd` to build again.
+
+This fixes #148961
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152878
+base-commit: 64f9d50edffdaf8b471eb02e8dfc652d2d07996e
