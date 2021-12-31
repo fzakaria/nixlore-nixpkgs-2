@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopls: 0.7.3 -> 0.7.4
-Date: Fri, 31 Dec 2021 05:12:35 +0000
-Message-ID: <152875.patch.9815c51bce4f@nixpkgs.nixlore.dev>
-In-Reply-To: <152875@nixpkgs.nixlore.dev>
-References: <152875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] btop: 1.1.2 -> 1.1.3
+Date: Fri, 31 Dec 2021 05:21:54 +0000
+Message-ID: <152876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152875/commits/9815c51bce4fa92bd0623d7db77b5df5f09231ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152876
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gopls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #151628.
 
-diff --git a/pkgs/development/tools/gopls/default.nix b/pkgs/development/tools/gopls/default.nix
-index d3eab38627c5..efbe65799f52 100644
---- a/pkgs/development/tools/gopls/default.nix
-+++ b/pkgs/development/tools/gopls/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "gopls";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "tools";
-     rev = "gopls/v${version}";
--    sha256 = "sha256-aaRaStQ35a/SK4YIR5rjvp8gPxvoNuhLh2AGbr0c6p4=";
-+    sha256 = "sha256-tpJkEq3TuEiJ4bChlWXi2241WMcZjChEt1hV1G+h8f8=";
-   };
- 
-   modRoot = "gopls";
--  vendorSha256 = "sha256-8+sWd48w+ghQzznobBPcCQMuc9HLgOuAZPwD6lbbfj8=";
-+  vendorSha256 = "sha256-MEL3VRHPSf1Im09Hw+GX+3J3UGt7j29V4kxzoiWhqfk=";
- 
-   doCheck = false;
- 
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152876
+base-commit: 2cf5bc5ea3f2d1b076306ee41ef2fd7ad27afd0c
