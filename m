@@ -1,26 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnu-shepherd: init at 0.8.1
-Date: Fri, 31 Dec 2021 18:18:06 +0000
-Message-ID: <152982.rc777041917@nixpkgs.nixlore.dev>
-In-Reply-To: <152982.patch.ed8962a61467@nixpkgs.nixlore.dev>
-References: <152982@nixpkgs.nixlore.dev> <152982.patch.ed8962a61467@nixpkgs.nixlore.dev>
+Date: Fri, 31 Dec 2021 18:18:18 +0000
+Message-ID: <152982.rc777041929@nixpkgs.nixlore.dev>
+In-Reply-To: <152982@nixpkgs.nixlore.dev>
+References: <152982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152982#discussion_r777041917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152982#discussion_r777041929
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5927,6 +5927,8 @@ with pkgs;
->  
->    gnuapl = callPackage ../development/interpreters/gnu-apl { };
->  
-> +  gnu_shepherd = callPackage ../misc/gnu_shepherd { };
+> diff --git a/pkgs/misc/gnu_shepherd/default.nix b/pkgs/misc/gnu_shepherd/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, lib, fetchurl, guile, pkg-config }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "gnu-shepherd";
+> +  version = "0.8.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://ftp.gnu.org/gnu/shepherd/shepherd-0.8.1.tar.gz";
 
 ```suggestion
-  gnu-shepherd = callPackage ../misc/gnu-shepherd { };
+    url = "https://ftp.gnu.org/gnu/shepherd/shepherd-${version}.tar.gz";
 ```
-
-should match pname
