@@ -1,41 +1,46 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] isabelle: 2021 -> 2021-1
-Date: Fri, 31 Dec 2021 12:08:22 +0000
-Message-ID: <152921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] verit: 2016 -> 2021.06.2
+Date: Fri, 31 Dec 2021 12:08:23 +0000
+Message-ID: <152921.patch.d3e2cf4314a8@nixpkgs.nixlore.dev>
+In-Reply-To: <152921@nixpkgs.nixlore.dev>
+References: <152921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152921/commits/d3e2cf4314a844a289ff167f9b0cb3ad3a7b7dda
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A new version of Isabelle was released in December. The new version also requires the `veriT` solver for the main HOL session which did not work before. Updating and using the version from nixos fixed that as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152921
-base-commit: 3f1e5d05de1e105853d3a9e7755677f43f708c8e
+ pkgs/applications/science/logic/verit/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/verit/default.nix b/pkgs/applications/science/logic/verit/default.nix
+index 81acbe4f2d0b..6c0d1061dcab 100644
+--- a/pkgs/applications/science/logic/verit/default.nix
++++ b/pkgs/applications/science/logic/verit/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation {
+   pname = "veriT";
+-  version = "2016";
++  version = "2021.06.2";
+ 
+   src = fetchurl {
+-    url = "http://www.verit-solver.org/distrib/veriT-stable2016.tar.gz";
+-    sha256 = "0gvp4diz0qjg0y5ry0p1z7dkdkxw8l7jb8cdhvcnhl06jx977v4b";
++    url = "https://verit.loria.fr/download/2021.06.2/verit-2021.06.2-rmx.tar.gz";
++    sha256 = "1yjvvxnsix0rhilc81ycx1s85dymq366c6zh1hwwd8qxp7k1zca2";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook flex bison ];
+@@ -23,7 +23,7 @@ stdenv.mkDerivation {
+ 
+   meta = with lib; {
+     description = "An open, trustable and efficient SMT-solver";
+-    homepage = "http://www.verit-solver.org/";
++    homepage = "https://verit.loria.fr/";
+     license = licenses.bsd3;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.gebner ];
