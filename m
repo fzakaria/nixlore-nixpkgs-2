@@ -1,27 +1,15 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chex: init at unstable-2021-12-16
-Date: Fri, 31 Dec 2021 18:03:50 +0000
-Message-ID: <152969.rc777040618@nixpkgs.nixlore.dev>
-In-Reply-To: <152969.rc777034815@nixpkgs.nixlore.dev>
-References: <152969@nixpkgs.nixlore.dev> <152969.rc777034815@nixpkgs.nixlore.dev>
+Subject: Re: Hebrew spell checker by default
+Date: Fri, 31 Dec 2021 18:16:24 +0000
+Message-ID: <152981.c1003430469@nixpkgs.nixlore.dev>
+In-Reply-To: <152981@nixpkgs.nixlore.dev>
+References: <152981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152969#discussion_r777040618
-X-GitHub-Login: ndl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152981#issuecomment-1003430469
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +, numpy
-> +, toolz
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "chex";
-> +  # As of 2021-12-29, the latest official version has broken tests with jax 0.2.26.
-> +  version = "5adc10e0b4218f8ec775567fca38b68bbad42a3a";
-
-Thanks for the link, fixed.
+If we were to disable it we would need to find a way to enable it at runtime without having to rebuild enchant.
