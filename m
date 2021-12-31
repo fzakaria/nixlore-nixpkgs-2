@@ -1,25 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.time-machine: 2.4.1 -> 2.5.0
-Date: Fri, 31 Dec 2021 22:07:57 +0000
-Message-ID: <152990.c1003457860@nixpkgs.nixlore.dev>
-In-Reply-To: <152990@nixpkgs.nixlore.dev>
-References: <152990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dm-tree: refactor to build from sources
+Date: Fri, 31 Dec 2021 22:09:16 +0000
+Message-ID: <152971.r842304107@nixpkgs.nixlore.dev>
+In-Reply-To: <152971@nixpkgs.nixlore.dev>
+References: <152971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152990#issuecomment-1003457860
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152971#pullrequestreview-842304107
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152990` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  7 packages built:
+LGTM I'll squash and merge tomorrow unless anyone objects.
 
-- home-assistant
-- python38Packages.aioswitcher
-- python38Packages.bimmer-connected
-- python38Packages.time-machine
-- python39Packages.aioswitcher
-- python39Packages.bimmer-connected
-- python39Packages.time-machine
+Reviewed-by: samuela <samuela@users.noreply.github.com>
