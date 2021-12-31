@@ -1,19 +1,23 @@
-From: "max-niederman" <max-niederman@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lollypop: 1.4.23 -> 1.4.26
-Date: Fri, 31 Dec 2021 19:27:34 +0000
-Message-ID: <152977.r842294978@nixpkgs.nixlore.dev>
-In-Reply-To: <152977@nixpkgs.nixlore.dev>
-References: <152977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimer: 3.0.0 -> 3.1.0
+Date: Fri, 31 Dec 2021 19:27:58 +0000
+Message-ID: <152727.r842295000@nixpkgs.nixlore.dev>
+In-Reply-To: <152727@nixpkgs.nixlore.dev>
+References: <152727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152977#pullrequestreview-842294978
-X-GitHub-Login: max-niederman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152727#pullrequestreview-842295000
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds and app launches.
+LGTM
 
-Reviewed-by: max-niederman <max-niederman@users.noreply.github.com>
+Result of nixpkgs-review pr 152727 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- heimer
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
