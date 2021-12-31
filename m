@@ -1,138 +1,72 @@
-From: "Antoine Fontaine" <antoine.fontaine@epfl.ch>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/26] bookletimposer: init at 0.3.1
-Date: Fri, 31 Dec 2021 11:39:11 +0000
-Message-ID: <152915.patch.4950cb01e533@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/26] apacheHttpdPackages.mod_mbtiles: init at 2022-05-25
+Date: Fri, 31 Dec 2021 11:39:12 +0000
+Message-ID: <152915.patch.db3568499d9e@nixpkgs.nixlore.dev>
 In-Reply-To: <152915@nixpkgs.nixlore.dev>
 References: <152915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152915/commits/4950cb01e533fc7d46c5e5f17fcee9260987c891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152915/commits/db3568499d9eb31c446245c6c7d29137fbb5009d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../office/bookletimposer/configdir.patch     | 20 +++++++++
- .../office/bookletimposer/default.nix         | 44 +++++++++++++++++++
- .../office/bookletimposer/i18n.patch          | 19 ++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 85 insertions(+)
- create mode 100644 pkgs/applications/office/bookletimposer/configdir.patch
- create mode 100644 pkgs/applications/office/bookletimposer/default.nix
- create mode 100644 pkgs/applications/office/bookletimposer/i18n.patch
+ .../apache-modules/mod_mbtiles/default.nix    | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/servers/http/apache-modules/mod_mbtiles/default.nix
 
-diff --git a/pkgs/applications/office/bookletimposer/configdir.patch b/pkgs/applications/office/bookletimposer/configdir.patch
+diff --git a/pkgs/servers/http/apache-modules/mod_mbtiles/default.nix b/pkgs/servers/http/apache-modules/mod_mbtiles/default.nix
 new file mode 100644
-index 000000000000..5f7133f79a10
+index 000000000000..c2bf88cbac1a
 --- /dev/null
-+++ b/pkgs/applications/office/bookletimposer/configdir.patch
-@@ -0,0 +1,20 @@
-+diff --git a/lib/bookletimposer/config.py b/lib/bookletimposer/config.py
-+index 8f107a4..d4d335d 100644
-+--- a/lib/bookletimposer/config.py
-++++ b/lib/bookletimposer/config.py
-+@@ -45,14 +41,7 @@ def debug(msg):
-+ 
-+ 
-+ def get_sharedir():
-+-    if debug_enabled and os.path.exists(os.path.join("/", "usr", "local",
-+-                                                     "share",
-+-                                                     "bookletimposer")):
-+-        return os.path.join("/", "usr", "local", "share")
-+-    elif os.path.exists(os.path.join("/", "usr", "share", "bookletimposer")):
-+-        return os.path.join("/", "usr", "share")
-+-    else:
-+-        return ""
-++    return os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "share"))
-+ 
-+ 
-+ def get_datadir():
-diff --git a/pkgs/applications/office/bookletimposer/default.nix b/pkgs/applications/office/bookletimposer/default.nix
-new file mode 100644
-index 000000000000..806a9f76addf
---- /dev/null
-+++ b/pkgs/applications/office/bookletimposer/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, fetchFromGitLab
-+, python3
-+, intltool
-+, pandoc
-+, gobject-introspection
-+, wrapGAppsHook
-+, gtk3
-+}:
++++ b/pkgs/servers/http/apache-modules/mod_mbtiles/default.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchFromGitHub, apacheHttpd, sqlite }:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "bookletimposer";
-+  version = "0.3.1";
++stdenv.mkDerivation rec {
++  pname = "mod_mbtiles";
++  version = "unstable-2022-05-25";
 +
-+  src = fetchFromGitLab {
-+    domain = "git.codecoop.org";
-+    owner = "kjo";
-+    repo = "bookletimposer";
-+    rev = version;
-+    sha256 = "sha256-AEpvsFBJfyqLucC0l4AN/nA2+aYBR50BEgAcNDJBSqg=";
++  src = fetchFromGitHub {
++    owner = "systemed";
++    repo = pname;
++    rev = "f9d12a9581820630dd923c3c90aa8dcdcf65cb87";
++    sha256 = "sha256-wOoLSNLgh0YXHUFn7WfUkQXpyWsgCrVZlMg55rvi9q4=";
 +  };
 +
-+  patches = [
-+    ./i18n.patch
-+    ./configdir.patch
-+  ];
++  buildInputs = [ apacheHttpd sqlite ];
 +
-+  nativeBuildInputs = [ intltool pandoc wrapGAppsHook ];
++  buildPhase = ''
++    apxs -lsqlite3 -ca mod_mbtiles.c
++  '';
 +
-+  buildInputs = [ gobject-introspection ];
++  installPhase = ''
++    runHook preInstall
++    install -D .libs/mod_mbtiles.so -t $out/modules
++    runHook postInstall
++  '';
 +
-+  propagatedBuildInputs = [
-+     gtk3
-+     (python3.withPackages (ps: with ps; [ distutils_extra pypdf2 pygobject3 ]))
-+  ];
-+
-+  meta = {
-+    homepage = "https://kjo.herbesfolles.org/bookletimposer/";
-+    description = "A utility to achieve some basic imposition on PDF documents, especially designed to work on booklets";
-+    platforms = lib.platforms.linux;
-+    license = "GPL-3.0-or-later";
-+    maintainers = with lib.maintainers; [ afontain ];
++  meta = with lib; {
++    homepage = "https://github.com/systemed/mod_mbtiles";
++    description = "Serve tiles with Apache directly from an .mbtiles file";
++    license = licenses.free;
++    maintainers = with maintainers; [ sikmir ];
++    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/applications/office/bookletimposer/i18n.patch b/pkgs/applications/office/bookletimposer/i18n.patch
-new file mode 100644
-index 000000000000..db53372d6ed2
---- /dev/null
-+++ b/pkgs/applications/office/bookletimposer/i18n.patch
-@@ -0,0 +1,19 @@
-+--- a/setup.cfg	2022-06-04 17:10:10.477581502 +0200
-++++ b/setup.cfg	2022-06-04 17:10:15.185594382 +0200
-+@@ -1,6 +1,3 @@
-+ [build]
-+ icons=False
-+ help=True
-+-
-+-[build_i18n]
-+-domain=bookletimposer
-+--- a/setup.py	2022-06-04 17:25:18.020872735 +0200
-++++ b/setup.py	2022-06-04 17:25:23.075884898 +0200
-+@@ -115,7 +115,6 @@ It allows:
-+       requires = ['gtk', 'PyPDF2'],
-+       cmdclass = { "build" :            build_extra.build_extra,
-+                    "build_uiheaders" :  build_uiheaders,
-+-                   "build_i18n" :       build_i18n.build_i18n,
-+                    "build_help" :       build_help.build_help,
-+                    "build_icons" :      build_icons.build_icons,
-+                    "build_man" :        build_man,
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ac0b34ce0ea..01510de100b1 100644
+index a4f5f49ca2a7..3f968968a2be 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25588,6 +25588,8 @@ with pkgs;
+@@ -21573,6 +21573,8 @@ with pkgs;
  
-   bookworm = callPackage ../applications/office/bookworm { };
+     mod_itk = callPackage ../servers/http/apache-modules/mod_itk { };
  
-+  bookletimposer = callPackage ../applications/office/bookletimposer { };
++    mod_mbtiles = callPackage ../servers/http/apache-modules/mod_mbtiles { };
 +
-   boops = callPackage ../applications/audio/boops { };
+     php = pkgs.php.override { inherit apacheHttpd; };
  
-   ChowCentaur  = callPackage ../applications/audio/ChowCentaur { };
+     subversion = pkgs.subversion.override { httpServer = true; inherit apacheHttpd; };
