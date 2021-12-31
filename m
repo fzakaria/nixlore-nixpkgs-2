@@ -1,19 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dm-tree: refactor to build from sources
-Date: Fri, 31 Dec 2021 22:09:16 +0000
-Message-ID: <152971.r842304107@nixpkgs.nixlore.dev>
-In-Reply-To: <152971@nixpkgs.nixlore.dev>
-References: <152971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform, terraform-providers: add codeowners, maintainers
+Date: Fri, 31 Dec 2021 22:10:35 +0000
+Message-ID: <152894.r842304183@nixpkgs.nixlore.dev>
+In-Reply-To: <152894@nixpkgs.nixlore.dev>
+References: <152894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152971#pullrequestreview-842304107
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152894#pullrequestreview-842304183
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM I'll squash and merge tomorrow unless anyone objects.
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
