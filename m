@@ -1,34 +1,98 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Suggested Ceph package improvements
-Date: Thu, 30 Dec 2021 23:48:40 +0000
-Message-ID: <147801.c1003214861@nixpkgs.nixlore.dev>
+Date: Fri, 31 Dec 2021 00:56:01 +0000
+Message-ID: <147801.c1003227886@nixpkgs.nixlore.dev>
 In-Reply-To: <147801@nixpkgs.nixlore.dev>
 References: <147801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147801#issuecomment-1003214861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147801#issuecomment-1003227886
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found another problem, added to issue description:
+And another one:
 
+* [ ] Fix ceph health functionality not working due to problem with `sudo: exit status: 1`:
+    ```
+    # ceph device scrape-health-metrics
+    # ceph device get-health-metrics TOSHIBA_MG08ACA16TEY_71B0A033FVNG
+    {
+        "20211231-005226": {
+            "dev": "/dev/sdg",
+            "error": "smartctl failed",
+            "nvme_smart_health_information_add_log_error": "nvme returned an error: sudo: exit status: 1",
+            "nvme_smart_health_information_add_log_error_code": -22,
+            "nvme_vendor": "toshiba_mg08aca16tey",
+            "smartctl_error_code": -22,
+            "smartctl_output": "smartctl returned an error (1): stderr:\nsudo: exit status: 1\nstdout:\n"
+        }
+    }
+    ```
+---
 
-* [ ] `mount -t ceph` (kernel mounter) has a problem where it loses its `pkgs.kmod` (it needs `modprobe` on `PATH`)
-  * The nix `ceph` package overrides the hardcode of `/sbin/modprobe` to just `mount` [here](https://github.com/NixOS/nixpkgs/blob/47e6b33a616764cfea2ad56c372b50a0d37bcdbc/pkgs/tools/filesystems/ceph/default.nix#L178).
-  * But when `mount -t ceph` is invoked with proper `PATH`, it invokes `mount.ceph` without any environment variables, thus losing `PATH` (that happens [here](https://github.com/ceph/ceph/blob/a2f5a3c1dbfa4dce41e25da4f029a8fdb8c8d864/src/common/module.c#L76), calling `system()` [here](https://github.com/ceph/ceph/blob/a2f5a3c1dbfa4dce41e25da4f029a8fdb8c8d864/src/common/module.c#L41)). I suspect this is because `mount` is a SUID program and clears its `PATH` for security, but I couldn't find a reference for that fact. We may need to explain that somewhere, and perhaps make `modprobe` available in general if we want `mount -t ceph` to work, or undo the overriding to call `modprobe` from PATH and put in a full path to `"${pkgs.kmod}/bin/modprobe"` (which will imply more frequent `ceph` package rebuilds).
+**Edit: I found the solution.**
 
-Example issue:
+In my own ceph service declaration, I'm using:
+```nix
+let
+    # Utilities called by Ceph device health scraping, see:
+    # https://docs.ceph.com/en/latest/rados/operations/devices/#enabling-monitoring
+    # As per https://github.com/ceph/ceph-container/pull/1490/commits/c49e821599965ae92a88b2c78077ee03c4405895,
+    # both the OSDs and the `mon` need this.
+    # Ceph calls these utilities with `sudo`. That requires sudoers entries.
+    # Sudoers entries require absolute path; that exact (nix store) path needs to
+    # be used by Ceph, so it needs to be given to the systemd unit via `path`.
+    # This is why we pair each `sudoersExtraRule` with the `package` to put onto
+    # that `path`.
+    #
+    # Entries are based on:
+    # https://github.com/ceph/ceph/blob/a2f5a3c1dbfa4dce41e25da4f029a8fdb8c8d864/sudoers.d/ceph-smartctl
+    cephMonitoringSudoersCommandsAndPackages = [
+      {
+        package = pkgs.smartmontools;
+        sudoersExtraRule = { # entry for `security.sudo.extraRules`
+          users = [ config.users.users.ceph.name ];
+          commands = [{
+            command = "${lib.getBin pkgs.smartmontools}/bin/smartctl -x --json=o /dev/*";
+            options = [ "NOPASSWD" ];
+          }];
+        };
+      }
+      {
+        package = pkgs.nvme-cli;
+        sudoersExtraRule = { # entry for `security.sudo.extraRules`
+          users = [ config.users.users.ceph.name ];
+          commands = [{
+            command = "${lib.getBin pkgs.nvme-cli}/bin/nvme * smart-log-add --json /dev/*";
+            options = [ "NOPASSWD" ];
+          }];
+        };
+      }
+    ];
 
-```
-# mount -t ceph 10.1.3.4:/ /mycephmount -o name=admin,secretfile=/etc/ceph/ceph.mount.secret
-sh: line 1: modprobe: command not found
-failed to load ceph kernel module (127)
-```
+    cephDeviceHealthMonitoringPathsOrPackages = with pkgs; [
+      # Contains `sudo`. Ceph wraps this around the other health check programs.
+      # Cannot use `pkgs.sudo` because that one is not SUID, see:
+      # https://discourse.nixos.org/t/sudo-uid-issues/9133
+      "/run/wrappers" # `systemd.services.<name>.path` adds the `bin/` subdir of this
+    ] ++ map ({ package, ... }: package) cephMonitoringSudoersCommandsAndPackages;
 
-When that happens, `mount` hangs for a long time and is unkillable, namely in this syscall (as shown by `strace`):
+in {
+# ...
 
-```
-mount("10.1.3.4:/", "/mycephmount", "ceph", 0, "name=admin,key=client.admin"
+    # Allow ceph daemons (which run as user ceph) to collect device health metrics.
+    security.sudo.extraRules =
+      map ({ sudoersExtraRule, ... }: sudoersExtraRule) cephMonitoringSudoersCommandsAndPackages;
+
+# ... in the declaration of the Ceph OSD services.systemd... unit:
+
+      path = cephDeviceHealthMonitoringPathsOrPackages;
+
+# ... in the declaration of the Ceph MON services.systemd... unit:
+
+      path = cephDeviceHealthMonitoringPathsOrPackages;
+
+}
 ```
