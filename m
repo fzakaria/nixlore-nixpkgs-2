@@ -1,77 +1,36 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] opensfm: move src and patches closer together
+Subject: [PATCH 1/1] alfaview: 8.33.0 -> 8.34.0
 Date: Fri, 31 Dec 2021 15:49:40 +0000
-Message-ID: <152957.patch.0190228ad140@nixpkgs.nixlore.dev>
-In-Reply-To: <152957@nixpkgs.nixlore.dev>
-References: <152957@nixpkgs.nixlore.dev>
+Message-ID: <152958.patch.d9a61fe5e468@nixpkgs.nixlore.dev>
+In-Reply-To: <152958@nixpkgs.nixlore.dev>
+References: <152958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957/commits/0190228ad140ef40fc9a0493977a7841a4bd944b
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152958/commits/d9a61fe5e468d26d5191c1964a2f6e94dca77a82
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/opensfm/default.nix        | 40 ++++++++++---------
- 1 file changed, 21 insertions(+), 19 deletions(-)
+ .../networking/instant-messengers/alfaview/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
-index b8d874e91e42..e9e3428d4848 100644
---- a/pkgs/development/python-modules/opensfm/default.nix
-+++ b/pkgs/development/python-modules/opensfm/default.nix
-@@ -45,6 +45,27 @@ buildPythonPackage rec {
-     # FIXME: rm
-     fetchSubmodules = true;
+diff --git a/pkgs/applications/networking/instant-messengers/alfaview/default.nix b/pkgs/applications/networking/instant-messengers/alfaview/default.nix
+index 769636ab7976..bf674ef44426 100644
+--- a/pkgs/applications/networking/instant-messengers/alfaview/default.nix
++++ b/pkgs/applications/networking/instant-messengers/alfaview/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "alfaview";
+-  version = "8.33.0";
++  version = "8.34.0";
+ 
+   src = fetchurl {
+     url = "https://production-alfaview-assets.alfaview.com/stable/linux/${pname}_${version}.deb";
+-    sha256 = "sha256-L6vdPdWwNnN09hwzzw9woPRhGIsBKh7iY0cbI2oJX4Q=";
++    sha256 = "sha256-85bsu6l/B+lHkjFBXNQ9BEzOn1oYTsFgungG06p9nD0=";
    };
-+  patches = [
-+    ./fix-cmake.patch
-+    ./fix-scripts.patch
-+  ];
-+  postPatch = ''
-+    # Use upstream means of discovery instead
-+    # (exported cmake targets and pkg-config).
-+    # Also see the ./fix-cmake.patch
-+    rm opensfm/src/cmake/FindEigen.cmake
-+    rm opensfm/src/cmake/FindCeres.cmake
-+    rm opensfm/src/cmake/FindGlog.cmake
-+    rm opensfm/src/cmake/FindGflags.cmake
-+    rm -rf opensfm/src/third_party/gtest
-+
-+    # HAHOG is the default descriptor.
-+    # We'll test both HAHOG and SIFT because this is
-+    # where segfaults might be introduced in future
-+    echo 'feature_type: SIFT' >> data/berlin/config.yaml
-+    echo 'feature_type: HAHOG' >> data/lund/config.yaml
-+  '';
-+
-   nativeBuildInputs = [ cmake pkg-config sphinx ];
-   buildInputs = [
-     opencv
-@@ -82,26 +103,7 @@ buildPythonPackage rec {
-     "-Bcmake_build"
-     "-Sopensfm/src"
-   ];
--  patches = [
--    ./fix-cmake.patch
--    ./fix-scripts.patch
--  ];
--  postPatch = ''
--    # Use upstream means of discovery instead
--    # (exported cmake targets and pkg-config).
--    # Also see the ./fix-cmake.patch
--    rm opensfm/src/cmake/FindEigen.cmake
--    rm opensfm/src/cmake/FindCeres.cmake
--    rm opensfm/src/cmake/FindGlog.cmake
--    rm opensfm/src/cmake/FindGflags.cmake
--    rm -rf opensfm/src/third_party/gtest
  
--    # HAHOG is the default descriptor.
--    # We'll test both HAHOG and SIFT because this is
--    # where segfaults might be introduced in future
--    echo 'feature_type: SIFT' >> data/berlin/config.yaml
--    echo 'feature_type: HAHOG' >> data/lund/config.yaml
--  '';
-   pythonImportsCheck = [ "opensfm" ];
- 
-   meta = {
+   nativeBuildInputs = [
