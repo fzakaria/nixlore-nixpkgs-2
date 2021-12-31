@@ -1,53 +1,96 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.seaserv: use correct Python version
-Date: Fri, 31 Dec 2021 11:03:32 +0000
-Message-ID: <152912.patch.23b5627b7a5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.seahub: remove
+Date: Fri, 31 Dec 2021 11:03:33 +0000
+Message-ID: <152912.patch.f081decbac69@nixpkgs.nixlore.dev>
 In-Reply-To: <152912@nixpkgs.nixlore.dev>
 References: <152912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152912/commits/23b5627b7a5f859ecadcab7087763cceb31694ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152912/commits/f081decbac6975ccec6e5130a915dea46bdcbc61
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It is not a Python module.
 ---
- pkgs/servers/seafile-server/default.nix | 4 ++--
- pkgs/top-level/python-packages.nix      | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/seahub/default.nix         | 56 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 2 files changed, 58 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/seahub/default.nix
 
-diff --git a/pkgs/servers/seafile-server/default.nix b/pkgs/servers/seafile-server/default.nix
-index d60dd7809913..464c808bac06 100644
---- a/pkgs/servers/seafile-server/default.nix
-+++ b/pkgs/servers/seafile-server/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, pkg-config, python3Packages, autoreconfHook
-+{ stdenv, lib, fetchFromGitHub, pkg-config, python3, autoreconfHook
- , libuuid, sqlite, glib, libevent, libsearpc, openssl, fuse, libarchive, which
- , vala, cmake, oniguruma }:
- 
-@@ -28,7 +28,7 @@ in stdenv.mkDerivation rec {
-     glib
-     libsearpc
-     libevent
--    python3Packages.python
-+    python3
-     fuse
-     libarchive
-     which
+diff --git a/pkgs/development/python-modules/seahub/default.nix b/pkgs/development/python-modules/seahub/default.nix
+deleted file mode 100644
+index 81728dfe7864..000000000000
+--- a/pkgs/development/python-modules/seahub/default.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{ lib, fetchFromGitHub, python3Packages, makeWrapper }:
+-
+-python3Packages.buildPythonPackage rec {
+-  pname = "seahub";
+-  version = "8.0.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "haiwen";
+-    repo = "seahub";
+-    rev = "4f7bb3f617dd847cf0a6b33c0bfb567b44c06059"; # using a fixed revision because upstream may re-tag releases :/
+-    sha256 = "09d05sxly1bljxxzm77limhwsbg8c4b54fzv3kmaih59pjnjyr03";
+-  };
+-
+-  dontBuild = true;
+-  doCheck = false; # disabled because it requires a ccnet environment
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    django
+-    future
+-    django-statici18n
+-    django-webpack-loader
+-    django-simple-captcha
+-    django-picklefield
+-    django-formtools
+-    mysqlclient
+-    pillow
+-    python-dateutil
+-    django_compressor
+-    djangorestframework
+-    openpyxl
+-    requests
+-    requests_oauthlib
+-    pyjwt
+-    pycryptodome
+-    qrcode
+-    pysearpc
+-    seaserv
+-  ];
+-
+-  installPhase = ''
+-    cp -dr --no-preserve='ownership' . $out/
+-    wrapProgram $out/manage.py \
+-      --prefix PYTHONPATH : "$PYTHONPATH:$out/thirdpart:" \
+-      --prefix PATH : "${python3Packages.python}/bin"
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/haiwen/seahub";
+-    description = "The web end of seafile server";
+-    license = licenses.asl20;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ greizgh schmittlauch ];
+-  };
+-}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08a299137eb4..33b35de72ba3 100644
+index 33b35de72ba3..2c583c2b4a50 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8738,7 +8738,9 @@ in {
+@@ -8736,8 +8736,6 @@ in {
  
-   seahub = callPackage ../development/python-modules/seahub { };
+   seabreeze = callPackage ../development/python-modules/seabreeze { };
  
--  seaserv = toPythonModule pkgs.seafile-server;
-+  seaserv = toPythonModule (pkgs.seafile-server.override {
-+    python3 = self.python;
-+  });
- 
-   seatconnect = callPackage ../development/python-modules/seatconnect { };
- 
+-  seahub = callPackage ../development/python-modules/seahub { };
+-
+   seaserv = toPythonModule (pkgs.seafile-server.override {
+     python3 = self.python;
+   });
