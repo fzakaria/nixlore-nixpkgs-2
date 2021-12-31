@@ -1,27 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dm-tree: refactor to build from sources
-Date: Fri, 31 Dec 2021 19:37:49 +0000
-Message-ID: <152971.rc777048940@nixpkgs.nixlore.dev>
-In-Reply-To: <152971.rc777048876@nixpkgs.nixlore.dev>
-References: <152971@nixpkgs.nixlore.dev> <152971.rc777048876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.nltk: 3.6.6 -> 3.6.7
+Date: Fri, 31 Dec 2021 19:38:39 +0000
+Message-ID: <152826.r842295749@nixpkgs.nixlore.dev>
+In-Reply-To: <152826@nixpkgs.nixlore.dev>
+References: <152826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152971#discussion_r777048940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152826#pullrequestreview-842295749
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dm-tree/cmake.patch b/pkgs/development/python-modules/dm-tree/cmake.patch
-> @@ -0,0 +1,70 @@
-> [...]
-> + # Needed to disable Abseil tests.
-> + set (BUILD_TESTING OFF)
-> + 
-> + # Include abseil-cpp.
-> +-set(ABSEIL_VER 20210324.2)
-> +-include(ExternalProject)
-> +-ExternalProject_Add(abseil-cpp
-> +-  GIT_REPOSITORY    https://github.com/abseil/abseil-cpp.git
+Approved.
 
-not a blocker for this PR though
+LGTM
+
+Result of nixpkgs-review pr 152826 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.nltk
+- python39Packages.nltk
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
