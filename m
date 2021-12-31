@@ -1,33 +1,33 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] hydron: switch to `proxyVendor`
-Date: Fri, 31 Dec 2021 13:23:59 +0000
-Message-ID: <152935.patch.d2b582329e4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] livepeer: switch to `proxyVendor`
+Date: Fri, 31 Dec 2021 13:24:00 +0000
+Message-ID: <152935.patch.4882ebf73b6d@nixpkgs.nixlore.dev>
 In-Reply-To: <152935@nixpkgs.nixlore.dev>
 References: <152935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152935/commits/d2b582329e4c4a48a945b5e36022dd187171f586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152935/commits/4882ebf73b6d48cf04613411484fd4333193d32d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/hydron/default.nix | 4 ++--
+ pkgs/servers/livepeer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/hydron/default.nix b/pkgs/servers/hydron/default.nix
-index 41c69bde2852..ced4a6dec1fd 100644
---- a/pkgs/servers/hydron/default.nix
-+++ b/pkgs/servers/hydron/default.nix
-@@ -13,8 +13,8 @@ buildGoModule rec {
+diff --git a/pkgs/servers/livepeer/default.nix b/pkgs/servers/livepeer/default.nix
+index b8a4f3c5569d..e5d282e64ec1 100644
+--- a/pkgs/servers/livepeer/default.nix
++++ b/pkgs/servers/livepeer/default.nix
+@@ -6,8 +6,8 @@ buildGoModule rec {
+   pname = "livepeer";
+   version = "0.5.20";
  
-   nativeBuildInputs = [ pkg-config ];
- 
--  vendorSha256 = "1ngig5zw0gf1mkjjsfvvn09rncb36rg274cbi3glp8wzfcr8aip3";
 -  runVend = true;
-+  vendorSha256 = "sha256-TxeHfO5IUVsKmKZ1e0/KXi+6dk2nn6AoNG0eB3jyGkY=";
+-  vendorSha256 = "sha256-iFVScV3arPkBjMi8sCHIja4G2QeQDb2sgBrbTFyxKyw=";
 +  proxyVendor = true;
++  vendorSha256 = "sha256-pyPxONcWniJoA0qYusHktF3/taYda2StaMiMhyRYEm4=";
  
-   buildInputs = [ ffmpeg ];
- 
+   src = fetchFromGitHub {
+     owner = "livepeer";
