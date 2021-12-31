@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gtk settings not respected in plasma wayland session
-Date: Fri, 31 Dec 2021 16:26:32 +0000
-Message-ID: <152914.c1003412739@nixpkgs.nixlore.dev>
-In-Reply-To: <152914@nixpkgs.nixlore.dev>
-References: <152914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hardware/hackrf: new module
+Date: Fri, 31 Dec 2021 16:34:49 +0000
+Message-ID: <152770.rc777031711@nixpkgs.nixlore.dev>
+In-Reply-To: <152770.rc776918469@nixpkgs.nixlore.dev>
+References: <152770@nixpkgs.nixlore.dev> <152770.rc776918469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152914#issuecomment-1003412739
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152770#discussion_r777031711
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then that sounds like Breeze bug. Not sure how well it supports GTK 4 and libadwaita since the [repo](https://invent.kde.org/plasma/breeze-gtk) only lists GTK 2 and 3 (even though there is `src/gtk4` directory).
+> diff --git a/nixos/modules/hardware/hackrf.nix b/nixos/modules/hardware/hackrf.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +      Enables hackrf udev rules and ensures 'plugdev' group exists.
+> +      This is a prerequisite to using HackRF devices without being root, since HackRF USB descriptors will be owned by plugdev through udev
+> +    '';
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    services.udev.packages = [ pkgs.hackrf ];
+> +    users.groups.plugdev = { };
+
+I also thought it was broader than ideal at first, but it is the same group as used in the `rtl-sdr` module (and for the same reason). I figured using the same group made sense since both are for SDR hardware.
