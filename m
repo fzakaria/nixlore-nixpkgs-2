@@ -1,30 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chex: init at unstable-2021-12-16
-Date: Fri, 31 Dec 2021 19:39:37 +0000
-Message-ID: <152969.rc777049128@nixpkgs.nixlore.dev>
-In-Reply-To: <152969.patch.d16bd9ddb753@nixpkgs.nixlore.dev>
-References: <152969@nixpkgs.nixlore.dev> <152969.patch.d16bd9ddb753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.treeo: init at 0.0.9
+Date: Fri, 31 Dec 2021 19:40:28 +0000
+Message-ID: <152975.rc777049230@nixpkgs.nixlore.dev>
+In-Reply-To: <152975.patch.f26a7d5a781f@nixpkgs.nixlore.dev>
+References: <152975@nixpkgs.nixlore.dev> <152975.patch.f26a7d5a781f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152969#discussion_r777049128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152975#discussion_r777049230
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/development/python-modules/treeo/default.nix b/pkgs/development/python-modules/treeo/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +, numpy
-> +, toolz
-> +}:
+> +  pname = "treeo";
+> +  version = "0.0.9";
+> +  format = "pyproject";
 > +
-> +buildPythonPackage rec {
-> +  pname = "chex";
-> +  # As of 2021-12-29, the latest official version has broken tests with jax 0.2.26.
-> +  version = "0.1.0+date=2021-12-16";
+> +  src = fetchFromGitHub {
+> +    owner = "cgarciae";
+> +    repo = "${pname}";
+> +    rev = "${version}";
 
-current nixpkgs convention for choosing specific 
 ```suggestion
-  version = "unstable-2021-12-16";
+    rev = version;
 ```
