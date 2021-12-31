@@ -1,37 +1,31 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "Serge K" <newkozlukov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] opensfm: disable tests only for darwin
-Date: Fri, 31 Dec 2021 15:49:47 +0000
-Message-ID: <152957.patch.ac1e5d9820b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] opensfm: refactor platforms linux+darwin=unix
+Date: Fri, 31 Dec 2021 15:49:48 +0000
+Message-ID: <152957.patch.0413935e3ebd@nixpkgs.nixlore.dev>
 In-Reply-To: <152957@nixpkgs.nixlore.dev>
 References: <152957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957/commits/ac1e5d9820b873fea35ae0e6167b9793f31cedc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957/commits/0413935e3ebde083072fb0ac45f66cf7ac740be3
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/python-modules/opensfm/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/opensfm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
-index 00a11bb08e14..e335b3dbc19b 100644
+index e335b3dbc19b..114709a71340 100644
 --- a/pkgs/development/python-modules/opensfm/default.nix
 +++ b/pkgs/development/python-modules/opensfm/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchFromGitHub
- , fetchpatch
-@@ -110,7 +111,7 @@ buildPythonPackage rec {
-     "-Sopensfm/src"
-   ];
- 
--  disabledTests = [
-+  disabledTests = lib.optionals stdenv.isDarwin [
-     "test_reconstruction_incremental"
-     "test_reconstruction_triangulation"
-   ];
+@@ -123,6 +123,6 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd2;
+     description = "Open source Structure-from-Motion pipeline from Mapillary";
+     homepage = "https://opensfm.org/";
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    platforms = lib.platforms.unix;
+   };
+ }
