@@ -1,41 +1,137 @@
-From: "13r0ck" <13r0ck@users.noreply.github.com>
+From: "13r0ck" <bnr@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] popsicle: init at unstable-2021-12-20
-Date: Fri, 31 Dec 2021 02:42:12 +0000
-Message-ID: <152856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] popsicle: init at unstable-2021-12-20
+Date: Fri, 31 Dec 2021 02:42:13 +0000
+Message-ID: <152856.patch.d2e6d89ba704@nixpkgs.nixlore.dev>
+In-Reply-To: <152856@nixpkgs.nixlore.dev>
+References: <152856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152856/commits/d2e6d89ba7048ac644a405aeb5a91946b0cd05c0
 X-GitHub-Login: 13r0ck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package working version of popsicle for nix
+Co-authored-by: legendofmiracles <30902201+legendofmiracles@users.noreply.github.com>
 
-###### Motivation for this change
+use better command
 
-###### Things done
+Co-authored-by: legendofmiracles <30902201+legendofmiracles@users.noreply.github.com>
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+remove duplicate
 
+Co-authored-by: legendofmiracles <30902201+legendofmiracles@users.noreply.github.com>
+
+remove newline
+
+Co-authored-by: legendofmiracles <30902201+legendofmiracles@users.noreply.github.com>
+
+use correct package
+
+Co-authored-by: legendofmiracles <30902201+legendofmiracles@users.noreply.github.com>
+
+add arm support
+
+Tested on aarch64 and still works
+
+revert
+
+Co-authored-by: legendofmiracles <30902201+legendofmiracles@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152856
-base-commit: b29beb8e024c69630348ece6f332cf896fc0b828
+ pkgs/tools/misc/popsicle/default.nix | 73 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/tools/misc/popsicle/default.nix
+
+diff --git a/pkgs/tools/misc/popsicle/default.nix b/pkgs/tools/misc/popsicle/default.nix
+new file mode 100644
+index 000000000000..e9369270fcd0
+--- /dev/null
++++ b/pkgs/tools/misc/popsicle/default.nix
+@@ -0,0 +1,73 @@
++{ stdenv
++, fetchFromGitHub
++, rustc
++, cargo
++, rustPlatform
++, pkg-config
++, dbus
++, glib
++, cairo
++, pango
++, atk
++, lib
++, gdk-pixbuf
++, gtk3
++}:
++
++rustPlatform.buildRustPackage.override { stdenv = stdenv; } rec {
++  pname = "popsicle";
++  version = "unstable-2021-12-20";
++
++  src = fetchFromGitHub {
++    owner = "pop-os";
++    repo = pname;
++    rev = "b02ebf5f2e6c18777453ca9a144d69689a6fa901";
++    sha256 = "03ilhvnr4mwy7b8bipp616h16m2ilxzxz2zjpkzy3afwvh9bz1mx";
++  };
++
++  cargoSha256 = "1c54wxyrfxk5chnjhxw6vaznm7ff9dkx1rxlgp417jfygiwijjs4";
++
++  nativeBuildInputs = [ gtk3 pkg-config ];
++
++  buildInputs = [
++    gtk3
++    dbus
++    glib
++    cairo
++    pango
++    atk
++    gdk-pixbuf
++  ];
++
++  # Use the stdenv default phases (./configure; make) instead of the
++  # ones from buildRustPackage.
++  configurePhase = "configurePhase";
++  buildPhase = "buildPhase";
++  checkPhase = "checkPhase";
++  installPhase = "installPhase";
++
++  postPatch = ''
++    # Have to do this here instead of in preConfigure because
++    # cargoDepsCopy gets unset after postPatch.
++    configureFlagsArray+=("RUST_VENDORED_SOURCES=$NIX_BUILD_TOP/$cargoDepsCopy")
++  '';
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "DESTDIR=${placeholder "out"}"
++  ];
++
++  postInstall = ''
++    # install man page, icon, etc...
++    mv $out/usr/local/* $out
++    rm -rf $out/usr
++  '';
++
++  meta = with lib; {
++    description = "Multiple USB File Flasher";
++    homepage = "https://github.com/pop-os/popsicle";
++    maintainers = with maintainers; [ _13r0ck ];
++    license = licenses.mit;
++    platforms = [ "aarch64-linux" "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8125d0ad73d0..e11a20f894ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1142,6 +1142,8 @@ with pkgs;
+ 
+   pikchr = callPackage ../tools/graphics/pikchr { };
+ 
++  popsicle = callPackage ../tools/misc/popsicle { };
++
+   roxterm = callPackage ../applications/terminal-emulators/roxterm { };
+ 
+   rxvt = callPackage ../applications/terminal-emulators/rxvt { };
