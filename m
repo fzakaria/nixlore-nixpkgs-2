@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "happyalu" <happyalu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proj: 8.1.1 -> 8.2.0
-Date: Wed, 29 Dec 2021 08:00:42 +0000
-Message-ID: <144544.c1002445286@nixpkgs.nixlore.dev>
-In-Reply-To: <144544@nixpkgs.nixlore.dev>
-References: <144544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mattermost-desktop: 4.6.2 -> 5.0.3
+Date: Fri, 31 Dec 2021 04:15:18 +0000
+Message-ID: <144266.c1003262638@nixpkgs.nixlore.dev>
+In-Reply-To: <144266@nixpkgs.nixlore.dev>
+References: <144266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144544#issuecomment-1002445286
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144266#issuecomment-1003262638
+X-GitHub-Login: happyalu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-@ofborg build python38.pkgs.pyproj python39.pkgs.pyproj
+@jokogr @SuperSandro2000 could you please take a look at this again? Thanks!
