@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citra: add build options
-Date: Mon, 27 Dec 2021 17:29:45 +0000
-Message-ID: <147190.merged.1640626185@nixpkgs.nixlore.dev>
-In-Reply-To: <147190@nixpkgs.nixlore.dev>
-References: <147190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stayrtr: init at 0.3.0
+Date: Fri, 31 Dec 2021 20:23:50 +0000
+Message-ID: <147159.r842298649@nixpkgs.nixlore.dev>
+In-Reply-To: <147159@nixpkgs.nixlore.dev>
+References: <147159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147190
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147159#pullrequestreview-842298649
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d6b67b9685bc2232e08ecd65a1633cbdedef4f5.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
