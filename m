@@ -1,23 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vice: 3.5 -> 3.6
-Date: Fri, 31 Dec 2021 19:32:10 +0000
-Message-ID: <152204.r842295294@nixpkgs.nixlore.dev>
-In-Reply-To: <152204@nixpkgs.nixlore.dev>
-References: <152204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 2021-03-21 -> 2021-12-25
+Date: Fri, 31 Dec 2021 19:58:04 +0000
+Message-ID: <152243.c1003443145@nixpkgs.nixlore.dev>
+In-Reply-To: <152243@nixpkgs.nixlore.dev>
+References: <152243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152204#pullrequestreview-842295294
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152243#issuecomment-1003443145
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 152243` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Result of nixpkgs-review pr 152204 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- vice
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- home-manager
