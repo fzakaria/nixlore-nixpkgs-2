@@ -1,40 +1,27 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gmsh: use https
-Date: Fri, 31 Dec 2021 04:54:13 +0000
-Message-ID: <152872.patch.0d94fd7ad965@nixpkgs.nixlore.dev>
-In-Reply-To: <152872@nixpkgs.nixlore.dev>
-References: <152872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_17-bin: add support for aarch64-darwin
+Date: Fri, 31 Dec 2021 04:54:32 +0000
+Message-ID: <152840.c1003268842@nixpkgs.nixlore.dev>
+In-Reply-To: <152840@nixpkgs.nixlore.dev>
+References: <152840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152872/commits/0d94fd7ad96532a7826e658674920c58e4695165
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152840#issuecomment-1003268842
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/gmsh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sure, I'd be happy to add myself as a maintainer if you'd like!
 
-diff --git a/pkgs/applications/science/math/gmsh/default.nix b/pkgs/applications/science/math/gmsh/default.nix
-index 0db00e8fbd31..fe34a82679a8 100644
---- a/pkgs/applications/science/math/gmsh/default.nix
-+++ b/pkgs/applications/science/math/gmsh/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-   version = "4.9.2";
- 
-   src = fetchurl {
--    url = "http://gmsh.info/src/gmsh-${version}-source.tgz";
-+    url = "https://gmsh.info/src/gmsh-${version}-source.tgz";
-     sha256 = "sha256-26KB4DNYT12gfi2Y1656PcSBcjyybCxye2X8ILMBYYw=";
-   };
- 
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "A three-dimensional finite element mesh generator";
--    homepage = "http://gmsh.info/";
-+    homepage = "https://gmsh.info/";
-     platforms = [ "x86_64-linux" ];
-     license = lib.licenses.gpl2Plus;
-   };
+> You will need to disable *individual* failing tests by patching them out for macOS – as we have done in the past for Linux [1]. Make sure to reference the upstream issue in the patch(es) so that other maintainers can more easily determine when the patches can safely be removed. Disabling the entire test suite is needlessly risky given the number of Julia-related failures we have seen on macOS in particular.
+
+This is not impossible, though it is quite onerous as the number of failing tests is non-trivial. I'll take a stab and see what I can come up with.
+
+> Once you have tests enabled again, do make sure to set `sandbox = true` as it catches plenty of issues.
+
+Ok, will do!
+
+> Lastly, would it be possible to add macOS support for julia_16-bin to the PR as well? It feels odd if we would support macOS for Stable, but not the LTS.
+
+I'd be happy to take a stab at aarch64-darwin support for julia_16-bin as well. In the spirit of keeping PRs small, would you mind if we did that in a separate PR though?
