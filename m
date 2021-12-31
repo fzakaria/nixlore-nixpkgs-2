@@ -1,15 +1,16 @@
-From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
+From: "dukc" <dukc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 3.1.11 -> 3.4.3
-Date: Fri, 31 Dec 2021 19:26:23 +0000
-Message-ID: <152702.c1003439967@nixpkgs.nixlore.dev>
-In-Reply-To: <152702@nixpkgs.nixlore.dev>
-References: <152702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmd: made derivation compile when overriding to certain older versions
+Date: Fri, 31 Dec 2021 19:27:02 +0000
+Message-ID: <152988.c1003440043@nixpkgs.nixlore.dev>
+In-Reply-To: <152988@nixpkgs.nixlore.dev>
+References: <152988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152702#issuecomment-1003439967
-X-GitHub-Login: MrMebelMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152988#issuecomment-1003440043
+X-GitHub-Login: dukc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy COVID-22, sirs! :tada:
+ping @ThomasMader  @lionello 
+Review needed
