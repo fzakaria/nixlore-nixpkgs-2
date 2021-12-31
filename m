@@ -1,104 +1,88 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] python2Packages.gdrivefs: remove
-Date: Fri, 31 Dec 2021 10:36:53 +0000
-Message-ID: <152907.patch.63b5ee56a6e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] python2Packages.pythonIRClib: remove
+Date: Fri, 31 Dec 2021 10:36:54 +0000
+Message-ID: <152907.patch.de8b43a2e2e8@nixpkgs.nixlore.dev>
 In-Reply-To: <152907@nixpkgs.nixlore.dev>
 References: <152907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152907/commits/63b5ee56a6e50ab8c96fca82d55a56700315bfb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152907/commits/de8b43a2e2e86f5a6944094a589c54816a328234
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was broken due to python2Packages.gipc being broken for multiple releases.
+It is not used by any leaf package and provides no executable.
 ---
- .../python-modules/gdrivefs/default.nix       | 50 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- pkgs/top-level/python2-packages.nix           |  2 -
- 3 files changed, 54 deletions(-)
- delete mode 100644 pkgs/development/python-modules/gdrivefs/default.nix
+ .../python-modules/pythonirclib/default.nix   | 34 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ pkgs/top-level/python2-packages.nix           |  2 --
+ 3 files changed, 38 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pythonirclib/default.nix
 
-diff --git a/pkgs/development/python-modules/gdrivefs/default.nix b/pkgs/development/python-modules/gdrivefs/default.nix
+diff --git a/pkgs/development/python-modules/pythonirclib/default.nix b/pkgs/development/python-modules/pythonirclib/default.nix
 deleted file mode 100644
-index f33579f66327..000000000000
---- a/pkgs/development/python-modules/gdrivefs/default.nix
+index 54c84fe6ef59..000000000000
+--- a/pkgs/development/python-modules/pythonirclib/default.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,34 +0,0 @@
 -{ lib
 -, buildPythonPackage
--, fetchFromGitHub
+-, fetchurl
+-, paver
 -, isPy3k
--, gipc
--, greenlet
--, httplib2
--, six
--, python-dateutil
--, fusepy
--, google-api-python-client
 -}:
 -
 -buildPythonPackage rec {
--  version = "0.14.12";
--  pname = "gdrivefs";
+-  pname = "irclib";
+-  version = "0.4.8";
 -  disabled = isPy3k;
 -
--  src = fetchFromGitHub {
--    owner = "dsoprea";
--    repo = "GDriveFS";
--    rev = version;
--    sha256 = "sha256-eDBy2rp3uitUrR9CG75x8mAio8+gaSckA/lEPAWO0Yo=";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/python-irclib/python-irclib-${version}.tar.gz";
+-    sha256 = "1x5456y4rbxmnw4yblhb4as5791glcw394bm36px3x6l05j3mvl1";
 -  };
 -
--  buildInputs = [ gipc greenlet httplib2 six ];
--  propagatedBuildInputs = [ python-dateutil fusepy google-api-python-client ];
+-  patches = [(fetchurl {
+-    url = "http://trac.uwc.ac.za/trac/python_tools/browser/xmpp/resources/irc-transport/irclib.py.diff?rev=387&format=raw";
+-    name = "irclib.py.diff";
+-    sha256 = "5fb8d95d6c95c93eaa400b38447c63e7a176b9502bc49b2f9b788c9905f4ec5e";
+-  })];
 -
--  patchPhase = ''
--    substituteInPlace gdrivefs/resources/requirements.txt \
--      --replace "==" ">="
--  '';
+-  patchFlags = [ "irclib.py" ];
+-
+-  propagatedBuildInputs = [ paver ];
 -
 -  meta = with lib; {
--    description = "Mount Google Drive as a local file system";
--    longDescription = ''
--      GDriveFS is a FUSE wrapper for Google Drive developed. Design goals:
--      - Thread for monitoring changes via "changes" functionality of API.
--      - Complete stat() implementation.
--      - Seamlessly work around duplicate-file allowances in Google Drive.
--      - Seamlessly manage file-type versatility in Google Drive
--        (Google Doc files do not have a particular format).
--      - Allow for the same file at multiple paths.
--    '';
--    homepage = "https://github.com/dsoprea/GDriveFS";
--    license = licenses.gpl2;
--    platforms = platforms.unix;
+-    description = "Python IRC library";
+-    homepage = "https://github.com/jaraco/irc";
+-    license = with licenses; [ lgpl21 ];
 -  };
 -
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0536fe2b6102..522e8f119641 100644
+index 522e8f119641..37787ba8a3bc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3082,8 +3082,6 @@ with pkgs;
+@@ -8997,8 +8997,6 @@ with pkgs;
  
-   gbsplay = callPackage ../applications/audio/gbsplay { };
+   teapot = callPackage ../applications/office/teapot { };
  
--  gdrivefs = python27Packages.gdrivefs;
+-  pythonIRClib = pythonPackages.pythonIRClib;
 -
-   gdrive = callPackage ../applications/networking/gdrive { };
- 
-   gdu = callPackage ../tools/system/gdu { };
+   pyditz = callPackage ../applications/misc/pyditz {
+     pythonPackages = python27Packages;
+   };
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index f22de3c301b8..a310d55e2a24 100644
+index a310d55e2a24..2b5b9075ab66 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -145,8 +145,6 @@ with self; with super; {
+@@ -493,8 +493,6 @@ with self; with super; {
  
-   gateone = callPackage ../development/python-modules/gateone { };
+   python2-pythondialog = callPackage ../development/python-modules/python2-pythondialog { };
  
--  gdrivefs = callPackage ../development/python-modules/gdrivefs { };
+-  pythonIRClib = callPackage ../development/python-modules/pythonirclib { };
 -
-   gsd = callPackage ../development/python-modules/gsd/1.7.nix { };
+   pythonmagick = callPackage ../development/python-modules/pythonmagick { };
  
-   gnutls = callPackage ../development/python-modules/gnutls { };
+   pyutil = callPackage ../development/python-modules/pyutil { };
