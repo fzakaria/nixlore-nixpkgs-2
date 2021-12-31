@@ -1,38 +1,26 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sickgear: 0.25.11 -> 0.25.24
-Date: Fri, 31 Dec 2021 14:30:31 +0000
-Message-ID: <152943.patch.c72e4b728bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <152943@nixpkgs.nixlore.dev>
-References: <152943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 3.1.11 -> 3.4.3
+Date: Fri, 31 Dec 2021 14:33:39 +0000
+Message-ID: <152702.rc777015313@nixpkgs.nixlore.dev>
+In-Reply-To: <152702.patch.6a923a042731@nixpkgs.nixlore.dev>
+References: <152702@nixpkgs.nixlore.dev> <152702.patch.6a923a042731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152943/commits/c72e4b728bd5958b664739d69014aaed87aa1e66
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152702#discussion_r777015313
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sickbeard/sickgear.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+> @@ -75,7 +75,7 @@ mkDerivation rec {
+>      repo = "tdesktop";
+>      rev = "v${version}";
+>      fetchSubmodules = true;
+> -    sha256 = "0hpcsraw3gx37wk3r88q51qf68ny0kb3kd6slnklwf22d1jqr3fn";
+> +    sha256 = "1397rsb1srzzfvbbqafhpf1jpx8iz13vj8y6gyq44gr9zq54iwcm";
 
-diff --git a/pkgs/servers/sickbeard/sickgear.nix b/pkgs/servers/sickbeard/sickgear.nix
-index d55888066a00..df2e9fe03ab0 100644
---- a/pkgs/servers/sickbeard/sickgear.nix
-+++ b/pkgs/servers/sickbeard/sickgear.nix
-@@ -4,13 +4,13 @@ let
-   pythonEnv = python3.withPackages(ps: with ps; [ cheetah3 ]);
- in stdenv.mkDerivation rec {
-   pname = "sickgear";
--  version = "0.25.11";
-+  version = "0.25.24";
- 
-   src = fetchFromGitHub {
-     owner = "SickGear";
-     repo = "SickGear";
-     rev = "release_${version}";
--    sha256 = "sha256-0/Ez10IWvh84G//1vCZMLiu4+Y2+XcVLw9Gm9X+DY0s=";
-+    sha256 = "sha256-x6v7CKJkN6gt9askpp/W0CVCKvRaHLBXbagtC+rVNVc=";
-   };
- 
-   dontBuild = true;
+```suggestion
+    sha256 = "0sgfhicb81a5cn05f9zi7333kwh76qbnija1fyw0cxrrwap9d73m";
+```
+Sirs, this is 3.4.0's hash.
