@@ -1,181 +1,316 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] libvirt_5_9_0: remove
-Date: Fri, 31 Dec 2021 10:37:02 +0000
-Message-ID: <152907.patch.449dd2b1cc5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] nixos/mwlib: remove
+Date: Fri, 31 Dec 2021 10:37:03 +0000
+Message-ID: <152907.patch.5ecf13007dfb@nixpkgs.nixlore.dev>
 In-Reply-To: <152907@nixpkgs.nixlore.dev>
 References: <152907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152907/commits/449dd2b1cc5da7f529b5c184e1a5aab9f3642e72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152907/commits/5ecf13007dfb0ff16a3d7e18fa60d8890e581ee2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The particular relase came out over two years ago, had been marked
-with known vulnerabilities earlier this year and a newer version exists.
+Built upon python2 only dependencies that were marked broken since 2019.
 ---
- pkgs/development/libraries/libvirt/5.9.0.nix | 141 -------------------
- pkgs/top-level/all-packages.nix              |   1 -
- 2 files changed, 142 deletions(-)
- delete mode 100644 pkgs/development/libraries/libvirt/5.9.0.nix
+ nixos/modules/module-list.nix         |   1 -
+ nixos/modules/rename.nix              |   1 +
+ nixos/modules/services/misc/mwlib.nix | 264 --------------------------
+ 3 files changed, 1 insertion(+), 265 deletions(-)
+ delete mode 100644 nixos/modules/services/misc/mwlib.nix
 
-diff --git a/pkgs/development/libraries/libvirt/5.9.0.nix b/pkgs/development/libraries/libvirt/5.9.0.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 955355e9e608..e8bbaacc2c5a 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -563,7 +563,6 @@
+   ./services/misc/mediatomb.nix
+   ./services/misc/metabase.nix
+   ./services/misc/moonraker.nix
+-  ./services/misc/mwlib.nix
+   ./services/misc/mx-puppet-discord.nix
+   ./services/misc/n8n.nix
+   ./services/misc/nitter.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 292f613084f5..15c3a8dc1ab4 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -37,6 +37,7 @@ with lib;
+     (mkRemovedOptionModule [ "services" "frab" ] "The frab module has been removed")
+     (mkRemovedOptionModule [ "services" "fourStoreEndpoint" ] "The fourStoreEndpoint module has been removed")
+     (mkRemovedOptionModule [ "services" "mathics" ] "The Mathics module has been removed")
++    (mkRemovedOptionModule [ "services" "mwlib" ] "The corresponding package was removed from nixpkgs.")
+     (mkRemovedOptionModule [ "programs" "way-cooler" ] ("way-cooler is abandoned by its author: " +
+       "https://way-cooler.org/blog/2020/01/09/way-cooler-post-mortem.html"))
+     (mkRemovedOptionModule [ "services" "xserver" "multitouch" ] ''
+diff --git a/nixos/modules/services/misc/mwlib.nix b/nixos/modules/services/misc/mwlib.nix
 deleted file mode 100644
-index f7a393e8fda9..000000000000
---- a/pkgs/development/libraries/libvirt/5.9.0.nix
+index fedc1e5542a4..000000000000
+--- a/nixos/modules/services/misc/mwlib.nix
 +++ /dev/null
-@@ -1,141 +0,0 @@
--{ lib, stdenv, fetchurl, fetchgit
--, pkg-config, makeWrapper, libtool, autoconf, automake, fetchpatch
--, coreutils, libxml2, gnutls, perl, python2, attr
--, iproute2, iptables, readline, lvm2, util-linux, systemd, libpciaccess, gettext
--, libtasn1, libgcrypt, yajl, pmutils, libcap_ng, libapparmor
--, dnsmasq, libnl, libpcap, libxslt, xhtml1, numad, numactl, perlPackages
--, curl, libiconv, gmp, zfs, parted, bridge-utils, dmidecode, glib, rpcsvc-proto, libtirpc
--, enableXen ? false, xen ? null
--, enableIscsi ? false, openiscsi
--, enableCeph ? false, ceph
--}:
+@@ -1,264 +0,0 @@
+-{ config, lib, options, pkgs, ... }:
 -
 -with lib;
 -
--# if you update, also bump <nixpkgs/pkgs/development/python-modules/libvirt/default.nix> and SysVirt in <nixpkgs/pkgs/top-level/perl-packages.nix>
 -let
--  buildFromTarball = stdenv.isDarwin;
--in stdenv.mkDerivation rec {
--  pname = "libvirt";
--  version = "5.9.0";
+-  cfg = config.services.mwlib;
+-  opt = options.services.mwlib;
+-  pypkgs = pkgs.python27Packages;
 -
--  src =
--    if buildFromTarball then
--      fetchurl {
--        url = "http://libvirt.org/sources/${pname}-${version}.tar.xz";
--        sha256 = "0fc9jxw3v6x5hc10bkd7bbcayn24hbld5adj2gh5s648v7hx55il";
--      }
--    else
--      fetchgit {
--        url = "git://libvirt.org/libvirt.git";
--        rev = "v${version}";
--        sha256 = "0smm77ag8bg24xkbhl4akqikjrsq2pd3wk31nj0hk1avqnl00gmk";
--        fetchSubmodules = true;
+-  inherit (pypkgs) python mwlib;
+-
+-  user = mkOption {
+-    default = "nobody";
+-    type = types.str;
+-    description = "User to run as.";
+-  };
+-
+-in
+-{
+-
+-  options.services.mwlib = {
+-
+-    nserve = {
+-      enable = mkOption {
+-        default = false;
+-        type = types.bool;
+-        description = ''
+-          Whether to enable nserve. Nserve is a HTTP
+-          server.  The Collection extension is talking to
+-          that program directly.  Nserve uses at least
+-          one qserve instance in order to distribute
+-          and manage jobs.
+-        '';
+-      }; # nserve.enable
+-
+-      port = mkOption {
+-        default = 8899;
+-        type = types.port;
+-        description = "Specify port to listen on.";
+-      }; # nserve.port
+-
+-      address = mkOption {
+-        default = "127.0.0.1";
+-        type = types.str;
+-        description = "Specify network interface to listen on.";
+-      }; # nserve.address
+-
+-      qserve = mkOption {
+-        default = [ "${cfg.qserve.address}:${toString cfg.qserve.port}" ];
+-        defaultText = literalExpression ''
+-          [ "''${config.${opt.qserve.address}}:''${toString config.${opt.qserve.port}}"
+-        ]'';
+-        type = types.listOf types.str;
+-        description = "Register qserve instance.";
+-      }; # nserve.qserve
+-
+-      inherit user;
+-    }; # nserve
+-
+-    qserve = {
+-      enable = mkOption {
+-        default = false;
+-        type = types.bool;
+-        description = ''
+-          A job queue server used to distribute and manage
+-          jobs. You should start one qserve instance
+-          for each machine that is supposed to render pdf
+-          files. Unless you’re operating the Wikipedia
+-          installation, one machine should suffice.
+-        '';
+-      }; # qserve.enable
+-
+-      port = mkOption {
+-        default = 14311;
+-        type = types.port;
+-        description = "Specify port to listen on.";
+-      }; # qserve.port
+-
+-      address = mkOption {
+-        default = "127.0.0.1";
+-        type = types.str;
+-        description = "Specify network interface to listen on.";
+-      }; # qserve.address
+-
+-      datadir = mkOption {
+-        default = "/var/lib/mwlib-qserve";
+-        type = types.path;
+-        description = "qserve data directory (FIXME: unused?)";
+-      }; # qserve.datadir
+-
+-      allow = mkOption {
+-        default = [ "127.0.0.1" ];
+-        type = types.listOf types.str;
+-        description = "List of allowed client IPs. Empty means any.";
+-      }; # qserve.allow
+-
+-      inherit user;
+-    }; # qserve
+-
+-    nslave = {
+-      enable = mkOption {
+-        default = cfg.qserve.enable;
+-        defaultText = literalExpression "config.${opt.qserve.enable}";
+-        type = types.bool;
+-        description = ''
+-          Pulls new jobs from exactly one qserve instance
+-          and calls the zip and render programs
+-          in order to download article collections and
+-          convert them to different output formats. Nslave
+-          uses a cache directory to store the generated
+-          documents. Nslave also starts an internal http
+-          server serving the content of the cache directory.
+-        '';
+-      }; # nslave.enable
+-
+-      cachedir = mkOption {
+-        default = "/var/cache/mwlib-nslave";
+-        type = types.path;
+-        description = "Directory to store generated documents.";
+-      }; # nslave.cachedir
+-
+-      numprocs = mkOption {
+-        default = 10;
+-        type = types.int;
+-        description = "Number of parallel jobs to be executed.";
+-      }; # nslave.numprocs
+-
+-      http = mkOption {
+-        default = {};
+-        description = ''
+-          Internal http server serving the content of the cache directory.
+-          You have to enable it, or use your own way for serving files
+-          and set the http.url option accordingly.
+-          '';
+-        type = types.submodule ({ config, options, ... }: {
+-          options = {
+-            enable = mkOption {
+-              default = true;
+-              type = types.bool;
+-              description = "Enable internal http server.";
+-            }; # nslave.http.enable
+-
+-            port = mkOption {
+-              default = 8898;
+-              type = types.port;
+-              description = "Port to listen to when serving files from cache.";
+-            }; # nslave.http.port
+-
+-            address = mkOption {
+-              default = "127.0.0.1";
+-              type = types.str;
+-              description = "Specify network interface to listen on.";
+-            }; # nslave.http.address
+-
+-            url = mkOption {
+-              default = "http://localhost:${toString config.port}/cache";
+-              defaultText = literalExpression ''"http://localhost:''${toString config.${options.port}}/cache"'';
+-              type = types.str;
+-              description = ''
+-                Specify URL for accessing generated files from cache.
+-                The Collection extension of Mediawiki won't be able to
+-                download files without it.
+-                '';
+-            }; # nslave.http.url
+-          };
+-        }); # types.submodule
+-      }; # nslave.http
+-
+-      inherit user;
+-    }; # nslave
+-
+-  }; # options.services
+-
+-  config = {
+-
+-    systemd.services.mwlib-nserve = mkIf cfg.nserve.enable
+-    {
+-      description = "mwlib network interface";
+-
+-      wantedBy = [ "multi-user.target" ];
+-      after = [ "network.target" "mwlib-qserve.service" ];
+-
+-      serviceConfig = {
+-        ExecStart = concatStringsSep " " (
+-          [
+-            "${mwlib}/bin/nserve"
+-            "--port ${toString cfg.nserve.port}"
+-            "--interface ${cfg.nserve.address}"
+-          ] ++ cfg.nserve.qserve
+-        );
+-        User = cfg.nserve.user;
+-      };
+-    }; # systemd.services.mwlib-nserve
+-
+-    systemd.services.mwlib-qserve = mkIf cfg.qserve.enable
+-    {
+-      description = "mwlib job queue server";
+-
+-      wantedBy = [ "multi-user.target" ];
+-
+-      preStart = ''
+-        mkdir -pv '${cfg.qserve.datadir}'
+-        chown -Rc ${cfg.qserve.user}:`id -ng ${cfg.qserve.user}` '${cfg.qserve.datadir}'
+-        chmod -Rc u=rwX,go= '${cfg.qserve.datadir}'
+-      '';
+-
+-      serviceConfig = {
+-        ExecStart = concatStringsSep " " (
+-          [
+-            "${mwlib}/bin/mw-qserve"
+-            "-p ${toString cfg.qserve.port}"
+-            "-i ${cfg.qserve.address}"
+-            "-d ${cfg.qserve.datadir}"
+-          ] ++ map (a: "-a ${a}") cfg.qserve.allow
+-        );
+-        User = cfg.qserve.user;
+-        PermissionsStartOnly = true;
+-      };
+-    }; # systemd.services.mwlib-qserve
+-
+-    systemd.services.mwlib-nslave = mkIf cfg.nslave.enable
+-    {
+-      description = "mwlib worker";
+-
+-      wantedBy = [ "multi-user.target" ];
+-      after = [ "network.target" ];
+-
+-      preStart = ''
+-        mkdir -pv '${cfg.nslave.cachedir}'
+-        chown -Rc ${cfg.nslave.user}:`id -ng ${cfg.nslave.user}` '${cfg.nslave.cachedir}'
+-        chmod -Rc u=rwX,go= '${cfg.nslave.cachedir}'
+-      '';
+-
+-      path = with pkgs; [ imagemagick pdftk ];
+-      environment = {
+-        PYTHONPATH = concatMapStringsSep ":"
+-          (m: "${pypkgs.${m}}/lib/${python.libPrefix}/site-packages")
+-          [ "mwlib-rl" "mwlib-ext" "pygments" "pyfribidi" ];
 -      };
 -
--  nativeBuildInputs = [ makeWrapper pkg-config rpcsvc-proto ];
--  buildInputs = [
--    libxml2 gnutls perl python2 readline gettext libtasn1 libgcrypt yajl
--    libxslt xhtml1 perlPackages.XMLXPath curl libpcap glib
--  ] ++ optionals (!buildFromTarball) [
--    libtool autoconf automake
--  ] ++ optionals stdenv.isLinux [
--    libpciaccess lvm2 util-linux systemd libnl numad zfs
--    libapparmor libcap_ng numactl attr parted libtirpc
--  ] ++ optionals (enableXen && stdenv.isLinux && stdenv.isx86_64) [
--    xen
--  ] ++ optionals enableIscsi [
--    openiscsi
--  ] ++ optionals enableCeph [
--    ceph
--  ] ++ optionals stdenv.isDarwin [
--    libiconv gmp
--  ];
+-      serviceConfig = {
+-        ExecStart = concatStringsSep " " (
+-          [
+-            "${mwlib}/bin/nslave"
+-            "--cachedir ${cfg.nslave.cachedir}"
+-            "--numprocs ${toString cfg.nslave.numprocs}"
+-            "--url ${cfg.nslave.http.url}"
+-          ] ++ (
+-            if cfg.nslave.http.enable then
+-            [
+-              "--serve-files-port ${toString cfg.nslave.http.port}"
+-              "--serve-files-address ${cfg.nslave.http.address}"
+-            ] else
+-            [
+-              "--no-serve-files"
+-            ]
+-          ));
+-        User = cfg.nslave.user;
+-        PermissionsStartOnly = true;
+-      };
+-    }; # systemd.services.mwlib-nslave
 -
--  preConfigure = ''
--    ${ optionalString (!buildFromTarball) "./bootstrap --no-git --gnulib-srcdir=$(pwd)/.gnulib" }
--    PATH=${lib.makeBinPath ([ dnsmasq ] ++ optionals stdenv.isLinux [ iproute2 iptables lvm2 systemd numad ] ++ optionals enableIscsi [ openiscsi ])}:$PATH
--    # the path to qemu-kvm will be stored in VM's .xml and .save files
--    # do not use "''${qemu_kvm}/bin/qemu-kvm" to avoid bound VMs to particular qemu derivations
--    substituteInPlace src/lxc/lxc_conf.c \
--      --replace 'lxc_path,' '"/run/libvirt/nix-emulators/libvirt_lxc",'
--    patchShebangs . # fixes /usr/bin/python references
--  '';
--
--  configureFlags = [
--    "--localstatedir=/var"
--    "--sysconfdir=/var/lib"
--    "--with-libpcap"
--    "--with-qemu"
--    "--with-vmware"
--    "--with-vbox"
--    "--with-test"
--    "--with-esx"
--    "--with-remote"
--  ] ++ optionals stdenv.isLinux [
--    "QEMU_BRIDGE_HELPER=/run/wrappers/bin/qemu-bridge-helper"
--    "QEMU_PR_HELPER=/run/libvirt/nix-helpers/qemu-pr-helper"
--    "CFLAGS=-I${libtirpc.dev}/include/tirpc"
--    "--with-attr"
--    "--with-apparmor"
--    "--with-secdriver-apparmor"
--    "--with-numad"
--    "--with-macvtap"
--    "--with-virtualport"
--    "--with-storage-disk"
--  ] ++ optionals (stdenv.isLinux && zfs != null) [
--    "--with-storage-zfs"
--  ] ++ optionals enableIscsi [
--    "--with-storage-iscsi"
--  ] ++ optionals enableCeph [
--    "--with-storage-rbd"
--  ] ++ optionals stdenv.isDarwin [
--    "--with-init-script=none"
--  ];
--
--  installFlags = [
--    "localstatedir=$(TMPDIR)/var"
--    "sysconfdir=$(out)/var/lib"
--  ];
--
--
--  postInstall = let
--    binPath = [ iptables iproute2 pmutils numad numactl bridge-utils dmidecode dnsmasq ] ++ optionals enableIscsi [ openiscsi ];
--  in ''
--    substituteInPlace $out/libexec/libvirt-guests.sh \
--      --replace 'ON_BOOT=start'       'ON_BOOT=''${ON_BOOT:-start}' \
--      --replace 'ON_SHUTDOWN=suspend' 'ON_SHUTDOWN=''${ON_SHUTDOWN:-suspend}' \
--      --replace "$out/bin"            '${gettext}/bin' \
--      --replace 'lock/subsys'         'lock' \
--      --replace 'gettext.sh'          'gettext.sh
--  # Added in nixpkgs:
--  gettext() { "${gettext}/bin/gettext" "$@"; }
--  '
--  '' + optionalString stdenv.isLinux ''
--    substituteInPlace $out/lib/systemd/system/libvirtd.service --replace /bin/kill ${coreutils}/bin/kill
--    rm $out/lib/systemd/system/{virtlockd,virtlogd}.*
--    wrapProgram $out/sbin/libvirtd \
--      --prefix PATH : /run/libvirt/nix-emulators:${makeBinPath binPath}
--  '';
--
--  enableParallelBuilding = true;
--
--  NIX_CFLAGS_COMPILE = "-fno-stack-protector";
--
--  meta = {
--    homepage = "http://libvirt.org/";
--    repositories.git = "git://libvirt.org/libvirt.git";
--    description = ''
--      A toolkit to interact with the virtualization capabilities of recent
--      versions of Linux (and other OSes)
--    '';
--    license = licenses.lgpl2Plus;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ fpletz globin ];
--    knownVulnerabilities = [
--      "https://security.libvirt.org/2019/0008.html"
--      "https://security.libvirt.org/2019/0009.html"
--      "https://security.libvirt.org/2020/0001.html"
--    ];
--  };
+-  }; # config
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5718bda2e7fc..55d2d45ff437 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18589,7 +18589,6 @@ with pkgs;
-   libvirt = callPackage ../development/libraries/libvirt {
-     inherit (darwin.apple_sdk.frameworks) Carbon AppKit;
-   };
--  libvirt_5_9_0 = callPackage ../development/libraries/libvirt/5.9.0.nix { };
- 
-   libvirt-glib = callPackage ../development/libraries/libvirt-glib { };
- 
