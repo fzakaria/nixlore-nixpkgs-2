@@ -1,33 +1,21 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] shortwave: mark as broken
-Date: Fri, 31 Dec 2021 15:11:04 +0000
-Message-ID: <152948.patch.d8ce0727e4d9@nixpkgs.nixlore.dev>
-In-Reply-To: <152948@nixpkgs.nixlore.dev>
-References: <152948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] llvmPackages*.libllvm: drop outputs.patch for llvm-config.patch
+Date: Fri, 31 Dec 2021 15:11:54 +0000
+Message-ID: <152944.c1003397964@nixpkgs.nixlore.dev>
+In-Reply-To: <152944@nixpkgs.nixlore.dev>
+References: <152944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152948/commits/d8ce0727e4d9cf25d9a4b21a5ae1344f9e3d34f6
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152944#issuecomment-1003397964
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Crashes at runtime:
+Note that this *will* cause a regression for cross compilation (see also <https://github.com/NixOS/nixpkgs/pull/148367>), which can be (better) fixed along the lines of <https://github.com/NixOS/nixpkgs/pull/152776/commits/46240c36687ed7699628a7a97d360d0c91007d76>.
 
-(de.haeckerfelix.Shortwave:347903): Gtk-ERROR **: 00:33:56.355: failed to add UI from resource /de/haeckerfelix/Shortwave/gtk/featured_carousel.ui: .:12:50 Invalid property: AdwCarousel.animation_duration
----
- pkgs/applications/audio/shortwave/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Basically `outputs.patch` will set `ActiveLibDir` to a hard coded `$lib/lib` value (previously only if `--link-shared`, since #148367 in both cases). The problem appears only in the first place because `llvm-config-native` is produced by running cmake configure again with a different host platform. For this, basically all flags passed to cmake originally are dropped, so we need to pass `CMAKE_INSTALL_*` again explicitly to the native configure step in order for `llvm-config-native` to produce correct results.
 
-diff --git a/pkgs/applications/audio/shortwave/default.nix b/pkgs/applications/audio/shortwave/default.nix
-index 0f4ffa14228f..49492d05d15f 100644
---- a/pkgs/applications/audio/shortwave/default.nix
-+++ b/pkgs/applications/audio/shortwave/default.nix
-@@ -80,6 +80,7 @@ stdenv.mkDerivation rec {
-       desktop. It is the successor to the older Gradio application.
-     '';
-     maintainers = with maintainers; [ lasandell ];
-+    broken = true; # incompatible with latest libadwaita
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-   };
+cc @r-burns
+
+I'll port the cross fix commit to all other LLVM versions and push it here later.
