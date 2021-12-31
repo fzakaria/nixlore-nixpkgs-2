@@ -1,51 +1,27 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rshell: one item er line
-Date: Fri, 31 Dec 2021 21:48:56 +0000
-Message-ID: <153000.patch.244948e66b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <153000@nixpkgs.nixlore.dev>
-References: <153000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chex: init at unstable-2021-12-16
+Date: Fri, 31 Dec 2021 21:50:52 +0000
+Message-ID: <152969.rc777058835@nixpkgs.nixlore.dev>
+In-Reply-To: <152969.patch.d16bd9ddb753@nixpkgs.nixlore.dev>
+References: <152969@nixpkgs.nixlore.dev> <152969.patch.d16bd9ddb753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153000/commits/244948e66b0ad1054fea09e1add0c64a7968a301
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152969#discussion_r777058835
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/embedded/rshell/default.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  ];
+> +
+> +  checkInputs = [
+> +    jaxlib
+> +  ];
+> +
+> +  # Flaky tests with ~25% flakiness caused by `set_n_cpu_devices` usage and error messages
+> +  # `RuntimeError: Attempted to set 1 devices, but 6 CPUs already available: ensure that `set_n_cpu_devices` is executed before any JAX operation.`
 
-diff --git a/pkgs/development/embedded/rshell/default.nix b/pkgs/development/embedded/rshell/default.nix
-index 2f87ce0488fa..a537af3692b4 100644
---- a/pkgs/development/embedded/rshell/default.nix
-+++ b/pkgs/development/embedded/rshell/default.nix
-@@ -1,15 +1,26 @@
--{ lib, buildPythonApplication, fetchPypi, pyserial, pyudev }:
-+{ lib
-+, buildPythonApplication
-+, fetchPypi
-+, pyserial
-+, pyudev
-+, pythonOlder
-+}:
- 
- buildPythonApplication rec {
-   pname = "rshell";
-   version = "0.0.31";
- 
-+  disabled = pythonOlder "3.4";
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "7942b758a9ae5c6ff46516b0317f437dfce9f0721f3a3b635ebd501c9cd38fb9";
-   };
- 
--  propagatedBuildInputs = [ pyserial pyudev ];
-+  propagatedBuildInputs = [
-+    pyserial
-+    pyudev
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/dhylands/rshell";
+Does this flakiness affect the test suite running outside of the nix environment as well? Is upstream aware of this issue?
