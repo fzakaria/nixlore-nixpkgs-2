@@ -1,35 +1,31 @@
 From: "Cleeyv" <cleeyv@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] jibri: 8.0-93-g51fe7a2 -> 8.0-114-g20e233e
-Date: Fri, 31 Dec 2021 05:31:41 +0000
-Message-ID: <152877.patch.7a3322a07854@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests/jibri: updated test with a new log message
+Date: Fri, 31 Dec 2021 05:31:42 +0000
+Message-ID: <152877.patch.ea0276523a26@nixpkgs.nixlore.dev>
 In-Reply-To: <152877@nixpkgs.nixlore.dev>
 References: <152877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152877/commits/7a3322a07854300817711e48a3abaad915912f54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152877/commits/ea0276523a26f661d7f783f7d036d113cc6e1d5e
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/jibri/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/jibri.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/jibri/default.nix b/pkgs/servers/jibri/default.nix
-index 6a77a448bf7f..cea7901b949f 100644
---- a/pkgs/servers/jibri/default.nix
-+++ b/pkgs/servers/jibri/default.nix
-@@ -13,10 +13,10 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "jibri";
--  version = "8.0-93-g51fe7a2";
-+  version = "8.0-114-g20e233e";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
--    sha256 = "1w78aa3rfdc4frb68ymykrbazxqrcv8mcdayqmcb72q1aa854c7j";
-+    sha256 = "DD1l7HQLqpPXgSzfKkZ9dYnGhinEoiGhVj4bbWWBnQM=";
-   };
- 
-   dontBuild = true;
+diff --git a/nixos/tests/jibri.nix b/nixos/tests/jibri.nix
+index 3dd28e6aac1a..af20e639d30e 100644
+--- a/nixos/tests/jibri.nix
++++ b/nixos/tests/jibri.nix
+@@ -63,7 +63,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+         """sleep 15 && curl -H "Content-Type: application/json" -X POST http://localhost:2222/jibri/api/v1.0/stopService -d '{"sessionId": "RecordTest","callParams":{"callUrlInfo":{"baseUrl": "https://machine","callName": "TestCall"}},"callLoginParams":{"domain": "recorder.machine", "username": "recorder", "password": "'"$(cat /var/lib/jitsi-meet/jibri-recorder-secret)"'" },"sinkType": "file"}'"""
+     )
+     machine.wait_until_succeeds(
+-        "cat /var/log/jitsi/jibri/log.0.txt | grep -q 'Recording finalize script finished with exit value 0'", timeout=36
++        "cat /var/log/jitsi/jibri/log.0.txt | grep -q 'Finalize script finished with exit value 0'", timeout=36
+     )
+   '';
+ })
