@@ -1,89 +1,41 @@
-From: "Alexander Tsvyashchenko" <ndl@endl.ch>
+From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.chex: init at `unstable-2021-12-16`
-Date: Fri, 31 Dec 2021 17:02:33 +0000
-Message-ID: <152969.patch.d16bd9ddb753@nixpkgs.nixlore.dev>
-In-Reply-To: <152969@nixpkgs.nixlore.dev>
-References: <152969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.deepdish: init at 0.3.7
+Date: Fri, 31 Dec 2021 17:04:01 +0000
+Message-ID: <152970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152969/commits/d16bd9ddb7533c928ad31934ab13780604c32f2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152970
 X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/chex/default.nix           | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/chex/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
-new file mode 100644
-index 000000000000..bb873f2c3bfd
---- /dev/null
-+++ b/pkgs/development/python-modules/chex/default.nix
-@@ -0,0 +1,50 @@
-+{ absl-py
-+, buildPythonPackage
-+, dm-tree
-+, fetchFromGitHub
-+, jax
-+, jaxlib
-+, lib
-+, numpy
-+, pytestCheckHook
-+, toolz
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "chex";
-+  # As of 2021-12-29, the latest official version has broken tests with jax 0.2.26:
-+  # `AttributeError: module 'jax.interpreters.xla' has no attribute 'xb'`
-+  version = "unstable-2021-12-16";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "deepmind";
-+    repo = pname;
-+    rev = "5adc10e0b4218f8ec775567fca38b68bbad42a3a";
-+    sha256 = "00xib6zv9pwid2q7wcr109qj3fa3g3b852skz8444kw7r0qxy7z3";
-+  };
-+
-+  propagatedBuildInputs = [
-+    absl-py
-+    dm-tree
-+    jax
-+    numpy
-+    toolz
-+  ];
-+
-+  pythonImportsCheck = [
-+    "chex"
-+  ];
-+
-+  checkInputs = [
-+    jaxlib
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    description = "Chex is a library of utilities for helping to write reliable JAX code.";
-+    homepage = "https://github.com/deepmind/chex";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ndl ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e44ce2f45e82..616d36c81017 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1549,6 +1549,8 @@ in {
- 
-   chevron = callPackage ../development/python-modules/chevron { };
- 
-+  chex = callPackage ../development/python-modules/chex { };
-+
-   chiabip158 = callPackage ../development/python-modules/chiabip158 { };
- 
-   chiapos = callPackage ../development/python-modules/chiapos { };
+Part of "extra JAX libraries / frameworks" implementation, see the discussion in https://github.com/NixOS/nixpkgs/pull/152754
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152970
+base-commit: 7aa2c1c4150a8bef35620a9960e9068bb3c86ecd
