@@ -1,27 +1,21 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
-Date: Fri, 31 Dec 2021 00:03:30 +0000
-Message-ID: <148541.rc776895037@nixpkgs.nixlore.dev>
-In-Reply-To: <148541.rc776817882@nixpkgs.nixlore.dev>
-References: <148541@nixpkgs.nixlore.dev> <148541.rc776817882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg-portals: add portals to systemPackages
+Date: Fri, 31 Dec 2021 02:33:11 +0000
+Message-ID: <148344.r842139541@nixpkgs.nixlore.dev>
+In-Reply-To: <148344@nixpkgs.nixlore.dev>
+References: <148344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#discussion_r776895037
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#pullrequestreview-842139541
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-> @@ -5,48 +5,51 @@
-> [...]
->    };
->  
-> -  dotnet-runtime = dotnetCorePackages.aspnetcore_5_0;
-> -  nugetDeps = ./deps.nix;
-> +  dotnet-runtime = dotnetCorePackages.aspnetcore_6_0;
-> +  dotnet-sdk = dotnetCorePackages.sdk_6_0;
-> +
-> +  nugetDeps = if stdenvNoCC.isAarch64 then ./deps-aarch64.nix else ./deps.nix;
+Approved.
 
-I've changed the update script to rely on binfmt to pull in the dotnet for all required architecture, which output the correct dependcies files. The downside of this is that it relies on binfmt + qemu being set up correctly. Although it can easily be enabled, on nixos, with `boot.binfmt.emulatedSystems = [ "aarch64-linux" ];`
+Works, and the `environment.pathsToLink` seems like a good idea. A quick grep shows that virtually all DEs are just blindly adding `/share` to the list with a FIXME comment saying they should be referring to individual subdirectories instead, so I'd expect this to break sometime down the line as the DE modules are cleaned up if it's not set here.
+
+It might be useful to mention in the comment that the issue being fixed is about making screen capture work, so one doesn't have to fire up a web browser and load up the issue page to figure that out. (I'd still keep the link so anyone interested can look up further discussion on the topic)
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>
