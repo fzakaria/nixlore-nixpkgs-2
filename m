@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.objax: init at 1.4.0
-Date: Fri, 31 Dec 2021 21:33:22 +0000
-Message-ID: <152973.r842302479@nixpkgs.nixlore.dev>
-In-Reply-To: <152973@nixpkgs.nixlore.dev>
-References: <152973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpt-rp1-py: 0.1.15 -> 0.1.16
+Date: Fri, 31 Dec 2021 21:33:43 +0000
+Message-ID: <152901.merged.1640986423@nixpkgs.nixlore.dev>
+In-Reply-To: <152901@nixpkgs.nixlore.dev>
+References: <152901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152973#pullrequestreview-842302479
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152901
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 152973 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.objax
-- python39Packages.objax
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as fd208a1811106d0fd0f9caafdc01b56fad3a8063.
