@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapmaker-luban: 4.1.1 -> 4.1.2
-Date: Fri, 31 Dec 2021 13:00:27 +0000
-Message-ID: <152229.merged.1640955627@nixpkgs.nixlore.dev>
-In-Reply-To: <152229@nixpkgs.nixlore.dev>
-References: <152229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4: 2020.1.2007551 -> 2021.2.220112
+Date: Fri, 31 Dec 2021 13:01:16 +0000
+Message-ID: <152439.r842247478@nixpkgs.nixlore.dev>
+In-Reply-To: <152439@nixpkgs.nixlore.dev>
+References: <152439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152229
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152439#pullrequestreview-842247478
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2f387e5c088ebe337655cfad35899a447efb73f.
+Approved.
+
+Looks good.  Thanks!
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>
