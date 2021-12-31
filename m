@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.23.3 -> 0.23.4
-Date: Fri, 31 Dec 2021 10:05:16 +0000
-Message-ID: <151971.r842212628@nixpkgs.nixlore.dev>
-In-Reply-To: <151971@nixpkgs.nixlore.dev>
-References: <151971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php74Packages.php-cs-fixer: 3.3.2 -> 3.4.0
+Date: Fri, 31 Dec 2021 13:37:03 +0000
+Message-ID: <151894.merged.1640957823@nixpkgs.nixlore.dev>
+In-Reply-To: <151894@nixpkgs.nixlore.dev>
+References: <151894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151971#pullrequestreview-842212628
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151894
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 151971 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- tilt
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 08fe4e2cfb63b32d17ea4700754d7f59e10c9a56.
