@@ -1,40 +1,66 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] julia_17-bin: add support for aarch64-darwin
-Date: Fri, 31 Dec 2021 00:39:09 +0000
-Message-ID: <152840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] julia_17-bin: add support for aarch64-darwin
+Date: Fri, 31 Dec 2021 00:39:10 +0000
+Message-ID: <152840.patch.8f30b9e465ee@nixpkgs.nixlore.dev>
+In-Reply-To: <152840@nixpkgs.nixlore.dev>
+References: <152840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152840/commits/8f30b9e465eef925aa093d2d97c6a99e0ba6e0e9
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add support for Julia on aarch64-darwin. Unfortunately the upstream test suite is failing even outside the nix build environment (https://github.com/JuliaLang/julia/issues/43614), so the test suite is disabled on aarch64-darwin until that is resolved.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/152840
-base-commit: db748905d064ef3248b1f363a2e5e478c68048eb
+ pkgs/development/compilers/julia/1.7-bin.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/julia/1.7-bin.nix b/pkgs/development/compilers/julia/1.7-bin.nix
+index dab58674f9d2..1f63e8f27c1a 100644
+--- a/pkgs/development/compilers/julia/1.7-bin.nix
++++ b/pkgs/development/compilers/julia/1.7-bin.nix
+@@ -1,16 +1,23 @@
+-{ autoPatchelfHook, fetchurl, lib, stdenv }:
++{ autoPatchelfHook, fetchurl, lib, stdenv, undmg }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "julia-bin";
+   version = "1.7.1";
+ 
+   src = {
++    aarch64-darwin = fetchurl {
++      url = "https://julialang-s3.julialang.org/bin/mac/aarch64/${lib.versions.majorMinor version}/julia-${version}-macaarch64.dmg";
++      sha256 = "sha256-tkidHgDNU539YLKXQ7XYE4iTaL3BqPuUGIk9ta4tQ9Y=";
++    };
+     x86_64-linux = fetchurl {
+       url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
+       sha256 = "04czipzai5628v1npa2y2xff0bd4rj8d2fcjnnsvkqj5gff8wra4";
+     };
+   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
++  buildInputs = lib.optional stdenv.isDarwin undmg;
++  sourceRoot = lib.optional stdenv.isDarwin "Julia-1.7.app/Contents/Resources/julia";
++
+   # Julia’s source files are in different locations for source and binary
+   # releases. Thus we temporarily create a symlink to allow us to share patches
+   # with source releases.
+@@ -44,7 +51,9 @@ stdenv.mkDerivation rec {
+   # Breaks backtraces, etc.
+   dontStrip = true;
+ 
+-  doInstallCheck = true;
++  # The test suite is broken on aarch64-darwin, even running outside of the nix
++  # build environment. See https://github.com/JuliaLang/julia/issues/43614.
++  doInstallCheck = stdenv.hostPlatform.system != "aarch64-darwin";
+   preInstallCheck = ''
+     # Some tests require read/write access to $HOME.
+     export HOME="$TMPDIR"
+@@ -66,6 +75,6 @@ stdenv.mkDerivation rec {
+     # Bundled and linked with various GPL code, although Julia itself is MIT.
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ ninjin raskin ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "aarch64-darwin" "x86_64-linux" ];
+   };
+ }
