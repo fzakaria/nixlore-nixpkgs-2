@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duo-unix: 1.11.4 -> 1.11.5
-Date: Fri, 31 Dec 2021 10:05:06 +0000
-Message-ID: <152905.patch.aaafdfd1d7b6@nixpkgs.nixlore.dev>
-In-Reply-To: <152905@nixpkgs.nixlore.dev>
-References: <152905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hardware/hackrf: new module
+Date: Fri, 31 Dec 2021 10:14:29 +0000
+Message-ID: <152770.rc776973737@nixpkgs.nixlore.dev>
+In-Reply-To: <152770.rc776918469@nixpkgs.nixlore.dev>
+References: <152770@nixpkgs.nixlore.dev> <152770.rc776918469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152905/commits/aaafdfd1d7b65c1c29b1180eb7d7adf05a487257
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152770#discussion_r776973737
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/duo-unix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/hardware/hackrf.nix b/nixos/modules/hardware/hackrf.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +      Enables hackrf udev rules and ensures 'plugdev' group exists.
+> +      This is a prerequisite to using HackRF devices without being root, since HackRF USB descriptors will be owned by plugdev through udev
+> +    '';
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    services.udev.packages = [ pkgs.hackrf ];
+> +    users.groups.plugdev = { };
 
-diff --git a/pkgs/tools/security/duo-unix/default.nix b/pkgs/tools/security/duo-unix/default.nix
-index 40645ce089d8..0ec07371df38 100644
---- a/pkgs/tools/security/duo-unix/default.nix
-+++ b/pkgs/tools/security/duo-unix/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "duo-unix";
--  version = "1.11.4";
-+  version = "1.11.5";
- 
-   src = fetchurl {
-     url    = "https://dl.duosecurity.com/duo_unix-${version}.tar.gz";
--    sha256 = "1hqklf6jzrxn5hgh69bbl6962hwwgf06dlrb0ry7n5iy8w8imnsg";
-+    sha256 = "sha256-7pE4EnyV22qQ13RFKHv0ah/BQYHJE1jdTwXBeqpBFgs=";
-   };
- 
-   buildInputs = [ pam openssl zlib ];
+Not really. My opinion on that group is that it is really too wide and there are no good reasons to use it other than that everyone hardcoded it in their udev rules :(
