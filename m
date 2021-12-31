@@ -1,12 +1,12 @@
 From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.chex: init at unstable-2021-12-16
-Date: Fri, 31 Dec 2021 21:45:07 +0000
-Message-ID: <152969.rc777058468@nixpkgs.nixlore.dev>
-In-Reply-To: <152969.rc777049128@nixpkgs.nixlore.dev>
-References: <152969@nixpkgs.nixlore.dev> <152969.rc777049128@nixpkgs.nixlore.dev>
+Date: Fri, 31 Dec 2021 21:45:13 +0000
+Message-ID: <152969.rc777058482@nixpkgs.nixlore.dev>
+In-Reply-To: <152969.rc777049685@nixpkgs.nixlore.dev>
+References: <152969@nixpkgs.nixlore.dev> <152969.rc777049685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152969#discussion_r777058468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152969#discussion_r777058482
 X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
 > @@ -0,0 +1,54 @@
 > [...]
+> +, buildPythonPackage
+> +, absl-py
+> +, dm-tree
+> +, jax
+> +, jaxlib
 > +, numpy
 > +, toolz
 > +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "chex";
-> +  # As of 2021-12-29, the latest official version has broken tests with jax 0.2.26.
-> +  version = "0.1.0+date=2021-12-16";
 
 Done.
