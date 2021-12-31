@@ -1,31 +1,31 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] premake: fix meta.homepage
-Date: Fri, 31 Dec 2021 18:51:27 +0000
-Message-ID: <152984.patch.d96f843157c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] opengrm-ngram: fix meta.homepage
+Date: Fri, 31 Dec 2021 18:51:28 +0000
+Message-ID: <152984.patch.1baad9bfb6bb@nixpkgs.nixlore.dev>
 In-Reply-To: <152984@nixpkgs.nixlore.dev>
 References: <152984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152984/commits/d96f843157c1b783783f7863ec0e27a85cd60304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152984/commits/1baad9bfb6bb293e6b02c29d4046da726fc26c9b
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/premake/default.nix | 2 +-
+ pkgs/development/libraries/opengrm-ngram/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/premake/default.nix b/pkgs/development/tools/misc/premake/default.nix
-index ccd8a4574a1f..192a7746203b 100644
---- a/pkgs/development/tools/misc/premake/default.nix
-+++ b/pkgs/development/tools/misc/premake/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation {
-   setupHook = ./setup-hook.sh;
+diff --git a/pkgs/development/libraries/opengrm-ngram/default.nix b/pkgs/development/libraries/opengrm-ngram/default.nix
+index 3b00ae17e910..06f2e3542bba 100644
+--- a/pkgs/development/libraries/opengrm-ngram/default.nix
++++ b/pkgs/development/libraries/opengrm-ngram/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
--    homepage = "http://industriousone.com/premake";
-+    homepage = "https://premake.github.io/";
-     description = "A simple build configuration and project generation tool using lua";
-     license = lib.licenses.bsd3;
+     description = "Library to make and modify n-gram language models encoded as weighted finite-state transducers";
+-    homepage = "http://www.openfst.org/twiki/bin/view/GRM/NGramLibrary";
++    homepage = "https://www.openfst.org/twiki/bin/view/GRM/NGramLibrary";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ mic92 ];
      platforms = platforms.unix;
