@@ -1,21 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] llvmPackages*.libllvm: drop outputs.patch for llvm-config.patch
-Date: Fri, 31 Dec 2021 15:11:54 +0000
-Message-ID: <152944.c1003397964@nixpkgs.nixlore.dev>
-In-Reply-To: <152944@nixpkgs.nixlore.dev>
-References: <152944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
+Date: Fri, 31 Dec 2021 15:24:44 +0000
+Message-ID: <152733.rc777022491@nixpkgs.nixlore.dev>
+In-Reply-To: <152733.rc776838035@nixpkgs.nixlore.dev>
+References: <152733@nixpkgs.nixlore.dev> <152733.rc776838035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152944#issuecomment-1003397964
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r777022491
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this *will* cause a regression for cross compilation (see also <https://github.com/NixOS/nixpkgs/pull/148367>), which can be (better) fixed along the lines of <https://github.com/NixOS/nixpkgs/pull/152776/commits/46240c36687ed7699628a7a97d360d0c91007d76>.
+> diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://launchpad.net/soundconverter/trunk/${version}/+download/${pname}-${version}.tar.gz";
+> +    sha256 = "sha256-hzIG/4LD3705erPYvXb7uoRwF9LtKKIKB3jrhpYMsZ0=";
+> +  };
+> +
+> +  # FIXME: Tests still fail with:
+> +  # 'No GSettings schemas are installed on the system'
 
-Basically `outputs.patch` will set `ActiveLibDir` to a hard coded `$lib/lib` value (previously only if `--link-shared`, since #148367 in both cases). The problem appears only in the first place because `llvm-config-native` is produced by running cmake configure again with a different host platform. For this, basically all flags passed to cmake originally are dropped, so we need to pass `CMAKE_INSTALL_*` again explicitly to the native configure step in order for `llvm-config-native` to produce correct results.
+I don't think that's gonna work, since `faac` has an unfree license(which is probably why Ubuntu excludes it):
 
-cc @r-burns
+https://github.com/NixOS/nixpkgs/blob/77b45a11db3ccbe566bdf3fd397633bd96be466e/pkgs/development/libraries/faac/default.nix#L33
 
-I'll port the cross fix commit to all other LLVM versions and push it here later.
+Seems sensible to keep it out by default, since I think it's better to keep the package free. If someone wants to build it with `faac` support they can override the dependency themselves.
+
+So either we disable tests, or we disable the tests that check use of `faac`.
