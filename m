@@ -1,18 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa updates trigger too many Darwin rebuilds
-Date: Fri, 31 Dec 2021 21:59:27 +0000
-Message-ID: <152910.c1003456759@nixpkgs.nixlore.dev>
-In-Reply-To: <152910@nixpkgs.nixlore.dev>
-References: <152910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dm-tree: refactor to build from sources
+Date: Fri, 31 Dec 2021 22:00:41 +0000
+Message-ID: <152971.rc777059515@nixpkgs.nixlore.dev>
+In-Reply-To: <152971.rc777048876@nixpkgs.nixlore.dev>
+References: <152971@nixpkgs.nixlore.dev> <152971.rc777048876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152910#issuecomment-1003456759
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152971#discussion_r777059515
+X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> **Edit:** Oh, and if something just needs the headers it shouldn't depend on Mesa, see: #118479 and #44831.
+> diff --git a/pkgs/development/python-modules/dm-tree/cmake.patch b/pkgs/development/python-modules/dm-tree/cmake.patch
+> @@ -0,0 +1,70 @@
+> [...]
+> + # Needed to disable Abseil tests.
+> + set (BUILD_TESTING OFF)
+> + 
+> + # Include abseil-cpp.
+> +-set(ABSEIL_VER 20210324.2)
+> +-include(ExternalProject)
+> +-ExternalProject_Add(abseil-cpp
+> +-  GIT_REPOSITORY    https://github.com/abseil/abseil-cpp.git
 
-Not the case on darwin:
-https://github.com/NixOS/nixpkgs/blob/eb9d896be031f146fc200e3e947f78f0234943ac/pkgs/development/libraries/mesa/stubs.nix#L10-L17
+Rebased to the most recent commit and changed the patch to hopefully be submittable to the upstream (= falling back to vendored deps if `find_package` fails), will try to open PR with them but keeping the patch here for now as I want to decouple upstream PR from this one.
