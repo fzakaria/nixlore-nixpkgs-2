@@ -1,15 +1,21 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CuboCore.packages: 4.2.0 -> 4.3.0
-Date: Fri, 31 Dec 2021 04:37:36 +0000
-Message-ID: <152579.c1003266427@nixpkgs.nixlore.dev>
-In-Reply-To: <152579@nixpkgs.nixlore.dev>
-References: <152579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NDN: fix builds after boost upgrade
+Date: Fri, 31 Dec 2021 04:39:22 +0000
+Message-ID: <152721.c1003266684@nixpkgs.nixlore.dev>
+In-Reply-To: <152721@nixpkgs.nixlore.dev>
+References: <152721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152579#issuecomment-1003266427
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152721#issuecomment-1003266684
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, I checked everything was build.. I don't have a laptop with me right now. I can fix it only in a week.
+Result of `nixpkgs-review pr 152721` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- ndn-cxx
+- ndn-tools
+- nfd
