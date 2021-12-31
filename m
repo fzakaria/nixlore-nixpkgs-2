@@ -1,23 +1,39 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia_17-bin: add support for aarch64-darwin
-Date: Fri, 31 Dec 2021 11:19:34 +0000
-Message-ID: <152840.c1003350001@nixpkgs.nixlore.dev>
-In-Reply-To: <152840@nixpkgs.nixlore.dev>
-References: <152840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tdlib: 1.7.12 -> 1.8.0
+Date: Fri, 31 Dec 2021 11:19:43 +0000
+Message-ID: <152913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152840#issuecomment-1003350001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152913
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu 30 Dec 2021, Samuel Ainsworth wrote:
-> 
-> Ah, I wasn't aware that aarch64-darwin was Tier 3 with limited support. They official official packages for aarch64-darwin on the [Downloads page](https://julialang.org/downloads/) which gave me a false sense of hope. That would certainly explain why things are broken upstream.
+###### Motivation for this change
 
-Yes, they honestly should mark those *much* clearer. Preferably close to the download link.
+###### Things done
 
-> I'm also not sure how to best handle this. Should it be marked `broken`? Perhaps it's not even worth packaging it in nixpkgs until it becomes more stable?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Hmm… Not an easy question. I would probably suggest holding the PR and – if you are up for it – engaging with the upstream to see if you can help them in any way. Even if you lack the cycles for that, I suspect that sooner or later it *will* stabilise anyway given the popularity of the platform.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/152913
+base-commit: fe92c39ced30676adf018302212057f044b8d77a
