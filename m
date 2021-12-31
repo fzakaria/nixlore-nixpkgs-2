@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python38Packages.pyenvisalink: 4.1 -> 4.2
-Date: Fri, 31 Dec 2021 12:00:58 +0000
-Message-ID: <152841.r842236907@nixpkgs.nixlore.dev>
+Date: Fri, 31 Dec 2021 12:01:03 +0000
+Message-ID: <152841.merged.1640952063@nixpkgs.nixlore.dev>
 In-Reply-To: <152841@nixpkgs.nixlore.dev>
 References: <152841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152841#pullrequestreview-842236907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152841
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as e68ba8623ca71a3a7741e1af4320d29e62427022.
