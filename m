@@ -1,19 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
-Date: Fri, 31 Dec 2021 12:33:39 +0000
-Message-ID: <148541.r842242715@nixpkgs.nixlore.dev>
-In-Reply-To: <148541@nixpkgs.nixlore.dev>
-References: <148541@nixpkgs.nixlore.dev>
+Subject: Re: ksysguard throw message is not helpful
+Date: Fri, 31 Dec 2021 16:18:30 +0000
+Message-ID: <148452.c1003411046@nixpkgs.nixlore.dev>
+In-Reply-To: <148452@nixpkgs.nixlore.dev>
+References: <148452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#pullrequestreview-842242715
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148452#issuecomment-1003411046
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I can't say much about the web ui addition, but the main package and nixos module LGTM 👍
-
-Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
+https://discourse.nixos.org/t/aliasing-ksysguard/16906/1
