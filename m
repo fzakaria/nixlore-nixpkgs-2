@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: build with jemalloc
-Date: Fri, 31 Dec 2021 15:06:00 +0000
-Message-ID: <152731.merged.1640963160@nixpkgs.nixlore.dev>
-In-Reply-To: <152731@nixpkgs.nixlore.dev>
-References: <152731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgui: 1.85 -> 1.86
+Date: Fri, 31 Dec 2021 15:09:35 +0000
+Message-ID: <152742.r842268509@nixpkgs.nixlore.dev>
+In-Reply-To: <152742@nixpkgs.nixlore.dev>
+References: <152742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152731
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152742#pullrequestreview-842268509
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5f4ec0f48ff262391aaf88c2b756bd8d834d447d.
+Approved.
+
+Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
