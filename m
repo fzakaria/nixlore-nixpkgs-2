@@ -1,21 +1,27 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lollypop: 1.4.23 -> 1.4.26
-Date: Fri, 31 Dec 2021 18:03:45 +0000
-Message-ID: <152977.c1003428403@nixpkgs.nixlore.dev>
-In-Reply-To: <152977@nixpkgs.nixlore.dev>
-References: <152977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chex: init at unstable-2021-12-16
+Date: Fri, 31 Dec 2021 18:03:50 +0000
+Message-ID: <152969.rc777040618@nixpkgs.nixlore.dev>
+In-Reply-To: <152969.rc777034815@nixpkgs.nixlore.dev>
+References: <152969@nixpkgs.nixlore.dev> <152969.rc777034815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152977#issuecomment-1003428403
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152969#discussion_r777040618
+X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 152977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +, numpy
+> +, toolz
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "chex";
+> +  # As of 2021-12-29, the latest official version has broken tests with jax 0.2.26.
+> +  version = "5adc10e0b4218f8ec775567fca38b68bbad42a3a";
 
-  1 package built:
-
-- lollypop
-
-Also, the app launch and run pretty well
+Thanks for the link, fixed.
