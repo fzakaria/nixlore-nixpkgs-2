@@ -1,51 +1,29 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] python3Packages.opensfm: fetch patches from PRs
-Date: Fri, 31 Dec 2021 15:49:37 +0000
-Message-ID: <152957.patch.5be8b36a81cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] python3Packages.opensfm: limit platforms to linux
+Date: Fri, 31 Dec 2021 15:49:38 +0000
+Message-ID: <152957.patch.860a58d05d85@nixpkgs.nixlore.dev>
 In-Reply-To: <152957@nixpkgs.nixlore.dev>
 References: <152957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957/commits/5be8b36a81cd4e1656f024aeaced0629a2626a8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957/commits/860a58d05d85f342b2d9070dfd077c4dcdab80e2
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/opensfm/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/opensfm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
-index 7d801509222a..fc8a793a8d81 100644
+index fc8a793a8d81..5ebcdce9dd4f 100644
 --- a/pkgs/development/python-modules/opensfm/default.nix
 +++ b/pkgs/development/python-modules/opensfm/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, fetchurl
- , buildPythonPackage
- , fetchFromGitHub
- , cmake
-@@ -33,7 +34,12 @@
- , fpdf
- }:
- 
--buildPythonPackage rec {
-+let
-+  pendingPRs.fixReports = fetchurl {
-+    url = "https://github.com/mapillary/OpenSfM/commit/7c4477c6416417a935dd8cfb59e6e7e60cc2ba37.patch";
-+    sha256 = "sha256-i6p/K2vIKouY8Fmp9iKdc7Xk2u7o51PQT5fhnKzqmhs=";
-+  };
-+in buildPythonPackage rec {
-   pname = "OpenSfM";
-   version = "0.5.2";
-   src = fetchFromGitHub {
-@@ -83,7 +89,7 @@ buildPythonPackage rec {
-   patches = [
-     ./fix-cmake.patch
-     ./fix-scripts.patch
--    ./fix-report-generation.patch
-+    (toString pendingPRs.fixReports)
-   ];
-   postPatch = ''
-     # Use upstream means of discovery instead
+@@ -113,5 +113,6 @@ in buildPythonPackage rec {
+     license = lib.licenses.bsd2;
+     description = "Open source Structure-from-Motion pipeline from Mapillary";
+     homepage = "https://opensfm.org/";
++    platforms = lib.platforms.linux;
+   };
+ }
