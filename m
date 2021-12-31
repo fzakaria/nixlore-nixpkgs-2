@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_postgresqlPackages.plv8:_2.3.15_=E2=86=92_3.0.0?=
-Date: Thu, 30 Dec 2021 15:30:06 +0000
-Message-ID: <150751.merged.1640878206@nixpkgs.nixlore.dev>
-In-Reply-To: <150751@nixpkgs.nixlore.dev>
-References: <150751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wluma: init at 2.0.1
+Date: Fri, 31 Dec 2021 14:33:42 +0000
+Message-ID: <150725.c1003390549@nixpkgs.nixlore.dev>
+In-Reply-To: <150725@nixpkgs.nixlore.dev>
+References: <150725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150751
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150725#issuecomment-1003390549
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbb630c26bddc5d29387b5f8eab0ccb644c4747c.
+I can't test this, but if it works for you @yevhenshymotiuk then I'll merge it.
