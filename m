@@ -1,15 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] obs-studio: 27.0.1 -> 27.2.0
-Date: Fri, 31 Dec 2021 12:28:46 +0000
-Message-ID: <152697.c1003364978@nixpkgs.nixlore.dev>
-In-Reply-To: <152697@nixpkgs.nixlore.dev>
-References: <152697@nixpkgs.nixlore.dev>
+Subject: Re: Gtk settings not respected in plasma wayland session
+Date: Fri, 31 Dec 2021 12:28:54 +0000
+Message-ID: <152914.c1003365007@nixpkgs.nixlore.dev>
+In-Reply-To: <152914@nixpkgs.nixlore.dev>
+References: <152914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152697#issuecomment-1003364978
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152914#issuecomment-1003365007
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NilsIrl The obs-studio-plugins.obs-ndi plugin requires file that cannot be freely downloaded. I also don't finde the 4.6.2 version currently required. I only see version 5. So we could consider updating this to the latest version after finishing the OBS update.
+EasyEffects is a libadwaita-based app, which only supports Adwaita theme. See https://gitlab.gnome.org/GNOME/libadwaita/-/issues/215 for more details. The workaround is using `GTK_THEME` environment variable.
