@@ -1,316 +1,95 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] nixos/mwlib: remove
-Date: Fri, 31 Dec 2021 10:37:03 +0000
-Message-ID: <152907.patch.5ecf13007dfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] python3Packages.xenomapper: move to top-level
+Date: Fri, 31 Dec 2021 10:37:04 +0000
+Message-ID: <152907.patch.4beaf5301df5@nixpkgs.nixlore.dev>
 In-Reply-To: <152907@nixpkgs.nixlore.dev>
 References: <152907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152907/commits/5ecf13007dfb0ff16a3d7e18fa60d8890e581ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152907/commits/4beaf5301df522276e169ab74614134ec9f5ecd3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built upon python2 only dependencies that were marked broken since 2019.
 ---
- nixos/modules/module-list.nix         |   1 -
- nixos/modules/rename.nix              |   1 +
- nixos/modules/services/misc/mwlib.nix | 264 --------------------------
- 3 files changed, 1 insertion(+), 265 deletions(-)
- delete mode 100644 nixos/modules/services/misc/mwlib.nix
+ pkgs/applications/science/biology/xenomapper/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                          | 2 ++
+ pkgs/top-level/python-aliases.nix                        | 1 +
+ pkgs/top-level/python-packages.nix                       | 2 --
+ pkgs/top-level/python2-packages.nix                      | 2 --
+ 5 files changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 955355e9e608..e8bbaacc2c5a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -563,7 +563,6 @@
-   ./services/misc/mediatomb.nix
-   ./services/misc/metabase.nix
-   ./services/misc/moonraker.nix
--  ./services/misc/mwlib.nix
-   ./services/misc/mx-puppet-discord.nix
-   ./services/misc/n8n.nix
-   ./services/misc/nitter.nix
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 292f613084f5..15c3a8dc1ab4 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -37,6 +37,7 @@ with lib;
-     (mkRemovedOptionModule [ "services" "frab" ] "The frab module has been removed")
-     (mkRemovedOptionModule [ "services" "fourStoreEndpoint" ] "The fourStoreEndpoint module has been removed")
-     (mkRemovedOptionModule [ "services" "mathics" ] "The Mathics module has been removed")
-+    (mkRemovedOptionModule [ "services" "mwlib" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "programs" "way-cooler" ] ("way-cooler is abandoned by its author: " +
-       "https://way-cooler.org/blog/2020/01/09/way-cooler-post-mortem.html"))
-     (mkRemovedOptionModule [ "services" "xserver" "multitouch" ] ''
-diff --git a/nixos/modules/services/misc/mwlib.nix b/nixos/modules/services/misc/mwlib.nix
-deleted file mode 100644
-index fedc1e5542a4..000000000000
---- a/nixos/modules/services/misc/mwlib.nix
-+++ /dev/null
-@@ -1,264 +0,0 @@
--{ config, lib, options, pkgs, ... }:
+diff --git a/pkgs/applications/science/biology/xenomapper/default.nix b/pkgs/applications/science/biology/xenomapper/default.nix
+index f5e538c70961..194db966915e 100644
+--- a/pkgs/applications/science/biology/xenomapper/default.nix
++++ b/pkgs/applications/science/biology/xenomapper/default.nix
+@@ -1,6 +1,6 @@
+-{buildPythonPackage, lib, fetchFromGitHub, statistics}:
++{ python3, lib, fetchFromGitHub }:
+ 
+-buildPythonPackage rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "xenomapper";
+   version = "1.0.2";
+ 
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+     sha256 = "0mnmfzlq5mhih6z8dq5bkx95vb8whjycz9mdlqwbmlqjb3gb3zhr";
+   };
+ 
+-  propagatedBuildInputs = [ statistics ];
++  propagatedBuildInputs = with python3.pkgs; [ statistics ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/genomematt/xenomapper";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 55d2d45ff437..d5ddc7a8e890 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31636,6 +31636,8 @@ with pkgs;
+ 
+   whisper = callPackage ../applications/science/biology/whisper { };
+ 
++  xenomapper = callPackage ../applications/science/biology/xenomapper { };
++
+   hmmer = callPackage ../applications/science/biology/hmmer { };
+ 
+   bwa = callPackage ../applications/science/biology/bwa { };
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 3438d68a2b1f..f131cfcb06ee 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -106,6 +106,7 @@ mapAliases ({
+   tvnamer = throw "tvnamer was moved to pkgs.tvnamer"; # added 2021-07-05
+   WazeRouteCalculator = wazeroutecalculator; # added 2021-09-29
+   websocket_client = websocket-client; # added 2021-06-15
++  xenomapper = throw "xenomapper was moved to pkgs.xenomapper"; # added 2021-12-31
+   zc-buildout221 = zc-buildout; # added 2021-07-21
+   zc_buildout_nix = throw "zc_buildout_nix was pinned to a version no longer compatible with other modules";
+ })
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fbcb8f33be74..69b57adc3b6b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10379,8 +10379,6 @@ in {
+     inherit (pkgs) graphviz;
+   };
+ 
+-  xenomapper = callPackage ../applications/science/biology/xenomapper { };
 -
--with lib;
+   xgboost = callPackage ../development/python-modules/xgboost {
+     inherit (pkgs) xgboost;
+   };
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index 2b5b9075ab66..77a234b4e1d4 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -661,8 +661,6 @@ with self; with super; {
+ 
+   xcaplib = callPackage ../development/python-modules/xcaplib { };
+ 
+-  xenomapper = disabled super.xenomapper;
 -
--let
--  cfg = config.services.mwlib;
--  opt = options.services.mwlib;
--  pypkgs = pkgs.python27Packages;
--
--  inherit (pypkgs) python mwlib;
--
--  user = mkOption {
--    default = "nobody";
--    type = types.str;
--    description = "User to run as.";
--  };
--
--in
--{
--
--  options.services.mwlib = {
--
--    nserve = {
--      enable = mkOption {
--        default = false;
--        type = types.bool;
--        description = ''
--          Whether to enable nserve. Nserve is a HTTP
--          server.  The Collection extension is talking to
--          that program directly.  Nserve uses at least
--          one qserve instance in order to distribute
--          and manage jobs.
--        '';
--      }; # nserve.enable
--
--      port = mkOption {
--        default = 8899;
--        type = types.port;
--        description = "Specify port to listen on.";
--      }; # nserve.port
--
--      address = mkOption {
--        default = "127.0.0.1";
--        type = types.str;
--        description = "Specify network interface to listen on.";
--      }; # nserve.address
--
--      qserve = mkOption {
--        default = [ "${cfg.qserve.address}:${toString cfg.qserve.port}" ];
--        defaultText = literalExpression ''
--          [ "''${config.${opt.qserve.address}}:''${toString config.${opt.qserve.port}}"
--        ]'';
--        type = types.listOf types.str;
--        description = "Register qserve instance.";
--      }; # nserve.qserve
--
--      inherit user;
--    }; # nserve
--
--    qserve = {
--      enable = mkOption {
--        default = false;
--        type = types.bool;
--        description = ''
--          A job queue server used to distribute and manage
--          jobs. You should start one qserve instance
--          for each machine that is supposed to render pdf
--          files. Unless you’re operating the Wikipedia
--          installation, one machine should suffice.
--        '';
--      }; # qserve.enable
--
--      port = mkOption {
--        default = 14311;
--        type = types.port;
--        description = "Specify port to listen on.";
--      }; # qserve.port
--
--      address = mkOption {
--        default = "127.0.0.1";
--        type = types.str;
--        description = "Specify network interface to listen on.";
--      }; # qserve.address
--
--      datadir = mkOption {
--        default = "/var/lib/mwlib-qserve";
--        type = types.path;
--        description = "qserve data directory (FIXME: unused?)";
--      }; # qserve.datadir
--
--      allow = mkOption {
--        default = [ "127.0.0.1" ];
--        type = types.listOf types.str;
--        description = "List of allowed client IPs. Empty means any.";
--      }; # qserve.allow
--
--      inherit user;
--    }; # qserve
--
--    nslave = {
--      enable = mkOption {
--        default = cfg.qserve.enable;
--        defaultText = literalExpression "config.${opt.qserve.enable}";
--        type = types.bool;
--        description = ''
--          Pulls new jobs from exactly one qserve instance
--          and calls the zip and render programs
--          in order to download article collections and
--          convert them to different output formats. Nslave
--          uses a cache directory to store the generated
--          documents. Nslave also starts an internal http
--          server serving the content of the cache directory.
--        '';
--      }; # nslave.enable
--
--      cachedir = mkOption {
--        default = "/var/cache/mwlib-nslave";
--        type = types.path;
--        description = "Directory to store generated documents.";
--      }; # nslave.cachedir
--
--      numprocs = mkOption {
--        default = 10;
--        type = types.int;
--        description = "Number of parallel jobs to be executed.";
--      }; # nslave.numprocs
--
--      http = mkOption {
--        default = {};
--        description = ''
--          Internal http server serving the content of the cache directory.
--          You have to enable it, or use your own way for serving files
--          and set the http.url option accordingly.
--          '';
--        type = types.submodule ({ config, options, ... }: {
--          options = {
--            enable = mkOption {
--              default = true;
--              type = types.bool;
--              description = "Enable internal http server.";
--            }; # nslave.http.enable
--
--            port = mkOption {
--              default = 8898;
--              type = types.port;
--              description = "Port to listen to when serving files from cache.";
--            }; # nslave.http.port
--
--            address = mkOption {
--              default = "127.0.0.1";
--              type = types.str;
--              description = "Specify network interface to listen on.";
--            }; # nslave.http.address
--
--            url = mkOption {
--              default = "http://localhost:${toString config.port}/cache";
--              defaultText = literalExpression ''"http://localhost:''${toString config.${options.port}}/cache"'';
--              type = types.str;
--              description = ''
--                Specify URL for accessing generated files from cache.
--                The Collection extension of Mediawiki won't be able to
--                download files without it.
--                '';
--            }; # nslave.http.url
--          };
--        }); # types.submodule
--      }; # nslave.http
--
--      inherit user;
--    }; # nslave
--
--  }; # options.services
--
--  config = {
--
--    systemd.services.mwlib-nserve = mkIf cfg.nserve.enable
--    {
--      description = "mwlib network interface";
--
--      wantedBy = [ "multi-user.target" ];
--      after = [ "network.target" "mwlib-qserve.service" ];
--
--      serviceConfig = {
--        ExecStart = concatStringsSep " " (
--          [
--            "${mwlib}/bin/nserve"
--            "--port ${toString cfg.nserve.port}"
--            "--interface ${cfg.nserve.address}"
--          ] ++ cfg.nserve.qserve
--        );
--        User = cfg.nserve.user;
--      };
--    }; # systemd.services.mwlib-nserve
--
--    systemd.services.mwlib-qserve = mkIf cfg.qserve.enable
--    {
--      description = "mwlib job queue server";
--
--      wantedBy = [ "multi-user.target" ];
--
--      preStart = ''
--        mkdir -pv '${cfg.qserve.datadir}'
--        chown -Rc ${cfg.qserve.user}:`id -ng ${cfg.qserve.user}` '${cfg.qserve.datadir}'
--        chmod -Rc u=rwX,go= '${cfg.qserve.datadir}'
--      '';
--
--      serviceConfig = {
--        ExecStart = concatStringsSep " " (
--          [
--            "${mwlib}/bin/mw-qserve"
--            "-p ${toString cfg.qserve.port}"
--            "-i ${cfg.qserve.address}"
--            "-d ${cfg.qserve.datadir}"
--          ] ++ map (a: "-a ${a}") cfg.qserve.allow
--        );
--        User = cfg.qserve.user;
--        PermissionsStartOnly = true;
--      };
--    }; # systemd.services.mwlib-qserve
--
--    systemd.services.mwlib-nslave = mkIf cfg.nslave.enable
--    {
--      description = "mwlib worker";
--
--      wantedBy = [ "multi-user.target" ];
--      after = [ "network.target" ];
--
--      preStart = ''
--        mkdir -pv '${cfg.nslave.cachedir}'
--        chown -Rc ${cfg.nslave.user}:`id -ng ${cfg.nslave.user}` '${cfg.nslave.cachedir}'
--        chmod -Rc u=rwX,go= '${cfg.nslave.cachedir}'
--      '';
--
--      path = with pkgs; [ imagemagick pdftk ];
--      environment = {
--        PYTHONPATH = concatMapStringsSep ":"
--          (m: "${pypkgs.${m}}/lib/${python.libPrefix}/site-packages")
--          [ "mwlib-rl" "mwlib-ext" "pygments" "pyfribidi" ];
--      };
--
--      serviceConfig = {
--        ExecStart = concatStringsSep " " (
--          [
--            "${mwlib}/bin/nslave"
--            "--cachedir ${cfg.nslave.cachedir}"
--            "--numprocs ${toString cfg.nslave.numprocs}"
--            "--url ${cfg.nslave.http.url}"
--          ] ++ (
--            if cfg.nslave.http.enable then
--            [
--              "--serve-files-port ${toString cfg.nslave.http.port}"
--              "--serve-files-address ${cfg.nslave.http.address}"
--            ] else
--            [
--              "--no-serve-files"
--            ]
--          ));
--        User = cfg.nslave.user;
--        PermissionsStartOnly = true;
--      };
--    }; # systemd.services.mwlib-nslave
--
--  }; # config
--}
+   yenc = callPackage ../development/python-modules/yenc { };
+ 
+   yt = callPackage ../development/python-modules/yt { };
