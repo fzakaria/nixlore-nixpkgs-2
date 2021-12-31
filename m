@@ -1,112 +1,104 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] python2Packages.bitbucket-cli: move to top-level
-Date: Fri, 31 Dec 2021 10:36:52 +0000
-Message-ID: <152907.patch.4acf7d91b3c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] python2Packages.gdrivefs: remove
+Date: Fri, 31 Dec 2021 10:36:53 +0000
+Message-ID: <152907.patch.63b5ee56a6e5@nixpkgs.nixlore.dev>
 In-Reply-To: <152907@nixpkgs.nixlore.dev>
 References: <152907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152907/commits/4acf7d91b3c0175efe48f47067e95713c3384078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152907/commits/63b5ee56a6e50ab8c96fca82d55a56700315bfb7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It was broken due to python2Packages.gipc being broken for multiple releases.
 ---
- .../python-modules/bitbucket-cli/default.nix  | 24 -----------------
- pkgs/tools/misc/bitbucket-cli/default.nix     | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- pkgs/top-level/python2-packages.nix           |  2 --
- 4 files changed, 28 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/development/python-modules/bitbucket-cli/default.nix
- create mode 100644 pkgs/tools/misc/bitbucket-cli/default.nix
+ .../python-modules/gdrivefs/default.nix       | 50 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ pkgs/top-level/python2-packages.nix           |  2 -
+ 3 files changed, 54 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/gdrivefs/default.nix
 
-diff --git a/pkgs/development/python-modules/bitbucket-cli/default.nix b/pkgs/development/python-modules/bitbucket-cli/default.nix
+diff --git a/pkgs/development/python-modules/gdrivefs/default.nix b/pkgs/development/python-modules/gdrivefs/default.nix
 deleted file mode 100644
-index bb1fa1d6c17c..000000000000
---- a/pkgs/development/python-modules/bitbucket-cli/default.nix
+index f33579f66327..000000000000
+--- a/pkgs/development/python-modules/gdrivefs/default.nix
 +++ /dev/null
-@@ -1,24 +0,0 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k, requests }:
+@@ -1,50 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, isPy3k
+-, gipc
+-, greenlet
+-, httplib2
+-, six
+-, python-dateutil
+-, fusepy
+-, google-api-python-client
+-}:
 -
 -buildPythonPackage rec {
--  pname = "bitbucket-cli";
--  version = "0.5.1";
+-  version = "0.14.12";
+-  pname = "gdrivefs";
 -  disabled = isPy3k;
 -
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1xmn73x6jirnwfwcdy380ncmkai9f9dhmld6zin01ypbqwgf50fq";
+-  src = fetchFromGitHub {
+-    owner = "dsoprea";
+-    repo = "GDriveFS";
+-    rev = version;
+-    sha256 = "sha256-eDBy2rp3uitUrR9CG75x8mAio8+gaSckA/lEPAWO0Yo=";
 -  };
 -
--  propagatedBuildInputs = [ requests ];
+-  buildInputs = [ gipc greenlet httplib2 six ];
+-  propagatedBuildInputs = [ python-dateutil fusepy google-api-python-client ];
 -
--  # No tests
--  doCheck = false;
+-  patchPhase = ''
+-    substituteInPlace gdrivefs/resources/requirements.txt \
+-      --replace "==" ">="
+-  '';
 -
 -  meta = with lib; {
--    description = "Bitbucket command line interface";
--    homepage = "https://bitbucket.org/zhemao/bitbucket-cli";
--    maintainers = with maintainers; [ refnil ];
--    license = licenses.bsd2;
+-    description = "Mount Google Drive as a local file system";
+-    longDescription = ''
+-      GDriveFS is a FUSE wrapper for Google Drive developed. Design goals:
+-      - Thread for monitoring changes via "changes" functionality of API.
+-      - Complete stat() implementation.
+-      - Seamlessly work around duplicate-file allowances in Google Drive.
+-      - Seamlessly manage file-type versatility in Google Drive
+-        (Google Doc files do not have a particular format).
+-      - Allow for the same file at multiple paths.
+-    '';
+-    homepage = "https://github.com/dsoprea/GDriveFS";
+-    license = licenses.gpl2;
+-    platforms = platforms.unix;
 -  };
+-
 -}
-diff --git a/pkgs/tools/misc/bitbucket-cli/default.nix b/pkgs/tools/misc/bitbucket-cli/default.nix
-new file mode 100644
-index 000000000000..4a770b187fe7
---- /dev/null
-+++ b/pkgs/tools/misc/bitbucket-cli/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, python2
-+}:
-+
-+python2.pkgs.buildPythonApplication rec {
-+  pname = "bitbucket-cli";
-+  version = "0.5.1";
-+
-+  src = python2.pkgs.fetchPypi {
-+    inherit pname version;
-+    sha256 = "1xmn73x6jirnwfwcdy380ncmkai9f9dhmld6zin01ypbqwgf50fq";
-+  };
-+
-+  propagatedBuildInputs = with python2.pkgs; [
-+    requests
-+  ];
-+
-+  # No tests
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Bitbucket command line interface";
-+    homepage = "https://bitbucket.org/zhemao/bitbucket-cli";
-+    maintainers = with maintainers; [ refnil ];
-+    license = licenses.bsd2;
-+  };
-+}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e5ae544ba32c..0536fe2b6102 100644
+index 0536fe2b6102..522e8f119641 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2192,7 +2192,7 @@ with pkgs;
+@@ -3082,8 +3082,6 @@ with pkgs;
  
-   birdtray = libsForQt5.callPackage ../applications/misc/birdtray { };
+   gbsplay = callPackage ../applications/audio/gbsplay { };
  
--  bitbucket-cli = python2Packages.bitbucket-cli;
-+  bitbucket-cli = callPackage ../tools/misc/bitbucket-cli { };
+-  gdrivefs = python27Packages.gdrivefs;
+-
+   gdrive = callPackage ../applications/networking/gdrive { };
  
-   bitbucket-server-cli = callPackage ../applications/version-management/git-and-tools/bitbucket-server-cli { };
- 
+   gdu = callPackage ../tools/system/gdu { };
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 1f894f3a14b6..f22de3c301b8 100644
+index f22de3c301b8..a310d55e2a24 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -30,8 +30,6 @@ with self; with super; {
+@@ -145,8 +145,6 @@ with self; with super; {
  
-   bitbucket_api = callPackage ../development/python-modules/bitbucket-api { };
+   gateone = callPackage ../development/python-modules/gateone { };
  
--  bitbucket-cli = callPackage ../development/python-modules/bitbucket-cli { };
+-  gdrivefs = callPackage ../development/python-modules/gdrivefs { };
 -
-   blivet = callPackage ../development/python-modules/blivet { };
+   gsd = callPackage ../development/python-modules/gsd/1.7.nix { };
  
-   box2d = callPackage ../development/python-modules/box2d { };
+   gnutls = callPackage ../development/python-modules/gnutls { };
