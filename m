@@ -1,27 +1,27 @@
 From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dm-tree: refactor to build from sources
-Date: Fri, 31 Dec 2021 22:00:41 +0000
-Message-ID: <152971.rc777059515@nixpkgs.nixlore.dev>
-In-Reply-To: <152971.rc777048876@nixpkgs.nixlore.dev>
-References: <152971@nixpkgs.nixlore.dev> <152971.rc777048876@nixpkgs.nixlore.dev>
+Date: Fri, 31 Dec 2021 22:00:56 +0000
+Message-ID: <152971.rc777059531@nixpkgs.nixlore.dev>
+In-Reply-To: <152971.rc777048930@nixpkgs.nixlore.dev>
+References: <152971@nixpkgs.nixlore.dev> <152971.rc777048930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152971#discussion_r777059515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152971#discussion_r777059531
 X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dm-tree/cmake.patch b/pkgs/development/python-modules/dm-tree/cmake.patch
-> @@ -0,0 +1,70 @@
+> diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
+> @@ -1,47 +1,56 @@
 > [...]
-> + # Needed to disable Abseil tests.
-> + set (BUILD_TESTING OFF)
-> + 
-> + # Include abseil-cpp.
-> +-set(ABSEIL_VER 20210324.2)
-> +-include(ExternalProject)
-> +-ExternalProject_Add(abseil-cpp
-> +-  GIT_REPOSITORY    https://github.com/abseil/abseil-cpp.git
+> -    sha256 = "1f71dy5xa5ywa5chbdhpdf8k0w1v9cvpn3qyk8nnjm79j90la9c4";
+> -    pname = "dm_tree";
+> -    dist = "cp39";
+> -    python = "cp39";
+> -    abi = "cp39";
+> -    platform = "manylinux_2_24_x86_64";
+> +  # As of 2021-12-29, the latest stable version still builds with Bazel.
+> +  version = "42e87fda83278e2eb32bb55225e1d1511e77c10c";
 
-Rebased to the most recent commit and changed the patch to hopefully be submittable to the upstream (= falling back to vendored deps if `find_package` fails), will try to open PR with them but keeping the patch here for now as I want to decouple upstream PR from this one.
+Done.
