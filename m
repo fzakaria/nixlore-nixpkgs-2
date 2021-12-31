@@ -1,15 +1,15 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/26] Merge pull request #180560 from K900/wireplumber-0.4.11-fixes
-Date: Fri, 31 Dec 2021 11:39:19 +0000
-Message-ID: <152915.patch.4acc16240c7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/26] Merge pull request #180554 from ElXreno/flatpak-builder-migrate
+Date: Fri, 31 Dec 2021 11:39:20 +0000
+Message-ID: <152915.patch.b88fe63b17b7@nixpkgs.nixlore.dev>
 In-Reply-To: <152915@nixpkgs.nixlore.dev>
 References: <152915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152915/commits/4acc16240c7f22fd335fa5eb1654cf59c4ea9e6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152915/commits/b88fe63b17b7cf6c0ddff641ca5d066f966bb119
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4acc16240c7f22fd335fa5eb1654cf59c4ea9e6c is a merge and has no patch of its own.]
+[nixlore: commit b88fe63b17b7cf6c0ddff641ca5d066f966bb119 is a merge and has no patch of its own.]
