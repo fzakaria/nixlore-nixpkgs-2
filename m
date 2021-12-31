@@ -1,112 +1,278 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/28] binutils: patch CVE-2021-3487
-Date: Fri, 31 Dec 2021 02:04:15 +0000
-Message-ID: <152850.patch.ed69a1f7580d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/28] binutils: add patch for CVE-2021-45078 (#151658)
+Date: Fri, 31 Dec 2021 02:04:16 +0000
+Message-ID: <152850.patch.2e02b48a9c08@nixpkgs.nixlore.dev>
 In-Reply-To: <152850@nixpkgs.nixlore.dev>
 References: <152850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152850/commits/ed69a1f7580d9cf805923bfc306c0a567b834b4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152850/commits/2e02b48a9c0855fe59a35799bf160d431e0af9d7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 745023e01a287d8833b6c95a7a12f675dfef6d45)
+(cherry picked from commit 6a6756ce7ec780ae1ecae79e8a85188c89937981)
 ---
- .../tools/misc/binutils/CVE-2021-3487.patch   | 73 +++++++++++++++++++
- .../tools/misc/binutils/default.nix           |  1 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/tools/misc/binutils/CVE-2021-3487.patch
+ .../tools/misc/binutils/CVE-2021-45078.patch  | 239 ++++++++++++++++++
+ .../tools/misc/binutils/default.nix           |   1 +
+ 2 files changed, 240 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/binutils/CVE-2021-45078.patch
 
-diff --git a/pkgs/development/tools/misc/binutils/CVE-2021-3487.patch b/pkgs/development/tools/misc/binutils/CVE-2021-3487.patch
+diff --git a/pkgs/development/tools/misc/binutils/CVE-2021-45078.patch b/pkgs/development/tools/misc/binutils/CVE-2021-45078.patch
 new file mode 100644
-index 000000000000..004271bd45ab
+index 000000000000..af1c95fac806
 --- /dev/null
-+++ b/pkgs/development/tools/misc/binutils/CVE-2021-3487.patch
-@@ -0,0 +1,73 @@
-+From: Nick Clifton <nickc@redhat.com>
-+Date: Thu, 26 Nov 2020 17:08:33 +0000 (+0000)
-+Subject: Prevent a memory allocation failure when parsing corrupt DWARF debug sections.
-+X-Git-Tag: binutils-2_36~485
-+X-Git-Url: https://sourceware.org/git/?p=binutils-gdb.git;a=commitdiff_plain;h=647cebce12a6b0a26960220caff96ff38978cf24;hp=239ca5e497dda2c151009d664d500086a5c2173a
++++ b/pkgs/development/tools/misc/binutils/CVE-2021-45078.patch
+@@ -0,0 +1,239 @@
++based on upstream https://sourceware.org/git/?p=binutils-gdb.git;a=patch;h=161e87d12167b1e36193385485c1f6ce92f74f02;hp=d5c94731766bf4f276146fd29c1df8eebc2aaf69
 +
-+Prevent a memory allocation failure when parsing corrupt DWARF debug sections.
++adapted by ris to apply to 2.35.2 (simply capitalizing booleans)
 +
-+	PR 26946
-+	* dwarf2.c (read_section): Check for debug sections with excessive
-+	sizes.
-+---
-+
-+diff --git a/bfd/dwarf2.c b/bfd/dwarf2.c
-+index 977bf43a6a1..8bbfc81d3e7 100644
-+--- a/bfd/dwarf2.c
-++++ b/bfd/dwarf2.c
-+@@ -531,22 +531,24 @@ read_section (bfd *	      abfd,
-+ 	      bfd_byte **     section_buffer,
-+ 	      bfd_size_type * section_size)
++diff --git a/binutils/stabs.c b/binutils/stabs.c
++index 274bfb0e7fa..83ee3ea5fa4 100644
++--- a/binutils/stabs.c
+++++ b/binutils/stabs.c
++@@ -202,7 +202,7 @@ static debug_type stab_find_type (void *, struct stab_handle *, const int *);
++ static bool stab_record_type
++   (void *, struct stab_handle *, const int *, debug_type);
++ static debug_type stab_xcoff_builtin_type
++-  (void *, struct stab_handle *, int);
+++  (void *, struct stab_handle *, unsigned int);
++ static debug_type stab_find_tagged_type
++   (void *, struct stab_handle *, const char *, int, enum debug_type_kind);
++ static debug_type *stab_demangle_argtypes
++@@ -3496,166 +3496,167 @@ stab_record_type (void *dhandle ATTRIBUTE_UNUSED, struct stab_handle *info,
++ 
++ static debug_type
++ stab_xcoff_builtin_type (void *dhandle, struct stab_handle *info,
++-			 int typenum)
+++			 unsigned int typenum)
 + {
-+-  asection *msec;
-+   const char *section_name = sec->uncompressed_name;
-+   bfd_byte *contents = *section_buffer;
-+-  bfd_size_type amt;
++   debug_type rettype;
++   const char *name;
 + 
-+   /* The section may have already been read.  */
-+   if (contents == NULL)
++-  if (typenum >= 0 || typenum < -XCOFF_TYPE_COUNT)
+++  typenum = -typenum - 1;
+++  if (typenum >= XCOFF_TYPE_COUNT)
 +     {
-++      bfd_size_type amt;
-++      asection *msec;
-++      ufile_ptr filesize;
-++
-+       msec = bfd_get_section_by_name (abfd, section_name);
-+-      if (! msec)
-++      if (msec == NULL)
-+ 	{
-+ 	  section_name = sec->compressed_name;
-+ 	  if (section_name != NULL)
-+ 	    msec = bfd_get_section_by_name (abfd, section_name);
-+ 	}
-+-      if (! msec)
-++      if (msec == NULL)
-+ 	{
-+ 	  _bfd_error_handler (_("DWARF error: can't find %s section."),
-+ 			      sec->uncompressed_name);
-+@@ -554,12 +556,23 @@ read_section (bfd *	      abfd,
-+ 	  return FALSE;
-+ 	}
++-      fprintf (stderr, _("Unrecognized XCOFF type %d\n"), typenum);
+++      fprintf (stderr, _("Unrecognized XCOFF type %d\n"), -typenum - 1);
++       return DEBUG_TYPE_NULL;
++     }
++-  if (info->xcoff_types[-typenum] != NULL)
++-    return info->xcoff_types[-typenum];
+++  if (info->xcoff_types[typenum] != NULL)
+++    return info->xcoff_types[typenum];
 + 
-+-      *section_size = msec->rawsize ? msec->rawsize : msec->size;
-++      amt = bfd_get_section_limit_octets (abfd, msec);
-++      filesize = bfd_get_file_size (abfd);
-++      if (amt >= filesize)
-++	{
-++	  /* PR 26946 */
-++	  _bfd_error_handler (_("DWARF error: section %s is larger than its filesize! (0x%lx vs 0x%lx)"),
-++			      section_name, (long) amt, (long) filesize);
-++	  bfd_set_error (bfd_error_bad_value);
-++	  return FALSE;
-++	}
-++      *section_size = amt;
-+       /* Paranoia - alloc one extra so that we can make sure a string
-+ 	 section is NUL terminated.  */
-+-      amt = *section_size + 1;
-++      amt += 1;
-+       if (amt == 0)
-+ 	{
-++	  /* Paranoia - this should never happen.  */
-+ 	  bfd_set_error (bfd_error_no_memory);
-+ 	  return FALSE;
-+ 	}
++-  switch (-typenum)
+++  switch (typenum)
++     {
++-    case 1:
+++    case 0:
++       /* The size of this and all the other types are fixed, defined
++ 	 by the debugging format.  */
++       name = "int";
++       rettype = debug_make_int_type (dhandle, 4, FALSE);
++       break;
++-    case 2:
+++    case 1:
++       name = "char";
++       rettype = debug_make_int_type (dhandle, 1, FALSE);
++       break;
++-    case 3:
+++    case 2:
++       name = "short";
++       rettype = debug_make_int_type (dhandle, 2, FALSE);
++       break;
++-    case 4:
+++    case 3:
++       name = "long";
++       rettype = debug_make_int_type (dhandle, 4, FALSE);
++       break;
++-    case 5:
+++    case 4:
++       name = "unsigned char";
++       rettype = debug_make_int_type (dhandle, 1, TRUE);
++       break;
++-    case 6:
+++    case 5:
++       name = "signed char";
++       rettype = debug_make_int_type (dhandle, 1, FALSE);
++       break;
++-    case 7:
+++    case 6:
++       name = "unsigned short";
++       rettype = debug_make_int_type (dhandle, 2, TRUE);
++       break;
++-    case 8:
+++    case 7:
++       name = "unsigned int";
++       rettype = debug_make_int_type (dhandle, 4, TRUE);
++       break;
++-    case 9:
+++    case 8:
++       name = "unsigned";
++       rettype = debug_make_int_type (dhandle, 4, TRUE);
++       break;
++-    case 10:
+++    case 9:
++       name = "unsigned long";
++       rettype = debug_make_int_type (dhandle, 4, TRUE);
++       break;
++-    case 11:
+++    case 10:
++       name = "void";
++       rettype = debug_make_void_type (dhandle);
++       break;
++-    case 12:
+++    case 11:
++       /* IEEE single precision (32 bit).  */
++       name = "float";
++       rettype = debug_make_float_type (dhandle, 4);
++       break;
++-    case 13:
+++    case 12:
++       /* IEEE double precision (64 bit).  */
++       name = "double";
++       rettype = debug_make_float_type (dhandle, 8);
++       break;
++-    case 14:
+++    case 13:
++       /* This is an IEEE double on the RS/6000, and different machines
++ 	 with different sizes for "long double" should use different
++ 	 negative type numbers.  See stabs.texinfo.  */
++       name = "long double";
++       rettype = debug_make_float_type (dhandle, 8);
++       break;
++-    case 15:
+++    case 14:
++       name = "integer";
++       rettype = debug_make_int_type (dhandle, 4, FALSE);
++       break;
++-    case 16:
+++    case 15:
++       name = "boolean";
++       rettype = debug_make_bool_type (dhandle, 4);
++       break;
++-    case 17:
+++    case 16:
++       name = "short real";
++       rettype = debug_make_float_type (dhandle, 4);
++       break;
++-    case 18:
+++    case 17:
++       name = "real";
++       rettype = debug_make_float_type (dhandle, 8);
++       break;
++-    case 19:
+++    case 18:
++       /* FIXME */
++       name = "stringptr";
++       rettype = NULL;
++       break;
++-    case 20:
+++    case 19:
++       /* FIXME */
++       name = "character";
++       rettype = debug_make_int_type (dhandle, 1, TRUE);
++       break;
++-    case 21:
+++    case 20:
++       name = "logical*1";
++       rettype = debug_make_bool_type (dhandle, 1);
++       break;
++-    case 22:
+++    case 21:
++       name = "logical*2";
++       rettype = debug_make_bool_type (dhandle, 2);
++       break;
++-    case 23:
+++    case 22:
++       name = "logical*4";
++       rettype = debug_make_bool_type (dhandle, 4);
++       break;
++-    case 24:
+++    case 23:
++       name = "logical";
++       rettype = debug_make_bool_type (dhandle, 4);
++       break;
++-    case 25:
+++    case 24:
++       /* Complex type consisting of two IEEE single precision values.  */
++       name = "complex";
++       rettype = debug_make_complex_type (dhandle, 8);
++       break;
++-    case 26:
+++    case 25:
++       /* Complex type consisting of two IEEE double precision values.  */
++       name = "double complex";
++       rettype = debug_make_complex_type (dhandle, 16);
++       break;
++-    case 27:
+++    case 26:
++       name = "integer*1";
++       rettype = debug_make_int_type (dhandle, 1, FALSE);
++       break;
++-    case 28:
+++    case 27:
++       name = "integer*2";
++       rettype = debug_make_int_type (dhandle, 2, FALSE);
++       break;
++-    case 29:
+++    case 28:
++       name = "integer*4";
++       rettype = debug_make_int_type (dhandle, 4, FALSE);
++       break;
++-    case 30:
+++    case 29:
++       /* FIXME */
++       name = "wchar";
++       rettype = debug_make_int_type (dhandle, 2, FALSE);
++       break;
++-    case 31:
+++    case 30:
++       name = "long long";
++       rettype = debug_make_int_type (dhandle, 8, FALSE);
++       break;
++-    case 32:
+++    case 31:
++       name = "unsigned long long";
++       rettype = debug_make_int_type (dhandle, 8, TRUE);
++       break;
++-    case 33:
+++    case 32:
++       name = "logical*8";
++       rettype = debug_make_bool_type (dhandle, 8);
++       break;
++-    case 34:
+++    case 33:
++       name = "integer*8";
++       rettype = debug_make_int_type (dhandle, 8, FALSE);
++       break;
++@@ -3664,9 +3665,7 @@ stab_xcoff_builtin_type (void *dhandle, struct stab_handle *info,
++     }
++ 
++   rettype = debug_name_type (dhandle, name, rettype);
++-
++-  info->xcoff_types[-typenum] = rettype;
++-
+++  info->xcoff_types[typenum] = rettype;
++   return rettype;
++ }
++ 
++-- 
++2.27.0
 +
 diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index a4233886a854..89c40c44fa8f 100644
+index 89c40c44fa8f..010dea3b56f8 100644
 --- a/pkgs/development/tools/misc/binutils/default.nix
 +++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -62,6 +62,7 @@ stdenv.mkDerivation {
-     ./always-search-rpath.patch
+@@ -63,6 +63,7 @@ stdenv.mkDerivation {
  
      ./CVE-2020-35448.patch
-+    ./CVE-2021-3487.patch
+     ./CVE-2021-3487.patch
++    ./CVE-2021-45078.patch
    ] ++ lib.optional stdenv.targetPlatform.isiOS ./support-ios.patch
      ++ # This patch was suggested by Nick Clifton to fix
         # https://sourceware.org/bugzilla/show_bug.cgi?id=16177
