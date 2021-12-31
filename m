@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.fontparts: 0.9.11 -> 0.10.1
-Date: Fri, 31 Dec 2021 05:46:38 +0000
-Message-ID: <152881.patch.6b270b85e6db@nixpkgs.nixlore.dev>
-In-Reply-To: <152881@nixpkgs.nixlore.dev>
-References: <152881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcp: init at 0.4.0
+Date: Fri, 31 Dec 2021 05:51:21 +0000
+Message-ID: <152869.rc776931550@nixpkgs.nixlore.dev>
+In-Reply-To: <152869.rc776930811@nixpkgs.nixlore.dev>
+References: <152869@nixpkgs.nixlore.dev> <152869.rc776930811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152881/commits/6b270b85e6db25f9487c076c996d5ca2068a6459
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152869#discussion_r776931550
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fontparts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/pcp/default.nix b/pkgs/tools/misc/pcp/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "dennis-tra";
+> +    repo = "pcp";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-aZO8VuOiYhOPctFKZ6a2psJB0lKHlPc+NLy2RWDU4JI=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-fXDOOxkl4Rws28uUmOO4MxljrJPIXgWo9YYkKazr18A=";
 
-diff --git a/pkgs/development/python-modules/fontparts/default.nix b/pkgs/development/python-modules/fontparts/default.nix
-index 158806f1be86..9b9cc129c63b 100644
---- a/pkgs/development/python-modules/fontparts/default.nix
-+++ b/pkgs/development/python-modules/fontparts/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "fontParts";
--  version = "0.9.11";
-+  version = "0.10.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "558a5f681fcf7ca0bb5a1c68917b5d9b61c77d517833a01ea1667773d13f4012";
-+    sha256 = "794ada47e19ba41ef39b59719be312b127672bcb56bb7208dd3234d2bb3e8218";
-     extension = "zip";
-   };
- 
+You cannot call `buildGoModule` without the required `vendorSha256` argument:
+```
+user: matthew swordfish in nixpkgs on  add-pcp [$!] via ❄️  impure (shell) took 3s 
+❯ nix build .#pcp -L
+warning: Git tree '/home/matthew/git/nixpkgs' is dirty
+error: anonymous function at /nix/store/fsa9rjw3ni69xv10wassi686r7pgcrfz-source/pkgs/development/go-modules/generic/default.nix:3:1 called without required argument 'vendorSha256'
+
+       at /nix/store/fsa9rjw3ni69xv10wassi686r7pgcrfz-source/pkgs/tools/misc/pcp/default.nix:3:1:
+
+            2|
+            3| buildGoModule rec {
+             | ^
+            4|   pname = "pcp";
+```
