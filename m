@@ -1,21 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dyncall: 1.2 -> 1.3
-Date: Sat, 01 Jan 2022 17:08:29 +0000
-Message-ID: <152906.r842348265@nixpkgs.nixlore.dev>
-In-Reply-To: <152906@nixpkgs.nixlore.dev>
-References: <152906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: 2.6.1 -> 2.6.2
+Date: Sat, 01 Jan 2022 17:09:34 +0000
+Message-ID: <153008.merged.1641056974@nixpkgs.nixlore.dev>
+In-Reply-To: <153008@nixpkgs.nixlore.dev>
+References: <153008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152906#pullrequestreview-842348265
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153008
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy nixos x86_64.
-
-`criterion`'s tests won't pass on my aarch64 setup because of emulation quirks, but it builds fine.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as 4e576bf94595f034e64c956b993299e5205fbfbc.
