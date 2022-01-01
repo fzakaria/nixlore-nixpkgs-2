@@ -1,27 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python39Packages.opensfm: init at 0.5.2
-Date: Sat, 01 Jan 2022 18:49:17 +0000
-Message-ID: <152957.rc777129838@nixpkgs.nixlore.dev>
-In-Reply-To: <152957.rc777055100@nixpkgs.nixlore.dev>
-References: <152957@nixpkgs.nixlore.dev> <152957.rc777055100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pycryptodome: 3.11.0 -> 3.12.0, python3Packages.pycryptodomex: 3.11.0 -> 3.12.0
+Date: Sat, 01 Jan 2022 18:52:38 +0000
+Message-ID: <152794.r842353790@nixpkgs.nixlore.dev>
+In-Reply-To: <152794@nixpkgs.nixlore.dev>
+References: <152794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957#discussion_r777129838
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152794#pullrequestreview-842353790
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +      '';
-> +      meta = {
-> +        maintainers = [ lib.maintainers.SomeoneSerge ];
-> +        license = lib.licenses.bsd2;
-> +        description = "Open source Structure-from-Motion pipeline";
-> +      };
-> +    };
-> +in
+Approved.
 
-Yes, I'll remove it. I was playing with splitting the binary part of the package before submission and left out the `let ... in`
+Cherry-picked back to master and built `pycryptodomex` `pycryptodome-test-vectors` `pycryptodome` `pycrypto` `pysnmp` `pyjks` `python-jose` `gpapi` successfully for python 3.8 & 3.9 on macos 10.15, nixos x86_64 & aarch64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
