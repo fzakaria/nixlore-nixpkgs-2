@@ -1,50 +1,45 @@
 From: "cherryblossom000" <cherryblossom000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?elvish:_=E2=80=98daemon_is_not_supported_in_this_build=E2=80=99?=
-Date: Sat, 01 Jan 2022 05:06:53 +0000
-Message-ID: <153034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] elvish: properly set buildinfo via `ldflags`
+Date: Sat, 01 Jan 2022 05:08:06 +0000
+Message-ID: <153035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153035
 X-GitHub-Login: cherryblossom000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Elvish v0.17.0 seems to be built without daemon support.
+###### Motivation for this change
+As of [this commit][1] (v0.16.0), the module path of Elvish changed from `github.com/elves/elvish` to `src.elv.sh`. This is also reflected in the updated [packaging instructions][2].
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Checkout master branch (caecbc46babb837d8021bcb5e250c83943720474)
-2. `nix-build -A elvish`
-3.
-```
-❯ ./result/bin/elvish
-daemon is not supported in this build
-Exception: ./result/bin/elvish exited with 2
-[tty 149], line 1: ./result/bin/elvish
-```
-This error also occurs for e.g. `./result/bin/elvish -c 'echo test'`, but not when using `-help`, `-buildinfo`, and `-version`.
+This commit updates the `ldflags` in the derivation to use the new module path so that `buildinfo.Reproducible` is correctly set to `true`.
 
-### Expected behavior
-The Elvish interactive shell would start.
+[1]: https://github.com/elves/elvish/commit/196eea21d4f185d6ac203e7f9a4fa9a9c4d680f4
+[2]: https://github.com/elves/elvish/blob/master/PACKAGING.md
 
-### Notify maintainers
-@vrthra @AndersonTorres
+###### Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-As mentioned above I'm using the master branch of nixpkgs (commit caecbc46babb837d8021bcb5e250c83943720474).
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.2.0, macOS 10.16` (I'm actually using macOS 12.1; not sure why `nix-info` gives the wrong result)
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.1`
- - channels(myusername): `"darwin, home-manager, nixpkgs-22.05pre340506.5c37ad87222"`
- - channels(root): `"darwin, home-manager, nixpkgs-22.05pre340506.5c37ad87222"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/153034
+GitHub: https://github.com/NixOS/nixpkgs/pull/153035
+base-commit: 4bc4c7f1a0c4df808c3e7f0953dd780f6b8a0dd5
