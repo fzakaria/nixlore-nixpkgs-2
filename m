@@ -1,32 +1,32 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] premake: fix meta.homepage
-Date: Sat, 01 Jan 2022 01:41:02 +0000
-Message-ID: <153019.patch.545ec36ed90e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] opengrm-ngram: fix meta.homepage
+Date: Sat, 01 Jan 2022 01:41:03 +0000
+Message-ID: <153019.patch.e3bb5a327d2e@nixpkgs.nixlore.dev>
 In-Reply-To: <153019@nixpkgs.nixlore.dev>
 References: <153019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153019/commits/545ec36ed90e593727e23c2bfa2dc47e4621d406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153019/commits/e3bb5a327d2e67fbfd34bbce142049f5fd216ad2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d96f843157c1b783783f7863ec0e27a85cd60304)
+(cherry picked from commit 1baad9bfb6bb293e6b02c29d4046da726fc26c9b)
 ---
- pkgs/development/tools/misc/premake/default.nix | 2 +-
+ pkgs/development/libraries/opengrm-ngram/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/premake/default.nix b/pkgs/development/tools/misc/premake/default.nix
-index ccd8a4574a1f..192a7746203b 100644
---- a/pkgs/development/tools/misc/premake/default.nix
-+++ b/pkgs/development/tools/misc/premake/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation {
-   setupHook = ./setup-hook.sh;
+diff --git a/pkgs/development/libraries/opengrm-ngram/default.nix b/pkgs/development/libraries/opengrm-ngram/default.nix
+index 3b00ae17e910..06f2e3542bba 100644
+--- a/pkgs/development/libraries/opengrm-ngram/default.nix
++++ b/pkgs/development/libraries/opengrm-ngram/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
--    homepage = "http://industriousone.com/premake";
-+    homepage = "https://premake.github.io/";
-     description = "A simple build configuration and project generation tool using lua";
-     license = lib.licenses.bsd3;
+     description = "Library to make and modify n-gram language models encoded as weighted finite-state transducers";
+-    homepage = "http://www.openfst.org/twiki/bin/view/GRM/NGramLibrary";
++    homepage = "https://www.openfst.org/twiki/bin/view/GRM/NGramLibrary";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ mic92 ];
      platforms = platforms.unix;
