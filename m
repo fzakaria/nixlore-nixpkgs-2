@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gptman: 0.8.0 -> 0.8.2
-Date: Sat, 01 Jan 2022 12:49:31 +0000
-Message-ID: <149200.merged.1641041371@nixpkgs.nixlore.dev>
-In-Reply-To: <149200@nixpkgs.nixlore.dev>
-References: <149200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcad: 3.26.4.10 -> 3.27.0.1
+Date: Sat, 01 Jan 2022 14:39:11 +0000
+Message-ID: <149250.c1003567844@nixpkgs.nixlore.dev>
+In-Reply-To: <149250@nixpkgs.nixlore.dev>
+References: <149250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149200
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149250#issuecomment-1003567844
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a45bf5c25348771144f05d19e48b477cedf8db8f.
+superseded by https://github.com/NixOS/nixpkgs/pull/153074
