@@ -1,15 +1,25 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Sat, 01 Jan 2022 13:51:28 +0000
-Message-ID: <152724.c1003561935@nixpkgs.nixlore.dev>
-In-Reply-To: <152724@nixpkgs.nixlore.dev>
-References: <152724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchurl: also check certificate when using all zero hash
+Date: Sat, 01 Jan 2022 13:52:24 +0000
+Message-ID: <152608.rc777110984@nixpkgs.nixlore.dev>
+In-Reply-To: <152608.patch.bbf17b9fc658@nixpkgs.nixlore.dev>
+References: <152608@nixpkgs.nixlore.dev> <152608.patch.bbf17b9fc658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152724#issuecomment-1003561935
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152608#discussion_r777110984
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a nit but didn't want to bother you with it, hope it's okay that way.
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -139,7 +139,7 @@ stdenvNoCC.mkDerivation {
+>    # New-style output content requirements.
+>    inherit (hash_) outputHashAlgo outputHash;
+>  
+> -  SSL_CERT_FILE = if hash_.outputHash == ""
+> +  SSL_CERT_FILE = if (hash_.outputHash == "" || hash_.outputHash == lib.fakeSha256 || hash_.outputHash == lib.fakeSha512)
+
+```suggestion
+  SSL_CERT_FILE = if (hash_.outputHash == "" || hash_.outputHash == lib.fakeSha256 || hash_.outputHash == lib.fakeSha512 || hash_.outpuHash == lib.fakeHash)
+```
