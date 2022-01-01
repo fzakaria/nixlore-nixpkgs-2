@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraria-server: 1.4.2.3 -> 1.4.3.2
-Date: Sat, 01 Jan 2022 01:34:33 +0000
-Message-ID: <153018.patch.a50a23e119bf@nixpkgs.nixlore.dev>
-In-Reply-To: <153018@nixpkgs.nixlore.dev>
-References: <153018@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] [Backport release-21.11] treewide: fix homepages with permanent redirect to https (2)
+Date: Sat, 01 Jan 2022 01:40:57 +0000
+Message-ID: <153019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153018/commits/a50a23e119bf28826d6bece42273930a221ee346
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153019
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/terraria-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #152984.
 
-diff --git a/pkgs/games/terraria-server/default.nix b/pkgs/games/terraria-server/default.nix
-index e325319e39cb..c4094f2816d2 100644
---- a/pkgs/games/terraria-server/default.nix
-+++ b/pkgs/games/terraria-server/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "terraria-server";
--  version = "1.4.2.3";
-+  version = "1.4.3.2";
-   urlVersion = lib.replaceChars [ "." ] [ "" ] version;
- 
-   src = fetchurl {
-     url = "https://terraria.org/api/download/pc-dedicated-server/terraria-server-${urlVersion}.zip";
--    sha256 = "0qm4pbm1d9gax47fk4zhw9rcxvajxs36w7dghirli89i994r7g8j";
-+    sha256 = "sha256-/OClQTO9iBRQk3iTvYbjG1cCicKIBh+yi2OFpurJx8U=";
-   };
- 
-   buildInputs = [ file ];
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153019
+base-commit: 2ca20fd6530678d9d6e4bd502ffa44d3ab60e3ee
