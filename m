@@ -1,35 +1,63 @@
 From: =?utf-8?q?=E2=99=AA_hiljusti_=F0=9F=8E=AE?= <hiljusti@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add hiljusti
-Date: Sat, 01 Jan 2022 08:52:51 +0000
-Message-ID: <153056.patch.fff02c347c07@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sigi: init at 2.1.1
+Date: Sat, 01 Jan 2022 08:52:52 +0000
+Message-ID: <153056.patch.bea08efd6853@nixpkgs.nixlore.dev>
 In-Reply-To: <153056@nixpkgs.nixlore.dev>
 References: <153056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153056/commits/fff02c347c070f188677b532c774fcec29dbd478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153056/commits/bea08efd6853a54b31152b52cbc84ea824fdf1f0
 X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/misc/sigi/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/misc/sigi/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f82c1ce6c267..70e5b041f167 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4738,6 +4738,12 @@
-     github = "higebu";
-     githubId = 733288;
-   };
-+  hiljusti = {
-+    name = "J.R. Hill";
-+    email = "hiljusti@so.dang.cool";
-+    github = "hiljusti";
-+    githubId = 17605298;
+diff --git a/pkgs/applications/misc/sigi/default.nix b/pkgs/applications/misc/sigi/default.nix
+new file mode 100644
+index 000000000000..2d64883d0083
+--- /dev/null
++++ b/pkgs/applications/misc/sigi/default.nix
+@@ -0,0 +1,24 @@
++{ lib, rustPlatform, fetchFromGitHub, testVersion, sigi }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "sigi";
++  version = "2.1.1";
++
++  src = fetchFromGitHub {
++    owner = "hiljusti";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-y0m1AQE5qoUfPZjJfo7w5h+zZ1pbz8FkLFDM13MTWvQ=";
 +  };
-   hinton = {
-     email = "t@larkery.com";
-     name = "Tom Hinton";
++
++  cargoSha256 = "sha256-NTjL57Y1Uzk5F34BW3lB3xUpD60Opt0fGWuXHQU5L3g=";
++
++  passthru.tests.version = testVersion { package = sigi; };
++
++  meta = with lib; {
++    description = "CLI tool for organization and planning";
++    homepage = "https://github.com/hiljusti/sigi";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ hiljusti ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9e8217db9ab..36b931400b31 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9618,6 +9618,8 @@ with pkgs;
+ 
+   sigal = callPackage ../applications/misc/sigal { };
+ 
++  sigi = callPackage ../applications/misc/sigi { };
++
+   sigil = libsForQt5.callPackage ../applications/editors/sigil { };
+ 
+   signald = callPackage ../applications/networking/instant-messengers/signald { };
