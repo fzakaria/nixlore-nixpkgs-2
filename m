@@ -1,25 +1,15 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.treeo: init at 0.0.9
-Date: Sat, 01 Jan 2022 12:09:06 +0000
-Message-ID: <152975.rc777105136@nixpkgs.nixlore.dev>
-In-Reply-To: <152975.rc777049583@nixpkgs.nixlore.dev>
-References: <152975@nixpkgs.nixlore.dev> <152975.rc777049583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] isabelle: 2021 -> 2021-1
+Date: Sat, 01 Jan 2022 13:00:57 +0000
+Message-ID: <152921.merged.1641042057@nixpkgs.nixlore.dev>
+In-Reply-To: <152921@nixpkgs.nixlore.dev>
+References: <152921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152975#discussion_r777105136
-X-GitHub-Login: ndl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152921
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/treeo/default.nix b/pkgs/development/python-modules/treeo/default.nix
-> @@ -0,0 +1,41 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, buildPythonPackage
-> +, poetry-core
-> +, jax
-> +, jaxlib
-> +}:
-
-Done.
+Merged into master as edac0bea9db0799f6bdf98bec627ff8802dd410c.
