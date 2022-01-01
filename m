@@ -1,15 +1,15 @@
-From: "JackTheEngineer" <JackTheEngineer@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Out of memory when building options-docbook.xml, needed for nixos-help and nixos-manpages
-Date: Sat, 01 Jan 2022 10:03:33 +0000
-Message-ID: <152853.closed.1641031413@nixpkgs.nixlore.dev>
-In-Reply-To: <152853@nixpkgs.nixlore.dev>
-References: <152853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromedriver: add support for aarch64-darwin
+Date: Sat, 01 Jan 2022 10:28:52 +0000
+Message-ID: <152800.c1003538435@nixpkgs.nixlore.dev>
+In-Reply-To: <152800@nixpkgs.nixlore.dev>
+References: <152800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152853
-X-GitHub-Login: JackTheEngineer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152800#issuecomment-1003538435
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@domenkozar where do you see the failure? All GitHub actions passed including aarch64-darwin
