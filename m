@@ -1,35 +1,33 @@
-From: "taikx4" <taikx4@users.noreply.github.com>
+From: "taikx4" <taikx4@taikx4szlaj2rsdupcwabg35inbny4jk322ngeb7qwbbhd5i55nf5yyd.onion>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.gnupg: 1.5.0 -> 1.5.1
-Date: Sat, 01 Jan 2022 13:57:24 +0000
-Message-ID: <153071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.gnupg: 1.5.0 -> 1.5.1
+Date: Sat, 01 Jan 2022 13:57:25 +0000
+Message-ID: <153071.patch.13db81558e98@nixpkgs.nixlore.dev>
+In-Reply-To: <153071@nixpkgs.nixlore.dev>
+References: <153071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153071/commits/13db81558e98491b7fc59b48026e462e7cafc7b3
 X-GitHub-Login: taikx4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153071
-base-commit: 8d93db29fec8ff448aa60e5b592e4f549b3beb97
+ pkgs/development/php-packages/gnupg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/gnupg/default.nix b/pkgs/development/php-packages/gnupg/default.nix
+index d00c9781062a..1d0b65d2c562 100644
+--- a/pkgs/development/php-packages/gnupg/default.nix
++++ b/pkgs/development/php-packages/gnupg/default.nix
+@@ -3,8 +3,8 @@
+ buildPecl {
+   pname = "gnupg";
+ 
+-  version = "1.5.0";
+-  sha256 = "0r0akrjjf9i460z11llybdr6sg2rlcz38nwfy0yqz443ljdggxfl";
++  version = "1.5.1";
++  sha256 = "sha256-qZBvRlqyNDyy8xJ+4gnHJ2Ajh0XDSHjZu8FXZIYhklI=";
+ 
+   buildInputs = [ gpgme ];
+   checkInputs = [ gnupg ];
