@@ -1,17 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tetrd: init at 1.0.4
-Date: Sat, 01 Jan 2022 13:55:15 +0000
-Message-ID: <146795.r842338807@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jan 2022 14:20:17 +0000
+Message-ID: <146795.c1003566171@nixpkgs.nixlore.dev>
 In-Reply-To: <146795@nixpkgs.nixlore.dev>
 References: <146795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146795#pullrequestreview-842338807
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146795#issuecomment-1003566171
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Alrighty!
+Let's get this merged.
