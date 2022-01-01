@@ -1,27 +1,15 @@
-From: "GoogleBot42" <GoogleBot42@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvidia: Fix AMD APU for Prime Sync
-Date: Sat, 01 Jan 2022 18:26:47 +0000
-Message-ID: <153091.rc777128351@nixpkgs.nixlore.dev>
-In-Reply-To: <153091.patch.125a347ae193@nixpkgs.nixlore.dev>
-References: <153091@nixpkgs.nixlore.dev> <153091.patch.125a347ae193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.11] Check link type based on expanded parameters
+Date: Sat, 01 Jan 2022 18:27:20 +0000
+Message-ID: <153090.merged.1641061640@nixpkgs.nixlore.dev>
+In-Reply-To: <153090@nixpkgs.nixlore.dev>
+References: <153090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153091#discussion_r777128351
-X-GitHub-Login: GoogleBot42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153090
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -288,10 +294,8 @@ in
-> [...]
->        "/run/opengl-driver/share/egl/egl_external_platform.d/";
->  
-> -    hardware.opengl.package = mkIf (!offloadCfg.enable) nvidia_x11.out;
-> -    hardware.opengl.package32 = mkIf (!offloadCfg.enable) nvidia_x11.lib32;
-> -    hardware.opengl.extraPackages = optional offloadCfg.enable nvidia_x11.out;
-> -    hardware.opengl.extraPackages32 = optional offloadCfg.enable nvidia_x11.lib32;
-> +    hardware.opengl.extraPackages = [ nvidia_x11.out ];
-> +    hardware.opengl.extraPackages32 = [ nvidia_x11.lib32 ];
-
-opengl.extraPackges should be used instead of overwriting the package because this causes many (if not all) of the mesa drivers to not be installed into `/run/opengl-driver/lib/dri/` this even includes things such as software renders.
+Merged into staging-21.11 as 83f0e7da1e180627360a4700dbb5e52983d9fa16.
