@@ -1,15 +1,30 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: add support for aarch64-darwin
-Date: Sat, 01 Jan 2022 10:28:52 +0000
-Message-ID: <152800.c1003538435@nixpkgs.nixlore.dev>
-In-Reply-To: <152800@nixpkgs.nixlore.dev>
-References: <152800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jmp: init at unstable-2021-10-03
+Date: Sat, 01 Jan 2022 10:58:10 +0000
+Message-ID: <152972.rc777101075@nixpkgs.nixlore.dev>
+In-Reply-To: <152972.patch.1bd5991c2b24@nixpkgs.nixlore.dev>
+References: <152972@nixpkgs.nixlore.dev> <152972.patch.1bd5991c2b24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152800#issuecomment-1003538435
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152972#discussion_r777101075
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar where do you see the failure? All GitHub actions passed including aarch64-darwin
+> diff --git a/pkgs/development/python-modules/jmp/default.nix b/pkgs/development/python-modules/jmp/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  pname = "jmp";
+> +  # As of 2022-01-01, the latest stable version (0.0.2) fails tests with recent JAX versions,
+> +  # IIUC it's fixed in https://github.com/deepmind/jmp/commit/4969392f618d7733b265677143d8c81e44085867
+> +  version = "unstable-2021-10-03";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "deepmind";
+> +    repo = "jmp";
+
+```suggestion
+    repo = pname;
+```
+nit
