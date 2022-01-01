@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/binfmt: Add QEMU wrapper to preserve argv[0]
-Date: Thu, 30 Dec 2021 23:41:18 +0000
-Message-ID: <143060.r842119285@nixpkgs.nixlore.dev>
-In-Reply-To: <143060@nixpkgs.nixlore.dev>
-References: <143060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CHOWTapeModel: unstable-2020-12-12 -> 2.9.0
+Date: Sat, 01 Jan 2022 12:18:25 +0000
+Message-ID: <143258.c1003551361@nixpkgs.nixlore.dev>
+In-Reply-To: <143258@nixpkgs.nixlore.dev>
+References: <143258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143060#pullrequestreview-842119285
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143258#issuecomment-1003551361
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Great work.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Close this due to taking over PR is merged.
