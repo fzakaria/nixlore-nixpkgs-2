@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/{jitsi-meet,prosody}: Support JWT authentication in Jitsi
-Date: Sat, 01 Jan 2022 02:31:39 +0000
-Message-ID: <152890.c1003489016@nixpkgs.nixlore.dev>
-In-Reply-To: <152890@nixpkgs.nixlore.dev>
-References: <152890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vnote: 3.10.1 -> 3.11.0
+Date: Sat, 01 Jan 2022 02:38:07 +0000
+Message-ID: <153005.merged.1641004687@nixpkgs.nixlore.dev>
+In-Reply-To: <153005@nixpkgs.nixlore.dev>
+References: <153005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152890#issuecomment-1003489016
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153005
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems we have jitsi-meet-prosody now, but it's just pulling from a deb. Is this method preferable or can I simplify this PR?
+Merged into master as caecbc46babb837d8021bcb5e250c83943720474.
