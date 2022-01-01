@@ -1,33 +1,38 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] meson: change default to 0.60
-Date: Sat, 01 Jan 2022 16:32:35 +0000
-Message-ID: <153082.patch.e7a4e7dd2a62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] systemd: use old Meson
+Date: Sat, 01 Jan 2022 16:32:36 +0000
+Message-ID: <153082.patch.9f621a1684ac@nixpkgs.nixlore.dev>
 In-Reply-To: <153082@nixpkgs.nixlore.dev>
 References: <153082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153082/commits/e7a4e7dd2a623363657e350f969753fd8922cb24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153082/commits/9f621a1684ac3fb1c9580ada738b65b24dfeea3b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Systemd fails to build with new Meson. According to Ofborg logs at
+
+https://gist.github.com/GrahamcOfBorg/d1304f0fc0ed308713303361273522a7
+
+```
+meson.build:3:0: ERROR: Unknown options: "cryptsetup, kill-path"
+```
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 048e3f95e384..865a807d1ca6 100644
+index 865a807d1ca6..7d3a12742b98 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3406,8 +3406,8 @@ with pkgs;
-   merriweather-sans = callPackage ../data/fonts/merriweather-sans { };
+@@ -22943,6 +22943,8 @@ with pkgs;
+   sysstat = callPackage ../os-specific/linux/sysstat { };
  
-   # TODO: call a sprintable to deprecate Meson 0.57 as soon as possible
--  meson = callPackage ../development/tools/build-managers/meson/0.57 { };
--  meson_0_60 = callPackage ../development/tools/build-managers/meson/0.60 { };
-+  meson_0_57 = callPackage ../development/tools/build-managers/meson/0.57 { };
-+  meson = callPackage ../development/tools/build-managers/meson/0.60 { };
- 
-   meson-tools = callPackage ../misc/meson-tools { };
- 
+   systemd = callPackage ../os-specific/linux/systemd {
++    # TODO: get rid of this old meson
++    meson = meson_0_57;
+     # break some cyclic dependencies
+     util-linux = util-linuxMinimal;
+     # provide a super minimal gnupg used for systemd-machined
