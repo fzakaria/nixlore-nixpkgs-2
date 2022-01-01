@@ -1,13 +1,13 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xdg-portals: add portals to systemPackages
-Date: Sat, 01 Jan 2022 22:17:14 +0000
-Message-ID: <148344.rc777143323@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jan 2022 22:29:55 +0000
+Message-ID: <148344.rc777144047@nixpkgs.nixlore.dev>
 In-Reply-To: <148344.rc769198008@nixpkgs.nixlore.dev>
 References: <148344@nixpkgs.nixlore.dev> <148344.rc769198008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#discussion_r777143323
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#discussion_r777144047
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        systemd.packages = packages;
 > +      environment.systemPackages= packages;
 
-Now that I've looked at it there is also the `xdg-desktop-portal/portals/kde.portal` and the `xdg-desktop-portal-kde/qml/*`. This without talking about the `locale` directory …
+`xdg-desktop-portal/portals/kde.portal` is found in `$XDG_DESKTOP_PORTAL_DIR` so that should be accounted for.
