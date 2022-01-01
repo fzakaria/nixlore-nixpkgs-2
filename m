@@ -1,15 +1,24 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alacritty does not start when using nvidia Wayland
-Date: Sat, 01 Jan 2022 04:49:48 +0000
-Message-ID: <148000.c1003504752@nixpkgs.nixlore.dev>
-In-Reply-To: <148000@nixpkgs.nixlore.dev>
-References: <148000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pymelcloud: init at 2.5.5
+Date: Sat, 01 Jan 2022 15:29:24 +0000
+Message-ID: <147710.c1003574186@nixpkgs.nixlore.dev>
+In-Reply-To: <147710@nixpkgs.nixlore.dev>
+References: <147710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148000#issuecomment-1003504752
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147710#issuecomment-1003574186
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't see anything trying to read a file with that name in strace so it probably isn't that.
+Result of `nixpkgs-review pr 147710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant
+
+  2 packages built:
+
+- python38Packages.pymelcloud
+- python39Packages.pymelcloud
