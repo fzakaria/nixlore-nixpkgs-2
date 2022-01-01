@@ -1,19 +1,29 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pipewire: introduce roc-toolkit support
-Date: Sat, 01 Jan 2022 17:47:53 +0000
-Message-ID: <153087.rc777125888@nixpkgs.nixlore.dev>
-In-Reply-To: <153087.patch.702c31a6ace6@nixpkgs.nixlore.dev>
-References: <153087@nixpkgs.nixlore.dev> <153087.patch.702c31a6ace6@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jan 2022 17:48:04 +0000
+Message-ID: <153087.rc777125892@nixpkgs.nixlore.dev>
+In-Reply-To: <153087.patch.f053652a8a41@nixpkgs.nixlore.dev>
+References: <153087@nixpkgs.nixlore.dev> <153087.patch.f053652a8a41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153087#discussion_r777125888
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153087#discussion_r777125892
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/roc-toolkit/default.nix b/pkgs/development/libraries/audio/roc-toolkit/default.nix
-> @@ -0,0 +1,54 @@
-> +{ stdenv, lib, fetchFromGitHub, sconsPackages, ragel, gengetopt, pkg-config,
+> diff --git a/pkgs/development/libraries/openfec/default.nix b/pkgs/development/libraries/openfec/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    # This is pretty horrible but sadly there is not installation procedure
+> +    # provided.
+> +    mkdir -p $dev/include
+> +    cd ..
+> +    cp -R src/* $dev/include
+> +    find $dev/include -type f -a ! -iname '*.h' -delete
 
-Please write inputs consistently one per line, as is done in the pipewire derivation.
+```suggestion
+    find .. -type f -a ! -iname '*.h' -print0 | xargs -0 install -D --target $dev/include
+```
