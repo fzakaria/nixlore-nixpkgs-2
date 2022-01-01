@@ -1,40 +1,61 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.html5lib: update to latest pytest
-Date: Sat, 01 Jan 2022 21:41:37 +0000
-Message-ID: <153108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.html5lib: update to latest pytest
+Date: Sat, 01 Jan 2022 21:41:38 +0000
+Message-ID: <153108.patch.bd3974012c38@nixpkgs.nixlore.dev>
+In-Reply-To: <153108@nixpkgs.nixlore.dev>
+References: <153108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153108/commits/bd3974012c38818540dafbe3e26a9100f1c4f00e
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This package was previously depending on pytest5, which doesn't support the next version of python (python3.10).
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153108
-base-commit: 25662d01aee408f6d0f01c9ba5508eb0e70f6652
+ .../python-modules/html5lib/default.nix            | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/html5lib/default.nix b/pkgs/development/python-modules/html5lib/default.nix
+index 1172b0195132..b580070f90bd 100644
+--- a/pkgs/development/python-modules/html5lib/default.nix
++++ b/pkgs/development/python-modules/html5lib/default.nix
+@@ -1,11 +1,12 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , six
+ , webencodings
+ , mock
+ , pytest-expect
+-, pytestCheckHook_5
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,6 +18,15 @@ buildPythonPackage rec {
+     sha256 = "b2e5b40261e20f354d198eae92afc10d750afb487ed5e50f9c4eaf07c184146f";
+   };
+ 
++  patches = [
++    # Fix compatibility with pytest 6.
++    # Will be included in the next release after 1.1.
++    (fetchpatch {
++      url = "https://github.com/html5lib/html5lib-python/commit/2c19b9899ab3a3e8bd0ca35e5d78544334204169.patch";
++      sha256 = "sha256-VGCeB6o2QO/skeCZs8XLPfgEYVOSRL8cCpG7ajbZWEs=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     six
+     webencodings
+@@ -25,7 +35,7 @@ buildPythonPackage rec {
+   checkInputs = [
+     mock
+     pytest-expect
+-    pytestCheckHook_5
++    pytestCheckHook
+   ];
+ 
+   meta = {
