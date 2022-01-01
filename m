@@ -1,79 +1,102 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] openfec: init at 1.4.2
-Date: Sat, 01 Jan 2022 17:13:08 +0000
-Message-ID: <153087.patch.f053652a8a41@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] roc-toolkit: init at 0.1.5
+Date: Sat, 01 Jan 2022 17:13:09 +0000
+Message-ID: <153087.patch.702c31a6ace6@nixpkgs.nixlore.dev>
 In-Reply-To: <153087@nixpkgs.nixlore.dev>
 References: <153087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153087/commits/f053652a8a4134762acc8eed1114f24819772a06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153087/commits/702c31a6ace647bc0e56366cee15de2c0655d42f
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/openfec/default.nix | 40 +++++++++++++++++++
+ .../libraries/audio/roc-toolkit/default.nix   | 63 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/libraries/openfec/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/libraries/audio/roc-toolkit/default.nix
 
-diff --git a/pkgs/development/libraries/openfec/default.nix b/pkgs/development/libraries/openfec/default.nix
+diff --git a/pkgs/development/libraries/audio/roc-toolkit/default.nix b/pkgs/development/libraries/audio/roc-toolkit/default.nix
 new file mode 100644
-index 000000000000..2a0588a71ebd
+index 000000000000..b8790298e71e
 --- /dev/null
-+++ b/pkgs/development/libraries/openfec/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, lib, fetchzip, cmake }:
++++ b/pkgs/development/libraries/audio/roc-toolkit/default.nix
+@@ -0,0 +1,63 @@
++{ stdenv,
++  lib,
++  fetchFromGitHub,
++  sconsPackages,
++  ragel,
++  gengetopt,
++  pkg-config,
++  libuv,
++  openfecSupport ? true,
++  openfec,
++  libunwindSupport ? true,
++  libunwind,
++  pulseaudioSupport ? true,
++  libpulseaudio
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "openfec";
-+  version = "1.4.2";
++  pname = "roc-toolkit";
++  version = "0.1.5";
 +
-+  src = fetchzip {
-+    url = "http://openfec.org/files/openfec_v1_4_2.tgz";
-+    sha256 = "sha256:0c2lg8afr7lqpzrsi0g44a6h6s7nq4vz7yc9vm2k57ph2y6r86la";
++  src = fetchFromGitHub {
++    owner = "roc-streaming";
++    repo = "roc-toolkit";
++    rev = "v${version}";
++    sha256 = "sha256:1pld340zfch4p3qaf5anrspq7vmxrgf9ddsdsq92pk49axaaz19w";
 +  };
 +
-+  outputs = [ "out" "dev" ];
-+
 +  nativeBuildInputs = [
-+    cmake
++    sconsPackages.scons_3_0_1
++    ragel
++    gengetopt
++    pkg-config
 +  ];
 +
-+  cmakeFlags = [ "-DDEBUG:STRING=OFF" ];
++  buildInputs = [
++    libuv
++    libunwind
++    openfec
++    libpulseaudio
++  ];
 +
-+  installPhase =
-+    let so = stdenv.hostPlatform.extensions.sharedLibrary;
-+    in ''
-+      # This is pretty horrible but sadly there is not installation procedure
-+      # provided.
-+      mkdir -p $dev/include
-+      cp -R ../src/* $dev/include
-+      find $dev/include -type f -a ! -iname '*.h' -delete
++  sconsFlags =
++    [ "--disable-sox"
++      "--disable-tests" ] ++
++    lib.optional (!libunwindSupport) "--disable-libunwind" ++
++    lib.optional (!pulseaudioSupport) "--disable-pulseaudio" ++
++    (if (!openfecSupport)
++       then ["--disable-openfec"]
++       else [ "--with-libraries=${openfec}/lib"
++              "--with-openfec-includes=${openfec.dev}/include" ]);
 +
-+      install -D -m755 -t $out/lib ../bin/Release/libopenfec${so}
-+      ln -s libopenfec${so} $out/lib/libopenfec${so}.1
-+    '';
++  preConfigure = ''
++    sconsFlags+=" --prefix=$out"
++  '';
 +
 +  meta = with lib; {
-+    description = "Application-level Forward Erasure Correction codes";
-+    homepage = "https://github.com/roc-streaming/openfec";
-+    license = licenses.cecill-c;
++    description = "Roc is a toolkit for real-time audio streaming over the network";
++    homepage = "https://github.com/roc-streaming/roc-toolkit";
++    license = licenses.mpl20;
 +    maintainers = with maintainers; [ bgamari ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 482f17ce47ec..ed07c0fb9290 100644
+index ed07c0fb9290..ab23659e1130 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8366,6 +8366,8 @@ with pkgs;
-     opendylan-bootstrap = opendylan_bin;
-   };
+@@ -9313,6 +9313,8 @@ with pkgs;
  
-+  openfec = callPackage ../development/libraries/openfec { };
+   rmtrash = callPackage ../tools/misc/rmtrash { };
+ 
++  roc-toolkit = callPackage ../development/libraries/audio/roc-toolkit { };
 +
-   ophis = python3Packages.callPackage ../development/compilers/ophis { };
+   rockbox_utility = libsForQt5.callPackage ../tools/misc/rockbox-utility { };
  
-   opendylan_bin = callPackage ../development/compilers/opendylan/bin.nix { };
+   rosegarden = libsForQt514.callPackage ../applications/audio/rosegarden { };
