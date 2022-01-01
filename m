@@ -1,73 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.duckdb: fix build
-Date: Sat, 01 Jan 2022 17:43:50 +0000
-Message-ID: <153088.patch.f9b559477644@nixpkgs.nixlore.dev>
-In-Reply-To: <153088@nixpkgs.nixlore.dev>
-References: <153088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pipewire: introduce roc-toolkit support
+Date: Sat, 01 Jan 2022 17:47:32 +0000
+Message-ID: <153087.rc777125882@nixpkgs.nixlore.dev>
+In-Reply-To: <153087.patch.702c31a6ace6@nixpkgs.nixlore.dev>
+References: <153087@nixpkgs.nixlore.dev> <153087.patch.702c31a6ace6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153088/commits/f9b559477644ba2471b4a7a5da9777c261080a64
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153087#discussion_r777125882
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/duckdb/default.nix         | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/development/libraries/audio/roc-toolkit/default.nix b/pkgs/development/libraries/audio/roc-toolkit/default.nix
+> @@ -0,0 +1,54 @@
+> +{ stdenv, lib, fetchFromGitHub, sconsPackages, ragel, gengetopt, pkg-config,
+> +  libuv,
+> +  openfec ? null,
+> +  libunwind ? null,
+> +  libpulseaudio ? null
 
-diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
-index fd360bfbd120..6e47e4eb389a 100644
---- a/pkgs/development/python-modules/duckdb/default.nix
-+++ b/pkgs/development/python-modules/duckdb/default.nix
-@@ -4,31 +4,23 @@
- , numpy
- , pandas
- , pybind11
-+, mypy
- , setuptools-scm
--, pytest-runner
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "duckdb";
-   inherit (duckdb) version src;
-+  format = "setuptools";
- 
--  # build attempts to use git to figure out its own version. don't want to add
--  # the dependency for something pointless.
--  postPatch = ''
--    substituteInPlace scripts/package_build.py --replace \
--      "'git'" "'false'"
--  '';
-+  sourceRoot = "source/tools/pythonpkg";
- 
--  postConfigure = ''
--    cd tools/pythonpkg
--    export SETUPTOOLS_SCM_PRETEND_VERSION=${version}
--  '';
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   nativeBuildInputs = [
-     pybind11
-     setuptools-scm
--    pytest-runner
-   ];
- 
-   propagatedBuildInputs = [
-@@ -37,10 +29,13 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
-+    mypy
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "duckdb" ];
-+  pythonImportsCheck = [
-+    "duckdb"
-+  ];
- 
-   meta = with lib; {
-     description = "Python binding for DuckDB";
+Don't add null fallbacks for dependencies. That way we can detect at eval time if some dependency is missing from nixpkgs entirely. Dependencies are evaluated lazily (beyond checking that they exist) so nothing is done to them until they actually get used.
