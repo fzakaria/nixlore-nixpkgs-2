@@ -1,19 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: init at 1.6.1
-Date: Mon, 27 Dec 2021 13:03:37 +0000
-Message-ID: <136033.r840361591@nixpkgs.nixlore.dev>
-In-Reply-To: <136033@nixpkgs.nixlore.dev>
-References: <136033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: requires openexr_3
+Date: Sat, 01 Jan 2022 22:46:52 +0000
+Message-ID: <135627.closed.1641077212@nixpkgs.nixlore.dev>
+In-Reply-To: <135627@nixpkgs.nixlore.dev>
+References: <135627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136033#pullrequestreview-840361591
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135627
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Could chat with my other account by building it and then `python3 -m http.server` serving it with a simple http server
-
-Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
+Closed without merging.
