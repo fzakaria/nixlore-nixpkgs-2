@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xarray: 0.20.1 -> 0.20.2
-Date: Sat, 01 Jan 2022 23:37:30 +0000
-Message-ID: <152606.rc777148210@nixpkgs.nixlore.dev>
-In-Reply-To: <152606.rc776604640@nixpkgs.nixlore.dev>
-References: <152606@nixpkgs.nixlore.dev> <152606.rc776604640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pango,gtk3,gtk4,libadwaita: update
+Date: Sat, 01 Jan 2022 23:41:27 +0000
+Message-ID: <152948.c1003636770@nixpkgs.nixlore.dev>
+In-Reply-To: <152948@nixpkgs.nixlore.dev>
+References: <152948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152606#discussion_r777148210
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152948#issuecomment-1003636770
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
-> @@ -1,34 +1,48 @@
-> [...]
->  }:
->  
->  buildPythonPackage rec {
->    pname = "xarray";
-> -  version = "0.20.1";
-> -  disabled = !isPy3k;
-> +  version = "0.20.2";
-> +  format = "setuptools";
-
-Thanks, updated.
+Checked all libadwaita apps and updated them or marked them as broken when no update (not even in git) is available. notejot is done separately in #153022
