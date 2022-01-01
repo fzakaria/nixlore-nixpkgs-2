@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mapnik: 3.1.0 -> unstable-2022-04-14
-Date: Sat, 01 Jan 2022 13:18:38 +0000
-Message-ID: <146039.rc777109029@nixpkgs.nixlore.dev>
-In-Reply-To: <146039.patch.dbae7dcd06fd@nixpkgs.nixlore.dev>
-References: <146039@nixpkgs.nixlore.dev> <146039.patch.dbae7dcd06fd@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jan 2022 14:08:21 +0000
+Message-ID: <146039.rc777111885@nixpkgs.nixlore.dev>
+In-Reply-To: <146039.rc777109029@nixpkgs.nixlore.dev>
+References: <146039@nixpkgs.nixlore.dev> <146039.rc777109029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146039#discussion_r777109029
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146039#discussion_r777111885
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-GwDdrutJOHtW7pIWiUAiu1xucmRvp7YFYB3YSCrDsrY=";
 > +    fetchSubmodules = true;
 
-Maybe add a comment that this is only used for the test data.
+Done :+1:
