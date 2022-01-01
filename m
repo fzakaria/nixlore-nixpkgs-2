@@ -1,22 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildGoModule: add proxyVendor
-Date: Fri, 31 Dec 2021 13:24:50 +0000
-Message-ID: <131452.rc777004582@nixpkgs.nixlore.dev>
-In-Reply-To: <131452.rc676192521@nixpkgs.nixlore.dev>
-References: <131452@nixpkgs.nixlore.dev> <131452.rc676192521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gruut-ipa: 0.9.3 -> 0.10.0; gruut: 1.2.3 -> 1.3.0
+Date: Sat, 01 Jan 2022 00:19:05 +0000
+Message-ID: <131148.c1003472846@nixpkgs.nixlore.dev>
+In-Reply-To: <131148@nixpkgs.nixlore.dev>
+References: <131148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131452#discussion_r777004582
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131148#issuecomment-1003472846
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-> @@ -13,6 +13,7 @@ In the following is an example expression using `buildGoModule`, the following a
->  
->  - `vendorSha256`: is the hash of the output of the intermediate fetcher derivation. `vendorSha256` can also take `null` as an input. When `null` is used as a value, rather than fetching the dependencies and vendoring them, we use the vendoring included within the source repo. If you'd like to not have to update this field on dependency changes, run `go mod vendor` in your source repo and set `vendorSha256 = null;`
->  - `runVend`: runs the vend command to generate the vendor directory. This is useful if your code depends on c code and go mod tidy does not include the needed sources to build.
-> +- `proxyVendor`: Fetches (go mod download) and proxies the vendor directory. This is useful if any dependency has case-insensitive conflicts.
-
-Follow up PR: https://github.com/NixOS/nixpkgs/pull/152935
+tts works now for me with this. Applied in https://github.com/NixOS/nixpkgs/pull/152929
