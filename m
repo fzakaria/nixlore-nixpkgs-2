@@ -1,39 +1,64 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tables: 3.6.1 -> 3.7.0
-Date: Sat, 01 Jan 2022 22:39:22 +0000
-Message-ID: <153116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tables: 3.6.1 -> 3.7.0
+Date: Sat, 01 Jan 2022 22:39:23 +0000
+Message-ID: <153116.patch.5f1c91abf957@nixpkgs.nixlore.dev>
+In-Reply-To: <153116@nixpkgs.nixlore.dev>
+References: <153116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153116/commits/5f1c91abf9573e41e91c4a7e6c0950c8ac5d6df0
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153116
-base-commit: 3304e7fe50a75ad178c8f91ba648219d1e25454f
+ .../python-modules/tables/default.nix            | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
+index 245e619e89e0..fbe99c6fa931 100644
+--- a/pkgs/development/python-modules/tables/default.nix
++++ b/pkgs/development/python-modules/tables/default.nix
+@@ -10,19 +10,19 @@
+ , lzo
+ , numpy
+ , numexpr
+-, setuptools
++, packaging
+   # Test inputs
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tables";
+-  version = "3.6.1";
++  version = "3.7.0";
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0j8vnxh2m5n0cyk9z3ndcj5n1zj5rdxgc1gb78bqlyn2lyw75aa9";
++    sha256 = "sha256-6SqIetbyqYPlZKaZAt5KdkXDAGn8AavTU+xdolXF4f4=";
+   };
+ 
+   nativeBuildInputs = [ cython ];
+@@ -36,17 +36,9 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     numpy
+     numexpr
+-    setuptools  # uses pkg_resources at runtime
++    packaging  # uses packaging.version at runtime
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      # Needed for numpy >= 1.20.0
+-      name = "tables-pr-862-use-lowercase-numpy-dtypes.patch";
+-      url = "https://github.com/PyTables/PyTables/commit/93a3272b8fe754095637628b4d312400e24ae654.patch";
+-      sha256 = "00czgxnm1dxp9763va9xw1nc7dd7kxh9hjcg9klim52519hkbhi4";
+-    })
+-  ];
+   # When doing `make distclean`, ignore docs
+   postPatch = ''
+     substituteInPlace Makefile --replace "src doc" "src"
