@@ -1,27 +1,17 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libepoxy: disable glx on darwin by default
-Date: Sat, 01 Jan 2022 22:32:04 +0000
-Message-ID: <152995.rc777144211@nixpkgs.nixlore.dev>
-In-Reply-To: <152995.rc777111748@nixpkgs.nixlore.dev>
-References: <152995@nixpkgs.nixlore.dev> <152995.rc777111748@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jan 2022 22:36:19 +0000
+Message-ID: <152995.c1003629607@nixpkgs.nixlore.dev>
+In-Reply-To: <152995@nixpkgs.nixlore.dev>
+References: <152995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152995#discussion_r777144211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152995#issuecomment-1003629607
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libepoxy/default.nix b/pkgs/development/libraries/libepoxy/default.nix
-> @@ -40,18 +40,18 @@ stdenv.mkDerivation (rec {
-> [...]
->      OpenGL
->    ];
->  
->    mesonFlags = [
->      "-Dtests=${if doCheck then "true" else "false"}"
-> -  ]
-> -  ++ optional stdenv.isDarwin "-Dglx=yes";
-> +    "-Dglx=${if stdenv.isDarwin then "no" else "yes"}"
+> If we're possibly going to want to enable this on a case-by-case basis why not make it a boolean package argument?
 
-We are passing the `libGL`, so it would make sense to expect GLX extensions to be available.
+Initially I could not see any package that would use `libepoxy` directly and that also works on darwin. However, I now realized that `gtk3-x11`, `gtk4-x11` would need such a parameter. Perhaps we could add a `libepoxy-x11` attribute for that.
