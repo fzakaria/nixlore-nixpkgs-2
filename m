@@ -1,40 +1,59 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pipewire: introduce roc-toolkit support
-Date: Sat, 01 Jan 2022 17:13:06 +0000
-Message-ID: <153087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pipewire: 0.3.40 -> 0.3.42
+Date: Sat, 01 Jan 2022 17:13:07 +0000
+Message-ID: <153087.patch.247beb648263@nixpkgs.nixlore.dev>
+In-Reply-To: <153087@nixpkgs.nixlore.dev>
+References: <153087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153087/commits/247beb6482635729a57a442b1b88a8d17387d409
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`roc-streaming` is a library for robust streaming of audio data over (unreliable) networks. `pipewire` has support for it via the `libpipewire-module-roc-{sink,source}` modules. Here I add derivations for the `openfec` and `roc-toolkit` libraries, as well as introduce support for the latter in the `pipewire` derivation.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153087
-base-commit: e4992cdd655925cfd1d554c73d76567f79edbff7
+ pkgs/development/libraries/pipewire/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 03125f225b85..af5f238c9df7 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -25,6 +25,8 @@
+ , webrtc-audio-processing
+ , ncurses
+ , readline81 # meson can't find <7 as those versions don't have a .pc file
++, lilv
++, openssl
+ , makeFontsConf
+ , callPackage
+ , nixosTests
+@@ -64,7 +66,7 @@ let
+ 
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.40";
++    version = "0.3.42";
+ 
+     outputs = [
+       "out"
+@@ -82,7 +84,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-eY6uQa4+sC6yUWhF4IpAgRoppwhHO4s5fIMXOkS0z7A=";
++      sha256 = "sha256-Iyd5snOt+iCT7W0+FlfvhMUZo/gF+zr9JX4HIGVdHto=";
+     };
+ 
+     patches = [
+@@ -117,7 +119,9 @@ let
+       libjack2
+       libusb1
+       libsndfile
++      lilv
+       ncurses
++      openssl
+       readline81
+       udev
+       vulkan-headers
