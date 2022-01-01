@@ -1,18 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] buildGoModule: use proxyVendor instead of runVend
-Date: Sat, 01 Jan 2022 03:45:34 +0000
-Message-ID: <152935.c1003497216@nixpkgs.nixlore.dev>
-In-Reply-To: <152935@nixpkgs.nixlore.dev>
-References: <152935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-geoip: 202112160030 -> 202112300030
+Date: Sat, 01 Jan 2022 03:49:44 +0000
+Message-ID: <152991.merged.1641008984@nixpkgs.nixlore.dev>
+In-Reply-To: <152991@nixpkgs.nixlore.dev>
+References: <152991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152935#issuecomment-1003497216
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152991
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of these didn't even need `runVend`... I'll fix them on master so they can be dropped from this PR.
-
-https://github.com/NixOS/nixpkgs/pull/153031
-https://github.com/NixOS/nixpkgs/pull/153032
+Merged into master as 50490815dc7c68d1e2049768549991791d66e921.
