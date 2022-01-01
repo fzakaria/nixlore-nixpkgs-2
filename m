@@ -1,43 +1,41 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recomplauncher-unwrapped: 0.95.0-beta.1 -> 0.95.0-beta.2
-Date: Sun, 13 Dec 2026 15:52:54 +0000
-Message-ID: <601877.c7675395691@nixpkgs.nixlore.dev>
-In-Reply-To: <601877@nixpkgs.nixlore.dev>
-References: <601877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] klee: init at 2.2
+Date: Sat, 01 Jan 2022 00:13:27 +0000
+Message-ID: <153014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601877#issuecomment-7675395691
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153014
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+###### Motivation for this change
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Adding Klee, another fairly popular SMT solver that can symbolically execute LLVM bytecode.
 
-Command: `nixpkgs-review pr 601877`
-Commit: [`360c2cb3eeb13bdb5638d9acae7659247e029443`](https://github.com/NixOS/nixpkgs/commit/360c2cb3eeb13bdb5638d9acae7659247e029443) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/360c2cb3eeb13bdb5638d9acae7659247e029443..pull/601877/head))
-Merge: [`8db742d168e0ee3b33fbe22949eaa88907110972`](https://github.com/NixOS/nixpkgs/commit/8db742d168e0ee3b33fbe22949eaa88907110972)
+###### Things done
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/49126414587/attempts/1
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- recomplauncher-unwrapped
-- recomplauncher
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- recomplauncher-unwrapped
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- recomplauncher-unwrapped
+GitHub: https://github.com/NixOS/nixpkgs/pull/153014
+base-commit: 5f406972a5400acf57a67180003c950f04551ffd
