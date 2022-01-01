@@ -1,98 +1,22 @@
-From: "Alexander Tsvyashchenko" <ndl@endl.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dm-haiku: init at 0.0.5
-Date: Sat, 01 Jan 2022 23:28:58 +0000
-Message-ID: <153122.patch.73a86b19a815@nixpkgs.nixlore.dev>
-In-Reply-To: <153122@nixpkgs.nixlore.dev>
-References: <153122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.meshtastic: 1.2.48 -> 1.2.50
+Date: Sat, 01 Jan 2022 23:29:40 +0000
+Message-ID: <153120.c1003635877@nixpkgs.nixlore.dev>
+In-Reply-To: <153120@nixpkgs.nixlore.dev>
+References: <153120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153122/commits/73a86b19a815f903f390b6d035d98867d0ea2109
-X-GitHub-Login: ndl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153120#issuecomment-1003635877
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dm-haiku/default.nix       | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/dm-haiku/default.nix
+Result of `nixpkgs-review pr 153120` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/dm-haiku/default.nix b/pkgs/development/python-modules/dm-haiku/default.nix
-new file mode 100644
-index 000000000000..5468776c72d1
---- /dev/null
-+++ b/pkgs/development/python-modules/dm-haiku/default.nix
-@@ -0,0 +1,59 @@
-+{ buildPythonPackage
-+, chex
-+, cloudpickle
-+, dill
-+, dm-tree
-+, fetchFromGitHub
-+, jmp
-+, lib
-+, pytestCheckHook
-+, tabulate
-+, tensorflow
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dm-haiku";
-+  version = "0.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "deepmind";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1mdqjcka0m1div63ngba8w8z94id4c1h8xqmnq1xpmgkc79224wa";
-+  };
-+
-+  propagatedBuildInputs = [
-+    jmp
-+    tabulate
-+  ];
-+
-+  checkInputs = [
-+    chex
-+    cloudpickle
-+    dm-tree
-+    pytestCheckHook
-+    tensorflow
-+  ];
-+
-+  pythonImportsCheck = [
-+    "haiku"
-+  ];
-+
-+  disabledTestPaths = [
-+    # These tests require `bsuite` which isn't packaged in `nixpkgs`.
-+    "examples/impala_lite_test.py"
-+    "examples/impala/actor_test.py"
-+    "examples/impala/learner_test.py"
-+    # This test breaks on multiple cases with TF-related errors,
-+    # likely that's the reason the upstream uses TF-nightly for tests?
-+    # `nixpkgs` doesn't have the corresponding TF version packaged.
-+    "haiku/_src/integration/jax2tf_test.py"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Haiku is a simple neural network library for JAX developed by some of the authors of Sonnet.";
-+    homepage = "https://github.com/deepmind/dm-haiku";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ndl ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fafac2e8f246..78b5ee110f69 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2325,6 +2325,8 @@ in {
- 
-   dmenu-python = callPackage ../development/python-modules/dmenu { };
- 
-+  dm-haiku = callPackage ../development/python-modules/dm-haiku { };
-+
-   dm-sonnet = callPackage ../development/python-modules/dm-sonnet { };
- 
-   dm-tree = callPackage ../development/python-modules/dm-tree { };
+  4 packages built:
+
+- python38Packages.meshtastic
+- python38Packages.pytap2
+- python39Packages.meshtastic
+- python39Packages.pytap2
