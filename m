@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Napari
-Date: Sat, 01 Jan 2022 14:55:02 +0000
-Message-ID: <151265.c1003569355@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jan 2022 17:05:18 +0000
+Message-ID: <151265.merged.1641056718@nixpkgs.nixlore.dev>
 In-Reply-To: <151265@nixpkgs.nixlore.dev>
 References: <151265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151265#issuecomment-1003569355
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151265
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge I quickly looked over your changes and I think automated updates from r-ryantm/nixpkgs-update should work with them.
+Merged into master as 4838bb1fdb5e3190470efa0ac31353f53e052ff6.
