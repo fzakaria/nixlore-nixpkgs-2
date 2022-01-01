@@ -1,19 +1,17 @@
-From: "fehnomenal" <fehnomenal@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elvish: fix building unusable executable
-Date: Sat, 01 Jan 2022 21:59:54 +0000
-Message-ID: <153110.c1003624395@nixpkgs.nixlore.dev>
-In-Reply-To: <153110@nixpkgs.nixlore.dev>
-References: <153110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] re2: 2021-09-01 -> 2021-11-01
+Date: Sat, 01 Jan 2022 22:13:24 +0000
+Message-ID: <153111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153110#issuecomment-1003624395
-X-GitHub-Login: fehnomenal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153111
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+While at it added trivial updater plumbing.
 
-  1 package built:
-
-- elvish
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153111
+base-commit: dcab2ec6a5a44cf58bc96ac9104bf840f8fa514b
