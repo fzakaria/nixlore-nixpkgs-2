@@ -1,15 +1,15 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xtreme download manager (xdm)
-Date: Tue, 28 Dec 2021 11:46:09 +0000
-Message-ID: <96557.closed.1640691969@nixpkgs.nixlore.dev>
-In-Reply-To: <96557@nixpkgs.nixlore.dev>
-References: <96557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [Reverted] Module-builtin assertions, disabling assertions and submodule assertions
+Date: Sat, 01 Jan 2022 14:15:32 +0000
+Message-ID: <97023.c1003565682@nixpkgs.nixlore.dev>
+In-Reply-To: <97023@nixpkgs.nixlore.dev>
+References: <97023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96557
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97023#issuecomment-1003565682
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Supermodules (#152785) are another use case for an out-of-band (non-`config`) module return value.
