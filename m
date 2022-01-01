@@ -1,20 +1,69 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] meshlab: 2020.12 -> 2021.10
-Date: Sat, 01 Jan 2022 12:00:36 +0000
-Message-ID: <153064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meshlab: 2020.12 -> 2021.10
+Date: Sat, 01 Jan 2022 12:00:37 +0000
+Message-ID: <153064.patch.1e16d4b65d27@nixpkgs.nixlore.dev>
+In-Reply-To: <153064@nixpkgs.nixlore.dev>
+References: <153064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153064/commits/1e16d4b65d2751dd4ff57c37cc549cff5037d95d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #148857.
+* De-vendors boost and xercesc
+* Enables CGAL
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 7c0942ba57f5dc855ce062af7cac07428f9bf94c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153064
-base-commit: 9e27e2e6bbc1e72f73fff75f669b7be53d0bba62
+ pkgs/applications/graphics/meshlab/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/meshlab/default.nix b/pkgs/applications/graphics/meshlab/default.nix
+index 8633494a4ca4..dcdfd364b5a8 100644
+--- a/pkgs/applications/graphics/meshlab/default.nix
++++ b/pkgs/applications/graphics/meshlab/default.nix
+@@ -14,17 +14,21 @@
+ , levmar
+ , qhull
+ , cmake
++, cgal_5
++, boost17x
++, mpfr
++, xercesc
+ }:
+ 
+ mkDerivation rec {
+   pname = "meshlab";
+-  version = "2020.12";
++  version = "2021.10";
+ 
+   src = fetchFromGitHub {
+     owner = "cnr-isti-vclab";
+     repo = "meshlab";
+     rev = "Meshlab-${version}";
+-    sha256 = "QrnqXEVqI1ADUYWalZ0h/0+xS+gDZTinm0weT39onw0=";
++    sha256 = "14rrd8qrf91k89y6w2mn1r9zcfnwd0mir6g4dlgvr04i77hj4lk4";
+     fetchSubmodules = true; # for vcglib
+   };
+ 
+@@ -41,6 +45,10 @@ mkDerivation rec {
+     gmp
+     levmar
+     qhull
++    cgal_5
++    boost17x
++    mpfr
++    xercesc
+   ];
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -61,6 +69,7 @@ mkDerivation rec {
+     # disable when available in nixpkgs
+     "-DALLOW_BUNDLED_OPENCTM=ON"
+     "-DALLOW_BUNDLED_SSYNTH=ON"
++    "-DALLOW_BUNDLED_BOOST=OFF"
+     # some plugins are disabled unless these are on
+     "-DALLOW_BUNDLED_NEWUOA=ON"
+     "-DALLOW_BUNDLED_LEVMAR=ON"
