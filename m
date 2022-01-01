@@ -1,15 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tealdeer:_1.4.1_=E2=86=92_1.5.0?=
-Date: Sat, 01 Jan 2022 01:57:08 +0000
-Message-ID: <153017.merged.1641002228@nixpkgs.nixlore.dev>
-In-Reply-To: <153017@nixpkgs.nixlore.dev>
-References: <153017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klee: init at 2.2
+Date: Sat, 01 Jan 2022 02:08:23 +0000
+Message-ID: <153014.rc777073542@nixpkgs.nixlore.dev>
+In-Reply-To: <153014.patch.5f8f72c10c43@nixpkgs.nixlore.dev>
+References: <153014@nixpkgs.nixlore.dev> <153014.patch.5f8f72c10c43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153017
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153014#discussion_r777073542
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f6e6d3301026aaf8dbc8bf292a3dd7c9d8e69a3.
+> diff --git a/pkgs/applications/science/logic/klee/default.nix b/pkgs/applications/science/logic/klee/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  ];
+> +  cmakeFlags = [
+> +    "-DCMAKE_BUILD_TYPE=${if debug then "Debug" else "Release"}"
+> +    "-DKLEE_RUNTIME_BUILD_TYPE=${if debug then "Debug" else "Release"}"
+> +
+> +    # FIXME: Appears to be broken, similar to this issue. Unclear how to fix it.
+> +    # https://github.com/google/googletest/issues/2157
+> +    "-DENABLE_UNIT_TESTS=OFF"
+
+Put a message out to their mailing list about this issue. The system tests work, that's what matters
