@@ -1,58 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sqlite: 3.37.0 -> 3.37.2
-Date: Sat, 01 Jan 2022 03:37:30 +0000
-Message-ID: <153026.patch.786dc9763965@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sqlite: add `nixpkgs-update: no auto update` for the update bot
+Date: Sat, 01 Jan 2022 03:37:31 +0000
+Message-ID: <153026.patch.4b350b29a592@nixpkgs.nixlore.dev>
 In-Reply-To: <153026@nixpkgs.nixlore.dev>
 References: <153026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153026/commits/786dc9763965caaf38224105b51af842d3c7ab50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153026/commits/4b350b29a5920ebfe6cf9d5255dfef8aaf0af416
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+the version assert for sqlite and sqldiff/sqlite-analyzer means that the PRs the bot submits are broken
 ---
- pkgs/development/libraries/sqlite/default.nix | 6 +++---
- pkgs/development/libraries/sqlite/tools.nix   | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/sqlite/default.nix | 1 +
+ pkgs/development/libraries/sqlite/tools.nix   | 1 +
+ 2 files changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index de433ba5008d..4dc5b8c760aa 100644
+index 4dc5b8c760aa..6704d894f5a2 100644
 --- a/pkgs/development/libraries/sqlite/default.nix
 +++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -11,12 +11,12 @@ in
- 
- stdenv.mkDerivation rec {
+@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
    pname = "sqlite";
--  version = "3.37.0";
-+  version = "3.37.2";
+   version = "3.37.2";
  
++  # nixpkgs-update: no auto update
    # NB! Make sure to update ./tools.nix src (in the same directory).
    src = fetchurl {
--    url = "https://sqlite.org/2021/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "sha256-cxpGUdTUs2/H0h21hrLeTdAK8x/VT7WppLf0kgV0efc=";
-+    url = "https://sqlite.org/2022/sqlite-autoconf-${archiveVersion version}.tar.gz";
-+    sha256 = "sha256-QImo2bRnU3s/JG8he4TNduALHRqXH+WsoeMOIw5Gstg=";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
+     url = "https://sqlite.org/2022/sqlite-autoconf-${archiveVersion version}.tar.gz";
 diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index 7309e1de0b68..529b1f1e0e75 100644
+index 529b1f1e0e75..d8d3735fe3d8 100644
 --- a/pkgs/development/libraries/sqlite/tools.nix
 +++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -4,11 +4,11 @@ let
-   archiveVersion = import ./archive-version.nix lib;
-   mkTool = { pname, makeTarget, description, homepage }: stdenv.mkDerivation rec {
+@@ -6,6 +6,7 @@ let
      inherit pname;
--    version = "3.37.0";
-+    version = "3.37.2";
+     version = "3.37.2";
  
++    # nixpkgs-update: no auto update
      src = assert version == sqlite.version; fetchurl {
--      url = "https://sqlite.org/2021/sqlite-src-${archiveVersion version}.zip";
--      sha256 = "sha256-cJd/s5Qhh9RidBOv3pqUkvoCuVSFCBK1OXS2ox7Oj68=";
-+      url = "https://sqlite.org/2022/sqlite-src-${archiveVersion version}.zip";
-+      sha256 = "sha256-SGdwtNX4i1uw26VA3W7hdjBn11Od/uGKfGb+m7A9Ftk=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+       url = "https://sqlite.org/2022/sqlite-src-${archiveVersion version}.zip";
+       sha256 = "sha256-SGdwtNX4i1uw26VA3W7hdjBn11Od/uGKfGb+m7A9Ftk=";
