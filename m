@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openrgb: init module
-Date: Sat, 01 Jan 2022 18:29:45 +0000
-Message-ID: <152791.c1003597855@nixpkgs.nixlore.dev>
-In-Reply-To: <152791@nixpkgs.nixlore.dev>
-References: <152791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Sat, 01 Jan 2022 18:31:23 +0000
+Message-ID: <152724.c1003598022@nixpkgs.nixlore.dev>
+In-Reply-To: <152724@nixpkgs.nixlore.dev>
+References: <152724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152791#issuecomment-1003597855
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152724#issuecomment-1003598022
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like it uses some binary encoding for the profiles, so generating a configuration is probably out of the question. But I could probably have it where a profile can be referenced.
+> I had a nit but didn't want to bother you with it, hope it's okay that way.
 
-Hmm, I'm not sure how to implement this, and we could do a follow up PR to implement it.
+Ahh now I get what you wanted. thx
