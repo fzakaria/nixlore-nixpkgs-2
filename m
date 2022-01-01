@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cwyc" <cwyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.stumpy: 1.10.0 -> 1.10.2
-Date: Sat, 01 Jan 2022 01:38:05 +0000
-Message-ID: <152183.r842311758@nixpkgs.nixlore.dev>
-In-Reply-To: <152183@nixpkgs.nixlore.dev>
-References: <152183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webp-pixbuf-loader: init at 0.0.3
+Date: Sat, 01 Jan 2022 02:08:50 +0000
+Message-ID: <152312.rc777073576@nixpkgs.nixlore.dev>
+In-Reply-To: <152312.rc777025876@nixpkgs.nixlore.dev>
+References: <152312@nixpkgs.nixlore.dev> <152312.rc777025876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152183#pullrequestreview-842311758
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152312#discussion_r777073576
+X-GitHub-Login: cwyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/webp-pixbuf-loader/default.nix b/pkgs/development/libraries/webp-pixbuf-loader/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    owner = "aruiz";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1dp4xrdz2p4vx2gd871vcy0nk6lkai4r3ddiw38ic6a8pq9npn11";
+> +  };
+> +
+> +  nativeBuildInputs = [ meson ninja pkg-config ];
+> +  buildInputs = [ makeWrapper gdk-pixbuf libwebp ];
 
-LGTM
-
-Result of nixpkgs-review pr 152183 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.stumpy
-- python39Packages.stumpy
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I see, that makes sense
