@@ -1,19 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-cadet-pinball: unstable-2021-12-02 -> 2.0.1
-Date: Sat, 01 Jan 2022 00:27:54 +0000
-Message-ID: <153013.c1003473723@nixpkgs.nixlore.dev>
-In-Reply-To: <153013@nixpkgs.nixlore.dev>
-References: <153013@nixpkgs.nixlore.dev>
+Subject: Re: firejail.wrappedBinaries has no effect
+Date: Sat, 01 Jan 2022 00:32:11 +0000
+Message-ID: <152852.c1003474106@nixpkgs.nixlore.dev>
+In-Reply-To: <152852@nixpkgs.nixlore.dev>
+References: <152852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153013#issuecomment-1003473723
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152852#issuecomment-1003474106
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In release 2.0.1, the two lines in the cmakelists.txt file contained absolute paths. This was fixed in k4zmu2a/SpaceCadetPinball#115. Alternatively we could stay on release 2.0.1 and just patch the file using substituteInPlace. I am unsure which is preferred.
+Yes... I am unsure what the order is in general (when priorities are the same), but if you have two derivations with the same file name, only one persists when linked. So, in this case it seems that the executable thunderbird took priority while linking the systempath and your firejail version got overwritten.
 
-Generally in this case it would be better to point to release 2.0.1 and backport the patch fixing the issue. For example: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/accessibility/squeekboard/default.nix#L41-L48
+Also, the systemPackages option ignores collisions :p https://github.com/NixOS/nixpkgs/blob/5b091d4fbe3b7b7493c3b46fe0842e4b30ea24b3/nixos/modules/config/system-path.nix#L172
 
-We can get the patch here: https://patch-diff.githubusercontent.com/raw/k4zmu2a/SpaceCadetPinball/pull/115.patch
+See: https://github.com/NixOS/nixpkgs/blob/5b091d4fbe3b7b7493c3b46fe0842e4b30ea24b3/pkgs/build-support/buildenv/default.nix
+
+
+I suspect the reason why you have thunderbird also in systemPackages is that you want the desktop file and so on. What you could do is replace `thunderbird` with `(pkgs.lowPrio thunderbird)` in systemPackages. Also, dont do this for any package without first checking that some aspects, such as the executable in the deskop file, do not directly link to the original derivation (eg zoom's desktop file directly links to the original derivation).
