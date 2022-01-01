@@ -1,45 +1,54 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "Seong Yong-ju" <sei40kr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-ts-autotag: init at 2021-12-19
-Date: Sat, 01 Jan 2022 06:11:55 +0000
-Message-ID: <153043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-ts-autotag: init at 2021-12-19
+Date: Sat, 01 Jan 2022 06:11:56 +0000
+Message-ID: <153043.patch.f13ed0bf8314@nixpkgs.nixlore.dev>
+In-Reply-To: <153043@nixpkgs.nixlore.dev>
+References: <153043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153043/commits/f13ed0bf8314c21e7c63ae786d1931df2b8d9d88
 X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Just adding [windwp/nvim-ts-autotag](https://github.com/windwp/nvim-ts-autotag)
-
-###### Things done
-
-1. Add [windwp/nvim-ts-autotag](https://github.com/windwp/nvim-ts-autotag)
-  (Ran `./update.py --add windwp/nvim-ts-autotag`)
-1. Drop the commit `vimPlugins: update`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153043
-base-commit: 1a66fe1035a41f0fda1b6ae4aefdf36e5ca28373
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index c217fddec5f3..ef160b196e3e 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -4642,6 +4642,18 @@ final: prev:
+     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects/";
+   };
+ 
++  nvim-ts-autotag = buildVimPluginFrom2Nix {
++    pname = "nvim-ts-autotag";
++    version = "2021-12-19";
++    src = fetchFromGitHub {
++      owner = "windwp";
++      repo = "nvim-ts-autotag";
++      rev = "0ceb4ef342bf1fdbb082ad4fa1fcfd0f864e1cba";
++      sha256 = "0bbjhjngn0wv6f28z437bx9743w366665ygz6pz81059whfp93g7";
++    };
++    meta.homepage = "https://github.com/windwp/nvim-ts-autotag/";
++  };
++
+   nvim-ts-context-commentstring = buildVimPluginFrom2Nix {
+     pname = "nvim-ts-context-commentstring";
+     version = "2021-12-13";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index e83504f9e162..c64827a3e8f2 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -924,6 +924,7 @@ wincent/command-t
+ wincent/ferret
+ wincent/terminus
+ windwp/nvim-autopairs
++windwp/nvim-ts-autotag
+ winston0410/cmd-parser.nvim
+ winston0410/range-highlight.nvim
+ wlangstroth/vim-racket
