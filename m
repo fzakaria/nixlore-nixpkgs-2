@@ -1,33 +1,19 @@
-From: "Andreas Fehn" <fehnomenal@fehn.systems>
+From: "fehnomenal" <fehnomenal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elvish: fix building unusable executable
-Date: Sat, 01 Jan 2022 21:59:36 +0000
-Message-ID: <153110.patch.54e83f150d30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elvish: fix building unusable executable
+Date: Sat, 01 Jan 2022 21:59:54 +0000
+Message-ID: <153110.c1003624395@nixpkgs.nixlore.dev>
 In-Reply-To: <153110@nixpkgs.nixlore.dev>
 References: <153110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153110/commits/54e83f150d305208a2088e71fa31132cd1186ec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153110#issuecomment-1003624395
 X-GitHub-Login: fehnomenal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two executables with conflicting names were build where the latter one
-will not start the interactive shell.
----
- pkgs/shells/elvish/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
-index 4a95f1627f43..e94354d68045 100644
---- a/pkgs/shells/elvish/default.nix
-+++ b/pkgs/shells/elvish/default.nix
-@@ -4,7 +4,7 @@ buildGoModule rec {
-   pname = "elvish";
-   version = "0.17.0";
- 
--  excludedPackages = [ "website" ];
-+  subPackages = [ "cmd/elvish" ];
- 
-   ldflags = [ "-s" "-w" "-X github.com/elves/elvish/pkg/buildinfo.Version==${version}" "-X github.com/elves/elvish/pkg/buildinfo.Reproducible=true" ];
- 
+  1 package built:
+
+- elvish
