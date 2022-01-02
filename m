@@ -1,41 +1,59 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5.qtbase: build without GTK support on darwin
-Date: Sun, 02 Jan 2022 00:12:06 +0000
-Message-ID: <153133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5.qtbase: build without GTK support on darwin
+Date: Sun, 02 Jan 2022 00:12:07 +0000
+Message-ID: <153133.patch.9820587b93c0@nixpkgs.nixlore.dev>
+In-Reply-To: <153133@nixpkgs.nixlore.dev>
+References: <153133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153133/commits/9820587b93c0df6985965ccccec330f72e2fa0a2
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It's not likely that GTK theming support is useful on darwin. Homebrew ships their Qt without GTK https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/qt@5.rb, even on linux.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153133
-base-commit: 85cc2c3e8af1e06d52513628d0ed19922ea04b89
+ pkgs/development/libraries/qt-5/5.12/default.nix | 2 +-
+ pkgs/development/libraries/qt-5/5.14/default.nix | 2 +-
+ pkgs/development/libraries/qt-5/5.15/default.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
+index c40062046658..fa1705ed077f 100644
+--- a/pkgs/development/libraries/qt-5/5.12/default.nix
++++ b/pkgs/development/libraries/qt-5/5.12/default.nix
+@@ -148,7 +148,7 @@ let
+         inherit (srcs.qtbase) src version;
+         patches = patches.qtbase;
+         inherit bison cups harfbuzz libGL;
+-        withGtk3 = true; inherit dconf gtk3;
++        withGtk3 = !stdenv.isDarwin; inherit dconf gtk3;
+         inherit debug developerBuild decryptSslTraffic;
+         inherit (darwin.apple_sdk.frameworks) AGL AppKit ApplicationServices Carbon Cocoa CoreAudio CoreBluetooth
+           CoreLocation CoreServices DiskArbitration Foundation OpenGL MetalKit IOKit;
+diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
+index ddd9d76df4ea..c72a2a3cf8e5 100644
+--- a/pkgs/development/libraries/qt-5/5.14/default.nix
++++ b/pkgs/development/libraries/qt-5/5.14/default.nix
+@@ -149,7 +149,7 @@ let
+         inherit (srcs.qtbase) src version;
+         patches = patches.qtbase;
+         inherit bison cups harfbuzz libGL;
+-        withGtk3 = true; inherit dconf gtk3;
++        withGtk3 = !stdenv.isDarwin; inherit dconf gtk3;
+         inherit debug developerBuild decryptSslTraffic;
+         inherit (darwin.apple_sdk.frameworks) AGL AppKit ApplicationServices Carbon Cocoa CoreAudio CoreBluetooth
+           CoreLocation CoreServices DiskArbitration Foundation OpenGL MetalKit IOKit;
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 7c4845fd84a6..7502c085feb1 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -111,7 +111,7 @@ let
+         inherit (srcs.qtbase) src version;
+         patches = patches.qtbase;
+         inherit bison cups harfbuzz libGL;
+-        withGtk3 = true; inherit dconf gtk3;
++        withGtk3 = !stdenv.isDarwin; inherit dconf gtk3;
+         inherit developerBuild decryptSslTraffic;
+         inherit (darwin.apple_sdk.frameworks) AGL AppKit ApplicationServices Carbon Cocoa CoreAudio CoreBluetooth
+           CoreLocation CoreServices DiskArbitration Foundation OpenGL MetalKit IOKit;
