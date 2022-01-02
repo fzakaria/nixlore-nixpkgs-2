@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: enable ozone via $NIXOS_OZONE_WL
-Date: Sat, 01 Jan 2022 22:47:45 +0000
-Message-ID: <147557.r842365223@nixpkgs.nixlore.dev>
-In-Reply-To: <147557@nixpkgs.nixlore.dev>
-References: <147557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Boost 1.77
+Date: Sun, 02 Jan 2022 00:52:19 +0000
+Message-ID: <147611.c1003643522@nixpkgs.nixlore.dev>
+In-Reply-To: <147611@nixpkgs.nixlore.dev>
+References: <147611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147557#pullrequestreview-842365223
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147611#issuecomment-1003643522
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't followed this PR closely but +1 of the concept (this is much better than adding all of these `*-wayland` packages) and I added a note regarding the name and value of the environment variable (but this is just a suggestion).
+I think the latest staging iteration added this, so maybe this can be closed now?
