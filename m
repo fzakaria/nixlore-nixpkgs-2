@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] gitea: 1.15.7 -> 1.15.9
-Date: Sun, 02 Jan 2022 17:01:10 +0000
-Message-ID: <153223.merged.1641142870@nixpkgs.nixlore.dev>
-In-Reply-To: <153223@nixpkgs.nixlore.dev>
-References: <153223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcnnt: Init at 0.6.0
+Date: Sun, 02 Jan 2022 17:04:42 +0000
+Message-ID: <153222.rc777233513@nixpkgs.nixlore.dev>
+In-Reply-To: <153222.patch.e6e1bb9be8b3@nixpkgs.nixlore.dev>
+References: <153222@nixpkgs.nixlore.dev> <153222.patch.e6e1bb9be8b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153223
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153222#discussion_r777233513
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 3d0bc509336104e1b3f56a045f5828964f2c3c19.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -946,6 +946,12 @@
+> [...]
+>      name = "Arnold Farkas";
+>    };
+> +  arnoutkroeze = {
+> +    email = "nixpkgs@arnoutkroeze.nl";
+> +    github = "arnoutkroeze";
+> +    githubId = 37151054;
+> +    name = "Arnout Kroeze";
+> +  };
+
+Different commit `maintainers: add arnoutkroeze`
