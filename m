@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] creddump: remove
-Date: Sun, 02 Jan 2022 03:01:11 +0000
-Message-ID: <153151.patch.9f0c445d2101@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] knockknock: remove
+Date: Sun, 02 Jan 2022 03:01:12 +0000
+Message-ID: <153151.patch.cd7ba3078651@nixpkgs.nixlore.dev>
 In-Reply-To: <153151@nixpkgs.nixlore.dev>
 References: <153151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/9f0c445d21013546800d5ec023885edfebec9738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/cd7ba3078651c8a6ceb9c1e08ec0572614a65c97
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,75 +14,73 @@ Content-Transfer-Encoding: 8bit
 
 Uses python2 and abandoned by upstream.
 ---
- pkgs/tools/security/creddump/default.nix | 35 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- pkgs/top-level/all-packages.nix          |  2 --
- 3 files changed, 1 insertion(+), 37 deletions(-)
- delete mode 100644 pkgs/tools/security/creddump/default.nix
+ pkgs/tools/security/knockknock/default.nix | 33 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 35 deletions(-)
+ delete mode 100644 pkgs/tools/security/knockknock/default.nix
 
-diff --git a/pkgs/tools/security/creddump/default.nix b/pkgs/tools/security/creddump/default.nix
+diff --git a/pkgs/tools/security/knockknock/default.nix b/pkgs/tools/security/knockknock/default.nix
 deleted file mode 100644
-index e9e5685acf4a..000000000000
---- a/pkgs/tools/security/creddump/default.nix
+index ed7f19065f05..000000000000
+--- a/pkgs/tools/security/knockknock/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
--{ lib, fetchFromGitLab, python2, python2Packages }:
+@@ -1,33 +0,0 @@
+-{ lib, fetchFromGitHub, python2Packages, hping }:
 -
 -python2Packages.buildPythonApplication rec {
--  pname = "creddump";
--  version = "0.3";
+-  pname = "knockknock";
+-  version = "unstable-2012-09-17";
 -
--  src = fetchFromGitLab {
--    owner = "kalilinux";
--    repo = "packages/creddump";
--    rev = "debian/${version}-1kali2";
--    sha256 = "0r3rs2hggsvv619l3fh3c0jli6d3ryyj30ni3hz0nz670z5smzcf";
+-  src = fetchFromGitHub {
+-    owner  = "moxie0";
+-    repo   = "knockknock";
+-    rev    = "bf14bbffc5f1d2105cd1d955dabca26b3faa0db4";
+-    sha256 = "1chpfs3w2vkjrgay69pbdr116z1jldv53fi768a1i05fdqhy1px4";
 -  };
 -
--  # No setup.py is available
--  dontBuild = true;
--  doCheck = false;
 -  propagatedBuildInputs = [ python2Packages.pycrypto ];
 -
--  installPhase = ''
--    mkdir -p ${placeholder "out"}/bin
--    cp -r framework ${placeholder "out"}/bin/framework
--    cp pwdump.py ${placeholder "out"}/bin/pwdump
--    cp cachedump.py ${placeholder "out"}/bin/cachedump
--    cp lsadump.py ${placeholder "out"}/bin/lsadump
+-  # No tests
+-  doCheck = false;
+-
+-  postPatch = ''
+-    sed -i '/build\//d' setup.py
+-    substituteInPlace setup.py --replace "/etc" "$out/etc"
+-    substituteInPlace knockknock.py --replace 'existsInPath("hping3")' '"${hping}/bin/hping3"'
 -  '';
 -
 -  meta = with lib; {
--    description = "Python tool to extract various credentials and secrets from Windows registry hives";
--    homepage = "https://gitlab.com/kalilinux/packages/creddump";
--    license = licenses.gpl3;
--    platforms = platforms.unix;
--    maintainers = [ maintainers.fishi0x01 ];
+-    description = "Simple, secure port knocking daemon and client written in Python";
+-    homepage    = "https://github.com/moxie0/knockknock";
+-    license     = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ copumpkin ];
+-    platforms   = platforms.unix;
 -  };
 -}
 -
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a87fb56a973c..7a8ac92d7e7b 100644
+index 7a8ac92d7e7b..3e188614bb29 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -118,6 +118,7 @@ mapAliases ({
-   cinepaint = throw "cinepaint has been removed from nixpkgs, as it was unmaintained"; # added 2019-12-10
-   cifs_utils = cifs-utils; # added 2016-08
-   ckb = ckb-next; # added 2018-10-21
-+  creddump = throw "creddump has been removed from nixpkgs as the upstream has abandoned the project."; # added 2022-01-01
- 
-   # these are for convenience, not for backward compat and shouldn't expire
-   clang5Stdenv = lowPrio llvmPackages_5.stdenv;
+@@ -417,6 +417,7 @@ mapAliases ({
+   kicad-with-packages3d = kicad; # added 2019-11-25
+   kindlegen = throw "kindlegen has been removed from nixpkgs, as it's abandoned and no longer available for download."; # 2021-03-09
+   kino = throw "kino has been removed because it was broken and abandoned"; # added 2021-04-25
++  knockknock = throw "knockknock has been removed from nixpkgs because the upstream project is abandoned."; # 2022-01-01
+   krename-qt5 = krename; # added 2017-02-18
+   kerberos = libkrb5; # moved from top-level 2021-03-14
+   keymon = throw "keymon has been removed from nixpkgs, as it's abandoned and archived."; # added 2019-12-10
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1acdc551c77..01f49dc40565 100644
+index 01f49dc40565..102d883acd13 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -379,8 +379,6 @@ with pkgs;
+@@ -6909,8 +6909,6 @@ with pkgs;
  
-   oletools = with python3.pkgs; toPythonApplication oletools;
+   klystrack = callPackage ../applications/audio/klystrack { };
  
--  creddump = callPackage ../tools/security/creddump {};
+-  knockknock = callPackage ../tools/security/knockknock { };
 -
-   credential-detector = callPackage ../tools/security/credential-detector { };
+   knockpy = callPackage ../tools/security/knockpy { };
  
-   credslayer = callPackage ../tools/security/credslayer { };
+   kore = callPackage ../development/web/kore { };
