@@ -1,79 +1,40 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 20.09 and onwards broke systemd predictable network interface naming
-Date: Sun, 02 Jan 2022 00:29:02 +0000
-Message-ID: <153134.c1003641748@nixpkgs.nixlore.dev>
-In-Reply-To: <153134@nixpkgs.nixlore.dev>
-References: <153134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pycognito: 2021.03.1 -> 2021.12.0
+Date: Sun, 02 Jan 2022 00:31:11 +0000
+Message-ID: <153137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153134#issuecomment-1003641748
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153137
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To elaborate a bit further on my specific problem with my Hetzner NixOps machine:
+###### Motivation for this change
+https://github.com/pvizeli/pycognito/releases/tag/2021.12.0
 
-My machine has 2 network interfaces, a 1G (not in use) and a 10G (in use) one.
+###### Things done
 
-Nixops Hetzner integration generated into its nixops sqlite database this udev rule:
-
-```
-"extraRules": "ACTION==\"add\", SUBSYSTEM==\"net\", ATTR{address}==\"6c:b3:11:08:77:cc\", NAME=\"eth0\"\n"}, ...
-```
-
-as well as:
-
-```
-{"networking": ... "interfaces": {"eth0": {"ipv4": {"addresses": [...]
-```
-
-Because `networking.interfaces.eth0` is defined, that quite-empty `40-eth0.link` is generated (by [this line](https://github.com/NixOS/nixpkgs/commit/822918df4cec0ee14a657efb86a08bf7f457e647#diff-344943ac406571508ecc8d0311e237519c34548ffaf4eba83a15758a1ced65a4R66)):
-
-```
-[Match]
-OriginalName=eth0
-
-[Link]  
-```
-
----
-
-Now, what's supposed to happen, and what worked in 20.03, is that
-
-1. systemd would rename the 1G interface `eth0 -> enp6s0`
-2. The nixops-hetzner-generated udev rule would rename the 10G interface `eth1` -> `eth0` based on the MAC address
-
-But because of `[Link]` being empty, the rename (1) does not happen, so (2) fails with:
-
-```
-systemd-udevd[605]: eth1: Failed to rename network interface 3 from 'eth1' to 'eth0': File exists
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Side note, I did notice that the [20.09 changelog](https://nixos.org/manual/nixos/stable/release-notes.html#sec-release-20.09-notable-changes) introduced by that commit says:
-
-> The scripted networking system now uses `.link` files in `/etc/systemd/`network to configure mac address and link MTU, instead of the sometimes buggy network-link-* units, which have been removed. Bringing the interface up has been moved to the beginning of the network-addresses-* unit. Note this doesn't require systemd-networkd - it's udev that parses .link files. *Extra care needs to be taken in the presence of [legacy udev rules](https://wiki.debian.org/NetworkInterfaceNames#THE_.22PERSISTENT_NAMES.22_SCHEME) to rename interfaces*, as MAC Address and MTU defined in these options can only match on the original link name. In such cases, you most likely want to create a 10-*.link file through systemd.network.links and set both name and MAC Address / MTU there. 
-
-I guess
-
-> Extra care needs to be taken in the presence of legacy udev rules to rename interfaces
-
-Is somewhat relevant.
-
-However, I don't think that the changelog gives any hint at the problem in the issue description: It doesn't mention that it would disable persistent renaming at all, which is why I suspect that this was an accident, and is a bug.
-
----
-
-As another aside (cc @aszlig):
-
-* Nixops-hetzner renaming an interface to `eth0` is evidently a bad idea. When somebody plugs in another card, that name can be taken. It should rename it to a name that Linux and Systemd will not create, like `internet0`, so that there can be no such conflict.
-* systemd docs have the same opinion in: https://www.freedesktop.org/software/systemd/man/systemd.link.html#Name=
- ".
-  > Note that specifying a name that the kernel might use for another interface (for example `"eth0"`) is dangerous because the name assignment done by udev will race with the assignment done by the kernel, and only one interface may use the name. Depending on the order of operations, either udev or the kernel will win, making the naming unpredictable. It is best to use some different prefix, for example `"internal0"/"external0"` or `"lan0"/"lan1"/"lan3"`.
-
-That part may need to be addressed in nixops-hetzner, perhaps as a combination of:
-
-* Switching from the generated udev `extraRules` for renaming to a `.link` file
-* Not using names `eth0` as the target names as suggested.
+GitHub: https://github.com/NixOS/nixpkgs/pull/153137
+base-commit: 5811fd2fdb56d6d06f486650a8402de0e24e47b4
