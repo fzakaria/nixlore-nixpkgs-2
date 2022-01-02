@@ -1,36 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DominikFaust" <DominikFaust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] languagetool: 5.5 -> 5.6
-Date: Sun, 02 Jan 2022 21:02:45 +0000
-Message-ID: <153261.patch.a24169335094@nixpkgs.nixlore.dev>
-In-Reply-To: <153261@nixpkgs.nixlore.dev>
-References: <153261@nixpkgs.nixlore.dev>
+Subject: Update HAProxy to 2.5.0
+Date: Sun, 02 Jan 2022 21:11:59 +0000
+Message-ID: <153262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153261/commits/a24169335094b1c3a8810711a8d297713ba6687e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153262
+X-GitHub-Login: DominikFaust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/languagetool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Checklist
 
-diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
-index 3c130162ca15..96dc84e94dbe 100644
---- a/pkgs/tools/text/languagetool/default.nix
-+++ b/pkgs/tools/text/languagetool/default.nix
-@@ -2,11 +2,11 @@
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: legacyPackages.x86_64-linux.haproxy
+
+current version: 2.3.14
+desired version: 2.5.0
+
+**Note: In the newer version of HAProxy the flag for building the Prometheus exporter has changed.**
+```patch
+     "USE_SYSTEMD=yes"
+     "USE_GETADDRINFO=1"
+   ] ++ lib.optionals withPrometheusExporter [
+-    "EXTRA_OBJS=contrib/prometheus-exporter/service-prometheus.o"
++    "USE_PROMEX=yes"
+   ] ++ [ "CC=${stdenv.cc.targetPrefix}cc" ];
  
- stdenv.mkDerivation rec {
-   pname = "LanguageTool";
--  version = "5.5";
-+  version = "5.6";
- 
-   src = fetchzip {
-     url = "https://www.languagetool.org/download/${pname}-${version}.zip";
--    sha256 = "sha256-v9p+G1aSzrvuoJLfRqWQXGVJ+2vysxdTgrD+ZUt6Yg4=";
-+    sha256 = "sha256-HsRAu8exGXCGF0P7wZaDtuAKRDmNjMF9P2hFliZ1RXo=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ jre ];
+   enableParallelBuilding = true;
+
+```
+This is one of the reasons why the update bot fails to build version 2.5.0 https://r.ryantm.com/log/repology/haproxy/2021-12-31.log.
+
+###### Notify maintainers
+
+maintainers: Thomas Bach <hacking+nixos@babibo.de>
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/153262
