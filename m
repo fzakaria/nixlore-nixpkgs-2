@@ -1,15 +1,22 @@
-From: "Cogitri" <Cogitri@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libadwaita 1.0.1, pangomm 2.50.0
-Date: Sun, 02 Jan 2022 19:25:27 +0000
-Message-ID: <153235.c1003763084@nixpkgs.nixlore.dev>
-In-Reply-To: <153235@nixpkgs.nixlore.dev>
-References: <153235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] isabelle: Use vampire and eprover from nixpkgs
+Date: Sun, 02 Jan 2022 19:25:40 +0000
+Message-ID: <153190.rc777245568@nixpkgs.nixlore.dev>
+In-Reply-To: <153190.rc777221049@nixpkgs.nixlore.dev>
+References: <153190@nixpkgs.nixlore.dev> <153190.rc777221049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153235#issuecomment-1003763084
-X-GitHub-Login: Cogitri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153190#discussion_r777245568
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, Github's search for pull requests really isn't all that great. I'll go ahead and only do the patch upgrade for libadwaita and *mm then.
+> diff --git a/pkgs/applications/science/logic/eprover/default.nix b/pkgs/applications/science/logic/eprover/default.nix
+> @@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+>    configureFlags = [
+>      "--exec-prefix=$(out)"
+>      "--man-prefix=$(out)/share/man"
+> +    "--enable-ho"
+
+I've added an option to the derivation now
