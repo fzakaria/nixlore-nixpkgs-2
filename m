@@ -1,60 +1,98 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "paki23" <pk93@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fake-background-webcam: init at unstable-2023-05-15
-Date: Sun, 02 Jan 2022 20:38:22 +0000
-Message-ID: <153255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mediapipe: init at 0.10.5
+Date: Sun, 02 Jan 2022 20:38:23 +0000
+Message-ID: <153255.patch.1386ad352dc7@nixpkgs.nixlore.dev>
+In-Reply-To: <153255@nixpkgs.nixlore.dev>
+References: <153255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153255/commits/1386ad352dc7658bf6aac51abf5f3a30bdef74d0
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I want a working implementation of fake background
-
-###### Things done
-
-The build fails with
-```
-; nix build .#python3Packages.fake-background-webcam
-def-matcher: command not found
-warning: Git tree '/home/me/src/nixpkgs' is dirty
-error: builder for '/nix/store/a2ggdkgzyjjj5pbr8apxnpv28sf6g64z-python3.9-cmapy-0.6.6.drv' failed with exit code 1;
-       last 10 log lines:
-       > adding 'cmapy-0.6.6.dist-info/top_level.txt'
-       > adding 'cmapy-0.6.6.dist-info/RECORD'
-       > removing build/bdist.linux-x86_64/wheel
-       > Finished executing setuptoolsBuildPhase
-       > installing
-       > Executing pipInstallPhase
-       > /build/cmapy-0.6.6/dist /build/cmapy-0.6.6
-       > Processing ./cmapy-0.6.6-py3-none-any.whl
-       > ERROR: Could not find a version that satisfies the requirement opencv>=3.3 (from cmapy) (from versions: none)
-       > ERROR: No matching distribution found for opencv>=3.3
-       For full logs, run 'nix log /nix/store/a2ggdkgzyjjj5pbr8apxnpv28sf6g64z-python3.9-cmapy-0.6.6.drv'.
-error: 1 dependencies of derivation '/nix/store/hny98vdm4a7ls2p41v59vn3qs6dlpcrq-fake-background-webcam-unstable-2021-11-28.drv' failed to build
-```
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153255
-base-commit: 3b5b5c19c01d477ec64071572072a8147a7392a1
+ .../python-modules/mediapipe-bin/default.nix  | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mediapipe-bin/default.nix
+
+diff --git a/pkgs/development/python-modules/mediapipe-bin/default.nix b/pkgs/development/python-modules/mediapipe-bin/default.nix
+new file mode 100644
+index 000000000000..5600484f83aa
+--- /dev/null
++++ b/pkgs/development/python-modules/mediapipe-bin/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, ffmpeg
++, opencv4
++, numpy
++, cycler
++, fonttools
++, kiwisolver
++, matplotlib
++, pillow
++, protobuf
++, absl-py
++, pythonOlder
++, pythonAtLeast
++, python
++}:
++let
++  abi = "cp310";
++in
++buildPythonPackage rec{
++  pname = "mediapipe-bin";
++  version = "0.10.5";
++  #Wheel has been compiled specifically for cython 3.10
++  disabled = pythonOlder "3.10" || pythonAtLeast "3.11" || python.implementation != "cpython";
++
++  src = fetchPypi {
++    inherit version format abi;
++    pname = "mediapipe";
++    dist = abi;
++    python = abi;
++    platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
++    hash = "sha256-lBD8mgs00e3QC1/23fVP1JZIUn+n6G25+BdELEwIDV0=";
++  };
++
++  format = "wheel";
++  # otherwise opencv-contrib-python (aka opencv) will be missed
++  #yes, this does mean that every dependency requires the below line
++  pipInstallFlags = [ "--no-deps" ];
++  propagatedBuildInputs = [
++    ffmpeg
++    opencv4
++    numpy
++    cycler
++    fonttools
++    kiwisolver
++    matplotlib
++    pillow
++    protobuf
++    absl-py
++  ];
++
++  meta = with lib;{
++    homepage = "https://github.com/google/mediapipe";
++    license = licenses.asl20;
++    description = "MediaPipe is the simplest way for researchers and developers to build world-class ML solutions";
++    mantainers = with mantainers;[ pasqui023 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5bc4ada81896..7df2d7214704 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7315,6 +7315,8 @@ self: super: with self; {
+ 
+   mediafire-dl = callPackage ../development/python-modules/mediafire-dl { };
+ 
++  mediapipe-bin =  ../development/python-modules/mediapipe-bin { };
++
+   mediapy = callPackage ../development/python-modules/mediapy { };
+ 
+   medpy = callPackage ../development/python-modules/medpy { };
