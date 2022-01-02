@@ -1,43 +1,45 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] badvpn: switch to fetchFromGitHub
-Date: Sun, 02 Jan 2022 23:50:11 +0000
-Message-ID: <153282.patch.dcbef734c6bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nxengine-evo: switch to fetchFromGitHub
+Date: Sun, 02 Jan 2022 23:50:12 +0000
+Message-ID: <153282.patch.d702c7ab8dbe@nixpkgs.nixlore.dev>
 In-Reply-To: <153282@nixpkgs.nixlore.dev>
 References: <153282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153282/commits/dcbef734c6bd006e4af6c3d1ecb0bfcb3a28b09b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153282/commits/d702c7ab8dbe123af71325dd2041f1f31e321a9b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/badvpn/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/games/nxengine-evo/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/badvpn/default.nix b/pkgs/tools/networking/badvpn/default.nix
-index 8d1174ac328a..b1fc3b5b9b60 100644
---- a/pkgs/tools/networking/badvpn/default.nix
-+++ b/pkgs/tools/networking/badvpn/default.nix
-@@ -1,12 +1,16 @@
--{ lib, stdenv, fetchurl, cmake, openssl, nss, pkg-config, nspr, bash, debug ? false }:
-+{ lib, stdenv, fetchFromGitHub, cmake, openssl, nss, pkg-config, nspr, bash, debug ? false }:
- 
+diff --git a/pkgs/games/nxengine-evo/default.nix b/pkgs/games/nxengine-evo/default.nix
+index e3df235b7573..4660423a3509 100644
+--- a/pkgs/games/nxengine-evo/default.nix
++++ b/pkgs/games/nxengine-evo/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv
+ , fetchpatch
+ , fetchurl
++, fetchFromGitHub
+ , cmake
+ , libpng
+ , SDL2
+@@ -10,9 +11,11 @@
  stdenv.mkDerivation rec {
-   pname = "badvpn";
-   version = "1.999.130";
+   pname = "nxengine-evo";
+   version = "2.6.4";
 -  src = fetchurl {
--    url = "https://github.com/ambrop72/badvpn/archive/${version}.tar.gz";
--    sha256 = "sha256-v9S7/r1ydLzseSVYyaL9YOOc2S4EZzglreXQQVR2YQk=";
-+
+-    url = "https://github.com/nxengine/nxengine-evo/archive/v${version}.tar.gz";
+-    sha256 = "1xir74l0vrzrpyl7sfqfxp083dakbix26hd0arwf2y57w1mbjas8";
 +  src = fetchFromGitHub {
-+    owner = "ambrop72";
-+    repo = "badvpn";
-+    rev = version;
-+    sha256 = "sha256-bLTDpq3ohUP+KooPvhv1/AZfdo0HwB3g9QOuE2E/pmY=";
++    owner = "nxengine";
++    repo = "nxengine-evo";
++    rev = "v${version}";
++    sha256 = "sha256-krK2b1E5JUMxRoEWmb3HZMNSIHfUUGXSpyb4/Zdp+5A=";
    };
-+
-   nativeBuildInputs = [ cmake pkg-config ];
-   buildInputs = [
-     openssl
+   assets = fetchurl {
+     url = "https://github.com/nxengine/nxengine-evo/releases/download/v${version}/NXEngine-v${version}-Linux.tar.xz";
