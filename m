@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reproc: 14.2.3 -> 14.2.4
-Date: Sun, 02 Jan 2022 15:31:55 +0000
-Message-ID: <149221.merged.1641137515@nixpkgs.nixlore.dev>
-In-Reply-To: <149221@nixpkgs.nixlore.dev>
-References: <149221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/*: split docs build
+Date: Sun, 02 Jan 2022 16:57:44 +0000
+Message-ID: <149532.c1003745087@nixpkgs.nixlore.dev>
+In-Reply-To: <149532@nixpkgs.nixlore.dev>
+References: <149532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149221
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532#issuecomment-1003745087
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7599f1de6af3215e77ea96f423f7746804b05ac.
+we'd say this is ready for merge. @roberth what do you think, is there anything that still needs doing?
