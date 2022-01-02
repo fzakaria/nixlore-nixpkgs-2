@@ -1,15 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Markdown preview not working in JetBrains products
-Date: Sun, 02 Jan 2022 09:35:48 +0000
-Message-ID: <143122.c1003688123@nixpkgs.nixlore.dev>
-In-Reply-To: <143122@nixpkgs.nixlore.dev>
-References: <143122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwpe-fdo: 1.10.0 -> 1.12.0
+Date: Sun, 02 Jan 2022 15:19:50 +0000
+Message-ID: <143286.c1003731329@nixpkgs.nixlore.dev>
+In-Reply-To: <143286@nixpkgs.nixlore.dev>
+References: <143286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143122#issuecomment-1003688123
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143286#issuecomment-1003731329
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issues here, try to switch to oraclejdk11 not work : (
+Will go with #149947
