@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl: Fix tests on darwin
-Date: Sun, 02 Jan 2022 19:30:41 +0000
-Message-ID: <152728.c1003763666@nixpkgs.nixlore.dev>
-In-Reply-To: <152728@nixpkgs.nixlore.dev>
-References: <152728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python39Packages.opensfm: init at 0.5.2
+Date: Sun, 02 Jan 2022 19:37:33 +0000
+Message-ID: <152957.rc777246512@nixpkgs.nixlore.dev>
+In-Reply-To: <152957.rc777055130@nixpkgs.nixlore.dev>
+References: <152957@nixpkgs.nixlore.dev> <152957.rc777055130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152728#issuecomment-1003763666
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957#discussion_r777246512
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I've just noticed this is aimed at master and staging already has libjxl 0.6.1. It would probably be best to retarget this at staging and retest.
+> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +      checkInputs = [ pytestCheckHook ];
+> +      dontUseCmakeBuildDir = true;
+> +      dontUseCmakeConfigure = true;
+> +      cmakeFlags = [
+> +        "-Bcmake_build"
+> +        "-Sopensfm/src"
+> +      ];
+> +      patches = [ ./fix-cmake.patch ];
+
+@SuperSandro2000 may I mark these two comments as resolved?
