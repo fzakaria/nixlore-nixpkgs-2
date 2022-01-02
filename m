@@ -1,41 +1,30 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc/go: remove runVend from example
-Date: Sun, 02 Jan 2022 00:01:36 +0000
-Message-ID: <153129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] .github/CODEOWNERS: add go docs
+Date: Sun, 02 Jan 2022 00:01:37 +0000
+Message-ID: <153129.patch.4c22e3e69d82@nixpkgs.nixlore.dev>
+In-Reply-To: <153129@nixpkgs.nixlore.dev>
+References: <153129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153129/commits/4c22e3e69d820439d8f5c87034a2cac4f8ac4ec8
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I think including `runVend` in the example may be why it was being used unnecessarily in so many packages. https://github.com/NixOS/nixpkgs/pull/153032
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153129
-base-commit: 82ccdfbdb9dd231e14a0b0948a23e969b727bc43
+ .github/CODEOWNERS | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index b69988a92b0c..a94b761de1d0 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -233,6 +233,7 @@
+ /pkgs/applications/blockchains  @mmahut @RaghavSood
+ 
+ # Go
++/doc/languages-frameworks/go.section.md @kalbasit @Mic92 @zowoq
+ /pkgs/development/compilers/go @kalbasit @Mic92 @zowoq
+ /pkgs/development/go-modules   @kalbasit @Mic92 @zowoq
+ /pkgs/development/go-packages  @kalbasit @Mic92 @zowoq
