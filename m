@@ -1,35 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-lsp-server: 1.3.1 -> 1.3.3
-Date: Sun, 02 Jan 2022 00:24:24 +0000
-Message-ID: <153135.c1003641363@nixpkgs.nixlore.dev>
-In-Reply-To: <153135@nixpkgs.nixlore.dev>
-References: <153135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [staging-next] awscli: fix
+Date: Sun, 02 Jan 2022 00:26:41 +0000
+Message-ID: <153136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153135#issuecomment-1003641363
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153136
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- cq-editor
-- python38Packages.spyder
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  12 packages built:
-
-- python38Packages.pyls-flake8
-- python38Packages.pyls-isort
-- python38Packages.pyls-spyder
-- python38Packages.pylsp-mypy
-- python38Packages.python-lsp-black
-- python38Packages.python-lsp-server
-- python39Packages.pyls-flake8
-- python39Packages.pyls-isort
-- python39Packages.pyls-spyder
-- python39Packages.pylsp-mypy
-- python39Packages.python-lsp-black
-- python39Packages.python-lsp-server
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153136
+base-commit: c30032af779e3437cf981e4145a1ccb14a61b0ea
