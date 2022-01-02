@@ -1,73 +1,46 @@
-From: "cwyc" <16950437+cwyc@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] cleaned up setuphook test will squash before merge
-Date: Sun, 02 Jan 2022 23:13:19 +0000
-Message-ID: <153275.patch.86b36ddedfac@nixpkgs.nixlore.dev>
-In-Reply-To: <153275@nixpkgs.nixlore.dev>
-References: <153275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slic3r: use boost172
+Date: Sun, 02 Jan 2022 23:15:25 +0000
+Message-ID: <153276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153275/commits/86b36ddedfacd964f4606313ead2e4931d6e87b2
-X-GitHub-Login: cwyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153276
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../setup-hooks/wrap-gapps-hook/default.nix       | 15 +--------------
- .../wrap-gapps-hook/tests/sample-module.nix       | 13 +++++++++++++
- 2 files changed, 14 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-module.nix
+This fixes the regression due to a boost version bump.
+It pins the used version to `boost172` (`boost16x` would also work).
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index 274e8f080673..2879b18830ea 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -43,6 +43,7 @@ makeSetupHook {
- 
-     passthru.tests = let
-       sample-project = ./tests/sample-project;
-+      mock-pixbuf-module = callPackage ./tests/sample-module.nix {};
- 
-       testLib = callPackage ./tests/lib.nix { };
-       inherit (testLib) expectSomeLineContainingYInFileXToMentionZ;
-@@ -68,20 +69,6 @@ makeSetupHook {
-         ''
-       );
- 
--      # Stopgap as no modules have been packaged yet
--      mock-pixbuf-module = stdenv.mkDerivation {
--        name = "mock-gdk-pixbuf-module";
--        outputs = ["out" "lib"];
--        dontUnpack = true;
--        buildPhase = ''
--          mkdir -p $out
--          mkdir -p $lib/$(dirname ${gdk-pixbuf.cacheFile})
--          touch $lib/${gdk-pixbuf.cacheFile}
--        '';
--        dontInstall = true;
--        dontFixup = true;
--      };
--
-       pixbuf-modules = basic.overrideAttrs (old: {extraGdkPixbufModules = [mock-pixbuf-module];});
- 
-       pixbuf-modules-check = let
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-module.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-module.nix
-new file mode 100644
-index 000000000000..09bff039c3ad
---- /dev/null
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-module.nix
-@@ -0,0 +1,13 @@
-+{stdenv, gdk-pixbuf}:
-+stdenv.mkDerivation {
-+  name = "mock-gdk-pixbuf-module";
-+  outputs = ["out" "bin"];
-+  dontUnpack = true;
-+  buildPhase = ''
-+    mkdir -p $bin
-+    mkdir -p $out/$(dirname ${gdk-pixbuf.cacheFile})
-+    touch $out/${gdk-pixbuf.cacheFile}
-+  '';
-+  dontInstall = true;
-+  dontFixup = true;
-+}
-\ No newline at end of file
+###### Motivation for this change
+
+slic3r doesn't build on master (and unstable), see https://github.com/NixOS/nixpkgs/issues/151469
+
+I'm not the maintainer, so @bjornfor might want to check it.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153276
+base-commit: 93eb018011ae11bae8b736ef254f542e5dc5d2fa
