@@ -1,36 +1,41 @@
-From: "jdheyburn" <jdheyburn@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: caddy: Allow raw JSON configs
-Date: Sun, 02 Jan 2022 15:05:18 +0000
-Message-ID: <153142.c1003729370@nixpkgs.nixlore.dev>
-In-Reply-To: <153142@nixpkgs.nixlore.dev>
-References: <153142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/miniflux: improve docs
+Date: Sun, 02 Jan 2022 15:05:29 +0000
+Message-ID: <153219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153142#issuecomment-1003729370
-X-GitHub-Login: jdheyburn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153219
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Came here to look for this exact issue. I have a JSON config from another setup which works when not having to specify `-- adapter caddyfile`. 
+###### Motivation for this change
 
-Of course it fails validation when adapter is caddyfile.
+I had to read the module to know what it does.
 
-```bash
-$ /nix/store/phvp6cra0iv95z764hib37nn9zg7id8w-caddy-2.4.6/bin/caddy validate --config /etc/nixos/caddy.json --adapter caddyfile
-\2022/01/02 14:59:54.360        INFO    using provided configuration    {"config_file": "/etc/nixos/caddy.json", "config_adapter": "caddyfile"}
-validate: adapting config using caddyfile: /etc/nixos/caddy.json:84 - Error during parsing: Unexpected EOF
-```
+###### Things done
 
-But passes fine when adapter parameter is omitted.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```bash
-$ /nix/store/phvp6cra0iv95z764hib37nn9zg7id8w-caddy-2.4.6/bin/caddy validate --config /etc/nixos/caddy.json
-2022/01/02 14:59:58.252 INFO    using provided configuration    {"config_file": "/etc/nixos/caddy.json", "config_adapter": ""}
-2022/01/02 14:59:58.258 INFO    http    enabling automatic HTTP->HTTPS redirects        {"server_name": "srv0"}
-2022/01/02 14:59:58.266 INFO    tls.cache.maintenance   started background certificate maintenance    {"cache": "0x4000213110"}
-2022/01/02 14:59:58.268 INFO    tls.cache.maintenance   stopped background certificate maintenance    {"cache": "0x4000213110"}
-Valid configuration
-```
-
-So I would be in favour of a PR that only specifies `adapter` when it is != `caddyfile`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153219
+base-commit: 9ddd6d7266f287eb6a2cd0d3c1797e2708f621b2
