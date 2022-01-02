@@ -1,46 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nimPackages.pixie: 1.1.3 -> 3.1.2
-Date: Sun, 02 Jan 2022 17:41:38 +0000
-Message-ID: <153233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nimPackages.nimBuilder: collect deps from $pkgsHostTarget
+Date: Sun, 02 Jan 2022 17:41:39 +0000
+Message-ID: <153233.patch.147eb766e9a9@nixpkgs.nixlore.dev>
+In-Reply-To: <153233@nixpkgs.nixlore.dev>
+References: <153233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153233/commits/147eb766e9a95efb9dc4e94cd70c71e07b8a4b4a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Pixie has had API major changes.
-https://github.com/treeform/pixie/releases
-
-This break the `hottext` package, but that is broken regardless because `pixie` is broken due to dependency updates (#153221).
-
-There is also a commit here to merge `buildInputs` and `propagagedBuildInputs` in the Nim bulider.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153233
-base-commit: 944a2dc83568f515cd3b0f8bb777dbbe0d14226a
+ pkgs/development/nim-packages/build-nim-package/default.nix | 2 +-
+ pkgs/development/nim-packages/nim_builder/nim_builder.nim   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/nim-packages/build-nim-package/default.nix b/pkgs/development/nim-packages/build-nim-package/default.nix
+index acf67b9f8977..f8301ebb4880 100644
+--- a/pkgs/development/nim-packages/build-nim-package/default.nix
++++ b/pkgs/development/nim-packages/build-nim-package/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation (attrs // {
+ 
+   configurePhase = if isNull configurePhase then ''
+     runHook preConfigure
+-    find $NIX_BUILD_TOP -name .attrs.json
++    export NIX_NIM_BUILD_INPUTS=''${pkgsHostTarget[@]} $NIX_NIM_BUILD_INPUTS
+     nim_builder --phase:configure
+     runHook postConfigure
+   '' else
+diff --git a/pkgs/development/nim-packages/nim_builder/nim_builder.nim b/pkgs/development/nim-packages/nim_builder/nim_builder.nim
+index 90dcb46588b7..0cb68e63f137 100644
+--- a/pkgs/development/nim-packages/nim_builder/nim_builder.nim
++++ b/pkgs/development/nim-packages/nim_builder/nim_builder.nim
+@@ -97,7 +97,7 @@ proc configurePhase*() =
+   for def in getEnv("nimDefines").split:
+     if def != "":
+       switch("define", def)
+-  for input in getEnv("buildInputs").split:
++  for input in getEnv("NIX_NIM_BUILD_INPUTS").split:
+     if input != "":
+       for nimbleFile in walkFiles(input / "*.nimble"):
+         let inputSrc = normalizedPath(
