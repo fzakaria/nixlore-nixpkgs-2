@@ -1,40 +1,38 @@
 From: "Rasmus Thomsen" <oss@cogitri.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libadwaita 1.0.0 -> 1.0.1
-Date: Sun, 02 Jan 2022 17:52:21 +0000
-Message-ID: <153235.patch.44a8aff836cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pangomm: 2.48.2 -> 2.50.0
+Date: Sun, 02 Jan 2022 17:52:22 +0000
+Message-ID: <153235.patch.a9b581521af8@nixpkgs.nixlore.dev>
 In-Reply-To: <153235@nixpkgs.nixlore.dev>
 References: <153235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153235/commits/44a8aff836cb5bc9bcc571c80df27d7cfde7e432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153235/commits/a9b581521af87a4a1c979f59a2df72a482bbe3e7
 X-GitHub-Login: Cogitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libadwaita/default.nix | 4 ++--
+ pkgs/development/libraries/pangomm/2.48.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
-index 4c11479abea4..3798923c71fc 100644
---- a/pkgs/development/libraries/libadwaita/default.nix
-+++ b/pkgs/development/libraries/libadwaita/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/libraries/pangomm/2.48.nix b/pkgs/development/libraries/pangomm/2.48.nix
+index f3fa6acec736..cdc644ec9cd9 100644
+--- a/pkgs/development/libraries/pangomm/2.48.nix
++++ b/pkgs/development/libraries/pangomm/2.48.nix
+@@ -14,13 +14,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libadwaita";
--  version = "1.0.0";
-+  version = "1.0.1";
+   pname = "pangomm";
+-  version= "2.48.2";
++  version= "2.50.0";
  
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "devdoc"; # demo app
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "libadwaita";
-     rev = version;
--    sha256 = "sha256-ngHCYOmQ6qn55/QOjM+GSpDt3Qvyb/hTrwcTE+Kr0LY=";
-+    sha256 = "sha256-2+elMEZwDPWkPDrmvLH5rxulh1tq6fgsMhbTdbrWe54=";
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-4ddVIsU/RieZh1zSR/m0nJHO1LGr5oOHrDWycTktTqU=";
++    sha256 = "sha256-onqnfgF7mvzp51HYW9HPiQq7s6WL9Z0PrJF+74LbO1s=";
    };
  
    nativeBuildInputs = [
