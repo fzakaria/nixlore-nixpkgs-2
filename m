@@ -1,26 +1,36 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "jdheyburn" <jdheyburn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] isabelle: Use vampire and eprover from nixpkgs
-Date: Sun, 02 Jan 2022 15:03:04 +0000
-Message-ID: <153190.rc777221049@nixpkgs.nixlore.dev>
-In-Reply-To: <153190.patch.f79b811f2dd6@nixpkgs.nixlore.dev>
-References: <153190@nixpkgs.nixlore.dev> <153190.patch.f79b811f2dd6@nixpkgs.nixlore.dev>
+Subject: Re: caddy: Allow raw JSON configs
+Date: Sun, 02 Jan 2022 15:05:18 +0000
+Message-ID: <153142.c1003729370@nixpkgs.nixlore.dev>
+In-Reply-To: <153142@nixpkgs.nixlore.dev>
+References: <153142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153190#discussion_r777221049
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153142#issuecomment-1003729370
+X-GitHub-Login: jdheyburn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/eprover/default.nix b/pkgs/applications/science/logic/eprover/default.nix
-> @@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
->    configureFlags = [
->      "--exec-prefix=$(out)"
->      "--man-prefix=$(out)/share/man"
-> +    "--enable-ho"
+Came here to look for this exact issue. I have a JSON config from another setup which works when not having to specify `-- adapter caddyfile`. 
 
-This is unfortunately a breaking change, since it no longer builds the `eprover` binary.
+Of course it fails validation when adapter is caddyfile.
 
-I'm not sure what the best solution here is.  We could add an `enableHO` flag to the derivation, add a `eprover-ho = eprover.override { enableHO = true; };` attribute and have isabelle depend on `eprover-ho`.
+```bash
+$ /nix/store/phvp6cra0iv95z764hib37nn9zg7id8w-caddy-2.4.6/bin/caddy validate --config /etc/nixos/caddy.json --adapter caddyfile
+\2022/01/02 14:59:54.360        INFO    using provided configuration    {"config_file": "/etc/nixos/caddy.json", "config_adapter": "caddyfile"}
+validate: adapting config using caddyfile: /etc/nixos/caddy.json:84 - Error during parsing: Unexpected EOF
+```
 
-Or we could `ln -s eprover-ho eprover` and hope that the first-order support still works the same as before (small performance differences aside).
+But passes fine when adapter parameter is omitted.
+
+```bash
+$ /nix/store/phvp6cra0iv95z764hib37nn9zg7id8w-caddy-2.4.6/bin/caddy validate --config /etc/nixos/caddy.json
+2022/01/02 14:59:58.252 INFO    using provided configuration    {"config_file": "/etc/nixos/caddy.json", "config_adapter": ""}
+2022/01/02 14:59:58.258 INFO    http    enabling automatic HTTP->HTTPS redirects        {"server_name": "srv0"}
+2022/01/02 14:59:58.266 INFO    tls.cache.maintenance   started background certificate maintenance    {"cache": "0x4000213110"}
+2022/01/02 14:59:58.268 INFO    tls.cache.maintenance   stopped background certificate maintenance    {"cache": "0x4000213110"}
+Valid configuration
+```
+
+So I would be in favour of a PR that only specifies `adapter` when it is != `caddyfile`.
