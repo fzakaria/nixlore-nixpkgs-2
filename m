@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pynput: 1.7.5 -> 1.7.6
-Date: Sun, 02 Jan 2022 23:17:49 +0000
-Message-ID: <153150.merged.1641165469@nixpkgs.nixlore.dev>
-In-Reply-To: <153150@nixpkgs.nixlore.dev>
-References: <153150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/users+nixos/lightdm: fixed users starting at 1000, and system users below 1000
+Date: Sun, 02 Jan 2022 23:30:36 +0000
+Message-ID: <153127.r842451113@nixpkgs.nixlore.dev>
+In-Reply-To: <153127@nixpkgs.nixlore.dev>
+References: <153127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153150
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153127#pullrequestreview-842451113
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db3636de924fd4b1d3ee29072fd2fa9b41b498d1.
+Approved.
+
+>However, these changes should still be merged either way
+
+agreed
+
+`tests.nixos-functions.nixos-test` still passes, `nixos-install-tools` still builds.
+
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
