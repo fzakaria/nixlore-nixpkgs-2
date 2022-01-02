@@ -1,36 +1,17 @@
-From: "kciredor" <kciredor@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add flashrom to fwupd in order to support StarBook Mk V
-Date: Sun, 02 Jan 2022 18:42:17 +0000
-Message-ID: <153238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z3: 4.8.12 -> 4.8.14
+Date: Sun, 02 Jan 2022 18:45:50 +0000
+Message-ID: <153193.r842437252@nixpkgs.nixlore.dev>
+In-Reply-To: <153193@nixpkgs.nixlore.dev>
+References: <153193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153238
-X-GitHub-Login: kciredor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153193#pullrequestreview-842437252
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Approved.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: fwupd (unsure if dependency fwupd-efi needs a bump as well)
-
-current version: 1.7.2
-desired version: 1.7.3
-
-###### Notify maintainers
-
-maintainers: @jtojnar
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
-Thanks for (hopefully) picking this up. The latest minor contains Star Labs patches allowing for fwupd to update Coreboot firmware on StarBook Mk V laptops.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/153238
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
