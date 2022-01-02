@@ -1,183 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] couchpotato, nixos/couchpotato: remove
-Date: Sun, 02 Jan 2022 03:01:03 +0000
-Message-ID: <153151.patch.15f577daaa2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] euca2ools: remove
+Date: Sun, 02 Jan 2022 03:01:04 +0000
+Message-ID: <153151.patch.74c730bd87fc@nixpkgs.nixlore.dev>
 In-Reply-To: <153151@nixpkgs.nixlore.dev>
 References: <153151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/15f577daaa2b382b59a1eb7ed8ca9c826e58495e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/74c730bd87fcee5c36e52f8aaa93c05d3eead805
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using python2 and abadoned upstream in 2020, last release in 2015.
+Uses python2 and the upstream stopped maintaining it in 2017.
 ---
- nixos/modules/misc/ids.nix                  |  4 +-
- nixos/modules/module-list.nix               |  1 -
- nixos/modules/rename.nix                    |  1 +
- nixos/modules/services/misc/couchpotato.nix | 42 --------------------
- pkgs/servers/couchpotato/default.nix        | 44 ---------------------
- pkgs/top-level/all-packages.nix             |  2 -
- 6 files changed, 3 insertions(+), 91 deletions(-)
- delete mode 100644 nixos/modules/services/misc/couchpotato.nix
- delete mode 100644 pkgs/servers/couchpotato/default.nix
+ .../virtualization/euca2ools/default.nix      | 23 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 25 deletions(-)
+ delete mode 100644 pkgs/tools/virtualization/euca2ools/default.nix
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index a9f2031d1e1a..d7fc9ca87d45 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -296,7 +296,7 @@ in
-       infinoted = 264;
-       sickbeard = 265;
-       headphones = 266;
--      couchpotato = 267;
-+      # couchpotato = 267; # unused, removed 2022-01-01
-       gogs = 268;
-       #pdns-recursor = 269; # dynamically allocated as of 2020-20-18
-       #kresd = 270; # switched to "knot-resolver" with dynamic ID
-@@ -603,7 +603,7 @@ in
-       infinoted = 264;
-       sickbeard = 265;
-       headphones = 266;
--      couchpotato = 267;
-+      # couchpotato = 267; # unused, removed 2022-01-01
-       gogs = 268;
-       #kresd = 270; # switched to "knot-resolver" with dynamic ID
-       #rpc = 271; # unused
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index e8bbaacc2c5a..5dd98644ac85 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -511,7 +511,6 @@
-   ./services/misc/cpuminer-cryptonight.nix
-   ./services/misc/cgminer.nix
-   ./services/misc/confd.nix
--  ./services/misc/couchpotato.nix
-   ./services/misc/dendrite.nix
-   ./services/misc/devmon.nix
-   ./services/misc/dictd.nix
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 15c3a8dc1ab4..0171a8511d5b 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -20,6 +20,7 @@ with lib;
-     (mkRemovedOptionModule [ "fonts" "fontconfig" "penultimate" ] "The corresponding package has removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "quagga" ] "the corresponding package has been removed from nixpkgs")
-     (mkRemovedOptionModule [ "services" "chronos" ] "The corresponding package was removed from nixpkgs.")
-+    (mkRemovedOptionModule [ "services" "couchpotato" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "deepin" ] "The corresponding packages were removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "firefox" "syncserver" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "marathon" ] "The corresponding package was removed from nixpkgs.")
-diff --git a/nixos/modules/services/misc/couchpotato.nix b/nixos/modules/services/misc/couchpotato.nix
+diff --git a/pkgs/tools/virtualization/euca2ools/default.nix b/pkgs/tools/virtualization/euca2ools/default.nix
 deleted file mode 100644
-index f5163cf86cf5..000000000000
---- a/nixos/modules/services/misc/couchpotato.nix
+index 88e83f42733e..000000000000
+--- a/pkgs/tools/virtualization/euca2ools/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
--{ config, pkgs, lib, ... }:
--
--with lib;
+@@ -1,23 +0,0 @@
+-{ lib, fetchgit, python2Packages }:
 -
 -let
--  cfg = config.services.couchpotato;
+-  inherit (python2Packages) buildPythonApplication boto m2crypto;
+-in buildPythonApplication {
+-  pname = "euca2ools";
+-  version = "2.1.4";
 -
--in
--{
--  options = {
--    services.couchpotato = {
--      enable = mkEnableOption "CouchPotato Server";
--    };
+-  src = fetchgit {
+-    url = "https://github.com/eucalyptus/euca2ools.git";
+-    rev = "19cb7eac34dd7efe3a56e4841b9692c03458bf3b";
+-    sha256 = "0grsgn5gbvk1hlfa8qx7ppz7iyfyi2pdhxy8njr8lm60w4amfiyq";
 -  };
 -
--  config = mkIf cfg.enable {
--    systemd.services.couchpotato = {
--      description = "CouchPotato Server";
--      after = [ "network.target" ];
--      wantedBy = [ "multi-user.target" ];
--
--      serviceConfig = {
--        Type = "simple";
--        User = "couchpotato";
--        Group = "couchpotato";
--        StateDirectory = "couchpotato";
--        ExecStart = "${pkgs.couchpotato}/bin/couchpotato";
--        Restart = "on-failure";
--      };
--    };
--
--    users.users.couchpotato =
--      { group = "couchpotato";
--        home = "/var/lib/couchpotato/";
--        description = "CouchPotato daemon user";
--        uid = config.ids.uids.couchpotato;
--      };
--
--    users.groups.couchpotato =
--      { gid = config.ids.gids.couchpotato; };
--  };
--}
-diff --git a/pkgs/servers/couchpotato/default.nix b/pkgs/servers/couchpotato/default.nix
-deleted file mode 100644
-index d276c02487df..000000000000
---- a/pkgs/servers/couchpotato/default.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{ fetchFromGitHub, python2Packages, lib }:
--
--with python2Packages;
--
--buildPythonApplication rec {
--  pname = "couchpotato";
--  version = "3.0.1";
--  disabled = isPy3k;
--
--  src = fetchFromGitHub {
--    owner = "CouchPotato";
--    repo = "CouchPotatoServer";
--    rev = "build/${version}";
--    hash = "sha256-0k8MqLnqYjhHPE9/jncTFIj1T4F2aXU4mXdeEimDB7M=";
--  };
--
--  format = "other";
--
--  postPatch = ''
--    substituteInPlace CouchPotato.py --replace "dirname(os.path.abspath(__file__))" "os.path.join(dirname(os.path.abspath(__file__)), '../${python.sitePackages}')"
--  '';
--
--  installPhase = ''
--    mkdir -p $out/bin/
--    mkdir -p $out/${python.sitePackages}/
--
--    cp -r libs/* $out/${python.sitePackages}/
--    cp -r couchpotato $out/${python.sitePackages}/
--
--    cp CouchPotato.py $out/bin/couchpotato
--    chmod +x $out/bin/*
--  '';
--
--  postFixup = ''
--    wrapProgram "$out/bin/couchpotato" --set PYTHONPATH "$PYTHONPATH:$out/${python.sitePackages}"
--  '';
+-  propagatedBuildInputs = [ boto m2crypto ];
 -
 -  meta = {
--    description = "Automatic movie downloading via NZBs and torrents";
--    license     = lib.licenses.gpl3;
--    homepage    = "https://couchpota.to/";
--    maintainers = with lib.maintainers; [ fadenb ];
+-    homepage = "https://github.com/eucalyptus/euca2ools";
+-    description = "Tools for interacting with Amazon EC2/S3-compatible cloud computing services";
+-    maintainers = [ lib.maintainers.eelco ];
+-    platforms = lib.platforms.linux;
 -  };
 -}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5d38d318972e..cc08d49341fc 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -233,6 +233,7 @@ mapAliases ({
+   envelope = throw "envelope has been removed from nixpkgs, as it was unmaintained."; # added 2021-08-05
+   epoxy = libepoxy; # 2021-11-11
+   esniper = throw "esniper has been removed because upstream no longer maintains it (and it no longer works)"; # added 2021-04-12
++  euca2tools = throw "euca2ools has been removed because it is unmaintained upstream and still uses python2."; # added 2022-01-01
+   evolution_data_server = evolution-data-server; # added 2018-02-25
+   etcdctl = etcd; # added 2018-04-25
+   exfat-utils = exfat;                  # 2015-09-11
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 983fae30cbd3..5305c75a8822 100644
+index 5305c75a8822..4b6dadf075de 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20887,8 +20887,6 @@ with pkgs;
-     erlang = erlangR22;
-   };
+@@ -5131,8 +5131,6 @@ with pkgs;
  
--  couchpotato = callPackage ../servers/couchpotato {};
+   ettercap = callPackage ../applications/networking/sniffers/ettercap { };
+ 
+-  euca2ools = callPackage ../tools/virtualization/euca2ools { };
 -
-   dendrite = callPackage ../servers/dendrite { };
+   eventstat = callPackage ../os-specific/linux/eventstat { };
  
-   dex-oidc = callPackage ../servers/dex { };
+   evillimiter = python3Packages.callPackage ../tools/networking/evillimiter { };
