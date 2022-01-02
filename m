@@ -1,38 +1,25 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-s3: 0.1.27 -> 0.1.30
-Date: Sun, 02 Jan 2022 01:18:15 +0000
-Message-ID: <153146.patch.2ef7df5a6c25@nixpkgs.nixlore.dev>
-In-Reply-To: <153146@nixpkgs.nixlore.dev>
-References: <153146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-next] awscli: fix
+Date: Sun, 02 Jan 2022 01:18:34 +0000
+Message-ID: <153136.c1003647123@nixpkgs.nixlore.dev>
+In-Reply-To: <153136@nixpkgs.nixlore.dev>
+References: <153136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153146/commits/2ef7df5a6c25f8bca01e6dc11f4e434ba8c22ce1
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153136#issuecomment-1003647123
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-s3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`nimbo` will need to be addressed as well
 
-diff --git a/pkgs/development/libraries/aws-c-s3/default.nix b/pkgs/development/libraries/aws-c-s3/default.nix
-index 514fdee1d4e2..bd8ac2365a41 100644
---- a/pkgs/development/libraries/aws-c-s3/default.nix
-+++ b/pkgs/development/libraries/aws-c-s3/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-s3";
--  version = "0.1.27";
-+  version = "0.1.30";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-s3";
-     rev = "v${version}";
--    sha256 = "sha256-GtBUC5cKMN9rd5GQbYoipVvxrUCCNKbb5vhHUGQpeH8=";
-+    sha256 = "sha256-vsKQJPYdaBveb9kpZitmXFTqEeWWA4h0BkqxRzdOu28=";
-   };
- 
-   nativeBuildInputs = [
+```
+       > pythonCatchConflictsPhase
+       > Found duplicated packages in closure for dependency 'PyYAML':
+       >   PyYAML 5.4.1 (/nix/store/fi4vpm0mqbcwhqrnwfl06zv85vsa7v98-python3.9-PyYAML-5.4.1/lib/python3.9/site-packages)
+       >   PyYAML 6.0 (/nix/store/qpxjvij39nrs1zaha9fsb8sbcpa90w7g-python3.9-PyYAML-6.0/lib/python3.9/site-packages)
+       >
+       > Package duplicates found in closure, see above. Usually this happens if two packages depend on different version of the same dependency.
+       For full logs, run 'nix log /nix/store/0v58v68wx0qksrbhc2yrkzdb7iwrli8z-nimbo-0.2.4.drv'.
+       ```
