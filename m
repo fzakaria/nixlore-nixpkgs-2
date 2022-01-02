@@ -1,39 +1,48 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Eclipse: add & update a few plugins
-Date: Sun, 02 Jan 2022 19:15:47 +0000
-Message-ID: <153244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] eclipses.plugins.mat: init at 1.9.1
+Date: Sun, 02 Jan 2022 19:15:48 +0000
+Message-ID: <153244.patch.f30222d205cf@nixpkgs.nixlore.dev>
+In-Reply-To: <153244@nixpkgs.nixlore.dev>
+References: <153244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153244/commits/f30222d205cf7007df3cbca3f6fb027778207282
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153244
-base-commit: 6eb65e006d9d0c4e7e4c6b28c4eb0fcac6134032
+ pkgs/applications/editors/eclipse/plugins.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+index f662322c4ce6..047c551f726b 100644
+--- a/pkgs/applications/editors/eclipse/plugins.nix
++++ b/pkgs/applications/editors/eclipse/plugins.nix
+@@ -563,6 +563,25 @@ rec {
+     };
+   };
+ 
++  mat = buildEclipseUpdateSite rec {
++    name = "mat-${version}";
++    version = "1.9.1";
++    date = "201908260659";
++
++    src = fetchzip {
++      stripRoot = false;
++      url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/mat/${version}/MemoryAnalyzer-${version}.${date}.zip";
++      sha256 = "03wjrv9k4c0g0fm0nypmrfl83k3qqk6z9k01qzy2q26a6qiyzlvb";
++    };
++
++    meta = with lib; {
++      homepage = "https://www.eclipse.org/mat/";
++      description = "The Eclipse Memory Analyzer is a fast and feature-rich Java heap analyzer that helps you find memory leaks and reduce memory consumption";
++      license = licenses.epl10;
++      platforms = platforms.all;
++    };
++  };
++
+   rustdt = buildEclipseUpdateSite rec {
+     name = "rustdt-${version}";
+     version = "0.6.2";
