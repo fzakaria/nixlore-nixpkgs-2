@@ -1,139 +1,21 @@
-From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doublecmd: init at 1.0.2
-Date: Sun, 02 Jan 2022 16:36:50 +0000
-Message-ID: <153228.patch.600a14b34a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <153228@nixpkgs.nixlore.dev>
-References: <153228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] caddy: Omit `--adapter` from invocations if `null` supplied
+Date: Sun, 02 Jan 2022 16:45:57 +0000
+Message-ID: <153147.c1003743621@nixpkgs.nixlore.dev>
+In-Reply-To: <153147@nixpkgs.nixlore.dev>
+References: <153147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153228/commits/600a14b34a9c339c283a82ad585bc79a01596f95
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153147#issuecomment-1003743621
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/double-commander/default.nix         | 98 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +
- 2 files changed, 102 insertions(+)
- create mode 100644 pkgs/applications/misc/double-commander/default.nix
+A warm welcome to the community!
 
-diff --git a/pkgs/applications/misc/double-commander/default.nix b/pkgs/applications/misc/double-commander/default.nix
-new file mode 100644
-index 000000000000..6d0a252f28a9
---- /dev/null
-+++ b/pkgs/applications/misc/double-commander/default.nix
-@@ -0,0 +1,98 @@
-+{ lib
-+, stdenv
-+, autoPatchelfHook
-+, fetchFromGitHub
-+, lazarus
-+, fpc
-+, libX11
-+, glib
-+, dbus
-+
-+  # GTK2
-+, gtk2
-+, atk
-+, pango
-+, gdk-pixbuf
-+, cairo
-+
-+  # Qt5
-+, libqt5pas
-+, qt5
-+, widgetset ? "qt5"
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "doublecmd";
-+  version = "1.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "doublecmd";
-+    repo = "doublecmd";
-+    rev = "v${version}";
-+    sha256 = "sha256-DVEFflk+gEcqWbAvCri4v1O3oOOXUMBYFKRifDpX1y4=";
-+  };
-+
-+  nativeBuildInputs = [ lazarus fpc autoPatchelfHook ]
-+    ++ lib.optional (widgetset == "qt5") qt5.wrapQtAppsHook;
-+
-+  buildInputs = [ libX11 glib dbus ]
-+    ++ lib.optionals (widgetset == "gtk2") [ gtk2 atk pango gdk-pixbuf cairo ]
-+    ++ lib.optional (widgetset == "qt5") libqt5pas;
-+
-+  buildPhase = ''
-+   lazbuild --lazarusdir=${lazarus}/share/lazarus --pcp=./lazarus --widgetset=${widgetset} \
-+      components/chsdet/chsdet.lpk \
-+      components/CmdLine/cmdbox.lpk \
-+      components/multithreadprocs/multithreadprocslaz.lpk \
-+      components/dcpcrypt/dcpcrypt.lpk \
-+      components/doublecmd/doublecmd_common.lpk \
-+      components/KASToolBar/kascomp.lpk \
-+      components/viewer/viewerpackage.lpk \
-+      components/gifanim/pkg_gifanim.lpk \
-+      components/synunihighlighter/synuni.lpk \
-+      src/doublecmd.lpi
-+
-+    # TODO build plugins
-+    # build plugins
-+    # WCX plugins
-+    # lazbuild plugins/wcx/cpio/src/cpio.lpi
-+    # lazbuild plugins/wcx/deb/src/deb.lpi
-+    # lazbuild plugins/wcx/rpm/src/rpm.lpi
-+    # lazbuild plugins/wcx/unrar/src/unrar.lpi
-+    # lazbuild plugins/wcx/zip/src/Zip.lpi
-+
-+    # # WDX plugins
-+    # lazbuild plugins/wdx/rpm_wdx/src/rpm_wdx.lpi
-+    # lazbuild plugins/wdx/deb_wdx/src/deb_wdx.lpi
-+    # lazbuild plugins/wdx/xpi_wdx/src/xpi_wdx.lpi
-+    # lazbuild plugins/wdx/audioinfo/src/AudioInfo.lpi
-+
-+    # # WFX plugins
-+    # lazbuild plugins/wfx/ftp/src/ftp.lpi
-+    # lazbuild plugins/wfx/samba/src/samba.lpi
-+    # lazbuild plugins/wlx/WlxMplayer/src/wlxMplayer.lpi
-+
-+    # # DSX plugins
-+    # lazbuild plugins/dsx/DSXLocate/src/DSXLocate.lpi
-+  '';
-+
-+  installPhase = ''
-+    install -Dt $out/bin doublecmd
-+    install -Dm644 install/linux/doublecmd.desktop -t $out/share/applications
-+    install -Dm644 doublecmd.png -t $out/share/pixmaps
-+    install -Dm644 install/linux/*.1 -t $out/share/man/man1
-+
-+    # TODO pixmaps don't seem to work
-+    install -Dt $out/share pixmaps.txt
-+    mkdir -p $out/share/pixmaps
-+    cp -R pixmaps/* $out/share/pixmaps/
-+  '';
-+
-+  meta = with lib; {
-+    description = "File manager with two panels side by side";
-+    homepage = "https://doublecmd.sourceforge.io/";
-+    license = licenses.gpl2Plus;
-+    platforms = [ "x86_64-linux" ]; # TODO other platforms/arch
-+    maintainers = with maintainers; [ mausch ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c3c1cc49c8c8..9710fdbac1e7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16234,6 +16234,10 @@ with pkgs;
- 
-   double-conversion = callPackage ../development/libraries/double-conversion { };
- 
-+  doublecmd-qt = callPackage ../applications/misc/double-commander { widgetset = "qt5"; };
-+  doublecmd-gtk = callPackage ../applications/misc/double-commander { widgetset = "gtk2"; };
-+  doublecmd = doublecmd-gtk;
-+
-   dclib = callPackage ../development/libraries/dclib { };
- 
-   dillo = callPackage ../applications/networking/browsers/dillo {
+It feels to me null would be more natural, however, I don't have strong feelings, curious what others think about it.
+
+Regarding changing the default, I would probably do it in 2 steps, first merge this PR, then let different test the potentially breaking change (of changing the default).
+
+There are more active people on caddy, I think this should get more attention once holidays are over.
