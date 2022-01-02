@@ -1,108 +1,91 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] tor-arm: remove
-Date: Sun, 02 Jan 2022 03:01:06 +0000
-Message-ID: <153151.patch.ae81c439769e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] pdf-redact-tools: remove
+Date: Sun, 02 Jan 2022 03:01:07 +0000
+Message-ID: <153151.patch.997c1274bd90@nixpkgs.nixlore.dev>
 In-Reply-To: <153151@nixpkgs.nixlore.dev>
 References: <153151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/ae81c439769ecbb391502a458c9fbf78a43f00fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/997c1274bd9065db9e540486c3e5c4ef27f7b048
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses python2 and the upstream has abandoned the project.
+Uses python2 and abandoned by upstream.
 ---
- pkgs/tools/security/tor/tor-arm.nix | 55 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- pkgs/top-level/all-packages.nix     |  2 --
- 3 files changed, 1 insertion(+), 57 deletions(-)
- delete mode 100644 pkgs/tools/security/tor/tor-arm.nix
+ .../tools/graphics/pdfredacttools/default.nix | 38 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/pdfredacttools/default.nix
 
-diff --git a/pkgs/tools/security/tor/tor-arm.nix b/pkgs/tools/security/tor/tor-arm.nix
+diff --git a/pkgs/tools/graphics/pdfredacttools/default.nix b/pkgs/tools/graphics/pdfredacttools/default.nix
 deleted file mode 100644
-index fcdb628e0f4a..000000000000
---- a/pkgs/tools/security/tor/tor-arm.nix
+index 0a1cc111b541..000000000000
+--- a/pkgs/tools/graphics/pdfredacttools/default.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
--{ lib, stdenv, fetchurl, makeWrapper
--, python2Packages, ncurses, lsof, nettools
--}:
+@@ -1,38 +0,0 @@
+-{ lib, fetchFromGitHub, python2Packages, imagemagick, exiftool, file, ghostscript }:
 -
--stdenv.mkDerivation rec {
--  pname = "tor-arm";
--  version = "1.4.5.0";
+-python2Packages.buildPythonApplication rec {
+-  pname = "pdf-redact-tools";
+-  version = "0.1.2";
 -
--  src = fetchurl {
--    url = "https://www.atagar.com/arm/resources/static/arm-${version}.tar.bz2";
--    sha256 = "1yi87gdglkvi1a23hv5c3k7mc18g0rw7b05lfcw81qyxhlapf3pw";
+-  src = fetchFromGitHub {
+-    owner = "firstlookmedia";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "01vs1bc0pfgk6x2m36vwra605fg59yc31d0hl9jmj86n8q6wwvss";
 -  };
 -
--  nativeBuildInputs = [ makeWrapper python2Packages.python ];
+-  patchPhase = ''substituteInPlace pdf-redact-tools      \
+-    --replace \'convert\' \'${imagemagick}/bin/convert\' \
+-    --replace \'exiftool\' \'${exiftool}/bin/exiftool\'  \
+-    --replace \'file\' \'${file}/bin/file\'
+-   '';
 -
--  outputs = [ "out" "man" ];
+-  propagatedBuildInputs = [ imagemagick exiftool ghostscript ];
 -
--  postPatch = ''
--    substituteInPlace ./setup.py --replace "/usr/bin" "$out/bin"
--    substituteInPlace ./src/util/connections.py \
--      --replace "lsof -wnPi"   "${lsof}/bin/lsof"
--    substituteInPlace ./src/util/torTools.py \
--      --replace "netstat -npl" "${nettools}/bin/netstat -npl" \
--      --replace "lsof -wnPi"   "${lsof}/bin/lsof"
--
--    substituteInPlace ./arm --replace '"$0" = /usr/bin/arm' 'true'
--    substituteInPlace ./arm --replace "python" "${python2Packages.python}/bin/python"
--
--    for i in ./install ./arm ./src/gui/controller.py ./src/cli/wizard.py ./src/resources/torrcOverride/override.h ./src/resources/torrcOverride/override.py ./src/resources/arm.1 ./setup.py; do
--      substituteInPlace $i --replace "/usr/share" "$out/share"
--    done
--
--    # fixes man page installation
--    substituteInPlace ./setup.py --replace "src/resoureces" "src/resources"
--  '';
--
--  installPhase = ''
--    mkdir -p $out/share/arm $out/bin $out/libexec
--    python setup.py install --prefix=$out --docPath $out/share/doc/arm
--    cp -R src/TorCtl $out/libexec
--
--    wrapProgram $out/bin/arm \
--      --prefix PYTHONPATH : "$(toPythonPath $out):$out/libexec:$PYTHONPATH" \
--      --set TERMINFO "${ncurses.out}/share/terminfo" \
--      --set TERM "xterm"
--  '';
--
--  meta = {
--    description = "A terminal status monitor for Tor relays";
--    homepage    = "https://www.atagar.com/arm/";
--    license     = lib.licenses.gpl3;
--    platforms   = lib.platforms.unix;
--    maintainers = [ lib.maintainers.thoughtpolice ];
+-  meta = with lib; {
+-    description = "Redact and strip metadata from documents before publishing";
+-    longDescription = ''
+-        PDF Redact Tools helps with securely redacting and stripping metadata
+-        from documents before publishing. Note that this is not a security tool.
+-        It uses ImageMagick to parse PDFs.  While ImageMagick is a versatile tool, it has
+-        a history of several security bugs. A malicious PDF could exploit a bug in
+-        ImageMagick to take over your computer. If you're working with potentially
+-        malicious PDFs, it's safest to run them through PDF Redact Tools in an isolated
+-        environment, such as a virtual machine, or by using a tool such as the Qubes
+-        PDF Converter instead.
+-    '';
+-    platforms = platforms.all;
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ leenaars ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index cc08d49341fc..3cfcd48e373a 100644
+index 3cfcd48e373a..802a59d28e08 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -955,6 +955,7 @@ mapAliases ({
-   tomcat7 = throw "tomcat7 has been removed from nixpkgs as it has reached end of life."; # added 2021-06-16
-   tomcat8 = throw "tomcat8 has been removed from nixpkgs as it has reached end of life."; # added 2021-06-16
-   tomcat85 = throw "tomcat85 has been removed from nixpkgs as it has reached end of life."; # added 2020-03-11
-+  tor-arm = throw "tor-arm has been removed from nixpkgs as the upstream project has been abandoned."; # added 2022-01-01
-   torbrowser = tor-browser-bundle-bin; # added 2017-04-05
-   torch = throw "torch has been removed, as the upstream project has been abandoned"; # added 2020-03-28
-   torch-hdf5 = throw "torch-hdf5 has been removed, as the upstream project has been abandoned"; # added 2020-03-28
+@@ -649,6 +649,7 @@ mapAliases ({
+   parquet-cpp = arrow-cpp; # added 2018-09-08
+   pass-otp = pass.withExtensions (ext: [ext.pass-otp]); # added 2018-05-04
+   pdfread = throw "pdfread has been remove because it is unmaintained for years and the sources are no longer available"; # added 2021-07-22
++  pdf-redact-tools = throw "pdf-redact-tools has been removed from nixpkgs because the upstream has abandoned the project."; # added 2022-01-01
+   pdf2htmlEx = throw "pdf2htmlEx has been removed from nixpkgs, as it was unmaintained"; # added 2020-11-03
+   perlXMLParser = perlPackages.XMLParser; # added 2018-10-12
+   perlArchiveCpio = perlPackages.ArchiveCpio; # added 2018-10-12
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b6dadf075de..fde367042ded 100644
+index fde367042ded..977271df6514 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10288,8 +10288,6 @@ with pkgs;
+@@ -8675,8 +8675,6 @@ with pkgs;
  
-   tor = callPackage ../tools/security/tor { };
+   pdf2odt = callPackage ../tools/typesetting/pdf2odt { };
  
--  tor-arm = callPackage ../tools/security/tor/tor-arm.nix { };
+-  pdf-redact-tools = callPackage ../tools/graphics/pdfredacttools { };
 -
-   tor-browser-bundle-bin = callPackage ../applications/networking/browsers/tor-browser-bundle-bin { };
+   pdfcrack = callPackage ../tools/security/pdfcrack { };
  
-   touchegg = callPackage ../tools/inputmethods/touchegg { };
+   pdfsandwich = callPackage ../tools/typesetting/pdfsandwich { };
