@@ -1,76 +1,81 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] keepnote: remove
-Date: Sun, 02 Jan 2022 03:01:18 +0000
-Message-ID: <153151.patch.73f02a1379a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] rawdog: remove
+Date: Sun, 02 Jan 2022 03:01:19 +0000
+Message-ID: <153151.patch.5a08535f4b3f@nixpkgs.nixlore.dev>
 In-Reply-To: <153151@nixpkgs.nixlore.dev>
 References: <153151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/73f02a1379a26a31f28f6188e3daeef418691453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/5a08535f4b3f5eca72e8b9da7eb6083647b56b6c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stuck on python2 with last release in 2012.
+> rawdog requires Python 2.7 or later, and not Python 3.
+
+Have it your way!
 ---
- pkgs/applications/office/keepnote/default.nix | 23 -------------------
+ .../networking/feedreaders/rawdog/default.nix | 26 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
  pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 25 deletions(-)
- delete mode 100644 pkgs/applications/office/keepnote/default.nix
+ 3 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/applications/networking/feedreaders/rawdog/default.nix
 
-diff --git a/pkgs/applications/office/keepnote/default.nix b/pkgs/applications/office/keepnote/default.nix
+diff --git a/pkgs/applications/networking/feedreaders/rawdog/default.nix b/pkgs/applications/networking/feedreaders/rawdog/default.nix
 deleted file mode 100644
-index 1ff88d49d2b7..000000000000
---- a/pkgs/applications/office/keepnote/default.nix
+index f840c191f909..000000000000
+--- a/pkgs/applications/networking/feedreaders/rawdog/default.nix
 +++ /dev/null
-@@ -1,23 +0,0 @@
+@@ -1,26 +0,0 @@
 -{ lib, fetchurl, python2Packages }:
 -
 -python2Packages.buildPythonApplication rec {
--  pname = "keepnote";
--  version = "0.7.8";
--  namePrefix = "";
+-  pname = "rawdog";
+-  version = "2.23";
 -
 -  src = fetchurl {
--    url = "http://keepnote.org/download/keepnote-${version}.tar.gz";
--    sha256 = "0nhkkv1n0lqf3zn17pxg5cgryv1wwlj4hfmhixwd76rcy8gs45dh";
+-    url = "https://offog.org/files/${pname}-${version}.tar.gz";
+-    sha256 = "18nyg19mwxyqdnykplkqmzb4n27vvrhvp639zai8f81gg9vdbsjp";
 -  };
 -
--  propagatedBuildInputs = with python2Packages; [ pyGtkGlade ];
+-  propagatedBuildInputs = with python2Packages; [ feedparser ];
 -
--  # Testing fails.
+-  # Requested by @SuperSandro20001
+-  pythonImportsCheck = [ "feedparser" ];
 -  doCheck = false;
 -
--  meta = {
--    description = "Note taking application";
--    homepage = "http://keepnote.org";
--    license = lib.licenses.gpl2Plus;
+-  namePrefix = "";
+-
+-  meta = with lib; {
+-    homepage = "https://offog.org/code/rawdog/";
+-    description = "RSS Aggregator Without Delusions Of Grandeur";
+-    license = licenses.gpl2;
+-    platforms = platforms.unix;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7388b9e323ba..00f917bc3df8 100644
+index 00f917bc3df8..1769ec1a2191 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -395,6 +395,7 @@ mapAliases ({
-   json_glib = json-glib; # added 2018-02-25
-   kafkacat = kcat; # added 2021-10-07
-   kdecoration-viewer = throw "kdecoration-viewer has been removed from nixpkgs, as there is no upstream activity"; # 2020-06-16
-+  keepnote = throw "keepnote has been removed from nixpkgs, as it is stuck on python2."; # added 2022-01-01
-   k9copy = throw "k9copy has been removed from nixpkgs, as there is no upstream activity"; # 2020-11-06
-   kibana7-oss = throw "kibana7-oss has been removed, as the distribution is no longer provided by upstream. https://github.com/NixOS/nixpkgs/pull/114456"; # added 2021-06-09
-   kodiGBM = kodi-gbm;
+@@ -793,6 +793,7 @@ mapAliases ({
+   qtcurve = libsForQt5.qtcurve;  # added 2020-11-07
+   quaternion-git = throw "quaternion-git has been removed in favor of the stable version 'quaternion'"; # added 2020-04-09
+   raspberrypi-tools = throw "raspberrypi-tools has been removed in favor of identical 'libraspberrypi'"; # added 2020-12-24
++  rawdog = throw "rawdog has been removed from nixpkgs as it still requires python2."; # added 2022-01-01
+   rdf4store = throw "rdf4store has been removed from nixpkgs."; # added 2019-12-21
+   rdiff_backup = rdiff-backup;  # added 2014-11-23
+   rdmd = dtools;  # added 2017-08-19
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c01f411730ec..e574eac9ad93 100644
+index e574eac9ad93..eccc3959e273 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26518,8 +26518,6 @@ with pkgs;
+@@ -9137,8 +9137,6 @@ with pkgs;
  
-   kdevelop = libsForQt5.callPackage ../applications/editors/kdevelop5/wrapper.nix { };
+   ratools = callPackage ../tools/networking/ratools { };
  
--  keepnote = callPackage ../applications/office/keepnote { };
+-  rawdog = callPackage ../applications/networking/feedreaders/rawdog { };
 -
-   kega-fusion = pkgsi686Linux.callPackage ../misc/emulators/kega-fusion { };
+   rc = callPackage ../shells/rc { };
  
-   kepubify = callPackage ../tools/misc/kepubify { };
+   rcon = callPackage ../tools/networking/rcon { };
