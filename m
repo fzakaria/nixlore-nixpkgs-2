@@ -1,89 +1,40 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS 20.09 and onwards broke systemd predictable network interface naming
-Date: Sun, 02 Jan 2022 00:17:06 +0000
-Message-ID: <153134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-lsp-server: 1.3.1 -> 1.3.3
+Date: Sun, 02 Jan 2022 00:17:58 +0000
+Message-ID: <153135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153134
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153135
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe that this change
+###### Motivation for this change
+https://github.com/python-lsp/python-lsp-server/releases/tag/v1.3.3
 
-https://github.com/NixOS/nixpkgs/commit/822918df4cec0ee14a657efb86a08bf7f457e647#diff-344943ac406571508ecc8d0311e237519c34548ffaf4eba83a15758a1ced65a4R57
+###### Things done
 
-> nixos/scripted-networking: use udev to configure link MACAddress and MTUBytes
-
-accidentally broke systemd's [PredictableNetworkInterfaceNames](https://www.freedesktop.org/wiki/Software/systemd/PredictableNetworkInterfaceNames/).
-
-For example, for my Nixops Hetzner machine, on 20.03, the default interface `eth0` got renamed to `enp6s0`, but on 21.11 it stays `eth0`, making it lose Internet on the upgrade.
-
----
-
-I noticed this because my Hetzner server lost Internet during the upgrade and I spent > 16 hours figuring out why.
-
-`diff`ing the output of `udevadm info -e` between 20.03 and 21.11, I found:
-
-```diff
--E: ID_NET_LINK_FILE=/nix/store/vzbkzyw5x3ilqj6wg0q8l5gzcli5pn5f-systemd-243.7/lib/systemd/network/99-default.link
-+E: ID_NET_LINK_FILE=/etc/systemd/network/40-eth0.link
-```
-
-On 20.03 that default file `/nix/store/abc123...-systemd-243.7/lib/systemd/network/99-default.link` contained:
-
-```ini
-[Match]
-OriginalName=*
-
-[Link]
-NamePolicy=keep kernel database onboard slot path
-MACAddressPolicy=persistent
-```
-
-This just says to do the usual systemd name policy finding as linked above.
-
-But on 20.09 and onwards, `/etc/systemd/network/40-eth0.link` contains:
-
-```ini
-[Match]
-OriginalName=eth0
-
-[Link]  
-```
-
-The `[Link]` section is empty; that is probably the reason why there is none of the expected `systemd.log_level=debug` output like [this](https://github.com/systemd/systemd/blob/f6278558da0304ec6b646bb172ce4688c7f162a5/src/udev/net/link-config.c#L507), and why no renaming is happening.
-
-Reading https://www.freedesktop.org/software/systemd/man/systemd.link.html, I am not even sure if it's allowed for `[Link]` to be empty; the systemd docs don't seem to specify what happens in that case.
-
-As an aside, running what's suggested in section **Example 3. Debugging `NamePolicy=` assignments on 21.11 produces:
-
-```
-Parsed configuration file /nix/store/q0881awy50g4srnnwasci37y2jk5sf99-systemd-249.5/lib/systemd/network/99-default.link
-Parsed configuration file /etc/systemd/network/40-eth0.link
-Created link configuration context.
-ID_NET_DRIVER=igb
-eth0: Failed to query name_assign_type: Invalid argument
-eth0: Config file /etc/systemd/network/40-eth0.link is applied
-eth0: Failed to get ACTION= property: No such file or directory
-eth0: Could not apply link configuration, ignoring: No such file or directory
-ID_NET_LINK_FILE=/etc/systemd/network/40-eth0.link
-```
-
-**I am wondering:**
-
-Shouldn't the generated `40-eth0.link` from that commit contain as default contents systemd's default values, namely:
-
-```
-NamePolicy=keep kernel database onboard slot path
-MACAddressPolicy=persistent
-```
-
-Or was that intentionally not put in?
-
-CC @flokli as author of the original commit
-CC @aszlig because you might be interested in this
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/153134
+GitHub: https://github.com/NixOS/nixpkgs/pull/153135
+base-commit: b199324b6db4aeca62ae86c50c93f4dd6e4d41ac
