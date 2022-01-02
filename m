@@ -1,31 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update noreferences' github
-Date: Sun, 02 Jan 2022 09:37:54 +0000
-Message-ID: <153181.patch.a50e8e034909@nixpkgs.nixlore.dev>
-In-Reply-To: <153181@nixpkgs.nixlore.dev>
-References: <153181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Remove applications that depend on python2Packages
+Date: Sun, 02 Jan 2022 09:50:40 +0000
+Message-ID: <153151.c1003689820@nixpkgs.nixlore.dev>
+In-Reply-To: <153151@nixpkgs.nixlore.dev>
+References: <153151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153181/commits/a50e8e034909bb3d6cb3f84bfa5a5f44833c1ae3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151#issuecomment-1003689820
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 153151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4725d0f73c76..c78ac6d69b43 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8657,7 +8657,7 @@
-   };
-   noreferences = {
-     email = "norkus@norkus.net";
--    github = "noreferences";
-+    github = "jozuas";
-     githubId = 13085275;
-     name = "Juozas Norkus";
-   };
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  2 packages built:
+
+- wifite2
+- zabbix-cli
