@@ -1,78 +1,96 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] polysh: remove
-Date: Sun, 02 Jan 2022 03:01:08 +0000
-Message-ID: <153151.patch.7409e5411b38@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] pyrit: remove
+Date: Sun, 02 Jan 2022 03:01:09 +0000
+Message-ID: <153151.patch.a426bc246d19@nixpkgs.nixlore.dev>
 In-Reply-To: <153151@nixpkgs.nixlore.dev>
 References: <153151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/7409e5411b384f60184671cd51a5c4535fceafe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/a426bc246d191aa2bd22f53f8dd51ed57f132d89
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses python2 and abandoned by upstream in 2012.
+Stuck on python2, the upstream added a note to the projectes REAMDE to
+watch out for a python3 version. Nothing ever came off it.
 ---
- pkgs/tools/networking/polysh/default.nix | 25 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- pkgs/top-level/all-packages.nix          |  2 --
- 3 files changed, 1 insertion(+), 27 deletions(-)
- delete mode 100644 pkgs/tools/networking/polysh/default.nix
+ pkgs/tools/security/pyrit/default.nix | 42 ---------------------------
+ pkgs/top-level/aliases.nix            |  1 +
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 1 insertion(+), 44 deletions(-)
+ delete mode 100644 pkgs/tools/security/pyrit/default.nix
 
-diff --git a/pkgs/tools/networking/polysh/default.nix b/pkgs/tools/networking/polysh/default.nix
+diff --git a/pkgs/tools/security/pyrit/default.nix b/pkgs/tools/security/pyrit/default.nix
 deleted file mode 100644
-index 69e5d0427e58..000000000000
---- a/pkgs/tools/networking/polysh/default.nix
+index dc1d0b97f879..000000000000
+--- a/pkgs/tools/security/pyrit/default.nix
 +++ /dev/null
-@@ -1,25 +0,0 @@
--{ lib, fetchurl, python2Packages }:
+@@ -1,42 +0,0 @@
+-{ lib, fetchFromGitHub, python2Packages, openssl, zlib, libpcap, opencl-headers, ocl-icd }:
 -
 -let
--  inherit (python2Packages) buildPythonApplication;
+-  version = "2019-12-13";
+-  src = fetchFromGitHub {
+-    owner = "JPaulMora";
+-    repo = "Pyrit";
+-    rev = "f0f1913c645b445dd391fb047b812b5ba511782c";
+-    sha256 = "1npkvngc4g3g6mpjip2wwhvcd4a75jy3dbddxhxhzrrz4p7259gr";
+-  };
+-
+-  cpyrit_opencl = python2Packages.buildPythonPackage {
+-    pname = "cpyrit-opencl";
+-    inherit version;
+-
+-    src = "${src}/modules/cpyrit_opencl";
+-
+-    buildInputs = [ opencl-headers ocl-icd openssl zlib ];
+-
+-    postInstall = let
+-      python = python2Packages.python;
+-    in ''
+-      # pyrit uses "import _cpyrit_cuda" so put the output in the root site-packages
+-      mv $out/lib/${python.libPrefix}/site-packages/cpyrit/_cpyrit_opencl.so $out/lib/${python.libPrefix}/site-packages/
+-    '';
+-  };
 -in
--buildPythonApplication rec {
--  pname = "polysh";
--  version = "0.4";
--  src = fetchurl {
--          url = "http://guichaz.free.fr/polysh/files/${pname}-${version}.tar.bz2";
--          sha256 = "0kxhp38c8a8hc8l86y53l2z5zpzxc4b8lx5zyzmq1badcrfc4mh4";
--        };
+-python2Packages.buildPythonApplication rec {
+-  pname = "pyrit";
+-  inherit version src;
+-
+-  buildInputs = [ openssl zlib libpcap ];
+-  propagatedBuildInputs = [ cpyrit_opencl ];
 -
 -  meta = with lib; {
--    description = "A tool to aggregate several remote shells into one";
--    longDescription = ''
--      Polysh is a tool to aggregate several remote shells into one. It
--      is used to launch an interactive remote shell on many machines
--      at once.
--    '';
--    maintainers = [ maintainers.astsmtl ];
--    homepage = "http://guichaz.free.fr/polysh/";
--    license = licenses.gpl2;
+-    homepage = "https://github.com/JPaulMora/Pyrit";
+-    description = "GPGPU-driven WPA/WPA2-PSK key cracker";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ danielfullmer ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 802a59d28e08..620c8bc93c8f 100644
+index 620c8bc93c8f..a87fb56a973c 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -724,6 +724,7 @@ mapAliases ({
-   plexpy = tautulli; # plexpy got renamed to tautulli, added 2019-02-22
-   pmtools = acpica-tools; # added 2018-11-01
-   polarssl = mbedtls; # added 2018-04-25
-+  polysh = throw "polysh has been removed from nixpkgs as the upstream has abandoned the project."; # added 2022-01-01
-   poppler_qt5 = libsForQt5.poppler;  # added 2015-12-19
-   postgresql96 = postgresql_9_6;
-   postgresql_9_6 = throw "postgresql_9_6 has been removed from nixpkgs, as this version is no longer supported by upstream"; # added 2021-12-03
+@@ -767,6 +767,7 @@ mapAliases ({
+   phonon = throw "phonon: Please use libsForQt5.phonon, as Qt4 support in this package has been removed."; # added 2019-11-22
+   pybind11 = throw "pybind11 was removed because pythonPackages.pybind11 for the appropriate version of Python should be used"; # added 2021-05-14
+   pynagsystemd = throw "pynagsystemd was removed as it was unmaintained and incompatible with recent systemd versions. Instead use its fork check_systemd."; # added 2020-10-24
++  pyrit = throw "pyrit has been removed from nixpkgs as the project is still stuck on python2."; # added 2022-01-01
+   python2nix = throw "python2nix has been removed as it is outdated. Use e.g. nixpkgs-pytools instead."; # added 2021-03-08
+   python-swiftclient = swiftclient; # added 2021-09-09
+   quagga = throw "quagga is no longer maintained upstream"; # added 2021-04-22
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 977271df6514..46824ca688d4 100644
+index 46824ca688d4..f1acdc551c77 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8864,8 +8864,6 @@ with pkgs;
+@@ -3599,8 +3599,6 @@ with pkgs;
  
-   poly2tri-c = callPackage ../development/libraries/poly2tri-c { };
+   pyCA = python3Packages.callPackage ../applications/video/pyca {};
  
--  polysh = callPackage ../tools/networking/polysh { };
+-  pyrit = callPackage ../tools/security/pyrit {};
 -
-   ponysay = callPackage ../tools/misc/ponysay { };
+   pyznap = python3Packages.callPackage ../tools/backup/pyznap {};
  
-   popfile = callPackage ../tools/text/popfile { };
+   procs = callPackage ../tools/admin/procs {
