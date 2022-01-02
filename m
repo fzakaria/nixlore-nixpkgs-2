@@ -1,27 +1,45 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkShell: make it buildable
-Date: Sun, 02 Jan 2022 14:54:38 +0000
-Message-ID: <153194.rc777220119@nixpkgs.nixlore.dev>
-In-Reply-To: <153194.patch.60e0f3b62127@nixpkgs.nixlore.dev>
-References: <153194@nixpkgs.nixlore.dev> <153194.patch.60e0f3b62127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 2021-12-10T23-03-39Z -> 2021-12-27T07-23-18Z
+Date: Sun, 02 Jan 2022 14:57:38 +0000
+Message-ID: <153183.c1003728344@nixpkgs.nixlore.dev>
+In-Reply-To: <153183@nixpkgs.nixlore.dev>
+References: <153183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153194#discussion_r777220119
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153183#issuecomment-1003728344
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/mkshell/default.nix b/pkgs/build-support/mkshell/default.nix
-> @@ -41,10 +41,14 @@ stdenv.mkDerivation ({
-> [...]
-> -    echo "This derivation is not meant to be built, aborting";
-> -    echo
-> -    exit 1
-> +  phases = [ "buildPhase" ];
-> +
-> +  buildPhase = ''
-> +    echo "-------------------------------------------" >> $out
-> +    echo " Do not use this file. See the mkShell doc." >>$out
+Result of `nixpkgs-review pr 153183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't quite understand why. Could you explain it here in the message?
+  11 packages failed to build:
+
+- python38Packages.datasets
+- python38Packages.google-cloud-bigquery
+- python38Packages.intake
+- python38Packages.intake-parquet
+- python38Packages.pyarrow
+- python38Packages.snowflake-connector-python
+- python38Packages.snowflake-sqlalchemy
+- python38Packages.spacy-transformers
+- python38Packages.tokenizers
+- python38Packages.transformers
+- python39Packages.spacy-transformers
+
+  13 packages built:
+
+- arrow-cpp
+- minio
+- parquet-tools
+- python39Packages.datasets
+- python39Packages.google-cloud-bigquery
+- python39Packages.intake
+- python39Packages.intake-parquet
+- python39Packages.pyarrow
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+- python39Packages.tokenizers
+- python39Packages.transformers
+- streamlit
