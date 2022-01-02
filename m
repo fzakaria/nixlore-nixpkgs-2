@@ -1,23 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tlauncher
-Date: Mon, 27 Dec 2021 19:38:22 +0000
-Message-ID: <114571.c1001715097@nixpkgs.nixlore.dev>
-In-Reply-To: <114571@nixpkgs.nixlore.dev>
-References: <114571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add support for JACK audio
+Date: Sun, 02 Jan 2022 17:48:31 +0000
+Message-ID: <114704.c1003751552@nixpkgs.nixlore.dev>
+In-Reply-To: <114704@nixpkgs.nixlore.dev>
+References: <114704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114571#issuecomment-1001715097
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114704#issuecomment-1003751552
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for SEO purposes cause this is the only place that mentions Nix and TLauncher together
-
-I have something working
-
-Might upstream later
-
-You are free to steal and add to your overlay
-
-https://github.com/lucasew/nixcfg/blob/master/packages/tlauncher.nix
+Superceded by #151233
