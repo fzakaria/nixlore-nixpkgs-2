@@ -1,41 +1,49 @@
-From: "steamwalker" <steamwalker@users.noreply.github.com>
+From: "Steamwalker" <steamwalker@xs4all.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] manuskript: 0.11.0 -> 0.13.1
-Date: Sun, 02 Jan 2022 17:07:12 +0000
-Message-ID: <153231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] manuskript: 0.11.0 -> 0.13.1
+Date: Sun, 02 Jan 2022 17:07:13 +0000
+Message-ID: <153231.patch.e48e099afabc@nixpkgs.nixlore.dev>
+In-Reply-To: <153231@nixpkgs.nixlore.dev>
+References: <153231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153231/commits/e48e099afabcef0306d118bb9c68986e892d781e
 X-GitHub-Login: steamwalker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump with CVE (https://repology.org/project/manuskript/cves?version=0.11.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153231
-base-commit: 2e458686b2467df4cfaac0f3bfa74076ab6b92b4
+ pkgs/applications/editors/manuskript/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/manuskript/default.nix b/pkgs/applications/editors/manuskript/default.nix
+index 3d3fa196117f..d0733eb5aa80 100644
+--- a/pkgs/applications/editors/manuskript/default.nix
++++ b/pkgs/applications/editors/manuskript/default.nix
+@@ -2,7 +2,7 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "manuskript";
+-  version = "0.11.0";
++  version = "0.13.1";
+ 
+   format = "other";
+ 
+@@ -10,7 +10,7 @@ python3Packages.buildPythonApplication rec {
+     repo = pname;
+     owner = "olivierkes";
+     rev = version;
+-    sha256 = "1l6l9k6k69yv8xqpll0zv9cwdqqg4zvxy90l6sx5nv2yywh5crla";
++    hash = "sha256-TEmAamNdqBK7bu62tLtJl05wBI6hga84PQSrWiMPROY=";
+   };
+ 
+   nativeBuildInputs = [ wrapQtAppsHook ];
+@@ -42,7 +42,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   meta = {
+     description = "A open-source tool for writers";
+-    homepage = "http://www.theologeek.ch/manuskript";
++    homepage = "https://www.theologeek.ch/manuskript";
+     longDescription = ''
+     Manuskript is a tool for those writer who like to organize and
+     plan everything before writing.  The snowflake method can help you
