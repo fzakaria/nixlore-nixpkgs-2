@@ -1,20 +1,20 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mattermost_6: init at 6.2.1, revert mattermost to 5.37.6
-Date: Sun, 02 Jan 2022 14:20:06 +0000
-Message-ID: <153141.c1003723214@nixpkgs.nixlore.dev>
-In-Reply-To: <153141@nixpkgs.nixlore.dev>
-References: <153141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] caddy: Omit `--adapter` from invocations if `null` supplied
+Date: Sun, 02 Jan 2022 14:20:24 +0000
+Message-ID: <153147.c1003723255@nixpkgs.nixlore.dev>
+In-Reply-To: <153147@nixpkgs.nixlore.dev>
+References: <153147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153141#issuecomment-1003723214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153147#issuecomment-1003723255
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153141` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+We could use null here instead of the empty string. I have to say I don't have a strong opinion either way.
 
-  2 packages built:
+I don't see any problem with the change. Leaving a couple of days for other people to comment.
 
-- mattermost
-- mattermost_6
+Feel free to ping me again in case this is forgotten.
+Thank you for your contribution!
