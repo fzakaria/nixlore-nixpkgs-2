@@ -1,18 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kciredor" <kciredor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nimPackages.pixie: 1.1.3 -> 3.1.2
-Date: Sun, 02 Jan 2022 18:40:10 +0000
-Message-ID: <153233.c1003757673@nixpkgs.nixlore.dev>
-In-Reply-To: <153233@nixpkgs.nixlore.dev>
-References: <153233@nixpkgs.nixlore.dev>
+Subject: Add flashrom to fwupd in order to support StarBook Mk V
+Date: Sun, 02 Jan 2022 18:42:17 +0000
+Message-ID: <153238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153233#issuecomment-1003757673
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153238
+X-GitHub-Login: kciredor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~@Ericson2314 I cannot figure out how to get `propagatedBuildInputs` to be recursively collected for the Nim builder, do you know what I might be missing?~~
+###### Checklist
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/nim-packages/build-nim-package/default.nix
-https://github.com/ehmry/nixpkgs/blob/pixie/pkgs/development/nim-packages/nim_builder/nim_builder.nim#L100
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: fwupd (unsure if dependency fwupd-efi needs a bump as well)
+
+current version: 1.7.2
+desired version: 1.7.3
+
+###### Notify maintainers
+
+maintainers: @jtojnar
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+Thanks for (hopefully) picking this up. The latest minor contains Star Labs patches allowing for fwupd to update Coreboot firmware on StarBook Mk V laptops.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/153238
