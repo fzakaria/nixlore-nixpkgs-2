@@ -1,15 +1,15 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "gcugnet" <gcugnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: requires openexr_3
-Date: Sat, 01 Jan 2022 22:46:52 +0000
-Message-ID: <135627.closed.1641077212@nixpkgs.nixlore.dev>
-In-Reply-To: <135627@nixpkgs.nixlore.dev>
-References: <135627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] exodus: 21.1.18 -> 21.8.19
+Date: Sun, 02 Jan 2022 22:15:04 +0000
+Message-ID: <136038.c1003783772@nixpkgs.nixlore.dev>
+In-Reply-To: <136038@nixpkgs.nixlore.dev>
+References: <136038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135627
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136038#issuecomment-1003783772
+X-GitHub-Login: gcugnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing since NixOS 21.05 is not supported anymore.
