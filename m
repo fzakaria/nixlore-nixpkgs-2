@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mypy: unstable-2021-11-14 -> 0.930
-Date: Sun, 02 Jan 2022 00:37:02 +0000
-Message-ID: <153139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mypy: unstable-2021-11-14 -> 0.930
+Date: Sun, 02 Jan 2022 00:37:03 +0000
+Message-ID: <153139.patch.5851f8919554@nixpkgs.nixlore.dev>
+In-Reply-To: <153139@nixpkgs.nixlore.dev>
+References: <153139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153139/commits/5851f89195548afb1a311434c095ddfd63c3588d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,41 @@ tried enabling tests but got
 python3.10-mypy> /nix/store/-setuptools-check-hook/nix-support/setup-hook: line 4:
 8416 Segmentation fault      (core dumped) /nix/s
 tore/-python3-3.10.0/bin/python3.10 nix_run_setup test
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153139
-base-commit: 2ac78e7a22a45de23fa6f79fbaa1b9aba98f3203
+ pkgs/development/python-modules/mypy/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index 99580e2de37d..149aefb9a57f 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mypy";
+-  version = "unstable-2021-11-14";
++  version = "0.930";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "python";
+     repo = "mypy";
+-    rev = "053a1beb94ee4e5b3260725594315d1b6776e42f";
+-    sha256 = "sha256-q2ntj3y3GgXrw4v+yMvcqWFv4y/6YwunIj3bNzU9CH0=";
++    rev = "v${version}";
++    sha256 = "sha256-0yo6f9hRYFfwdfukOGNNTgPCIFO2MZdfMvzbci7FWRs=";
+   };
+ 
+   patches = [
+@@ -33,11 +33,6 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "tomli>=1.1.0,<1.2.0" "tomli"
+-  '';
+-
+   buildInputs = [
+     types-typed-ast
+   ];
