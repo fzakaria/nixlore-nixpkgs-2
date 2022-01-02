@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rizin: 0.3.0 -> 0.3.1
-Date: Sun, 02 Jan 2022 21:43:33 +0000
-Message-ID: <149205.merged.1641159813@nixpkgs.nixlore.dev>
-In-Reply-To: <149205@nixpkgs.nixlore.dev>
-References: <149205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/*: split docs build
+Date: Sun, 02 Jan 2022 22:01:10 +0000
+Message-ID: <149532.r842447178@nixpkgs.nixlore.dev>
+In-Reply-To: <149532@nixpkgs.nixlore.dev>
+References: <149532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149205
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532#pullrequestreview-842447178
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bcd2e91b59fbe2b3bb00dd24a7d4e375aac1103.
+Approved.
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
