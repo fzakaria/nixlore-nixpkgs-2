@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python2Packages: remove superfluous overrides
-Date: Sun, 02 Jan 2022 00:33:58 +0000
-Message-ID: <152907.merged.1641083638@nixpkgs.nixlore.dev>
-In-Reply-To: <152907@nixpkgs.nixlore.dev>
-References: <152907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfabric: 1.13.2 -> 1.14.0
+Date: Sun, 02 Jan 2022 00:36:05 +0000
+Message-ID: <152775.c1003642275@nixpkgs.nixlore.dev>
+In-Reply-To: <152775@nixpkgs.nixlore.dev>
+References: <152775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152907
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152775#issuecomment-1003642275
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8149a7f04d8d95fe204ef42c647239c1089da42.
+`libfabric` builds, macos 10.15.
+`libfabric`, `mpich` build, nixos aarch64
+`libfabric`, `mpich`, `openmpi`, `gdal` build, nixos x86_64
