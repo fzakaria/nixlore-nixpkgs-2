@@ -1,61 +1,76 @@
 From: "paki23" <pk93@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cmapy: init at 0.6.6
-Date: Sun, 02 Jan 2022 20:38:24 +0000
-Message-ID: <153255.patch.a5c033507c5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fake-background-webcam: init at unstable-2023-05-15
+Date: Sun, 02 Jan 2022 20:38:25 +0000
+Message-ID: <153255.patch.36cdb6f4e3f6@nixpkgs.nixlore.dev>
 In-Reply-To: <153255@nixpkgs.nixlore.dev>
 References: <153255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153255/commits/a5c033507c5ffbc7fab5685e197f55d085869181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153255/commits/36cdb6f4e3f6808e9ad4d0d909b1f8fe6204ea4a
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cmapy/default.nix          | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/cmapy/default.nix
+ .../fa/fake-background-webcam/package.nix     | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/fa/fake-background-webcam/package.nix
 
-diff --git a/pkgs/development/python-modules/cmapy/default.nix b/pkgs/development/python-modules/cmapy/default.nix
+diff --git a/pkgs/by-name/fa/fake-background-webcam/package.nix b/pkgs/by-name/fa/fake-background-webcam/package.nix
 new file mode 100644
-index 000000000000..bd9c064754e4
+index 000000000000..4b1cc408e3d6
 --- /dev/null
-+++ b/pkgs/development/python-modules/cmapy/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildPythonPackage, fetchPypi, matplotlib, opencv4, numpy }:
++++ b/pkgs/by-name/fa/fake-background-webcam/package.nix
+@@ -0,0 +1,51 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, python310
++}:
 +
-+buildPythonPackage rec{
-+  pname = "cmapy";
-+  version = "0.6.6";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-y1KmswV8SaFG+wlkuDAvL7fWHf5q5t4amLY2qs6AUlU=";
++stdenvNoCC.mkDerivation {
++  pname = "fake-background-webcam";
++  version = "0-unstable-2023-05-15";
++
++  src = fetchFromGitHub {
++    owner = "fangfufu";
++    repo = "Linux-Fake-Background-Webcam";
++    rev = "6aa175443a6498bfd977e6472a1696911ba821fb";
++    hash = "sha256-EhhrmBoGvmqZ5uBDLCTs3rDwOVKMGq/sxJCH7JVmP+0=";
 +  };
 +
-+  propagatedBuildInputs = [ matplotlib opencv4 numpy ];
++  buildInputs = [
++    (python310.withPackages (ps: with ps; [
++      numpy
++      requests
++      requests-unixsocket
++      aiohttp
++      inotify-simple
++      pyfakewebcam
++      configargparse
++      cmapy
++      mediapipe-bin
++    ]))
++  ];
++
 +  postPatch = ''
-+    sed -i 's/opencv-python/opencv/' setup.py
++    export images="$out/share/$pname"
++    substituteInPlace fake.py \
++      --replace-fail '"foreground.jpg"' "'$images/foreground.jpg'" \
++      --replace-fail '"background.jpg"' "'$images/background.jpg'"
++  '';
++
++  installPhase = ''
++    install -Dm0777 fake.py $out/bin/$pname
++    install -Dt $images foreground.jpg background.jpg
++    install -Dt $out/share/systemd/user systemd-user/fakecam.service
 +  '';
 +
 +  meta = with lib;{
-+    homepage = "https://gitlab.com/cvejarano-oss/cmapy";
-+    license = licenses.mit;
-+    description = "Use Matplotlib colormaps with OpenCV in Python";
++    homepage = "https://github.com/fangfufu/Linux-Fake-Background-Webcam";
++    license = licenses.gpl3Only;
++    description = "Virtual background-replacing camera";
 +    mantainers = with mantainers;[ pasqui023 ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7df2d7214704..4d386055d3ca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2300,6 +2300,8 @@ self: super: with self; {
- 
-   clvm-tools-rs = throw "clvm-tools-rs has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
- 
-+  cmapy = callPackage ../development/python-modules/cmapy { };
-+
-   cma = callPackage ../development/python-modules/cma { };
- 
-   cmaes = callPackage ../development/python-modules/cmaes { };
