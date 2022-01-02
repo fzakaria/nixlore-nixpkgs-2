@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.irc: 19.0.1 -> 20.0.0
-Date: Sun, 02 Jan 2022 08:54:23 +0000
-Message-ID: <153179.patch.822c5b389a76@nixpkgs.nixlore.dev>
-In-Reply-To: <153179@nixpkgs.nixlore.dev>
-References: <153179@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 20.09 and onwards broke systemd predictable network interface naming
+Date: Sun, 02 Jan 2022 09:08:11 +0000
+Message-ID: <153134.c1003684958@nixpkgs.nixlore.dev>
+In-Reply-To: <153134@nixpkgs.nixlore.dev>
+References: <153134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153179/commits/822c5b389a76a6bee9bcb75f48d984e6d73bc444
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153134#issuecomment-1003684958
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/irc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+One way to make this more graceful could have been to add the `NamePolicy/MacAddressPolicy` statements at https://github.com/NixOS/nixpkgs/commit/822918df4cec0ee14a657efb86a08bf7f457e647#diff-344943ac406571508ecc8d0311e237519c34548ffaf4eba83a15758a1ced65a4R59 (only for scripted networking).
 
-diff --git a/pkgs/development/python-modules/irc/default.nix b/pkgs/development/python-modules/irc/default.nix
-index 423ec4ecf292..15747d3f70d1 100644
---- a/pkgs/development/python-modules/irc/default.nix
-+++ b/pkgs/development/python-modules/irc/default.nix
-@@ -5,13 +5,13 @@
- 
- buildPythonPackage rec {
-   pname = "irc";
--  version = "19.0.1";
-+  version = "20.0.0";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "99fd5d1fa1d054dee4fbb81e0d5193dc1e8200db751d5da9a97850a62162b9ab";
-+    sha256 = "59acb8d69d61a0cbd290e77e6ff10a8c7f2201fb8c7b7d5a195b5883d0c40b0a";
-   };
- 
-   doCheck = false;
+Back then, we assumed it was cleaner to have people do that migration once, to the more stable predictable network interface names. It has been documented in the release notes, and with this being active since 20.09, there's not really a way to change it after the fact (and breaking people's setups again backwards to reintroduce the old naming scheme).
+
+nixops-hetzner never did the necessary changes in their custom (and error-prone) config. This should be fixed there - either by seting above `NamePolicy/MacAddressPolicy` values by yourself, or update nixops-hetzner to not use the error-prone `eth0` names.
+
+Closing this one, it's not an nixpkgs issue anymore, but a nixops-hetzner bug.
