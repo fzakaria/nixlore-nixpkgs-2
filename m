@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terraform-providers: misc updates
-Date: Sun, 02 Jan 2022 13:50:33 +0000
-Message-ID: <153206.c1003719348@nixpkgs.nixlore.dev>
-In-Reply-To: <153206@nixpkgs.nixlore.dev>
-References: <153206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-tui: 0.4.2 -> 0.4.3
+Date: Sun, 02 Jan 2022 14:04:36 +0000
+Message-ID: <153089.merged.1641132276@nixpkgs.nixlore.dev>
+In-Reply-To: <153089@nixpkgs.nixlore.dev>
+References: <153089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153206#issuecomment-1003719348
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153089
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/numtide/nixpkgs-terraform-providers 
-
-No, I hadn't seen that. Having separate pinning looks useful. As it's only using binary releases have you thought about importing the entire registry automatically? Edit: Maybe just official and verified, didn't realise community is 1500 providers.
+Merged into master as 42bee8ec64b310073ba515e9593199bdcfdb1329.
