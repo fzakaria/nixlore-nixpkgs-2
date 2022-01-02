@@ -1,27 +1,17 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mizani: add missing dependency
-Date: Sun, 02 Jan 2022 20:19:56 +0000
-Message-ID: <153096.rc777250096@nixpkgs.nixlore.dev>
-In-Reply-To: <153096.rc777140956@nixpkgs.nixlore.dev>
-References: <153096@nixpkgs.nixlore.dev> <153096.rc777140956@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jan 2022 20:19:59 +0000
+Message-ID: <153096.c1003769689@nixpkgs.nixlore.dev>
+In-Reply-To: <153096@nixpkgs.nixlore.dev>
+References: <153096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153096#discussion_r777250096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153096#issuecomment-1003769689
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
-> @@ -1,15 +1,20 @@
-> [...]
-> +, pythonOlder
-> +, scipy
->  }:
->  
->  buildPythonPackage rec {
->    pname = "mizani";
->    version = "0.7.3";
-> +  format = "setuptools";
+> Why is this breaking now? src hasn't changed and the tests all passed when I packaged it originally. These changes LGTM except I don't understand why it's only breaking now.
 
-The way how Python packages are build will change in the near future. For now it's more of a "marker" and I add them when I have to edit the files.
+In the past, `scipy` was pulled in by `pandas` I assume. Upstream added [it](https://github.com/has2k1/mizani/blob/master/setup.py#L40) in the meantime to make sure that `scipy` is available during runtime.
