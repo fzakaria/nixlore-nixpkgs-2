@@ -1,67 +1,24 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "dwf" <dwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kodi.packages.orftvthek : init at 0.12.3-1
-Date: Sun, 02 Jan 2022 19:16:22 +0000
-Message-ID: <153245.patch.da82d35dcb0b@nixpkgs.nixlore.dev>
-In-Reply-To: <153245@nixpkgs.nixlore.dev>
-References: <153245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] caddy: Omit `--adapter` from invocations if `null` supplied
+Date: Sun, 02 Jan 2022 19:21:40 +0000
+Message-ID: <153147.c1003762639@nixpkgs.nixlore.dev>
+In-Reply-To: <153147@nixpkgs.nixlore.dev>
+References: <153147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153245/commits/da82d35dcb0b5720d581fd0ff23450c83ebd2701
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153147#issuecomment-1003762639
+X-GitHub-Login: dwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/kodi/addons/orftvthek/default.nix   | 28 +++++++++++++++++++
- pkgs/top-level/kodi-packages.nix              |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/orftvthek/default.nix
+> I think we should omit --adapter altogether when caddyfile is the adapter since that is the implied adapter to use when one is not specified.
 
-diff --git a/pkgs/applications/video/kodi/addons/orftvthek/default.nix b/pkgs/applications/video/kodi/addons/orftvthek/default.nix
-new file mode 100644
-index 000000000000..56f25ddc9d12
---- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/orftvthek/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, buildKodiAddon, fetchFromGitHub, future, kodi-six, simplejson, inputstreamhelper }:
-+
-+buildKodiAddon rec {
-+  pname = "orftvthek";
-+  namespace = "plugin.video.orftvthek";
-+  version = "0.12.3-1";
-+
-+  src = fetchFromGitHub {
-+    owner = "s0faking";
-+    repo = namespace;
-+    rev = version;
-+    sha256 = "sha256-+J1NtmjbDWtS8d4nO9P/lR5GNmvtc1YjTW+bulGaU2Q=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    future
-+    kodi-six
-+    simplejson
-+    inputstreamhelper
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/s0faking/plugin.video.orftvthek";
-+    description = "An addon that gives you access to the ORF TVthek Video Platform";
-+    license = licenses.gpl2Only;
-+    maintainers = teams.kodi.members;
-+  };
-+}
-diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index 79ca22007ddf..7c9327f697f2 100644
---- a/pkgs/top-level/kodi-packages.nix
-+++ b/pkgs/top-level/kodi-packages.nix
-@@ -90,6 +90,8 @@ let self = rec {
- 
-   netflix = callPackage ../applications/video/kodi/addons/netflix { };
- 
-+  orftvthek = callPackage ../applications/video/kodi/addons/orftvthek { };
-+
-   svtplay = callPackage ../applications/video/kodi/addons/svtplay { };
- 
-   steam-controller = callPackage ../applications/video/kodi/addons/steam-controller { };
+Hmm, not sure I agree with you on that one. IMO it seems a bit surprising to specify a non-null value for `adapter` and not have it used at invocation time, and my read is that the behaviour isn't "use `caddyfile` when none is specified" but "use `caddyfile` when none is specified _and_ the config filename starts with `Caddyfile`".
+
+One other thing that occurred to me (but clearly not in scope for this PR) is that it would be nice if `config` allowed you to in-line JSON, particularly since you can then use `builtins.toJSON` to define it as a nix expression without the user needing to explicitly write to disk. I think the right way to do this would be to 
+
+1. change the filename written by nix to something neutral that does not start with `Caddyfile` (so that it isn't parsed as a Caddyfile by default if `adapter` is null)
+2. change the code to accept either `"caddyfile"` or `null` adapters in conjunction with `config`.
+
+Changing the default `adapter` to `null` would then be a breaking change for anyone in-lining a Caddyfile-formatted config as `config`, and probably isn't worth it, but could be considered separately.
