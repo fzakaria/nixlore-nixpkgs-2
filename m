@@ -1,15 +1,17 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colobot: 0.1.12 -> 0.2.0; fixes build
-Date: Sun, 02 Jan 2022 14:12:27 +0000
-Message-ID: <153130.merged.1641132747@nixpkgs.nixlore.dev>
-In-Reply-To: <153130@nixpkgs.nixlore.dev>
-References: <153130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkShell: make it buildable
+Date: Sun, 02 Jan 2022 14:13:55 +0000
+Message-ID: <153194.c1003722439@nixpkgs.nixlore.dev>
+In-Reply-To: <153194@nixpkgs.nixlore.dev>
+References: <153194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153130
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153194#issuecomment-1003722439
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6da66eb59e6a6b46a181d2a44ff2dddfcd8a1e21.
+You could also write out a shell script that behaves like a better `nix-shell`.
+
+Right now, the output is a single file with no room for extension, because it is not a directory. A good first step is to write to `$out/env.sh` instead, so other files can be added.
