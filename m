@@ -1,64 +1,80 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libnymphcast: init at 0.1-beta0
-Date: Sun, 02 Jan 2022 19:52:17 +0000
-Message-ID: <153249.patch.e941e3cd3ce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nymphcast: init at 0.1-rc0
+Date: Sun, 02 Jan 2022 19:52:18 +0000
+Message-ID: <153249.patch.4b6e75528b6d@nixpkgs.nixlore.dev>
 In-Reply-To: <153249@nixpkgs.nixlore.dev>
 References: <153249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153249/commits/e941e3cd3ce2502d9029730482e80862f531575e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153249/commits/4b6e75528b6d5a46f64c4d05feaa4a07486e1208
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libnymphcast/default.nix        | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/libnymphcast/default.nix
+ pkgs/servers/nymphcast/default.nix | 41 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/servers/nymphcast/default.nix
 
-diff --git a/pkgs/development/libraries/libnymphcast/default.nix b/pkgs/development/libraries/libnymphcast/default.nix
+diff --git a/pkgs/servers/nymphcast/default.nix b/pkgs/servers/nymphcast/default.nix
 new file mode 100644
-index 000000000000..fad98e95c8a3
+index 000000000000..860d1cbf5cdd
 --- /dev/null
-+++ b/pkgs/development/libraries/libnymphcast/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, lib, fetchFromGitHub, nymphrpc, poco }:
++++ b/pkgs/servers/nymphcast/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, lib, fetchFromGitHub, nymphrpc, libnymphcast, ffmpeg, SDL2, SDL2_image, poco, freetype, freeimage, rapidjson, pkg-config, libvlc, curl, alsa-lib }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libnymphcast";
-+  version = "0.1-beta0";
++  pname = "NymphCast";
++  version = "0.1-rc0";
 +
 +  src = fetchFromGitHub {
 +    owner = "MayaPosch";
-+    repo = "libnymphcast";
++    repo = "NymphCast";
 +    rev = "v${version}";
-+    sha256 = "sha256-+3V5ujwamh9SQSBY+P1WHldatsbGzqBwJ6xY6ZN4FJc=";
++    sha256 = "sha256-zvJXl4fHM9vHJWYFP97+7I30gOuKZPwNZVnJhQMhh14=";
 +  };
 +
-+  installFlags = [ "PREFIX=${placeholder "out"}" ];
++  sourceRoot = "source/src/server";
 +
-+  buildInputs = [ nymphrpc poco ];
++  installFlags = [ "CONFDIR=${placeholder "out"}/etc" "PREFIX=${placeholder "out"}" ];
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    alsa-lib
++    nymphrpc
++    libnymphcast
++    ffmpeg
++    SDL2
++    SDL2_image
++    poco
++    freetype
++    freeimage
++    rapidjson
++    libvlc
++    curl
++  ];
 +
 +  meta = with lib; {
-+    description = "A library containing the core functionality for a NymphCast client";
-+    homepage = "https://github.com/MayaPosch/libnymphcast";
++    description = "A software solution which turns your choice of Linux-capable hardware into an audio and video source for a television or powered speakers";
++    homepage = "http://nyanko.ws/nymphcast.php";
 +    license = with licenses; [ bsd3 ];
 +    maintainers = with maintainers; [ aanderse ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dca40c69e248..4a3ca7e764da 100644
+index 4a3ca7e764da..11056c440ee0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26860,6 +26860,8 @@ with pkgs;
+@@ -7304,6 +7304,8 @@ with pkgs;
  
-   liblinphone = callPackage ../development/libraries/liblinphone { };
+   np2kai = callPackage ../misc/emulators/np2kai { };
  
-+  libnymphcast = callPackage ../development/libraries/libnymphcast { };
++  nymphcast = callPackage ../servers/nymphcast { };
 +
-   links2 = callPackage ../applications/networking/browsers/links2 { };
+   openipmi = callPackage ../tools/system/openipmi { };
  
-   linphone = libsForQt5.callPackage ../applications/networking/instant-messengers/linphone { };
+   ox = callPackage ../applications/editors/ox { };
