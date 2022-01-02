@@ -1,19 +1,22 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_firefox-wrapper:_add_replace_to_nativeBuildInpu?= =?utf-8?q?ts_instead_of_string_i=E2=80=A6?=
-Date: Sun, 02 Jan 2022 21:41:12 +0000
-Message-ID: <153028.r842446275@nixpkgs.nixlore.dev>
-In-Reply-To: <153028@nixpkgs.nixlore.dev>
-References: <153028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elvish: properly set buildinfo via `ldflags`
+Date: Sun, 02 Jan 2022 22:02:37 +0000
+Message-ID: <153035.rc777258198@nixpkgs.nixlore.dev>
+In-Reply-To: <153035.patch.fae46e66a5df@nixpkgs.nixlore.dev>
+References: <153035@nixpkgs.nixlore.dev> <153035.patch.fae46e66a5df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153028#pullrequestreview-842446275
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153035#discussion_r777258198
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
+> @@ -33,5 +33,18 @@ buildGoModule rec {
+>  
+>    passthru = {
+>      shellPath = "/bin/elvish";
+> +    tests = runCommand "${pname}-buildinfo-test" {} ''
 
-diff LGTM, didn't test though
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+Can it be converted to a installCheckPhase test?
