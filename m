@@ -1,44 +1,49 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-desktop: fix "Sqlcipher support is missing"
-Date: Sun, 02 Jan 2022 23:32:53 +0000
-Message-ID: <153279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-desktop: fix "Sqlcipher support is missing"
+Date: Sun, 02 Jan 2022 23:32:54 +0000
+Message-ID: <153279.patch.b85a05973800@nixpkgs.nixlore.dev>
+In-Reply-To: <153279@nixpkgs.nixlore.dev>
+References: <153279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153279/commits/b85a0597380060def713a7ff3b13a6478c1a265c
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Forum post](https://discourse.nixos.org/t/element-desktop-search-not-working/16921
-) noted encrypted message search is not working any more. Upstream issue is https://github.com/matrix-org/seshat/issues/102.
-
-For now this successfully works around the problem. As noted in the upstream issue it may be possible for the ultimate fix to be on Element's end, as Signal did.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153279
-base-commit: 8c1644ca38dcf0513e267a6734dcc6e4c88dbccc
+ .../instant-messengers/element/element-desktop.nix           | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index bce13052e5ac..1a0c25c606b0 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -7,6 +7,7 @@
+ , fetchYarnDeps
+ , electron
+ , element-web
++, sqlcipher
+ , callPackage
+ , Security
+ , AppKit
+@@ -78,7 +79,9 @@ mkYarnPackage rec {
+     ln -s "${desktopItem}/share/applications" "$out/share/applications"
+ 
+     # executable wrapper
++    # LD_PRELOAD workaround for sqlcipher not found: https://github.com/matrix-org/seshat/issues/102
+     makeWrapper '${electron_exec}' "$out/bin/${executableName}" \
++      --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher.so \
+       --add-flags "$out/share/element/electron${lib.optionalString useWayland " --enable-features=UseOzonePlatform --ozone-platform=wayland"}"
+   '';
+ 
+@@ -94,7 +97,7 @@ mkYarnPackage rec {
+     name = "element-desktop";
+     exec = "${executableName} %u";
+     icon = "element";
+-    desktopName = "Element (Riot)";
++    desktopName = "Element";
+     genericName = "Matrix Client";
+     comment = meta.description;
+     categories = "Network;InstantMessaging;Chat;";
