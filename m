@@ -1,65 +1,65 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kodi.packages.future: init at 0.18.2+matrix.1
-Date: Sun, 02 Jan 2022 19:16:20 +0000
-Message-ID: <153245.patch.685dacce1db6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kodi.packages.simplejson: init at 3.17.0+matrix.2
+Date: Sun, 02 Jan 2022 19:16:21 +0000
+Message-ID: <153245.patch.bca10d1f5a31@nixpkgs.nixlore.dev>
 In-Reply-To: <153245@nixpkgs.nixlore.dev>
 References: <153245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153245/commits/685dacce1db65c0deee2390c757a5597a67895fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153245/commits/bca10d1f5a3129c8fa37ed9f37e21f74b841175d
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/kodi/addons/future/default.nix      | 26 +++++++++++++++++++
+ .../video/kodi/addons/simplejson/default.nix  | 26 +++++++++++++++++++
  pkgs/top-level/kodi-packages.nix              |  2 ++
  2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/future/default.nix
+ create mode 100644 pkgs/applications/video/kodi/addons/simplejson/default.nix
 
-diff --git a/pkgs/applications/video/kodi/addons/future/default.nix b/pkgs/applications/video/kodi/addons/future/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/simplejson/default.nix b/pkgs/applications/video/kodi/addons/simplejson/default.nix
 new file mode 100644
-index 000000000000..fcc525ef1797
+index 000000000000..e9293d6258df
 --- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/future/default.nix
++++ b/pkgs/applications/video/kodi/addons/simplejson/default.nix
 @@ -0,0 +1,26 @@
 +{ lib, buildKodiAddon, fetchzip, addonUpdateScript }:
 +
 +buildKodiAddon rec {
-+  pname = "future";
-+  namespace = "script.module.future";
-+  version = "0.18.2+matrix.1";
++  pname = "simplejson";
++  namespace = "script.module.simplejson";
++  version = "3.17.0+matrix.2";
 +
 +  src = fetchzip {
 +    url = "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
-+    sha256 = "sha256-QBG7V70Dwmfq8ISILxGNvtmQT9fJp2e5gs2C9skRwIw=";
++    sha256 = "sha256-XLE4x0qr3CFwWqh1BfSg9q+w6pWgFBXG7TyVJWeGQIs=";
 +  };
 +
 +  passthru = {
 +    pythonPath = "lib";
 +    updateScript = addonUpdateScript {
-+      attrPath = "kodi.packages.future";
++      attrPath = "kodi.packages.simplejson";
 +    };
 +  };
 +
 +  meta = with lib; {
-+    homepage = "http://python-future.org";
-+    description = "The missing compatibility layer between Python 2 and Python 3";
++    homepage = "https://github.com/simplejson/simplejson";
++    description = "Simple, fast, extensible JSON encoder/decoder for Python";
 +    license = licenses.mit;
 +    maintainers = teams.kodi.members;
 +  };
 +}
 diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index ed5799eab4f7..4e8929e2b1a5 100644
+index 4e8929e2b1a5..79ca22007ddf 100644
 --- a/pkgs/top-level/kodi-packages.nix
 +++ b/pkgs/top-level/kodi-packages.nix
-@@ -126,6 +126,8 @@ let self = rec {
+@@ -150,6 +150,8 @@ let self = rec {
  
-   defusedxml = callPackage ../applications/video/kodi/addons/defusedxml { };
+   signals = callPackage ../applications/video/kodi/addons/signals { };
  
-+  future = callPackage ../applications/video/kodi/addons/future { };
++  simplejson = callPackage ../applications/video/kodi/addons/simplejson { };
 +
-   idna = callPackage ../applications/video/kodi/addons/idna { };
+   six = callPackage ../applications/video/kodi/addons/six { };
  
-   inputstream-adaptive = callPackage ../applications/video/kodi/addons/inputstream-adaptive { };
+   urllib3 = callPackage ../applications/video/kodi/addons/urllib3 { };
