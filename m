@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libadwaita 1.0.1, pangomm 2.50.0
-Date: Sun, 02 Jan 2022 19:11:12 +0000
-Message-ID: <153235.c1003761385@nixpkgs.nixlore.dev>
-In-Reply-To: <153235@nixpkgs.nixlore.dev>
-References: <153235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix builds broken by libportal update
+Date: Sun, 02 Jan 2022 19:11:25 +0000
+Message-ID: <153225.r842438476@nixpkgs.nixlore.dev>
+In-Reply-To: <153225@nixpkgs.nixlore.dev>
+References: <153225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153235#issuecomment-1003761385
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153225#pullrequestreview-842438476
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also this causes mass rebuild (500/1000+ rebuilds) so it needs to target staging branch, see https://nixos.org/manual/nixpkgs/stable/#submitting-changes-commit-policy.
+Looks good, except I don't understand why the nautilus patch has some files excluded.
+
+And most of the patches were accepted upstream. That's always a good sign.
