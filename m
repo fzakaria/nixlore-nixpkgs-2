@@ -1,15 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: update providers
-Date: Sun, 02 Jan 2022 13:15:25 +0000
-Message-ID: <153201.c1003714524@nixpkgs.nixlore.dev>
-In-Reply-To: <153201@nixpkgs.nixlore.dev>
-References: <153201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] roundcube: 1.5.1 -> 1.5.2
+Date: Sun, 02 Jan 2022 13:16:43 +0000
+Message-ID: <153205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153201#issuecomment-1003714524
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153205
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After this PR is merged, `["cloudstack", "segment", "vthunder"]` are the only providers that don't have a `provider-source-address`. I propose that those get removed so we can remove the old support.
+Bot-based backport to `release-21.11`, triggered by a label in #153044.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153205
+base-commit: d1e59cfc49961e121583abe32e2f3db1550fbcff
