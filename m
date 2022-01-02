@@ -1,31 +1,16 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] minimap2: fix badPlatforms syntax
-Date: Sun, 02 Jan 2022 10:38:24 +0000
-Message-ID: <153189.patch.8523d60e2821@nixpkgs.nixlore.dev>
-In-Reply-To: <153189@nixpkgs.nixlore.dev>
-References: <153189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pystray: 0.19.1 -> 0.19.2
+Date: Sun, 02 Jan 2022 10:40:21 +0000
+Message-ID: <153173.c1003695619@nixpkgs.nixlore.dev>
+In-Reply-To: <153173@nixpkgs.nixlore.dev>
+References: <153173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153189/commits/8523d60e2821a2211f5ac92863ee24ddd1be23aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153173#issuecomment-1003695619
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/minimap2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/science/biology/minimap2/default.nix b/pkgs/applications/science/biology/minimap2/default.nix
-index d7c0bb96ed86..bba8a02b76e3 100644
---- a/pkgs/applications/science/biology/minimap2/default.nix
-+++ b/pkgs/applications/science/biology/minimap2/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://lh3.github.io/minimap2";
-     license = licenses.mit;
-     platforms = platforms.all;
--    badPlatforms = [ platforms.aarch64 ];
-+    badPlatforms = platforms.aarch64;
-     maintainers = [ maintainers.arcadio ];
-   };
- }
+Change looks good to me.
+@ofborg build jellyfin-mpv-shim python38Packages.pystray python38Packages.pystray
