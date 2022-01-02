@@ -1,10 +1,12 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] mkShell: make it buildable
-Date: Sun, 02 Jan 2022 11:06:37 +0000
-Message-ID: <153194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] mkShell: make it buildable
+Date: Sun, 02 Jan 2022 11:06:38 +0000
+Message-ID: <153194.patch.28e03979beda@nixpkgs.nixlore.dev>
+In-Reply-To: <153194@nixpkgs.nixlore.dev>
+References: <153194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153194/commits/28e03979beda2ceab08fbd45f73a358b5ebeb3a0
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,31 +25,116 @@ build inputs get built as well, and also can be used as a GC root.
 
 The documentation has also been improved to better describe what mkShell
 does and how to use it.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153194
-base-commit: 18c2b5d39c1f3d775497e0e808642efa523aaa7e
+ doc/builders/special/mkshell.section.md | 32 ++++++++++++++++++++-----
+ pkgs/build-support/mkshell/default.nix  | 26 +++++++++++---------
+ 2 files changed, 41 insertions(+), 17 deletions(-)
+
+diff --git a/doc/builders/special/mkshell.section.md b/doc/builders/special/mkshell.section.md
+index 8a62c50e17dd..6c8f6f0c78fe 100644
+--- a/doc/builders/special/mkshell.section.md
++++ b/doc/builders/special/mkshell.section.md
+@@ -1,17 +1,37 @@
+ # pkgs.mkShell {#sec-pkgs-mkShell}
+ 
+-`pkgs.mkShell` is a special kind of derivation that is only useful when using
+-it combined with `nix-shell`. It will in fact fail to instantiate when invoked
+-with `nix-build`.
++`pkgs.mkShell` is a specialized `stdenv.mkDerivation` that removes some
++repetition when using it with `nix-shell` (or `nix develop`).
+ 
+ ## Usage {#sec-pkgs-mkShell-usage}
+ 
++Here is a common usage example:
++
+ ```nix
+ { pkgs ? import <nixpkgs> {} }:
+ pkgs.mkShell {
+-  # specify which packages to add to the shell environment
+   packages = [ pkgs.gnumake ];
+-  # add all the dependencies, of the given packages, to the shell environment
+-  inputsFrom = with pkgs; [ hello gnutar ];
++
++  inputsFrom = [ pkgs.hello pkgs.gnutar ];
++
++  shellHook = ''
++    export DEBUG=1
++  '';
+ }
+ ```
++
++## Attributes
++
++* `name` (default: `nix-shell`). Set the name of the derivation.
++* `packages` (default: `[]`). Add build dependencies to the `nix-shell` environment.
++* `inputsFrom` (default: `[]`). Add build dependencies of the dependencies to the `nix-shell` environment.
++* `shellHook` (default: `""`). Bash script that is executed by `nix-shell`.
++
++... all the attributes of `stdenv.mkDerivation`.
++
++## Building the shell
++
++This derivation output will contain a text file that contains a reference to
++all the build inputs. This is useful in CI where we want to make sure that
++every derivation, and its dependencies, build properly. Or when creating a GC
++root so that the build dependencies don't get garbage-collected.
+diff --git a/pkgs/build-support/mkshell/default.nix b/pkgs/build-support/mkshell/default.nix
+index 27ee7e322624..78ec721965fe 100644
+--- a/pkgs/build-support/mkshell/default.nix
++++ b/pkgs/build-support/mkshell/default.nix
+@@ -1,9 +1,9 @@
+-{ lib, stdenv }:
++{ lib, stdenv, buildEnv }:
+ 
+ # A special kind of derivation that is only meant to be consumed by the
+ # nix-shell.
+-{
+-  # a list of packages to add to the shell environment
++{ name ? "nix-shell"
++, # a list of packages to add to the shell environment
+   packages ? [ ]
+ , # propagate all the inputs from the given derivations
+   inputsFrom ? [ ]
+@@ -15,10 +15,11 @@
+ }@attrs:
+ let
+   mergeInputs = name:
+-    (attrs.${name} or []) ++
++    (attrs.${name} or [ ]) ++
+     (lib.subtractLists inputsFrom (lib.flatten (lib.catAttrs name inputsFrom)));
+ 
+   rest = builtins.removeAttrs attrs [
++    "name"
+     "packages"
+     "inputsFrom"
+     "buildInputs"
+@@ -30,8 +31,7 @@ let
+ in
+ 
+ stdenv.mkDerivation ({
+-  name = "nix-shell";
+-  phases = [ "nobuildPhase" ];
++  inherit name;
+ 
+   buildInputs = mergeInputs "buildInputs";
+   nativeBuildInputs = packages ++ (mergeInputs "nativeBuildInputs");
+@@ -41,10 +41,14 @@ stdenv.mkDerivation ({
+   shellHook = lib.concatStringsSep "\n" (lib.catAttrs "shellHook"
+     (lib.reverseList inputsFrom ++ [ attrs ]));
+ 
+-  nobuildPhase = ''
+-    echo
+-    echo "This derivation is not meant to be built, aborting";
+-    echo
+-    exit 1
++  phases = [ "buildPhase" ];
++
++  buildPhase = ''
++    echo "-------------------------------------------" >> $out
++    echo " Do not use this file. See the mkShell doc." >>$out
++    echo "-------------------------------------------" >> $out
++    echo >> $out
++    # Record all build inputs as runtime dependencies
++    export >> $out
+   '';
+ } // rest)
