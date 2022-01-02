@@ -1,64 +1,65 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] gnome-builder: fix build
-Date: Sun, 02 Jan 2022 16:09:47 +0000
-Message-ID: <153225.patch.8b72976055c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] gnome.nautilus: fix build
+Date: Sun, 02 Jan 2022 16:09:48 +0000
+Message-ID: <153225.patch.bb54aca68873@nixpkgs.nixlore.dev>
 In-Reply-To: <153225@nixpkgs.nixlore.dev>
 References: <153225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153225/commits/8b72976055c4d51647057917e7f71ddb02140f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153225/commits/bb54aca6887399e0819673fde81aa9189a18e4b5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/editors/gnome-builder/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/core/nautilus/default.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
-index d9092b550117..0e2ffe46d208 100644
---- a/pkgs/applications/editors/gnome-builder/default.nix
-+++ b/pkgs/applications/editors/gnome-builder/default.nix
-@@ -5,6 +5,7 @@
- , appstream-glib
- , desktop-file-utils
+diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
+index 4f7df313ad52..3e45e616f4c6 100644
+--- a/pkgs/desktops/gnome/core/nautilus/default.nix
++++ b/pkgs/desktops/gnome/core/nautilus/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv
  , fetchurl
 +, fetchpatch
- , flatpak
- , gnome
- , libgit2-glib
-@@ -18,7 +19,7 @@
- , jsonrpc-glib
- , libdazzle
- , libpeas
--, libportal
-+, libportal-gtk3
- , libxml2
  , meson
  , ninja
-@@ -48,6 +49,15 @@ stdenv.mkDerivation rec {
-     sha256 = "4iUPyOnp8gAsRS5ZUNgmhXNNPESAs1Fnq1CKyHAlCeE=";
-   };
- 
-+  patches = [
-+    # Fix build with latest libportal
-+    # https://gitlab.gnome.org/GNOME/gnome-builder/-/merge_requests/486
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-builder/-/commit/b3bfa0df53a3749c3b73cb6c4bad5cab3fa549a1.patch";
-+      sha256 = "B/uCcYavFvOAPhLHZ4MRNENDd6VytILiGYwDZRUSxTE=";
-+    })
-+  ];
+ , pkg-config
+@@ -10,7 +11,7 @@
+ , wrapGAppsHook
+ , gtk3
+ , libhandy
+-, libportal
++, libportal-gtk3
+ , gnome
+ , gnome-autoar
+ , glib-networking
+@@ -52,6 +53,17 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       inherit tracker;
+     })
 +
++    # Fix build with latest libportal
++    # https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/749
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/nautilus/-/commit/55cfd66ccca391fc144f5863ff6bfc1f3b137e2d.patch";
++      sha256 = "xSb9l7xxEYpAwmdmeWT/t7Z9Ck3DPtsODzbReQW/Q70=";
++      excludes = [
++        "build-aux/flatpak/org.gnome.Nautilus.json"
++        "build-aux/flatpak/org.gnome.Nautilus.yml"
++      ];
++    })
+   ];
+ 
    nativeBuildInputs = [
-     appstream-glib
-     desktop-file-utils
-@@ -69,7 +79,7 @@ stdenv.mkDerivation rec {
-     glade
-     libgit2-glib
-     libpeas
+@@ -76,7 +88,7 @@ stdenv.mkDerivation rec {
+     gst_all_1.gst-plugins-base
+     gtk3
+     libhandy
 -    libportal
 +    libportal-gtk3
-     vte
-     gspell
-     gtk3
+     libexif
+     libnotify
+     libseccomp
