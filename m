@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfpm: 2.11.2 -> 2.11.3
-Date: Sun, 02 Jan 2022 09:15:55 +0000
-Message-ID: <153180.patch.5a57744a3205@nixpkgs.nixlore.dev>
-In-Reply-To: <153180@nixpkgs.nixlore.dev>
-References: <153180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-next] awscli: fix
+Date: Sun, 02 Jan 2022 09:34:33 +0000
+Message-ID: <153136.c1003687974@nixpkgs.nixlore.dev>
+In-Reply-To: <153136@nixpkgs.nixlore.dev>
+References: <153136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153180/commits/5a57744a320507bc72abec543037b85a23b28e43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153136#issuecomment-1003687974
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nfpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> `nimbo` will need to be addressed as well
 
-diff --git a/pkgs/tools/package-management/nfpm/default.nix b/pkgs/tools/package-management/nfpm/default.nix
-index 85d8c259d677..392a7f2e9b90 100644
---- a/pkgs/tools/package-management/nfpm/default.nix
-+++ b/pkgs/tools/package-management/nfpm/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "nfpm";
--  version = "2.11.2";
-+  version = "2.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ycb5331o/ILz+eUGGipBrjI7/pYnmHUSDRc4UNpJO5s=";
-+    sha256 = "sha256-xwziGGdFBmPpLRlBBficioULISt8WjGBocbrQUXa8CY=";
-   };
- 
-   vendorSha256 = "sha256-RaAb8QDFp/7TolsNZqcXurozr3vvK0SRyyy2h8MPhnk=";
+No thanks. `awscli` shouldn't have been in its `propagatedBuildInputs` in the first place because awscli is not a Python module. It also looks like it's not actually used anywhere by nimbo: https://github.com/nimbo-sh/nimbo/search?q=awscli
+cc @alexeyre @jozuas
