@@ -1,22 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terraform-providers: misc updates
-Date: Sun, 02 Jan 2022 13:22:58 +0000
-Message-ID: <153206.rc777210320@nixpkgs.nixlore.dev>
-In-Reply-To: <153206.patch.9abfc5e300b8@nixpkgs.nixlore.dev>
-References: <153206@nixpkgs.nixlore.dev> <153206.patch.9abfc5e300b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] wiki-js: 2.5.260 -> 2.5.268
+Date: Sun, 02 Jan 2022 13:24:00 +0000
+Message-ID: <153207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153206#discussion_r777210320
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153207
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-> @@ -824,9 +826,11 @@
->    },
->    "segment": {
->      "owner": "ajbosco",
-> +    "provider-source-address_no_registry": null,
+Bot-based backport to `release-21.11`, triggered by a label in #153004.
 
-Skipping the update script here as well, or we could move it to a separate derivation or remove it entirely.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153207
+base-commit: d1e59cfc49961e121583abe32e2f3db1550fbcff
