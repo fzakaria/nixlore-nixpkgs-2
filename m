@@ -1,28 +1,15 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udisks2: add option mountOnMedia
-Date: Sun, 02 Jan 2022 13:12:13 +0000
-Message-ID: <153098.rc777209258@nixpkgs.nixlore.dev>
-In-Reply-To: <153098.rc777201977@nixpkgs.nixlore.dev>
-References: <153098@nixpkgs.nixlore.dev> <153098.rc777201977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: update providers
+Date: Sun, 02 Jan 2022 13:15:25 +0000
+Message-ID: <153201.c1003714524@nixpkgs.nixlore.dev>
+In-Reply-To: <153201@nixpkgs.nixlore.dev>
+References: <153201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153098#discussion_r777209258
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153201#issuecomment-1003714524
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udisks2.nix b/nixos/modules/services/hardware/udisks2.nix
-> @@ -21,23 +23,43 @@ with lib;
-> [...]
-> -    systemd.tmpfiles.rules = [ "d /var/lib/udisks2 0755 root root -" ];
-> +    systemd.tmpfiles.rules = [ "d /var/lib/udisks2 0755 root root -" ]
-> +      ++ optional cfg.mountAtMedia "D! /media 0755 root root - ";
->  
->      services.udev.packages = [ pkgs.udisks2 ];
->  
-> +    services.udev.extraRules = optionalString cfg.mountAtMedia ''
-> +      ENV{ID_FS_USAGE}=="filesystem", ENV{UDISKS_FILESYSTEM_SHARED}="1"
-
-I actually took it from here:
-https://sites.google.com/site/installationubuntu/home/ubuntu-20-04/change-mountpoint-of-usb-drives
+After this PR is merged, `["cloudstack", "segment", "vthunder"]` are the only providers that don't have a `provider-source-address`. I propose that those get removed so we can remove the old support.
