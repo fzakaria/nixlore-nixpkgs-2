@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] terraform-providers.cloudstack: remove
-Date: Sun, 02 Jan 2022 13:18:49 +0000
-Message-ID: <153206.patch.34df29fb4e6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] terraform-providers.segment: remove
+Date: Sun, 02 Jan 2022 13:18:50 +0000
+Message-ID: <153206.patch.b9d21473c354@nixpkgs.nixlore.dev>
 In-Reply-To: <153206@nixpkgs.nixlore.dev>
 References: <153206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153206/commits/34df29fb4e6a835dc7bcdb00f112a95d42fe2cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153206/commits/b9d21473c354923ec5e0e1eab6e591c50e876334
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,32 +18,32 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 1 insertion(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 16daa7c0b545..16e88977d6a0 100644
+index 16e88977d6a0..96fb26079964 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
 +++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -64,6 +64,7 @@ let
-     chef = archived; # added 2022/01
-     cherryservers = archived; # added 2022/01
-     clc = archived; # added 2022/01
-+    cloudstack = throw "removed from nixpkgs"; # added 2022/01
-     cobbler = archived; # added 2022/01
-     cohesity = archived; # added 2022/01
-     dyn = archived; # added 2022/01
+@@ -87,6 +87,7 @@ let
+     rancher = archived; # added 2022/01
+     rightscale = archived; # added 2022/01
+     runscope = archived; # added 2022/01
++    segment = throw "removed from nixpkgs"; # added 2022/01
+     softlayer = archived; # added 2022/01
+     telefonicaopencloud = archived; # added 2022/01
+     terraform = archived; # added 2022/01
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 14fdd32cfae4..1c23b8af5509 100644
+index 1c23b8af5509..a473bfa00740 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -187,13 +187,6 @@
-     "sha256": "052pa17a77fkmhvygfgmpz87xlc08qvz1apzc2scg2449xfdv7zb",
-     "version": "2.1.2"
+@@ -815,13 +815,6 @@
+     "vendorSha256": null,
+     "version": "1.2.0"
    },
--  "cloudstack": {
--    "owner": "terraform-providers",
--    "repo": "terraform-provider-cloudstack",
--    "rev": "v0.3.0",
--    "sha256": "0zmyww6z3j839ydlmv254hr8gcsixng4lcvmiwkhxb3hj1nw8hcw",
--    "version": "0.3.0"
+-  "segment": {
+-    "owner": "ajbosco",
+-    "repo": "terraform-provider-segment",
+-    "rev": "v0.2.0",
+-    "sha256": "0ic5b9djhnb1bs2bz3zdprgy3r55dng09xgc4d9l9fyp85g2amaz",
+-    "version": "0.2.0"
 -  },
-   "constellix": {
+   "selectel": {
      "owner": "terraform-providers",
-     "repo": "terraform-provider-constellix",
+     "repo": "terraform-provider-selectel",
