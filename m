@@ -1,17 +1,17 @@
-From: "lrewega" <lrewega@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.0.0-rc8 -> 1.0.0-rc10
-Date: Sun, 02 Jan 2022 19:34:49 +0000
-Message-ID: <153232.r842439840@nixpkgs.nixlore.dev>
-In-Reply-To: <153232@nixpkgs.nixlore.dev>
-References: <153232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib: Add helpers for finding schema datadir
+Date: Sun, 02 Jan 2022 19:35:58 +0000
+Message-ID: <153246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153232#pullrequestreview-842439840
-X-GitHub-Login: lrewega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153246
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It is commonly needed for test environments.
 
-Reviewed-by: lrewega <lrewega@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153246
+base-commit: 6bc440d8344b16be37a441e8555e8ca9e07d90a7
