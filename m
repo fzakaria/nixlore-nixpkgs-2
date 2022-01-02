@@ -1,20 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: Omit `--adapter` from invocations if `null` supplied
-Date: Sun, 02 Jan 2022 14:20:24 +0000
-Message-ID: <153147.c1003723255@nixpkgs.nixlore.dev>
-In-Reply-To: <153147@nixpkgs.nixlore.dev>
-References: <153147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.11] glibc: 2.33-59 -> 2.33-62
+Date: Sun, 02 Jan 2022 14:20:38 +0000
+Message-ID: <153216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153147#issuecomment-1003723255
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153216
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could use null here instead of the empty string. I have to say I don't have a strong opinion either way.
+Bot-based backport to `staging-21.11`, triggered by a label in #152235.
 
-I don't see any problem with the change. Leaving a couple of days for other people to comment.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Feel free to ping me again in case this is forgotten.
-Thank you for your contribution!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153216
+base-commit: a0a081735cbe84c22e2aca347780ae056f07e3fc
