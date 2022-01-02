@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mlgmpidl: 1.2.12 -> 1.2.14
-Date: Sun, 02 Jan 2022 06:32:42 +0000
-Message-ID: <153168.patch.0e8dc306ea67@nixpkgs.nixlore.dev>
-In-Reply-To: <153168@nixpkgs.nixlore.dev>
-References: <153168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.manimpango: 0.4.0 -> 0.4.0.post0
+Date: Sun, 02 Jan 2022 06:51:01 +0000
+Message-ID: <153164.merged.1641106261@nixpkgs.nixlore.dev>
+In-Reply-To: <153164@nixpkgs.nixlore.dev>
+References: <153164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153168/commits/0e8dc306ea677ca817345b9aa62b5a2562031917
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153164
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mlgmpidl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/mlgmpidl/default.nix b/pkgs/development/ocaml-modules/mlgmpidl/default.nix
-index a0026e3a8ca8..ee4b7850e33b 100644
---- a/pkgs/development/ocaml-modules/mlgmpidl/default.nix
-+++ b/pkgs/development/ocaml-modules/mlgmpidl/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "ocaml${ocaml.version}-mlgmpidl-${version}";
--  version = "1.2.12";
-+  version = "1.2.14";
-   src = fetchFromGitHub {
-     owner = "nberth";
-     repo = "mlgmpidl";
-     rev = version;
--    sha256 = "17xqiclaqs4hmnb92p9z6z9a1xfr31vcn8nlnj8ykk57by31vfza";
-+    sha256 = "sha256-11oO/WUXhkhju94T5qWegpcQEIAqSLiESZFcX8t4PPM=";
-   };
- 
-   buildInputs = [ perl gmp mpfr ocaml findlib camlidl ];
+Merged into master as 817d1854e1255e6c521339582c45bcc48864487b.
