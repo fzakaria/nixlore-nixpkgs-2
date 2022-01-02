@@ -1,41 +1,54 @@
-From: "steamwalker" <steamwalker@users.noreply.github.com>
+From: "Steamwalker" <steamwalker@xs4all.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abiword: 3.0.4 -> 3.0.5
-Date: Sun, 02 Jan 2022 12:02:10 +0000
-Message-ID: <153198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abiword: 3.0.4 -> 3.0.5
+Date: Sun, 02 Jan 2022 12:02:11 +0000
+Message-ID: <153198.patch.843bac6005e2@nixpkgs.nixlore.dev>
+In-Reply-To: <153198@nixpkgs.nixlore.dev>
+References: <153198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153198/commits/843bac6005e26b1823dfc2ebb1c1f697c48549d3
 X-GitHub-Login: steamwalker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Simple version bump
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153198
-base-commit: 128812757bdd3d06a4d8d9d87d26d656def5d644
+ pkgs/applications/office/abiword/default.nix | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/office/abiword/default.nix b/pkgs/applications/office/abiword/default.nix
+index 0554713feb89..c064ea94d04e 100644
+--- a/pkgs/applications/office/abiword/default.nix
++++ b/pkgs/applications/office/abiword/default.nix
+@@ -5,29 +5,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "abiword";
+-  version = "3.0.4";
++  version = "3.0.5";
+ 
+   src = fetchurl {
+     url = "https://www.abisource.com/downloads/abiword/${version}/source/${pname}-${version}.tar.gz";
+-    sha256 = "1mx5l716n0z5788i19qmad30cck4v9ggr071cafw2nrf375rcc79";
++    hash = "sha256-ElckfplwUI1tFFbT4zDNGQnEtCsl4PChvDJSbW86IbQ=";
+   };
+ 
+   enableParallelBuilding = true;
+ 
+-  patches = [
+-    # Switch to using enchant2; note by the next update enchant2 should be
+-    # default and this patch can be removed.
+-    # https://github.com/NixOS/nixpkgs/issues/38506
+-    (fetchurl {
+-      url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/d3ff951d3c7249927e7113b3de1653031db24596/abiword/trunk/enchant-2.1.patch";
+-      sha256 = "444dc2aadea3c80310a509b690097541573f6d2652c573d04da66a0f385fcfb2";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace configure --replace 'enchant >=' 'enchant-2 >='
+-  '';
+-
+   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+ 
+   buildInputs = [
