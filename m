@@ -1,41 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.attrs: 21.2.0 -> 21.4.0
-Date: Sun, 02 Jan 2022 20:23:45 +0000
-Message-ID: <153253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.attrs: 21.2.0 -> 21.4.0
+Date: Sun, 02 Jan 2022 20:23:46 +0000
+Message-ID: <153253.patch.041a4d8e99fe@nixpkgs.nixlore.dev>
+In-Reply-To: <153253@nixpkgs.nixlore.dev>
+References: <153253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153253/commits/041a4d8e99febe3034f81aea1eddaf16366e22b3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/python-attrs/attrs/releases/tag/21.4.0
-https://github.com/python-attrs/attrs/releases/tag/21.3.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153253
-base-commit: 281f4c06cebcd279cb1e33b4dbade3d73fb0f748
+ pkgs/development/python-modules/attrs/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/attrs/default.nix b/pkgs/development/python-modules/attrs/default.nix
+index 08730e3d689e..4b10f4203e8b 100644
+--- a/pkgs/development/python-modules/attrs/default.nix
++++ b/pkgs/development/python-modules/attrs/default.nix
+@@ -6,14 +6,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "attrs";
+-  version = "21.2.0";
++  version = "21.4.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ef6aaac3ca6cd92904cdd0d83f629a15f18053ec84e6432106f7a4d04ae4f5fb";
++    hash = "sha256-YmuoI0IR25joad92IwoTfExAoS1yRFxF1fW3FvB24v0=";
+   };
+ 
+-  outputs = [ "out" "testout" ];
++  outputs = [
++    "out"
++    "testout"
++  ];
+ 
+   postInstall = ''
+     # Install tests as the tests output.
+@@ -21,7 +24,9 @@ buildPythonPackage rec {
+     cp -R tests $testout/tests
+   '';
+ 
+-  pythonImportsCheck = [ "attr" ];
++  pythonImportsCheck = [
++    "attr"
++  ];
+ 
+   # pytest depends on attrs, so we can't do this out-of-the-box.
+   # Instead, we do this as a passthru.tests test.
+@@ -35,5 +40,6 @@ buildPythonPackage rec {
+     description = "Python attributes without boilerplate";
+     homepage = "https://github.com/hynek/attrs";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }
