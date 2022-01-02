@@ -1,167 +1,139 @@
 From: "cwyc" <16950437+cwyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] added package test for gdk-pixbuf multiple file functionality will be squashed before merging
-Date: Sun, 02 Jan 2022 23:13:16 +0000
-Message-ID: <153275.patch.a4e5e1edd132@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] updated documentation will squash before merge
+Date: Sun, 02 Jan 2022 23:13:17 +0000
+Message-ID: <153275.patch.0b5b13b36df4@nixpkgs.nixlore.dev>
 In-Reply-To: <153275@nixpkgs.nixlore.dev>
 References: <153275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153275/commits/a4e5e1edd1325c30992f3478696af86eb62c419d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153275/commits/0b5b13b36df4f580f2c34c965c37f55db1bf3f4c
 X-GitHub-Login: cwyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gdk-pixbuf/default.nix          |  2 +
- .../multiple-module-files-test/default.nix    | 34 ++++++++
- .../multiple-module-files-test/sample.svg     | 79 +++++++++++++++++++
- 3 files changed, 115 insertions(+)
- create mode 100644 pkgs/development/libraries/gdk-pixbuf/multiple-module-files-test/default.nix
- create mode 100644 pkgs/development/libraries/gdk-pixbuf/multiple-module-files-test/sample.svg
+ doc/languages-frameworks/gnome.section.md     |  2 +-
+ .../from_md/release-notes/rl-2211.section.xml | 50 +++++++++++++++++++
+ .../manual/release-notes/rl-2205.section.md   | 11 ----
+ .../manual/release-notes/rl-2211.section.md   | 11 ++++
+ 4 files changed, 62 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index 24c8558c186e..6f058718ab94 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -19,6 +19,7 @@
- , doCheck ? false
- , makeWrapper
- , lib
-+, callPackage
- , withIntrospection ? (stdenv.buildPlatform == stdenv.hostPlatform)
- , gobject-introspection
- }:
-@@ -140,6 +141,7 @@ stdenv.mkDerivation rec {
+diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
+index 73f296737a40..f05ca6dc1a44 100644
+--- a/doc/languages-frameworks/gnome.section.md
++++ b/doc/languages-frameworks/gnome.section.md
+@@ -38,7 +38,7 @@ GTK applications typically use [GdkPixbuf](https://developer.gnome.org/gdk-pixbu
  
-     tests = {
-       installedTests = nixosTests.installed-tests.gdk-pixbuf;
-+      multiple-module-files = callPackage ./multiple-module-files-test {};
-     };
+ Each loader package will contain a `lib/gdk-pixbuf-2.0/2.10.0/loaders.cache` file containing information about the available loaders. GdkPixbuf looks for these files in the `GDK_PIXBUF_MODULE_FILE` environment variable. Although upstream GdkPixbuf only supports a single file, in nixpkgs it is patched to accept multiple files, separated by `:`.
  
-     # gdk_pixbuf_moduledir variable from gdk-pixbuf-2.0.pc
-diff --git a/pkgs/development/libraries/gdk-pixbuf/multiple-module-files-test/default.nix b/pkgs/development/libraries/gdk-pixbuf/multiple-module-files-test/default.nix
-new file mode 100644
-index 000000000000..f56c0e509f22
---- /dev/null
-+++ b/pkgs/development/libraries/gdk-pixbuf/multiple-module-files-test/default.nix
-@@ -0,0 +1,34 @@
-+# Simple tests for multiple module files functionality.
-+# In the future, would like to test precedence, more than two files, unexpected inputs/fuzzing.
-+{ runCommand, gdk-pixbuf, librsvg}:
-+runCommand "pixbuf-mmf-test" {} ''
-+  mkdir -p $out
-+  set +e
+-[`wrapGAppsHook`](#ssec-gnome-hooks-wrapgappshook) handles setting `GDK_PIXBUF_MODULE_FILE` for GTK apps. If you're manually constructing a wrapper, consider `--prefix`ing the variable rather than overwriting it, so that users can extend your program's capabilities through `services.xserver.gdk-pixbuf.modulePackages`.
++[`wrapGAppsHook`](#ssec-gnome-hooks-wrapgappshook) handles setting `GDK_PIXBUF_MODULE_FILE` for GTK apps. If you're manually constructing a wrapper (`wrapGAppsHook` is preferred), consider `--prefix`ing the variable rather than overwriting it, so that users can extend your program's capabilities through `services.xserver.gdk-pixbuf.modulePackages`.
+ 
+ ### Icons {#ssec-gnome-icons}
+ 
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 79268b398e60..5cb82edf1ae1 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -31,6 +31,56 @@
+           <literal>stdenv.buildPlatform.canExecute stdenv.hostPlatform</literal>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          How <literal>gdk-pixbuf</literal> modules are set has changed.
++        </para>
++        <itemizedlist spacing="compact">
++          <listitem>
++            <para>
++              <literal>gdk-pixbuf</literal> has been patched to accept
++              multiple <literal>loaders.cache</literal> files in
++              <literal>$GDK_PIXBUF_MODULE_FILE</literal>, separated by
++              <literal>:</literal>
++            </para>
++          </listitem>
++          <listitem>
++            <para>
++              Setting modules through <literal>wrapGAppsHook</literal>
++              (preferred method): <literal>wrapGAppsHook</literal> now
++              automatically includes modules from
++              <literal>gdk-pixbuf</literal> and
++              <literal>librsvg</literal>. This is backwards-compatible
++              for most packages. It no longer looks for a module file in
++              <literal>$GDK_PIXBUF_MODULE_FILE</literal> in the build
++              environment, <literal>gdk-pixbuf</literal> no longer sets
++              it when added to <literal>buildInputs</literal>, and you
++              no longer need to add <literal>gdk-pixbuf</literal> or
++              <literal>librsvg</literal> to
++              <literal>buildInputs</literal> unless the program directly
++              depends on it. To include additional gdk-pixbuf modules,
++              set <literal>extraGdkPixbufModules</literal> with an array
++              of packages.
++            </para>
++          </listitem>
++          <listitem>
++            <para>
++              Manually wrapping
++              <literal>$GDK_PIXBUF_MODULE_FILE</literal>: The
++              <literal>librsvg</literal> loaders.cache still contains
++              all of the loaders from <literal>gdk-pixbuf</literal>.
++              This might change in the future, so it is recommended that
++              you explicitly include both. As this change allows users
++              to extend programs with their own loaders, it is
++              recommended that you <literal>--prefix</literal> rather
++              than <literal>--set</literal>
++              <literal>$GDK_PIXBUF_MODULE_FILE</literal> with your
++              values. For example:
++              <literal>makeWrapper ... --prefix GDK_PIXBUF_MODULE_FILE : &quot;${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache:${gdk-pixbuf}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache&quot;</literal>
++            </para>
++          </listitem>
++        </itemizedlist>
++      </listitem>
+       <listitem>
+         <para>
+           PHP now defaults to PHP 8.1, updated from 8.0.
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 54195172fd45..edb3758dd2f1 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -621,17 +621,6 @@ In addition to numerous new and upgraded packages, this release has the followin
+   To import that data after to the upgrade, run
+   `sudo -u epgstation epgstation run v1migrate /tmp/epgstation.bak`
+ 
+-- How `gdk-pixbuf` modules are set has changed.
+-  - `gdk-pixbuf` has been patched to accept multiple `loaders.cache` files in `$GDK_PIXBUF_MODULE_FILE`, separated by `:`
+-  - Setting modules through `wrapGAppsHook`: 
+-    `wrapGAppsHook` now automatically includes modules from `gdk-pixbuf` and `librsvg`. This is backwards-compatible for most packages.
+-    It no longer looks for a module file in `$GDK_PIXBUF_MODULE_FILE` in the build environment, `gdk-pixbuf` no longer sets it when added to `buildInputs`, and you no longer need to add `gdk-pixbuf` or `librsvg` to `buildInputs` unless the program directly depends on it.
+-    To include additional gdk-pixbuf modules, set `extraGdkPixbufModules` with an array of packages.
+-  - Manually wrapping `$GDK_PIXBUF_MODULE_FILE`:
+-    The `librsvg` loaders.cache still contains all of the loaders from `gdk-pixbuf`. This might change in the future, so it is recommended that you explicitly include both.
+-    As this change allows users to extend programs with their own loaders, it is recommended that you `--prefix` rather than `--set` `$GDK_PIXBUF_MODULE_FILE` with your values.
+-    For example: `makeWrapper ... --prefix GDK_PIXBUF_MODULE_FILE : "${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache:${gdk-pixbuf}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"`
+-
+ - `switch-to-configuration` (the script that is run when running `nixos-rebuild switch` for example) has been reworked
+     * The interface that allows activation scripts to restart units has been streamlined. Restarting and reloading is now done by a single file `/run/nixos/activation-restart-list` that honors `restartIfChanged` and `reloadIfChanged` of the units.
+         * Preferring to reload instead of restarting can still be achieved using `/run/nixos/activation-reload-list`.
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 7d2eacce57fe..1deb01105c95 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -17,6 +17,17 @@ In addition to numerous new and upgraded packages, this release has the followin
+   built for `stdenv.hostPlatform` (i.e. produced by `stdenv.cc`) by evaluating
+   `stdenv.buildPlatform.canExecute stdenv.hostPlatform`.
+ 
++- How `gdk-pixbuf` modules are set has changed.
++  - `gdk-pixbuf` has been patched to accept multiple `loaders.cache` files in `$GDK_PIXBUF_MODULE_FILE`, separated by `:`
++  - Setting modules through `wrapGAppsHook` (preferred method):
++    `wrapGAppsHook` now automatically includes modules from `gdk-pixbuf` and `librsvg`. This is backwards-compatible for most packages.
++    It no longer looks for a module file in `$GDK_PIXBUF_MODULE_FILE` in the build environment, `gdk-pixbuf` no longer sets it when added to `buildInputs`, and you no longer need to add `gdk-pixbuf` or `librsvg` to `buildInputs` unless the program directly depends on it.
++    To include additional gdk-pixbuf modules, set `extraGdkPixbufModules` with an array of packages.
++  - Manually wrapping `$GDK_PIXBUF_MODULE_FILE`:
++    The `librsvg` loaders.cache still contains all of the loaders from `gdk-pixbuf`. This might change in the future, so it is recommended that you explicitly include both.
++    As this change allows users to extend programs with their own loaders, it is recommended that you `--prefix` rather than `--set` `$GDK_PIXBUF_MODULE_FILE` with your values.
++    For example: `makeWrapper ... --prefix GDK_PIXBUF_MODULE_FILE : "${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache:${gdk-pixbuf}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"`
 +
-+  function test {
-+    modulepath=$1
-+    testfile=$2
-+    GDK_PIXBUF_MODULE_FILE=$modulepath ${gdk-pixbuf}/bin/gdk-pixbuf-thumbnailer $testfile $out/$(basename $testfile) > /dev/null
-+  }
-+
-+  test ${gdk-pixbuf}/${gdk-pixbuf.cacheFile} ${./sample.svg}
-+  if ! (($?)); then
-+    >&2 echo "This shouldn't happen? SVG parsing succeeded even though librsvg wasn't supplied."
-+    exit 1
-+  fi
-+
-+  test ${gdk-pixbuf}/${gdk-pixbuf.cacheFile}:${librsvg}/${gdk-pixbuf.cacheFile} ${./sample.svg}
-+  if (($?)); then
-+    >&2 echo "Test failed."
-+    exit 1
-+  fi
-+
-+  test ${librsvg}/${gdk-pixbuf.cacheFile}:${gdk-pixbuf}/${gdk-pixbuf.cacheFile} ${./sample.svg}
-+  if (($?)); then
-+    >&2 echo "Test failed."
-+    exit 1
-+  fi
-+
-+  set -e
-+  exit 0
-+''
-diff --git a/pkgs/development/libraries/gdk-pixbuf/multiple-module-files-test/sample.svg b/pkgs/development/libraries/gdk-pixbuf/multiple-module-files-test/sample.svg
-new file mode 100644
-index 000000000000..22bd85d520bc
---- /dev/null
-+++ b/pkgs/development/libraries/gdk-pixbuf/multiple-module-files-test/sample.svg
-@@ -0,0 +1,79 @@
-+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-+<!-- Created with Inkscape (http://www.inkscape.org/) -->
-+
-+<svg
-+   width="500"
-+   height="500"
-+   viewBox="0 0 132.29166 132.29167"
-+   version="1.1"
-+   id="svg5"
-+   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
-+   sodipodi:docname="sample.svg"
-+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-+   xmlns="http://www.w3.org/2000/svg"
-+   xmlns:svg="http://www.w3.org/2000/svg">
-+  <sodipodi:namedview
-+     id="namedview7"
-+     pagecolor="#ffffff"
-+     bordercolor="#666666"
-+     borderopacity="1.0"
-+     inkscape:pageshadow="2"
-+     inkscape:pageopacity="0.0"
-+     inkscape:pagecheckerboard="0"
-+     inkscape:document-units="mm"
-+     showgrid="false"
-+     units="px"
-+     width="500px"
-+     inkscape:zoom="0.64052329"
-+     inkscape:cx="272.4335"
-+     inkscape:cy="254.47943"
-+     inkscape:window-width="1920"
-+     inkscape:window-height="1043"
-+     inkscape:window-x="0"
-+     inkscape:window-y="0"
-+     inkscape:window-maximized="1"
-+     inkscape:current-layer="layer1" />
-+  <defs
-+     id="defs2" />
-+  <g
-+     inkscape:label="Layer 1"
-+     inkscape:groupmode="layer"
-+     id="layer1">
-+    <circle
-+       style="fill:none;stroke:#000000;stroke-width:0.529167"
-+       id="path850"
-+       cx="38.309357"
-+       cy="-40.626446"
-+       r="29.084583"
-+       transform="scale(1,-1)" />
-+    <circle
-+       style="fill:none;stroke:#000000;stroke-width:0.529167"
-+       id="circle932"
-+       cx="92.564011"
-+       cy="-79.005188"
-+       r="29.084583"
-+       transform="scale(1,-1)" />
-+    <circle
-+       style="fill:none;stroke:#000000;stroke-width:0.529167"
-+       id="circle934"
-+       cx="40.876545"
-+       cy="-90.781021"
-+       r="29.084583"
-+       transform="scale(1,-1)" />
-+    <circle
-+       style="fill:none;stroke:#000000;stroke-width:0.529167"
-+       id="circle936"
-+       cx="81.925743"
-+       cy="-43.756771"
-+       r="29.084583"
-+       transform="scale(1,-1)" />
-+    <circle
-+       style="fill:none;stroke:#000000;stroke-width:0.529167"
-+       id="circle938"
-+       cx="58.809753"
-+       cy="-77.635269"
-+       r="29.084583"
-+       transform="scale(1,-1)" />
-+  </g>
-+</svg>
+ - PHP now defaults to PHP 8.1, updated from 8.0.
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
