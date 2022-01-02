@@ -1,41 +1,48 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] isabelle: Use vampire and eprover from nixpkgs
-Date: Sun, 02 Jan 2022 10:42:06 +0000
-Message-ID: <153190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vampire: 4.5.1 -> 4.6.1
+Date: Sun, 02 Jan 2022 10:42:07 +0000
+Message-ID: <153190.patch.b54e5a841b21@nixpkgs.nixlore.dev>
+In-Reply-To: <153190@nixpkgs.nixlore.dev>
+References: <153190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153190/commits/b54e5a841b2118a51397eefaab2408daaa5e99e5
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The newest version of vampire is no longer under an unfree license, it changed to BSD3. This PR updates vampire and replaces it and eprover for isabelle. `spass` was not replaced because apparently there are some isabelle specific patches.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153190
-base-commit: 6bc440d8344b16be37a441e8555e8ca9e07d90a7
+ pkgs/applications/science/logic/vampire/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/vampire/default.nix b/pkgs/applications/science/logic/vampire/default.nix
+index b88544544462..307c75b272bc 100644
+--- a/pkgs/applications/science/logic/vampire/default.nix
++++ b/pkgs/applications/science/logic/vampire/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vampire";
+-  version = "4.5.1";
++  version = "4.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "vprover";
+     repo = "vampire";
+-    rev = version;
+-    sha256 = "0q9gqyq96amdnhxgwjyv0r2sxakikp3jvmizgj2h0spfz643p8db";
++    rev = "v${version}";
++    sha256 = "0z71nxjak3ibp842r8iv37w1x3cbkrmjs88lpvxqb4sgrbyk38zd";
+   };
+ 
+   buildInputs = [ z3 zlib ];
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://vprover.github.io/";
+     description = "The Vampire Theorem Prover";
+     platforms = platforms.unix;
+-    license = licenses.unfree;
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ gebner ];
+   };
+ }
