@@ -1,64 +1,64 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nymphrpc: init at 0.1-alpha1
-Date: Sun, 02 Jan 2022 19:52:16 +0000
-Message-ID: <153249.patch.ff090a9a35c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libnymphcast: init at 0.1-beta0
+Date: Sun, 02 Jan 2022 19:52:17 +0000
+Message-ID: <153249.patch.e941e3cd3ce2@nixpkgs.nixlore.dev>
 In-Reply-To: <153249@nixpkgs.nixlore.dev>
 References: <153249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153249/commits/ff090a9a35c6de3911eaafd407ff37b9893ec3d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153249/commits/e941e3cd3ce2502d9029730482e80862f531575e
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/nymphrpc/default.nix            | 25 +++++++++++++++++++
+ .../libraries/libnymphcast/default.nix        | 25 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/nymphrpc/default.nix
+ create mode 100644 pkgs/development/libraries/libnymphcast/default.nix
 
-diff --git a/pkgs/development/libraries/nymphrpc/default.nix b/pkgs/development/libraries/nymphrpc/default.nix
+diff --git a/pkgs/development/libraries/libnymphcast/default.nix b/pkgs/development/libraries/libnymphcast/default.nix
 new file mode 100644
-index 000000000000..6c307443c8c6
+index 000000000000..fad98e95c8a3
 --- /dev/null
-+++ b/pkgs/development/libraries/nymphrpc/default.nix
++++ b/pkgs/development/libraries/libnymphcast/default.nix
 @@ -0,0 +1,25 @@
-+{ stdenv, lib, fetchFromGitHub, poco }:
++{ stdenv, lib, fetchFromGitHub, nymphrpc, poco }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "NymphRPC";
-+  version = "0.1-alpha1";
++  pname = "libnymphcast";
++  version = "0.1-beta0";
 +
 +  src = fetchFromGitHub {
 +    owner = "MayaPosch";
-+    repo = "NymphRPC";
++    repo = "libnymphcast";
 +    rev = "v${version}";
-+    sha256 = "sha256-UkCO/dPJBero/RLGs3CAuwasLhql1g3mVwKpmPkIXQY=";
++    sha256 = "sha256-+3V5ujwamh9SQSBY+P1WHldatsbGzqBwJ6xY6ZN4FJc=";
 +  };
 +
 +  installFlags = [ "PREFIX=${placeholder "out"}" ];
 +
-+  buildInputs = [ poco ];
++  buildInputs = [ nymphrpc poco ];
 +
 +  meta = with lib; {
-+    description = "A compact, C++-based Remote Procedure Call (RPC) library";
-+    homepage = "https://github.com/MayaPosch/NymphRPC";
++    description = "A library containing the core functionality for a NymphCast client";
++    homepage = "https://github.com/MayaPosch/libnymphcast";
 +    license = with licenses; [ bsd3 ];
 +    maintainers = with maintainers; [ aanderse ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7deb5366ec85..dca40c69e248 100644
+index dca40c69e248..4a3ca7e764da 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27402,6 +27402,8 @@ with pkgs;
+@@ -26860,6 +26860,8 @@ with pkgs;
  
-   nwg-wrapper = callPackage ../applications/misc/nwg-wrapper { };
+   liblinphone = callPackage ../development/libraries/liblinphone { };
  
-+  nymphrpc = callPackage ../development/libraries/nymphrpc { };
++  libnymphcast = callPackage ../development/libraries/libnymphcast { };
 +
-   ocenaudio = callPackage ../applications/audio/ocenaudio { };
+   links2 = callPackage ../applications/networking/browsers/links2 { };
  
-   onlyoffice-bin = callPackage ../applications/office/onlyoffice-bin { };
+   linphone = libsForQt5.callPackage ../applications/networking/instant-messengers/linphone { };
