@@ -1,51 +1,276 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sgx-sdk, sgx-psw: improve samples
-Date: Sun, 02 Jan 2022 18:25:06 +0000
-Message-ID: <153237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sgx-sdk, sgx-psw: improve samples
+Date: Sun, 02 Jan 2022 18:25:07 +0000
+Message-ID: <153237.patch.9dac06a14dde@nixpkgs.nixlore.dev>
+In-Reply-To: <153237@nixpkgs.nixlore.dev>
+References: <153237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153237/commits/9dac06a14ddeef95b103a91579a5aa7d8b6ebe8a
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Make it easier to review updates to `sgx-{sdk,psw}` on machines with
 actual SGX hardware support. The passthru tests build and run the SGX
 samples in simulation mode which works without any hardware support. To
 run the samples on a machine with SGX hardware support, issue the
 following command:
+
 ```bash
  $(nix-build -A sgx-sdk.runTestsHW)/bin/run-tests-hw
 ```
+
 Make sure the SGX AESM daemon is running as some tests require it. See
 the `services.aesmd.*` NixOS module options and the `sgx-psw` package
 for details.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153237
-base-commit: 6a5fad6a02ee0a5e22907e6b1f2e4a30d5ba4436
+ .../os-specific/linux/sgx/samples/default.nix | 109 ++++++++++++++++++
+ pkgs/os-specific/linux/sgx/sdk/default.nix    |  24 +++-
+ pkgs/os-specific/linux/sgx/sdk/samples.nix    |  63 ----------
+ 3 files changed, 131 insertions(+), 65 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/sgx/samples/default.nix
+ delete mode 100644 pkgs/os-specific/linux/sgx/sdk/samples.nix
+
+diff --git a/pkgs/os-specific/linux/sgx/samples/default.nix b/pkgs/os-specific/linux/sgx/samples/default.nix
+new file mode 100644
+index 000000000000..f9c5ae450545
+--- /dev/null
++++ b/pkgs/os-specific/linux/sgx/samples/default.nix
+@@ -0,0 +1,109 @@
++{ stdenv
++, lib
++, makeWrapper
++, sgx-sdk
++, sgx-psw
++, which
++  # "SIM" or "HW"
++, sgxMode
++}:
++let
++  isSimulation = sgxMode == "SIM";
++  buildSample = name: stdenv.mkDerivation {
++    pname = name;
++    version = sgxMode;
++
++    src = sgx-sdk.out;
++    sourceRoot = "${sgx-sdk.name}/share/SampleCode/${name}";
++
++    nativeBuildInputs = [
++      makeWrapper
++      which
++    ];
++
++    buildInputs = [
++      sgx-sdk
++    ];
++
++    # The samples don't have proper support for parallel building
++    # causing them to fail randomly.
++    enableParallelBuilding = false;
++
++    buildFlags = [
++      "SGX_MODE=${sgxMode}"
++    ];
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/{bin,lib}
++      install -m 755 app $out/bin
++      install *.so $out/lib
++
++      wrapProgram "$out/bin/app" \
++        --run "cd $out/lib" \
++        ${lib.optionalString (!isSimulation)
++        ''--prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ sgx-psw ]}"''}
++
++      runHook postInstall
++    '';
++
++    # Breaks the signature of the enclaves
++    dontFixup = true;
++
++    # We don't have access to real SGX hardware during the build
++    doInstallCheck = isSimulation;
++    installCheckPhase = ''
++      runHook preInstallCheck
++
++      pushd /
++      echo a | $out/bin/app
++      popd
++
++      runHook preInstallCheck
++    '';
++  };
++in
++{
++  cxx11SGXDemo = buildSample "Cxx11SGXDemo";
++  localAttestation = (buildSample "LocalAttestation").overrideAttrs (oldAttrs: {
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/{bin,lib}
++      install -m 755 bin/app* $out/bin
++      install bin/*.so $out/lib
++
++      for bin in $out/bin/*; do
++        wrapProgram $bin \
++          --run "cd $out/lib" \
++          ${lib.optionalString (!isSimulation)
++          ''--prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ sgx-psw ]}"''}
++      done
++
++      runHook postInstall
++    '';
++  });
++  powerTransition = buildSample "PowerTransition";
++  protobufSGXDemo = buildSample "ProtobufSGXDemo";
++  remoteAttestation = (buildSample "RemoteAttestation").overrideAttrs (oldAttrs: {
++    # Makefile sets rpath to point to $TMPDIR
++    preFixup = ''
++      patchelf --remove-rpath $out/bin/app
++    '';
++
++    postInstall = ''
++      install sample_libcrypto/*.so $out/lib
++    '';
++  });
++  sampleEnclave = buildSample "SampleEnclave";
++  sampleEnclavePCL = buildSample "SampleEnclavePCL";
++  sampleEnclaveGMIPP = buildSample "SampleEnclaveGMIPP";
++  sealUnseal = (buildSample "SealUnseal").overrideAttrs (oldAttrs: {
++    prePatch = ''
++      substituteInPlace App/App.cpp \
++        --replace '"sealed_data_blob.txt"' '"/tmp/sealed_data_blob.txt"'
++    '';
++  });
++  switchless = buildSample "Switchless";
++}
+diff --git a/pkgs/os-specific/linux/sgx/sdk/default.nix b/pkgs/os-specific/linux/sgx/sdk/default.nix
+index 18876f927e80..0a80040f33a7 100644
+--- a/pkgs/os-specific/linux/sgx/sdk/default.nix
++++ b/pkgs/os-specific/linux/sgx/sdk/default.nix
+@@ -3,15 +3,16 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , fetchzip
+-, callPackage
+ , autoconf
+ , automake
+ , binutils
++, callPackage
+ , cmake
+ , file
+ , gdb
+ , git
+ , libtool
++, linkFarmFromDrvs
+ , nasm
+ , ocaml
+ , ocamlPackages
+@@ -20,6 +21,7 @@
+ , python3
+ , texinfo
+ , validatePkgConfig
++, writeShellApplication
+ , writeShellScript
+ , writeText
+ , debug ? false
+@@ -257,7 +259,25 @@ stdenv.mkDerivation rec {
+     postHooks+=(sgxsdk)
+   '';
+ 
+-  passthru.tests = callPackage ./samples.nix { };
++  passthru.tests = callPackage ../samples { sgxMode = "SIM"; };
++
++  # Run tests in SGX hardware mode on an SGX-enabled machine
++  # $(nix-build -A sgx-sdk.runTestsHW)/bin/run-tests-hw
++  passthru.runTestsHW =
++    let
++      testsHW = lib.filterAttrs (_: v: v ? "name") (callPackage ../samples { sgxMode = "HW"; });
++      testsHWLinked = linkFarmFromDrvs "sgx-samples-hw-bundle" (lib.attrValues testsHW);
++    in
++    writeShellApplication {
++      name = "run-tests-hw";
++      text = ''
++        for test in ${testsHWLinked}/*; do
++          printf '*** Running test %s ***\n\n' "$(basename "$test")"
++          printf 'a\n' | "$test/bin/app"
++          printf '\n'
++        done
++      '';
++    };
+ 
+   meta = with lib; {
+     description = "Intel SGX SDK for Linux built with IPP Crypto Library";
+diff --git a/pkgs/os-specific/linux/sgx/sdk/samples.nix b/pkgs/os-specific/linux/sgx/sdk/samples.nix
+deleted file mode 100644
+index 21b31f824476..000000000000
+--- a/pkgs/os-specific/linux/sgx/sdk/samples.nix
++++ /dev/null
+@@ -1,63 +0,0 @@
+-{ stdenv
+-, sgx-sdk
+-, which
+-}:
+-let
+-  buildSample = name: stdenv.mkDerivation rec {
+-    inherit name;
+-
+-    src = sgx-sdk.out;
+-    sourceRoot = "${sgx-sdk.name}/share/SampleCode/${name}";
+-
+-    buildInputs = [
+-      sgx-sdk
+-    ];
+-
+-    # The samples don't have proper support for parallel building
+-    # causing them to fail randomly.
+-    enableParallelBuilding = false;
+-
+-    buildFlags = [
+-      "SGX_MODE=SIM"
+-    ];
+-
+-    installPhase = ''
+-      mkdir $out
+-      install -m 755 app $out/app
+-      install *.so $out/
+-    '';
+-
+-    doInstallCheck = true;
+-    installCheckInputs = [ which ];
+-    installCheckPhase = ''
+-      pushd $out
+-      ./app
+-      popd
+-    '';
+-  };
+-in
+-{
+-  cxx11SGXDemo = buildSample "Cxx11SGXDemo";
+-  localAttestation = (buildSample "LocalAttestation").overrideAttrs (oldAttrs: {
+-    installPhase = ''
+-      mkdir $out
+-      cp -r bin/. $out/
+-    '';
+-  });
+-  powerTransition = (buildSample "PowerTransition").overrideAttrs (oldAttrs: {
+-    # Requires interaction
+-    doInstallCheck = false;
+-  });
+-  protobufSGXDemo = buildSample "ProtobufSGXDemo";
+-  remoteAttestation = (buildSample "RemoteAttestation").overrideAttrs (oldAttrs: {
+-    dontFixup = true;
+-    installCheckPhase = ''
+-      echo "a" | LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/sample_libcrypto ./app
+-    '';
+-  });
+-  sampleEnclave = buildSample "SampleEnclave";
+-  sampleEnclavePCL = buildSample "SampleEnclavePCL";
+-  sampleEnclaveGMIPP = buildSample "SampleEnclaveGMIPP";
+-  sealUnseal = buildSample "SealUnseal";
+-  switchless = buildSample "Switchless";
+-}
