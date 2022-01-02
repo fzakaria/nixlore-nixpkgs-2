@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-js: 2.5.260 -> 2.5.268
-Date: Sun, 02 Jan 2022 13:24:01 +0000
-Message-ID: <153004.c1003715657@nixpkgs.nixlore.dev>
-In-Reply-To: <153004@nixpkgs.nixlore.dev>
-References: <153004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
+Date: Sun, 02 Jan 2022 13:43:48 +0000
+Message-ID: <152733.rc777212484@nixpkgs.nixlore.dev>
+In-Reply-To: <152733.patch.073e7d59f48f@nixpkgs.nixlore.dev>
+References: <152733@nixpkgs.nixlore.dev> <152733.patch.073e7d59f48f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153004#issuecomment-1003715657
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r777212484
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #153207 for `release-21.11`.
+> diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +      "for encoder in ['fdkaacenc', 'faac', 'avenc_aac']:" \
+> +      "for encoder in ['fdkaacenc', 'avenc_aac']:"
+> +  '';
+> +
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    xvfb-run python tests/test.py
+> +  '';
+
+Missing `runHook postCheck`.
