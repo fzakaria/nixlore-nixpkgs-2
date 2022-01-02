@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stacks: 2.59 -> 2.60
-Date: Sun, 02 Jan 2022 18:23:58 +0000
-Message-ID: <149101.merged.1641147838@nixpkgs.nixlore.dev>
-In-Reply-To: <149101@nixpkgs.nixlore.dev>
-References: <149101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/*: split docs build
+Date: Sun, 02 Jan 2022 18:29:26 +0000
+Message-ID: <149532.c1003756474@nixpkgs.nixlore.dev>
+In-Reply-To: <149532@nixpkgs.nixlore.dev>
+References: <149532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149101
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532#issuecomment-1003756474
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4992cdd655925cfd1d554c73d76567f79edbff7.
+expanded documentation and added some suggestions to the error message. hope they are clear enough to be useful.
