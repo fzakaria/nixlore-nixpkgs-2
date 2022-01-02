@@ -1,27 +1,23 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix builds broken by libportal update
-Date: Sun, 02 Jan 2022 19:07:49 +0000
-Message-ID: <153225.rc777244110@nixpkgs.nixlore.dev>
-In-Reply-To: <153225.patch.bb54aca68873@nixpkgs.nixlore.dev>
-References: <153225@nixpkgs.nixlore.dev> <153225.patch.bb54aca68873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libadwaita 1.0.1, pangomm 2.50.0
+Date: Sun, 02 Jan 2022 19:09:15 +0000
+Message-ID: <153235.rc777244266@nixpkgs.nixlore.dev>
+In-Reply-To: <153235@nixpkgs.nixlore.dev>
+References: <153235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153225#discussion_r777244110
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153235#discussion_r777244266
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
-> @@ -52,6 +53,17 @@ stdenv.mkDerivation rec {
-> [...]
-> +    # Fix build with latest libportal
-> +    # https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/749
-> +    (fetchpatch {
-> +      url = "https://gitlab.gnome.org/GNOME/nautilus/-/commit/55cfd66ccca391fc144f5863ff6bfc1f3b137e2d.patch";
-> +      sha256 = "xSb9l7xxEYpAwmdmeWT/t7Z9Ck3DPtsODzbReQW/Q70=";
-> +      excludes = [
-> +        "build-aux/flatpak/org.gnome.Nautilus.json"
-> +        "build-aux/flatpak/org.gnome.Nautilus.yml"
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16942,7 +16942,7 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+>    };
+>  
+> -  pangomm_2_48 = callPackage ../development/libraries/pangomm/2.48.nix {
+> +  pangomm_2_50 = callPackage ../development/libraries/pangomm/2.50.nix {
 
-why exculding these two files?
+This should still be 2_48 since the package name refers to ABI version: https://gitlab.gnome.org/GNOME/pangomm/-/blob/cd00ba55a53b71a41fb566827db8b7d7c28c36b6/meson.build#L13
