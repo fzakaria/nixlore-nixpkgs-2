@@ -1,17 +1,21 @@
-From: "meithecatte" <meithecatte@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rgbds: 0.5.1 -> 0.5.2
-Date: Sun, 02 Jan 2022 21:08:13 +0000
-Message-ID: <149232.c1003775423@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jan 2022 21:28:56 +0000
+Message-ID: <149232.c1003778197@nixpkgs.nixlore.dev>
 In-Reply-To: <149232@nixpkgs.nixlore.dev>
 References: <149232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149232#issuecomment-1003775423
-X-GitHub-Login: meithecatte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149232#issuecomment-1003778197
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's *supposed* to fail on Darwin. FWIW, it is a supported target upstream. Moreover, I don't see what could cause 0.5.x to fail on Darwin – I don't see any changes that could cause it in the git log for the Makefile.
+Darwin builds for v0.5.1 are already failing on Hydra. I wanted to solve that along with the update.
 
-I don't have a Mac I could use to debug this, but perhaps building with cmake instead could help?
+But OK let's ask @NixOS/darwin-maintainers if someone can maybe build this locally and solve the linking issue?
+
+```
+ld: warning: ld: warning: ignoring file src/asm/charmap.o, building for macOS-x86_64 but attempting to link with file built for unknown-unsupported file format ( 0xDE 0xC0 0x17 0x0B 0x00 0x00 0x00 0x00 0x14 0x00 0x00 0x00 0x4C 0x28 0x00 0x00 )ignoring file src/asm/fixpoint.o, building for macOS-x86_64 but attempting to link with file built for unknown-unsupported file format ( 0xDE 0xC0 0x17 0x0B 0x00 0x00 0x00 0x00 0x14 0x00 0x00 0x00 0xA8 0x22 0x00 0x00 )
+```
