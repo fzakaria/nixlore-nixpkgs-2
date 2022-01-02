@@ -1,47 +1,64 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option does not support flakes
-Date: Fri, 24 Dec 2021 12:11:26 +0000
-Message-ID: <97855.c1000815005@nixpkgs.nixlore.dev>
-In-Reply-To: <97855@nixpkgs.nixlore.dev>
-References: <97855@nixpkgs.nixlore.dev>
+Subject: Re: KVM/qemu/libvirt: image ownership problems? "Could not reopen file: permission denied"
+Date: Sun, 02 Jan 2022 01:52:54 +0000
+Message-ID: <97844.c1003650187@nixpkgs.nixlore.dev>
+In-Reply-To: <97844@nixpkgs.nixlore.dev>
+References: <97844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97855#issuecomment-1000815005
-X-GitHub-Login: ony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97844#issuecomment-1003650187
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another symptom of this is:
-```sh
-nixos-option hardware.cpu.intel.updateMicrocode
-```
-```
-terminate called after throwing an instance of 'nix::ThrownError'
-  what():  The option `xdg.portal.wlr' does not exist. Definition values:
-- In `/etc/nixos/configuration.nix':
-    {
-      enable = true;
-    }
-zsh: abort (core dumped)  nixos-option hardware.cpu.intel.updateMicrocode
-```
+I get the same error, except I'm using `virtualisation.libvirtd.qemu.runAsRoot = false;`, so the permissions of the file are getting changed to `qemu-libvirtd:qemu-libvirtd` instead.
 
+I am part of the `kvm`, `libvirtd` and `qemu-libvirtd` group, if that matters.
+
+I found a temporary fix by adjusting ACL permissions :
+```sh
+doas setfacl -m u:qemu-libvirtd:rx /home/user
+```
+However, it seems ACL permissions resets when I apply a new Nix configuration.
+```sh
+❯ doas getfacl -e /home/wyndon
+getfacl: Removing leading '/' from absolute path names
+# file: home/wyndon
+# owner: wyndon
+# group: users
+user::rwx
+user:qemu-libvirtd:r-x		#effective:r-x <--------- permissions applied
+user:nobody:--x			#effective:--x
+group::---			#effective:---
+mask::r-x
+other::---
+
+❯ doas nixos-rebuild test --flake '.#astronaut'
+### skipping irrelevant output
+setting up /etc...
+reloading user units for wyndon...
+setting up tmpfiles
+
+❯ doas getfacl -e /home/wyndon
+getfacl: Removing leading '/' from absolute path names
+# file: home/wyndon
+# owner: wyndon
+# group: users
+user::rwx
+user:qemu-libvirtd:r-x		#effective:--- <--------- not effective anymore
+user:nobody:--x			#effective:---
+group::---			#effective:---
+mask::---
+other::---
+```
+System info:
+```sh
+❯ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 5.10.81, NixOS, 21.11 (Porcupine)`
+ - host os: `Linux 5.15.7-xanmod1-tt, NixOS, 22.05 (Quokka)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixos-21.05.4481.c5f1ee98224"`
- - channels(nikolay): `"nixpkgs-unstable-21.11pre310022.14b0f20fa1f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-After fixing/updating channel to match system one.
-
-I suspect that it should be possible to work-around it with a wrapper like
-```nix
-let
-  nixosOptionsWrapper = pkgs.writeShellScriptBin "home-manager" ''
-    exec ${pkgs.nixos-options}/bin/nixos-options -I "nixpkgs=$(nix flake metadata nixpkgs --json | ${pkgs.jq}/bin/jq -r '.path')" "$@"
-  '';
+ - version: `nix-env (Nix) 2.5.1`
+ - nixpkgs: `/nix/store/jl396lpnvdhlmcrpd20173dvhf6knn6v-source`
 ```
-*(Not tried yet. I had such one for home-manager before switched it to Flakes completely)*
