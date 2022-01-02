@@ -1,41 +1,44 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megacmd: fix 'AM_INIT_AUTOMAKE expanded multiple times' build error
-Date: Sun, 02 Jan 2022 22:18:50 +0000
-Message-ID: <153272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megacmd: fix 'AM_INIT_AUTOMAKE expanded multiple times' build error
+Date: Sun, 02 Jan 2022 22:18:51 +0000
+Message-ID: <153272.patch.f1ddf8849347@nixpkgs.nixlore.dev>
+In-Reply-To: <153272@nixpkgs.nixlore.dev>
+References: <153272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153272/commits/f1ddf8849347eff58bd6f9fbc8709f2b2095d0ed
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+megacmd fails to build with autoconf >=1.16.5, where this became
+an error
 
 closes #153230
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153272
-base-commit: f554e5b4684b67b582cc5d8d66ec16d9953bc4d8
+ pkgs/applications/misc/megacmd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/megacmd/default.nix b/pkgs/applications/misc/megacmd/default.nix
+index 9a8d26cc70ef..3e206730c4e2 100644
+--- a/pkgs/applications/misc/megacmd/default.nix
++++ b/pkgs/applications/misc/megacmd/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , autoconf
+-, automake
++, automake115x
+ , c-ares
+ , cryptopp
+ , curl
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     autoconf
+-    automake
++    automake115x
+     libtool
+     pkg-config
+   ];
