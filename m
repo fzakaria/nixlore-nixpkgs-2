@@ -1,40 +1,64 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nymphcast: init at 0.1-rc0
-Date: Sun, 02 Jan 2022 19:52:15 +0000
-Message-ID: <153249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nymphrpc: init at 0.1-alpha1
+Date: Sun, 02 Jan 2022 19:52:16 +0000
+Message-ID: <153249.patch.ff090a9a35c6@nixpkgs.nixlore.dev>
+In-Reply-To: <153249@nixpkgs.nixlore.dev>
+References: <153249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153249/commits/ff090a9a35c6de3911eaafd407ff37b9893ec3d3
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[NymphCast](https://github.com/MayaPosch/NymphCast) looks like it might solve some problems for me in the future, so I want to keep an eye on it waiting for a stable release. A NixOS module can be added at some point in the future.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153249
-base-commit: 6bc440d8344b16be37a441e8555e8ca9e07d90a7
+ .../libraries/nymphrpc/default.nix            | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/libraries/nymphrpc/default.nix
+
+diff --git a/pkgs/development/libraries/nymphrpc/default.nix b/pkgs/development/libraries/nymphrpc/default.nix
+new file mode 100644
+index 000000000000..6c307443c8c6
+--- /dev/null
++++ b/pkgs/development/libraries/nymphrpc/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, lib, fetchFromGitHub, poco }:
++
++stdenv.mkDerivation rec {
++  pname = "NymphRPC";
++  version = "0.1-alpha1";
++
++  src = fetchFromGitHub {
++    owner = "MayaPosch";
++    repo = "NymphRPC";
++    rev = "v${version}";
++    sha256 = "sha256-UkCO/dPJBero/RLGs3CAuwasLhql1g3mVwKpmPkIXQY=";
++  };
++
++  installFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  buildInputs = [ poco ];
++
++  meta = with lib; {
++    description = "A compact, C++-based Remote Procedure Call (RPC) library";
++    homepage = "https://github.com/MayaPosch/NymphRPC";
++    license = with licenses; [ bsd3 ];
++    maintainers = with maintainers; [ aanderse ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7deb5366ec85..dca40c69e248 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27402,6 +27402,8 @@ with pkgs;
+ 
+   nwg-wrapper = callPackage ../applications/misc/nwg-wrapper { };
+ 
++  nymphrpc = callPackage ../development/libraries/nymphrpc { };
++
+   ocenaudio = callPackage ../applications/audio/ocenaudio { };
+ 
+   onlyoffice-bin = callPackage ../applications/office/onlyoffice-bin { };
