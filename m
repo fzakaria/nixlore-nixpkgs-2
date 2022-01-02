@@ -1,29 +1,44 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fsearch: mark as broken on darwin
-Date: Sun, 02 Jan 2022 23:28:11 +0000
-Message-ID: <153278.patch.9124f3f52013@nixpkgs.nixlore.dev>
-In-Reply-To: <153278@nixpkgs.nixlore.dev>
-References: <153278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element-desktop: fix "Sqlcipher support is missing"
+Date: Sun, 02 Jan 2022 23:32:53 +0000
+Message-ID: <153279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153278/commits/9124f3f52013fb6f65cb238200f660d9aaf0ff75
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153279
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fsearch/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/fsearch/default.nix b/pkgs/tools/misc/fsearch/default.nix
-index 7027a6da0fab..a7b95f3efa63 100644
---- a/pkgs/tools/misc/fsearch/default.nix
-+++ b/pkgs/tools/misc/fsearch/default.nix
-@@ -55,5 +55,6 @@ stdenv.mkDerivation {
-     maintainers = with maintainers; [ artturin ];
-     platforms = platforms.unix;
-     mainProgram = "fsearch";
-+    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/fsearch.x86_64-darwin
-   };
- }
+[Forum post](https://discourse.nixos.org/t/element-desktop-search-not-working/16921
+) noted encrypted message search is not working any more. Upstream issue is https://github.com/matrix-org/seshat/issues/102.
+
+For now this successfully works around the problem. As noted in the upstream issue it may be possible for the ultimate fix to be on Element's end, as Signal did.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153279
+base-commit: 8c1644ca38dcf0513e267a6734dcc6e4c88dbccc
