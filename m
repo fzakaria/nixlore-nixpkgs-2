@@ -1,39 +1,49 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] terraform-providers: misc updates
-Date: Sun, 02 Jan 2022 13:18:48 +0000
-Message-ID: <153206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] terraform-providers.cloudstack: remove
+Date: Sun, 02 Jan 2022 13:18:49 +0000
+Message-ID: <153206.patch.34df29fb4e6a@nixpkgs.nixlore.dev>
+In-Reply-To: <153206@nixpkgs.nixlore.dev>
+References: <153206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153206/commits/34df29fb4e6a835dc7bcdb00f112a95d42fe2cf1
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153206
-base-commit: c0575333cd0b5139dcf3eaf9ee93d61037241067
+ .../networking/cluster/terraform-providers/default.nix     | 1 +
+ .../networking/cluster/terraform-providers/providers.json  | 7 -------
+ 2 files changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index 16daa7c0b545..16e88977d6a0 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -64,6 +64,7 @@ let
+     chef = archived; # added 2022/01
+     cherryservers = archived; # added 2022/01
+     clc = archived; # added 2022/01
++    cloudstack = throw "removed from nixpkgs"; # added 2022/01
+     cobbler = archived; # added 2022/01
+     cohesity = archived; # added 2022/01
+     dyn = archived; # added 2022/01
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 14fdd32cfae4..1c23b8af5509 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -187,13 +187,6 @@
+     "sha256": "052pa17a77fkmhvygfgmpz87xlc08qvz1apzc2scg2449xfdv7zb",
+     "version": "2.1.2"
+   },
+-  "cloudstack": {
+-    "owner": "terraform-providers",
+-    "repo": "terraform-provider-cloudstack",
+-    "rev": "v0.3.0",
+-    "sha256": "0zmyww6z3j839ydlmv254hr8gcsixng4lcvmiwkhxb3hj1nw8hcw",
+-    "version": "0.3.0"
+-  },
+   "constellix": {
+     "owner": "terraform-providers",
+     "repo": "terraform-provider-constellix",
