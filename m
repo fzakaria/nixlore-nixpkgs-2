@@ -1,41 +1,59 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/miniflux: improve docs
-Date: Sun, 02 Jan 2022 15:05:29 +0000
-Message-ID: <153219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/miniflux: improve docs
+Date: Sun, 02 Jan 2022 15:05:30 +0000
+Message-ID: <153219.patch.9a303957b927@nixpkgs.nixlore.dev>
+In-Reply-To: <153219@nixpkgs.nixlore.dev>
+References: <153219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153219/commits/9a303957b927e86682c336285a8a03f229300be3
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I had to read the module to know what it does.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153219
-base-commit: 9ddd6d7266f287eb6a2cd0d3c1797e2708f621b2
+ nixos/modules/services/web-apps/miniflux.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+index 026bde2a92df..14cbfb395402 100644
+--- a/nixos/modules/services/web-apps/miniflux.nix
++++ b/nixos/modules/services/web-apps/miniflux.nix
+@@ -4,6 +4,8 @@ with lib;
+ let
+   cfg = config.services.miniflux;
+ 
++  defaultAddress = "localhost:8080";
++
+   dbUser = "miniflux";
+   dbPassword = "miniflux";
+   dbHost = "localhost";
+@@ -31,7 +33,7 @@ in
+ {
+   options = {
+     services.miniflux = {
+-      enable = mkEnableOption "miniflux";
++      enable = mkEnableOption "miniflux and creates a local postgres database for it";
+ 
+       config = mkOption {
+         type = types.attrsOf types.str;
+@@ -45,6 +47,9 @@ in
+           Configuration for Miniflux, refer to
+           <link xlink:href="https://miniflux.app/docs/configuration.html"/>
+           for documentation on the supported values.
++
++          Correct configuration for the database is already provided.
++          By default, listens on ${defaultAddress}.
+         '';
+       };
+ 
+@@ -64,7 +69,7 @@ in
+   config = mkIf cfg.enable {
+ 
+     services.miniflux.config =  {
+-      LISTEN_ADDR = mkDefault "localhost:8080";
++      LISTEN_ADDR = mkDefault defaultAddress;
+       DATABASE_URL = "postgresql://${dbUser}:${dbPassword}@${dbHost}/${dbName}?sslmode=disable";
+       RUN_MIGRATIONS = "1";
+       CREATE_ADMIN = "1";
