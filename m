@@ -1,100 +1,93 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] electrum-dash: remove
-Date: Sun, 02 Jan 2022 03:01:21 +0000
-Message-ID: <153151.patch.f91116586abf@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] pybitmessage: remove
+Date: Sun, 02 Jan 2022 03:01:22 +0000
+Message-ID: <153151.patch.71e2b303c179@nixpkgs.nixlore.dev>
 In-Reply-To: <153151@nixpkgs.nixlore.dev>
 References: <153151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/f91116586abfb39899b2ea39d6608bffe6127cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/71e2b303c179e97af108b8b3a38369113fd09f9a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stuck on python2 and abandoned since 2017.
+> "Programming Language :: Python :: 2.7 :: Only",
 ---
- pkgs/applications/misc/electrum/dash.nix | 47 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- pkgs/top-level/all-packages.nix          |  2 -
- 3 files changed, 1 insertion(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/misc/electrum/dash.nix
+ .../pybitmessage/default.nix                  | 40 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
 
-diff --git a/pkgs/applications/misc/electrum/dash.nix b/pkgs/applications/misc/electrum/dash.nix
+diff --git a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
 deleted file mode 100644
-index d0606001ad43..000000000000
---- a/pkgs/applications/misc/electrum/dash.nix
+index 279eea2f2d7b..000000000000
+--- a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
--{ lib, fetchurl, python2Packages }:
+@@ -1,40 +0,0 @@
+-{ lib, fetchFromGitHub, python2Packages, openssl }:
 -
 -python2Packages.buildPythonApplication rec {
--  version = "2.9.3.1";
--  pname = "electrum-dash";
+-  pname = "pybitmessage";
 -
--  src = fetchurl {
--    url = "https://github.com/akhavr/electrum-dash/releases/download/${version}/Electrum-DASH-${version}.tar.gz";
--    #"https://github.com/dashpay/electrum-dash/releases/download/v${version}/Electrum-DASH-${version}.tar.gz";
--    sha256 = "9b7ac205f63fd4bfb15d77a34a4451ef82caecf096f31048a7603bd276dfc33e";
+-  version = "0.6.3.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "bitmessage";
+-    repo = "PyBitmessage";
+-    rev = version;
+-    sha256 = "1lmhbpwsqh1v93krlqqhafw2pc3y0qp8zby186yllbph6s8kdp35";
 -  };
 -
--  propagatedBuildInputs = with python2Packages; [
--    dnspython
--    ecdsa
--    pbkdf2
--    protobuf
--    pyasn1
--    pyasn1-modules
--    pycrypto
--    pyqt4
--    qrcode
--    requests
--    pyaes
--    tlslite-ng
--    x11_hash
--    mnemonic
--    jsonrpclib
+-  propagatedBuildInputs = with python2Packages; [ msgpack pyqt4 numpy pyopencl setuptools ] ++ [ openssl ];
 -
--    # plugins
--    trezor
--  ];
+-  preConfigure = ''
+-    # Remove interaction and misleading output
+-    substituteInPlace setup.py \
+-      --replace "nothing = raw_input()" pass \
+-      --replace 'print "It looks like building the package failed.\n" \' pass \
+-      --replace '    "You may be missing a C++ compiler and the OpenSSL headers."' pass \
+-      --replace 'msgpack-python' 'msgpack'
 -
--  preInstall = ''
--    mkdir -p $out/share
--    sed -i 's@usr_share = .*@usr_share = os.getenv("out")+"/share"@' setup.py
--    pyrcc4 icons.qrc -o gui/qt/icons_rc.py
+-    substituteInPlace src/pyelliptic/openssl.py \
+-      --replace "libdir.append(find_library('ssl'))" "libdir.append('${openssl.out}/lib/libssl.so')"
+-
+-    substituteInPlace src/depends.py \
+-      --replace "ctypes.util.find_library('ssl')" "'${openssl.out}/lib/libssl.so'"
+-
 -  '';
 -
 -  meta = with lib; {
--    description = "Electrum DASH";
--    homepage = "https://github.com/dashpay/electrum-dash";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ np ];
--    knownVulnerabilities = [ "CVE-2018-1000022" ];
+-    homepage = "https://bitmessage.org/";
+-    description = "The official Bitmessage client";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ jgillich ];
+-    platforms = with platforms; linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e0993bbfaaae..de0b28e2c414 100644
+index de0b28e2c414..81d41311161d 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -224,6 +224,7 @@ mapAliases ({
-   ec2_api_tools = ec2-api-tools; # added 2021-10-08
-   elasticmq = throw "elasticmq has been removed in favour of elasticmq-server-bin"; # added 2021-01-17
-   elasticsearch7-oss = throw "elasticsearch7-oss has been removed, as the distribution is no longer provided by upstream. https://github.com/NixOS/nixpkgs/pull/114456"; # added 2021-06-09
-+  electrum-dash = throw "electrum-dash has been removed from nixpkgs as the project is abandoned."; # added 2022-01-01
-   emacsPackagesGen = emacsPackagesFor; # added 2018-08-18
-   emacsPackagesNgGen = emacsPackagesFor; # added 2018-08-18
-   emacsPackagesNgFor = emacsPackagesFor; # added 2019-08-07
+@@ -776,6 +776,7 @@ mapAliases ({
+   phonon-backend-vlc = throw "phonon-backend-vlc: Please use libsForQt5.phonon-backend-vlc, as Qt4 support in this package has been removed."; # added 2019-11-22
+   phonon = throw "phonon: Please use libsForQt5.phonon, as Qt4 support in this package has been removed."; # added 2019-11-22
+   pybind11 = throw "pybind11 was removed because pythonPackages.pybind11 for the appropriate version of Python should be used"; # added 2021-05-14
++  pybitmessage = throw "pybitmessage was removed from nixpkgs as it is stuck on python2."; # added 2022-01-01
+   pynagsystemd = throw "pynagsystemd was removed as it was unmaintained and incompatible with recent systemd versions. Instead use its fork check_systemd."; # added 2020-10-24
+   pyrit = throw "pyrit has been removed from nixpkgs as the project is still stuck on python2."; # added 2022-01-01
+   python2nix = throw "python2nix has been removed as it is outdated. Use e.g. nixpkgs-pytools instead."; # added 2021-03-08
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 032c07b079d4..897dd9df4f27 100644
+index 897dd9df4f27..c90db222930b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24978,8 +24978,6 @@ with pkgs;
+@@ -28038,8 +28038,6 @@ with pkgs;
  
-   electrum = libsForQt5.callPackage ../applications/misc/electrum { };
+   pwdsafety = callPackage ../tools/security/pwdsafety { };
  
--  electrum-dash = callPackage ../applications/misc/electrum/dash.nix { };
+-  pybitmessage = callPackage ../applications/networking/instant-messengers/pybitmessage { };
 -
-   electrum-ltc = libsForQt5.callPackage ../applications/misc/electrum/ltc.nix { };
- 
-   elementary-planner = callPackage ../applications/office/elementary-planner { };
+   qbittorrent = libsForQt5.callPackage ../applications/networking/p2p/qbittorrent { };
+   qbittorrent-nox = qbittorrent.override {
+     guiSupport = false;
