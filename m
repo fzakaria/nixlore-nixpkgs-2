@@ -1,53 +1,45 @@
-From: "dwf" <dwf@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: caddy: Allow raw JSON configs
-Date: Sun, 02 Jan 2022 00:50:40 +0000
-Message-ID: <153142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] boost177: fix on platforms without atomics
+Date: Sun, 02 Jan 2022 00:54:10 +0000
+Message-ID: <153143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153142
-X-GitHub-Login: dwf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153143
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The current `services.caddy` definition does not allow one to provide a `configFile` in simple JSON, Caddy V2's native config format, because `adapter` is required. "json5" or "jsonc" adapters currently don't work in stable (probably missing plugins), but an adapter shouldn't be necessary.
+backport patch from boost178 to fix compilation when atomics are not available,
+e.g. for armv5tel
 
-One way forward would be to simply omit the `--adapter` argument if `cfg.adapter` is set to the empty string.
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Try to specify a JSON file as `services.caddy.configFile`.
+Fixes boost177 cross-compilation to armv5tel, needed for some cross-trunk builds such as pkgsCross.sheevaplug.nix
+https://hydra.nixos.org/build/162139822/nixlog/23
 
-### Expected behavior
-It should be possible to specify raw JSON, natively processed by Caddy, as the configFile.
+###### Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@Br1ght0ne
-
-### Metadata
-
-(N.B. this is still a problem in master, and my patch is against master)
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.81, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.334139.1bd4bbd49be"`
- - channels(dwf): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-output here
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/153142
+GitHub: https://github.com/NixOS/nixpkgs/pull/153143
+base-commit: bacce58b4430b01544310224e3759089d7dd534c
