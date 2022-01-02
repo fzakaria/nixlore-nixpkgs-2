@@ -1,61 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.attrs: 21.2.0 -> 21.4.0
-Date: Sun, 02 Jan 2022 20:23:46 +0000
-Message-ID: <153253.patch.041a4d8e99fe@nixpkgs.nixlore.dev>
-In-Reply-To: <153253@nixpkgs.nixlore.dev>
-References: <153253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nix-prefetch-github: 4.0.4 -> 5.0.1
+Date: Sun, 02 Jan 2022 20:25:55 +0000
+Message-ID: <153227.rc777250530@nixpkgs.nixlore.dev>
+In-Reply-To: <153227.patch.b704d85cce2b@nixpkgs.nixlore.dev>
+References: <153227@nixpkgs.nixlore.dev> <153227.patch.b704d85cce2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153253/commits/041a4d8e99febe3034f81aea1eddaf16366e22b3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153227#discussion_r777250530
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/attrs/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/nix-prefetch-github/default.nix b/pkgs/development/python-modules/nix-prefetch-github/default.nix
+> @@ -1,38 +1,30 @@
+> [...]
+> +  checkInputs = [ git ];
+>  
+> +  checkPhase = ''
+> +    python -m unittest discover
+> +  '';
+>    # ignore tests which are impure
+> -  disabledTests = [ "network" "requires_nix_build" ];
+> +  DISABLED_TESTS = "network requires_nix_build";
 
-diff --git a/pkgs/development/python-modules/attrs/default.nix b/pkgs/development/python-modules/attrs/default.nix
-index 08730e3d689e..4b10f4203e8b 100644
---- a/pkgs/development/python-modules/attrs/default.nix
-+++ b/pkgs/development/python-modules/attrs/default.nix
-@@ -6,14 +6,17 @@
- 
- buildPythonPackage rec {
-   pname = "attrs";
--  version = "21.2.0";
-+  version = "21.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ef6aaac3ca6cd92904cdd0d83f629a15f18053ec84e6432106f7a4d04ae4f5fb";
-+    hash = "sha256-YmuoI0IR25joad92IwoTfExAoS1yRFxF1fW3FvB24v0=";
-   };
- 
--  outputs = [ "out" "testout" ];
-+  outputs = [
-+    "out"
-+    "testout"
-+  ];
- 
-   postInstall = ''
-     # Install tests as the tests output.
-@@ -21,7 +24,9 @@ buildPythonPackage rec {
-     cp -R tests $testout/tests
-   '';
- 
--  pythonImportsCheck = [ "attr" ];
-+  pythonImportsCheck = [
-+    "attr"
-+  ];
- 
-   # pytest depends on attrs, so we can't do this out-of-the-box.
-   # Instead, we do this as a passthru.tests test.
-@@ -35,5 +40,6 @@ buildPythonPackage rec {
-     description = "Python attributes without boilerplate";
-     homepage = "https://github.com/hynek/attrs";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+https://github.com/seppeljordan/nix-prefetch-github#development-environment
