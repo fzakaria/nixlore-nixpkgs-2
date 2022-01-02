@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _389-ds-base: 2.0.7 -> 2.0.11
-Date: Sun, 02 Jan 2022 22:46:44 +0000
-Message-ID: <150369.closed.1641163604@nixpkgs.nixlore.dev>
-In-Reply-To: <150369@nixpkgs.nixlore.dev>
-References: <150369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comma: init at 1.1.0
+Date: Sun, 02 Jan 2022 22:47:46 +0000
+Message-ID: <150431.rc777261319@nixpkgs.nixlore.dev>
+In-Reply-To: <150431.rc777233185@nixpkgs.nixlore.dev>
+References: <150431@nixpkgs.nixlore.dev> <150431.rc777233185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150369
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150431#discussion_r777261319
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/package-management/comma/default.nix b/pkgs/tools/package-management/comma/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  installPhase = ''
+> +    install -Dm755 , -t $out/bin
+> +    ln -s $out/bin/, $out/bin/comma
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/nix-community/comma";
+> +    description = "Comma runs software without installing it.";
+
+Updated :+1:
