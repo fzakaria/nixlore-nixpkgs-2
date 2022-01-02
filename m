@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] liblcf: 0.6.2 -> 0.7.0
-Date: Sun, 02 Jan 2022 18:54:30 +0000
-Message-ID: <144396.merged.1641149670@nixpkgs.nixlore.dev>
-In-Reply-To: <144396@nixpkgs.nixlore.dev>
-References: <144396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj: 8.1.1 -> 8.2.0
+Date: Sun, 02 Jan 2022 22:02:12 +0000
+Message-ID: <144544.merged.1641160932@nixpkgs.nixlore.dev>
+In-Reply-To: <144544@nixpkgs.nixlore.dev>
+References: <144544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144396
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144544
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a10675f43deb7cc41b69829d6f3290b0506618f6.
+Merged into master as 3426f663236cd32148c3b2e49eeb4c9fb28cfa18.
