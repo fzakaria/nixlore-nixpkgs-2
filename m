@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.pvr-hts: 19.0.3 -> 19.0.4
-Date: Sun, 02 Jan 2022 19:14:17 +0000
-Message-ID: <153243.patch.7e2ca934b2b5@nixpkgs.nixlore.dev>
-In-Reply-To: <153243@nixpkgs.nixlore.dev>
-References: <153243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix builds broken by libportal update
+Date: Sun, 02 Jan 2022 19:15:30 +0000
+Message-ID: <153225.rc777244780@nixpkgs.nixlore.dev>
+In-Reply-To: <153225.rc777244110@nixpkgs.nixlore.dev>
+References: <153225@nixpkgs.nixlore.dev> <153225.rc777244110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153243/commits/7e2ca934b2b5ff6da8671e1db35e03c59a9df513
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153225#discussion_r777244780
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/addons/pvr-hts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
+> @@ -52,6 +53,17 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # Fix build with latest libportal
+> +    # https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/749
+> +    (fetchpatch {
+> +      url = "https://gitlab.gnome.org/GNOME/nautilus/-/commit/55cfd66ccca391fc144f5863ff6bfc1f3b137e2d.patch";
+> +      sha256 = "xSb9l7xxEYpAwmdmeWT/t7Z9Ck3DPtsODzbReQW/Q70=";
+> +      excludes = [
+> +        "build-aux/flatpak/org.gnome.Nautilus.json"
+> +        "build-aux/flatpak/org.gnome.Nautilus.yml"
 
-diff --git a/pkgs/applications/video/kodi/addons/pvr-hts/default.nix b/pkgs/applications/video/kodi/addons/pvr-hts/default.nix
-index 30f56b2c3c7b..e64f8c60e5c3 100644
---- a/pkgs/applications/video/kodi/addons/pvr-hts/default.nix
-+++ b/pkgs/applications/video/kodi/addons/pvr-hts/default.nix
-@@ -2,13 +2,13 @@
- buildKodiBinaryAddon rec {
-   pname = "pvr-hts";
-   namespace = "pvr.hts";
--  version = "19.0.3";
-+  version = "19.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "kodi-pvr";
-     repo = "pvr.hts";
-     rev = "${version}-${rel}";
--    sha256 = "sha256-kO+wRFt4MudYP9UOTaruRCWs/QMla+BYTRfSUdlVpR8=";
-+    sha256 = "sha256-WP/eaE3qO0NqN23dHkFOiOjoeKIglbbHofqnUsfxSfI=";
-   };
- 
-   meta = with lib; {
+Ok I can see now that building flatpaks is irrelevant for us. Thanks for explaining.
