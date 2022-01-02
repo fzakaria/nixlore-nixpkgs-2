@@ -1,43 +1,57 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "Christopher A. Williamson" <home@chrisaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi-ffmpeg-codecs: 94.0.4606.50 -> 97.0.4692.56
-Date: Sun, 02 Jan 2022 19:38:40 +0000
-Message-ID: <153247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi-ffmpeg-codecs: 94.0.4606.50 -> 97.0.4692.56
+Date: Sun, 02 Jan 2022 19:38:41 +0000
+Message-ID: <153247.patch.b7f010ed965d@nixpkgs.nixlore.dev>
+In-Reply-To: <153247@nixpkgs.nixlore.dev>
+References: <153247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153247/commits/b7f010ed965dace4a954fbb8bd34a63cc4042197
 X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Vivaldi was repeatedly crashing on the latest 5.0 release without these updated ffmpeg codecs.
-
-###### Things done
-
-- Updated ffmpeg codecs to the latest provided by Chromium
-- Updated my maintainer name and added additional contact info
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153247
-base-commit: 9bc01c54624b128a9533f912849cd7f2d2bab9f2
+ .../networking/browsers/vivaldi/ffmpeg-codecs.nix   | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
+index 0e4236f421a1..28543c31edc4 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
+@@ -1,21 +1,18 @@
+-{ lib, stdenv, fetchurl
+-, dpkg
+-}:
++{ dpkg, fetchurl, lib, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "chromium-codecs-ffmpeg-extra";
+-  version = "94.0.4606.50";
++  version = "97.0.4692.56";
+ 
+   src = fetchurl {
+-    url = "https://launchpadlibrarian.net/558847674/${pname}_${version}-0ubuntu0.18.04.1_amd64.deb";
+-    sha256 = "sha256-H7Tzd8tkaoLClXtNiwEO5nD4+PPt7Jgs+gtLiag/KN4=";
++    url = "https://launchpadlibrarian.net/574348729/${pname}_${version}-0ubuntu0.18.04.1_amd64.deb";
++    sha256 = "sha256-v5DHJxQjHjBeIS/psaM+LyUaHKlwzrKncLarErbUGVU=";
+   };
+ 
+   buildInputs = [ dpkg ];
+ 
+   unpackPhase = ''
+     dpkg-deb -x $src .
+-    find .
+   '';
+ 
+   installPhase = ''
+@@ -26,7 +23,7 @@ stdenv.mkDerivation rec {
+     description = "Additional support for proprietary codecs for Vivaldi";
+     homepage    = "https://ffmpeg.org/";
+     license     = licenses.lgpl21;
+-    maintainers = with maintainers; [ betaboon lluchs ];
++    maintainers = with maintainers; [ betaboon cawilliamson lluchs ];
+     platforms   = [ "x86_64-linux" ];
+   };
+ }
