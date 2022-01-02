@@ -1,19 +1,17 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/users+nixos/lightdm: fixed users starting at 1000, and system users below 1000
-Date: Sun, 02 Jan 2022 22:55:07 +0000
-Message-ID: <153127.c1003788076@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jan 2022 23:12:53 +0000
+Message-ID: <153127.c1003790498@nixpkgs.nixlore.dev>
 In-Reply-To: <153127@nixpkgs.nixlore.dev>
 References: <153127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153127#issuecomment-1003788076
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153127#issuecomment-1003790498
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For lightdm, this does not seem to work: 
-![20220102_230931.jpg](https://user-images.githubusercontent.com/15657735/147891515-d0326d22-40da-4a1e-b87a-7d98d7786e9c.jpg)
-jupyter has uid 997 and nix-ssh has uid 995, yet here they are. They also do not belong to group 100.
+I think that might be why. I am currently hiding my user via. The hidden users option. One could add all system users to that option?
 
-Lightdm mentions that user lists can also come from AccountsService if it's enabled. Could that be why?
+However, these changes should still be merged either way. Maybe with some additions
