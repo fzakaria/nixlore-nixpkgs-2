@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: 8.1.4 -> 9.4.0
-Date: Fri, 17 Dec 2021 17:45:57 +0000
-Message-ID: <116220.closed.1639763157@nixpkgs.nixlore.dev>
-In-Reply-To: <116220@nixpkgs.nixlore.dev>
-References: <116220@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: how to configure caching / no extraOptions-like hook?
+Date: Sun, 02 Jan 2022 01:06:03 +0000
+Message-ID: <116189.c1003644934@nixpkgs.nixlore.dev>
+In-Reply-To: <116189@nixpkgs.nixlore.dev>
+References: <116189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116220
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116189#issuecomment-1003644934
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Same problem ;(
