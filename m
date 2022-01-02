@@ -1,81 +1,108 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] rawdog: remove
-Date: Sun, 02 Jan 2022 03:01:19 +0000
-Message-ID: <153151.patch.5a08535f4b3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] git-bz: remove
+Date: Sun, 02 Jan 2022 03:01:20 +0000
+Message-ID: <153151.patch.12fb90696ece@nixpkgs.nixlore.dev>
 In-Reply-To: <153151@nixpkgs.nixlore.dev>
 References: <153151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/5a08535f4b3f5eca72e8b9da7eb6083647b56b6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/12fb90696ece54f84ab23c4986ae74d98a29fcc0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> rawdog requires Python 2.7 or later, and not Python 3.
-
-Have it your way!
+Stuck on python2 and unmaintained since 2015.
 ---
- .../networking/feedreaders/rawdog/default.nix | 26 -------------------
+ .../git-and-tools/git-bz/default.nix          | 54 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 28 deletions(-)
- delete mode 100644 pkgs/applications/networking/feedreaders/rawdog/default.nix
+ pkgs/top-level/all-packages.nix               |  3 --
+ 3 files changed, 1 insertion(+), 57 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/git-and-tools/git-bz/default.nix
 
-diff --git a/pkgs/applications/networking/feedreaders/rawdog/default.nix b/pkgs/applications/networking/feedreaders/rawdog/default.nix
+diff --git a/pkgs/applications/version-management/git-and-tools/git-bz/default.nix b/pkgs/applications/version-management/git-and-tools/git-bz/default.nix
 deleted file mode 100644
-index f840c191f909..000000000000
---- a/pkgs/applications/networking/feedreaders/rawdog/default.nix
+index eec9b7ea1246..000000000000
+--- a/pkgs/applications/version-management/git-and-tools/git-bz/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
--{ lib, fetchurl, python2Packages }:
+@@ -1,54 +0,0 @@
+-{ lib, stdenv, fetchgit
+-, asciidoc, docbook_xml_dtd_45, docbook_xsl, libxslt, makeWrapper, xmlto
+-, python2Packages }:
 -
--python2Packages.buildPythonApplication rec {
--  pname = "rawdog";
--  version = "2.23";
+-stdenv.mkDerivation {
+-  pname = "git-bz";
+-  version = "3.2015-09-08";
 -
--  src = fetchurl {
--    url = "https://offog.org/files/${pname}-${version}.tar.gz";
--    sha256 = "18nyg19mwxyqdnykplkqmzb4n27vvrhvp639zai8f81gg9vdbsjp";
+-  src = fetchgit {
+-    sha256 = "146z57m8nblgsxm4z6qnsvcy81p11d0w88v93ybacc6w21plh8hc";
+-    rev = "e17bbae7a2ce454d9f69c32fc40066995d44913d";
+-    url = "git://git.fishsoup.net/git-bz";
 -  };
 -
--  propagatedBuildInputs = with python2Packages; [ feedparser ];
+-  nativeBuildInputs = [
+-    asciidoc docbook_xml_dtd_45 docbook_xsl libxslt makeWrapper xmlto
+-  ];
+-  buildInputs = []
+-    ++ (with python2Packages; [ python pysqlite ]);
 -
--  # Requested by @SuperSandro20001
--  pythonImportsCheck = [ "feedparser" ];
--  doCheck = false;
+-  postPatch = ''
+-    patchShebangs configure
 -
--  namePrefix = "";
+-    # Don't create a .html copy of the man page that isn't installed anyway:
+-    substituteInPlace Makefile --replace "git-bz.html" ""
+-  '';
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/git-bz \
+-      --prefix PYTHONPATH : "$(toPythonPath "${python2Packages.pycrypto}")" \
+-      --prefix PYTHONPATH : "$(toPythonPath "${python2Packages.pysqlite}")"
+-  '';
 -
 -  meta = with lib; {
--    homepage = "https://offog.org/code/rawdog/";
--    description = "RSS Aggregator Without Delusions Of Grandeur";
--    license = licenses.gpl2;
--    platforms = platforms.unix;
+-    description = "Bugzilla integration for git";
+-    longDescription = ''
+-      git-bz is a tool for integrating the Git command line with the
+-      Bugzilla bug-tracking system. Operations such as attaching patches to
+-      bugs, applying patches in bugs to your current tree, and closing bugs
+-      once you've pushed the fixes publicly can be done completely from
+-      the command line without having to go to your web browser.
+-
+-      Authentication for git-bz is done by reading the cookies for the
+-      Bugzilla host from your web browser. In order to do this, git-bz needs
+-      to know how to access the cookies for your web browser; git-bz
+-      currently is able to do this for Firefox, Epiphany, Galeon and
+-      Chromium on Linux.
+-    '';
+-    license = licenses.gpl2Plus;
+-    homepage = "http://git.fishsoup.net/cgit/git-bz/";
+-
+-    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 00f917bc3df8..1769ec1a2191 100644
+index 1769ec1a2191..e0993bbfaaae 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -793,6 +793,7 @@ mapAliases ({
-   qtcurve = libsForQt5.qtcurve;  # added 2020-11-07
-   quaternion-git = throw "quaternion-git has been removed in favor of the stable version 'quaternion'"; # added 2020-04-09
-   raspberrypi-tools = throw "raspberrypi-tools has been removed in favor of identical 'libraspberrypi'"; # added 2020-12-24
-+  rawdog = throw "rawdog has been removed from nixpkgs as it still requires python2."; # added 2022-01-01
-   rdf4store = throw "rdf4store has been removed from nixpkgs."; # added 2019-12-21
-   rdiff_backup = rdiff-backup;  # added 2014-11-23
-   rdmd = dtools;  # added 2017-08-19
+@@ -291,6 +291,7 @@ mapAliases ({
+   gdk_pixbuf = gdk-pixbuf; # added 2019-05-22
+   gettextWithExpat = gettext; # 2016-02-19
+   giflib_4_1 = throw "giflib_4_1 has been removed; use giflib instead"; # 2020-02-12
++  git-bz = throw "giz-bz has been removed from nixpkgs as it is stuck on python2."; # added 2022-01-01
+   gitAndTools = self // { # added 2021-01-14
+     darcsToGit = darcs-to-git;
+     gitAnnex = git-annex;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e574eac9ad93..eccc3959e273 100644
+index eccc3959e273..032c07b079d4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9137,8 +9137,6 @@ with pkgs;
+@@ -5699,9 +5699,6 @@ with pkgs;
  
-   ratools = callPackage ../tools/networking/ratools { };
+   git-bug = callPackage ../applications/version-management/git-and-tools/git-bug { };
  
--  rawdog = callPackage ../applications/networking/feedreaders/rawdog { };
+-  # support for bugzilla
+-  git-bz = callPackage ../applications/version-management/git-and-tools/git-bz { };
 -
-   rc = callPackage ../shells/rc { };
+   git-chglog = callPackage ../applications/version-management/git-and-tools/git-chglog { };
  
-   rcon = callPackage ../tools/networking/rcon { };
+   git-cinnabar = callPackage ../applications/version-management/git-and-tools/git-cinnabar { };
