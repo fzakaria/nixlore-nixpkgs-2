@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_md2gemini:_1.8.1_=E2=86=92_1.9.0?=
-Date: Sun, 02 Jan 2022 14:05:04 +0000
-Message-ID: <151970.c1003721364@nixpkgs.nixlore.dev>
-In-Reply-To: <151970@nixpkgs.nixlore.dev>
-References: <151970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micromamba: 0.15.0 -> 0.18.1
+Date: Sun, 02 Jan 2022 14:37:44 +0000
+Message-ID: <151921.c1003725551@nixpkgs.nixlore.dev>
+In-Reply-To: <151921@nixpkgs.nixlore.dev>
+References: <151921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151970#issuecomment-1003721364
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151921#issuecomment-1003725551
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems to break `python3Packages.hyperkitty`.
+> Could you add platforms = platforms.linux; in your meta block?
 
-Fixed in upstream: https://gitlab.com/mailman/hyperkitty/-/merge_requests/379
+Done in 2bf0a9864c6c6ebad470af7d9fda5e024a4a8950
