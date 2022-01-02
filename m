@@ -1,13 +1,13 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
-Date: Sun, 02 Jan 2022 14:03:07 +0000
-Message-ID: <152733.rc777214518@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jan 2022 14:04:37 +0000
+Message-ID: <152733.rc777214713@nixpkgs.nixlore.dev>
 In-Reply-To: <152733.rc777213267@nixpkgs.nixlore.dev>
 References: <152733@nixpkgs.nixlore.dev> <152733.rc777213267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r777214518
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r777214713
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    gtk3
 > +    wrapGAppsHook
 
-Okay, but no idea what `GDK_PIXBUF_MODULE_FILE` is, what is it necessary for?
+See https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-gdk-pixbuf-loaders. TLDR: It is needed for SVG icons in the interface to render without librsvg being installed globally.
