@@ -1,19 +1,22 @@
-From: "cherryblossom000" <cherryblossom000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elvish: fix building unusable executable
-Date: Sun, 02 Jan 2022 13:21:33 +0000
-Message-ID: <153110.r842413018@nixpkgs.nixlore.dev>
-In-Reply-To: <153110@nixpkgs.nixlore.dev>
-References: <153110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terraform-providers: misc updates
+Date: Sun, 02 Jan 2022 13:21:35 +0000
+Message-ID: <153206.rc777210156@nixpkgs.nixlore.dev>
+In-Reply-To: <153206.patch.9abfc5e300b8@nixpkgs.nixlore.dev>
+References: <153206@nixpkgs.nixlore.dev> <153206.patch.9abfc5e300b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153110#pullrequestreview-842413018
-X-GitHub-Login: cherryblossom000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153206#discussion_r777210156
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+> @@ -824,9 +826,11 @@
+>    },
+>    "segment": {
+>      "owner": "ajbosco",
+> +    "provider-source-address_no_registry": null,
 
-Built and works perfectly on x86_64-darwin
-
-Reviewed-by: cherryblossom000 <cherryblossom000@users.noreply.github.com>
+what's that?
