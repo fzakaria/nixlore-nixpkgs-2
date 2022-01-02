@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
-Date: Sun, 02 Jan 2022 13:51:14 +0000
-Message-ID: <152733.rc777213267@nixpkgs.nixlore.dev>
-In-Reply-To: <152733.patch.073e7d59f48f@nixpkgs.nixlore.dev>
-References: <152733@nixpkgs.nixlore.dev> <152733.patch.073e7d59f48f@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jan 2022 14:02:13 +0000
+Message-ID: <152733.rc777214435@nixpkgs.nixlore.dev>
+In-Reply-To: <152733.rc777212745@nixpkgs.nixlore.dev>
+References: <152733@nixpkgs.nixlore.dev> <152733.rc777212745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r777213267
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r777214435
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
 > @@ -0,0 +1,80 @@
 > [...]
-> +  src = fetchurl {
-> +    url = "https://launchpad.net/soundconverter/trunk/${version}/+download/${pname}-${version}.tar.gz";
-> +    sha256 = "sha256-hzIG/4LD3705erPYvXb7uoRwF9LtKKIKB3jrhpYMsZ0=";
-> +  };
+> +  ];
 > +
-> +  buildInputs = [
-> +    gtk3
-> +    wrapGAppsHook
+> +  checkInputs = [
+> +    xvfb-run
+> +  ];
+> +
+> +  preCheck = let
+> +    gds = gsettings-desktop-schemas;
 
-You still need `strictDeps = false` otherwise `GDK_PIXBUF_MODULE_FILE` will not be properly set by the wrapper.
+Yes it does. It makes the line 78 chars long and readable in a vertical split instead of 122 chars long and unreadable.
+
+Not fixing that.
