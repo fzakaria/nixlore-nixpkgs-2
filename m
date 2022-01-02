@@ -1,31 +1,31 @@
 From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] amaranth-soc: rename from nmigen-soc, unstable-2021-02-09 -> unstable-2021-12-10
-Date: Sun, 02 Jan 2022 05:07:20 +0000
-Message-ID: <153163.patch.b8a635635c22@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] amaranth-boards: rename from nmigen-boards, unstable-2021-02-09 -> unstable-2021-12-17
+Date: Sun, 02 Jan 2022 05:07:21 +0000
+Message-ID: <153163.patch.cb52893a34fc@nixpkgs.nixlore.dev>
 In-Reply-To: <153163@nixpkgs.nixlore.dev>
 References: <153163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153163/commits/b8a635635c2214815537c0b6f63975ff7b05b881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153163/commits/cb52893a34fc3f55f9847d56f3cd328c173a09c4
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/amaranth-soc/default.nix   | 35 +++++++++++++++++++
- .../python-modules/nmigen-soc/default.nix     | 35 -------------------
+ .../amaranth-boards/default.nix               | 38 +++++++++++++++++++
+ .../python-modules/nmigen-boards/default.nix  | 38 -------------------
  pkgs/top-level/python-packages.nix            |  2 +-
- 3 files changed, 36 insertions(+), 36 deletions(-)
- create mode 100644 pkgs/development/python-modules/amaranth-soc/default.nix
- delete mode 100644 pkgs/development/python-modules/nmigen-soc/default.nix
+ 3 files changed, 39 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/development/python-modules/amaranth-boards/default.nix
+ delete mode 100644 pkgs/development/python-modules/nmigen-boards/default.nix
 
-diff --git a/pkgs/development/python-modules/amaranth-soc/default.nix b/pkgs/development/python-modules/amaranth-soc/default.nix
+diff --git a/pkgs/development/python-modules/amaranth-boards/default.nix b/pkgs/development/python-modules/amaranth-boards/default.nix
 new file mode 100644
-index 000000000000..e9fdd8c284e9
+index 000000000000..5745596f7969
 --- /dev/null
-+++ b/pkgs/development/python-modules/amaranth-soc/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/amaranth-boards/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
@@ -35,16 +35,16 @@ index 000000000000..e9fdd8c284e9
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "amaranth-soc";
-+  version = "unstable-2021-12-10";
++  pname = "amaranth-boards";
++  version = "unstable-2021-12-17";
 +  # python setup.py --version
-+  realVersion = "0.1.dev49+g${lib.substring 0 7 src.rev}";
++  realVersion = "0.1.dev202+g${lib.substring 0 7 src.rev}";
 +
 +  src = fetchFromGitHub {
 +    owner = "amaranth-lang";
-+    repo = "amaranth-soc";
-+    rev = "217d4ea76ad3b3bbf146980d168bc7b3b9d95a18";
-+    sha256 = "dMip82L7faUn16RDeG3NgMv0nougpwTwDWLX0doD2YA=";
++    repo = "amaranth-boards";
++    rev = "8e2615765e255144403431ca95c5cdf6c78eb638";
++    sha256 = "3EOG8SO5xBNevshXMRrxKWoJUbeaVi8ckbkmqd6Tw70=";
 +  };
 +
 +  nativeBuildInputs = [ setuptools-scm ];
@@ -54,19 +54,22 @@ index 000000000000..e9fdd8c284e9
 +    export SETUPTOOLS_SCM_PRETEND_VERSION="${realVersion}"
 +  '';
 +
++  # no tests
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "System on Chip toolkit for Amaranth HDL";
-+    homepage = "https://github.com/amaranth-lang/amaranth-soc";
++    description = "Board definitions for Amaranth HDL";
++    homepage = "https://github.com/amaranth-lang/amaranth-boards";
 +    license = licenses.bsd2;
 +    maintainers = with maintainers; [ emily ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/nmigen-soc/default.nix b/pkgs/development/python-modules/nmigen-soc/default.nix
+diff --git a/pkgs/development/python-modules/nmigen-boards/default.nix b/pkgs/development/python-modules/nmigen-boards/default.nix
 deleted file mode 100644
-index 22422adad92a..000000000000
---- a/pkgs/development/python-modules/nmigen-soc/default.nix
+index 209d1f090779..000000000000
+--- a/pkgs/development/python-modules/nmigen-boards/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,38 +0,0 @@
 -{ lib
 -, buildPythonPackage
 -, fetchFromGitHub
@@ -76,16 +79,16 @@ index 22422adad92a..000000000000
 -}:
 -
 -buildPythonPackage rec {
--  pname = "nmigen-soc";
+-  pname = "nmigen-boards";
 -  version = "unstable-2021-02-09";
 -  # python setup.py --version
--  realVersion = "0.1.dev43+g${lib.substring 0 7 src.rev}";
+-  realVersion = "0.1.dev173+g${lib.substring 0 7 src.rev}";
 -
 -  src = fetchFromGitHub {
 -    owner = "nmigen";
--    repo = "nmigen-soc";
--    rev = "ecfad4d9abacf903a525f0a252c38844eda0d2dd";
--    sha256 = "0afmnfs1ms7p1r4c1nc0sfvlcq36zjwaim7775v5i2vajcn3020c";
+-    repo = "nmigen-boards";
+-    rev = "a35d870a994c2919116b2c06166dc127febb1512";
+-    sha256 = "1flbcyb2xz174dgqv2964qra80xj2vbzbqwjb27shvxm6knj9ikf";
 -  };
 -
 -  nativeBuildInputs = [ setuptools-scm ];
@@ -95,23 +98,26 @@ index 22422adad92a..000000000000
 -    export SETUPTOOLS_SCM_PRETEND_VERSION="${realVersion}"
 -  '';
 -
+-  # no tests
+-  doCheck = false;
+-
 -  meta = with lib; {
--    description = "System on Chip toolkit for nMigen";
--    homepage = "https://github.com/nmigen/nmigen-soc";
+-    description = "Board and connector definitions for nMigen";
+-    homepage = "https://github.com/nmigen/nmigen-boards";
 -    license = licenses.bsd2;
 -    maintainers = with maintainers; [ emily ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 43e56b1d7e87..b71499d5b65f 100644
+index b71499d5b65f..6bf854517d69 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5358,7 +5358,7 @@ in {
+@@ -5354,7 +5354,7 @@ in {
+ 
+   nmapthon2 = callPackage ../development/python-modules/nmapthon2 { };
+ 
+-  nmigen-boards = callPackage ../development/python-modules/nmigen-boards { };
++  amaranth-boards = callPackage ../development/python-modules/amaranth-boards { };
  
    amaranth = callPackage ../development/python-modules/amaranth { };
- 
--  nmigen-soc = callPackage ../development/python-modules/nmigen-soc { };
-+  amaranth-soc = callPackage ../development/python-modules/amaranth-soc { };
- 
-   nocasedict = callPackage ../development/python-modules/nocasedict { };
  
