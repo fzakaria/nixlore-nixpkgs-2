@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/*: split docs build
-Date: Sun, 02 Jan 2022 17:14:34 +0000
-Message-ID: <149532.rc777234432@nixpkgs.nixlore.dev>
-In-Reply-To: <149532.patch.50954ad1c584@nixpkgs.nixlore.dev>
-References: <149532@nixpkgs.nixlore.dev> <149532.patch.50954ad1c584@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jan 2022 17:26:27 +0000
+Message-ID: <149532.rc777235457@nixpkgs.nixlore.dev>
+In-Reply-To: <149532.rc777234432@nixpkgs.nixlore.dev>
+References: <149532@nixpkgs.nixlore.dev> <149532.rc777234432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532#discussion_r777234432
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532#discussion_r777235457
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "\x1b[1;31m" +
 > +        "Treating warnings as errors. Set documentation.nixos.optionsDoc.warningsAreErrors " +
 
-```suggestion
-        "Treating warnings as errors. Set documentation.nixos.options.warningsAreErrors " +
-```
-
-`Doc` is redundant. Please rename both new options.
+renamed both. :)
