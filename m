@@ -1,29 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comma: init at 1.1.0
-Date: Sun, 02 Jan 2022 17:01:46 +0000
-Message-ID: <150431.rc777233185@nixpkgs.nixlore.dev>
-In-Reply-To: <150431.patch.62c344c7a28b@nixpkgs.nixlore.dev>
-References: <150431@nixpkgs.nixlore.dev> <150431.patch.62c344c7a28b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme-sh: 3.0.0 -> 3.0.1
+Date: Sun, 02 Jan 2022 22:41:55 +0000
+Message-ID: <150324.c1003786692@nixpkgs.nixlore.dev>
+In-Reply-To: <150324@nixpkgs.nixlore.dev>
+References: <150324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150431#discussion_r777233185
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150324#issuecomment-1003786692
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/comma/default.nix b/pkgs/tools/package-management/comma/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  installPhase = ''
-> +    install -Dm755 , -t $out/bin
-> +    ln -s $out/bin/, $out/bin/comma
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/nix-community/comma";
-> +    description = "Comma runs software without installing it.";
-
-```suggestion
-    description = "Comma runs software without installing it";
-```
+Superseded by #153209
