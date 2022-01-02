@@ -1,108 +1,100 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] git-bz: remove
-Date: Sun, 02 Jan 2022 03:01:20 +0000
-Message-ID: <153151.patch.12fb90696ece@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] electrum-dash: remove
+Date: Sun, 02 Jan 2022 03:01:21 +0000
+Message-ID: <153151.patch.f91116586abf@nixpkgs.nixlore.dev>
 In-Reply-To: <153151@nixpkgs.nixlore.dev>
 References: <153151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/12fb90696ece54f84ab23c4986ae74d98a29fcc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/f91116586abfb39899b2ea39d6608bffe6127cb6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stuck on python2 and unmaintained since 2015.
+Stuck on python2 and abandoned since 2017.
 ---
- .../git-and-tools/git-bz/default.nix          | 54 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  3 --
- 3 files changed, 1 insertion(+), 57 deletions(-)
- delete mode 100644 pkgs/applications/version-management/git-and-tools/git-bz/default.nix
+ pkgs/applications/misc/electrum/dash.nix | 47 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 1 insertion(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/misc/electrum/dash.nix
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-bz/default.nix b/pkgs/applications/version-management/git-and-tools/git-bz/default.nix
+diff --git a/pkgs/applications/misc/electrum/dash.nix b/pkgs/applications/misc/electrum/dash.nix
 deleted file mode 100644
-index eec9b7ea1246..000000000000
---- a/pkgs/applications/version-management/git-and-tools/git-bz/default.nix
+index d0606001ad43..000000000000
+--- a/pkgs/applications/misc/electrum/dash.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
--{ lib, stdenv, fetchgit
--, asciidoc, docbook_xml_dtd_45, docbook_xsl, libxslt, makeWrapper, xmlto
--, python2Packages }:
+@@ -1,47 +0,0 @@
+-{ lib, fetchurl, python2Packages }:
 -
--stdenv.mkDerivation {
--  pname = "git-bz";
--  version = "3.2015-09-08";
+-python2Packages.buildPythonApplication rec {
+-  version = "2.9.3.1";
+-  pname = "electrum-dash";
 -
--  src = fetchgit {
--    sha256 = "146z57m8nblgsxm4z6qnsvcy81p11d0w88v93ybacc6w21plh8hc";
--    rev = "e17bbae7a2ce454d9f69c32fc40066995d44913d";
--    url = "git://git.fishsoup.net/git-bz";
+-  src = fetchurl {
+-    url = "https://github.com/akhavr/electrum-dash/releases/download/${version}/Electrum-DASH-${version}.tar.gz";
+-    #"https://github.com/dashpay/electrum-dash/releases/download/v${version}/Electrum-DASH-${version}.tar.gz";
+-    sha256 = "9b7ac205f63fd4bfb15d77a34a4451ef82caecf096f31048a7603bd276dfc33e";
 -  };
 -
--  nativeBuildInputs = [
--    asciidoc docbook_xml_dtd_45 docbook_xsl libxslt makeWrapper xmlto
+-  propagatedBuildInputs = with python2Packages; [
+-    dnspython
+-    ecdsa
+-    pbkdf2
+-    protobuf
+-    pyasn1
+-    pyasn1-modules
+-    pycrypto
+-    pyqt4
+-    qrcode
+-    requests
+-    pyaes
+-    tlslite-ng
+-    x11_hash
+-    mnemonic
+-    jsonrpclib
+-
+-    # plugins
+-    trezor
 -  ];
--  buildInputs = []
--    ++ (with python2Packages; [ python pysqlite ]);
 -
--  postPatch = ''
--    patchShebangs configure
--
--    # Don't create a .html copy of the man page that isn't installed anyway:
--    substituteInPlace Makefile --replace "git-bz.html" ""
--  '';
--
--  postInstall = ''
--    wrapProgram $out/bin/git-bz \
--      --prefix PYTHONPATH : "$(toPythonPath "${python2Packages.pycrypto}")" \
--      --prefix PYTHONPATH : "$(toPythonPath "${python2Packages.pysqlite}")"
+-  preInstall = ''
+-    mkdir -p $out/share
+-    sed -i 's@usr_share = .*@usr_share = os.getenv("out")+"/share"@' setup.py
+-    pyrcc4 icons.qrc -o gui/qt/icons_rc.py
 -  '';
 -
 -  meta = with lib; {
--    description = "Bugzilla integration for git";
--    longDescription = ''
--      git-bz is a tool for integrating the Git command line with the
--      Bugzilla bug-tracking system. Operations such as attaching patches to
--      bugs, applying patches in bugs to your current tree, and closing bugs
--      once you've pushed the fixes publicly can be done completely from
--      the command line without having to go to your web browser.
--
--      Authentication for git-bz is done by reading the cookies for the
--      Bugzilla host from your web browser. In order to do this, git-bz needs
--      to know how to access the cookies for your web browser; git-bz
--      currently is able to do this for Firefox, Epiphany, Galeon and
--      Chromium on Linux.
--    '';
--    license = licenses.gpl2Plus;
--    homepage = "http://git.fishsoup.net/cgit/git-bz/";
--
--    platforms = platforms.linux;
+-    description = "Electrum DASH";
+-    homepage = "https://github.com/dashpay/electrum-dash";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ np ];
+-    knownVulnerabilities = [ "CVE-2018-1000022" ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1769ec1a2191..e0993bbfaaae 100644
+index e0993bbfaaae..de0b28e2c414 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -291,6 +291,7 @@ mapAliases ({
-   gdk_pixbuf = gdk-pixbuf; # added 2019-05-22
-   gettextWithExpat = gettext; # 2016-02-19
-   giflib_4_1 = throw "giflib_4_1 has been removed; use giflib instead"; # 2020-02-12
-+  git-bz = throw "giz-bz has been removed from nixpkgs as it is stuck on python2."; # added 2022-01-01
-   gitAndTools = self // { # added 2021-01-14
-     darcsToGit = darcs-to-git;
-     gitAnnex = git-annex;
+@@ -224,6 +224,7 @@ mapAliases ({
+   ec2_api_tools = ec2-api-tools; # added 2021-10-08
+   elasticmq = throw "elasticmq has been removed in favour of elasticmq-server-bin"; # added 2021-01-17
+   elasticsearch7-oss = throw "elasticsearch7-oss has been removed, as the distribution is no longer provided by upstream. https://github.com/NixOS/nixpkgs/pull/114456"; # added 2021-06-09
++  electrum-dash = throw "electrum-dash has been removed from nixpkgs as the project is abandoned."; # added 2022-01-01
+   emacsPackagesGen = emacsPackagesFor; # added 2018-08-18
+   emacsPackagesNgGen = emacsPackagesFor; # added 2018-08-18
+   emacsPackagesNgFor = emacsPackagesFor; # added 2019-08-07
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eccc3959e273..032c07b079d4 100644
+index 032c07b079d4..897dd9df4f27 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5699,9 +5699,6 @@ with pkgs;
+@@ -24978,8 +24978,6 @@ with pkgs;
  
-   git-bug = callPackage ../applications/version-management/git-and-tools/git-bug { };
+   electrum = libsForQt5.callPackage ../applications/misc/electrum { };
  
--  # support for bugzilla
--  git-bz = callPackage ../applications/version-management/git-and-tools/git-bz { };
+-  electrum-dash = callPackage ../applications/misc/electrum/dash.nix { };
 -
-   git-chglog = callPackage ../applications/version-management/git-and-tools/git-chglog { };
+   electrum-ltc = libsForQt5.callPackage ../applications/misc/electrum/ltc.nix { };
  
-   git-cinnabar = callPackage ../applications/version-management/git-and-tools/git-cinnabar { };
+   elementary-planner = callPackage ../applications/office/elementary-planner { };
