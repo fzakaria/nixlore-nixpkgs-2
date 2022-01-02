@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "drperceptron" <drperceptron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openalSoft: support cross-compilation
-Date: Sun, 02 Jan 2022 02:25:30 +0000
-Message-ID: <151815.c1003653469@nixpkgs.nixlore.dev>
-In-Reply-To: <151815@nixpkgs.nixlore.dev>
-References: <151815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tworld2: init at 2.2.0
+Date: Sun, 02 Jan 2022 10:43:05 +0000
+Message-ID: <151575.c1003695957@nixpkgs.nixlore.dev>
+In-Reply-To: <151575@nixpkgs.nixlore.dev>
+References: <151575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151815#issuecomment-1003653469
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151575#issuecomment-1003695957
+X-GitHub-Login: drperceptron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should also target staging.
+Thank you both for your patience and guidance.
