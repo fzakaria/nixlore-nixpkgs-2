@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "CorbanR" <CorbanR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osinfo-db: 20210312 -> 20211013
-Date: Sun, 02 Jan 2022 20:54:00 +0000
-Message-ID: <149679.closed.1641156840@nixpkgs.nixlore.dev>
-In-Reply-To: <149679@nixpkgs.nixlore.dev>
-References: <149679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpulsar: init at 2.9.1
+Date: Sun, 02 Jan 2022 22:28:41 +0000
+Message-ID: <149751.c1003785307@nixpkgs.nixlore.dev>
+In-Reply-To: <149751@nixpkgs.nixlore.dev>
+References: <149751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149679
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149751#issuecomment-1003785307
+X-GitHub-Login: CorbanR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@0x4A6F thanks for the advice, will do. Will also re-read the contrib guide.
