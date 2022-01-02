@@ -1,10 +1,12 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpulseaudio: fix aarch64-darwin build
-Date: Sun, 02 Jan 2022 15:06:50 +0000
-Message-ID: <153220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpulseaudio: fix aarch64-darwin build
+Date: Sun, 02 Jan 2022 15:06:51 +0000
+Message-ID: <153220.patch.17dbf56cea00@nixpkgs.nixlore.dev>
+In-Reply-To: <153220@nixpkgs.nixlore.dev>
+References: <153220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153220/commits/17dbf56cea00eb47fa77ab1efbce75faef4b505c
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,35 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 Removes darwin Libc buildInput, which does not appear to be needed on
 x86_64, and which does not support aarch64 at all (too old)
-
-###### Motivation for this change
-
-#152371 but targeting staging branch this time.
-
-@bobby285271
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153220
-base-commit: 58db0cc7897a75b7b02a04d2e141af9e7adcadca
+ pkgs/servers/pulseaudio/default.nix | 6 ++----
+ pkgs/top-level/all-packages.nix     | 1 -
+ 2 files changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+index f8eecf491693..664d9ef9f753 100644
+--- a/pkgs/servers/pulseaudio/default.nix
++++ b/pkgs/servers/pulseaudio/default.nix
+@@ -26,7 +26,7 @@
+ , # Whether to build only the library.
+   libOnly ? false
+ 
+-, AudioUnit, Cocoa, CoreServices, Libc
++, AudioUnit, Cocoa, CoreServices
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+   buildInputs =
+     [ libtool libsndfile soxr speexdsp fftwFloat ]
+     ++ lib.optionals stdenv.isLinux [ glib dbus ]
+-    ++ lib.optionals stdenv.isDarwin [ AudioUnit Cocoa CoreServices Libc ]
++    ++ lib.optionals stdenv.isDarwin [ AudioUnit Cocoa CoreServices ]
+     ++ lib.optionals (!libOnly) (
+       [ libasyncns webrtc-audio-processing ]
+       ++ lib.optional jackaudioSupport libjack2
+@@ -101,8 +101,6 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-I${Libc}";
+-
+   installFlags =
+     [ "sysconfdir=${placeholder "out"}/etc"
+       "pulseconfdir=${placeholder "out"}/etc/pulse"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 048e3f95e384..8f64d27b5912 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21352,7 +21352,6 @@ with pkgs;
+   };
+ 
+   pulseaudio = callPackage ../servers/pulseaudio ({
+-    inherit (darwin) Libc;
+     inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit Cocoa;
+   } // lib.optionalAttrs stdenv.isDarwin {
+     # Default autoreconfHook (2.70) fails on darwin,
