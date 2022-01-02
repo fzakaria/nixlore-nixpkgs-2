@@ -1,84 +1,87 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] mimms: remove
-Date: Sun, 02 Jan 2022 03:01:16 +0000
-Message-ID: <153151.patch.8a107229a0db@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] gtklick: remove
+Date: Sun, 02 Jan 2022 03:01:17 +0000
+Message-ID: <153151.patch.965d11084e21@nixpkgs.nixlore.dev>
 In-Reply-To: <153151@nixpkgs.nixlore.dev>
 References: <153151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/8a107229a0db6a140856a762797a042adc43fe85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151/commits/965d11084e21cfa973f4231e24b2c8918cd413fe
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stuck on python2 and last release in 2015.
+Stuck on python2 and last release in 2010.
 ---
- pkgs/applications/audio/mimms/default.nix | 31 -----------------------
- pkgs/top-level/aliases.nix                |  1 +
- pkgs/top-level/all-packages.nix           |  2 --
- 3 files changed, 1 insertion(+), 33 deletions(-)
- delete mode 100644 pkgs/applications/audio/mimms/default.nix
+ pkgs/applications/audio/gtklick/default.nix | 34 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/applications/audio/gtklick/default.nix
 
-diff --git a/pkgs/applications/audio/mimms/default.nix b/pkgs/applications/audio/mimms/default.nix
+diff --git a/pkgs/applications/audio/gtklick/default.nix b/pkgs/applications/audio/gtklick/default.nix
 deleted file mode 100644
-index 28ec09eba9ca..000000000000
---- a/pkgs/applications/audio/mimms/default.nix
+index 6b7f4e4d7b22..000000000000
+--- a/pkgs/applications/audio/gtklick/default.nix
 +++ /dev/null
-@@ -1,31 +0,0 @@
--{ fetchurl, lib, python2Packages, libmms }:
+@@ -1,34 +0,0 @@
+-{ lib, fetchurl, python2Packages, gettext, klick}:
 -
 -python2Packages.buildPythonApplication rec {
--  pname = "mimms";
--  version = "3.2";
+-  pname = "gtklick";
+-  version = "0.6.4";
 -
 -  src = fetchurl {
--    url = "https://download.savannah.gnu.org/releases/mimms/mimms-${version}.tar.bz2";
--    sha256 = "0zmcd670mpq85cs3nvdq3i805ba0d1alqahfy1m9cpf7kxrivfml";
+-    url = "http://das.nasophon.de/download/${pname}-${version}.tar.gz";
+-    sha256 = "7799d884126ccc818678aed79d58057f8cf3528e9f1be771c3fa5b694d9d0137";
 -  };
 -
--  postInstall = ''
--    wrapProgram $out/bin/mimms \
--      --prefix LD_LIBRARY_PATH : ${libmms}/lib
+-  pythonPath = with python2Packages; [
+-    pyliblo
+-    pyGtkGlade
+-  ];
+-
+-  nativeBuildInputs = [ gettext ];
+-
+-  propagatedBuildInputs = [ klick ];
+-
+-  # wrapPythonPrograms breaks gtklick in the postFixup phase.
+-  # To fix it, apply wrapPythonPrograms and then clean up the wrapped file.
+-  postFixup = ''
+-    wrapPythonPrograms
+-
+-    sed -i "/import sys; sys.argv\[0\] = 'gtklick'/d" $out/bin/.gtklick-wrapped
 -  '';
 -
 -  meta = {
--    homepage = "https://savannah.nongnu.org/projects/mimms/";
--    license = lib.licenses.gpl3;
--    description = "An mms (e.g. mms://) stream downloader";
--
--    longDescription = ''
--      mimms is a program designed to allow you to download streams
--      using the MMS protocol and save them to your computer, as
--      opposed to watching them live. Similar functionality is
--      available in full media player suites such as Xine, MPlayer,
--      and VLC, but mimms is quick and easy to use and, for the time
--      being, remains a useful program.
--    '';
+-    homepage = "http://das.nasophon.de/gtklick/";
+-    description = "Simple metronome with an easy-to-use GTK interface";
+-    license = lib.licenses.gpl2Plus;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6eb25bbaf08c..b108b27c24d3 100644
+index b108b27c24d3..7388b9e323ba 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -559,6 +559,7 @@ mapAliases ({
-   mess = mame; # added 2019-10-30
-   mcgrid = throw "mcgrid has been removed from nixpkgs, as it's not compatible with rivet 3"; # added 2020-05-23
-   mcomix = throw "mcomix has been removed from nixpkgs, as it's unmaintained; try mcomix3 a Python 3 fork"; # added 2019-12-10, modified 2020-11-25
-+  mimms = throw "mimms has been removed from nixpkgs as the upstream project is stuck on python2."; # added 2022-01-01
-   mirage = throw "mirage has been removed from nixpkgs, as it's unmaintained"; # added 2019-12-10
-   minergate = throw "minergate has been removed from nixpkgs, because the package is unmaintained and the site has a bad reputation"; # added 2021-08-13
-   minergate-cli = throw "minergatecli has been removed from nixpkgs, because the package is unmaintained and the site has a bad reputation"; # added 2021-08-13
+@@ -349,6 +349,7 @@ mapAliases ({
+   graalvm11 = graalvm11-ce;
+   gsettings_desktop_schemas = gsettings-desktop-schemas; # added 2018-02-25
+   gtk_doc = gtk-doc; # added 2018-02-25
++  gtklick = throw "gtklick has been removed from nixpkgs as the project is stuck on python2"; # added 2022-01-01
+   guileCairo = guile-cairo; # added 2017-09-24
+   guileGnome = guile-gnome; # added 2017-09-24
+   gnome3 = gnome; # added 2021-05-07
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 610d85b08388..3a2a55acd326 100644
+index 3a2a55acd326..c01f411730ec 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27070,8 +27070,6 @@ with pkgs;
+@@ -6198,8 +6198,6 @@ with pkgs;
  
-   mimic = callPackage ../applications/audio/mimic { };
+   gtkdatabox = callPackage ../development/libraries/gtkdatabox {};
  
--  mimms = callPackage ../applications/audio/mimms {};
+-  gtklick = callPackage ../applications/audio/gtklick {};
 -
-   meh = callPackage ../applications/graphics/meh {};
+   gtdialog = callPackage ../development/libraries/gtdialog {};
  
-   mixxx = libsForQt5.callPackage ../applications/audio/mixxx { };
+   gtkd = callPackage ../development/libraries/gtkd { };
