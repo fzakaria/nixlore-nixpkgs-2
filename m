@@ -1,15 +1,15 @@
-From: "CorbanR" <CorbanR@users.noreply.github.com>
+From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpulsar: init at 2.9.1
-Date: Sun, 02 Jan 2022 22:28:41 +0000
-Message-ID: <149751.c1003785307@nixpkgs.nixlore.dev>
-In-Reply-To: <149751@nixpkgs.nixlore.dev>
-References: <149751@nixpkgs.nixlore.dev>
+Subject: Re: some gtk3 programs crash when using file picker component when on plasma desktop
+Date: Mon, 03 Jan 2022 17:27:03 +0000
+Message-ID: <149812.c1004242412@nixpkgs.nixlore.dev>
+In-Reply-To: <149812@nixpkgs.nixlore.dev>
+References: <149812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149751#issuecomment-1003785307
-X-GitHub-Login: CorbanR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149812#issuecomment-1004242412
+X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0x4A6F thanks for the advice, will do. Will also re-read the contrib guide.
+For gramps at least, for most (if not all) dialogs, you can get around by dragging and dropping files from the file manager, or pasting a path you've copied from elsewhere.
