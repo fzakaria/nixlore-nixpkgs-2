@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.ceph: test bluestore and ceph-volume
-Date: Mon, 03 Jan 2022 20:34:37 +0000
-Message-ID: <107822.c1004342957@nixpkgs.nixlore.dev>
-In-Reply-To: <107822@nixpkgs.nixlore.dev>
-References: <107822@nixpkgs.nixlore.dev>
+Subject: Re: Missing documentation for boot.initrd.extraUtilsCommands
+Date: Mon, 03 Jan 2022 20:35:39 +0000
+Message-ID: <107641.c1004343429@nixpkgs.nixlore.dev>
+In-Reply-To: <107641@nixpkgs.nixlore.dev>
+References: <107641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107822#issuecomment-1004342957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107641#issuecomment-1004343429
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
