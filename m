@@ -1,17 +1,19 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Waterfox
-Date: Mon, 03 Jan 2022 17:43:53 +0000
-Message-ID: <153357.c1004251183@nixpkgs.nixlore.dev>
-In-Reply-To: <153357@nixpkgs.nixlore.dev>
-References: <153357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_gssapi, openssh_hpn: remove self (aneeshusa) from maintainers
+Date: Mon, 03 Jan 2022 17:45:34 +0000
+Message-ID: <153359.c1004252042@nixpkgs.nixlore.dev>
+In-Reply-To: <153359@nixpkgs.nixlore.dev>
+References: <153359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153357#issuecomment-1004251183
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153359#issuecomment-1004252042
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might as well package Librewolf instead, which has a better reputation on privacy. Waterfox had (and maybe have) issues concerning privacy : https://spyware.neocities.org/articles/waterfox_classic.html
+Thanks @dasj for splitting these out.
+I did some PR history trawling and found some folks who have expressed interest/contributed to these packages in the past - if you all still use these, any interest in stepping up as maintainers?
 
-There's also a pull request for Librewolf here : https://github.com/NixOS/nixpkgs/pull/151439
+For `openssh_gssapi`: @benley
+For `openssh_hpn`: @SCOTT-HAMILTON, @wahjava, @DIzFer, @fadenb
