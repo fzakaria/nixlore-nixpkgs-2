@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] llvmPackages_*.clang: stop passing LLVM_CONFIG_PATH unnecessarily
-Date: Mon, 03 Jan 2022 14:45:48 +0000
-Message-ID: <153340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_*.clang: stop passing LLVM_CONFIG_PATH unnecessarily
+Date: Mon, 03 Jan 2022 14:45:49 +0000
+Message-ID: <153340.patch.c58517aeed3e@nixpkgs.nixlore.dev>
+In-Reply-To: <153340@nixpkgs.nixlore.dev>
+References: <153340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153340/commits/c58517aeed3ee840a0d92455e4f4231f2396d73f
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,97 @@ Starting with LLVM 8, clang does no longer use llvm-config to detect the
 LLVM installation: https://github.com/llvm/llvm-project/commit/e4faa5c7986b7
 Consequently, there is no point passing LLVM_CONFIG_PATH (in fact the
 variable is unused currently).
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153340
-base-commit: c6f7ec4c2a6b2910f53d083fd2a8d191d72758ac
+ pkgs/development/compilers/llvm/10/clang/default.nix  | 1 -
+ pkgs/development/compilers/llvm/11/clang/default.nix  | 1 -
+ pkgs/development/compilers/llvm/12/clang/default.nix  | 1 -
+ pkgs/development/compilers/llvm/13/clang/default.nix  | 1 -
+ pkgs/development/compilers/llvm/8/clang/default.nix   | 1 -
+ pkgs/development/compilers/llvm/9/clang/default.nix   | 1 -
+ pkgs/development/compilers/llvm/git/clang/default.nix | 1 -
+ 7 files changed, 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/10/clang/default.nix b/pkgs/development/compilers/llvm/10/clang/default.nix
+index b42f40b96943..5336e4ea35a3 100644
+--- a/pkgs/development/compilers/llvm/10/clang/default.nix
++++ b/pkgs/development/compilers/llvm/10/clang/default.nix
+@@ -29,7 +29,6 @@ let
+       "-DCMAKE_CXX_FLAGS=-std=c++14"
+       "-DCLANGD_BUILD_XPC=OFF"
+       "-DLLVM_ENABLE_RTTI=ON"
+-      "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
+     ] ++ lib.optionals enableManpages [
+       "-DCLANG_INCLUDE_DOCS=ON"
+       "-DLLVM_ENABLE_SPHINX=ON"
+diff --git a/pkgs/development/compilers/llvm/11/clang/default.nix b/pkgs/development/compilers/llvm/11/clang/default.nix
+index f2236aee45e5..58439f02a5c9 100644
+--- a/pkgs/development/compilers/llvm/11/clang/default.nix
++++ b/pkgs/development/compilers/llvm/11/clang/default.nix
+@@ -31,7 +31,6 @@ let
+       "-DCMAKE_CXX_FLAGS=-std=c++14"
+       "-DCLANGD_BUILD_XPC=OFF"
+       "-DLLVM_ENABLE_RTTI=ON"
+-      "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
+     ] ++ lib.optionals enableManpages [
+       "-DCLANG_INCLUDE_DOCS=ON"
+       "-DLLVM_ENABLE_SPHINX=ON"
+diff --git a/pkgs/development/compilers/llvm/12/clang/default.nix b/pkgs/development/compilers/llvm/12/clang/default.nix
+index a41123495982..0f1e160bbce8 100644
+--- a/pkgs/development/compilers/llvm/12/clang/default.nix
++++ b/pkgs/development/compilers/llvm/12/clang/default.nix
+@@ -32,7 +32,6 @@ let
+       "-DCMAKE_CXX_FLAGS=-std=c++14"
+       "-DCLANGD_BUILD_XPC=OFF"
+       "-DLLVM_ENABLE_RTTI=ON"
+-      "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
+     ] ++ lib.optionals enableManpages [
+       "-DCLANG_INCLUDE_DOCS=ON"
+       "-DLLVM_ENABLE_SPHINX=ON"
+diff --git a/pkgs/development/compilers/llvm/13/clang/default.nix b/pkgs/development/compilers/llvm/13/clang/default.nix
+index 242995839745..6c227f1ae72b 100644
+--- a/pkgs/development/compilers/llvm/13/clang/default.nix
++++ b/pkgs/development/compilers/llvm/13/clang/default.nix
+@@ -22,7 +22,6 @@ let
+       "-DCMAKE_CXX_FLAGS=-std=c++14"
+       "-DCLANGD_BUILD_XPC=OFF"
+       "-DLLVM_ENABLE_RTTI=ON"
+-      "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
+     ] ++ lib.optionals enableManpages [
+       "-DCLANG_INCLUDE_DOCS=ON"
+       "-DLLVM_ENABLE_SPHINX=ON"
+diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
+index 5cb7720d026f..1d6a5b7d74df 100644
+--- a/pkgs/development/compilers/llvm/8/clang/default.nix
++++ b/pkgs/development/compilers/llvm/8/clang/default.nix
+@@ -30,7 +30,6 @@ let
+       "-DCMAKE_CXX_FLAGS=-std=c++11"
+       "-DCLANGD_BUILD_XPC=OFF"
+       "-DLLVM_ENABLE_RTTI=ON"
+-      "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
+     ] ++ lib.optionals enableManpages [
+       "-DCLANG_INCLUDE_DOCS=ON"
+       "-DLLVM_ENABLE_SPHINX=ON"
+diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
+index c98b4a830c42..ee124b43bfce 100644
+--- a/pkgs/development/compilers/llvm/9/clang/default.nix
++++ b/pkgs/development/compilers/llvm/9/clang/default.nix
+@@ -30,7 +30,6 @@ let
+       "-DCMAKE_CXX_FLAGS=-std=c++11"
+       "-DCLANGD_BUILD_XPC=OFF"
+       "-DLLVM_ENABLE_RTTI=ON"
+-      "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
+     ] ++ lib.optionals enableManpages [
+       "-DCLANG_INCLUDE_DOCS=ON"
+       "-DLLVM_ENABLE_SPHINX=ON"
+diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
+index de2eff9f3e37..3873bda2b6d5 100644
+--- a/pkgs/development/compilers/llvm/git/clang/default.nix
++++ b/pkgs/development/compilers/llvm/git/clang/default.nix
+@@ -22,7 +22,6 @@ let
+       "-DCMAKE_CXX_FLAGS=-std=c++14"
+       "-DCLANGD_BUILD_XPC=OFF"
+       "-DLLVM_ENABLE_RTTI=ON"
+-      "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
+     ] ++ lib.optionals enableManpages [
+       "-DCLANG_INCLUDE_DOCS=ON"
+       "-DLLVM_ENABLE_SPHINX=ON"
