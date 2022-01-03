@@ -1,27 +1,20 @@
-From: "ehamberg" <ehamberg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Beam/Elixir: Add section on using an overlay
-Date: Mon, 03 Jan 2022 21:17:22 +0000
-Message-ID: <153348.rc777708407@nixpkgs.nixlore.dev>
-In-Reply-To: <153348.rc777618922@nixpkgs.nixlore.dev>
-References: <153348@nixpkgs.nixlore.dev> <153348.rc777618922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flux-led: 0.27.28 -> 0.27.32
+Date: Mon, 03 Jan 2022 21:18:27 +0000
+Message-ID: <153393.c1004365684@nixpkgs.nixlore.dev>
+In-Reply-To: <153393@nixpkgs.nixlore.dev>
+References: <153393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153348#discussion_r777708407
-X-GitHub-Login: ehamberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153393#issuecomment-1004365684
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
-> @@ -280,6 +280,39 @@ mkShell {
-> [...]
-> +
-> +… and then use this overlay in your development environment:
-> +
-> +#### `shell.nix`
-> +
-> +```nix
-> +let
-> +  elixir_1_13_1_overlay = import ./nix/elixir-1.13.1.nix;
+Result of `nixpkgs-review pr 153393` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No, that's a good suggestion. Will update the PR. 👍🏻
+  2 packages built:
+
+- python38Packages.flux-led
+- python39Packages.flux-led
