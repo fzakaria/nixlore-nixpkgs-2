@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: some gtk3 programs crash when using file picker component when on plasma desktop
-Date: Mon, 03 Jan 2022 22:25:16 +0000
-Message-ID: <149812.c1004399703@nixpkgs.nixlore.dev>
-In-Reply-To: <149812@nixpkgs.nixlore.dev>
-References: <149812@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use pipewire/jack with libvirtd
+Date: Mon, 03 Jan 2022 23:43:48 +0000
+Message-ID: <149862.c1004431158@nixpkgs.nixlore.dev>
+In-Reply-To: <149862@nixpkgs.nixlore.dev>
+References: <149862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149812#issuecomment-1004399703
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149862#issuecomment-1004431158
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada you are right, I misremembered, it is indeed the GTK schema which is required. However, including both should work too as `XDG_DATA_DIRS` is traversed for each schema and GNOME apps frequently rely on schemas from multiple packages.
+It works with ``<qemu:env name="LD_LIBRARY_PATH" value="$LD_LIBRARY_PATH:/run/current-system/sw/lib/pipewire"/>``!!!
+Hallelujah!
