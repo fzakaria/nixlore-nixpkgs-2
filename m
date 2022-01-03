@@ -1,61 +1,20 @@
-From: "WesleyAC" <WesleyAC@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ccache doesn't work for linux kernel
-Date: Mon, 03 Jan 2022 14:59:55 +0000
-Message-ID: <153343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twitterapi: 2.7.10 -> 2.7.11
+Date: Mon, 03 Jan 2022 15:00:22 +0000
+Message-ID: <153341.c1004149640@nixpkgs.nixlore.dev>
+In-Reply-To: <153341@nixpkgs.nixlore.dev>
+References: <153341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153343
-X-GitHub-Login: WesleyAC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153341#issuecomment-1004149640
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 153341` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am trying to use ccache to compile the linux kernel with the following config:
+  2 packages built:
 
-```
-  programs.ccache.enable = true;
-  programs.ccache.packageNames = [ "linuxPackages_latest" ];
-  nix.sandboxPaths = [ config.programs.ccache.cacheDir ];
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-```
-
-But I get the following error:
-
-```
-error: attribute 'override' missing, at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/programs/ccache.nix:55:54
-```
-
-### Steps To Reproduce
-
-1. Use the four lines above in `/etc/nixos/configuration.nix`
-2. Run `nixos-rebuild switch`
-
-### Expected behavior
-
-Kernel is built using ccache.
-
-### Additional context
-
-#62121 may be related?
-
-### Notify maintainers
-
-Not sure who this belongs to :(
-
-### Metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.81, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.334247.573095944e7"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/153343
+- python38Packages.twitterapi
+- python39Packages.twitterapi
