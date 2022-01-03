@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rgbds: 0.5.1 -> 0.5.2
-Date: Mon, 03 Jan 2022 01:35:31 +0000
-Message-ID: <149232.c1003827078@nixpkgs.nixlore.dev>
-In-Reply-To: <149232@nixpkgs.nixlore.dev>
-References: <149232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/starship: init
+Date: Mon, 03 Jan 2022 06:26:20 +0000
+Message-ID: <149423.c1003893144@nixpkgs.nixlore.dev>
+In-Reply-To: <149423@nixpkgs.nixlore.dev>
+References: <149423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149232#issuecomment-1003827078
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149423#issuecomment-1003893144
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be the same problem as #19098. I added the following, and the derivation built on aarch64-darwin.
-
-    NIX_CFLAGS_COMPILE = lib.optional stdenv.isDarwin "-fno-lto";
+@ofborg test starship
