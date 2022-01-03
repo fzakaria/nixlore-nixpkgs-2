@@ -1,59 +1,39 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commitizen: rename to cz-cli to follow upstream
-Date: Mon, 03 Jan 2022 17:39:52 +0000
-Message-ID: <153360.patch.ba8ae636862b@nixpkgs.nixlore.dev>
-In-Reply-To: <153360@nixpkgs.nixlore.dev>
-References: <153360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xalanc: 1.11 -> 1.12
+Date: Mon, 03 Jan 2022 17:41:53 +0000
+Message-ID: <153361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153360/commits/ba8ae636862bc9a27615f9a8e4fd9287372b1f71
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153361
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../version-management/commitizen/default.nix |   17 -
- .../commitizen/generate-dependencies.sh       |    9 -
- .../commitizen/node-composition.nix           |   17 -
- .../commitizen/node-env.nix                   |  588 -
- .../commitizen/node-packages.nix              | 9432 -----------------
- .../commitizen/package.json                   |    3 -
- .../version-management/cz-cli/default.nix     |   18 +
- .../cz-cli/generate-dependencies.sh           |    9 +
- .../cz-cli/node-composition.nix               |   17 +
- .../version-management/cz-cli/node-env.nix    |  588 +
- .../cz-cli/node-packages.nix                  | 9432 +++++++++++++++++
- .../version-management/cz-cli/package.json    |    3 +
- pkgs/top-level/all-packages.nix               |    2 +-
- 13 files changed, 10068 insertions(+), 10067 deletions(-)
- delete mode 100644 pkgs/applications/version-management/commitizen/default.nix
- delete mode 100755 pkgs/applications/version-management/commitizen/generate-dependencies.sh
- delete mode 100644 pkgs/applications/version-management/commitizen/node-composition.nix
- delete mode 100644 pkgs/applications/version-management/commitizen/node-env.nix
- delete mode 100644 pkgs/applications/version-management/commitizen/node-packages.nix
- delete mode 100644 pkgs/applications/version-management/commitizen/package.json
- create mode 100644 pkgs/applications/version-management/cz-cli/default.nix
- create mode 100755 pkgs/applications/version-management/cz-cli/generate-dependencies.sh
- create mode 100644 pkgs/applications/version-management/cz-cli/node-composition.nix
- create mode 100644 pkgs/applications/version-management/cz-cli/node-env.nix
- create mode 100644 pkgs/applications/version-management/cz-cli/node-packages.nix
- create mode 100644 pkgs/applications/version-management/cz-cli/package.json
-
-[nixlore: this patch is 777246 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
-diff --git a/pkgs/applications/version-management/commitizen/generate-dependencies.sh b/pkgs/applications/version-management/commitizen/generate-dependencies.sh
-diff --git a/pkgs/applications/version-management/commitizen/node-composition.nix b/pkgs/applications/version-management/commitizen/node-composition.nix
-diff --git a/pkgs/applications/version-management/commitizen/node-env.nix b/pkgs/applications/version-management/commitizen/node-env.nix
-diff --git a/pkgs/applications/version-management/commitizen/node-packages.nix b/pkgs/applications/version-management/commitizen/node-packages.nix
-diff --git a/pkgs/applications/version-management/commitizen/package.json b/pkgs/applications/version-management/commitizen/package.json
-diff --git a/pkgs/applications/version-management/cz-cli/default.nix b/pkgs/applications/version-management/cz-cli/default.nix
-diff --git a/pkgs/applications/version-management/cz-cli/generate-dependencies.sh b/pkgs/applications/version-management/cz-cli/generate-dependencies.sh
-diff --git a/pkgs/applications/version-management/cz-cli/node-composition.nix b/pkgs/applications/version-management/cz-cli/node-composition.nix
-diff --git a/pkgs/applications/version-management/cz-cli/node-env.nix b/pkgs/applications/version-management/cz-cli/node-env.nix
-diff --git a/pkgs/applications/version-management/cz-cli/node-packages.nix b/pkgs/applications/version-management/cz-cli/node-packages.nix
-diff --git a/pkgs/applications/version-management/cz-cli/package.json b/pkgs/applications/version-management/cz-cli/package.json
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ba8ae636862bc9a27615f9a8e4fd9287372b1f71.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/153361
+base-commit: 1300bedb617df1741bfe50d5bbeece3a9241c036
