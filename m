@@ -1,19 +1,15 @@
-From: "booniepepper" <booniepepper@users.noreply.github.com>
+From: "drmrcol" <drmrcol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sigi: init at 2.1.1
-Date: Mon, 03 Jan 2022 19:20:10 +0000
-Message-ID: <153056.c1004302897@nixpkgs.nixlore.dev>
-In-Reply-To: <153056@nixpkgs.nixlore.dev>
-References: <153056@nixpkgs.nixlore.dev>
+Subject: Re: scikit-learn doesn't build on 21.11
+Date: Mon, 03 Jan 2022 19:23:36 +0000
+Message-ID: <153202.c1004304666@nixpkgs.nixlore.dev>
+In-Reply-To: <153202@nixpkgs.nixlore.dev>
+References: <153202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153056#issuecomment-1004302897
-X-GitHub-Login: booniepepper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153202#issuecomment-1004304666
+X-GitHub-Login: drmrcol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking @legendofmiracles 
-
-The first ofborg build passed, but got invalidated when I updated with a force-push.
-
-Looks like the build is good now, though
+I'll not be able to give it a try in the next few weeks due to technical difficulties. Sorry.
