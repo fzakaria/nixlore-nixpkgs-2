@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] haskellPackages: update stackage and hackage
-Date: Mon, 03 Jan 2022 08:17:40 +0000
-Message-ID: <152408.c1003929797@nixpkgs.nixlore.dev>
-In-Reply-To: <152408@nixpkgs.nixlore.dev>
-References: <152408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ocamlformat: 0.20.0 and 0.20.1
+Date: Mon, 03 Jan 2022 09:02:28 +0000
+Message-ID: <152199.merged.1641200548@nixpkgs.nixlore.dev>
+In-Reply-To: <152199@nixpkgs.nixlore.dev>
+References: <152199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152408#issuecomment-1003929797
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152199
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl posted another likely darwin-related issue at https://github.com/NixOS/nixpkgs/issues/152859.
+Merged into master as a7f4d6bae91973b3f8792bc791407dc9979fb960.
