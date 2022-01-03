@@ -1,41 +1,40 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkp224o: enable build on darwin
-Date: Mon, 03 Jan 2022 14:44:55 +0000
-Message-ID: <153338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkp224o: enable build on darwin
+Date: Mon, 03 Jan 2022 14:44:56 +0000
+Message-ID: <153338.patch.1c578f736cae@nixpkgs.nixlore.dev>
+In-Reply-To: <153338@nixpkgs.nixlore.dev>
+References: <153338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153338/commits/1c578f736cae0a66b8c6ae606adf41dcbed57a32
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- enable build on darwin by disabling amd64 optimized builds
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153338
-base-commit: a9badb67156ed932d60b79e86a1e381794ee0a22
+ pkgs/tools/security/mkp224o/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/mkp224o/default.nix b/pkgs/tools/security/mkp224o/default.nix
+index 17d8e8ad4ffb..6f836271c0ab 100644
+--- a/pkgs/tools/security/mkp224o/default.nix
++++ b/pkgs/tools/security/mkp224o/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+         { suffix = "donna";         configureFlags = ["--enable-donna"]; }
+       ] ++ lib.optionals stdenv.hostPlatform.isx86 [
+         { suffix = "donna-sse2";    configureFlags = ["--enable-donna-sse2"]; }
+-      ] ++ lib.optionals stdenv.isx86_64 [
++      ] ++ lib.optionals (!stdenv.isDarwin && stdenv.isx86_64) [
+         { suffix = "amd64-51-30k";  configureFlags = ["--enable-amd64-51-30k"]; }
+         { suffix = "amd64-64-20k";  configureFlags = ["--enable-amd64-64-24k"]; }
+       ];
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     description = "Vanity address generator for tor onion v3 (ed25519) hidden services";
+     homepage = "http://cathug2kyi4ilneggumrenayhuhsvrgn6qv2y47bgeet42iivkpynqad.onion/";
+     license = licenses.cc0;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ volth ];
+   };
+ }
