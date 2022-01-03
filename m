@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] werf: init at 1.2.55
-Date: Sat, 01 Jan 2022 14:10:32 +0000
-Message-ID: <142597.merged.1641046232@nixpkgs.nixlore.dev>
-In-Reply-To: <142597@nixpkgs.nixlore.dev>
-References: <142597@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 107: mediawiki-1.36.1: 9 advisories [8.8]
+Date: Mon, 03 Jan 2022 15:39:37 +0000
+Message-ID: <142996.closed.1641224377@nixpkgs.nixlore.dev>
+In-Reply-To: <142996@nixpkgs.nixlore.dev>
+References: <142996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142597
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142996
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df2c21de512180f349fde25d938185cfbd02b2e6.
+Closed.
