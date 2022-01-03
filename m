@@ -1,63 +1,42 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinta: 1.7.1 -> 2.0
-Date: Mon, 03 Jan 2022 19:52:33 +0000
-Message-ID: <153364.c1004319097@nixpkgs.nixlore.dev>
-In-Reply-To: <153364@nixpkgs.nixlore.dev>
-References: <153364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snapcast: 0.25.0 -> 0.26.0
+Date: Mon, 03 Jan 2022 19:53:25 +0000
+Message-ID: <153385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153364#issuecomment-1004319097
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153385
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR! This looks a lot cleaner than before :)
+###### Motivation for this change
+Fixes the build with newer boost versions.
 
-> This does causes some small issues. For example, there is no documentation since this is build using autoreconf + intltool + pkg-config. There is no way to build just documentation using this build system AFAIK. Shouldn't be too much of an issue considering that we didn't have documentation before.
+https://github.com/badaix/snapcast/releases/tag/v0.26.0
 
-That does seem like it could use regular `stdenv.mkDerivation` instead of `buildDotnetModule`, I hope we can build it in the future.
+###### Things done
 
-> BTW, I am having some issues while testing to use this package locally. When opening it I receive the following error:
-> ```
-> Pinta: GLib.GException: Icon 'tool-move' not present in theme Arc
-> ```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Same here.
-
-> And after trying to open a file I get:
-> ```
-> (Pinta:3132621): GLib-GIO-ERROR **: 15:18:51.003: No GSettings schemas are installed on the system
-> [3]    3132621 IOT instruction (core dumped)  ./result/bin/pinta
-> ```
-
-Can confirm this issue occurs on my system as well. 
-
-I had the same issue with `ryujinx` when packaging that, where adding `gobject-introspection` to `buildInputs` fixed it. When building it on master I get the exact same issue as this package, it seems like a regression. That fixes also doesn't seem to work for this PR.
-
-I've found a quick workaround though, which fixes it on my system:
-```diff
-diff --git a/pkgs/applications/graphics/pinta/default.nix b/pkgs/applications/graphics/pinta/default.nix
-index 5583fadf2e2..4d0a3e036b3 100644
---- a/pkgs/applications/graphics/pinta/default.nix
-+++ b/pkgs/applications/graphics/pinta/default.nix
-@@ -50,6 +50,12 @@ buildDotnetModule rec {
-     })
-   ];
-
-+  preInstall = ''
-+    gappsWrapperArgs+=(
-+      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}"
-+    )
-+  '';
-+
-   postInstall = ''
-     # Rename the binary
-     mv $out/bin/Pinta $out/bin/pinta
-```
-
-> * I can load a file directly via CLI, e.g. pinta ~/filename.png, however while the image opens (I can see the layers), the image itself doesn't show and I can't edit it
-> * Missing Adjustments and Effects in menus
-
-
-This is the same with the file picker. The issue below occurs for me as well.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153385
+base-commit: 92cf7584a4fd4d42bf1a11813eeedacbce54c7fe
