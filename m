@@ -1,25 +1,53 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opencv4: fix installation metadata
-Date: Mon, 03 Jan 2022 22:52:41 +0000
-Message-ID: <153373.rc777742205@nixpkgs.nixlore.dev>
-In-Reply-To: <153373.rc777727351@nixpkgs.nixlore.dev>
-References: <153373@nixpkgs.nixlore.dev> <153373.rc777727351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.pytest-httpx: 0.15.0 -> 0.17.3
+Date: Mon, 03 Jan 2022 22:52:47 +0000
+Message-ID: <153406.c1004410239@nixpkgs.nixlore.dev>
+In-Reply-To: <153406@nixpkgs.nixlore.dev>
+References: <153406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153373#discussion_r777742205
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153406#issuecomment-1004410239
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-> @@ -333,6 +338,21 @@ stdenv.mkDerivation {
->    postInstall = ''
->      sed -i "s|{exec_prefix}/$out|{exec_prefix}|;s|{prefix}/$out|{prefix}|" \
->        "$out/lib/pkgconfig/opencv4.pc"
-> +  ''
-> +  # install python distribution information, so other packages can `import opencv`
-> +  + lib.optionalString enablePython ''
-> +    pushd $NIX_BUILD_TOP/$sourceRoot/modules/python/package
+Result of `nixpkgs-review pr 153406` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We can always get back to this if this is an issue
+  26 packages failed to build:
+
+- lexicon
+- odoo
+- python38Packages.aiocurrencylayer
+- python38Packages.cirq
+- python38Packages.cirq-rigetti
+- python38Packages.denonavr
+- python38Packages.devolo-plc-api
+- python38Packages.glances-api
+- python38Packages.luftdaten
+- python38Packages.netdata
+- python38Packages.pyrmvtransport
+- python38Packages.sunpy
+- python38Packages.total-connect-client
+- python38Packages.zeep
+- python39Packages.aiocurrencylayer
+- python39Packages.cirq
+- python39Packages.cirq-rigetti
+- python39Packages.denonavr
+- python39Packages.devolo-plc-api
+- python39Packages.glances-api
+- python39Packages.luftdaten
+- python39Packages.netdata
+- python39Packages.pyrmvtransport
+- python39Packages.sunpy
+- python39Packages.total-connect-client
+- python39Packages.zeep
+
+  6 packages built:
+
+- python38Packages.elmax
+- python38Packages.pyquil
+- python38Packages.pytest-httpx
+- python39Packages.elmax
+- python39Packages.pyquil
+- python39Packages.pytest-httpx
