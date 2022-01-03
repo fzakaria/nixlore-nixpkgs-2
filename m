@@ -1,101 +1,88 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] fsuae: 3.0.5 -> 3.1.66
-Date: Mon, 03 Jan 2022 21:20:18 +0000
-Message-ID: <153395.patch.240ed9830f55@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] free42: 3.0.8 -> 3.0.9
+Date: Mon, 03 Jan 2022 21:20:19 +0000
+Message-ID: <153395.patch.ff0f9a442163@nixpkgs.nixlore.dev>
 In-Reply-To: <153395@nixpkgs.nixlore.dev>
 References: <153395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153395/commits/240ed9830f55596136076ccb233c445d8c423957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153395/commits/ff0f9a44216383b990886c27650f56e86fcda8d1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/fs-uae/default.nix | 61 ++++++++++++++++++++------
- 1 file changed, 47 insertions(+), 14 deletions(-)
+ pkgs/applications/misc/free42/default.nix | 25 +++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/misc/emulators/fs-uae/default.nix b/pkgs/misc/emulators/fs-uae/default.nix
-index eef8c2c32533..4bd67908a787 100644
---- a/pkgs/misc/emulators/fs-uae/default.nix
-+++ b/pkgs/misc/emulators/fs-uae/default.nix
-@@ -1,21 +1,56 @@
--{ lib, stdenv, fetchurl, pkg-config
--, gettext, gtk2, SDL2, zlib, glib, openal, libGLU, libGL, lua, freetype, libmpeg2, zip }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, SDL2
-+, autoreconfHook
-+, freetype
-+, gettext
-+, glib
-+, gtk2
-+, libGL
-+, libGLU
-+, libmpeg2
-+, lua
-+, openal
-+, pkg-config
-+, zip
-+, zlib
-+}:
+diff --git a/pkgs/applications/misc/free42/default.nix b/pkgs/applications/misc/free42/default.nix
+index a303e26d8e0c..14351990e72b 100644
+--- a/pkgs/applications/misc/free42/default.nix
++++ b/pkgs/applications/misc/free42/default.nix
+@@ -10,17 +10,24 @@
  
--with lib;
--stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "free42";
+-  version = "3.0.8";
++  version = "3.0.9";
  
-+stdenv.mkDerivation rec {
-   pname = "fs-uae";
--  version = "3.0.5";
-+  version = "3.1.66";
- 
--  src = fetchurl {
--    url = "https://fs-uae.net/stable/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1qwzhp34wy7bnd3c0plv11rg9fs5m92rh3ffnr9pn6ng0cpc8vpj";
-+  src = fetchFromGitHub {
-+    owner = "FrodeSolheim";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-zPVRPazelmNaxcoCStB0j9b9qwQDTgv3O7Bg3VlW9ys=";
+   src = fetchFromGitHub {
+     owner = "thomasokken";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-nZCuFumAyeUxRmmtd6/qvXk3LVZgbDhlsDygXMWDfp0=";
++    hash = "sha256-ZSwqgHsfe9apyYZ1fkvDMnQxdNb9E8U1l9jvC9t693w=";
    };
  
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ gettext gtk2 SDL2 zlib glib openal libGLU libGL lua freetype libmpeg2 zip ];
+-  nativeBuildInputs = [ copyDesktopItems pkg-config ];
+-  buildInputs = [ gtk3 alsa-lib ];
 +  nativeBuildInputs = [
-+    autoreconfHook
++    copyDesktopItems
 +    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    SDL2
-+    freetype
-+    gettext
-+    glib
-+    gtk2
-+    libGL
-+    libGLU
-+    libmpeg2
-+    lua
-+    openal
-+    zip
-+    zlib
++    alsa-lib
++    gtk3
 +  ];
  
--  meta = {
-+  meta = with lib; {
-+    homepage = "https://fs-uae.net";
-     description = "An accurate, customizable Amiga Emulator";
-     longDescription = ''
-       FS-UAE integrates the most accurate Amiga emulation code available
-@@ -24,9 +59,7 @@ stdenv.mkDerivation rec {
-       create customized Amigas.
-     '';
-     license = licenses.gpl2Plus;
--    homepage = "https://fs-uae.net";
--    maintainers = with lib; [ maintainers.AndersonTorres ];
-+    maintainers = with maintainers; [ AndersonTorres ];
-     platforms = [ "i686-linux" "x86_64-linux" ];
-   };
- }
--# TODO: testing and Python GUI support
+   postPatch = ''
+     sed -i -e "s|/bin/ls|ls|" gtk/Makefile
+@@ -30,23 +37,24 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = ''
+     runHook preBuild
++
+     make -C gtk cleaner
+     make --jobs=$NIX_BUILD_CORES -C gtk
+     make -C gtk clean
+     make --jobs=$NIX_BUILD_CORES -C gtk BCD_MATH=1
++
+     runHook postBuild
+   '';
+ 
+-  preInstall = ''
++  installPhase = ''
++    runHook preInstall
++
+     install --directory $out/bin \
+                         $out/share/doc/${pname} \
+                         $out/share/${pname}/skins \
+                         $out/share/icons/hicolor/48x48/apps \
+                         $out/share/icons/hicolor/128x128/apps
+-  '';
+ 
+-  installPhase = ''
+-    runHook preInstall
+     install -m755 gtk/free42dec gtk/free42bin $out/bin
+     install -m644 gtk/README $out/share/doc/${pname}/README-GTK
+     install -m644 README $out/share/doc/${pname}/README
+@@ -54,6 +62,7 @@ stdenv.mkDerivation rec {
+     install -m644 gtk/icon-48x48.xpm $out/share/icons/hicolor/48x48/apps
+     install -m644 gtk/icon-128x128.xpm $out/share/icons/hicolor/128x128/apps
+     install -m644 skins/* $out/share/${pname}/skins
++
+     runHook postInstall
+   '';
+ 
