@@ -1,67 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.requests-unixsocket: 0.2.0 -> 0.3.0
-Date: Mon, 03 Jan 2022 21:46:28 +0000
-Message-ID: <153402.patch.9e01fa6e294d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.requests: 2.26.0 -> 2.27.0
+Date: Mon, 03 Jan 2022 21:46:29 +0000
+Message-ID: <153402.patch.bdd74b0264b8@nixpkgs.nixlore.dev>
 In-Reply-To: <153402@nixpkgs.nixlore.dev>
 References: <153402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153402/commits/9e01fa6e294d51f4c69c08c207737c87f36dccb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153402/commits/bdd74b0264b835e3bb4065e4f6379b5f3fbde351
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../requests-unixsocket/default.nix           | 27 ++++++++++++-------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ .../python-modules/requests/default.nix       | 23 +++++++++++--------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-unixsocket/default.nix b/pkgs/development/python-modules/requests-unixsocket/default.nix
-index 946e406c8bf6..57f4d5787c67 100644
---- a/pkgs/development/python-modules/requests-unixsocket/default.nix
-+++ b/pkgs/development/python-modules/requests-unixsocket/default.nix
-@@ -9,26 +9,35 @@
+diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
+index 8ba7aef46074..bcd47e16ed6f 100644
+--- a/pkgs/development/python-modules/requests/default.nix
++++ b/pkgs/development/python-modules/requests/default.nix
+@@ -7,22 +7,23 @@
+ , charset-normalizer
+ , fetchPypi
+ , idna
++, isPy27
++, isPy3k
++, pysocks
+ , pytest-mock
+ , pytest-xdist
+ , pytestCheckHook
+-, urllib3
+-, isPy27
+-, isPy3k
+ , trustme
++, urllib3
+ }:
  
  buildPythonPackage rec {
-   pname = "requests-unixsocket";
--  version = "0.2.0";
-+  version = "0.3.0";
-+  format = "setuptools";
+   pname = "requests";
+-  version = "2.26.0";
++  version = "2.27.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9e5c1a20afc3cf786197ae59c79bcdb0e7565f218f27df5f891307ee8817c1ea";
-+    hash = "sha256-KDBCg+qTV9Rf/1itWxHkdwjPv1gGgXqlmyo2Mijulx4=";
+-    sha256 = "sha256-uKpY+M95P/2HgtPYyxnmbvNverpDU+7IWedGeLAbB6c=";
++    hash = "sha256-jlZDkFvyCjCOJeTB3TeRF8CQAL+KguvMxGLPsbNKFrU=";
    };
  
--  nativeBuildInputs = [ pbr ];
--  propagatedBuildInputs = [ requests ];
-+  nativeBuildInputs = [
-+    pbr
-+  ];
+   patches = [
+@@ -32,7 +33,8 @@ buildPythonPackage rec {
  
--  checkInputs = [ pytestCheckHook waitress ];
-+  propagatedBuildInputs = [
-+    requests
-+  ];
+   postPatch = ''
+     # Use latest idna
+-    substituteInPlace setup.py --replace ",<3" ""
++    substituteInPlace setup.py \
++      --replace ",<3" ""
+   '';
  
--  preCheck = ''
--    rm pytest.ini
--  '';
-+  checkInputs = [
-+    pytestCheckHook
-+    waitress
-+  ];
-+
+   propagatedBuildInputs = [
+@@ -48,6 +50,7 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
++    pysocks
+     pytest-mock
+     pytest-xdist
+     pytestCheckHook
+@@ -73,11 +76,13 @@ buildPythonPackage rec {
+     "TestTimeout"
+   ];
+ 
+-  pythonImportsCheck = [ "requests" ];
 +  pythonImportsCheck = [
-+    "requests_unixsocket"
++    "requests"
 +  ];
  
    meta = with lib; {
-     description = "Use requests to talk HTTP via a UNIX domain socket";
-     homepage = "https://github.com/msabramo/requests-unixsocket";
+-    description = "Simple HTTP library for Python";
+-    homepage = "http://docs.python-requests.org/en/latest/";
++    description = "HTTP library for Python";
++    homepage = "http://docs.python-requests.org/";
      license = licenses.asl20;
--    maintainers = [ maintainers.catern ];
-+    maintainers = with maintainers; [ catern ];
+     maintainers = with maintainers; [ fab ];
    };
- }
