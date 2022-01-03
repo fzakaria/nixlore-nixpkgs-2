@@ -1,24 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
-Date: Sat, 11 Dec 2021 19:25:43 +0000
-Message-ID: <121583.c991757645@nixpkgs.nixlore.dev>
-In-Reply-To: <121583@nixpkgs.nixlore.dev>
-References: <121583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services/jenkins: Introduce declarative credentials management
+Date: Mon, 03 Jan 2022 20:34:27 +0000
+Message-ID: <121958.c1004342867@nixpkgs.nixlore.dev>
+In-Reply-To: <121958@nixpkgs.nixlore.dev>
+References: <121958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#issuecomment-991757645
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121958#issuecomment-1004342867
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the code implementing the serviceUrl and itemUrl adapter in the Open VSX project:
-
-https://github.com/eclipse/openvsx/tree/f653161c7bd9b08ae80ba24df758839d72bc0fe0/server/src/main/java/org/eclipse/openvsx/adapter
-
-The corresponding urls are:
-```json
-"extensionsGallery": { "serviceUrl": "https://open-vsx.org/vscode/gallery", "itemUrl": "https://open-vsx.org/vscode/item" }
-```
-
-They may help us figure out a way to query the extension list of VSCode Marketplace.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
