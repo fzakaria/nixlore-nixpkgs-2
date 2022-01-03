@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile_3_0: fix aarch64-darwin build
-Date: Mon, 03 Jan 2022 10:14:33 +0000
-Message-ID: <153010.merged.1641204873@nixpkgs.nixlore.dev>
-In-Reply-To: <153010@nixpkgs.nixlore.dev>
-References: <153010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-capacity: 0.6.1 -> 0.6.2
+Date: Mon, 03 Jan 2022 11:35:00 +0000
+Message-ID: <152767.r842658963@nixpkgs.nixlore.dev>
+In-Reply-To: <152767@nixpkgs.nixlore.dev>
+References: <152767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153010
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152767#pullrequestreview-842658963
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70f42a33cbfba9dcded6363a35a70fa7c160d43d.
+Approved.
+
+LGTM.
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
