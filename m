@@ -1,31 +1,20 @@
-From: "Wout Mertens" <Wout.Mertens@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx module: fix reload on config change
-Date: Mon, 03 Jan 2022 06:35:22 +0000
-Message-ID: <153300.patch.021498beeeae@nixpkgs.nixlore.dev>
-In-Reply-To: <153300@nixpkgs.nixlore.dev>
-References: <153300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] aws-c-s3: 0.1.27 -> 0.1.30
+Date: Mon, 03 Jan 2022 06:57:54 +0000
+Message-ID: <153301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153300/commits/021498beeeae8e9a0e9cb78d9d2fbe7df9e5befe
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153301
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/nginx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #153146.
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index dc174c8b41d0..ffc9ff969590 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -935,7 +935,7 @@ in
-       # certs are updated _after_ config has been reloaded.
-       before = sslTargets;
-       after = sslServices;
--      restartTriggers = optionals (cfg.enableReload) [ configFile ];
-+      restartTriggers = optionals (cfg.enableReload) [ configPath ];
-       # Block reloading if not all certs exist yet.
-       # Happens when config changes add new vhosts/certs.
-       unitConfig.ConditionPathExists = optionals (sslServices != []) (map (certName: certs.${certName}.directory + "/fullchain.pem") dependentCertNames);
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153301
+base-commit: 81cea446d0c422095226f761d0135b05544f93e7
