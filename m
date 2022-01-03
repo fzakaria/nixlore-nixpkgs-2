@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-capacity: 0.6.1 -> 0.6.2
-Date: Mon, 03 Jan 2022 15:07:29 +0000
-Message-ID: <152767.merged.1641222449@nixpkgs.nixlore.dev>
-In-Reply-To: <152767@nixpkgs.nixlore.dev>
-References: <152767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 3.1.11 -> 3.4.3
+Date: Mon, 03 Jan 2022 15:13:51 +0000
+Message-ID: <152702.c1004159366@nixpkgs.nixlore.dev>
+In-Reply-To: <152702@nixpkgs.nixlore.dev>
+References: <152702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152767
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152702#issuecomment-1004159366
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c034c9c4fa38806fa366b45a4293c26c4541acb7.
+Thanks @VergeDX, u da boss
