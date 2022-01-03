@@ -1,28 +1,19 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: init at 1.0.2
-Date: Mon, 03 Jan 2022 18:24:54 +0000
-Message-ID: <153228.rc777635249@nixpkgs.nixlore.dev>
-In-Reply-To: <153228.rc777471553@nixpkgs.nixlore.dev>
-References: <153228@nixpkgs.nixlore.dev> <153228.rc777471553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sigi: init at 2.1.1
+Date: Mon, 03 Jan 2022 19:20:10 +0000
+Message-ID: <153056.c1004302897@nixpkgs.nixlore.dev>
+In-Reply-To: <153056@nixpkgs.nixlore.dev>
+References: <153056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153228#discussion_r777635249
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153056#issuecomment-1004302897
+X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/double-commander/default.nix b/pkgs/applications/misc/double-commander/default.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +    fpc
-> +    lazarus
-> +    which
-> +    autoPatchelfHook
-> +  ];
-> +
-> +  buildInputs = [
-> +    gtk2
+Thanks for looking @legendofmiracles 
 
-Just checked Debian and the qt package doesn't require gtk2 https://packages.debian.org/sid/doublecmd-qt
-so maybe there's some way, but I sure don't know what it is :man_shrugging:
+The first ofborg build passed, but got invalidated when I updated with a force-push.
+
+Looks like the build is good now, though
