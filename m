@@ -1,73 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlfluff: 0.8.2 -> 0.9.0
-Date: Mon, 03 Jan 2022 07:58:36 +0000
-Message-ID: <153303.patch.3bfeed2d7b05@nixpkgs.nixlore.dev>
-In-Reply-To: <153303@nixpkgs.nixlore.dev>
-References: <153303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic-rest-server: Autocreate empty .htpasswd if needed for service boot
+Date: Mon, 03 Jan 2022 08:33:10 +0000
+Message-ID: <153293.merged.1641198790@nixpkgs.nixlore.dev>
+In-Reply-To: <153293@nixpkgs.nixlore.dev>
+References: <153293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153303/commits/3bfeed2d7b057a0016818b79c2d947263225f3bc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153293
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/database/sqlfluff/default.nix            | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/database/sqlfluff/default.nix b/pkgs/development/tools/database/sqlfluff/default.nix
-index 26d3377b22ff..f755c4593e89 100644
---- a/pkgs/development/tools/database/sqlfluff/default.nix
-+++ b/pkgs/development/tools/database/sqlfluff/default.nix
-@@ -5,19 +5,19 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "sqlfluff";
--  version = "0.8.2";
--  disabled = python3.pythonOlder "3.6";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-0FlXHUjoeZ7XfmOSlY30b13i2t/4vyWwhDKXquXKaJE=";
-+    hash = "sha256-AxK5pRuNkhJokuuv/5/ZJxZ2J9d6XLFPZJWQfq9baaU=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     appdirs
-     cached-property
-+    chardet
-     click
-     colorama
-     configparser
-@@ -26,12 +26,16 @@ python3.pkgs.buildPythonApplication rec {
-     oyaml
-     pathspec
-     pytest
-+    regex
-     tblib
-     toml
-     tqdm
-     typing-extensions
-   ] ++ lib.optionals (pythonOlder "3.7") [
-     dataclasses
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    backports.cached-property
-+    importlib_metadata
-   ];
- 
-   checkInputs = with python3.pkgs; [
-@@ -53,7 +57,9 @@ python3.pkgs.buildPythonApplication rec {
-     "test__rules__std_file_dbt"
-   ];
- 
--  pythonImportsCheck = [ "sqlfluff" ];
-+  pythonImportsCheck = [
-+    "sqlfluff"
-+  ];
- 
-   meta = with lib; {
-     description = "SQL linter and auto-formatter";
+Merged into master as f08f8d2ae6c7e77aff6ad2a045e64f46f57d2857.
