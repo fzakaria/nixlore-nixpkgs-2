@@ -1,44 +1,51 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openexr, openexr_3: add patch for CVE-2021-45942, openexr_3: enable tests
-Date: Mon, 03 Jan 2022 23:34:56 +0000
-Message-ID: <153413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] openexr_3: add patch for CVE-2021-45942
+Date: Mon, 03 Jan 2022 23:34:57 +0000
+Message-ID: <153413.patch.04c0fa2d3a52@nixpkgs.nixlore.dev>
+In-Reply-To: <153413@nixpkgs.nixlore.dev>
+References: <153413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153413/commits/04c0fa2d3a524a74091b51b0d180eec138362272
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-45942
+the CVE description is currently suggesting
+https://github.com/AcademySoftwareFoundation/openexr/commit/db217f29dfb24f6b4b5100c24ac5e7490e1c57d0
+as the fix, but it is wrong
 
-This is a bit of a mixed up CVE - it's pointing at a commit that fixes a different (much less severe) issue. A little digging uncovers the actual commit that fixes the listed issue, https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=41416. To be certain, I made sure the patch actually quietens the complaints valgrind and tcmalloc were making for the reproducer testcase file (for both `openexr_3` and `openexr`, giving me confidence in the backport to 2.x). Have notified MITRE of the mistake, let's see if it gets updated.
-
-No backport label because I don't want to bring the test enablement back to stable - I'll cherry-pick manually.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+checked this patch does silence valgrind's complaints with
+reproducer file https://oss-fuzz.com/download?testcase_id=5275682339422208
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153413
-base-commit: 1bcd2863e3b9457d204e0ef177cbaff139505fe0
+ pkgs/development/libraries/openexr/3.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
+index 1fae66829065..dab6b2540896 100644
+--- a/pkgs/development/libraries/openexr/3.nix
++++ b/pkgs/development/libraries/openexr/3.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , zlib
+ , cmake
+ , imath
+@@ -19,6 +20,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0vyclrrikphwkkpyjg8kzh3qzflzk3d6xsidgqllgfdgllr9wmgv";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-45942.patch";
++      url = "https://github.com/AcademySoftwareFoundation/openexr/commit/11cad77da87c4fa2aab7d58dd5339e254db7937e.patch";
++      sha256 = "1qa8662ga5i0lyfi9mkj9s9bygdg7h1i6ahki28c664kxrlsakch";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+   propagatedBuildInputs = [ imath zlib ];
+ 
