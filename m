@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop cannot open links in the browser
-Date: Sun, 26 Dec 2021 20:34:48 +0000
-Message-ID: <124901.c1001239092@nixpkgs.nixlore.dev>
-In-Reply-To: <124901@nixpkgs.nixlore.dev>
-References: <124901@nixpkgs.nixlore.dev>
+Subject: Re: OpenColorIO is missing many executables
+Date: Mon, 03 Jan 2022 20:35:26 +0000
+Message-ID: <125049.c1004343341@nixpkgs.nixlore.dev>
+In-Reply-To: <125049@nixpkgs.nixlore.dev>
+References: <125049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124901#issuecomment-1001239092
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125049#issuecomment-1004343341
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liff I started a discussion on a more thorough fix for issues with xdg-open in nixos here https://discourse.nixos.org/t/making-xdg-open-more-resilient/16777
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
