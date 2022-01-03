@@ -1,15 +1,15 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: default buildHost to localhost
-Date: Sun, 19 Dec 2021 06:53:10 +0000
-Message-ID: <126614.c997339747@nixpkgs.nixlore.dev>
-In-Reply-To: <126614@nixpkgs.nixlore.dev>
-References: <126614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: enable PHY_ROCKCHIP_PCIE and PCIE_ROCKCHIP_HOST
+Date: Mon, 03 Jan 2022 20:34:33 +0000
+Message-ID: <126615.c1004342913@nixpkgs.nixlore.dev>
+In-Reply-To: <126615@nixpkgs.nixlore.dev>
+References: <126615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126614#issuecomment-997339747
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126615#issuecomment-1004342913
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, the man page for nixos-rebuild needed to be updated to reflect this change. Created a PR: #151276
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
