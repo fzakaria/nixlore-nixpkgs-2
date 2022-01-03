@@ -1,47 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3Packages.zeep: disable outdated tests
-Date: Mon, 03 Jan 2022 22:48:25 +0000
-Message-ID: <153406.patch.cb398669d435@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python3Packages.devolo-plc-api: 0.7.0 -> 0.7.1
+Date: Mon, 03 Jan 2022 22:48:26 +0000
+Message-ID: <153406.patch.c93fe3d0dc63@nixpkgs.nixlore.dev>
 In-Reply-To: <153406@nixpkgs.nixlore.dev>
 References: <153406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153406/commits/cb398669d435d2c1fdd57cc43bdea0f7a3fd3909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153406/commits/c93fe3d0dc6318a3f7f1143232fca92490644371
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zeep/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/devolo-plc-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zeep/default.nix b/pkgs/development/python-modules/zeep/default.nix
-index f88e8bc47420..1b3e0c5fcdf0 100644
---- a/pkgs/development/python-modules/zeep/default.nix
-+++ b/pkgs/development/python-modules/zeep/default.nix
-@@ -28,6 +28,7 @@
+diff --git a/pkgs/development/python-modules/devolo-plc-api/default.nix b/pkgs/development/python-modules/devolo-plc-api/default.nix
+index 5abe989e98d5..ea41e6ed4b79 100644
+--- a/pkgs/development/python-modules/devolo-plc-api/default.nix
++++ b/pkgs/development/python-modules/devolo-plc-api/default.nix
+@@ -14,7 +14,7 @@
+ 
  buildPythonPackage rec {
-   pname = "zeep";
-   version = "4.1.0";
-+
-   disabled = pythonOlder "3.6";
+   pname = "devolo-plc-api";
+-  version = "0.7.0";
++  version = "0.7.1";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-@@ -71,9 +72,15 @@ buildPythonPackage rec {
-   disabledTests = [
-     # lxml.etree.XMLSyntaxError: Extra content at the end of the document, line 2, column 64
-     "test_mime_content_serialize_text_xml"
-+    # Tests are outdated
-+    "test_load"
-+    "test_load_cache"
-+    "test_post"
-   ];
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "2Fake";
+     repo = "devolo_plc_api";
+     rev = "v${version}";
+-    sha256 = "sha256-qzjH52bKQ/oSFd580V92uE2/Z2g+2nLh/JXOXYqVfSY=";
++    sha256 = "sha256-XR/daDrnfbLBrUTTMFYtndr6+RxPwnF4qbXAdXsXKHk=";
+   };
  
--  pythonImportsCheck = [ "zeep" ];
-+  pythonImportsCheck = [
-+    "zeep"
-+  ];
- 
-   meta = with lib; {
-     description = "Python SOAP client";
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
