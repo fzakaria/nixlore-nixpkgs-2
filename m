@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuninameslist: 20200413 -> 20210626
-Date: Mon, 03 Jan 2022 20:34:36 +0000
-Message-ID: <129178.c1004342936@nixpkgs.nixlore.dev>
-In-Reply-To: <129178@nixpkgs.nixlore.dev>
-References: <129178@nixpkgs.nixlore.dev>
+Subject: Re: Rash: The Reckless Racket Shell -- Rash is a shell language, library, and REPL for Racket.
+Date: Mon, 03 Jan 2022 20:35:34 +0000
+Message-ID: <129530.c1004343381@nixpkgs.nixlore.dev>
+In-Reply-To: <129530@nixpkgs.nixlore.dev>
+References: <129530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129178#issuecomment-1004342936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129530#issuecomment-1004343381
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
