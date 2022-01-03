@@ -1,15 +1,142 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: problem building alacritty
-Date: Mon, 03 Jan 2022 15:58:35 +0000
-Message-ID: <153304.c1004187716@nixpkgs.nixlore.dev>
-In-Reply-To: <153304@nixpkgs.nixlore.dev>
-References: <153304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.project-nvim: init @ 2021-11-06
+Date: Mon, 03 Jan 2022 15:59:33 +0000
+Message-ID: <153351.c1004188316@nixpkgs.nixlore.dev>
+In-Reply-To: <153351@nixpkgs.nixlore.dev>
+References: <153351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153304#issuecomment-1004187716
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153351#issuecomment-1004188316
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The list of commits that caused the breakage is [here](https://hydra.nixos.org/api/scmdiff?rev2=ee16e9c9274cdf43d07f5e01c1aef54954f2681e&uri=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs.git&rev1=dad7a0fd1a1b6ab257ba0b212077324a97dbeaa7&type=git&branch=).  I see that `rustc` was updated, maybe a compiler regression?  I'm currently bisecting to see which commit caused the issue.
+Result of `nixpkgs-review pr 153351` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- vimPlugins.vim-clap
+
+  120 packages built:
+
+- spacevim
+- vimPlugins.Coqtail
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.YouCompleteMe
+- vimPlugins.aerial-nvim
+- vimPlugins.ale
+- vimPlugins.aniseed
+- vimPlugins.bufferline-nvim
+- vimPlugins.chadtree
+- vimPlugins.cheatsheet-nvim
+- vimPlugins.cmp-buffer
+- vimPlugins.cmp-path
+- vimPlugins.cmp-tabnine
+- vimPlugins.cmp-tmux
+- vimPlugins.cmp_luasnip
+- vimPlugins.coc-nvim
+- vimPlugins.colorizer
+- vimPlugins.comment-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conjure
+- vimPlugins.crates-nvim
+- vimPlugins.defx-nvim
+- vimPlugins.deol-nvim
+- vimPlugins.diaglist-nvim
+- vimPlugins.feline-nvim
+- vimPlugins.fern-vim
+- vimPlugins.friendly-snippets
+- vimPlugins.git-worktree-nvim
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.goto-preview
+- vimPlugins.hop-nvim
+- vimPlugins.iceberg-vim
+- vimPlugins.kanagawa-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.lexima-vim
+- vimPlugins.lir-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lspkind-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.luasnip
+- vimPlugins.marks-nvim
+- vimPlugins.minimap-vim
+- vimPlugins.minsnip-nvim
+- vimPlugins.neoformat
+- vimPlugins.neorg
+- vimPlugins.neoterm
+- vimPlugins.neovim-ayu
+- vimPlugins.nerdcommenter
+- vimPlugins.nightfox-nvim
+- vimPlugins.nui-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-gps
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lsp-ts-utils
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-solarized-lua
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim_context_vt
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.package-info-nvim
+- vimPlugins.plantuml-syntax
+- vimPlugins.project-nvim
+- vimPlugins.quick-scope
+- vimPlugins.refactoring-nvim
+- vimPlugins.registers-nvim
+- vimPlugins.rnvimr
+- vimPlugins.rust-tools-nvim
+- vimPlugins.sonokai
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-coc-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.terminus
+- vimPlugins.tokyonight-nvim
+- vimPlugins.trouble-nvim
+- vimPlugins.undotree
+- vimPlugins.vifm-vim
+- vimPlugins.vim-airline
+- vimPlugins.vim-codefmt
+- vimPlugins.vim-css-color
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.vim-dispatch
+- vimPlugins.vim-flog
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-lsp
+- vimPlugins.vim-matchup
+- vimPlugins.vim-orgmode
+- vimPlugins.vim-plug
+- vimPlugins.vim-polyglot
+- vimPlugins.vim-projectionist
+- vimPlugins.vim-prosession
+- vimPlugins.vim-ruby
+- vimPlugins.vim-signify
+- vimPlugins.vim-sleuth
+- vimPlugins.vim-slime
+- vimPlugins.vim-snippets
+- vimPlugins.vim-startuptime
+- vimPlugins.vim-test
+- vimPlugins.vim-tpipeline
+- vimPlugins.vim-ultest
+- vimPlugins.vim-wakatime
+- vimPlugins.vim-wordmotion
+- vimPlugins.vim-xkbswitch
+- vimPlugins.vimspector
+- vimPlugins.vimtex
+- vimPlugins.zig-vim
