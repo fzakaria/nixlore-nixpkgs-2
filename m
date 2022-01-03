@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.minio: init at 1.2.0
-Date: Mon, 03 Jan 2022 10:18:32 +0000
-Message-ID: <153296.c1003992929@nixpkgs.nixlore.dev>
-In-Reply-To: <153296@nixpkgs.nixlore.dev>
-References: <153296@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.mkShell: NIX_ENFORCE_PURITY is set during shellHook, but not afterwards
+Date: Mon, 03 Jan 2022 10:31:45 +0000
+Message-ID: <153298.c1004000466@nixpkgs.nixlore.dev>
+In-Reply-To: <153298@nixpkgs.nixlore.dev>
+References: <153298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153296#issuecomment-1003992929
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153298#issuecomment-1004000466
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have more details on the Darwin failure
+This is something that is enforced in nix itself. See 
 
-Caused by the darwin LLVM 11 bump from the most recent staging cycle, it has broken a few other darwin packages: https://github.com/NixOS/nixpkgs/commit/775f5098c7b17806aad449d30307c273d67fe127.
+https://github.com/nixos/nix/blob/b7bfc7ee52dd425e0156f369eb4c05a62358f912/src/nix-build/nix-build.cc#L452
