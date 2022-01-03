@@ -1,40 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python3Packages.devolo-plc-api: 0.7.0 -> 0.7.1
-Date: Mon, 03 Jan 2022 22:48:26 +0000
-Message-ID: <153406.patch.c93fe3d0dc63@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python3Packages.pyrmvtransport: support for later pytest-httpx
+Date: Mon, 03 Jan 2022 22:48:27 +0000
+Message-ID: <153406.patch.55d6c2cdb630@nixpkgs.nixlore.dev>
 In-Reply-To: <153406@nixpkgs.nixlore.dev>
 References: <153406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153406/commits/c93fe3d0dc6318a3f7f1143232fca92490644371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153406/commits/55d6c2cdb63042c6a57210b32dd388ddac269df1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/devolo-plc-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/devolo-plc-api/default.nix          |  4 +++-
+ .../python-modules/pyrmvtransport/default.nix          | 10 ++++++++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/devolo-plc-api/default.nix b/pkgs/development/python-modules/devolo-plc-api/default.nix
-index 5abe989e98d5..ea41e6ed4b79 100644
+index ea41e6ed4b79..4fbc0f06fc43 100644
 --- a/pkgs/development/python-modules/devolo-plc-api/default.nix
 +++ b/pkgs/development/python-modules/devolo-plc-api/default.nix
-@@ -14,7 +14,7 @@
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , httpx
+ , protobuf
+ , pytest-asyncio
+@@ -38,7 +39,6 @@ buildPythonPackage rec {
+     zeroconf
+   ];
  
- buildPythonPackage rec {
-   pname = "devolo-plc-api";
--  version = "0.7.0";
-+  version = "0.7.1";
-   format = "setuptools";
+-
+   checkInputs = [
+     pytest-asyncio
+     pytest-httpx
+@@ -46,6 +46,8 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "2Fake";
-     repo = "devolo_plc_api";
-     rev = "v${version}";
--    sha256 = "sha256-qzjH52bKQ/oSFd580V92uE2/Z2g+2nLh/JXOXYqVfSY=";
-+    sha256 = "sha256-XR/daDrnfbLBrUTTMFYtndr6+RxPwnF4qbXAdXsXKHk=";
-   };
++
++
+   pythonImportsCheck = [
+     "devolo_plc_api"
+   ];
+diff --git a/pkgs/development/python-modules/pyrmvtransport/default.nix b/pkgs/development/python-modules/pyrmvtransport/default.nix
+index b8104ef23707..e76152e218d4 100644
+--- a/pkgs/development/python-modules/pyrmvtransport/default.nix
++++ b/pkgs/development/python-modules/pyrmvtransport/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pythonOlder
+ , flit
+ , async-timeout
+@@ -41,6 +42,15 @@ buildPythonPackage rec {
+     pytest-httpx
+   ];
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  patches = [
++    # Can be removed with next release, https://github.com/cgtobi/PyRMVtransport/pull/55
++    (fetchpatch {
++      name = "update-tests.patch";
++      url = "https://github.com/cgtobi/PyRMVtransport/commit/fe93b3d9d625f9ccf8eb7b0c39e0ff41c72d2e77.patch";
++      sha256 = "sha256-t+GP5VG1S86vVSsisl85ZHBtOqxIi7QS83DA+HgRet4=";
++    })
++  ];
++
+   pythonImportsCheck = [
+     "RMVtransport"
+   ];
