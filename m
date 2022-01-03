@@ -1,15 +1,15 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make derivation fix error message on missing pname or version
-Date: Tue, 28 Dec 2021 11:59:40 +0000
-Message-ID: <113774.closed.1640692780@nixpkgs.nixlore.dev>
-In-Reply-To: <113774@nixpkgs.nixlore.dev>
-References: <113774@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.watchdog 2.0.0 is broken on darwin
+Date: Mon, 03 Jan 2022 20:35:37 +0000
+Message-ID: <113777.c1004343411@nixpkgs.nixlore.dev>
+In-Reply-To: <113777@nixpkgs.nixlore.dev>
+References: <113777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113774
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113777#issuecomment-1004343411
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
