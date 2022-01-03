@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: crystalline
-Date: Mon, 03 Jan 2022 20:35:52 +0000
-Message-ID: <129002.c1004343551@nixpkgs.nixlore.dev>
-In-Reply-To: <129002@nixpkgs.nixlore.dev>
-References: <129002@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildLayeredImage: contents completely replaces /bin
+Date: Mon, 03 Jan 2022 20:36:06 +0000
+Message-ID: <129007.c1004343652@nixpkgs.nixlore.dev>
+In-Reply-To: <129007@nixpkgs.nixlore.dev>
+References: <129007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129002#issuecomment-1004343551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129007#issuecomment-1004343652
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
