@@ -1,35 +1,45 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: switch to fetchFromGitHub
-Date: Mon, 03 Jan 2022 00:38:43 +0000
-Message-ID: <153282.r842454489@nixpkgs.nixlore.dev>
-In-Reply-To: <153282@nixpkgs.nixlore.dev>
-References: <153282@nixpkgs.nixlore.dev>
+Subject: libvlc-3.0.16: fails to build on `nixpkgs-unstable`, affects KDE Plasma 5
+Date: Mon, 03 Jan 2022 00:40:31 +0000
+Message-ID: <153284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153282#pullrequestreview-842454489
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153284
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+`libvlc` package fails to build. Breaks building `elisa` and subsequently Plasma 5 if `services.xserver.desktopManager.plasma5` is enabled.
 
-diff LGTM
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Checkout `nixpkgs-unstable` of nixpkgs
+2. Run `nix build .#libvlc`
+3. Encounter an error
 
+### Expected behavior
+`libvlc` builds normally.
+
+### Additional context
+Full build log:
+https://gist.github.com/azahi/fcc77da55dae5384b2360ba49fbe93a1
+
+### Notify maintainers
+@NixOS/qt-kde (Affects `elisa` and Plasma 5)
+@AndersonTorres (Could be a `libcaca` issue)
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.12, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.1`
+ - channels(azahi): `""`
+ - nixpkgs: `/nix/store/rfv5vc72q69qb9qzp8qif35pq3a8nfbi-source`
 ```
-https://github.com/NixOS/nixpkgs/pull/153282
 
-1 package marked as broken and skipped:
-natron
-
-1 package blacklisted:
-tests.nixos-functions.nixosTest-test
-
-38 packages built:
-atheme audacious axoloti badvpn clearlyU creep efont-unicode envypn-font fmbt gjay gohufont grub2 grub2_efi grub2_pvgrub_image grub2_xen hylafaxplus laminar libfaketime libmowgli libmx nxengine-evo os-prober pysideApiextractor pysideGeneratorrunner python38Packages.pyside python38Packages.pysideShiboken python38Packages.pysideTools python39Packages.pyside python39Packages.pysideShiboken python39Packages.pysideTools siji tests.trivial-builders.references tewi-font ucs-fonts uni-vga unifont woeusb woeusb-ng
-```
-
-
-Curious if we should target staging, just to save nixos infrastructure some compute and storage though. End users shouldn't notice these changes
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/153284
