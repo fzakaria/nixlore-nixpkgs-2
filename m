@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proj: 8.1.1 -> 8.2.0
-Date: Sun, 02 Jan 2022 22:02:12 +0000
-Message-ID: <144544.merged.1641160932@nixpkgs.nixlore.dev>
-In-Reply-To: <144544@nixpkgs.nixlore.dev>
-References: <144544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Conduit (Part 1)
+Date: Mon, 03 Jan 2022 16:39:20 +0000
+Message-ID: <144553.merged.1641227960@nixpkgs.nixlore.dev>
+In-Reply-To: <144553@nixpkgs.nixlore.dev>
+References: <144553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144544
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144553
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3426f663236cd32148c3b2e49eeb4c9fb28cfa18.
+Merged into master as b2297bb7abdc0f25a9daddcb6feabd5ee809bf1d.
