@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wraithm" <wraithm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.hahomematic: 0.9.1 -> 0.12.0
-Date: Mon, 03 Jan 2022 20:46:02 +0000
-Message-ID: <152989.merged.1641242762@nixpkgs.nixlore.dev>
-In-Reply-To: <152989@nixpkgs.nixlore.dev>
-References: <152989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adrgen: init at 0.4.0-beta
+Date: Mon, 03 Jan 2022 20:50:55 +0000
+Message-ID: <152813.c1004350644@nixpkgs.nixlore.dev>
+In-Reply-To: <152813@nixpkgs.nixlore.dev>
+References: <152813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152989
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152813#issuecomment-1004350644
+X-GitHub-Login: wraithm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 617c643edb52c66b1f9ee4a7b274723e114fe258.
+Thank you very much @IvarWithoutBones!
