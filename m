@@ -1,39 +1,31 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/42] python3Packages.django-prometheus: fix sha256, build
-Date: Mon, 03 Jan 2022 20:17:04 +0000
-Message-ID: <153386.patch.e56209b17d22@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/42] chickenPackages_5.egg2nix.src: fix sha
+Date: Mon, 03 Jan 2022 20:17:05 +0000
+Message-ID: <153386.patch.cfa6be813a24@nixpkgs.nixlore.dev>
 In-Reply-To: <153386@nixpkgs.nixlore.dev>
 References: <153386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386/commits/e56209b17d2223d1340a6a1be449b746a90e80bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386/commits/cfa6be813a248e81b78d0566c73e5b2d38178d4a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-prometheus/default.nix          | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/chicken/5/egg2nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/django-prometheus/default.nix b/pkgs/development/python-modules/django-prometheus/default.nix
-index 733a177d6a5e..ef6f3c0fa466 100644
---- a/pkgs/development/python-modules/django-prometheus/default.nix
-+++ b/pkgs/development/python-modules/django-prometheus/default.nix
-@@ -16,14 +16,10 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "korfuri";
-     repo = pname;
--    rev = version;
--    sha256 = "1y1cmycc545xrys41jk8kia36hwnkwhkw26mlpfdjgb63vq30x1d";
-+    rev = "v${version}";
-+    sha256 = "sha256-NE0zHnGGSrtkBLrSyBcQuyGrSfSQbdpevokg3YZhwDw=";
+diff --git a/pkgs/development/compilers/chicken/5/egg2nix.nix b/pkgs/development/compilers/chicken/5/egg2nix.nix
+index 62b634eb6370..23d5fcdc389b 100644
+--- a/pkgs/development/compilers/chicken/5/egg2nix.nix
++++ b/pkgs/development/compilers/chicken/5/egg2nix.nix
+@@ -11,7 +11,7 @@ eggDerivation {
+     owner = "corngood";
+     repo = "egg2nix";
+     rev = "chicken-5";
+-    sha256 = "1vfnhbcnyakywgjafhs0k5kpsdnrinzvdjxpz3fkwas1jsvxq3d1";
++    sha256 = "sha256-genJLplGZVND5lJ9bcsj74oeeMm/5WPCoxlkyg2v7t8=";
    };
  
--  patches = [
--    ./drop-untestable-database-backends.patch
--  ];
--
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace '"pytest-runner"' ""
+   name = "egg2nix-${version}";
