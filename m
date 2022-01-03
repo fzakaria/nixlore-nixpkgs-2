@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: mediawiki-1.36.1: 9 advisories [8.8]
-Date: Mon, 03 Jan 2022 15:39:37 +0000
-Message-ID: <142996.closed.1641224377@nixpkgs.nixlore.dev>
-In-Reply-To: <142996@nixpkgs.nixlore.dev>
-References: <142996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/heisenbridge: Init
+Date: Mon, 03 Jan 2022 17:05:56 +0000
+Message-ID: <142758.merged.1641229556@nixpkgs.nixlore.dev>
+In-Reply-To: <142758@nixpkgs.nixlore.dev>
+References: <142758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142996
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142758
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as ae040631c93076fab25d5f7554001de3210529b1.
