@@ -1,40 +1,115 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <Darkgenius1@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appflowy: init at 0.0.2
-Date: Mon, 03 Jan 2022 14:06:49 +0000
-Message-ID: <153333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appflowy: init at 0.0.2
+Date: Mon, 03 Jan 2022 14:06:50 +0000
+Message-ID: <153333.patch.79e65cb57db2@nixpkgs.nixlore.dev>
+In-Reply-To: <153333@nixpkgs.nixlore.dev>
+References: <153333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153333/commits/79e65cb57db2cb1366453626b03970bda2304a9b
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add AppFlowy to nixpkgs according to this packaging request #146724
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153333
-base-commit: 79e19b4361cdb7ab025f10dc195058294f87535f
+ pkgs/applications/office/appflowy/default.nix | 76 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/applications/office/appflowy/default.nix
+
+diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
+new file mode 100644
+index 000000000000..05bb88bdfe74
+--- /dev/null
++++ b/pkgs/applications/office/appflowy/default.nix
+@@ -0,0 +1,76 @@
++{ stdenv,
++  lib,
++  fetchzip,
++  autoPatchelfHook,
++  makeWrapper,
++  copyDesktopItems,
++  makeDesktopItem,
++  gtk3,
++  openssl,
++  xdg-user-dirs
++}:
++
++stdenv.mkDerivation rec {
++  pname = "appflowy";
++  version = "0.0.2";
++
++  src = fetchzip {
++    url = "https://github.com/AppFlowy-IO/appflowy/releases/download/${version}/AppFlowy-linux-x86.tar.gz";
++    sha256 = "1fvv4mlgf0vqcq5zh0zl2xr44saz0sm47r8whcywwrmcm0l66iv6";
++  };
++
++  nativeBuildInputs = [
++      autoPatchelfHook
++      makeWrapper
++      copyDesktopItems
++  ];
++
++  buildInputs = [
++      gtk3
++      openssl
++  ];
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/opt/
++    mkdir -p $out/bin/
++
++    # Copy archive contents to the outpout directory
++    cp -r ./* $out/opt/
++
++    runHook postInstall
++  '';
++
++  preFixup = let
++    libPath = lib.makeLibraryPath [
++      xdg-user-dirs
++    ];
++  in ''
++    # Add missing libraries to appflowy using the ones it comes with
++    makeWrapper $out/opt/app_flowy $out/bin/appflowy \
++          --set LD_LIBRARY_PATH "$out/opt/lib/:${libPath}"
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      desktopName = "AppFlowy";
++      comment = meta.description;
++      exec = "appflowy";
++      categories = "Office;";
++    })
++  ];
++
++  meta = with lib; {
++    description = "An open-source alternative to Notion";
++    homepage = "https://www.appflowy.io/";
++    license = licenses.agpl3Only;
++    changelog = "https://github.com/AppFlowy-IO/appflowy/releases/tag/${version}";
++    maintainers = with maintainers; [ darkonion0 ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c56d8a39b828..52a993f8a11b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -147,6 +147,8 @@ with pkgs;
+     { name = "auto-patchelf-hook"; deps = [ bintools ]; }
+     ../build-support/setup-hooks/auto-patchelf.sh;
+ 
++  appflowy = callPackage ../applications/office/appflowy { };
++
+   appimageTools = callPackage ../build-support/appimage {
+     buildFHSUserEnv = buildFHSUserEnvBubblewrap;
+   };
