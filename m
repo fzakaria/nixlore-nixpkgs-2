@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.attrs: 21.2.0 -> 21.4.0
-Date: Mon, 03 Jan 2022 15:44:09 +0000
-Message-ID: <153253.r842835125@nixpkgs.nixlore.dev>
-In-Reply-To: <153253@nixpkgs.nixlore.dev>
-References: <153253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvidia: Fix AMD APU for Prime Sync
+Date: Mon, 03 Jan 2022 15:46:01 +0000
+Message-ID: <153091.c1004180073@nixpkgs.nixlore.dev>
+In-Reply-To: <153091@nixpkgs.nixlore.dev>
+References: <153091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153253#pullrequestreview-842835125
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153091#issuecomment-1004180073
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 153253 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- python3Packages.requests
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I cherry-picked the one revision from this branch onto release-21.11 (08370e1e271f6fe00d302bebbe510fe0e2c611ca) and tried it out.  Previously, `glxinfo` reported it was unable to find the glx extension on the display.  Now, it operates properly.  Also, other programs like OpenSCAD which also failed with OpenGL errors before now work.
