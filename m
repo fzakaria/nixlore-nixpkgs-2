@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terraform-providers: misc updates
-Date: Mon, 03 Jan 2022 10:03:45 +0000
-Message-ID: <153206.merged.1641204225@nixpkgs.nixlore.dev>
-In-Reply-To: <153206@nixpkgs.nixlore.dev>
-References: <153206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.limnoria: 2021.11.20 -> 2022.1.1
+Date: Mon, 03 Jan 2022 10:40:06 +0000
+Message-ID: <153197.c1004004644@nixpkgs.nixlore.dev>
+In-Reply-To: <153197@nixpkgs.nixlore.dev>
+References: <153197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153206
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153197#issuecomment-1004004644
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4b5d9ea54fb46c10b9813e7e04d05b172b8029d.
+Issue will be fixed...
