@@ -1,17 +1,27 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi-ffmpeg-codecs: 94.0.4606.50 -> 97.0.4692.56
-Date: Mon, 03 Jan 2022 13:04:18 +0000
-Message-ID: <153247.c1004076833@nixpkgs.nixlore.dev>
-In-Reply-To: <153247@nixpkgs.nixlore.dev>
-References: <153247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doublecmd: init at 1.0.2
+Date: Mon, 03 Jan 2022 13:18:18 +0000
+Message-ID: <153228.rc777471553@nixpkgs.nixlore.dev>
+In-Reply-To: <153228.patch.600a14b34a9c@nixpkgs.nixlore.dev>
+References: <153228@nixpkgs.nixlore.dev> <153228.patch.600a14b34a9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153247#issuecomment-1004076833
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153228#discussion_r777471553
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @cawilliamson I don't think this will be merged until there are 3 differents branches for each of your changes. The other changes aren't related to this PR.
+> diff --git a/pkgs/applications/misc/double-commander/default.nix b/pkgs/applications/misc/double-commander/default.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    fpc
+> +    lazarus
+> +    which
+> +    autoPatchelfHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    gtk2
 
-Good point - reverted my maintainer changes out of this PR and will raise another. :+1:
+I don't think we should merge this PR as it currently stands.
