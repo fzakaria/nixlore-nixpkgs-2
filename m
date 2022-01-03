@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] languagetool: 5.5 -> 5.6
-Date: Mon, 03 Jan 2022 22:34:58 +0000
-Message-ID: <153261.merged.1641249298@nixpkgs.nixlore.dev>
-In-Reply-To: <153261@nixpkgs.nixlore.dev>
-References: <153261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assh: 2.12.0 -> 2.12.1
+Date: Mon, 03 Jan 2022 22:35:48 +0000
+Message-ID: <153397.c1004404380@nixpkgs.nixlore.dev>
+In-Reply-To: <153397@nixpkgs.nixlore.dev>
+References: <153397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153261
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153397#issuecomment-1004404380
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55fb0ba648d9710dfc101a8b136392732720371a.
+Result of `nixpkgs-review pr 153397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- assh
