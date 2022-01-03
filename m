@@ -1,31 +1,32 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request: JetBrains `remote-dev-server`
-Date: Mon, 03 Jan 2022 14:23:12 +0000
-Message-ID: <153335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: init at 0.0.2
+Date: Mon, 03 Jan 2022 14:24:08 +0000
+Message-ID: <153333.rc777505785@nixpkgs.nixlore.dev>
+In-Reply-To: <153333.patch.79e65cb57db2@nixpkgs.nixlore.dev>
+References: <153333@nixpkgs.nixlore.dev> <153333.patch.79e65cb57db2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153335
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153333#discussion_r777505785
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JetBrains IDE products support "Remote Development" via a headless process running on the "server". They call this an "IDE backend" and the script to run it is named `remote-dev-server.sh`, see https://www.jetbrains.com/help/idea/2021.3/remote-development-overview.html#server_to_client
+> diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    # Create the desktop file
+> +    echo -e "[Desktop Entry] \nName=AppFlowy \nComment=An Open Source Alternative to Notion \nIcon=$out/opt/flowy_logo.svg \nExec=$out/bin/appflowy \nCategories=Office \nType=Application \nTerminal=false" > $out/share/applications/appflowy.desktop
+> +
+> +    # Add missing libraries to appflowy using the ones it comes with
+> +    makeWrapper $out/opt/app_flowy $out/opt/app_flowy_warpped --set LD_LIBRARY_PATH "$out/opt/lib/"
+> +
+> +    # Symlink wrapper
+> +    ln -s $out/opt/app_flowy_warpped $out/bin/appflowy
 
-I did not manage to get this running with IDEA:
-
+```suggestion
+    # Add missing libraries to appflowy using the ones it comes with
+    makeWrapper $out/opt/app_flowy $out/bin/appflowy \
+      --set LD_LIBRARY_PATH "$out/opt/lib/"
 ```
-% /nix/store/3ljqlkcarzxpxzsilhcnm71d1kdmsxgc-idea-ultimate-2021.3/idea-ultimate-2021.3/bin/remote-dev-server.sh status $PWD
-IDE config directory: /home/lorenz/.config/JetBrains/RemoteDev-IU/[REDACTED]
-IDE system directory: /var/run/user/1000/.cache/JetBrains/RemoteDev-IU/[REDACTED]
-cp: cannot stat '/nix/store/3ljqlkcarzxpxzsilhcnm71d1kdmsxgc-idea-ultimate-2021.3/idea-ultimate-2021.3/jbr': No such file or directory
-```
-
-It appears to me that the version packaged in Nipxkgs does not include JBR, see https://github.com/NixOS/nixpkgs/blob/75a86ab9f5691930f79de6c72e9f80eb280cf2dd/pkgs/applications/editors/jetbrains/default.nix#L310
-
-It would be nice to get this feature working.
-
-Maintainers: @edwtjo @gytis-ivaskevicius
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/153335
+Why do we need to link it? Can't we just immediately write the wrapper to the location?
