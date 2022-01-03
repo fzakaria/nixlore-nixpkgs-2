@@ -1,38 +1,30 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vlc: nullify libcaca attribute
-Date: Mon, 03 Jan 2022 13:06:54 +0000
-Message-ID: <153325.patch.86d00329cb91@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vlc: document patch
+Date: Mon, 03 Jan 2022 13:06:55 +0000
+Message-ID: <153325.patch.a08f1060e34f@nixpkgs.nixlore.dev>
 In-Reply-To: <153325@nixpkgs.nixlore.dev>
 References: <153325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153325/commits/86d00329cb911133aeb7cc4c790d131867f49dcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153325/commits/a08f1060e34fc97a2a6d3d724298f24600e40392
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newest libcaca changed the API, and libvlc didn't catch it. Until next version
-of VLC arrives, it is safer to disable it.
 ---
- pkgs/top-level/all-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/video/vlc/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c64fa5fe5757..9c510ae5942f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29275,7 +29275,12 @@ with pkgs;
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index 5ef62ff6b466..43f6c8115374 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -62,6 +62,7 @@ stdenv.mkDerivation rec {
+   BUILDCC = "${stdenv.cc}/bin/gcc";
  
-   vkeybd = callPackage ../applications/audio/vkeybd {};
- 
--  vlc = libsForQt5.callPackage ../applications/video/vlc {};
-+  vlc = libsForQt5.callPackage ../applications/video/vlc {
-+    # Newest libcaca changed the API, and libvlc didn't catch it. Until next
-+    # version arrives, it is safer to disable it.
-+    # Upstream thread: https://code.videolan.org/videolan/vlc/-/issues/26389
-+    libcaca = null;
-+  };
- 
-   vlc_qt5 = vlc;
- 
+   patches = [
++    # Required in order to run newer srt plugin. Remove it when next release arrives
+     (fetchpatch {
+       url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/4250fe8f28c220d883db454cec2b2c76a07473eb/trunk/vlc-3.0.11.1-srt_1.4.2.patch";
+       sha256 = "53poWjZfwq/6l316sqiCp0AtcGweyXBntcLDFPSokHQ=";
