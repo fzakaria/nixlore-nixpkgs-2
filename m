@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: remove reference to unix-man-urls.lua
-Date: Mon, 03 Jan 2022 15:05:37 +0000
-Message-ID: <152451.merged.1641222337@nixpkgs.nixlore.dev>
-In-Reply-To: <152451@nixpkgs.nixlore.dev>
-References: <152451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] roon-server: 1.8-850 -> 1.8-880
+Date: Mon, 03 Jan 2022 15:45:00 +0000
+Message-ID: <152360.merged.1641224700@nixpkgs.nixlore.dev>
+In-Reply-To: <152360@nixpkgs.nixlore.dev>
+References: <152360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152451
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152360
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d6fc382d67ebe2584521491f4727fda5fd804ca.
+Merged into release-21.11 as 984bd4f393164d3f62d735484d5d9ce866570614.
