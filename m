@@ -1,42 +1,35 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/42] openrazer-daemon: make build src name independent
-Date: Mon, 03 Jan 2022 20:16:45 +0000
-Message-ID: <153386.patch.4a7e627446f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/42] phpPackages.maxmindb: make src name independent
+Date: Mon, 03 Jan 2022 20:16:46 +0000
+Message-ID: <153386.patch.d2a60deb9cd3@nixpkgs.nixlore.dev>
 In-Reply-To: <153386@nixpkgs.nixlore.dev>
 References: <153386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386/commits/4a7e627446f0db9fd4e5e0ae2cbaa6603d8f5b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386/commits/d2a60deb9cd3cb63e0766fb7795108410adb18bd
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/openrazer/daemon.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/php-packages/maxminddb/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/openrazer/daemon.nix b/pkgs/development/python-modules/openrazer/daemon.nix
-index 82f1ff4967d3..616d69d389b8 100644
---- a/pkgs/development/python-modules/openrazer/daemon.nix
-+++ b/pkgs/development/python-modules/openrazer/daemon.nix
-@@ -21,8 +21,6 @@ buildPythonApplication (common // rec {
- 
-   disabled = !isPy3k;
- 
--  sourceRoot = "${src.name}/daemon";
--
-   outputs = [ "out" "man" ];
- 
-   nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
-@@ -37,6 +35,10 @@ buildPythonApplication (common // rec {
-     setproctitle
-   ];
+diff --git a/pkgs/development/php-packages/maxminddb/default.nix b/pkgs/development/php-packages/maxminddb/default.nix
+index b383281b3ba5..141d3126836b 100644
+--- a/pkgs/development/php-packages/maxminddb/default.nix
++++ b/pkgs/development/php-packages/maxminddb/default.nix
+@@ -13,8 +13,11 @@ buildPecl {
+     sha256 = "sha256-Dw1+pYJmZ3U2+rgSOEkx4a6HB8FebSr7YZodOjSipjI=";
+   };
  
 +  prePatch = ''
-+    cd daemon
++    cd ext
 +  '';
 +
-   postPatch = ''
-     substituteInPlace openrazer_daemon/daemon.py --replace "plugdev" "openrazer"
-   '';
+   buildInputs = [ libmaxminddb ];
+-  sourceRoot = "${src.name}/ext";
+ 
+   meta = with lib; {
+     description = "C extension that is a drop-in replacement for MaxMind\\Db\\Reader";
