@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging-next] awscli: fix
-Date: Mon, 03 Jan 2022 06:37:13 +0000
-Message-ID: <153136.r842500781@nixpkgs.nixlore.dev>
-In-Reply-To: <153136@nixpkgs.nixlore.dev>
-References: <153136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-s3: 0.1.27 -> 0.1.30
+Date: Mon, 03 Jan 2022 06:53:11 +0000
+Message-ID: <153146.merged.1641192791@nixpkgs.nixlore.dev>
+In-Reply-To: <153146@nixpkgs.nixlore.dev>
+References: <153146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153136#pullrequestreview-842500781
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153146
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM now
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as c4fa88a91b315df08666c4c95c84116f5ddede78.
