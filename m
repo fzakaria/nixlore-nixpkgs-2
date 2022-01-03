@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 109: mediawiki-1.35.4: 16 advisories [9.8]
-Date: Mon, 03 Jan 2022 15:44:16 +0000
-Message-ID: <150688.closed.1641224656@nixpkgs.nixlore.dev>
-In-Reply-To: <150688@nixpkgs.nixlore.dev>
-References: <150688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.gnome: add autologin delay to catch GDM failures
+Date: Mon, 03 Jan 2022 16:03:11 +0000
+Message-ID: <150980.c1004190729@nixpkgs.nixlore.dev>
+In-Reply-To: <150980@nixpkgs.nixlore.dev>
+References: <150980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150688
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150980#issuecomment-1004190729
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The information in the OP would still be helpful in the commit message.
