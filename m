@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rash: The Reckless Racket Shell -- Rash is a shell language, library, and REPL for Racket.
-Date: Mon, 03 Jan 2022 20:35:34 +0000
-Message-ID: <129530.c1004343381@nixpkgs.nixlore.dev>
-In-Reply-To: <129530@nixpkgs.nixlore.dev>
-References: <129530@nixpkgs.nixlore.dev>
+Subject: Re: Document arguments for qt mkDerivation hooks
+Date: Mon, 03 Jan 2022 20:35:35 +0000
+Message-ID: <129437.c1004343396@nixpkgs.nixlore.dev>
+In-Reply-To: <129437@nixpkgs.nixlore.dev>
+References: <129437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129530#issuecomment-1004343381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129437#issuecomment-1004343396
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
