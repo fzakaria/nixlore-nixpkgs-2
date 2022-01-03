@@ -1,15 +1,19 @@
-From: "wraithm" <wraithm@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adrgen: init at 0.4.0-beta
-Date: Mon, 03 Jan 2022 20:50:55 +0000
-Message-ID: <152813.c1004350644@nixpkgs.nixlore.dev>
-In-Reply-To: <152813@nixpkgs.nixlore.dev>
-References: <152813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncoid: add "mount" to localSourceAllow
+Date: Mon, 03 Jan 2022 21:00:11 +0000
+Message-ID: <152916.r843038074@nixpkgs.nixlore.dev>
+In-Reply-To: <152916@nixpkgs.nixlore.dev>
+References: <152916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152813#issuecomment-1004350644
-X-GitHub-Login: wraithm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152916#pullrequestreview-843038074
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much @IvarWithoutBones!
+Approved.
+
+Indeed, thanks!
+
+Reviewed-by: ju1m <ju1m@users.noreply.github.com>
