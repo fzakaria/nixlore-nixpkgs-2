@@ -1,70 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python3Packages.requests-file: add pythonImportsCheck
-Date: Mon, 03 Jan 2022 21:46:25 +0000
-Message-ID: <153402.patch.f6e92bd1fb2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3Packages.requests-http-signature: update meta
+Date: Mon, 03 Jan 2022 21:46:26 +0000
+Message-ID: <153402.patch.1059fcaf8524@nixpkgs.nixlore.dev>
 In-Reply-To: <153402@nixpkgs.nixlore.dev>
 References: <153402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153402/commits/f6e92bd1fb2d888fcba58a44b7ae698a9557a11b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153402/commits/1059fcaf8524152caf499faa017575be8bf26276
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/requests-file/default.nix  | 34 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 9 deletions(-)
+ .../requests-http-signature/default.nix            | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-file/default.nix b/pkgs/development/python-modules/requests-file/default.nix
-index 374627a1bb9a..d8cd9d81c94d 100644
---- a/pkgs/development/python-modules/requests-file/default.nix
-+++ b/pkgs/development/python-modules/requests-file/default.nix
-@@ -1,22 +1,38 @@
--{ lib, fetchPypi, buildPythonPackage, pytestCheckHook, requests, six }:
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, pytestCheckHook
-+, requests
-+, six
-+}:
- 
+diff --git a/pkgs/development/python-modules/requests-http-signature/default.nix b/pkgs/development/python-modules/requests-http-signature/default.nix
+index 7a27055aba2a..c51e24e0ac9d 100644
+--- a/pkgs/development/python-modules/requests-http-signature/default.nix
++++ b/pkgs/development/python-modules/requests-http-signature/default.nix
+@@ -9,13 +9,13 @@
  buildPythonPackage rec {
--  pname   = "requests-file";
-+  pname = "requests-file";
-   version = "1.5.1";
+   pname = "requests-http-signature";
+   version = "0.2.0";
 +  format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "07d74208d3389d01c38ab89ef403af0cfec63957d53a0081d8eca738d0247d8e";
-+    hash = "sha256-B9dCCNM4nQHDirie9AOvDP7GOVfVOgCB2OynONAkfY4=";
+-  # .pem files for tests aren't present on PyPI
+   src = fetchFromGitHub {
+     owner = "pyauth";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1jsplqrxadjsc86f0kb6dgpblgwplxrpi0ql1a714w8pbbz4z3h7";
++    hash = "sha256-B45P/loXcRKOChSDeHOnlz+67mtmTeAMYlo21TOmV8s=";
    };
  
--  propagatedBuildInputs = [ requests six ];
-+  propagatedBuildInputs = [
-+    requests
-+    six
+   propagatedBuildInputs = [
+@@ -27,17 +27,21 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pytestFlagsArray = [ "test/test.py" ];
++  pytestFlagsArray = [
++    "test/test.py"
 +  ];
  
--  checkInputs = [ pytestCheckHook ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
+   disabledTests = [
+     # Test require network access
+     "test_readme_example"
+   ];
  
--  meta = {
--    homepage = "https://github.com/dashea/requests-file";
+-  pythonImportsCheck = [ "requests_http_signature" ];
 +  pythonImportsCheck = [
-+    "requests_file"
++    "requests_http_signature"
 +  ];
-+
-+  meta = with lib; {
-     description = "Transport adapter for fetching file:// URLs with the requests python library";
--    license = lib.licenses.asl20;
-+    homepage = "https://github.com/dashea/requests-file";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-   };
--
- }
+ 
+   meta = with lib; {
+-    description = "A Requests auth module for HTTP Signature";
++    description = "Requests authentication module for HTTP Signature";
+     homepage = "https://github.com/kislyuk/requests-http-signature";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ mmai ];
