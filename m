@@ -1,15 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adrgen: init at 0.4.0-beta
-Date: Mon, 03 Jan 2022 15:47:50 +0000
-Message-ID: <152813.c1004181216@nixpkgs.nixlore.dev>
-In-Reply-To: <152813@nixpkgs.nixlore.dev>
-References: <152813@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jan 2022 15:54:09 +0000
+Message-ID: <152813.rc777558933@nixpkgs.nixlore.dev>
+In-Reply-To: <152813.patch.2d124b5b9aeb@nixpkgs.nixlore.dev>
+References: <152813@nixpkgs.nixlore.dev> <152813.patch.2d124b5b9aeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152813#issuecomment-1004181216
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152813#discussion_r777558933
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for taking a few days to respond, should be ready to merge now :+1:
+> diff --git a/pkgs/tools/misc/adrgen/default.nix b/pkgs/tools/misc/adrgen/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  passthru.tests.version = testVersion {
+> +    package = adrgen;
+> +    command = "adrgen version";
+> +    version = "v${version}";
+> +  };
+> +
+> +  meta = with lib; {
+
+Missing description
