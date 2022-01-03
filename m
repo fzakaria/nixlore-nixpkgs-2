@@ -1,54 +1,92 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.limnoria: disable on older Python releases
-Date: Mon, 03 Jan 2022 10:49:40 +0000
-Message-ID: <153311.patch.1aa42552ff05@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.limnoria: enable tests
+Date: Mon, 03 Jan 2022 10:49:41 +0000
+Message-ID: <153311.patch.0b2e3c4abae2@nixpkgs.nixlore.dev>
 In-Reply-To: <153311@nixpkgs.nixlore.dev>
 References: <153311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153311/commits/1aa42552ff055fafbf54c436dd00735fdb6f45bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153311/commits/0b2e3c4abae223b113dbb1ddb2d5e4814cc04fe3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/limnoria/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/limnoria/default.nix       | 47 ++++++++++++++++---
+ 1 file changed, 40 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
-index 676c69f9a564..fad21d30ee5e 100644
+index fad21d30ee5e..8e2cb3ca366e 100644
 --- a/pkgs/development/python-modules/limnoria/default.nix
 +++ b/pkgs/development/python-modules/limnoria/default.nix
-@@ -1,14 +1,15 @@
+@@ -1,29 +1,62 @@
  { lib
  , buildPythonPackage
++, chardet
++, cryptography
++, feedparser
  , fetchPypi
--, isPy27
-+, pythonOlder
- , git
++, mock
++, pysocks
++, pytestCheckHook
++, python-dateutil
++, python-gnupg
+ , pythonOlder
+-, git
++, pytz
  }:
  
  buildPythonPackage rec {
    pname = "limnoria";
    version = "2022.1.1";
--  disabled = isPy27; # abandoned upstream
-+
-+  disabled = pythonOlder "3.6";
++  format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
-@@ -18,6 +19,7 @@ buildPythonPackage rec {
-   postPatch = ''
-     sed -i 's/version=version/version="${version}"/' setup.py
-   '';
-+ 
-   buildInputs = [ git ];
- 
-   # cannot be imported
-@@ -29,5 +31,4 @@ buildPythonPackage rec {
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ goibhniu ];
+-    sha256 = "b49a94b0d46f4a2a6ebce4dfc49385502a23ae446baebcc880460d4a1ad33fc7";
++    hash = "sha256-tJqUsNRvSipuvOTfxJOFUCojrkRrrrzIgEYNShrTP8c=";
    };
--
- }
+ 
++  propagatedBuildInputs = [
++    chardet
++    cryptography
++    feedparser
++    mock
++    pysocks
++    python-dateutil
++    python-gnupg
++  ] ++ lib.optionals (pythonOlder "3.9") [
++    pytz
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
+   postPatch = ''
+-    sed -i 's/version=version/version="${version}"/' setup.py
++    substituteInPlace setup.py \
++      --replace "version=version" 'version="${version}"'
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++    export PATH="$PATH:$out/bin";
++    supybot-test test -v --no-network
++    runHook postCheck
+   '';
+- 
+-  buildInputs = [ git ];
+ 
+-  # cannot be imported
+-  doCheck = false;
++  pythonImportsCheck = [
++    # Uses the same names as Supybot
++    "supybot"
++  ];
+ 
+   meta = with lib; {
+     description = "A modified version of Supybot, an IRC bot";
