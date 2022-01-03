@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Octoprint not building on unstable/master for aarch64-linux due to sarge test failing
-Date: Mon, 03 Jan 2022 22:27:54 +0000
-Message-ID: <152226.closed.1641248874@nixpkgs.nixlore.dev>
-In-Reply-To: <152226@nixpkgs.nixlore.dev>
-References: <152226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seafile: add optional seafdav service
+Date: Mon, 03 Jan 2022 22:45:23 +0000
+Message-ID: <152069.c1004407781@nixpkgs.nixlore.dev>
+In-Reply-To: <152069@nixpkgs.nixlore.dev>
+References: <152069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152226
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152069#issuecomment-1004407781
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks! I addressed most of the code review and fixed the commit messages.
