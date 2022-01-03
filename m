@@ -1,155 +1,43 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [WIP] vtune: init at 2022.1.0-98
-Date: Mon, 03 Jan 2022 23:30:35 +0000
-Message-ID: <153411.patch.a1b5d4cebc21@nixpkgs.nixlore.dev>
-In-Reply-To: <153411@nixpkgs.nixlore.dev>
-References: <153411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk3: fix darwin build
+Date: Mon, 03 Jan 2022 23:32:52 +0000
+Message-ID: <153412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153411/commits/a1b5d4cebc21e91aa5f3cc7439f875746aca1609
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153412
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/profiling/vtune/default.nix         | 116 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 118 insertions(+)
- create mode 100644 pkgs/development/tools/profiling/vtune/default.nix
+3.24.31 does not declare QuartzCore dependency properly and fails to link. Apply changes from https://gitlab.gnome.org/GNOME/gtk/-/commit/0ac61443694b477c41fc246cb387ef86aba441de to add missing QuartzCore dependency.
 
-diff --git a/pkgs/development/tools/profiling/vtune/default.nix b/pkgs/development/tools/profiling/vtune/default.nix
-new file mode 100644
-index 000000000000..2665fb6b9fa0
---- /dev/null
-+++ b/pkgs/development/tools/profiling/vtune/default.nix
-@@ -0,0 +1,116 @@
-+{ stdenv, lib, fetchurl, autoPatchelfHook, wrapGAppsHook
-+, libarchive
-+
-+, hwloc
-+, libndctl
-+, gdbm
-+, ncurses5
-+, readline
-+, fontconfig
-+, libxkbcommon
-+, openssl
-+, libkrb5
-+, gtk3
-+, glib
-+, gdk-pixbuf
-+, cairo
-+, pango
-+, icu67
-+, atk
-+, nss
-+, cups
-+, alsa-lib
-+, mesa
-+, libglvnd
-+, kmod
-+, systemdMinimal
-+, xorg
-+}:
-+
-+let
-+  version = "2022.1.0-98";
-+  baseVersion = lib.head (lib.splitString "-" version);
-+
-+  # See the build output for a list of components and their versions
-+  components = [
-+    { id = "intel.oneapi.lin.oneapi-common.licensing"; version = "2022.0.0-59"; }
-+    { id = "intel.oneapi.lin.vtune"; version = "2022.1.0-98"; }
-+  ];
-+in stdenv.mkDerivation {
-+  pname = "vtune";
-+  inherit version;
-+
-+  src = fetchurl {
-+    url = "https://registrationcenter-download.intel.com/akdlm/irc_nas/18447/l_oneapi_vtune_p_2022.1.0.98_offline.sh";
-+    sha256 = "sha256-Ox0MYhUNhYXegTRMeCk6keXfG49XsdgPXoSkq/yNQ4I=";
-+  };
-+
-+  buildInputs = [
-+    stdenv.cc.cc.lib
-+
-+    hwloc
-+    libndctl
-+    gdbm
-+    ncurses5
-+    readline
-+    fontconfig
-+    libxkbcommon
-+    openssl
-+    libkrb5
-+    gtk3
-+    glib
-+    gdk-pixbuf
-+    cairo
-+    pango
-+    icu67
-+    atk
-+    nss
-+    cups
-+    alsa-lib
-+    mesa
-+    libglvnd
-+    kmod
-+    systemdMinimal
-+  ] ++ (with xorg; [
-+    libXrandr
-+    libxcb
-+    libxshmfence
-+    xcbutilimage
-+    xcbutilkeysyms
-+    xcbutilrenderutil
-+    xcbutilwm
-+  ]);
-+
-+  autoPatchelfIgnoreMissingDeps = true;
-+
-+  nativeBuildInputs = [
-+    libarchive autoPatchelfHook
-+  ];
-+
-+  unpackPhase = ''
-+    bash $src -x
-+    cd l_oneapi_*
-+
-+    >&2 echo "All components in the archive:"
-+    >&2 find packages -type d -maxdepth 1
-+  '';
-+
-+  installPhase = let
-+    commands = map (component: "bsdtar xf packages/${component.id},v=${component.version}/cupPayload.cup --strip-components=1 -C $out/opt/intel") components;
-+  in ''
-+    mkdir -p $out/opt/intel $out/bin
-+
-+    ${builtins.concatStringsSep "\n" commands}
-+
-+    for executable in "vtune" "vtune-gui" "vtune-agent" "vtune-backend" "vtune-worker"; do
-+      ln -s $out/opt/intel/vtune/${baseVersion}/bin64/$executable $out/bin/$executable
-+    done
-+  '';
-+
-+  meta = with lib; {
-+    description = "Performance analysis tool for x86-based machines";
-+    license = licenses.unfreeRedistributable;
-+    maintainers = with maintainers; [ zhaofengli ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 90c38df0f978..506e30a4caaf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10607,6 +10607,8 @@ with pkgs;
-     SDL = SDL_sixel;
-   };
- 
-+  vtune = callPackage ../development/tools/profiling/vtune { };
-+
-   openconnect = openconnect_gnutls;
- 
-   openconnect_openssl = callPackage ../tools/networking/openconnect {
+###### Motivation for this change
+
+See [#152948](https://github.com/NixOS/nixpkgs/pull/152948#issuecomment-1004418463)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153412
+base-commit: d6a3b9cec59a91848969e6dc0384b10bf6ee39f1
