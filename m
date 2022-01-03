@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.env-canada: 0.5.18 -> 0.5.20
-Date: Mon, 03 Jan 2022 19:34:03 +0000
-Message-ID: <153375.c1004310087@nixpkgs.nixlore.dev>
-In-Reply-To: <153375@nixpkgs.nixlore.dev>
-References: <153375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.checkly: init at 1.3.0
+Date: Mon, 03 Jan 2022 19:35:33 +0000
+Message-ID: <153336.merged.1641238533@nixpkgs.nixlore.dev>
+In-Reply-To: <153336@nixpkgs.nixlore.dev>
+References: <153336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153375#issuecomment-1004310087
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153336
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build home-assistant
+Merged into master as b1321fd1958f238d60957b2b39abdff6b08392d5.
