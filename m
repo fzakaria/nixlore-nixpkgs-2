@@ -1,15 +1,15 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi-ffmpeg-codecs: 94.0.4606.50 -> 97.0.4692.56
-Date: Mon, 03 Jan 2022 04:51:08 +0000
-Message-ID: <153247.c1003870141@nixpkgs.nixlore.dev>
-In-Reply-To: <153247@nixpkgs.nixlore.dev>
-References: <153247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Remove applications that depend on python2Packages
+Date: Mon, 03 Jan 2022 05:52:27 +0000
+Message-ID: <153151.c1003883498@nixpkgs.nixlore.dev>
+In-Reply-To: <153151@nixpkgs.nixlore.dev>
+References: <153151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153247#issuecomment-1003870141
-X-GitHub-Login: numkem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153151#issuecomment-1003883498
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cawilliamson I don't think this will be merged until there are 3 differents branches for each of your changes. The other changes aren't related to this PR.
+Yes, look like `tor-arm` has reached the end of its road. Thanks for the heads up!
