@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: 0.3.18 -> 0.3.19
-Date: Mon, 03 Jan 2022 10:40:19 +0000
-Message-ID: <153174.merged.1641206419@nixpkgs.nixlore.dev>
-In-Reply-To: <153174@nixpkgs.nixlore.dev>
-References: <153174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.limnoria: 2021.11.20 -> 2022.1.1
+Date: Mon, 03 Jan 2022 11:08:45 +0000
+Message-ID: <153197.c1004019634@nixpkgs.nixlore.dev>
+In-Reply-To: <153197@nixpkgs.nixlore.dev>
+References: <153197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153174
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153197#issuecomment-1004019634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a97320ef8bee28b215ec523b4476dc3f34d51149.
+Superseded by #153311
