@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadbeef/plugins: add the gnome-mmkeys plugin
-Date: Mon, 03 Jan 2022 16:54:59 +0000
-Message-ID: <153352.c1004222587@nixpkgs.nixlore.dev>
-In-Reply-To: <153352@nixpkgs.nixlore.dev>
-References: <153352@nixpkgs.nixlore.dev>
+Subject: Re: GDM: can't launch a wayland session while using NVIDIA's proprietary driver
+Date: Mon, 03 Jan 2022 16:57:17 +0000
+Message-ID: <153355.c1004223791@nixpkgs.nixlore.dev>
+In-Reply-To: <153355@nixpkgs.nixlore.dev>
+References: <153355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153352#issuecomment-1004222587
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153355#issuecomment-1004223791
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will stop working in next GNOME release: https://www.hadess.net/2021/10/psa-gnome-settings-daemons-mediakeys.html
-
-The recommended replacement is MPRIS, which is implemented by `deadbeefPlugins.mpris2` plug-in.
+Ok, thanks for logs, athough they do not reveal that much.
+Can you try to get the logs with:
+`services.xserver.displayManager.gdm.debug = true;`
