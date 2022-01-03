@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.limnoria: 2021.11.20 -> 2022.1.1
-Date: Mon, 03 Jan 2022 10:40:06 +0000
-Message-ID: <153197.c1004004644@nixpkgs.nixlore.dev>
-In-Reply-To: <153197@nixpkgs.nixlore.dev>
-References: <153197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.18 -> 0.3.19
+Date: Mon, 03 Jan 2022 10:40:11 +0000
+Message-ID: <153174.c1004004685@nixpkgs.nixlore.dev>
+In-Reply-To: <153174@nixpkgs.nixlore.dev>
+References: <153174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153197#issuecomment-1004004644
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153174#issuecomment-1004004685
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue will be fixed...
+python3Packages.scipy and octave build on x86_64-linux
