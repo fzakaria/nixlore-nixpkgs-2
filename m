@@ -1,60 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] enlightenment.enlightenment: 0.24.2 -> 0.25.0
-Date: Mon, 03 Jan 2022 13:23:33 +0000
-Message-ID: <152411.c1004089301@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jan 2022 14:05:17 +0000
+Message-ID: <152411.c1004114291@nixpkgs.nixlore.dev>
 In-Reply-To: <152411@nixpkgs.nixlore.dev>
 References: <152411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152411#issuecomment-1004089301
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152411#issuecomment-1004114291
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually I test changes to desktop environments with a virtual machine.
+Result of `nixpkgs-review pr 152411` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-1. First I need a local copy of the nixpkgs repository.
-   ```console
-   $ git clone https://github.com/NixOS/nixpkgs.git
-   $ cd nixpkgs
-   ```
-2. Then I get a copy of the PR branch
-   ```console
-   $ git checkout -b romildo-upd.enlightenment master
-   $ git pull https://github.com/romildo/nixpkgs.git upd.enlightenment
-   ```
-4. I also prepare a configuration file for a basic machine: `configuration-e.nix`
-   ```nix
-   { config, pkgs, ... }:
+  9 packages built:
 
-   {
-     fileSystems."/" = { device = "/dev/sda1"; fsType = "ext4"; };
-       
-     boot.loader.systemd-boot.enable = true;
-     boot.loader.efi.canTouchEfiVariables = true;
-
-     environment.systemPackages = with pkgs; [
-       vim
-     ];
-
-     services.xserver.enable = true;
-     services.xserver.displayManager.lightdm.enable = true;
-     services.xserver.desktopManager.enlightenment.enable = true;
-
-     users.extraUsers.guest = {
-       isNormalUser = true;
-       uid = 1100;
-       initialPassword = "g";
-       extraGroups = [ "wheel" ];
-     };
-   }
-   ```
-4. Then I build the system as a virtual machine:
-   ```console
-   $ nixos-rebuild build-vm --option sandbox true -I nixpkgs=. -I nixos-config=configuration-e.nix
-   ```
-5. And finally I run the virtual machine:
-   ```console
-   $ QEMU_OPTS="-m 1G,slots=3,maxmem=4G" result/bin/run-nixos-vm
-   ```
+- enlightenment.econnman
+- enlightenment.efl
+- enlightenment.enlightenment
+- enlightenment.ephoto
+- enlightenment.evisum
+- enlightenment.rage
+- enlightenment.terminology
+- python38Packages.pythonefl
+- python39Packages.pythonefl
