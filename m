@@ -1,41 +1,64 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.typing-extensions: 3.10.0.2 -> 4.0.1
-Date: Mon, 03 Jan 2022 19:46:06 +0000
-Message-ID: <153381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.typing-extensions: 3.10.0.2 -> 4.0.1
+Date: Mon, 03 Jan 2022 19:46:07 +0000
+Message-ID: <153381.patch.7794cc3bc6d8@nixpkgs.nixlore.dev>
+In-Reply-To: <153381@nixpkgs.nixlore.dev>
+References: <153381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153381/commits/7794cc3bc6d8f60d26be08dbeda11810743f16ba
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Blocked on #153380
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153381
-base-commit: 92cf7584a4fd4d42bf1a11813eeedacbce54c7fe
+ .../typing-extensions/default.nix             | 28 +++++++++++--------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
+index 939ca25eb1a3..20ca07564470 100644
+--- a/pkgs/development/python-modules/typing-extensions/default.nix
++++ b/pkgs/development/python-modules/typing-extensions/default.nix
+@@ -1,24 +1,30 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy3k, python, typing }:
+-let
+-  testDir = if isPy3k then "src_py3" else "src_py2";
++{ buildPythonPackage
++, fetchPypi
++, lib
++, python
++, typing
++, flit-core
++}:
+ 
+-in buildPythonPackage rec {
++buildPythonPackage rec {
+   pname = "typing_extensions";
+-  version = "3.10.0.2";
++  version = "4.0.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "49f75d16ff11f1cd258e1b988ccff82a3ca5570217d7ad8c5f48205dd99a677e";
++    sha256 = "sha256-TKCR3qFJ+UXsVq+0ja5xTyHoaS7yKjlSI7zTKJYbag4=";
+   };
+ 
+-  checkInputs = lib.optional (pythonOlder "3.5") typing;
++  format = "pyproject";
+ 
+-  # Error for Python3.6: ImportError: cannot import name 'ann_module'
+-  # See https://github.com/python/typing/pull/280
+-  doCheck = pythonOlder "3.6";
++  nativeBuildInputs = [ flit-core ];
++
++  checkInputs = [ typing ];
++
++  doCheck = true;
+ 
+   checkPhase = ''
+-    cd ${testDir}
++    cd src
+     ${python.interpreter} -m unittest discover
+   '';
+ 
