@@ -1,42 +1,15 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lean: 3.35.0 -> 3.35.1
-Date: Mon, 03 Jan 2022 14:43:57 +0000
-Message-ID: <153337.patch.5b3eac3130bb@nixpkgs.nixlore.dev>
-In-Reply-To: <153337@nixpkgs.nixlore.dev>
-References: <153337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 7.0.0 -> 8.0.0
+Date: Mon, 03 Jan 2022 14:44:06 +0000
+Message-ID: <153324.c1004140031@nixpkgs.nixlore.dev>
+In-Reply-To: <153324@nixpkgs.nixlore.dev>
+References: <153324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153337/commits/5b3eac3130bb68737b8f433722515acc5a6c24b1
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153324#issuecomment-1004140031
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/lean/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
-index 218a27541877..0b53c2ed8e68 100644
---- a/pkgs/applications/science/logic/lean/default.nix
-+++ b/pkgs/applications/science/logic/lean/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lean";
--  version = "3.35.0";
-+  version = "3.35.1";
- 
-   src = fetchFromGitHub {
-     owner  = "leanprover-community";
-@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
-     # from. this is then used to check whether an olean file should be
-     # rebuilt. don't use a tag as rev because this will get replaced into
-     # src/githash.h.in in preConfigure.
--    rev    = "a68d251bfc57341d8f1f6d8c6e548a0b08ff3b92";
--    sha256 = "0f91kvd4z7rsjyagfx56y1vxmf4wjds7bnz6yh3sd4xx770z58d4";
-+    rev    = "4887d8a30621941c883f208e151e61ab268c006d";
-+    sha256 = "0xmiysmq80dnzq1lw9jmprc85kfimw0sl8m5rbi05z8f782gzv1z";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+@ofborg build home-assistant
