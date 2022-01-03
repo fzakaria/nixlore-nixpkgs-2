@@ -1,41 +1,38 @@
 From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vsce/rioj7.commandOnAllFiles: init at 0.3.0
-Date: Mon, 03 Jan 2022 09:21:12 +0000
-Message-ID: <153306.patch.69bb625c2be0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vsce/ethansk.restore-terminals: init at 1.1.6
+Date: Mon, 03 Jan 2022 09:21:13 +0000
+Message-ID: <153306.patch.e468d3191e75@nixpkgs.nixlore.dev>
 In-Reply-To: <153306@nixpkgs.nixlore.dev>
 References: <153306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153306/commits/69bb625c2be08ed85e23de1c21794d3b3f3adf87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153306/commits/e468d3191e75ccf9f3e1784a00ca59aca9a0065c
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/misc/vscode-extensions/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index f4d96a26a62f..47b1608a3eca 100644
+index 47b1608a3eca..ca96e7452d83 100644
 --- a/pkgs/misc/vscode-extensions/default.nix
 +++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1266,6 +1266,18 @@ let
+@@ -622,6 +622,15 @@ let
          };
        };
  
-+      rioj7.commandOnAllFiles = buildVscodeMarketplaceExtension {
++      ethansk.restore-terminals = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          name = "commandOnAllFiles";
-+          publisher = "rioj7";
-+          version = "0.3.0";
-+          sha256 = "sha256-tNFHrgFJ22YGQgkYw+0l4G6OtlUYVn9brJPLnsvSwRE=";
-+        };
-+        meta = {
-+          license = lib.licenses.mit;
++          name = "restore-terminals";
++          publisher = "ethansk";
++          version = "1.1.6";
++          sha256 = "sha256-XCgxphXIJ/y85IR/qEQhGsbnqWFRWvbyIDchnVTUqMg=";
 +        };
 +      };
 +
-       rubymaniac.vscode-paste-and-indent = buildVscodeMarketplaceExtension {
+       eugleo.magic-racket = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "vscode-paste-and-indent";
+           name = "magic-racket";
