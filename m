@@ -1,17 +1,19 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpulseaudio: fix aarch64-darwin build
-Date: Mon, 03 Jan 2022 02:42:56 +0000
-Message-ID: <153220.c1003840902@nixpkgs.nixlore.dev>
-In-Reply-To: <153220@nixpkgs.nixlore.dev>
-References: <153220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.18 -> 0.3.19
+Date: Mon, 03 Jan 2022 02:50:53 +0000
+Message-ID: <153174.c1003841951@nixpkgs.nixlore.dev>
+In-Reply-To: <153174@nixpkgs.nixlore.dev>
+References: <153174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153220#issuecomment-1003840902
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153174#issuecomment-1003841951
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the derivation, seems like it was never intended to make `pulseaudio` buildable on Darwin, which is fine for now. It needs to be refactored (buildInputs etc) to get it to build properly.
+(cherry-picked back to master for testing...)
 
-All derivations which I've encountered just need ‘libpulseaudio`. From last nixpkgs-review I did, this fixed almost 80 builds.
+Builds `python38Packages.scipy` successfully on macos 10.15 & nixos x86_64.
+
+Builds `python38Packages.numpy` nixos aarch64 (scipy takes too long)
