@@ -1,15 +1,15 @@
-From: "rgrinberg" <rgrinberg@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ocamlformat: 0.20.0 and 0.20.1
-Date: Mon, 03 Jan 2022 06:46:29 +0000
-Message-ID: <152199.c1003897373@nixpkgs.nixlore.dev>
-In-Reply-To: <152199@nixpkgs.nixlore.dev>
-References: <152199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picoscope: fix sources
+Date: Mon, 03 Jan 2022 07:06:03 +0000
+Message-ID: <152437.c1003902995@nixpkgs.nixlore.dev>
+In-Reply-To: <152437@nixpkgs.nixlore.dev>
+References: <152437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152199#issuecomment-1003897373
-X-GitHub-Login: rgrinberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152437#issuecomment-1003902995
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to squash everything. The separate commits are only to make it easy for reviewers.
+Sorry, commented to a wrong issue.
