@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: enable PHY_ROCKCHIP_PCIE and PCIE_ROCKCHIP_HOST
-Date: Mon, 03 Jan 2022 20:34:33 +0000
-Message-ID: <126615.c1004342913@nixpkgs.nixlore.dev>
-In-Reply-To: <126615@nixpkgs.nixlore.dev>
-References: <126615@nixpkgs.nixlore.dev>
+Subject: Re: androidenv.composeAndroidPackages: failed to build ndk 23.0.7272597-rc3
+Date: Mon, 03 Jan 2022 20:35:36 +0000
+Message-ID: <126910.c1004343401@nixpkgs.nixlore.dev>
+In-Reply-To: <126910@nixpkgs.nixlore.dev>
+References: <126910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126615#issuecomment-1004342913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126910#issuecomment-1004343401
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
