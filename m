@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.hahomematic: 0.9.1 -> 0.12.0
-Date: Mon, 03 Jan 2022 19:55:13 +0000
-Message-ID: <152989.c1004320356@nixpkgs.nixlore.dev>
-In-Reply-To: <152989@nixpkgs.nixlore.dev>
-References: <152989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Citra: Refactor & Update
+Date: Mon, 03 Jan 2022 20:02:47 +0000
+Message-ID: <152936.rc777678299@nixpkgs.nixlore.dev>
+In-Reply-To: <152936.rc777574234@nixpkgs.nixlore.dev>
+References: <152936@nixpkgs.nixlore.dev> <152936.rc777574234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152989#issuecomment-1004320356
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152936#discussion_r777678299
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mweinelt I agree but it shouldn't hold the merge as the previous version also didn't enable it.
+> diff --git a/pkgs/misc/emulators/citra/base.nix b/pkgs/misc/emulators/citra/base.nix
+> @@ -0,0 +1,215 @@
+> [...]
+> +    "-DENABLE_COMPATIBILITY_LIST_DOWNLOAD=OFF" # Sacrifices reproducibility
+> +    "-DCITRA_ENABLE_COMPATIBILITY_REPORTING=ON"
+> +    "-DENABLE_FFMPEG_VIDEO_DUMPER=ON"
+> +    "-DENABLE_QT_TRANSLATION=ON"
+> +    "-DUSE_SYSTEM_BOOST=ON"
+> +    "-GNinja"
+> +    "-Wno-dev"
+> +    (if discordSupport then "-DUSE_DISCORD_PRESENCE=ON" else "-DUSE_DISCORD_PRESENCE=OFF")
 
-We rely very much on enabled tests in a language a fragile as python. As this is only a leaf package right now the impact of holding it back shouldn't be too grave anyway.
+I like it.
