@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apk-tools: 2.12.8 -> 2.12.9
-Date: Mon, 03 Jan 2022 20:19:17 +0000
-Message-ID: <152955.c1004334644@nixpkgs.nixlore.dev>
-In-Reply-To: <152955@nixpkgs.nixlore.dev>
-References: <152955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Citra: Refactor & Update
+Date: Mon, 03 Jan 2022 20:26:35 +0000
+Message-ID: <152936.rc777688154@nixpkgs.nixlore.dev>
+In-Reply-To: <152936.rc777572267@nixpkgs.nixlore.dev>
+References: <152936@nixpkgs.nixlore.dev> <152936.rc777572267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152955#issuecomment-1004334644
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152936#discussion_r777688154
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #153387 for `release-21.11`.
+> diff --git a/pkgs/misc/emulators/citra/base.nix b/pkgs/misc/emulators/citra/base.nix
+> @@ -0,0 +1,215 @@
+> [...]
+> +in stdenv.mkDerivation {
+> +  inherit pname version src;
+> +  cmakeFlags = [
+> +    "-DBUILD_SHARED_LIBS=OFF"
+> +    "-DCITRA_USE_BUNDLED_SDL2=OFF"
+> +    "-DCITRA_USE_BUNDLED_QT=OFF"
+> +    "-DCITRA_USE_BUNDLED_FFMPEG=OFF"
+> +    "-DCMAKE_BUILD_TYPE=Release"
+
+Yep, double checked just to make sure.
