@@ -1,19 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dcnnt: Init at 0.6.0
-Date: Mon, 03 Jan 2022 20:27:59 +0000
-Message-ID: <153222.r843020313@nixpkgs.nixlore.dev>
-In-Reply-To: <153222@nixpkgs.nixlore.dev>
-References: <153222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mizani: add missing dependency
+Date: Mon, 03 Jan 2022 20:39:23 +0000
+Message-ID: <153096.c1004345194@nixpkgs.nixlore.dev>
+In-Reply-To: <153096@nixpkgs.nixlore.dev>
+References: <153096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153222#pullrequestreview-843020313
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153096#issuecomment-1004345194
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and connects to my phone
-
-Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
+Ok, that makes sense to me. Thanks for fixing this!
