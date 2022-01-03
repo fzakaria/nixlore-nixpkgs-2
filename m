@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: 2021.1113.0 -> 2021.1225.0 && use buildDotnetModule
-Date: Mon, 03 Jan 2022 20:22:35 +0000
-Message-ID: <152260.merged.1641241355@nixpkgs.nixlore.dev>
-In-Reply-To: <152260@nixpkgs.nixlore.dev>
-References: <152260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarge: (0.1.7 -> 0.1.7.post1). Fix octoprint on raspberry (aarch64-linux)
+Date: Mon, 03 Jan 2022 20:37:33 +0000
+Message-ID: <152268.c1004344303@nixpkgs.nixlore.dev>
+In-Reply-To: <152268@nixpkgs.nixlore.dev>
+References: <152268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152260
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152268#issuecomment-1004344303
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 102db75c91c766e344f9013c4068722d281bf13b.
+Thanks for reviewing and your feedback. PR is squashed.
