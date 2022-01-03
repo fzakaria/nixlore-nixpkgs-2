@@ -1,27 +1,19 @@
-From: "13r0ck" <13r0ck@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] popsicle: init at unstable-2021-12-20
-Date: Mon, 03 Jan 2022 22:38:03 +0000
-Message-ID: <152856.rc777737540@nixpkgs.nixlore.dev>
-In-Reply-To: <152856.rc776998901@nixpkgs.nixlore.dev>
-References: <152856@nixpkgs.nixlore.dev> <152856.rc776998901@nixpkgs.nixlore.dev>
+Subject: Re: Hebrew spell checker by default
+Date: Mon, 03 Jan 2022 22:38:22 +0000
+Message-ID: <152981.c1004405358@nixpkgs.nixlore.dev>
+In-Reply-To: <152981@nixpkgs.nixlore.dev>
+References: <152981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152856#discussion_r777737540
-X-GitHub-Login: 13r0ck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152981#issuecomment-1004405358
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -89,6 +89,12 @@
-> [...]
->      githubId = 47207223;
->    };
-> +  _13r0ck = {
-> +    name = "Brock Szuszczewicz";
-> +    email = "bnr@tuta.io";
-> +    github = "13r0ck";
-> +    githubId = 58987761;
-> +  };
+I assume language specific libraries like voikko or hspell provide features that are more adapted to their respective languages, whereas aspell dictionaries are just glorified word lists. But not being speaker of those languages I am not able to tell.
 
-Can do! #153405
+There is really no simple way to implement dynamically loaded modules with Nix packages. One common method is installing the modules to a global path like `/run/current-system/sw/lib/program-xyz/plug-ins` and patching the plug-in loader to look there but that will only work on NixOS (or require manual installation to the directory on other platforms) and smells of FHS. Slightly nicer option is patching the plug-in loader to use plug-in path from some environment variable and then list store paths of individual modules in it but that still requires the env var to be defined somewhere (either in NixOS module or program wrapper).
+
+And that assumes the dependency can be loaded dynamically (not sure if that is the case here).
