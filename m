@@ -1,15 +1,21 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libepoxy: disable glx on darwin by default
-Date: Mon, 03 Jan 2022 00:02:24 +0000
-Message-ID: <152995.merged.1641168144@nixpkgs.nixlore.dev>
-In-Reply-To: <152995@nixpkgs.nixlore.dev>
-References: <152995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adrgen: init at 0.4.0-beta
+Date: Mon, 03 Jan 2022 03:59:52 +0000
+Message-ID: <152813.c1003855831@nixpkgs.nixlore.dev>
+In-Reply-To: <152813@nixpkgs.nixlore.dev>
+References: <152813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152995
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152813#issuecomment-1003855831
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 438c50890a0ef903d5765182027991b21ba1d892.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
