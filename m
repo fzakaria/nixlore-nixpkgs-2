@@ -1,86 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.requests-kerberos: disable on older Python releases
-Date: Mon, 03 Jan 2022 21:46:27 +0000
-Message-ID: <153402.patch.850f63feebfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.requests-unixsocket: 0.2.0 -> 0.3.0
+Date: Mon, 03 Jan 2022 21:46:28 +0000
+Message-ID: <153402.patch.9e01fa6e294d@nixpkgs.nixlore.dev>
 In-Reply-To: <153402@nixpkgs.nixlore.dev>
 References: <153402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153402/commits/850f63feebfc1d804bd7cb3809b838115d74bf69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153402/commits/9e01fa6e294d51f4c69c08c207737c87f36dccb0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../requests-kerberos/default.nix             | 31 ++++++++++---------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+ .../requests-unixsocket/default.nix           | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-kerberos/default.nix b/pkgs/development/python-modules/requests-kerberos/default.nix
-index 40bbb1aa6cb1..3a1382061bd7 100644
---- a/pkgs/development/python-modules/requests-kerberos/default.nix
-+++ b/pkgs/development/python-modules/requests-kerberos/default.nix
-@@ -1,33 +1,29 @@
- { lib
--, fetchFromGitHub
- , buildPythonPackage
- , cryptography
--, requests
-+, fetchFromGitHub
- , pykerberos
- , pyspnego
--, pytestCheckHook
- , pytest-mock
--, mock
-+, pytestCheckHook
-+, pythonOlder
-+, requests
- }:
+diff --git a/pkgs/development/python-modules/requests-unixsocket/default.nix b/pkgs/development/python-modules/requests-unixsocket/default.nix
+index 946e406c8bf6..57f4d5787c67 100644
+--- a/pkgs/development/python-modules/requests-unixsocket/default.nix
++++ b/pkgs/development/python-modules/requests-unixsocket/default.nix
+@@ -9,26 +9,35 @@
  
  buildPythonPackage rec {
-   pname = "requests-kerberos";
-   version = "0.14.0";
+   pname = "requests-unixsocket";
+-  version = "0.2.0";
++  version = "0.3.0";
 +  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
  
--  # tests are not present in the PyPI version
-   src = fetchFromGitHub {
-     owner = "requests";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0s30pcnlir3j2jmf7yh065f294cf3x0x5i3ldskn8mm0a3657mv3";
-+    hash = "sha256-Y9dTzFCgVmSnbnTE0kEfjpEkXDEA+uOqFHLkSC27YGg=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9e5c1a20afc3cf786197ae59c79bcdb0e7565f218f27df5f891307ee8817c1ea";
++    hash = "sha256-KDBCg+qTV9Rf/1itWxHkdwjPv1gGgXqlmyo2Mijulx4=";
    };
  
--  # avoid needing to package krb5
--  postPatch = ''
--    substituteInPlace setup.py \
--    --replace "pyspnego[kerberos]" "pyspnego"
+-  nativeBuildInputs = [ pbr ];
+-  propagatedBuildInputs = [ requests ];
++  nativeBuildInputs = [
++    pbr
++  ];
+ 
+-  checkInputs = [ pytestCheckHook waitress ];
++  propagatedBuildInputs = [
++    requests
++  ];
+ 
+-  preCheck = ''
+-    rm pytest.ini
 -  '';
--
-   propagatedBuildInputs = [
-     cryptography
-     requests
-@@ -36,12 +32,19 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    mock
-     pytestCheckHook
-     pytest-mock
-   ];
- 
--  pythonImportsCheck = [ "requests_kerberos" ];
-+  # avoid needing to package krb5
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+    --replace "pyspnego[kerberos]" "pyspnego"
-+  '';
++  checkInputs = [
++    pytestCheckHook
++    waitress
++  ];
 +
 +  pythonImportsCheck = [
-+    "requests_kerberos"
++    "requests_unixsocket"
 +  ];
  
    meta = with lib; {
-     description = "An authentication handler for using Kerberos with Python Requests";
+     description = "Use requests to talk HTTP via a UNIX domain socket";
+     homepage = "https://github.com/msabramo/requests-unixsocket";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.catern ];
++    maintainers = with maintainers; [ catern ];
+   };
+ }
