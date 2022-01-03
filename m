@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] github-runner update to 2.286.0 with dotnet sdk 6.0
-Date: Mon, 03 Jan 2022 16:08:44 +0000
-Message-ID: <152387.merged.1641226124@nixpkgs.nixlore.dev>
-In-Reply-To: <152387@nixpkgs.nixlore.dev>
-References: <152387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2021.1113.0 -> 2021.1225.0 && use buildDotnetModule
+Date: Mon, 03 Jan 2022 16:28:29 +0000
+Message-ID: <152260.c1004208155@nixpkgs.nixlore.dev>
+In-Reply-To: <152260@nixpkgs.nixlore.dev>
+References: <152260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152387
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152260#issuecomment-1004208155
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dc3e1ef581c8773909231e3cdc656b96c8ce821.
+Anything blocking this @oxalica?
