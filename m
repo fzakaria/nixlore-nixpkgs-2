@@ -1,27 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "garrett-hopper" <garrett-hopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Citra: Refactor & Update
-Date: Mon, 03 Jan 2022 20:26:35 +0000
-Message-ID: <152936.rc777688154@nixpkgs.nixlore.dev>
-In-Reply-To: <152936.rc777572267@nixpkgs.nixlore.dev>
-References: <152936@nixpkgs.nixlore.dev> <152936.rc777572267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.5.4 -> 0.5.7
+Date: Mon, 03 Jan 2022 20:41:16 +0000
+Message-ID: <152790.c1004346091@nixpkgs.nixlore.dev>
+In-Reply-To: <152790@nixpkgs.nixlore.dev>
+References: <152790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152936#discussion_r777688154
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152790#issuecomment-1004346091
+X-GitHub-Login: garrett-hopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/citra/base.nix b/pkgs/misc/emulators/citra/base.nix
-> @@ -0,0 +1,215 @@
-> [...]
-> +in stdenv.mkDerivation {
-> +  inherit pname version src;
-> +  cmakeFlags = [
-> +    "-DBUILD_SHARED_LIBS=OFF"
-> +    "-DCITRA_USE_BUNDLED_SDL2=OFF"
-> +    "-DCITRA_USE_BUNDLED_QT=OFF"
-> +    "-DCITRA_USE_BUNDLED_FFMPEG=OFF"
-> +    "-DCMAKE_BUILD_TYPE=Release"
+FYI, it might be worth fixing logseq's usage of an NPM provided `git`.
 
-Yep, double checked just to make sure.
+Error:
+```
+commit error: error: git could not be found at the expected path: '/nix/store/gwhd5ccjwmbfsyriamxrrznanw7hp4lm-logseq-0.5.4/share/logseq/resources/app/node_modules/dugite/git/bin/git'. this might be a problem with how the application is packaged, so confirm this folder hasn't been removed when packaging.
+```
