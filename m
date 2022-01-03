@@ -1,40 +1,15 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: 0.34.0 -> 0.34.1
-Date: Mon, 03 Jan 2022 22:54:53 +0000
-Message-ID: <153407.patch.ddc858382c16@nixpkgs.nixlore.dev>
-In-Reply-To: <153407@nixpkgs.nixlore.dev>
-References: <153407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinta: 1.7.1 -> 2.0
+Date: Mon, 03 Jan 2022 23:02:23 +0000
+Message-ID: <153364.c1004413726@nixpkgs.nixlore.dev>
+In-Reply-To: <153364@nixpkgs.nixlore.dev>
+References: <153364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153407/commits/ddc858382c160e14b9c896ffc347c8db43476415
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153364#issuecomment-1004413726
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 3183ca9bbe92..576f79c47793 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -81,7 +81,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "mpv";
--  version = "0.34.0";
-+  version = "0.34.1";
- 
-   outputs = [ "out" "dev" "man" ];
- 
-@@ -89,7 +89,7 @@ in stdenv.mkDerivation rec {
-     owner = "mpv-player";
-     repo = "mpv";
-     rev = "v${version}";
--    sha256 = "sha256-qa6xZV4aLcHBMa2bIqoKjte4+KWEGGZre4L0u1+eDE8=";
-+    sha256 = "12qxwm1ww5vhjddl8yvj1xa0n1fi9z3lmzwhaiday2v59ca0qgsk";
-   };
- 
-   postPatch = ''
+I meant that it will not work since if you override `fixupPhase` you break all the hooks even worse.
