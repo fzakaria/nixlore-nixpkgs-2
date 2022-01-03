@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hqplayerd: 4.27.2 -> 4.28.2
-Date: Mon, 03 Jan 2022 18:53:21 +0000
-Message-ID: <153363.merged.1641236001@nixpkgs.nixlore.dev>
-In-Reply-To: <153363@nixpkgs.nixlore.dev>
-References: <153363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.checkly: init at 1.3.0
+Date: Mon, 03 Jan 2022 18:54:01 +0000
+Message-ID: <153336.c1004288272@nixpkgs.nixlore.dev>
+In-Reply-To: <153336@nixpkgs.nixlore.dev>
+References: <153336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153363
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153336#issuecomment-1004288272
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 433842100e3b7f0022f43dc8afdc82c5f79d9596.
+> Just waiting for darwin ofborg to finish.
+
+:tada:
