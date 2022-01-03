@@ -1,39 +1,67 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xalanc: 1.11 -> 1.12
-Date: Mon, 03 Jan 2022 17:41:53 +0000
-Message-ID: <153361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xalanc: 1.11 -> 1.12
+Date: Mon, 03 Jan 2022 17:41:54 +0000
+Message-ID: <153361.patch.be8b4d1538e0@nixpkgs.nixlore.dev>
+In-Reply-To: <153361@nixpkgs.nixlore.dev>
+References: <153361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153361/commits/be8b4d1538e04cee9521ab00de92d200cde601d1
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153361
-base-commit: 1300bedb617df1741bfe50d5bbeece3a9241c036
+ pkgs/development/libraries/xalanc/default.nix | 36 +++++--------------
+ 1 file changed, 9 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/development/libraries/xalanc/default.nix b/pkgs/development/libraries/xalanc/default.nix
+index 3451979402b2..eb48596873cc 100644
+--- a/pkgs/development/libraries/xalanc/default.nix
++++ b/pkgs/development/libraries/xalanc/default.nix
+@@ -1,35 +1,17 @@
+-{ lib, stdenv, fetchurl, xercesc, getopt }:
++{ lib, stdenv, fetchFromGitHub, xercesc, getopt, cmake }:
+ 
+-let
+-  platform = if stdenv.isLinux then "linux" else
+-             if stdenv.isDarwin then "macosx" else
+-             throw "Unsupported platform";
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "xalan-c";
+-  version = "1.11";
++  version = "1.12.0";
+ 
+-  src = fetchurl {
+-    url = "mirror://apache/xalan/xalan-c/sources/xalan_c-${version}-src.tar.gz";
+-    sha256 = "0a3a2b15vpacnqgpp6fiy1pwyc8q6ywzvyb5445f6wixfdspypjg";
++  src = fetchFromGitHub {
++    owner = "apache";
++    repo = "xalan-c";
++    rev = "Xalan-C_1_12_0";
++    sha256 = "sha256:0q1204qk97i9h14vxxq7phcfpyiin0i1zzk74ixvg4wqy87b62s8";
+   };
+ 
+-  configurePhase = ''
+-    export XALANCROOT=`pwd`/c
+-    cd `pwd`/c
+-    mkdir -p $out
+-    ./runConfigure -p ${platform} -c cc -x c++ -P$out
+-  '';
+-
+-  buildInputs = [ xercesc getopt ];
+-
+-  # Parallel build fails as:
+-  #   c++ ... -c ... ExecutionContext.cpp
+-  #   ProblemListenerBase.hpp:28:10: fatal error: LocalMsgIndex.hpp: No such file or directory
+-  # The build failure happens due to missing intra-project dependencies
+-  # against generated headers. Future 1.12 version dropped
+-  # autotools-based build system. Let's disable parallel builds until
+-  # next release.
+-  enableParallelBuilding = false;
++  buildInputs = [ xercesc getopt cmake ];
+ 
+   meta = {
+     homepage = "http://xalan.apache.org/";
