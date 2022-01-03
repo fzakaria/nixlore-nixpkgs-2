@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] staging-next: 21.05 2021-12-31
-Date: Mon, 03 Jan 2022 17:11:05 +0000
-Message-ID: <152850.merged.1641229865@nixpkgs.nixlore.dev>
-In-Reply-To: <152850@nixpkgs.nixlore.dev>
-References: <152850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: copy web assets instead of symlinking
+Date: Mon, 03 Jan 2022 17:19:13 +0000
+Message-ID: <152675.c1004237637@nixpkgs.nixlore.dev>
+In-Reply-To: <152675@nixpkgs.nixlore.dev>
+References: <152675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152850
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152675#issuecomment-1004237637
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 88579effa7e88c25087faf6de6388d0cd1738dc0.
+Thanks for the discussion @jfly. It is probably luck we haven't ran into this issue until now. I'm not sure what the answer is either... but a whitelist distros can append to might be a the best idea - what do you think?
+
+For now we should merge this and get people back up and running. Are you fine with me merging this PR now?
