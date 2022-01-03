@@ -1,15 +1,27 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sssctl` can't find the `memberof` module
-Date: Mon, 03 Jan 2022 16:38:00 +0000
-Message-ID: <151597.c1004213464@nixpkgs.nixlore.dev>
-In-Reply-To: <151597@nixpkgs.nixlore.dev>
-References: <151597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhcpcd: fix !enablePrivSep build, nixos/dhcpcd: assert if dhcpcd would crash
+Date: Mon, 03 Jan 2022 21:20:46 +0000
+Message-ID: <151795.rc777709690@nixpkgs.nixlore.dev>
+In-Reply-To: <151795.patch.831024e2b937@nixpkgs.nixlore.dev>
+References: <151795@nixpkgs.nixlore.dev> <151795.patch.831024e2b937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151597#issuecomment-1004213464
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151795#discussion_r777709690
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have any samba fileservers, or are you just looking for machine authentication? Asking since I have found winbind to be easier to get running properly for fileserver machines, but I use SSSD for all other cases, as it's a little bit nicer.
+> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+> @@ -183,6 +183,15 @@ in
+> [...]
+>  
+> +    assertions = [ {
+> +      # dhcpcd doesn't start properly with malloc ∉ [ libc scudo ]
+> +      # see https://github.com/NixOS/nixpkgs/issues/151696
+> +      assertion =
+> +        dhcpcd.enablePrivSep
+> +          -> elem config.environment.memoryAllocator.provider [ "libc" "scudo" ];
+> +      message = "dhcpcd with privilege separation is incompatible with chosen system malloc";
+
+How about specifying which ones are valid?
