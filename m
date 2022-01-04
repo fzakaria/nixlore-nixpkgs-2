@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: #150776 breaks building utsushi package
-Date: Tue, 04 Jan 2022 10:13:51 +0000
-Message-ID: <153342.c1004680887@nixpkgs.nixlore.dev>
-In-Reply-To: <153342@nixpkgs.nixlore.dev>
-References: <153342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github/workflows/update-terraform-providers.yml: init
+Date: Tue, 04 Jan 2022 10:14:55 +0000
+Message-ID: <153416.c1004681703@nixpkgs.nixlore.dev>
+In-Reply-To: <153416@nixpkgs.nixlore.dev>
+References: <153416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153342#issuecomment-1004680887
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153416#issuecomment-1004681703
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report!
+Did you look into @ryantm's updater bot? Automation is key to scale but we also have to be careful not to introduce too many update methods.
