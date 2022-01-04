@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lammermann" <lammermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinta: 1.7.1 -> 2.0
-Date: Tue, 04 Jan 2022 13:01:53 +0000
-Message-ID: <153364.r843537417@nixpkgs.nixlore.dev>
-In-Reply-To: <153364@nixpkgs.nixlore.dev>
-References: <153364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuhi: init at 0.5
+Date: Tue, 04 Jan 2022 13:02:11 +0000
+Message-ID: <153353.c1004790863@nixpkgs.nixlore.dev>
+In-Reply-To: <153353@nixpkgs.nixlore.dev>
+References: <153353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153364#pullrequestreview-843537417
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153353#issuecomment-1004790863
+X-GitHub-Login: lammermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I've seen that some checks failed but I don't no what to do to fix that (My knowledge of nix is still very limited).
 
-Looks good enough to me.
+My current guess is, that some problem with the `pkgconfig` argument prevents the `makeOverridable` function from working correctly. But I have no clue what to change.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Any advice about what I could do to fix the problems would be very much appreciated.
