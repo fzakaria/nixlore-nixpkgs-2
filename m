@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add minimal NixOS entrypoint
-Date: Tue, 04 Jan 2022 20:19:21 +0000
-Message-ID: <153211.rc778362692@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 20:20:59 +0000
+Message-ID: <153211.rc778363482@nixpkgs.nixlore.dev>
 In-Reply-To: <153211.rc778330165@nixpkgs.nixlore.dev>
 References: <153211@nixpkgs.nixlore.dev> <153211.rc778330165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#discussion_r778362692
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#discussion_r778363482
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  inherit (nonExtendedLib) warn;
 > +  nonExtendedLib = import ../../lib;
 
-honestly we just prefer things to be defined lexically before their first use. your choice is just as valid as ours would be. :)
+I generally default to that as well. It's quite common in strict languages as well, to say the least ;)
