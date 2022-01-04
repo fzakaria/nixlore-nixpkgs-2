@@ -1,31 +1,22 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sssctl` can't find the `memberof` module
-Date: Tue, 04 Jan 2022 15:45:18 +0000
-Message-ID: <151597.c1004920272@nixpkgs.nixlore.dev>
-In-Reply-To: <151597@nixpkgs.nixlore.dev>
-References: <151597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless-ng: use own redis instance
+Date: Tue, 04 Jan 2022 16:27:02 +0000
+Message-ID: <151812.rc778216706@nixpkgs.nixlore.dev>
+In-Reply-To: <151812.rc775531509@nixpkgs.nixlore.dev>
+References: <151812@nixpkgs.nixlore.dev> <151812.rc775531509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151597#issuecomment-1004920272
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151812#discussion_r778216706
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally getting around to putting this into a module.
-https://github.com/buckley310/nixos-config/blob/b2c86c29198eee78c2465d37d3aeed85daead561/modules/ad-domain.nix
-(I will probably update it ongoing, but linking to the exact commit for posterity)
-It installs samba, but just for joining the domain. This module doesn't use winbind. After joining, samba is basically not used. I know there's a domain-join workflow other than this, (for instance realmd does not require samba), but this works and I haven't researched it much at this point.
+> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
+> @@ -298,6 +309,7 @@ in
+>          group = defaultUser;
+>          uid = config.ids.uids.paperless;
+>          home = cfg.dataDir;
+> +        extraGroups = [ config.services.redis.servers.paperless-ng.user ];
 
-Also suggested:
-```
-services.timesyncd.servers = [ "whatever" ];
-users.mutableUsers = false;
-security.sudo.extraRules = [{
-    commands = [{ command = "ALL"; }];
-    groups = [ "domain\\ admins" ];
-}];
-services.openssh.extraConfig = ''
-    AllowGroups "domain admins"
-'';
-```
+I agree, this should set `SupplementaryGroups` instead. @alarsyo, could you fix this?
