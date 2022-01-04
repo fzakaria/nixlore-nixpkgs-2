@@ -1,37 +1,40 @@
 From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vivaldi: 4.3.2439.44-1 -> 5.0.2497.32-1
-Date: Tue, 04 Jan 2022 19:47:31 +0000
-Message-ID: <153510.patch.9d23eef82c3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vivaldi: add vaapi support
+Date: Tue, 04 Jan 2022 19:47:32 +0000
+Message-ID: <153510.patch.685549357b03@nixpkgs.nixlore.dev>
 In-Reply-To: <153510@nixpkgs.nixlore.dev>
 References: <153510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153510/commits/9d23eef82c3a5b8886c0972c26fbfdf7d11bab35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153510/commits/685549357b03872a216dc8a3a9fff0f576144a55
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 402296bca8933e6f90e71f0469b51b9578b18352)
+(cherry picked from commit 645d8b2ddf5676d285e6780d6040a367264752df)
 ---
  pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index 4e44e5841805..2aec1abda864 100644
+index 2aec1abda864..dab4423eb876 100644
 --- a/pkgs/applications/networking/browsers/vivaldi/default.nix
 +++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -18,11 +18,11 @@ let
-   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
- in stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "4.3.2439.44-1";
-+  version = "5.0.2497.32-1";
- 
-   src = fetchurl {
-     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}_amd64.deb";
--    sha256 = "1bsx8axs438f4p019mdq66pmpimf575r31rv6cibpgv85366xhh9";
-+    sha256 = "1l333q002z9rr08np0r0j89j26shmsl8y2clyqwh54h22h7hmypz";
-   };
- 
-   unpackPhase = ''
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, zlib, libX11, libXext, libSM, libICE, libxkbcommon, libxshmfence
+ , libXfixes, libXt, libXi, libXcursor, libXScrnSaver, libXcomposite, libXdamage, libXtst, libXrandr
+-, alsa-lib, dbus, cups, libexif, ffmpeg, systemd
++, alsa-lib, dbus, cups, libexif, ffmpeg, systemd, libva
+ , freetype, fontconfig, libXft, libXrender, libxcb, expat
+ , libuuid
+ , libxml2
+@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+   buildInputs = [
+     stdenv.cc.cc stdenv.cc.libc zlib libX11 libXt libXext libSM libICE libxcb libxkbcommon libxshmfence
+     libXi libXft libXcursor libXfixes libXScrnSaver libXcomposite libXdamage libXtst libXrandr
+-    atk at-spi2-atk at-spi2-core alsa-lib dbus cups gtk3 gdk-pixbuf libexif ffmpeg systemd
++    atk at-spi2-atk at-spi2-core alsa-lib dbus cups gtk3 gdk-pixbuf libexif ffmpeg systemd libva
+     freetype fontconfig libXrender libuuid expat glib nss nspr
+     libxml2 pango cairo gnome2.GConf
+     libdrm mesa
