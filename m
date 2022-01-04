@@ -1,15 +1,15 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl: Fix tests on darwin
-Date: Tue, 04 Jan 2022 10:27:27 +0000
-Message-ID: <152728.c1004691132@nixpkgs.nixlore.dev>
-In-Reply-To: <152728@nixpkgs.nixlore.dev>
-References: <152728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.*: disable large address space only on iOS
+Date: Tue, 04 Jan 2022 11:10:01 +0000
+Message-ID: <152581.merged.1641294601@nixpkgs.nixlore.dev>
+In-Reply-To: <152581@nixpkgs.nixlore.dev>
+References: <152581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152728#issuecomment-1004691132
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152581
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Out of academic curiosity I tried reproducing the rpath error on EC2 mac instances. 10.15.7 & 11.6.1 build fine, 12.0.1 fails. Looks like it's a new problem in Monterey.)
+Merged into haskell-updates as e3c61654cabc688f2676c9ca3a595aaf54f310e0.
