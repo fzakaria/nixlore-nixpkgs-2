@@ -1,24 +1,26 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pretix
-Date: Tue, 04 Jan 2022 17:54:01 +0000
-Message-ID: <153495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] [staging] fetchFromGitHub: name source with content intristic to the value
+Date: Tue, 04 Jan 2022 17:57:46 +0000
+Message-ID: <153386.c1005044776@nixpkgs.nixlore.dev>
+In-Reply-To: <153386@nixpkgs.nixlore.dev>
+References: <153386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153495
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386#issuecomment-1005044776
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Ticket shop application for conferences, festivals, concerts, tech events, shows, exhibitions, workshops, barcamps, etc. 
+> If we do switch, it has to be done in a consistent way across the Nix ecosystem, e.g. Nix's builtin fetchers should use the same naming convention.
 
-**Metadata**
+For tarballs, this would also require recomputing the sha256. That's likely to be 30k-40k changes.
 
-* homepage URL: https://pretix.eu/
-* source URL: https://github.com/pretix/pretix/
-* license: AGPLv3 (with specials)
-* platforms: unix, linux, darwin
+```
+$ rg "srcs? =" | wc -l
+51505
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/153495
+[09:57:02] jon@jon-desktop /home/jon/projects/nixpkgs (avoid-fetchfromgithub-footgun)
+$ rg "fetchFromGitHub" | wc -l
+19537
+```
