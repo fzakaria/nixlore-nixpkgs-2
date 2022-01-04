@@ -1,17 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromSourcehut: allow recursive fetching
-Date: Mon, 03 Jan 2022 10:06:16 +0000
-Message-ID: <148606.r842604942@nixpkgs.nixlore.dev>
-In-Reply-To: <148606@nixpkgs.nixlore.dev>
-References: <148606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wordpress: Ensure no passwordFile if local db deployment
+Date: Tue, 04 Jan 2022 09:04:11 +0000
+Message-ID: <148613.r843333358@nixpkgs.nixlore.dev>
+In-Reply-To: <148613@nixpkgs.nixlore.dev>
+References: <148613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148606#pullrequestreview-842604942
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148613#pullrequestreview-843333358
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+LGTM, would avoid potential broken installations
+
+Reviewed-by: eonpatapon <eonpatapon@users.noreply.github.com>
