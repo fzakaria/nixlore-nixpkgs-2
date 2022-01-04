@@ -1,30 +1,26 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/enlightenment: add ecrire to system packages
-Date: Tue, 04 Jan 2022 12:49:31 +0000
-Message-ID: <153472.patch.676ffe1f39cb@nixpkgs.nixlore.dev>
-In-Reply-To: <153472@nixpkgs.nixlore.dev>
-References: <153472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: add systemWide option
+Date: Tue, 04 Jan 2022 12:50:04 +0000
+Message-ID: <153426.rc778056755@nixpkgs.nixlore.dev>
+In-Reply-To: <153426.rc778027013@nixpkgs.nixlore.dev>
+References: <153426@nixpkgs.nixlore.dev> <153426.rc778027013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153472/commits/676ffe1f39cb26540763450fcca37d8f80fcdbd1
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153426#discussion_r778056755
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/enlightenment.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+> @@ -194,7 +229,18 @@ in {
+>      environment.sessionVariables.LD_LIBRARY_PATH =
+>        lib.optional cfg.jack.enable "${cfg.package.jack}/lib";
+>  
+> +    users = mkIf cfg.systemWide {
+> +      users.pipewire = {
+> +        uid = config.ids.uids.pipewire;
+> +        group = "audio";
+> +        extraGroups = optional config.security.rtkit.enable "rtkit";
 
-diff --git a/nixos/modules/services/x11/desktop-managers/enlightenment.nix b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-index e3d876e82fdd..d1513a596b9f 100644
---- a/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-+++ b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-@@ -36,6 +36,7 @@ in
-       enlightenment.econnman
-       enlightenment.efl
-       enlightenment.enlightenment
-+      enlightenment.ecrire
-       enlightenment.ephoto
-       enlightenment.rage
-       enlightenment.terminology
+Alright, I was unsure as both was used in this module, and not using `lib` occurred more often :)
