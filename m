@@ -1,45 +1,160 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] misc updates
-Date: Tue, 04 Jan 2022 04:00:24 +0000
-Message-ID: <153434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gftp: 2.7.0b -> 2.8.0b
+Date: Tue, 04 Jan 2022 04:00:25 +0000
+Message-ID: <153434.patch.54a683490fff@nixpkgs.nixlore.dev>
+In-Reply-To: <153434@nixpkgs.nixlore.dev>
+References: <153434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153434/commits/54a683490fff7c22b462b60f38c6fcbe309fb7e1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-dialog: 1.3-20210621 -> 1.3-20211214
-xa: 2.3.11 -> 2.3.12
-tcsh: 6.23.00 -> 6.23.02
-pyspread: 1.99.6 -> 2.0.2
-kirc: 0.2.7 -> 0.2.9
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153434
-base-commit: e3ae798770f51a4af380e4d68c064c12bcbad28c
+ .../networking/ftp/gftp/default.nix           | 57 +++++++++++++++++++
+ pkgs/applications/networking/gftp/default.nix | 56 ------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 58 insertions(+), 57 deletions(-)
+ create mode 100644 pkgs/applications/networking/ftp/gftp/default.nix
+ delete mode 100644 pkgs/applications/networking/gftp/default.nix
+
+diff --git a/pkgs/applications/networking/ftp/gftp/default.nix b/pkgs/applications/networking/ftp/gftp/default.nix
+new file mode 100644
+index 000000000000..37338d31e0dc
+--- /dev/null
++++ b/pkgs/applications/networking/ftp/gftp/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoconf
++, automake
++, gettext
++, gtk
++, intltool
++, libtool
++, ncurses
++, openssl
++, pkg-config
++, readline
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gftp";
++  version = "2.8.0b";
++
++  src = fetchFromGitHub {
++    owner = "masneyb";
++    repo = pname;
++    rev = version;
++    hash = "sha256-syeRFpqbd1VhKhhs/fIByDSVpcY+SAlmikDo3J1ZHlo=";
++  };
++
++  nativeBuildInputs = [
++    autoconf
++    automake
++    gettext
++    intltool
++    libtool
++    pkg-config
++  ];
++
++  buildInputs = [
++    gtk
++    ncurses
++    openssl
++    readline
++  ];
++
++  preConfigure = ''
++    ./autogen.sh
++  '';
++
++  hardeningDisable = [ "format" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/masneyb/gftp";
++    description = "GTK-based multithreaded FTP client for *nix-based machines";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.unix;
++  };
++}
++# TODO: report the hardeningDisable to upstream
+diff --git a/pkgs/applications/networking/gftp/default.nix b/pkgs/applications/networking/gftp/default.nix
+deleted file mode 100644
+index 947a75d0e2d2..000000000000
+--- a/pkgs/applications/networking/gftp/default.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, autoconf
+-, automake
+-, gettext
+-, gtk
+-, intltool
+-, libtool
+-, ncurses
+-, openssl
+-, pkg-config
+-, readline
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gftp";
+-  version = "2.7.0b";
+-
+-  src = fetchFromGitHub {
+-    owner = "masneyb";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-cIB3SneYKavgdI8eTtM1qsOrBJJ0c7/3CEvNPishNog=";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    gettext
+-    intltool
+-    libtool
+-    pkg-config
+-  ];
+-  buildInputs = [
+-    gtk
+-    ncurses
+-    openssl
+-    readline
+-  ];
+-
+-  hardeningDisable = [ "format" ];
+-
+-  preConfigure = ''
+-    ./autogen.sh
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/masneyb/gftp";
+-    description = "GTK-based multithreaded FTP client for *nix-based machines";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = platforms.unix;
+-  };
+-}
+-# TODO: report the hardeningDisable to upstream
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ad004b1d741b..3fb18f9fbcca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5619,7 +5619,7 @@ with pkgs;
+ 
+   gexiv2 = callPackage ../development/libraries/gexiv2 { };
+ 
+-  gftp = callPackage ../applications/networking/gftp {
++  gftp = callPackage ../applications/networking/ftp/gftp {
+     gtk = gtk2;
+   };
+ 
