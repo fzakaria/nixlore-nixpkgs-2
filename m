@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 3.1.11 -> 3.4.3
-Date: Tue, 04 Jan 2022 12:43:33 +0000
-Message-ID: <152702.merged.1641300213@nixpkgs.nixlore.dev>
-In-Reply-To: <152702@nixpkgs.nixlore.dev>
-References: <152702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.datafusion: init at 0.4.0
+Date: Tue, 04 Jan 2022 15:56:06 +0000
+Message-ID: <152763.c1004928835@nixpkgs.nixlore.dev>
+In-Reply-To: <152763@nixpkgs.nixlore.dev>
+References: <152763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152702
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152763#issuecomment-1004928835
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fe2069f92b6ff7c58ffe4aace953e435300b0fe.
+@veprbl Does this need any additional changes?
