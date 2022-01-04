@@ -1,17 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] [staging] fetchFromGitHub: name source with content intristic to the value
-Date: Tue, 04 Jan 2022 11:05:23 +0000
-Message-ID: <153386.c1004715841@nixpkgs.nixlore.dev>
-In-Reply-To: <153386@nixpkgs.nixlore.dev>
-References: <153386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-podcasts: 0.5.0 -> 0.5.1
+Date: Tue, 04 Jan 2022 11:05:54 +0000
+Message-ID: <153417.r843443432@nixpkgs.nixlore.dev>
+In-Reply-To: <153417@nixpkgs.nixlore.dev>
+References: <153417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386#issuecomment-1004715841
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153417#pullrequestreview-843443432
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strong :-1:. We switched to `-source` to avoid the same source tree having different names when fetched via different mechanisms, or via different branches/tags (see https://github.com/NixOS/nix/issues/904, https://github.com/NixOS/nix/commit/65b5f177b5fbb1b0778ede047a13a3cee9c59cfe, https://github.com/NixOS/nixpkgs/commit/c3255fe8ec326d2c8fe9462d49ed83aa64d3e68f). Going back to computed names also harms content-addressability, which given all the recent work on CAS is exactly what we *don't* want.
+Approved.
 
-If we do switch, it has to be done in a consistent way across the Nix ecosystem, e.g. Nix's builtin fetchers should use the same naming convention.
+[Changes](https://gitlab.gnome.org/World/podcasts/-/blob/0.5.1/CHANGELOG.md) look okay, did not test.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
