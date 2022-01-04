@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 1.0.136 -> 1.0.137
-Date: Tue, 04 Jan 2022 21:01:27 +0000
-Message-ID: <153514.c1005167332@nixpkgs.nixlore.dev>
-In-Reply-To: <153514@nixpkgs.nixlore.dev>
-References: <153514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.1.21 -> 6.1.22
+Date: Tue, 04 Jan 2022 21:02:12 +0000
+Message-ID: <153376.merged.1641330132@nixpkgs.nixlore.dev>
+In-Reply-To: <153376@nixpkgs.nixlore.dev>
+References: <153376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153514#issuecomment-1005167332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153376
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kubescape
+Merged into master as f2f506c628ccc8e39eb7cd97a93139bca4492c76.
