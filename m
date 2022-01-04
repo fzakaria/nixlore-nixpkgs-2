@@ -1,17 +1,22 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: add systemWide option
-Date: Tue, 04 Jan 2022 15:13:07 +0000
-Message-ID: <153426.c1004894430@nixpkgs.nixlore.dev>
-In-Reply-To: <153426@nixpkgs.nixlore.dev>
-References: <153426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add meta.mainProgram
+Date: Tue, 04 Jan 2022 15:16:20 +0000
+Message-ID: <153425.rc778160972@nixpkgs.nixlore.dev>
+In-Reply-To: <153425.rc778146183@nixpkgs.nixlore.dev>
+References: <153425@nixpkgs.nixlore.dev> <153425.rc778146183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153426#issuecomment-1004894430
-X-GitHub-Login: 4z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153425#discussion_r778160972
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  do want to use a dedicated group after all
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -283,6 +283,7 @@ stdenv.mkDerivation rec {
+>      homepage = "http://www.qemu.org/";
+>      description = "A generic and open source machine emulator and virtualizer";
+>      license = licenses.gpl2Plus;
+> +    mainProgram = "qemu-kvm";
 
-I'm interpreting the :+1: as a _yes, we want_ :) so I'm going to do that and add `audio` and `video` to `pipewire`'s `extraGroups`...
+I think using `meta.mainProgram = "qemu-system-${stdenv.hostPlatform.qemuArch}"` a better approach them.
