@@ -1,41 +1,38 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "Emilia Bopp" <contact@ebopp.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_onedrive:_2.4.14_=E2=86=92_2.4.15?=
-Date: Tue, 04 Jan 2022 12:22:34 +0000
-Message-ID: <153468@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_onedrive:_2.4.14_=E2=86=92_2.4.15?=
+Date: Tue, 04 Jan 2022 12:22:35 +0000
+Message-ID: <153468.patch.db2d32766f9b@nixpkgs.nixlore.dev>
+In-Reply-To: <153468@nixpkgs.nixlore.dev>
+References: <153468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153468/commits/db2d32766f9b8a482012db6c29367740ce9837ca
 X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Latest update.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153468
-base-commit: 9cd64b4b89eef37d02f2a1a3d3b001c7bb05dd5a
+ pkgs/applications/networking/sync/onedrive/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/onedrive/default.nix b/pkgs/applications/networking/sync/onedrive/default.nix
+index 7ea6ef290a05..2cbf706ea78e 100644
+--- a/pkgs/applications/networking/sync/onedrive/default.nix
++++ b/pkgs/applications/networking/sync/onedrive/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "onedrive";
+-  version = "2.4.14";
++  version = "2.4.15";
+ 
+   src = fetchFromGitHub {
+     owner = "abraunegg";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-zh9CSvuwZj9B8XPvV23xS0MqnsR+vhfdD8V+k6CjCxQ=";
++    sha256 = "sha256-nYko7htg16Sp/Fs+KuPflrpHn8WShM0OKozhr9BFH5U=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ldc installShellFiles pkg-config ];
