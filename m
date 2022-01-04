@@ -1,15 +1,20 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libresolv: fix build on aarch64-darwin
-Date: Tue, 04 Jan 2022 14:16:06 +0000
-Message-ID: <147453.merged.1641305766@nixpkgs.nixlore.dev>
-In-Reply-To: <147453@nixpkgs.nixlore.dev>
-References: <147453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.303.1 -> 2.303.3
+Date: Tue, 04 Jan 2022 19:38:34 +0000
+Message-ID: <147327.c1005115149@nixpkgs.nixlore.dev>
+In-Reply-To: <147327@nixpkgs.nixlore.dev>
+References: <147327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147453
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147327#issuecomment-1005115149
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6b1ea4c5bd2ae37e5a3fba6370370d1b6c57a09e.
+This point release fixes CVEs. It needs to be backported to 21.11.
+
+Our 21.11 Jenkins is 5 months behind with security upgrades!
+
+* https://www.jenkins.io/changelog-stable/#v2.303.3
+* https://www.jenkins.io/changelog-stable/#v2.303.2
