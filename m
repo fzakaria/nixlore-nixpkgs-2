@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdzk: 0.4.3 -> 0.5.0
-Date: Tue, 04 Jan 2022 12:59:13 +0000
-Message-ID: <153466.merged.1641301153@nixpkgs.nixlore.dev>
-In-Reply-To: <153466@nixpkgs.nixlore.dev>
-References: <153466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinta: 1.7.1 -> 2.0
+Date: Tue, 04 Jan 2022 13:01:53 +0000
+Message-ID: <153364.r843537417@nixpkgs.nixlore.dev>
+In-Reply-To: <153364@nixpkgs.nixlore.dev>
+References: <153364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153466
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153364#pullrequestreview-843537417
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 971c10bb232cefba0840b65da3a61e61255ec8a9.
+Approved.
+
+Looks good enough to me.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
