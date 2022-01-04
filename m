@@ -1,27 +1,23 @@
-From: "13r0ck" <13r0ck@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] popsicle: init at unstable-2021-12-20
-Date: Mon, 03 Jan 2022 23:51:50 +0000
-Message-ID: <152856.rc777758301@nixpkgs.nixlore.dev>
-In-Reply-To: <152856.rc777001766@nixpkgs.nixlore.dev>
-References: <152856@nixpkgs.nixlore.dev> <152856.rc777001766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 3.1.11 -> 3.4.3
+Date: Tue, 04 Jan 2022 00:33:46 +0000
+Message-ID: <152702.rc777767541@nixpkgs.nixlore.dev>
+In-Reply-To: <152702.patch.6a923a042731@nixpkgs.nixlore.dev>
+References: <152702@nixpkgs.nixlore.dev> <152702.patch.6a923a042731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152856#discussion_r777758301
-X-GitHub-Login: 13r0ck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152702#discussion_r777767541
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/popsicle/default.nix b/pkgs/tools/misc/popsicle/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    make install PREFIX=$out DESTDIR=$out
-> +
-> +    mv $out/usr/local/* $out
-> +    rm $out/usr  -rf
-> +  '';
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+> @@ -63,10 +65,12 @@ let
+>        cxxStandard = "17";
+>      };
+>    };
 > +
 
-Added thank you!
+Maybe we can add a comment here:
+`Aarch64 default gcc9 will cause ICE. For reference #108305`
