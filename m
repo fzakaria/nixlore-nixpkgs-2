@@ -1,40 +1,41 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] treewide: switch to fetchFromGitHub
-Date: Tue, 04 Jan 2022 15:41:25 +0000
-Message-ID: <153482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] LASzip2: switch to fetchFromGitHub
+Date: Tue, 04 Jan 2022 15:41:26 +0000
+Message-ID: <153482.patch.7b1ce7a5f91f@nixpkgs.nixlore.dev>
+In-Reply-To: <153482@nixpkgs.nixlore.dev>
+References: <153482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153482/commits/7b1ce7a5f91f439700dfed62274d7dfc334d293e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-use `fetchFromGitHub`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153482
-base-commit: 989238ec03360b6a2efc09f3ac969cd34a1d85ad
+ pkgs/development/libraries/LASzip/LASzip2.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/LASzip/LASzip2.nix b/pkgs/development/libraries/LASzip/LASzip2.nix
+index b080153826ad..4f63dfe8059c 100644
+--- a/pkgs/development/libraries/LASzip/LASzip2.nix
++++ b/pkgs/development/libraries/LASzip/LASzip2.nix
+@@ -1,12 +1,14 @@
+-{ lib, stdenv, fetchurl, cmake }:
++{ lib, stdenv, fetchFromGitHub, cmake }:
+ 
+ stdenv.mkDerivation rec {
+   version = "2.2.0";
+   pname = "LASzip";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/LASzip/LASzip/archive/v${version}.tar.gz";
+-    sha256 = "b8e8cc295f764b9d402bc587f3aac67c83ed8b39f1cb686b07c168579c61fbb2";
++  src = fetchFromGitHub {
++    owner = "LASzip";
++    repo = "LASzip";
++    rev = "v${version}";
++    sha256 = "sha256-TXzse4oLjNX5R2xDR721iV+gW/rP5z3Zciv4OgxfeqA=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
