@@ -1,27 +1,27 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/79] Networkd containers
-Date: Mon, 03 Jan 2022 12:53:16 +0000
-Message-ID: <140669.rc777459139@nixpkgs.nixlore.dev>
-In-Reply-To: <140669.patch.2f081850bfb9@nixpkgs.nixlore.dev>
-References: <140669@nixpkgs.nixlore.dev> <140669.patch.2f081850bfb9@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 12:08:30 +0000
+Message-ID: <140669.rc778032839@nixpkgs.nixlore.dev>
+In-Reply-To: <140669.rc768911989@nixpkgs.nixlore.dev>
+References: <140669@nixpkgs.nixlore.dev> <140669.rc768911989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669#discussion_r777459139
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669#discussion_r778032839
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/nixos-nspawn/nixos-nspawn.py b/pkgs/tools/virtualization/nixos-nspawn/nixos-nspawn.py
-> @@ -0,0 +1,510 @@
+> diff --git a/nixos/modules/virtualisation/containers-next/container-profile.nix b/nixos/modules/virtualisation/containers-next/container-profile.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +                or (args.declarative and not self.is_imperative()))
-> +
-> +    def is_imperative(self):
-> +        if 'X-Imperative' in self.exec:
-> +            return self.exec['X-Imperative'][0] == '1'
-> +        return False
-> +
-> +    def render(self):
+> +      useNetworkd = true;
+> +    };
+> +    systemd.network.networks."20-host0" = {
+> +      matchConfig = {
+> +        Virtualization = "container";
+> +        Name = "host0";
+> +      };
+> +      linkConfig.RequiredForOnline = "no";
 
-In terms of being Pythonic, it would make more sense to call this `__str__`, or at least implement an `__str__` that calls it.
+That has worked, thanks!
