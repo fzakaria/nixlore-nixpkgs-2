@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evaluation-time checking of systemd units
-Date: Tue, 04 Jan 2022 19:59:55 +0000
-Message-ID: <153369.c1005128389@nixpkgs.nixlore.dev>
-In-Reply-To: <153369@nixpkgs.nixlore.dev>
-References: <153369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.60.2 -> 0.60.3
+Date: Tue, 04 Jan 2022 20:00:17 +0000
+Message-ID: <153422.c1005128600@nixpkgs.nixlore.dev>
+In-Reply-To: <153422@nixpkgs.nixlore.dev>
+References: <153422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153369#issuecomment-1005128389
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153422#issuecomment-1005128600
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp the point was to include the suffix. My original suggestion: https://github.com/NixOS/nixpkgs/pull/82751#issuecomment-960869264
+This will not change the state of things afaics.
