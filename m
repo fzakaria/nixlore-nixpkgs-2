@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.trimesh: 3.9.36 -> 3.9.39
-Date: Tue, 04 Jan 2022 08:03:52 +0000
-Message-ID: <153428.merged.1641283432@nixpkgs.nixlore.dev>
-In-Reply-To: <153428@nixpkgs.nixlore.dev>
-References: <153428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfshare: mark as broken on darwin
+Date: Tue, 04 Jan 2022 08:07:20 +0000
+Message-ID: <153443.merged.1641283640@nixpkgs.nixlore.dev>
+In-Reply-To: <153443@nixpkgs.nixlore.dev>
+References: <153443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153428
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153443
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a2ecc5a5dfc14a233322d838fe84c7905eddf7a.
+Merged into master as 05865e69fbdbd11b1174b91250e490d3469ad33a.
