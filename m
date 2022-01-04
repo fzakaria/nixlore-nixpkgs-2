@@ -1,19 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 7zz: 21.04 -> 21.07
-Date: Tue, 04 Jan 2022 23:48:00 +0000
-Message-ID: <153526.rc778460617@nixpkgs.nixlore.dev>
-In-Reply-To: <153526.patch.950c673df0a3@nixpkgs.nixlore.dev>
-References: <153526@nixpkgs.nixlore.dev> <153526.patch.950c673df0a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_hpn: 8.4p1 -> 8.8p1
+Date: Tue, 04 Jan 2022 23:49:28 +0000
+Message-ID: <153475.c1005259037@nixpkgs.nixlore.dev>
+In-Reply-To: <153475@nixpkgs.nixlore.dev>
+References: <153475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153526#discussion_r778460617
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153475#issuecomment-1005259037
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
-> @@ -17,8 +16,6 @@ stdenv.mkDerivation rec {
->    # GCC: https://github.com/nidud/asmc/issues/8
+Concur, @nh2 
 
-This seems to have been solved BTW, and version 21.07 can be compiled with either `asmc` (that seems to have a working Linux version now) or `uasm`.
+Builds successfully on macos 10.15 & nixos x86_64.
