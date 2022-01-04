@@ -1,17 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspell: switch to fetchFromGitHub
-Date: Tue, 04 Jan 2022 21:09:59 +0000
-Message-ID: <153483.r844008104@nixpkgs.nixlore.dev>
-In-Reply-To: <153483@nixpkgs.nixlore.dev>
-References: <153483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.capstone: fix invalid sourceRoot
+Date: Tue, 04 Jan 2022 21:10:52 +0000
+Message-ID: <153486.c1005173101@nixpkgs.nixlore.dev>
+In-Reply-To: <153486@nixpkgs.nixlore.dev>
+References: <153486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153483#pullrequestreview-844008104
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153486#issuecomment-1005173101
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This should be:
+```
+sourceRoot = "${capstone.src.name}/bindings/python";
+```
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/153386
