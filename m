@@ -1,38 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django_3: 3.2.9 -> 3.2.11
-Date: Tue, 04 Jan 2022 14:11:37 +0000
-Message-ID: <153477.patch.ade38fcf21c7@nixpkgs.nixlore.dev>
-In-Reply-To: <153477@nixpkgs.nixlore.dev>
-References: <153477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: add systemWide option
+Date: Tue, 04 Jan 2022 14:12:10 +0000
+Message-ID: <153426.rc778109768@nixpkgs.nixlore.dev>
+In-Reply-To: <153426.rc778025630@nixpkgs.nixlore.dev>
+References: <153426@nixpkgs.nixlore.dev> <153426.rc778025630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153477/commits/ade38fcf21c702a2bbaade528201ace363dc2cbb
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153426#discussion_r778109768
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+> @@ -148,9 +164,28 @@ in {
+>  
+>      # PipeWire depends on DBUS but doesn't list it. Without this booting
+>      # into a terminal results in the service crashing with an error.
+> +    systemd.services.pipewire.bindsTo = [ "dbus.service" ];
 
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index fdcb8129f27d..a7bafcfb2707 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "3.2.10";
-+  version = "3.2.11";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-B06IGLS0Cs3CNp5n3NZVXVWDKXhUCNzSU0DumPHx1cQ=";
-+    sha256 = "sha256-aclKvl1rGwiL9HXgm3t0QD+UPjTaEH55hGXSBF2ifnU=";
-   };
- 
-   patches = lib.optional withGdal
+Maybe @nglen would like to do that, as original author of this code and comment? :D
+
+_References: https://github.com/NixOS/nixpkgs/commit/888c1fbf96c3c167d2216f4451438a335c1c547b, https://github.com/NixOS/nixpkgs/commit/f6745d06f5dc6c357e9bc101f524a5ced3562921_
