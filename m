@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_{12,13,git}: disable new runtimes in useLLVM build
-Date: Tue, 04 Jan 2022 11:39:38 +0000
-Message-ID: <153463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_{12,13,git}.compiler-rt: remove new runtimes in useLLVM
+Date: Tue, 04 Jan 2022 11:39:39 +0000
+Message-ID: <153463.patch.b591a98be432@nixpkgs.nixlore.dev>
+In-Reply-To: <153463@nixpkgs.nixlore.dev>
+References: <153463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153463/commits/b591a98be43218e8ef5b71148f807c62d0b8bbe7
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,33 +18,47 @@ present in clang's resource root), so we'll disable them for any sort of
 baremetal-ish build. memprof likely doesn't work in a baremetal
 situation at all, orc is unknown. Whether both would compile with musl
 is to be checked.
-
-Fixes build of `pkgsLLVM.buildPackages.llvmPackages_{12,13}.clangUseLLVM`.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153463
-base-commit: d4b954f87cb2daeae2e3198f26a16bb908a9bb6e
+ pkgs/development/compilers/llvm/12/compiler-rt/default.nix  | 1 +
+ pkgs/development/compilers/llvm/13/compiler-rt/default.nix  | 2 ++
+ pkgs/development/compilers/llvm/git/compiler-rt/default.nix | 2 ++
+ 3 files changed, 5 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+index 13c611ca8cc6..4b2907ed3078 100644
+--- a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+@@ -30,6 +30,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
++    "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
+   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+index e30db5fcd954..10b89b91b96f 100644
+--- a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+@@ -33,6 +33,8 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
++    "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
++    "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
+   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+index 5874a91e03c8..019148039d17 100644
+--- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+@@ -32,6 +32,8 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
++    "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
++    "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
+   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
