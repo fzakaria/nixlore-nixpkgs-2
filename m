@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit (Part 1)
-Date: Mon, 03 Jan 2022 16:39:20 +0000
-Message-ID: <144553.merged.1641227960@nixpkgs.nixlore.dev>
-In-Reply-To: <144553@nixpkgs.nixlore.dev>
-References: <144553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scikit-learn: 0.24.1 -> 1.0.1
+Date: Tue, 04 Jan 2022 19:10:16 +0000
+Message-ID: <144254.c1005095761@nixpkgs.nixlore.dev>
+In-Reply-To: <144254@nixpkgs.nixlore.dev>
+References: <144254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144553
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144254#issuecomment-1005095761
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2297bb7abdc0f25a9daddcb6feabd5ee809bf1d.
+fixed in #147426
