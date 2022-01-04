@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "PedroRegisPOAR" <PedroRegisPOAR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: add meta.mainProgram
-Date: Tue, 04 Jan 2022 15:16:50 +0000
-Message-ID: <153425.rc778161344@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 15:17:46 +0000
+Message-ID: <153425.rc778162094@nixpkgs.nixlore.dev>
 In-Reply-To: <153425.rc778146183@nixpkgs.nixlore.dev>
 References: <153425@nixpkgs.nixlore.dev> <153425.rc778146183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153425#discussion_r778161344
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153425#discussion_r778162094
+X-GitHub-Login: PedroRegisPOAR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      license = licenses.gpl2Plus;
 > +    mainProgram = "qemu-kvm";
 
-Actually, `qemu-kvm` seems fine since it will always exist.
+> I think using `meta.mainProgram = "qemu-system-${stdenv.hostPlatform.qemuArch}"` a better approach them.
+
+I am going to test it.
