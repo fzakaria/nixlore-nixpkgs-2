@@ -1,90 +1,40 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pyspread: 1.99.6 -> 2.0.2
-Date: Tue, 04 Jan 2022 04:00:27 +0000
-Message-ID: <153434.patch.77f2b74155ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] tcsh: 6.23.00 -> 6.23.02
+Date: Tue, 04 Jan 2022 04:00:28 +0000
+Message-ID: <153434.patch.8e601dc338f3@nixpkgs.nixlore.dev>
 In-Reply-To: <153434@nixpkgs.nixlore.dev>
 References: <153434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153434/commits/77f2b74155aeff1219bd9c7a1f882182a8c80ac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153434/commits/8e601dc338f3df6534058022c7269bb8e5c5aefe
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/pyspread/default.nix | 43 +++++++------------
- 1 file changed, 16 insertions(+), 27 deletions(-)
+ pkgs/shells/tcsh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/pyspread/default.nix b/pkgs/applications/office/pyspread/default.nix
-index 3c68c19aa97c..b7261dca5a4d 100644
---- a/pkgs/applications/office/pyspread/default.nix
-+++ b/pkgs/applications/office/pyspread/default.nix
-@@ -1,31 +1,22 @@
- { lib
--, python3
--, fetchpatch
-+, copyDesktopItems
- , makeDesktopItem
-+, python3
- , qtsvg
- , wrapQtAppsHook
- }:
+diff --git a/pkgs/shells/tcsh/default.nix b/pkgs/shells/tcsh/default.nix
+index 9a5bf59f18ea..1befd2897577 100644
+--- a/pkgs/shells/tcsh/default.nix
++++ b/pkgs/shells/tcsh/default.nix
+@@ -7,7 +7,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "pyspread";
--  version = "1.99.6";
-+  version = "2.0.2";
+ stdenv.mkDerivation rec {
+   pname = "tcsh";
+-  version = "6.23.00";
++  version = "6.23.02";
  
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-B1oyWUAXn63mmVFN9brJwbHxi7I5nYrK2JJU1DjAlb8=";
-+    hash = "sha256-rg2T9Y9FU2a+aWg0XM8jyQB9t8zDVlpad3TjUcx4//8=";
+   src = fetchurl {
+     urls = [
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+       "ftp://ftp.astron.com/pub/tcsh/old/${pname}-${version}.tar.gz"
+       "ftp://ftp.astron.com/pub/tcsh/${pname}-${version}.tar.gz"
+     ];
+-    hash = "sha256-Tr6y8zYz0RXZU19VTGUahSMEDY2R5d4zP7LuBFuOAB4=";
++    hash = "sha256-wD+AQFE2cxswkdpzWoHN2EgAhRAySrMl8jWv9wnkRus=";
    };
  
--  patches = [
--    # https://gitlab.com/pyspread/pyspread/-/merge_requests/34
--    (fetchpatch {
--      name = "entry-points.patch";
--      url = "https://gitlab.com/pyspread/pyspread/-/commit/3d8da6a7a7d76f7027d77ca95fac103961d729a2.patch";
--      excludes = [ "bin/pyspread" "bin/pyspread.bat" ];
--      sha256 = "1l614k7agv339hrin23jj7s1mq576vkdfkdim6wp224k7y37bnil";
--    })
--  ];
--
-   nativeBuildInputs = [
-+    copyDesktopItems
-     wrapQtAppsHook
-   ];
- 
-@@ -47,19 +38,17 @@ python3.pkgs.buildPythonApplication rec {
- 
-   pythonImportsCheck = [ "pyspread" ];
- 
--  desktopItem = makeDesktopItem rec {
--    name = pname;
--    exec = name;
--    icon = name;
--    desktopName = "Pyspread";
--    genericName = "Spreadsheet";
--    comment = meta.description;
--    categories = "Office;Development;Spreadsheet;";
--  };
--
--  postInstall = ''
--    install -m 444 -Dt $out/share/applications ${desktopItem}/share/applications/*
--  '';
-+  desktopItems = [
-+    (makeDesktopItem rec {
-+      name = pname;
-+      exec = name;
-+      icon = name;
-+      desktopName = "Pyspread";
-+      genericName = "Spreadsheet";
-+      comment = meta.description;
-+      categories = "Office;Development;Spreadsheet;";
-+    })
-+  ];
- 
-   preFixup = ''
-     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+   buildInputs = [
