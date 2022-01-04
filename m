@@ -1,17 +1,22 @@
-From: "90-008" <90-008@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: 0.5.0 -> 0.6.0
-Date: Tue, 04 Jan 2022 16:49:22 +0000
-Message-ID: <153480.r843784919@nixpkgs.nixlore.dev>
-In-Reply-To: <153480@nixpkgs.nixlore.dev>
-References: <153480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: add systemWide option
+Date: Tue, 04 Jan 2022 16:49:28 +0000
+Message-ID: <153426.rc778233723@nixpkgs.nixlore.dev>
+In-Reply-To: <153426.rc778205585@nixpkgs.nixlore.dev>
+References: <153426@nixpkgs.nixlore.dev> <153426.rc778205585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153480#pullrequestreview-843784919
-X-GitHub-Login: 90-008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153426#discussion_r778233723
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -352,6 +352,7 @@ in
+>        moonraker = 320;
+>        distcc = 321;
+>        webdav = 322;
+> +      pipewire = 323;
 
-Reviewed-by: 90-008 <90-008@users.noreply.github.com>
+Does not `DynamicUser` work?
