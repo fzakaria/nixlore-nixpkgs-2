@@ -1,21 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] jenkins: 2.303.1 -> 2.303.3
-Date: Tue, 04 Jan 2022 20:46:16 +0000
-Message-ID: <153509.r843990266@nixpkgs.nixlore.dev>
-In-Reply-To: <153509@nixpkgs.nixlore.dev>
-References: <153509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libretro.citra: remove nix-prefetch-github hack
+Date: Tue, 04 Jan 2022 20:47:37 +0000
+Message-ID: <153401.r843991230@nixpkgs.nixlore.dev>
+In-Reply-To: <153401@nixpkgs.nixlore.dev>
+References: <153401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153509#pullrequestreview-843990266
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153401#pullrequestreview-843991230
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-VM tests are passing according to ofborg.
+Awesome! Thanks!
 
-I think this is ready to go, but maybe somebody else can merge since I initiated the backport.
-
-Reviewed-by: nh2 <nh2@users.noreply.github.com>
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
