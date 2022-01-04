@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/mtp: init
-Date: Mon, 03 Jan 2022 20:03:08 +0000
-Message-ID: <146084.merged.1641240188@nixpkgs.nixlore.dev>
-In-Reply-To: <146084@nixpkgs.nixlore.dev>
-References: <146084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu: 6.1.0 -> 6.2.0
+Date: Tue, 04 Jan 2022 02:13:42 +0000
+Message-ID: <146526.c1004478467@nixpkgs.nixlore.dev>
+In-Reply-To: <146526@nixpkgs.nixlore.dev>
+References: <146526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146084
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146526#issuecomment-1004478467
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b939f124194014d480ff417d82596e61a3e5c61.
+Can we move forward with this by using `pkgs.meson_0_60`?
