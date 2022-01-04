@@ -1,40 +1,39 @@
 From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vivaldi: add vaapi support
-Date: Tue, 04 Jan 2022 19:47:32 +0000
-Message-ID: <153510.patch.685549357b03@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vivaldi: add commandLineArgs
+Date: Tue, 04 Jan 2022 19:47:33 +0000
+Message-ID: <153510.patch.17c7e5126fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <153510@nixpkgs.nixlore.dev>
 References: <153510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153510/commits/685549357b03872a216dc8a3a9fff0f576144a55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153510/commits/17c7e5126fc4670205a6847cb1209f421893f38c
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 645d8b2ddf5676d285e6780d6040a367264752df)
+(cherry picked from commit ce08f09cc9612e1d78838799d94ce0cd7e7cdba1)
 ---
- pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index 2aec1abda864..dab4423eb876 100644
+index dab4423eb876..bf220c02b4e4 100644
 --- a/pkgs/applications/networking/browsers/vivaldi/default.nix
 +++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, zlib, libX11, libXext, libSM, libICE, libxkbcommon, libxshmfence
- , libXfixes, libXt, libXi, libXcursor, libXScrnSaver, libXcomposite, libXdamage, libXtst, libXrandr
--, alsa-lib, dbus, cups, libexif, ffmpeg, systemd
-+, alsa-lib, dbus, cups, libexif, ffmpeg, systemd, libva
- , freetype, fontconfig, libXft, libXrender, libxcb, expat
- , libuuid
- , libxml2
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
-   buildInputs = [
-     stdenv.cc.cc stdenv.cc.libc zlib libX11 libXt libXext libSM libICE libxcb libxkbcommon libxshmfence
-     libXi libXft libXcursor libXfixes libXScrnSaver libXcomposite libXdamage libXtst libXrandr
--    atk at-spi2-atk at-spi2-core alsa-lib dbus cups gtk3 gdk-pixbuf libexif ffmpeg systemd
-+    atk at-spi2-atk at-spi2-core alsa-lib dbus cups gtk3 gdk-pixbuf libexif ffmpeg systemd libva
-     freetype fontconfig libXrender libuuid expat glib nss nspr
-     libxml2 pango cairo gnome2.GConf
-     libdrm mesa
+@@ -11,6 +11,7 @@
+ , isSnapshot ? false
+ , proprietaryCodecs ? false, vivaldi-ffmpeg-codecs ? null
+ , enableWidevine ? false, vivaldi-widevine ? null
++, commandLineArgs ? ""
+ }:
+ 
+ let
+@@ -85,6 +86,7 @@ in stdenv.mkDerivation rec {
+         "$out"/share/icons/hicolor/''${d}x''${d}/apps/vivaldi.png
+     done
+     wrapProgram "$out/bin/vivaldi" \
++      --add-flags ${lib.escapeShellArg commandLineArgs} \
+       --suffix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}/ \
+       ${lib.optionalString enableWidevine "--suffix LD_LIBRARY_PATH : ${libPath}"}
+   '' + lib.optionalString enableWidevine ''
