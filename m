@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.getmac: 0.8.2 -> 0.8.3
-Date: Mon, 03 Jan 2022 20:08:39 +0000
-Message-ID: <150281.merged.1641240519@nixpkgs.nixlore.dev>
-In-Reply-To: <150281@nixpkgs.nixlore.dev>
-References: <150281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] libreoffice-fresh: 7.2.3.2 -> 7.2.5.2
+Date: Tue, 04 Jan 2022 06:24:06 +0000
+Message-ID: <150378.c1004556681@nixpkgs.nixlore.dev>
+In-Reply-To: <150378@nixpkgs.nixlore.dev>
+References: <150378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150281
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150378#issuecomment-1004556681
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c82b46413401efa740a0b994f52e9903a4f6dcd5.
+~~This may probably fail to build in year 2022, see #153436.~~
