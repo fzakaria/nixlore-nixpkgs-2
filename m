@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove smos
-Date: Tue, 04 Jan 2022 13:36:29 +0000
-Message-ID: <153465.c1004817894@nixpkgs.nixlore.dev>
-In-Reply-To: <153465@nixpkgs.nixlore.dev>
-References: <153465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: add systemWide option
+Date: Tue, 04 Jan 2022 13:39:34 +0000
+Message-ID: <153426.rc778087960@nixpkgs.nixlore.dev>
+In-Reply-To: <153426.rc778029233@nixpkgs.nixlore.dev>
+References: <153426@nixpkgs.nixlore.dev> <153426.rc778029233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153465#issuecomment-1004817894
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153426#discussion_r778087960
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bobby285271 I can, but I'm pretty sure that there are 0 users because this didn't work.
+> diff --git a/pkgs/development/libraries/pipewire/media-session.nix b/pkgs/development/libraries/pipewire/media-session.nix
+> @@ -48,13 +48,32 @@ let
+> [...]
+> +      # Without this, the build will fail with:
+> +      #   ERROR: Tried to access unknown option "session-managers".
+> +      # pipewire-media-session doesn't have a "session-managers" option so
+> +      # it seems as if it wans to access pkgs.pipewire, which does have it
+> +      # and sets it to the empty string.
+> +      sed -Ei "
+> +        s@if get_option.*@if true@
+> +      " source/systemd/system/meson.build
 
-Adding an aliases is still a good idea, because if someone wants to look why this package was removed there is generally an explanation inside the the alias (like `this package was removed because it was outdated and the static build didn't work`).
+maybe we reference it in patches with a note to drop it on >0.4.1 ? it will probably not apply anymore and cause a build failure anyway
