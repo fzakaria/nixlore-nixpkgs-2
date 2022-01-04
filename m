@@ -1,71 +1,25 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lziprecover: init at 1.22
-Date: Tue, 04 Jan 2022 14:28:36 +0000
-Message-ID: <153478.patch.8c3f139a9ae9@nixpkgs.nixlore.dev>
-In-Reply-To: <153478@nixpkgs.nixlore.dev>
-References: <153478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: add systemWide option
+Date: Tue, 04 Jan 2022 14:31:36 +0000
+Message-ID: <153426.rc778125062@nixpkgs.nixlore.dev>
+In-Reply-To: <153426.rc778023023@nixpkgs.nixlore.dev>
+References: <153426@nixpkgs.nixlore.dev> <153426.rc778023023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153478/commits/8c3f139a9ae9ad974d61d172a482d596687ea920
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153426#discussion_r778125062
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Companion package to `lzip`
----
- .../tools/compression/lziprecover/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/compression/lziprecover/default.nix
+> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+> @@ -172,6 +173,11 @@ let
+>        patchShebangs source/doc/input-filter.sh
+>        patchShebangs source/doc/input-filter-h.sh
+>        patchShebangs source/spa/tests/gen-cpp-test.py
+> +
+> +      # Don't try to put system service units into pkgs.systemd.
+> +      sed -Ei "
+> +        s@^(systemd_system_services_dir).*@\\1 = '$out/lib/systemd/system'@
 
-diff --git a/pkgs/tools/compression/lziprecover/default.nix b/pkgs/tools/compression/lziprecover/default.nix
-new file mode 100644
-index 000000000000..0d8a700e1622
---- /dev/null
-+++ b/pkgs/tools/compression/lziprecover/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, stdenv, fetchurl, lzip }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "lziprecover";
-+  version = "1.22";
-+
-+  src = fetchurl {
-+    url = "mirror://savannah/lzip/lziprecover/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-/ZWKCXX3cpxE87eE5WaJH3NsPcaDdNvSFJ7mkqFtCGI=";
-+  };
-+
-+  configureFlags = [
-+    "CPPFLAGS=-DNDEBUG"
-+    "CFLAGS=-O3"
-+    "CXXFLAGS=-O3"
-+    "CXX=${stdenv.cc.targetPrefix}c++"
-+  ];
-+
-+  doCheck = true;
-+  checkInputs = [ lzip ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    homepage = "https://www.nongnu.org/lzip/lziprecover.html";
-+    description = "Data recovery tool for lzip compressed files";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with maintainers; [ vlaci ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 43495799e3e3..10f08b7df1c9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7544,6 +7544,8 @@ with pkgs;
- 
-   lzip = callPackage ../tools/compression/lzip { };
- 
-+  lziprecover = callPackage ../tools/compression/lziprecover { };
-+
-   luxcorerender = callPackage ../tools/graphics/luxcorerender {
-     openimagedenoise = openimagedenoise_1_2_x;
-   };
+Looks like this patch hasn't been released yet, so I'm gonna reference it in `patches`.
