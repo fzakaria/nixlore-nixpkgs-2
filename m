@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] celluloid: 0.21 -> 0.22
-Date: Tue, 04 Jan 2022 10:56:12 +0000
-Message-ID: <153462.c1004709821@nixpkgs.nixlore.dev>
-In-Reply-To: <153462@nixpkgs.nixlore.dev>
-References: <153462@nixpkgs.nixlore.dev>
+Subject: Re: Evaluation-time checking of systemd units
+Date: Tue, 04 Jan 2022 10:59:02 +0000
+Message-ID: <153369.c1004711503@nixpkgs.nixlore.dev>
+In-Reply-To: <153369@nixpkgs.nixlore.dev>
+References: <153369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153462#issuecomment-1004709821
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153369#issuecomment-1004711503
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we use `wrapGAppsHook4`? We can do `substituteInPlace meson-post-install.py --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"` (update: upstream has applied the change: https://github.com/celluloid-player/celluloid/commit/bbb4d4f06a5a0e4b9a43b9af2e94b5fa0801d395).
+> without requiring any changes to the module system
+
+s/module system/the module/
+
+You're making it sound complicated :)
+
+It'd be a good refactor regardless, to use the new option in the systemd module internally, but maybe not for the purpose of checking whether units exist, as you've explained clearly. It should be a build-time check, as eval does not have all the info.
+
+A build-time check may not be as convenient in some cases, but that doesn't seem as important.
