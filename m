@@ -1,35 +1,27 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_hpn: 8.4p1 -> 8.8p1
-Date: Tue, 04 Jan 2022 18:35:33 +0000
-Message-ID: <153475.rc778303447@nixpkgs.nixlore.dev>
-In-Reply-To: <153475.rc778266326@nixpkgs.nixlore.dev>
-References: <153475@nixpkgs.nixlore.dev> <153475.rc778266326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: 20210621 -> 20220208
+Date: Tue, 04 Jan 2022 18:35:54 +0000
+Message-ID: <153484.rc778303637@nixpkgs.nixlore.dev>
+In-Reply-To: <153484.rc778270872@nixpkgs.nixlore.dev>
+References: <153484@nixpkgs.nixlore.dev> <153484.rc778270872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153475#discussion_r778303447
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153484#discussion_r778303637
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-> @@ -19,29 +19,24 @@ in
+> diff --git a/pkgs/development/tools/build-managers/bmake/default.nix b/pkgs/development/tools/build-managers/bmake/default.nix
+> @@ -89,15 +90,14 @@ stdenv.mkDerivation rec {
 > [...]
->  
->      extraPatches = [
-> -      ./ssh-keysign-8.4.patch
-> +      ./ssh-keysign-8.5.patch
->  
-> -      # See https://github.com/openssh/openssh-portable/pull/206
-> -      ./ssh-copy-id-fix-eof.patch
-> +      ./ssh-hpn.patch
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ thoughtpolice AndersonTorres ];
+> +    platforms = platforms.unix;
+>    };
+> +
+> +  passthru.tests.bmakeMusl = pkgsMusl.bmake;
+>  }
+> +# TODO: report the quirks and patches to bmake devteam (especially the Musl one)
 
-> couldn't this be made a `fetchPatch`
-
-I never used `fetchPatch`. Updated to use it.
-
-The original patch is from [FreeBSD ports](https://cgit.freebsd.org/ports/log/security/openssh-portable/files/extra-patch-hpn). I just adjusted it for `-p1` application.
-
-Let me know if you need any more changes.
-
-Thanks!
+I would like to make this things a bit more, ehr, systematic. Many open source projects can benefit of those things found on Nixpkgs, especially those who seek portability like NetBSD ones.
