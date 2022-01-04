@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.1.21 -> 6.1.22
-Date: Tue, 04 Jan 2022 21:02:12 +0000
-Message-ID: <153376.merged.1641330132@nixpkgs.nixlore.dev>
-In-Reply-To: <153376@nixpkgs.nixlore.dev>
-References: <153376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.capstone: fix invalid sourceRoot
+Date: Tue, 04 Jan 2022 21:07:02 +0000
+Message-ID: <153486.r844005973@nixpkgs.nixlore.dev>
+In-Reply-To: <153486@nixpkgs.nixlore.dev>
+References: <153486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153376
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153486#pullrequestreview-844005973
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2f506c628ccc8e39eb7cd97a93139bca4492c76.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
