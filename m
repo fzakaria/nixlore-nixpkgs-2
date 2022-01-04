@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appflowy: init at 0.0.2
-Date: Tue, 04 Jan 2022 14:57:26 +0000
-Message-ID: <153333.c1004880971@nixpkgs.nixlore.dev>
-In-Reply-To: <153333@nixpkgs.nixlore.dev>
-References: <153333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add meta.mainProgram
+Date: Tue, 04 Jan 2022 14:58:02 +0000
+Message-ID: <153425.rc778146183@nixpkgs.nixlore.dev>
+In-Reply-To: <153425.patch.80b3160c2197@nixpkgs.nixlore.dev>
+References: <153425@nixpkgs.nixlore.dev> <153425.patch.80b3160c2197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153333#issuecomment-1004880971
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153425#discussion_r778146183
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now rebase all commits into only one.
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -283,6 +283,7 @@ stdenv.mkDerivation rec {
+>      homepage = "http://www.qemu.org/";
+>      description = "A generic and open source machine emulator and virtualizer";
+>      license = licenses.gpl2Plus;
+> +    mainProgram = "qemu-kvm";
+
+Isn't `qemu-kvm` only available on Linux? Not sure if this is the best default binary.
