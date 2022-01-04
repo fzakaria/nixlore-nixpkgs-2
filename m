@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evaluation-time checking of systemd units
-Date: Tue, 04 Jan 2022 11:23:12 +0000
-Message-ID: <153369.c1004727314@nixpkgs.nixlore.dev>
-In-Reply-To: <153369@nixpkgs.nixlore.dev>
-References: <153369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.enlightenment: 0.25.0 -> 0.25.1
+Date: Tue, 04 Jan 2022 11:33:23 +0000
+Message-ID: <153424.merged.1641296003@nixpkgs.nixlore.dev>
+In-Reply-To: <153424@nixpkgs.nixlore.dev>
+References: <153424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153369#issuecomment-1004727314
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153424
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might want to port [`system.checks`](https://github.com/NixOS/nixpkgs/pull/148456/commits/6adab4ce541a282d5a2a5bcc21c0e625d7b5ff20) from https://github.com/NixOS/nixpkgs/pull/148456
+Merged into master as be47d1e177b81ac0fb0fd0743e749d1049212383.
