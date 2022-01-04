@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: 0.5.0 -> 0.6.0
-Date: Tue, 04 Jan 2022 14:57:00 +0000
-Message-ID: <153480.c1004880553@nixpkgs.nixlore.dev>
-In-Reply-To: <153480@nixpkgs.nixlore.dev>
-References: <153480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: init at 0.0.2
+Date: Tue, 04 Jan 2022 14:57:26 +0000
+Message-ID: <153333.c1004880971@nixpkgs.nixlore.dev>
+In-Reply-To: <153333@nixpkgs.nixlore.dev>
+References: <153333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153480#issuecomment-1004880553
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153333#issuecomment-1004880971
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0x4A6F you might be interested
+Now rebase all commits into only one.
