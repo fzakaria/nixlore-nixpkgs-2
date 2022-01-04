@@ -1,12 +1,12 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] linux/hardened/patches/4.14: 4.14.258-hardened1 -> 4.14.260-hardened1
-Date: Tue, 04 Jan 2022 22:51:55 +0000
-Message-ID: <153522.patch.aa88b7f3ecc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] linux/hardened/patches/4.19: 4.19.221-hardened1 -> 4.19.223-hardened1
+Date: Tue, 04 Jan 2022 22:51:56 +0000
+Message-ID: <153522.patch.c389f9ace80b@nixpkgs.nixlore.dev>
 In-Reply-To: <153522@nixpkgs.nixlore.dev>
 References: <153522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153522/commits/aa88b7f3ecc7d6d309a3ec73b70eb34328c41ce1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153522/commits/c389f9ace80bb021babe264ba599d336a056bda6
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 1242aa8eba5a..8624c6f629b2 100644
+index 8624c6f629b2..054fc13a2311 100644
 --- a/pkgs/os-specific/linux/kernel/hardened/patches.json
 +++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -2,12 +2,12 @@
-     "4.14": {
+@@ -12,12 +12,12 @@
+     "4.19": {
          "patch": {
              "extra": "-hardened1",
--            "name": "linux-hardened-4.14.258-hardened1.patch",
--            "sha256": "0rni42mbvyw0f9032i6bkgcwnzfw472vimd5l1q7rp52m63z6vbk",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.258-hardened1/linux-hardened-4.14.258-hardened1.patch"
-+            "name": "linux-hardened-4.14.260-hardened1.patch",
-+            "sha256": "13r6lx3rcbaz2wvhwa950gsjharzq1n61bl9l3nm8v66j7gab3l0",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.260-hardened1/linux-hardened-4.14.260-hardened1.patch"
+-            "name": "linux-hardened-4.19.221-hardened1.patch",
+-            "sha256": "0lw4lysiv5h1vlkwlz2z1kv78wsszj1xc383i2qkzfsb4l9vsm7h",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.19.221-hardened1/linux-hardened-4.19.221-hardened1.patch"
++            "name": "linux-hardened-4.19.223-hardened1.patch",
++            "sha256": "1jrg8fkb8kc3m1zcgyw99mnmgvyxi3yp33x9jh1s4babxcr7w4g3",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.19.223-hardened1/linux-hardened-4.19.223-hardened1.patch"
          },
--        "sha256": "162bzhm0k8kipgk0ma745rjcl33rqhpwxdfdz3q6rkp48b82kbvi",
--        "version": "4.14.258"
-+        "sha256": "1bylxn6hsq17cann2w02ggz6xz3b3synrapcwlwfcfydf71hzj9f",
-+        "version": "4.14.260"
+-        "sha256": "1yg1cibyn53gpjnxfgj2qxxi8k3l7gv1ri6kywvp6sk5bygx8jd3",
+-        "version": "4.19.221"
++        "sha256": "1cnjk49g8sxsbzk375ji47lnx36drqh1x2pbfiqdwgrbjcb043sz",
++        "version": "4.19.223"
      },
-     "4.19": {
+     "5.10": {
          "patch": {
