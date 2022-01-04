@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add minimal NixOS entrypoint
-Date: Tue, 04 Jan 2022 21:23:20 +0000
-Message-ID: <153211.rc778397448@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 21:33:27 +0000
+Message-ID: <153211.rc778402745@nixpkgs.nixlore.dev>
 In-Reply-To: <153211.rc778395907@nixpkgs.nixlore.dev>
 References: <153211@nixpkgs.nixlore.dev> <153211.rc778395907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#discussion_r778397448
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#discussion_r778402745
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +  # The warning is in a top-level let binding so it is only printed once.
 > +  experimentalWarning = warn "lib.nixos.evalModules is experimental and subject to change. See nixos/lib/default.nix" null;
 
-Considering the relative prominence of `nixos/lib/eval-config.nix` as the "more pure than `nixos/default.nix`" entrypoint, I don't think we can keep this file secret, hence the location of the warning.
+Well you still have the new `nixos/lib` export, right? I don't feel too strongly [for once!] on this, but if we are making a `nixos/default.nix` we do have an opperunity to say "if you can't get it from here, it's unstable by default", right?
