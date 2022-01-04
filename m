@@ -1,19 +1,28 @@
-From: "vvs-" <vvs-@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: webkitgtk: broken on i686
-Date: Tue, 04 Jan 2022 23:42:20 +0000
-Message-ID: <153528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] many python3Packages unbreak build on python 3.10
+Date: Tue, 04 Jan 2022 23:44:45 +0000
+Message-ID: <153432.c1005257159@nixpkgs.nixlore.dev>
+In-Reply-To: <153432@nixpkgs.nixlore.dev>
+References: <153432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153528
-X-GitHub-Login: vvs-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153432#issuecomment-1005257159
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I think it should be marked as broken to avoid frustrating other people. This package is impossible to build without more than 4G address space due to linker memory exhaustion. It can be built only on 64-bit hosts (the same as Firefox).
+`python310Packages.cherrypy` still consistently fails for me on macos 10.15:
+```
+>           pytest.fail(msg)
+E           Failed: unclosed <ssl.SSLSocket fd=11, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0>
 
-And that permanently breaks Gnome 3 on i686. It was possible to build it in the past using local modifications, though.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/153528
+cheroot/test/test_ssl.py:568: Failed
+```
+```
+FAILED cheroot/test/test_ssl.py::test_ssl_env[VerifyMode.CERT_NONE-False-builtin]
+FAILED cheroot/test/test_ssl.py::test_ssl_env[VerifyMode.CERT_NONE-True-builtin]
+FAILED cheroot/test/test_ssl.py::test_ssl_env[VerifyMode.CERT_OPTIONAL-False-builtin]
+FAILED cheroot/test/test_ssl.py::test_ssl_env[VerifyMode.CERT_REQUIRED-True-builtin]
+```
+Whereas `python39Packages.cherrypy` passes. Weird.
