@@ -1,15 +1,15 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Remove smos
-Date: Tue, 04 Jan 2022 12:09:12 +0000
-Message-ID: <153465.c1004754513@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 12:14:45 +0000
+Message-ID: <153465.merged.1641298485@nixpkgs.nixlore.dev>
 In-Reply-To: <153465@nixpkgs.nixlore.dev>
 References: <153465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153465#issuecomment-1004754513
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153465
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 I can, but I'm pretty sure that there are 0 users because this didn't work.
+Merged into master as 9cd64b4b89eef37d02f2a1a3d3b001c7bb05dd5a.
