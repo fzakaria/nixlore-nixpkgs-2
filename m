@@ -1,17 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_hpn: 8.4p1 -> 8.8p1
-Date: Tue, 04 Jan 2022 23:49:28 +0000
-Message-ID: <153475.c1005259037@nixpkgs.nixlore.dev>
-In-Reply-To: <153475@nixpkgs.nixlore.dev>
-References: <153475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obb: init at 0.0.1
+Date: Tue, 04 Jan 2022 23:51:45 +0000
+Message-ID: <153496.c1005259988@nixpkgs.nixlore.dev>
+In-Reply-To: <153496@nixpkgs.nixlore.dev>
+References: <153496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153475#issuecomment-1005259037
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153496#issuecomment-1005259988
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Concur, @nh2 
+Some things I didn't have a chance to review since the last changes.
+`src` should be fetchFromGitHub now that we aren't downloading a binary release. 
 
-Builds successfully on macos 10.15 & nixos x86_64.
+I disagree with moving the tests, the `passthru.tests` exists for a reason and many derivations rely on themselves (note that it's not a circular dependency). Although there is a case to be made that being forced to create a $out file makes things more ugly and unnecessarily complicated.
+I didn't have a chance to see for my own why 0.0.1 wouldn't work with testVersion.
+
+I do appreciate the work though, @willcohen. Will open another PR when I have the time.
