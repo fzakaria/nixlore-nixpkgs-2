@@ -1,30 +1,41 @@
-From: "PedroRegisPOAR" <pedroalencarregis@hotmail.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: add meta.mainProgram
-Date: Tue, 04 Jan 2022 02:46:23 +0000
-Message-ID: <153425.patch.80b3160c2197@nixpkgs.nixlore.dev>
-In-Reply-To: <153425@nixpkgs.nixlore.dev>
-References: <153425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pipewire: add systemWide option
+Date: Tue, 04 Jan 2022 02:52:31 +0000
+Message-ID: <153426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153425/commits/80b3160c21977e627ae99f0c87404cdcd85646ad
-X-GitHub-Login: PedroRegisPOAR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153426
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 2955b2272980..059057bc497b 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -283,6 +283,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.qemu.org/";
-     description = "A generic and open source machine emulator and virtualizer";
-     license = licenses.gpl2Plus;
-+    mainProgram = "qemu-kvm";
-     maintainers = with maintainers; [ eelco qyliss ];
-     platforms = platforms.unix;
-   };
+Allow multiple users to simultaneously access PipeWire, similarly to how PulseAudio can be configured using `hardware.pulseaudio.systemWide`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153426
+base-commit: 57e660a35eccd602e8d1811df7b8eb0701b8585d
