@@ -1,22 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cirq-rigetti: disable outdated test
-Date: Tue, 04 Jan 2022 20:44:36 +0000
-Message-ID: <153500.c1005157172@nixpkgs.nixlore.dev>
-In-Reply-To: <153500@nixpkgs.nixlore.dev>
-References: <153500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] jenkins: 2.303.1 -> 2.303.3
+Date: Tue, 04 Jan 2022 20:46:16 +0000
+Message-ID: <153509.r843990266@nixpkgs.nixlore.dev>
+In-Reply-To: <153509@nixpkgs.nixlore.dev>
+References: <153509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153500#issuecomment-1005157172
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153509#pullrequestreview-843990266
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+VM tests are passing according to ofborg.
 
-- python38Packages.cirq
-- python38Packages.cirq-rigetti
-- python39Packages.cirq
-- python39Packages.cirq-rigetti
+I think this is ready to go, but maybe somebody else can merge since I initiated the backport.
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
