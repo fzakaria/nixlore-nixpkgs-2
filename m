@@ -1,17 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pipewire: introduce roc-toolkit support
-Date: Tue, 04 Jan 2022 07:41:47 +0000
-Message-ID: <153087.c1004587257@nixpkgs.nixlore.dev>
-In-Reply-To: <153087@nixpkgs.nixlore.dev>
-References: <153087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi-ffmpeg-codecs: 94.0.4606.50 -> 97.0.4692.56
+Date: Tue, 04 Jan 2022 10:03:02 +0000
+Message-ID: <153247.c1004672475@nixpkgs.nixlore.dev>
+In-Reply-To: <153247@nixpkgs.nixlore.dev>
+References: <153247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153087#issuecomment-1004587257
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153247#issuecomment-1004672475
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the record, this was tested using the backport to 21.11 in https://github.com/bgamari/nixpkgs/tree/wip/rpi-pipewire-21.11 (which also upgrades `pipewire` to 0.3.42). Perhaps this should be merged to nixos-21.11?
+I do agree about the switch to an arch package source being a concern. It was the only place I could find this version of the file without fetching the entire chromium source.
 
-No strong opinion on that but since is a non-trivial change of the package, we should gives this some weeks in the nixos-unstable channel to see if there any regressions.
+If anyone can point me to another source I'm more than happy to amend the PR.
+
+All I know is Vivaldi was crashing constantly on any site with media present without this change.
