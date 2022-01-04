@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "brecert" <brecert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modprobe: add boot.initrd.extraModprobeConfig option
-Date: Mon, 03 Jan 2022 22:04:15 +0000
-Message-ID: <145013.r843071447@nixpkgs.nixlore.dev>
-In-Reply-To: <145013@nixpkgs.nixlore.dev>
-References: <145013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] textpieces: init at 2.3.3
+Date: Tue, 04 Jan 2022 00:35:37 +0000
+Message-ID: <144574.closed.1641256537@nixpkgs.nixlore.dev>
+In-Reply-To: <144574@nixpkgs.nixlore.dev>
+References: <144574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145013#pullrequestreview-843071447
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144574
+X-GitHub-Login: brecert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Closed without merging.
