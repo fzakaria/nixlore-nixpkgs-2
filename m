@@ -1,54 +1,67 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] opentabletdriver: add meta.mainProgram, update website
-Date: Tue, 04 Jan 2022 18:33:55 +0000
-Message-ID: <153502.patch.2bba578ff63a@nixpkgs.nixlore.dev>
-In-Reply-To: <153502@nixpkgs.nixlore.dev>
-References: <153502@nixpkgs.nixlore.dev>
+Subject: roc-toolkit fails to build on aarch64-linux
+Date: Tue, 04 Jan 2022 18:33:56 +0000
+Message-ID: <153503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153502/commits/2bba578ff63a23584441b7ab13cb7c57b65333d2
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153503
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/opentabletdriver/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/X11/opentabletdriver/default.nix b/pkgs/tools/X11/opentabletdriver/default.nix
-index ff2472294eed..3d7183c786bd 100644
---- a/pkgs/tools/X11/opentabletdriver/default.nix
-+++ b/pkgs/tools/X11/opentabletdriver/default.nix
-@@ -22,15 +22,15 @@ buildDotnetModule rec {
-   version = "0.5.3.3";
- 
-   src = fetchFromGitHub {
--    owner = "InfinityGhost";
-+    owner = "OpenTabletDriver";
-     repo = "OpenTabletDriver";
-     rev = "v${version}";
--    sha256 = "k4SoOMKAwHeYSQ80M8Af1DiiDSZIi3gS7lGr2ZrXrEI=";
-+    sha256 = "sha256-k4SoOMKAwHeYSQ80M8Af1DiiDSZIi3gS7lGr2ZrXrEI=";
-   };
- 
-   debPkg = fetchurl {
--    url = "https://github.com/InfinityGhost/OpenTabletDriver/releases/download/v${version}/OpenTabletDriver.deb";
--    sha256 = "0v03qiiz28k1yzgxf5qc1mdg2n7kjx6h8vpx9dxz342wwbgqg6ic";
-+    url = "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v${version}/OpenTabletDriver.deb";
-+    sha256 = "sha256-LJqH3+JckPF7S/1uBE2X81jxWg0MF9ff92Ei8WPEA2w=";
-   };
- 
-   dotnet-sdk = dotnetCorePackages.sdk_5_0;
-@@ -103,9 +103,10 @@ buildDotnetModule rec {
- 
-   meta = with lib; {
-     description = "Open source, cross-platform, user-mode tablet driver";
--    homepage = "https://github.com/InfinityGhost/OpenTabletDriver";
-+    homepage = "https://github.com/OpenTabletDriver/OpenTabletDriver";
-     license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ thiagokokada ];
-     platforms = platforms.linux;
-+    mainProgram = "otd";
-   };
- }
+roc-toolkit fails to build on aarch64-linux, with the following error:
+
+```
+In file included from /nix/store/w65pqng7l4f706bk9j4m7y6yrvdqs6kd-libunwind-1.6.2-dev/include/libunwind.h:7,
+                 from src/modules/roc_core/target_libunwind/roc_core/backtrace.cpp:10:
+/nix/store/w65pqng7l4f706bk9j4m7y6yrvdqs6kd-libunwind-1.6.2-dev/include/libunwind-aarch64.h:198:10: error: expected identifier before numeric constant
+  198 |  alignas(16) uint8_t __reserved[(66 * 8)];
+      |          ^~
+/nix/store/w65pqng7l4f706bk9j4m7y6yrvdqs6kd-libunwind-1.6.2-dev/include/libunwind-aarch64.h:198:10: error: expected ',' or '...' before numeric constant
+/nix/store/w65pqng7l4f706bk9j4m7y6yrvdqs6kd-libunwind-1.6.2-dev/include/libunwind-aarch64.h:198:12: error: expected ';' at end of member declaration
+  198 |  alignas(16) uint8_t __reserved[(66 * 8)];
+      |            ^
+      |             ;
+scons: *** [build/aarch64-pc-linux-gnu/gcc-9.3.0-release/modules/roc_core/target_libunwind/roc_core/backtrace.o] Error 1
+scons: building terminated because of errors.
+```
+
+### Steps To Reproduce
+
+```
+nix-env -f channel:nixpkgs-unstable -iA roc-toolkit
+```
+
+### Expected behavior
+roc-toolkit should build successfully.
+
+### Screenshots
+
+N/A
+
+### Additional context
+
+N/A
+
+### Notify maintainers
+
+@bgamari @jansol @Mic92
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.15.12, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/153503
