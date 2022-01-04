@@ -1,24 +1,33 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/79] Networkd containers
-Date: Tue, 04 Jan 2022 20:38:02 +0000
-Message-ID: <140669.c1005153033@nixpkgs.nixlore.dev>
-In-Reply-To: <140669@nixpkgs.nixlore.dev>
-References: <140669@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 20:39:54 +0000
+Message-ID: <140669.rc778374049@nixpkgs.nixlore.dev>
+In-Reply-To: <140669.rc778364377@nixpkgs.nixlore.dev>
+References: <140669@nixpkgs.nixlore.dev> <140669.rc778364377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669#issuecomment-1005153033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669#discussion_r778374049
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How would old things from /nix/var/nix/profiles/per-container/nixos/ and /var/lib/containers/ be migrated?
+> diff --git a/nixos/modules/virtualisation/containers-next/default.nix b/nixos/modules/virtualisation/containers-next/default.nix
+> @@ -0,0 +1,571 @@
+> [...]
+> +                "/dev/mapper/control rw"
+> +                "block-device-mapper rw"
+> +              ];
+> +              X-ActivationStrategy = activation.strategy;
+> +              ExecStart = [
+> +                ""
+> +                "${config.systemd.package}/bin/systemd-nspawn ${credentials} --quiet --keep-unit --boot --network-veth --settings=override --machine=%i"
+> +              ];
 
-I implemented a VM test demonstrating how a migration should work: https://github.com/NixOS/nixpkgs/pull/140669/files#diff-86feebe7d88f2d7c0dd00d87e110566c6e8fcb98cefdc7a06f3478789ef55a79
+> Also I think we want to set wantedBy=multi-user.target to automatically start it on system reboot.
 
-* You basically rewrite the container expression (there's no way around that I'm afraid). Shouldn't be too bad though as the NixOS config inside can remain as-is in most cases, but e.g. networking, bind-mounts etc need to be adjusted.
-* Containers need to be stopped
-* move `/var/lib/containers/{name}` -> `/var/lib/machines/{name}`
-* Apply the new NixOS config (and thus also the "new" container should be started).
+This is already done by adding each container to `machines.target` which seems to be added by `systemd` for exactly that purpose, so it seemed to be the more intuitive choice.
 
-The same principle applies to imperative containers.
+> I think we should make TimeoutStartSec configurable
+
+IIRC I just copied over upstream defaults. But I'll check that.
