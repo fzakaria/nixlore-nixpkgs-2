@@ -1,19 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapcast: 0.25.0 -> 0.26.0
-Date: Tue, 04 Jan 2022 11:20:08 +0000
-Message-ID: <153385.r843455433@nixpkgs.nixlore.dev>
-In-Reply-To: <153385@nixpkgs.nixlore.dev>
-References: <153385@nixpkgs.nixlore.dev>
+Subject: Re: Evaluation-time checking of systemd units
+Date: Tue, 04 Jan 2022 11:23:12 +0000
+Message-ID: <153369.c1004727314@nixpkgs.nixlore.dev>
+In-Reply-To: <153369@nixpkgs.nixlore.dev>
+References: <153369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153385#pullrequestreview-843455433
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153369#issuecomment-1004727314
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fixes the build and seems to run fine on x86_64.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+Might want to port [`system.checks`](https://github.com/NixOS/nixpkgs/pull/148456/commits/6adab4ce541a282d5a2a5bcc21c0e625d7b5ff20) from https://github.com/NixOS/nixpkgs/pull/148456
