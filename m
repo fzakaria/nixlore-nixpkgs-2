@@ -1,17 +1,24 @@
-From: "pnkfelix" <pnkfelix@users.noreply.github.com>
+From: "PedroRegisPOAR" <PedroRegisPOAR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: problem building alacritty
-Date: Tue, 04 Jan 2022 15:26:06 +0000
-Message-ID: <153304.c1004904790@nixpkgs.nixlore.dev>
-In-Reply-To: <153304@nixpkgs.nixlore.dev>
-References: <153304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add meta.mainProgram
+Date: Tue, 04 Jan 2022 15:27:59 +0000
+Message-ID: <153425.rc778170411@nixpkgs.nixlore.dev>
+In-Reply-To: <153425.rc778165948@nixpkgs.nixlore.dev>
+References: <153425@nixpkgs.nixlore.dev> <153425.rc778165948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153304#issuecomment-1004904790
-X-GitHub-Login: pnkfelix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153425#discussion_r778170411
+X-GitHub-Login: PedroRegisPOAR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far, the main takeaway from my investigation in rust-lang/rust#91671 is that the thing that 1.57.0 did that injected this problem is that it started passing along the LTO (link-time optimzation) flags down into rustdoc generated code. We did not use to do this. But now that we have started, it has started exposing LTO-related issues that were masked before.
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -283,6 +283,7 @@ stdenv.mkDerivation rec {
+>      homepage = "http://www.qemu.org/";
+>      description = "A generic and open source machine emulator and virtualizer";
+>      license = licenses.gpl2Plus;
+> +    mainProgram = "qemu-system-${stdenv.hostPlatform.qemuArch}";
 
-I would be curious to know if your problem here is indeed LTO-related. Do you know if  link-time optimization is enabled in this alacritty build?
+> Sorry, please go back to `qemu-kvm` since it always exist and it is smart enough to figure out if KVM is available or not.
+
+Ok.
