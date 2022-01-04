@@ -1,22 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] castxml: 0.4.3 -> 0.4.4
-Date: Tue, 04 Jan 2022 18:17:26 +0000
-Message-ID: <153415.rc778292744@nixpkgs.nixlore.dev>
-In-Reply-To: <153415.patch.d5eaacf7db1d@nixpkgs.nixlore.dev>
-References: <153415@nixpkgs.nixlore.dev> <153415.patch.d5eaacf7db1d@nixpkgs.nixlore.dev>
+Subject: Re: services.kresd.listenPlain says it supports ListenStream syntax from systemd.socket but doesn't
+Date: Tue, 04 Jan 2022 18:18:25 +0000
+Message-ID: <153485.c1005059404@nixpkgs.nixlore.dev>
+In-Reply-To: <153485@nixpkgs.nixlore.dev>
+References: <153485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153415#discussion_r778292744
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153485#issuecomment-1005059404
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/castxml/default.nix b/pkgs/development/tools/castxml/default.nix
-> @@ -64,5 +64,6 @@ stdenv.mkDerivation rec {
->      license = licenses.asl20;
->      maintainers = with maintainers; [ AndersonTorres ];
->      platforms = platforms.unix;
-> +    broken = stdenv.isDarwin;
+Well, it no longer uses systemd sockets anymore, and instead there are a few in-nix regexps that convert them.  It might not be perfect.
 
-This is fixed on staging-next
+Either way, the interface spec should _surely_ be part of the IPv6 already, i.e. `"[fe80::1%ofborg]:53"` &ndash; and I think that should work (the generated lua config looks OK).
