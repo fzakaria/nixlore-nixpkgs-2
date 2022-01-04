@@ -1,29 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obb: init at 0.0.1
-Date: Tue, 04 Jan 2022 21:37:20 +0000
-Message-ID: <153496.rc778404682@nixpkgs.nixlore.dev>
-In-Reply-To: <153496.patch.3951393fe99d@nixpkgs.nixlore.dev>
-References: <153496@nixpkgs.nixlore.dev> <153496.patch.3951393fe99d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] consul: 1.10.3 -> 1.11.1
+Date: Tue, 04 Jan 2022 21:37:56 +0000
+Message-ID: <153508.c1005189196@nixpkgs.nixlore.dev>
+In-Reply-To: <153508@nixpkgs.nixlore.dev>
+References: <153508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153496#discussion_r778404682
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153508#issuecomment-1005189196
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/clojure/obb.nix b/pkgs/development/interpreters/clojure/obb.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +
-> +  meta = with lib; {
-> +    description = "Ad-hoc ClojureScript scripting of Mac applications via Apple's Open Scripting Architecture";
-> +    homepage = "https://github.com/babashka/obb";
-> +    license = licenses.epl10;
-> +    maintainers = with maintainers; [
-> +      thiagokokada
+@nh2 thank you for your feedback :)
 
-I don't have a Mac so I am not interested in maintaining this package, sorry.
-```suggestion
-```
+> In any case, where did you get the info about
+
+from https://github.com/hashicorp/consul/issues/9852, even though looking at the related PR it only builds the binary. I am unable to get it to build from 1.10.3 (I will test latest tag in 1.10.x branch to see if that works on darwin/arm64, to see if there is something that could be backported).
+
+> Please split this into a separate commit in the same PR, so that if the consul commit has to be reverted for some reason, you stay in this list.
+
+Done.
