@@ -1,151 +1,41 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/mtp: init
-Date: Tue, 04 Jan 2022 12:36:18 +0000
-Message-ID: <153470.patch.8f3181f67202@nixpkgs.nixlore.dev>
-In-Reply-To: <153470@nixpkgs.nixlore.dev>
-References: <153470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update personal details
+Date: Tue, 04 Jan 2022 12:36:51 +0000
+Message-ID: <153471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153470/commits/8f3181f67202ccc67307e22192c1468a5f779b61
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153471
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a fully fledged NixOS VM integration test which uses jmtpfs and
-gvfs to test the functionality of MTP inside of NixOS. It uses USB
-device emulation in QEMU to create MTP device(s) which can be tested
-against.
----
- nixos/tests/all-tests.nix |   1 +
- nixos/tests/mtp.nix       | 109 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 110 insertions(+)
- create mode 100644 nixos/tests/mtp.nix
+###### Motivation for this change
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index ffccb6b44660..7cc23fab51fc 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -315,6 +315,7 @@ in
-   moosefs = handleTest ./moosefs.nix {};
-   mpd = handleTest ./mpd.nix {};
-   mpv = handleTest ./mpv.nix {};
-+  mtp = handleTest ./mtp.nix {};
-   mumble = handleTest ./mumble.nix {};
-   musescore = handleTest ./musescore.nix {};
-   munin = handleTest ./munin.nix {};
-diff --git a/nixos/tests/mtp.nix b/nixos/tests/mtp.nix
-new file mode 100644
-index 000000000000..8f0835d75d3f
---- /dev/null
-+++ b/nixos/tests/mtp.nix
-@@ -0,0 +1,109 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "mtp";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ matthewcroughan nixinator ];
-+  };
-+
-+  nodes =
-+  {
-+    client = { config, pkgs, ... }: {
-+      # DBUS runs only once a user session is created, which means a user has to
-+      # login. Here, we log in as root. Once logged in, the gvfs-daemon service runs
-+      # as UID 0 in User-0.service
-+      services.getty.autologinUser = "root";
-+
-+      # XDG_RUNTIME_DIR is needed for running systemd-user services such as
-+      # gvfs-daemon as root.
-+      environment.variables.XDG_RUNTIME_DIR = "/run/user/0";
-+
-+      environment.systemPackages = with pkgs; [ usbutils glib jmtpfs tree ];
-+      services.gvfs.enable = true;
-+
-+      # Creates a usb-mtp device inside the VM, which is mapped to the host's
-+      # /tmp folder, it is able to write files to this location, but only has
-+      # permissions to read its own creations.
-+      virtualisation.qemu.options = [
-+        "-usb"
-+        "-device usb-mtp,rootdir=/tmp,readonly=false"
-+      ];
-+    };
-+  };
-+
-+
-+  testScript = { nodes, ... }:
-+    let
-+      # Creates a list of QEMU MTP devices matching USB ID (46f4:0004). This
-+      # value can be sourced in a shell script. This is so we can loop over the
-+      # devices we find, as this test may want to use more than one MTP device
-+      # in future.
-+      mtpDevices = pkgs.writeScript "mtpDevices.sh" ''
-+        export mtpDevices=$(lsusb -d 46f4:0004 | awk {'print $2","$4'} | sed 's/[:-]/ /g')
-+      '';
-+      # Qemu is only capable of creating an MTP device with Picture Transfer
-+      # Protocol. This means that gvfs must use gphoto2:// rather than mtp://
-+      # when mounting.
-+      # https://github.com/qemu/qemu/blob/970bc16f60937bcfd334f14c614bd4407c247961/hw/usb/dev-mtp.c#L278
-+      gvfs = rec {
-+        mountAllMtpDevices = pkgs.writeScript "mountAllMtpDevices.sh" ''
-+          set -e
-+          source ${mtpDevices}
-+          for i in $mtpDevices
-+          do
-+            gio mount "gphoto2://[usb:$i]/"
-+          done
-+        '';
-+        unmountAllMtpDevices = pkgs.writeScript "unmountAllMtpDevices.sh" ''
-+          set -e
-+          source ${mtpDevices}
-+          for i in $mtpDevices
-+          do
-+            gio mount -u "gphoto2://[usb:$i]/"
-+          done
-+        '';
-+        # gvfsTest:
-+        # 1. Creates a 10M test file
-+        # 2. Copies it to the device using GIO tools
-+        # 3. Checks for corruption with `diff`
-+        # 4. Removes the file, then unmounts the disks.
-+        gvfsTest = pkgs.writeScript "gvfsTest.sh" ''
-+          set -e
-+          source ${mtpDevices}
-+          ${mountAllMtpDevices}
-+          dd if=/dev/urandom of=testFile10M bs=1M count=10
-+          for i in $mtpDevices
-+          do
-+            gio copy ./testFile10M gphoto2://[usb:$i]/
-+            ls -lah /run/user/0/gvfs/*/testFile10M
-+            gio remove gphoto2://[usb:$i]/testFile10M
-+          done
-+          ${unmountAllMtpDevices}
-+        '';
-+      };
-+      jmtpfs = {
-+        # jmtpfsTest:
-+        # 1. Mounts the device on a dir named `phone` using jmtpfs
-+        # 2. Puts the current Nixpkgs libmtp version into a file
-+        # 3. Checks for corruption with `diff`
-+        # 4. Prints the directory tree
-+        jmtpfsTest = pkgs.writeScript "jmtpfsTest.sh" ''
-+          set -e
-+          mkdir phone
-+          jmtpfs phone
-+          echo "${pkgs.libmtp.version}" > phone/tmp/testFile
-+          echo "${pkgs.libmtp.version}" > testFile
-+          diff phone/tmp/testFile testFile
-+          tree phone
-+        '';
-+      };
-+    in
-+    # Using >&2 allows the results of the scripts to be printed to the terminal
-+    # when building this test with Nix. Scripts would otherwise complete
-+    # silently.
-+    ''
-+    start_all()
-+    client.wait_for_unit("multi-user.target")
-+    client.wait_for_unit("dbus.service")
-+    client.succeed("${gvfs.gvfsTest} >&2")
-+    client.succeed("${jmtpfs.jmtpfsTest} >&2")
-+  '';
-+})
+I changed my name and thus GitHub username and email address.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153471
+base-commit: 9cd64b4b89eef37d02f2a1a3d3b001c7bb05dd5a
