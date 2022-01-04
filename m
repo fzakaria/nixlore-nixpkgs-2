@@ -1,13 +1,13 @@
-From: "PedroRegisPOAR" <PedroRegisPOAR@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: add meta.mainProgram
-Date: Tue, 04 Jan 2022 15:16:30 +0000
-Message-ID: <153425.rc778161080@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 15:16:50 +0000
+Message-ID: <153425.rc778161344@nixpkgs.nixlore.dev>
 In-Reply-To: <153425.rc778146183@nixpkgs.nixlore.dev>
 References: <153425@nixpkgs.nixlore.dev> <153425.rc778146183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153425#discussion_r778161080
-X-GitHub-Login: PedroRegisPOAR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153425#discussion_r778161344
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      license = licenses.gpl2Plus;
 > +    mainProgram = "qemu-kvm";
 
-What is the most correct thing to be done? 
-
-Would it make sense use `qemu-kvm` only when in linux and conditionally check that to build the string "qemu-kvm" and even other "names" for non linux? :thinking:
+Actually, `qemu-kvm` seems fine since it will always exist.
