@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: radicale 3.1.0 fails to build on ZFS
-Date: Tue, 04 Jan 2022 20:38:20 +0000
-Message-ID: <153473.c1005153238@nixpkgs.nixlore.dev>
-In-Reply-To: <153473@nixpkgs.nixlore.dev>
-References: <153473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {pinta,dart,leiningen,cpuset,opentabletdriver}: add meta.mainProgram; dart: remove myself from maintainers
+Date: Tue, 04 Jan 2022 20:40:13 +0000
+Message-ID: <153502.merged.1641328813@nixpkgs.nixlore.dev>
+In-Reply-To: <153502@nixpkgs.nixlore.dev>
+References: <153502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153473#issuecomment-1005153238
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153502
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can reproduce on my ZFS system, not on my ext4 system though.
+Merged into master as fe0bb916e1df596a4ad0684d8326d94800003baa.
