@@ -1,27 +1,27 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goredo: init at 1.21.0
-Date: Wed, 29 Dec 2021 14:19:50 +0000
-Message-ID: <141769.rc776348721@nixpkgs.nixlore.dev>
-In-Reply-To: <141769.rc776254116@nixpkgs.nixlore.dev>
-References: <141769@nixpkgs.nixlore.dev> <141769.rc776254116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
+Date: Tue, 04 Jan 2022 19:46:59 +0000
+Message-ID: <141883.c1005120218@nixpkgs.nixlore.dev>
+In-Reply-To: <141883@nixpkgs.nixlore.dev>
+References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141769#discussion_r776348721
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#issuecomment-1005120218
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/goredo/default.nix b/pkgs/development/tools/build-managers/goredo/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  outputs = [ "out" "info" ];
-> +
-> +  meta = with lib; {
-> +    description = "djb's redo, a system for building files from source files. Written in Go";
-> +    homepage = "https://www.goredo.cypherpunks.ru";
-> +    license = licenses.gpl3;
-> +    platforms = platforms.linux ++ platforms.darwin;
+attempting to build WebEngine from the latest commit of this PR results in the following error:
+```
+❯ nix build .#qt6.qtwebengine
+error: attribute 'qtlocation' missing
 
-Never knew, these were the defaults. :)
+       at /nix/store/86r45zyhl672gcxlkkgb41ah7dsp22br-source/pkgs/development/libraries/qt-6/qtModule.nix:15:29:
+
+           14|   inherit (args) pname;
+           15|   version = args.version or srcs.${pname}.version;
+             |                             ^
+           16|   src = args.src or srcs.${pname}.src;
+(use '--show-trace' to show detailed location information)
+```
