@@ -1,57 +1,58 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python3Packages.html5lib: unbreak build on python 3.10
-Date: Tue, 04 Jan 2022 03:55:29 +0000
-Message-ID: <153432.patch.deb41aa90e79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.parso: 0.8.1 -> 0.8.3 & disable failing test
+Date: Tue, 04 Jan 2022 03:55:30 +0000
+Message-ID: <153432.patch.199cfe85a46d@nixpkgs.nixlore.dev>
 In-Reply-To: <153432@nixpkgs.nixlore.dev>
 References: <153432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153432/commits/deb41aa90e7912e39f58d08451a2de2f1b2e98c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153432/commits/199cfe85a46df9d63f2b3743640900d45fcaa1b3
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pytestCheckHook_5 doesn't build on python 3.10
 ---
- .../development/python-modules/html5lib/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ .../python-modules/parso/default.nix            | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/html5lib/default.nix b/pkgs/development/python-modules/html5lib/default.nix
-index 1172b0195132..17b77bf4c015 100644
---- a/pkgs/development/python-modules/html5lib/default.nix
-+++ b/pkgs/development/python-modules/html5lib/default.nix
-@@ -5,7 +5,8 @@
- , webencodings
- , mock
- , pytest-expect
--, pytestCheckHook_5
-+, pytestCheckHook
-+, fetchpatch
+diff --git a/pkgs/development/python-modules/parso/default.nix b/pkgs/development/python-modules/parso/default.nix
+index a68f535d29db..64ae318a6da5 100644
+--- a/pkgs/development/python-modules/parso/default.nix
++++ b/pkgs/development/python-modules/parso/default.nix
+@@ -1,28 +1,25 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+ , pythonOlder
+ , pytestCheckHook
++, pythonAtLeast
  }:
  
  buildPythonPackage rec {
-@@ -17,6 +18,14 @@ buildPythonPackage rec {
-     sha256 = "b2e5b40261e20f354d198eae92afc10d750afb487ed5e50f9c4eaf07c184146f";
+   pname = "parso";
+-  version = "0.8.1";
++  version = "0.8.3";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "8519430ad07087d4c997fda3a7918f7cfa27cb58972a8c89c2a0295a1c940e9e";
++    sha256 = "sha256-jAe+KQu1nwNYiRWSHinopQACrK8s3F+g4BFPkXCfr6A=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "pytest-6-compat.patch";
-+      url = "https://github.com/html5lib/html5lib-python/commit/2c19b9899ab3a3e8bd0ca35e5d78544334204169.patch";
-+      sha256 = "sha256-VGCeB6o2QO/skeCZs8XLPfgEYVOSRL8cCpG7ajbZWEs=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     six
-     webencodings
-@@ -25,7 +34,7 @@ buildPythonPackage rec {
-   checkInputs = [
-     mock
-     pytest-expect
--    pytestCheckHook_5
-+    pytestCheckHook
+-  patches = [
+-    # Fix the flaky test due to slow moving time on Apple Silicon chips.
+-    # Remove when https://github.com/davidhalter/parso/pull/177 is in the next release.
+-    (fetchpatch {
+-      url = "https://github.com/davidhalter/parso/pull/177/commits/2799a7a3c2cf87fdc2d0c19a0890acea425091ce.patch";
+-      sha256 = "sha256-A5EQly1wR/7lo+L8Pp0UPSUIhC0WcblXEWQNvRMlZYA=";
+-    })
++  disabledTests = lib.optionals (pythonAtLeast "3.10") [
++    # fails with python 3.10
++    # https://github.com/davidhalter/parso/issues/192
++    "test_python_errors"
    ];
  
-   meta = {
+   checkInputs = [ pytestCheckHook ];
