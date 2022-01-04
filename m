@@ -1,13 +1,13 @@
-From: "PedroRegisPOAR" <PedroRegisPOAR@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: add meta.mainProgram
-Date: Tue, 04 Jan 2022 15:17:46 +0000
-Message-ID: <153425.rc778162094@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 15:19:15 +0000
+Message-ID: <153425.rc778163369@nixpkgs.nixlore.dev>
 In-Reply-To: <153425.rc778146183@nixpkgs.nixlore.dev>
 References: <153425@nixpkgs.nixlore.dev> <153425.rc778146183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153425#discussion_r778162094
-X-GitHub-Login: PedroRegisPOAR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153425#discussion_r778163369
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      license = licenses.gpl2Plus;
 > +    mainProgram = "qemu-kvm";
 
-> I think using `meta.mainProgram = "qemu-system-${stdenv.hostPlatform.qemuArch}"` a better approach them.
-
-I am going to test it.
+I don't think you need to bother. This `qemu-kvm` wrapper seems smart enough that if `kvm` is not available it will not use it.
