@@ -1,41 +1,44 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] graphene-hardened-malloc: switch to fetchFromGitHub
-Date: Tue, 04 Jan 2022 15:41:27 +0000
-Message-ID: <153482.patch.9f2508505e08@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] keybinder: switch to fetchFromGitHub
+Date: Tue, 04 Jan 2022 15:41:28 +0000
+Message-ID: <153482.patch.33d328277062@nixpkgs.nixlore.dev>
 In-Reply-To: <153482@nixpkgs.nixlore.dev>
 References: <153482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153482/commits/9f2508505e08a88765e0a5c45a2c99d137d2fd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153482/commits/33d3282770622a68d0597039a2238238db9ccdf7
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/graphene-hardened-malloc/default.nix     | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/keybinder/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/graphene-hardened-malloc/default.nix b/pkgs/development/libraries/graphene-hardened-malloc/default.nix
-index 35a4d9362680..f3c16c8ac321 100644
---- a/pkgs/development/libraries/graphene-hardened-malloc/default.nix
-+++ b/pkgs/development/libraries/graphene-hardened-malloc/default.nix
-@@ -1,12 +1,14 @@
--{ lib, stdenv, fetchurl, python3, runCommand, makeWrapper, stress-ng }:
-+{ lib, stdenv, fetchFromGitHub, python3, runCommand, makeWrapper, stress-ng }:
+diff --git a/pkgs/development/libraries/keybinder/default.nix b/pkgs/development/libraries/keybinder/default.nix
+index fb481c19d05f..95eb0ce4de0a 100644
+--- a/pkgs/development/libraries/keybinder/default.nix
++++ b/pkgs/development/libraries/keybinder/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, autoconf, automake, libtool, pkg-config, gnome
++{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, gnome
+ , gtk-doc, gtk2, python2Packages, lua, gobject-introspection
+ }:
  
- lib.fix (self: stdenv.mkDerivation rec {
-   pname = "graphene-hardened-malloc";
-   version = "8";
+@@ -8,10 +8,11 @@ in stdenv.mkDerivation rec {
+   pname = "keybinder";
+   version = "0.3.0";
  
 -  src = fetchurl {
--    url = "https://github.com/GrapheneOS/hardened_malloc/archive/${version}.tar.gz";
--    sha256 = "0lipyd2pb1bmghkyv9zmg25jwcglj7m281f01zlh3ghz3xlfh0ym";
+-    name = "${pname}-${version}.tar.gz";
+-    url = "https://github.com/engla/keybinder/archive/v${version}.tar.gz";
+-    sha256 = "0kkplz5snycik5xknwq1s8rnmls3qsp32z09mdpmaacydcw7g3cf";
 +  src = fetchFromGitHub {
-+    owner = "GrapheneOS";
-+    repo = "hardened_malloc";
-+    rev = version;
-+    sha256 = "sha256-+5kJb3hhuFTto7zsIymIXl3tpKUOm3v1DCY4EkAOCgo=";
++    owner = "engla";
++    repo = "keybinder";
++    rev = "v${version}";
++    sha256 = "sha256-q/+hqhvXIknT+/5oENcWSr1OuF00kaZlXFUP1fdCMlk=";
    };
  
-   doCheck = true;
+   nativeBuildInputs = [ pkg-config ];
