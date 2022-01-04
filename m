@@ -1,15 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.11] apacheHttpd: 2.4.51 -> 2.4.52
-Date: Tue, 04 Jan 2022 19:44:19 +0000
-Message-ID: <153270.merged.1641325459@nixpkgs.nixlore.dev>
-In-Reply-To: <153270@nixpkgs.nixlore.dev>
-References: <153270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitty-themes: init at unstable-2022-01-01
+Date: Tue, 04 Jan 2022 19:44:46 +0000
+Message-ID: <153505.rc778343823@nixpkgs.nixlore.dev>
+In-Reply-To: <153505.r843929909@nixpkgs.nixlore.dev>
+References: <153505@nixpkgs.nixlore.dev> <153505.r843929909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153270
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153505#discussion_r778343823
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as 91ff19373c1ff4c082e15d8268276b6a52c96def.
+> diff --git a/pkgs/applications/terminal-emulators/kitty-themes/default.nix b/pkgs/applications/terminal-emulators/kitty-themes/default.nix
+> @@ -0,0 +1,28 @@
+> +{
+> +  fetchFromGitHub, lib, stdenv
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "kitty-themes";
+> +  version = "2021-01-04";
+
+This date should reflect the date when the commit below was made. In this case it should be 2022-01-01.
