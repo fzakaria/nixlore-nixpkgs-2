@@ -1,31 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.picosnitch: init at 0.9.0
-Date: Tue, 04 Jan 2022 21:33:28 +0000
-Message-ID: <153499.rc778402755@nixpkgs.nixlore.dev>
-In-Reply-To: <153499.patch.ab992cfbadf7@nixpkgs.nixlore.dev>
-References: <153499@nixpkgs.nixlore.dev> <153499.patch.ab992cfbadf7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obb: init at 0.0.1
+Date: Tue, 04 Jan 2022 21:33:52 +0000
+Message-ID: <153496.rc778402926@nixpkgs.nixlore.dev>
+In-Reply-To: <153496.patch.3951393fe99d@nixpkgs.nixlore.dev>
+References: <153496@nixpkgs.nixlore.dev> <153496.patch.3951393fe99d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153499#discussion_r778402755
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153496#discussion_r778402926
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/picosnitch/default.nix b/pkgs/tools/networking/picosnitch/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/development/interpreters/clojure/obb.nix b/pkgs/development/interpreters/clojure/obb.nix
+> @@ -0,0 +1,72 @@
 > [...]
+> +  buildInputs = [ babashka cacert git jdk ];
 > +
-> +  pythonImportsCheck = [ "picosnitch" ];
-> +
-> +  meta = with lib; {
-> +    description = "An extremely simple, reliable, and lightweight program for linux to help protect your privacy";
-> +    homepage = "https://github.com/elesiuta/picosnitch";
-> +    changelog = "https://github.com/elesiuta/picosnitch/releases";
-> +    license = licenses.gpl3;
-
-License seems to be [`GPLv3+`](https://github.com/elesiuta/picosnitch/blob/master/setup.py#L27).
+> +  configurePhase = ''
+> +  mkdir -p .m2
+> +  substituteInPlace deps.edn --replace ':paths' ':mvn/local-repo "./.m2" :paths'
+> +  substituteInPlace bb.edn --replace ':paths' ':mvn/local-repo "./.m2" :paths'
+> +  echo deps.edn
+> +  '';
 
 ```suggestion
-    license = licenses.gpl3Plus;
+  configurePhase = ''
+    runHook preConfigure
+
+    mkdir -p .m2
+    substituteInPlace deps.edn --replace ':paths' ':mvn/local-repo "./.m2" :paths'
+    substituteInPlace bb.edn --replace ':paths' ':mvn/local-repo "./.m2" :paths'
+    echo deps.edn
+
+    runHook postConfigure
+  '';
 ```
