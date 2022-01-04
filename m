@@ -1,17 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 3.1.11 -> 3.4.3
-Date: Tue, 04 Jan 2022 06:26:04 +0000
-Message-ID: <152702.r843233515@nixpkgs.nixlore.dev>
-In-Reply-To: <152702@nixpkgs.nixlore.dev>
-References: <152702@nixpkgs.nixlore.dev>
+Subject: Re: qt5.qtsvg fails to build on x86_64-darwin [21.11]
+Date: Tue, 04 Jan 2022 06:45:25 +0000
+Message-ID: <152902.c1004563841@nixpkgs.nixlore.dev>
+In-Reply-To: <152902@nixpkgs.nixlore.dev>
+References: <152902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152702#pullrequestreview-843233515
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152902#issuecomment-1004563841
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: VergeDX <VergeDX@users.noreply.github.com>
+Hmm, actually triggering a full rebuild on https://github.com/NixOS/nixpkgs/commit/a4a044265616155eb63dbd81a450cb174808561f seems to work fine, so maybe the issue is hydra-specific.
