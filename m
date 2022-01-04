@@ -1,15 +1,36 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cirq-rigetti: disable outdated test
-Date: Tue, 04 Jan 2022 22:23:31 +0000
-Message-ID: <153500.c1005215438@nixpkgs.nixlore.dev>
-In-Reply-To: <153500@nixpkgs.nixlore.dev>
-References: <153500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obb: init at 0.0.1
+Date: Tue, 04 Jan 2022 22:26:12 +0000
+Message-ID: <153496.rc778428408@nixpkgs.nixlore.dev>
+In-Reply-To: <153496.patch.3951393fe99d@nixpkgs.nixlore.dev>
+References: <153496@nixpkgs.nixlore.dev> <153496.patch.3951393fe99d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153500#issuecomment-1005215438
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153496#discussion_r778428408
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff why remove the test entirely? IMHO this should've been disabled (i.e. ``disabledTestPaths``). This test only fails with the latest version of httpcore, and it's not that it fails, but that it uses outdated types (for type-checking) in the httpcore library that were removed/refactored.
+> diff --git a/pkgs/development/interpreters/clojure/obb.nix b/pkgs/development/interpreters/clojure/obb.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  '';
+> +
+> +  passthru.tests = {
+> +    simple = runCommand "${pname}-test" {} ''
+> +      [ $(${obb}/bin/obb -e '(+ 1 2)') = '3' ]
+> +      touch $out
+> +    '';
+> +  };
+
+I think it is better to use `installCheckPhase` instead:
+
+```suggestion
+  doInstallCheck = true;
+  installCheckPhase = ''
+    [ $($out/bin/obb -e '(+ 1 2)' = '3' ]
+  '';
+```
+
+This way, you don't need to have the derivation depending on itself.
