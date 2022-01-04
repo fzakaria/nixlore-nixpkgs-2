@@ -1,15 +1,15 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: fix aarch64-darwin build
-Date: Tue, 04 Jan 2022 12:40:21 +0000
-Message-ID: <153450.c1004775333@nixpkgs.nixlore.dev>
-In-Reply-To: <153450@nixpkgs.nixlore.dev>
-References: <153450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typing-extensions: 3.10.0.2 -> 4.0.1
+Date: Tue, 04 Jan 2022 12:47:54 +0000
+Message-ID: <153381.c1004780460@nixpkgs.nixlore.dev>
+In-Reply-To: <153381@nixpkgs.nixlore.dev>
+References: <153381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153450#issuecomment-1004775333
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153381#issuecomment-1004780460
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually saw this PR but I must've forgotten about it since then. If the other PR does it in a proper way I will happily close this one.
+Closing in favor of #152660
