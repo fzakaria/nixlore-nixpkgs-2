@@ -1,20 +1,32 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: O3DE
-Date: Tue, 04 Jan 2022 02:15:04 +0000
-Message-ID: <150621.c1004478927@nixpkgs.nixlore.dev>
-In-Reply-To: <150621@nixpkgs.nixlore.dev>
-References: <150621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] janet: 1.16.1 -> 1.20.0
+Date: Tue, 04 Jan 2022 03:37:27 +0000
+Message-ID: <150618.rc777808256@nixpkgs.nixlore.dev>
+In-Reply-To: <150618.rc777322679@nixpkgs.nixlore.dev>
+References: <150618@nixpkgs.nixlore.dev> <150618.rc777322679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150621#issuecomment-1004478927
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150618#discussion_r777808256
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, noob here,
+> diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
+> @@ -1,28 +1,15 @@
+> [...]
+> -  postPatch = ''
+> -    substituteInPlace jpm \
+> -      --replace '/usr/bin/env janet' $out/bin/janet \
+> -      --replace /usr/local/lib/janet $out/lib \
+> -      --replace /usr/local           $out
+> -
+> -    substituteInPlace janet.1 \
+> -      --replace /usr/local/lib/janet $out/lib
 
-Notable things that I found from the [welcome guide](https://o3de.org/docs/welcome-guide/setup/setup-from-github/building-linux) and [linux requirements](https://o3de.org/docs/welcome-guide/requirements/#linux).
-1. Thankfully we have CMake package ready to be used.
-2. Python seems to exist here, but do we need to pin it to a specific version? Seems like, they're using Python37, should we just use the latest (python3) and rely on backward compatibility?
-3. This engine seems to have a writable directory so the engine could install packages. Could we also just use `$HOME/o3de-packages`, maybe at a dot in front so it's considered a hidden directory?
+I mean `(dyn :syspath)` and it is `/nix/store/491jv1pqvlbkg04wjf933k6dka9snqrg-janet-1.19.2/lib/janet`, so the sentence should be like following:
+
+```diff
+- defaults to /usr/local/lib/janet on Linux/Posix, and C:/Janet/Library on Windows.
++ defaults to /nix/store/491jv1pqvlbkg04wjf933k6dka9snqrg-janet-1.19.2/lib/janet.
+```
