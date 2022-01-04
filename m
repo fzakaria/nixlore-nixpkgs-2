@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add minimal NixOS entrypoint
-Date: Tue, 04 Jan 2022 21:20:24 +0000
-Message-ID: <153211.rc778395907@nixpkgs.nixlore.dev>
-In-Reply-To: <153211.patch.3168017b9044@nixpkgs.nixlore.dev>
-References: <153211@nixpkgs.nixlore.dev> <153211.patch.3168017b9044@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 21:23:20 +0000
+Message-ID: <153211.rc778397448@nixpkgs.nixlore.dev>
+In-Reply-To: <153211.rc778395907@nixpkgs.nixlore.dev>
+References: <153211@nixpkgs.nixlore.dev> <153211.rc778395907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#discussion_r778395907
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#discussion_r778397448
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +  # The warning is in a top-level let binding so it is only printed once.
 > +  experimentalWarning = warn "lib.nixos.evalModules is experimental and subject to change. See nixos/lib/default.nix" null;
 
-Might we want to move this to the top-level `nixos/lib/default.nix`? Depends whether this file is deemed a valid entry point, or an implementation detail.
+Considering the relative prominence of `nixos/lib/eval-config.nix` as the "more pure than `nixos/default.nix`" entrypoint, I don't think we can keep this file secret, hence the location of the warning.
