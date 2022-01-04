@@ -1,19 +1,21 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.56 -> 1.0.0-alpha.57
-Date: Tue, 04 Jan 2022 16:39:18 +0000
-Message-ID: <153399.r843773315@nixpkgs.nixlore.dev>
-In-Reply-To: <153399@nixpkgs.nixlore.dev>
-References: <153399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] [staging] fetchFromGitHub: name source with content intristic to the value
+Date: Tue, 04 Jan 2022 16:41:20 +0000
+Message-ID: <153386.c1004974093@nixpkgs.nixlore.dev>
+In-Reply-To: <153386@nixpkgs.nixlore.dev>
+References: <153386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153399#pullrequestreview-843773315
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386#issuecomment-1004974093
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+On a tangential note, fetching from multiple sources is becoming a much more rare occurrence:
+```
+$ rg urls | wc -l
+818
+```
 
-Builds and runs :+1:
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+I understand there's also plans to incorporate ipfs and other means of referring to nix store objects, but we should also be aware that for every current usage of multiple sources, there's 40 other usages of fetchFromGitHub, each potentially having unknown realization problems until a system which doesn't have the stale references attempts to download the sources.
