@@ -1,38 +1,41 @@
-From: "heyarne" <arne@schlueter.is>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildGraalVmNativeImage: enable utf-8 by default
-Date: Tue, 04 Jan 2022 09:00:15 +0000
-Message-ID: <153457.patch.ce9b3a37232d@nixpkgs.nixlore.dev>
-In-Reply-To: <153457@nixpkgs.nixlore.dev>
-References: <153457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.taskwhisperer: 16 -> 20
+Date: Tue, 04 Jan 2022 09:05:24 +0000
+Message-ID: <153458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153457/commits/ce9b3a37232d1e9b2812b11439696d13e384661d
-X-GitHub-Login: rrrnld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153458
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tools built with buildGraalVmNativeImage have broken UTF-8 support
-when not properly setting the locale, e.g.
+###### Motivation for this change
 
-$ bb -e '(prn "bépo àê")'
-"b??po ????"
+Version 16 is not compatible with GNOME 41
 
-This commit sets the locale to en_US.UTF-8 by default, which fixes that.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/build-graalvm-native-image/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
-index 09b2d9f73a2b..3aedd61ea6ce 100644
---- a/pkgs/build-support/build-graalvm-native-image/default.nix
-+++ b/pkgs/build-support/build-graalvm-native-image/default.nix
-@@ -33,6 +33,8 @@ stdenv.mkDerivation (args // {
-   nativeImageBuildArgs = nativeImageBuildArgs ++ extraNativeImageBuildArgs ++ [ graalvmXmx ];
- 
-   buildPhase = args.buildPhase or ''
-+    export LC_ALL="en_US.UTF-8"
-+
-     runHook preBuild
- 
-     native-image ''${nativeImageBuildArgs[@]}
+GitHub: https://github.com/NixOS/nixpkgs/pull/153458
+base-commit: dee5d65e0191a4f65c30ed90388356f2bf3f56bc
