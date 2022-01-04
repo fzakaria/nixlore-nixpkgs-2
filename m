@@ -1,15 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_hpn: 8.4p1 -> 8.8p1
-Date: Tue, 04 Jan 2022 17:36:07 +0000
-Message-ID: <153475.r843831986@nixpkgs.nixlore.dev>
-In-Reply-To: <153475@nixpkgs.nixlore.dev>
-References: <153475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] [staging] fetchFromGitHub: name source with content intristic to the value
+Date: Tue, 04 Jan 2022 17:37:06 +0000
+Message-ID: <153386.c1005029931@nixpkgs.nixlore.dev>
+In-Reply-To: <153386@nixpkgs.nixlore.dev>
+References: <153386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153475#pullrequestreview-843831986
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386#issuecomment-1005029931
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> The contents don't change, but the store path does. You don't get deduplication if the store path is different (except for NARs in binary caches).
+
+Sure, but for most users, they won't be downloading src FODs while tracking nixpkgs channels. And the deduplication at the NAR level just means that there has be a one-time scan for fetchFromGitHub FODs to determine the new store path.
+
+autoOptimise also mitigates this, as it should deduplicate completely with an older reference.
