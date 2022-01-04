@@ -1,17 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable MEMPROF on aarch64+musl
-Date: Tue, 04 Jan 2022 18:39:16 +0000
-Message-ID: <152323.c1005074183@nixpkgs.nixlore.dev>
-In-Reply-To: <152323@nixpkgs.nixlore.dev>
-References: <152323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dovecot: make ssl_dh optional
+Date: Tue, 04 Jan 2022 20:46:42 +0000
+Message-ID: <152367.c1005158491@nixpkgs.nixlore.dev>
+In-Reply-To: <152367@nixpkgs.nixlore.dev>
+References: <152367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152323#issuecomment-1005074183
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152367#issuecomment-1005158491
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By chance ran into this today as well, <https://github.com/NixOS/nixpkgs/pull/153463>, just ended up disabling it for musl in general, can you test if that PR fixes the problem for you? I'd prefer not to introduce another conditional.
-
-I also ended up disabling the ORC runtime, but seems like this builds with musl?
+Sure: https://doc.dovecot.org/configuration_manual/dovecot_ssl_configuration/#ssl-security-settings
+> Since v2.3.3+ Diffie-Hellman parameters have been made optional, and you are encouraged to disable non-ECC DH algorithms completely.
