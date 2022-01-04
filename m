@@ -1,35 +1,17 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: enable X86_SGX{_KVM} on x86_64 only
-Date: Tue, 04 Jan 2022 23:38:26 +0000
-Message-ID: <153525.patch.8bedcacaf137@nixpkgs.nixlore.dev>
-In-Reply-To: <153525@nixpkgs.nixlore.dev>
-References: <153525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installer/cd-dvd/iso-image: avoid leaking build timestamps on non-x86
+Date: Tue, 04 Jan 2022 23:39:06 +0000
+Message-ID: <153409.c1005254528@nixpkgs.nixlore.dev>
+In-Reply-To: <153409@nixpkgs.nixlore.dev>
+References: <153409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153525/commits/8bedcacaf137c71bbc7096c88d37229e73c8e48c
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153409#issuecomment-1005254528
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The config option X86_SGX is available on x86_64-linux only; i686-linux
-is not supported.
+I found out how the [Guix folks solved](https://github.com/ryanprior/guix/commit/833480cc1fa934b64a192fe7b2401491d4f169df) the underlying problem and added an option to the `xorriso` invocation to force all timestamps to one second after the epoch. This should prevent this problem from recurring in the future.
 
-https://github.com/torvalds/linux/blob/55a677b/arch/x86/Kconfig#L1914
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index b127ec9197cb..82de6a96e745 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -473,7 +473,7 @@ let
- 
-       # Detect buffer overflows on the stack
-       CC_STACKPROTECTOR_REGULAR = {optional = true; tristate = whenOlder "4.18" "y";};
--    } // optionalAttrs stdenv.hostPlatform.isx86 {
-+    } // optionalAttrs stdenv.hostPlatform.isx86_64 {
-       # Enable Intel SGX
-       X86_SGX     = whenAtLeast "5.11" yes;
-       # Allow KVM guests to load SGX enclaves
+I am keeping the rearrangement of the files as it makes sense and will save a bit of space.
