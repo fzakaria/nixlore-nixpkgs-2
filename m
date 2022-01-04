@@ -1,13 +1,13 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] obb: init at 0.0.1
-Date: Tue, 04 Jan 2022 22:50:37 +0000
-Message-ID: <153496.c1005229554@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 22:51:40 +0000
+Message-ID: <153496.c1005230032@nixpkgs.nixlore.dev>
 In-Reply-To: <153496@nixpkgs.nixlore.dev>
 References: <153496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153496#issuecomment-1005229554
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153496#issuecomment-1005230032
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
