@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: do not resolve flake path
-Date: Tue, 04 Jan 2022 21:26:16 +0000
-Message-ID: <153515.c1005182236@nixpkgs.nixlore.dev>
-In-Reply-To: <153515@nixpkgs.nixlore.dev>
-References: <153515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flux-led: 0.27.32 -> 0.27.36
+Date: Tue, 04 Jan 2022 21:27:18 +0000
+Message-ID: <153487.merged.1641331638@nixpkgs.nixlore.dev>
+In-Reply-To: <153487@nixpkgs.nixlore.dev>
+References: <153487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153515#issuecomment-1005182236
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153487
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @edolstra and @cole-h since they're the folks that introduced the lines that are being deleted on this PR.
-
-CC @colemickens @figsoda to help testing.
+Merged into master as d8e579906315e8648031b9b4e9a25bb7e4f404fe.
