@@ -1,41 +1,101 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "Emilia Bopp" <contact@ebopp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update personal details
-Date: Tue, 04 Jan 2022 12:36:51 +0000
-Message-ID: <153471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update personal details
+Date: Tue, 04 Jan 2022 12:36:52 +0000
+Message-ID: <153471.patch.7964ed91b121@nixpkgs.nixlore.dev>
+In-Reply-To: <153471@nixpkgs.nixlore.dev>
+References: <153471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153471/commits/7964ed91b12116b3afefebbc1e6bdeaaa5b82f7d
 X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I changed my name and thus GitHub username and email address.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153471
-base-commit: 9cd64b4b89eef37d02f2a1a3d3b001c7bb05dd5a
+ maintainers/maintainer-list.nix                      | 12 ++++++------
+ pkgs/development/python-modules/alot/default.nix     |  2 +-
+ pkgs/development/python-modules/parsy/default.nix    |  2 +-
+ .../linux/firmware/rtl8761b-firmware/default.nix     |  2 +-
+ pkgs/tools/networking/oneshot/default.nix            |  2 +-
+ 5 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dab75cb18901..a189c1135bb1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3320,12 +3320,6 @@
+     github = "edlimerkaj";
+     githubId = 71988351;
+   };
+-  edibopp = {
+-    email = "eduard.bopp@aepsil0n.de";
+-    github = "edibopp";
+-    githubId = 3098430;
+-    name = "Eduard Bopp";
+-  };
+   emantor = {
+     email = "rouven+nixos@czerwinskis.de";
+     github = "emantor";
+@@ -7821,6 +7815,12 @@
+     githubId = 38543128;
+     name = "Miles Breslin";
+   };
++  milibopp = {
++    email = "contact@ebopp.de";
++    github = "milibopp";
++    githubId = 3098430;
++    name = "Emilia Bopp";
++  };
+   millerjason = {
+     email = "mailings-github@millerjason.com";
+     github = "millerjason";
+diff --git a/pkgs/development/python-modules/alot/default.nix b/pkgs/development/python-modules/alot/default.nix
+index 562ec0d2c4dc..6aa09f70ba3a 100644
+--- a/pkgs/development/python-modules/alot/default.nix
++++ b/pkgs/development/python-modules/alot/default.nix
+@@ -66,6 +66,6 @@ buildPythonPackage rec {
+     description = "Terminal MUA using notmuch mail";
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ edibopp ];
++    maintainers = with maintainers; [ milibopp ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/parsy/default.nix b/pkgs/development/python-modules/parsy/default.nix
+index 53743052f4e4..5dcb3db3a463 100644
+--- a/pkgs/development/python-modules/parsy/default.nix
++++ b/pkgs/development/python-modules/parsy/default.nix
+@@ -21,6 +21,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/python-parsy/parsy";
+     description = "Easy-to-use parser combinators, for parsing in pure Python";
+     license = [ licenses.mit ];
+-    maintainers = with maintainers; [ edibopp ];
++    maintainers = with maintainers; [ milibopp ];
+   };
+ }
+diff --git a/pkgs/os-specific/linux/firmware/rtl8761b-firmware/default.nix b/pkgs/os-specific/linux/firmware/rtl8761b-firmware/default.nix
+index f2dd36a0e065..925521696da9 100644
+--- a/pkgs/os-specific/linux/firmware/rtl8761b-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/rtl8761b-firmware/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     description = "Firmware for Realtek RTL8761b";
+     license = licenses.unfreeRedistributableFirmware;
+-    maintainers = with maintainers; [ edibopp ];
++    maintainers = with maintainers; [ milibopp ];
+     platforms = with platforms; linux;
+   };
+ }
+diff --git a/pkgs/tools/networking/oneshot/default.nix b/pkgs/tools/networking/oneshot/default.nix
+index 9c0f4469982b..006fd3b259a8 100644
+--- a/pkgs/tools/networking/oneshot/default.nix
++++ b/pkgs/tools/networking/oneshot/default.nix
+@@ -21,6 +21,6 @@ buildGoModule rec {
+     description = "A first-come-first-serve single-fire HTTP server";
+     homepage = "https://github.com/raphaelreyna/oneshot";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ edibopp ];
++    maintainers = with maintainers; [ milibopp ];
+   };
+ }
