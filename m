@@ -1,17 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dovecot: make ssl_dh optional
-Date: Tue, 04 Jan 2022 18:28:03 +0000
-Message-ID: <152367.c1005065995@nixpkgs.nixlore.dev>
-In-Reply-To: <152367@nixpkgs.nixlore.dev>
-References: <152367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable MEMPROF on aarch64+musl
+Date: Tue, 04 Jan 2022 18:39:16 +0000
+Message-ID: <152323.c1005074183@nixpkgs.nixlore.dev>
+In-Reply-To: <152323@nixpkgs.nixlore.dev>
+References: <152323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152367#issuecomment-1005065995
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152323#issuecomment-1005074183
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> , in fact it is encouraged not to use such cipher suites anymore
+By chance ran into this today as well, <https://github.com/NixOS/nixpkgs/pull/153463>, just ended up disabling it for musl in general, can you test if that PR fixes the problem for you? I'd prefer not to introduce another conditional.
 
-do you have a link to an authoritative source?
+I also ended up disabling the ORC runtime, but seems like this builds with musl?
