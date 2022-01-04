@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add minimal NixOS entrypoint
-Date: Tue, 04 Jan 2022 20:12:03 +0000
-Message-ID: <153211.rc778358956@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jan 2022 20:19:21 +0000
+Message-ID: <153211.rc778362692@nixpkgs.nixlore.dev>
 In-Reply-To: <153211.rc778330165@nixpkgs.nixlore.dev>
 References: <153211@nixpkgs.nixlore.dev> <153211.rc778330165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#discussion_r778358956
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#discussion_r778362692
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  inherit (nonExtendedLib) warn;
 > +  nonExtendedLib = import ../../lib;
 
-This is evaluation order and each line follows step by step from the requirement outlined in the comment.
-If I change the order around, the comment comes almost last, or is detached from its context.
-Does that change your opinion?
-Honest question because I have very little authority when it comes to readability of my own code of course.
+honestly we just prefer things to be defined lexically before their first use. your choice is just as valid as ours would be. :)
