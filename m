@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: mark borken
-Date: Wed, 05 Jan 2022 08:05:50 +0000
-Message-ID: <153561.rc778614836@nixpkgs.nixlore.dev>
-In-Reply-To: <153561.rc778593890@nixpkgs.nixlore.dev>
-References: <153561@nixpkgs.nixlore.dev> <153561.rc778593890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] box2d: make src name independent
+Date: Wed, 05 Jan 2022 08:14:35 +0000
+Message-ID: <153567.merged.1641370475@nixpkgs.nixlore.dev>
+In-Reply-To: <153567@nixpkgs.nixlore.dev>
+References: <153567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153561#discussion_r778614836
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153567
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-> @@ -201,5 +201,8 @@ in stdenv.mkDerivation rec {
->      license = licenses.gpl3;
->      maintainers = [ ];
->      platforms = platforms.unix;
-> +
-> +    # https://github.com/ZoneMinder/ no longer exists
-
-... what...
-
-It was not there yesterday....
+Merged into master as e114f0a58d767ee9c997de86c4a6973dfcf3c8cb.
