@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rshell: 0.0.30 -> 0.0.31
-Date: Wed, 05 Jan 2022 20:44:56 +0000
-Message-ID: <153000.merged.1641415496@nixpkgs.nixlore.dev>
-In-Reply-To: <153000@nixpkgs.nixlore.dev>
-References: <153000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.datafusion: init at 0.4.0
+Date: Wed, 05 Jan 2022 21:03:35 +0000
+Message-ID: <152763.c1006074988@nixpkgs.nixlore.dev>
+In-Reply-To: <152763@nixpkgs.nixlore.dev>
+References: <152763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153000
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152763#issuecomment-1006074988
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 832ed91d0decafc5710dc0a99ff063f29d376265.
+@GrahamcOfBorg build python3Packages.datafusion
