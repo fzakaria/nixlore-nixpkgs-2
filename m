@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 104: mysql-8.0.22: 6 advisories [5.9]
-Date: Mon, 20 Dec 2021 12:29:59 +0000
-Message-ID: <132143.closed.1640003399@nixpkgs.nixlore.dev>
-In-Reply-To: <132143@nixpkgs.nixlore.dev>
-References: <132143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mnemonic: 0.19 -> 0.20
+Date: Wed, 05 Jan 2022 15:52:38 +0000
+Message-ID: <132516.c1005846880@nixpkgs.nixlore.dev>
+In-Reply-To: <132516@nixpkgs.nixlore.dev>
+References: <132516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132143
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132516#issuecomment-1005846880
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in https://github.com/NixOS/nixpkgs/pull/149912
