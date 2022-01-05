@@ -1,32 +1,17 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-rebuild: Don't pass `--impure` to realization when building flake remotely and impurely
-Date: Wed, 05 Jan 2022 09:59:16 +0000
-Message-ID: <153583.patch.cc24ae89dbc1@nixpkgs.nixlore.dev>
-In-Reply-To: <153583@nixpkgs.nixlore.dev>
-References: <153583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebird_4.src: fix sha256
+Date: Wed, 05 Jan 2022 10:09:01 +0000
+Message-ID: <153556.c1005548043@nixpkgs.nixlore.dev>
+In-Reply-To: <153556@nixpkgs.nixlore.dev>
+References: <153556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153583/commits/cc24ae89dbc1a3a8a56d345d9e4662877c5c780c
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153556#issuecomment-1005548043
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't work and it's not required for building.
----
- pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 2 ++
- 1 file changed, 2 insertions(+)
+Another upstream retag, change looks good to me (thanks to [export-subst](https://github.com/FirebirdSQL/firebird/blob/v4.0.0/extern/libtomcrypt/.gitattributes) again, see also #84312)... https://github.com/FirebirdSQL/firebird/compare/1b7df366724847ca92fa839e3a3d7816e2308751...141bb5491d24cb363f03c5a0786a32f73a1faa5b
 
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-index bfe03ecc5d8d..5f950eb8b76b 100755
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-@@ -247,6 +247,8 @@ nixFlakeBuild() {
-                 local k="$1"; shift 1
-                 evalArgs+=("$i" "$j" "$k")
-                 ;;
-+              --impure) # We don't want this in buildArgs, it's only needed at evaluation time, and unsupported during realisation
-+                ;;
-               *)
-                 buildArgs+=("$i")
-                 ;;
+@ofborg build firebird_4 wt3 wt4 wt flamerobin fileshelter
