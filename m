@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bionic-prebuild: Export static libc, libm, libdl as well
-Date: Wed, 05 Jan 2022 07:41:35 +0000
-Message-ID: <153571.merged.1641368495@nixpkgs.nixlore.dev>
-In-Reply-To: <153571@nixpkgs.nixlore.dev>
-References: <153571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymusic-dl: init at 3.0.1
+Date: Wed, 05 Jan 2022 07:44:19 +0000
+Message-ID: <153564.rc778604457@nixpkgs.nixlore.dev>
+In-Reply-To: <153564.r844294123@nixpkgs.nixlore.dev>
+References: <153564@nixpkgs.nixlore.dev> <153564.r844294123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153571
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153564#discussion_r778604457
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91e1b9904d8562268aaba08de80d1a29967cf7d4.
+> diff --git a/pkgs/development/python-modules/pymusic-dl/default.nix b/pkgs/development/python-modules/pymusic-dl/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    click
+> +    prettytable
+> +    pycryptodome
+> +    requests
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytest
+
+Could you check if `pytestCheckHook` could be used.
