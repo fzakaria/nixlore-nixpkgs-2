@@ -1,22 +1,25 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installer/cd-dvd/iso-image: avoid leaking build timestamps on non-x86
-Date: Wed, 05 Jan 2022 05:18:32 +0000
-Message-ID: <153409.rc778552250@nixpkgs.nixlore.dev>
-In-Reply-To: <153409.patch.450ce00ec4c2@nixpkgs.nixlore.dev>
-References: <153409@nixpkgs.nixlore.dev> <153409.patch.450ce00ec4c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.trimesh: 3.9.39 -> 3.9.40
+Date: Wed, 05 Jan 2022 05:21:29 +0000
+Message-ID: <153546.r844224440@nixpkgs.nixlore.dev>
+In-Reply-To: <153546@nixpkgs.nixlore.dev>
+References: <153546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153409#discussion_r778552250
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153546#pullrequestreview-844224440
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-iso9660-image.sh b/nixos/lib/make-iso9660-image.sh
-> @@ -105,6 +105,7 @@ mkdir -p $out/iso
->  # version-5 UUID's work)
->  xorriso="xorriso
->   -boot_image any gpt_disk_guid=$(uuid -v 5 daed2280-b91e-42c0-aed6-82c825ca41f3 $out | tr -d -)
-> + -volume_date all_file_dates =1
+Approved.
 
-Didn't we start normalising epochs to 1980?
+LGTM
+
+Result of nixpkgs-review pr 153546 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- cura
+- python38Packages.trimesh
+- python39Packages.trimesh
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
