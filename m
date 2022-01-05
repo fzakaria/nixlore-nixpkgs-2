@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gcsfs.src: fix sha
-Date: Wed, 05 Jan 2022 14:27:47 +0000
-Message-ID: <153553.merged.1641392867@nixpkgs.nixlore.dev>
-In-Reply-To: <153553@nixpkgs.nixlore.dev>
-References: <153553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspell: switch to fetchFromGitHub
+Date: Wed, 05 Jan 2022 14:38:57 +0000
+Message-ID: <153483.merged.1641393537@nixpkgs.nixlore.dev>
+In-Reply-To: <153483@nixpkgs.nixlore.dev>
+References: <153483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153553
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153483
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d0c7c1e138fa0783b0807ca47686e767ebe256f.
+Merged into staging as 2ba22d47bfa21022997c6f0c30efc5c28116bd17.
