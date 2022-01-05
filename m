@@ -1,82 +1,86 @@
 From: "puzzlewolf" <mail@nora.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sequoia-octopus-librnp: init at 1.2.1
-Date: Wed, 05 Jan 2022 11:42:23 +0000
-Message-ID: <153590.patch.27969e5cba37@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] thunderbird-sequoia: init 91.4.1+1.2.1
+Date: Wed, 05 Jan 2022 11:42:24 +0000
+Message-ID: <153590.patch.afb9ca6df4a6@nixpkgs.nixlore.dev>
 In-Reply-To: <153590@nixpkgs.nixlore.dev>
 References: <153590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153590/commits/27969e5cba3734cf6d272ec6630361a8b3fe0a2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153590/commits/afb9ca6df4a6d547c99a5272737ba9feca4e4e6d
 X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes #150808.
 ---
- .../tools/security/sequoia/octopus-librnp.nix | 43 +++++++++++++++++++
+ .../mailreaders/thunderbird/sequoia.nix       | 46 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/tools/security/sequoia/octopus-librnp.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix
 
-diff --git a/pkgs/tools/security/sequoia/octopus-librnp.nix b/pkgs/tools/security/sequoia/octopus-librnp.nix
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix b/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix
 new file mode 100644
-index 000000000000..cff51f605828
+index 000000000000..a37b20d115eb
 --- /dev/null
-+++ b/pkgs/tools/security/sequoia/octopus-librnp.nix
-@@ -0,0 +1,43 @@
-+{ stdenv
-+, lib
-+, rustPlatform
-+, fetchFromGitLab
-+, llvmPackages
-+, pkg-config
-+, openssl
-+, sqlite
-+, nettle
-+, cargo
-+, rustc
-+, capnproto
-+}:
++++ b/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix
+@@ -0,0 +1,46 @@
++{ lib, thunderbird, sequoia-octopus-librnp }:
++let
++  originalPackage = thunderbird;
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "sequoia-octopus-librnp";
-+  version = "1.2.1";
++  # We use `overrideAttrs` instead of defining a new `mkDerivation` to keep
++  # the original package's `output`, `passthru`, and so on.
++  thunderbird-sequoia = originalPackage.overrideAttrs (old: rec {
++    pname = "thunderbird-sequoia";
++    version = "${old.version}+${sequoia-octopus-librnp.version}";
 +
-+  src = fetchFromGitLab {
-+    owner = "sequoia-pgp";
-+    repo = "sequoia-octopus-librnp";
-+    rev = "v1.2.1";
-+    hash = "sha256:1xmijvkgqqq35amjnnpccflqq2nz6w9jcnmyvp1c20wm8prrdkng";
-+  };
++    meta = with lib; {
++      description = "Thunderbird with the Sequoia OpenPGP backend";
++      homepage = "https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp";
++      license = old.meta.license;
++      maintainers = with maintainers; [ puzzlewolf ];
++    };
 +
-+  cargoSha256 = "sha256:0d6935xgx7iih7k8mdb3mj6x1zcsghwz7klfrrrrqfr44hzs170d";
++    propagatedBuildInputs = [
++      sequoia-octopus-librnp
++    ];
 +
-+  # Rust *-sys packages, like nettle-sys, require this to be set.
-+  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
++    buildCommand = ''
++      cp -a "${originalPackage}" "$out"
 +
-+  buildInputs = [ openssl sqlite nettle ];
++      # Replace librnp.so
++      chmod +w $out/lib/thunderbird
++      rm $out/lib/thunderbird/librnp.so
++      ln -s ${sequoia-octopus-librnp}/lib/libsequoia_octopus_librnp.so \
++        $out/lib/thunderbird/librnp.so
++      chmod -w $out/lib/thunderbird
 +
-+  nativeBuildInputs = [ pkg-config cargo rustc llvmPackages.clang capnproto ];
++      # Thunderbird looks for shared libraries in the same directory as its binary,
++      # so we need to fix the wrappers to run the binary from this derivation
++      # so that it actually finds new librnp.so.
++      chmod +w $out/bin
++      for file in \
++        "$out/bin/thunderbird" "$out/bin/.thunderbird-wrapped_" "$out/bin/.thunderbird-old"
++      do
++        substituteInPlace "$file" --replace "${originalPackage}" "$out"
++      done
++      chmod -w $out/bin
++    '';
 +
-+  meta = with lib; {
-+    description =
-+      "A Sequoia-based OpenPGP Backend for Thunderbird";
-+    homepage = "https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp";
-+    license = licenses.lgpl2Plus;
-+    maintainers = with maintainers; [ puzzlewolf ];
-+    platforms = platforms.all;
-+  };
-+}
++  });
++in
++thunderbird-sequoia
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cba262f6b28a..dd74fedb2266 100644
+index dd74fedb2266..8c6455311be3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9536,6 +9536,8 @@ with pkgs;
-     pythonPackages = python3Packages;
-   };
+@@ -28868,6 +28868,8 @@ with pkgs;
+     };
+   });
  
-+  sequoia-octopus-librnp = callPackage ../tools/security/sequoia/octopus-librnp.nix { };
++  thunderbird-sequoia = callPackage ../applications/networking/mailreaders/thunderbird/sequoia.nix { };
 +
-   sewer = callPackage ../tools/admin/sewer { };
- 
-   sfeed = callPackage ../tools/misc/sfeed { };
+   thunderbird-unwrapped = thunderbirdPackages.thunderbird;
+   thunderbird = wrapThunderbird thunderbird-unwrapped { };
+   thunderbird-wayland = wrapThunderbird thunderbird-unwrapped { forceWayland = true; };
