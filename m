@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openexr, openexr_3: add patch for CVE-2021-45942, openexr_3: enable tests
-Date: Wed, 05 Jan 2022 17:08:33 +0000
-Message-ID: <153413.merged.1641402513@nixpkgs.nixlore.dev>
-In-Reply-To: <153413@nixpkgs.nixlore.dev>
-References: <153413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{12,13,git}: disable new runtimes in useLLVM build
+Date: Wed, 05 Jan 2022 17:17:54 +0000
+Message-ID: <153463.merged.1641403074@nixpkgs.nixlore.dev>
+In-Reply-To: <153463@nixpkgs.nixlore.dev>
+References: <153463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153413
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153463
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8a82612da49d71379288db5506b215c1943a67e4.
+Merged into master as 115a6f077fc29e7dc846618be86ece84c6d6aea7.
