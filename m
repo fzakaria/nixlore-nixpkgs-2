@@ -1,15 +1,24 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bionic-prebuild: Export static libc, libm, libdl as well
-Date: Wed, 05 Jan 2022 07:57:54 +0000
-Message-ID: <153571.c1005459192@nixpkgs.nixlore.dev>
-In-Reply-To: <153571@nixpkgs.nixlore.dev>
-References: <153571@nixpkgs.nixlore.dev>
+Subject: [Request] Burn my Windows
+Date: Wed, 05 Jan 2022 07:59:06 +0000
+Message-ID: <153575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153571#issuecomment-1005459192
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153575
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 this one also needs a backport to 21.11
+**Project description**
+This is a Gnome addon that adds special effects to gnome, similar to Compiz back in the day.
+
+**Metadata**
+
+* homepage URL: https://github.com/Schneegans/Burn-My-Windows
+* source URL: https://github.com/Schneegans/Burn-My-Windows
+* license: gpl3+
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/153575
