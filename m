@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psi-plus: 1.5.1582 -> 1.5.1596
-Date: Wed, 05 Jan 2022 21:44:14 +0000
-Message-ID: <153109.c1006102320@nixpkgs.nixlore.dev>
-In-Reply-To: <153109@nixpkgs.nixlore.dev>
-References: <153109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dm-haiku: init at 0.0.5
+Date: Wed, 05 Jan 2022 22:27:54 +0000
+Message-ID: <153122.c1006128055@nixpkgs.nixlore.dev>
+In-Reply-To: <153122@nixpkgs.nixlore.dev>
+References: <153122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153109#issuecomment-1006102320
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153122#issuecomment-1006128055
+X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #153642 for `release-21.11`.
+@samuela do you mind merging this PR if there are no concerns with it? I need it for the rest of `optax` -> `flax` -> `treex` -> `elegy` dependency chain. Thanks!
