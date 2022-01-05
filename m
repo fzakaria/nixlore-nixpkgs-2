@@ -1,17 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: switch to fetchFromGitHub
-Date: Wed, 05 Jan 2022 17:28:23 +0000
-Message-ID: <153482.c1005927389@nixpkgs.nixlore.dev>
-In-Reply-To: <153482@nixpkgs.nixlore.dev>
-References: <153482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enlightenment.ecrire: init at 0.2.0
+Date: Wed, 05 Jan 2022 17:34:02 +0000
+Message-ID: <153472.r844878325@nixpkgs.nixlore.dev>
+In-Reply-To: <153472@nixpkgs.nixlore.dev>
+References: <153472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153482#issuecomment-1005927389
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153472#pullrequestreview-844878325
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what does the failed check mean?
+Approved.
 
-It seems you've got the hash for `libcec` wrong?
+Changes look good.
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
