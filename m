@@ -1,15 +1,15 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,git}: disable new runtimes in useLLVM build
-Date: Wed, 05 Jan 2022 09:26:19 +0000
-Message-ID: <153463.c1005516739@nixpkgs.nixlore.dev>
-In-Reply-To: <153463@nixpkgs.nixlore.dev>
-References: <153463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_hpn: 8.4p1 -> 8.8p1
+Date: Wed, 05 Jan 2022 09:29:39 +0000
+Message-ID: <153475.merged.1641374979@nixpkgs.nixlore.dev>
+In-Reply-To: <153475@nixpkgs.nixlore.dev>
+References: <153475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153463#issuecomment-1005516739
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153475
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fairly certain this *will* need to be backported to 21.11
+Merged into master as 38bb3aeed96a82794ee845aaf48a825aa6a66828.
