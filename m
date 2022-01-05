@@ -1,34 +1,40 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pkgs.path: Avoid copying when used via flake
-Date: Wed, 05 Jan 2022 14:16:47 +0000
-Message-ID: <153594.c1005722715@nixpkgs.nixlore.dev>
-In-Reply-To: <153594@nixpkgs.nixlore.dev>
-References: <153594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pycm: disable failing test
+Date: Wed, 05 Jan 2022 14:27:01 +0000
+Message-ID: <153604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153594#issuecomment-1005722715
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153604
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, that was without flakes, we ran `nix-instantiate -vvvvv /nix/store/mf2c1hpfds2fv501d1jc6pxc07qym974-nixpkgs/nixos -A config.system.build.manual`, where the store path in there was a freshly added checkout of your branch. hadn't even checked the flake case because we remembered the non-flake case would suffer.
+###### Motivation for this change
+Fix build (https://hydra.nixos.org/build/162153774)
 
-checked the flake case with your additional commit now though, and we still see a lot of copying happening:
-```❯ nix show-derivation /nix/store/6gjsp6s79qggw0sz9lnbl2bin8lhd6pq-lazy-options.json.drv
-{
-  "/nix/store/6gjsp6s79qggw0sz9lnbl2bin8lhd6pq-lazy-options.json.drv": {
-    "outputs": {
-      "out": {
-        "path": "/nix/store/za8h4fvkrnvyyrsf4936scfwq6afmad0-lazy-options.json"
-      }
-    },
-    "inputSrcs": [
-      "/nix/store/6b1v21x04fxr6w84nl8424xd2x6r304g-lib",
-      "/nix/store/9krlzvny65gdc8s7kpb6lkx8cd02c25b-default-builder.sh",
-      "/nix/store/an5jjcrjay229b0kfckyza3dnfif0kzh-nixos",
-      "/nix/store/ns935b2vvx5i7hwmlz8c8bdxz1frhhxm-pkgs-lib"
-    ],
-```
+###### Things done
 
-not sure there's a good way to solve this if `builtins.storePath` isn't available from pure evaluations. the best we can think of right now is to inject a differentiator from the flake: if it's not present use `storePath`, if it is present pull `lazy-options.json` from a nixpkgs flake output that contains exactly the derivation required to build lazy-options
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153604
+base-commit: 555d3d545ac0318a8d8898fd9a1b4088951a32f6
