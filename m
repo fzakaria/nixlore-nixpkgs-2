@@ -1,40 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] markdown-anki-decks: relax genanki constraint
-Date: Wed, 05 Jan 2022 22:01:00 +0000
-Message-ID: <153644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] markdown-anki-decks: relax genanki constraint
+Date: Wed, 05 Jan 2022 22:01:01 +0000
+Message-ID: <153644.patch.3611ceb86852@nixpkgs.nixlore.dev>
+In-Reply-To: <153644@nixpkgs.nixlore.dev>
+References: <153644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153644/commits/3611ceb86852576086f09f75b1dece39609374f5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/162947656)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153644
-base-commit: b94d6a297c4b4a062fb1c8ddf761b1ffe8d398e8
+ pkgs/tools/misc/markdown-anki-decks/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/markdown-anki-decks/default.nix b/pkgs/tools/misc/markdown-anki-decks/default.nix
+index 01a6d2933222..62c8ca86e6f0 100644
+--- a/pkgs/tools/misc/markdown-anki-decks/default.nix
++++ b/pkgs/tools/misc/markdown-anki-decks/default.nix
+@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
+     # No API changes.
+     substituteInPlace pyproject.toml \
+       --replace 'python-frontmatter = "^0.5.0"' 'python-frontmatter = "^1.0.0"' \
+-      --replace 'genanki = "^0.10.1"' 'genanki = "^0.11.0"' \
++      --replace 'genanki = "^0.10.1"' 'genanki = "*"' \
+       --replace 'typer = "^0.3.2"' 'typer = "^0.4.0"'
+   '';
+ 
