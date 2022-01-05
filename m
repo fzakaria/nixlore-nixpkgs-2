@@ -1,27 +1,15 @@
-From: "NeverBehave" <NeverBehave@users.noreply.github.com>
+From: "cschramm" <cschramm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] novnc: init at 1.3.0
-Date: Wed, 05 Jan 2022 20:02:40 +0000
-Message-ID: <153540.rc779102307@nixpkgs.nixlore.dev>
-In-Reply-To: <153540.rc778673474@nixpkgs.nixlore.dev>
-References: <153540@nixpkgs.nixlore.dev> <153540.rc778673474@nixpkgs.nixlore.dev>
+Subject: Re: linux-config-5.15.12 does not build
+Date: Wed, 05 Jan 2022 20:06:10 +0000
+Message-ID: <153493.c1006039578@nixpkgs.nixlore.dev>
+In-Reply-To: <153493@nixpkgs.nixlore.dev>
+References: <153493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153540#discussion_r779102307
-X-GitHub-Login: NeverBehave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153493#issuecomment-1006039578
+X-GitHub-Login: cschramm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/novnc/default.nix b/pkgs/tools/admin/novnc/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "VNC client web application";
-> +    homepage = "https://novnc.com";
-> +    license = with licenses; [ mpl20 ofl bsd3 bsd2 mit ];
-> +    maintainers = with maintainers; [ neverbehave ];
-> +    platforms = [ ];
-
-I placed in data/misc. Not sure if it is the best suited place tho
+Judging from other options like `NUMA` and `KEXEC_FILE` in the output it seems like it's not a 64 bit build of the kernel, although `system: "x86_64-linux"` hints at it. Those options do require a 64 bit build, though, so that they do not get read in that case. The condition for the SGX options is fixed in #153525, maybe that helps ... whatever the reason for the 32 bit build might be.
