@@ -1,27 +1,30 @@
-From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
+From: "Cogitri" <Cogitri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses: Refactor eclipse plugin support to leverage p2
-Date: Wed, 05 Jan 2022 09:54:01 +0000
-Message-ID: <148006.c1005536780@nixpkgs.nixlore.dev>
-In-Reply-To: <148006@nixpkgs.nixlore.dev>
-References: <148006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
+Date: Wed, 05 Jan 2022 16:39:34 +0000
+Message-ID: <147786.c1005886957@nixpkgs.nixlore.dev>
+In-Reply-To: <147786@nixpkgs.nixlore.dev>
+References: <147786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148006#issuecomment-1005536780
-X-GitHub-Login: eliasvasylenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#issuecomment-1005886957
+X-GitHub-Login: Cogitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So you do have to jump through some hoops to get MAT working with the chart feature. It's awkward that you manually have to wire up the dependency on Birt.
+@Madouura Are you sure that's from `asusd` from the latest version of this PR? The logs look like this for me:
 
-In normal use of Eclipse when you install a plugin they can resolve dependencies from any of the update sites configured on the eclipse instance. The release repo `https://download.eclipse.org/releases/2021-12/` would be configured by default, and so it'd be queried for the required BIRT plugins under the hood when you try to install MAT and everything would just work.
+```
+Jan 05 15:20:04 nixos systemd[1]: Stopped ASUS Notebook Control.
+Jan 05 15:20:04 nixos systemd[1]: asusd.service: Deactivated successfully.
+Jan 05 15:20:04 nixos systemd[1]: Stopping ASUS Notebook Control...
+Jan 05 15:20:04 nixos asusd[1185]: INFO: rog-supported v4.0.0
+Jan 05 15:20:04 nixos asusd[1185]: INFO:  rog-profiles v1.1.3
+Jan 05 15:20:04 nixos asusd[1185]: INFO:      rog-dbus v4.0.2
+Jan 05 15:20:04 nixos asusd[1185]: INFO:      rog-aura v1.1.0
+Jan 05 15:20:04 nixos asusd[1185]: INFO:     rog-anime v1.3.0
+Jan 05 15:20:04 nixos asusd[1185]: INFO:        daemon v4.0.7
+Jan 05 15:20:04 nixos systemd[1]: Started ASUS Notebook Control.
+```
 
-For now I think my way is fine, everything will work if you put a little extra energy in, you just have to be more explicit about dependencies. If you'll indulge me to speculate on some future work that could help here though...
-
-We could achieve better ergonomics in this case if we could find a version of the release repo that had a fixed content hash and use that as a default dependency for plugins. I believe this would also have allowed you to install MAT directly on "eclipse-platform" and not just "eclipse-jee".
-
-Now, the release repo is a composite repo, and I suspect the component repos, e.g. `https://download.eclipse.org/releases/2021-12/202112081000/` have fixed content, but I can't find any documentation which guarantees this. We could probably also find a snapshot archive of it somewhere.
-
-An alternative would be to build the release repo from source, which would be pretty cool. In turn we could define the different eclipses, "eclipse-jee" etc, in a consistent way in terms of "epp" meta-packages which depend on the release repo.
-
-One thing at a time though.
+Which would suggest that systemd is stopping it (for some reason)
