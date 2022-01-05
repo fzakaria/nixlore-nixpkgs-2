@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unicodedata2: 13.0.0-2 -> 14.0.0
-Date: Wed, 05 Jan 2022 21:07:35 +0000
-Message-ID: <151761.c1006077563@nixpkgs.nixlore.dev>
-In-Reply-To: <151761@nixpkgs.nixlore.dev>
-References: <151761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana: testnet cli init at 1.9.2
+Date: Wed, 05 Jan 2022 23:20:03 +0000
+Message-ID: <152055.c1006154157@nixpkgs.nixlore.dev>
+In-Reply-To: <152055@nixpkgs.nixlore.dev>
+References: <152055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151761#issuecomment-1006077563
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152055#issuecomment-1006154157
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+@ruuda you might be interested in this.
