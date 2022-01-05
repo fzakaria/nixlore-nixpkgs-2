@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "13r0ck" <13r0ck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.datafusion: init at 0.4.0
-Date: Wed, 05 Jan 2022 21:03:35 +0000
-Message-ID: <152763.c1006074988@nixpkgs.nixlore.dev>
-In-Reply-To: <152763@nixpkgs.nixlore.dev>
-References: <152763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popsicle: init at unstable-2021-12-20
+Date: Wed, 05 Jan 2022 23:42:57 +0000
+Message-ID: <152856.rc779209325@nixpkgs.nixlore.dev>
+In-Reply-To: <152856.rc776999453@nixpkgs.nixlore.dev>
+References: <152856@nixpkgs.nixlore.dev> <152856.rc776999453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152763#issuecomment-1006074988
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152856#discussion_r779209325
+X-GitHub-Login: 13r0ck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.datafusion
+> diff --git a/pkgs/tools/misc/popsicle/default.nix b/pkgs/tools/misc/popsicle/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    atk
+> +    gdk-pixbuf
+> +    gtk3
+> +  ] ++ (with rustPlatform; [
+> +    cargoSetupHook
+> +    rust.cargo
+> +    rust.rustc
+> +  ]);
+
+https://github.com/NixOS/nixpkgs/pull/152856#discussion_r777791497
