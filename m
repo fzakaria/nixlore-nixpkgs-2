@@ -1,27 +1,20 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird-sequoia: init 91.4.1+1.2.1
-Date: Wed, 05 Jan 2022 18:36:22 +0000
-Message-ID: <153590.rc779050298@nixpkgs.nixlore.dev>
-In-Reply-To: <153590.patch.afb9ca6df4a6@nixpkgs.nixlore.dev>
-References: <153590@nixpkgs.nixlore.dev> <153590.patch.afb9ca6df4a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] opentoonz: 1.4.0 -> 1.5.0
+Date: Wed, 05 Jan 2022 18:42:16 +0000
+Message-ID: <153627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153590#discussion_r779050298
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153627
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix b/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +      description = "Thunderbird with the Sequoia OpenPGP backend";
-> +      homepage = "https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp";
-> +      license = old.meta.license;
-> +      maintainers = with maintainers; [ puzzlewolf ];
-> +    };
-> +
-> +    buildCommand = ''
-> +      set -euo pipefail
+Bot-based backport to `release-21.11`, triggered by a label in #151500.
 
-I think these settings are already present during any build, so it's better to remove this line.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153627
+base-commit: 59fc3fd57fb868ff948860eee8127f33b87d10fa
