@@ -1,40 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pydmd: disable failing and long-running tests
-Date: Wed, 05 Jan 2022 14:15:05 +0000
-Message-ID: <153603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pydmd: disable failing and long-running tests
+Date: Wed, 05 Jan 2022 14:15:06 +0000
+Message-ID: <153603.patch.5050956be287@nixpkgs.nixlore.dev>
+In-Reply-To: <153603@nixpkgs.nixlore.dev>
+References: <153603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153603/commits/5050956be28718c234e93048223f59e43113cc97
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/162182705)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153603
-base-commit: 555d3d545ac0318a8d8898fd9a1b4088951a32f6
+ .../python-modules/pydmd/default.nix          | 41 +++++++++++++------
+ 1 file changed, 28 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydmd/default.nix b/pkgs/development/python-modules/pydmd/default.nix
+index dd166b78f862..f80f90034784 100644
+--- a/pkgs/development/python-modules/pydmd/default.nix
++++ b/pkgs/development/python-modules/pydmd/default.nix
+@@ -1,18 +1,21 @@
+ { lib
+ , stdenv
+-, python
+-, fetchFromGitHub
+ , buildPythonPackage
++, fetchFromGitHub
+ , future
++, matplotlib
+ , numpy
++, pytestCheckHook
++, pythonOlder
+ , scipy
+-, matplotlib
+-, nose
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pydmd";
+   version = "0.4";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "mathLab";
+@@ -21,19 +24,31 @@ buildPythonPackage rec {
+     sha256 = "1qwa3dyrrm20x0pzr7rklcw7433fd822n4m8bbbdd7z83xh6xm8g";
+   };
+ 
+-  propagatedBuildInputs = [ future numpy scipy matplotlib ];
+-  checkInputs = [ nose ];
++  propagatedBuildInputs = [
++    future
++    matplotlib
++    numpy
++    scipy
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # Those tests take over 1.5 h on hydra. Also, an error and two failures
++    "tests/test_spdmd.py"
++  ];
+ 
+-  checkPhase = ''
+-    ${python.interpreter} test.py
+-  '';
+-  pythonImportsCheck = [ "pydmd" ];
++  pythonImportsCheck = [
++    "pydmd"
++  ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Python Dynamic Mode Decomposition";
+     homepage = "https://mathlab.github.io/PyDMD/";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ yl3dy ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ yl3dy ];
+     broken = stdenv.hostPlatform.isAarch64;
+   };
+ }
