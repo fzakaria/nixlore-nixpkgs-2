@@ -1,31 +1,56 @@
 From: "Matt Wittmann" <mcwitt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] Use $ORIGIN in rpath
-Date: Wed, 05 Jan 2022 03:23:37 +0000
-Message-ID: <153542.patch.2ceec4db4c2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] Clean unnecessary string interpolation
+Date: Wed, 05 Jan 2022 03:23:38 +0000
+Message-ID: <153542.patch.cbc2d739d091@nixpkgs.nixlore.dev>
 In-Reply-To: <153542@nixpkgs.nixlore.dev>
 References: <153542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153542/commits/2ceec4db4c2a769ba89e26c3a9347d7b846c1a97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153542/commits/cbc2d739d0917791927218c64ae12119d6b57454
 X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/cudatoolkit/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../compilers/cudatoolkit/common.nix          | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-index da81b571fea7..6fc1c6dbcb96 100644
+index 6fc1c6dbcb96..ae394891b162 100644
 --- a/pkgs/development/compilers/cudatoolkit/common.nix
 +++ b/pkgs/development/compilers/cudatoolkit/common.nix
-@@ -208,7 +208,7 @@ stdenv.mkDerivation rec {
-     ${lib.optionalString (lib.versionAtLeast version "11") ''
-       while IFS= read -r -d $'\0' i; do
-         echo "patching $i..."
--        patchelf --set-rpath "$rpath:$out/target-linux-x64" $i
-+        patchelf --set-rpath "$rpath:\$ORIGIN" $i
-       done < <(find $out/target-linux-x64 -type f -name '*.so' -print0)
-     ''}
+@@ -205,12 +205,11 @@ stdenv.mkDerivation rec {
+         patchelf --set-rpath "$rpath2" --force-rpath $i
+       fi
+     done < <(find $out $lib $doc -type f -print0)
+-    ${lib.optionalString (lib.versionAtLeast version "11") ''
+-      while IFS= read -r -d $'\0' i; do
+-        echo "patching $i..."
+-        patchelf --set-rpath "$rpath:\$ORIGIN" $i
+-      done < <(find $out/target-linux-x64 -type f -name '*.so' -print0)
+-    ''}
++  '' + lib.optionalString (lib.versionAtLeast version "11") ''
++    while IFS= read -r -d $'\0' i; do
++      echo "patching $i..."
++      patchelf --set-rpath "$rpath:\$ORIGIN" $i
++    done < <(find $out/target-linux-x64 -type f -name '*.so' -print0)
    '';
+ 
+   # Set RPATH so that libcuda and other libraries in
+@@ -220,11 +219,10 @@ stdenv.mkDerivation rec {
+   # --force-rpath prevents changing RPATH (set above) to RUNPATH.
+   postFixup = ''
+     addOpenGLRunpath --force-rpath {$out,$lib}/lib/lib*.so
+-    ${lib.optionalString (lib.versionAtLeast version "11") ''
+-      addOpenGLRunpath $out/cuda_sanitizer_api/compute-sanitizer/*
+-      addOpenGLRunpath $out/cuda_sanitizer_api/compute-sanitizer/x86/*
+-      addOpenGLRunpath $out/target-linux-x64/*
+-    ''}
++  '' + lib.optionalString (lib.versionAtLeast version "11") ''
++    addOpenGLRunpath $out/cuda_sanitizer_api/compute-sanitizer/*
++    addOpenGLRunpath $out/cuda_sanitizer_api/compute-sanitizer/x86/*
++    addOpenGLRunpath $out/target-linux-x64/*
+   '';
+ 
+   # cuda-gdb doesn't run correctly when not using sandboxing, so
