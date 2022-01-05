@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdown-anki-decks: relax genanki constraint
-Date: Wed, 05 Jan 2022 22:06:03 +0000
-Message-ID: <153644.c1006115151@nixpkgs.nixlore.dev>
-In-Reply-To: <153644@nixpkgs.nixlore.dev>
-References: <153644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tinc: add mic92 maintainer
+Date: Wed, 05 Jan 2022 22:09:52 +0000
+Message-ID: <153625.r845111017@nixpkgs.nixlore.dev>
+In-Reply-To: <153625@nixpkgs.nixlore.dev>
+References: <153625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153644#issuecomment-1006115151
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153625#pullrequestreview-845111017
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- markdown-anki-decks
+Reviewed-by: 4z3 <4z3@users.noreply.github.com>
