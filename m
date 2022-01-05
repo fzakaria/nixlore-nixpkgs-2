@@ -1,34 +1,38 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] ghcWithPackages: remove check for GHC >= 6.12
-Date: Wed, 05 Jan 2022 01:51:50 +0000
-Message-ID: <153536.patch.f662c8be61bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] haskellPackages.callPackage: support returning functions
+Date: Wed, 05 Jan 2022 01:51:51 +0000
+Message-ID: <153536.patch.baaf9459d610@nixpkgs.nixlore.dev>
 In-Reply-To: <153536@nixpkgs.nixlore.dev>
 References: <153536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153536/commits/f662c8be61bb678797b18ae1874ad992e6102511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153536/commits/baaf9459d6105c243239289e1e82e3cdd5ac4809
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been quite a while since any version below that has been in use in
-nixpkgs, so this check is almost certainly safe to remove.
+Overrideable functions are possible by wrapping them as functors in an
+attribute set first and appending the overrideScope and override
+attributes later.
 ---
- pkgs/development/haskell-modules/with-packages-wrapper.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/haskell-modules/make-package-set.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index e5fe60a0ae5c..046f83e6db6c 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -9,9 +9,6 @@
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 62bcf7dc84c3..982041982503 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -87,8 +87,11 @@ let
+       drv = if lib.isFunction fn then fn else import fn;
+       auto = builtins.intersectAttrs (lib.functionArgs drv) scope;
  
- assert ghcLibdir != null -> (ghc.isGhcjs or false);
- 
--# This wrapper works only with GHC 6.12 or later.
--assert lib.versionOlder "6.12" ghc.version || ghc.isGhcjs || ghc.isHaLVM;
--
- # It's probably a good idea to include the library "ghc-paths" in the
- # compiler environment, because we have a specially patched version of
- # that package in Nix that honors these environment variables
++      # Converts a returned function to a functor attribute set if necessary
++      ensureAttrs = v: if builtins.isFunction v then { __functor = _: v; } else v;
++
+       # this wraps the `drv` function to add a `overrideScope` function to the result.
+-      drvScope = allArgs: drv allArgs // {
++      drvScope = allArgs: ensureAttrs (drv allArgs) // {
+         overrideScope = f:
+           let newScope = mkScope (fix' (extends f scope.__unfix__));
+           # note that we have to be careful here: `allArgs` includes the auto-arguments that
