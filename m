@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gcsfs: update homepage
-Date: Wed, 05 Jan 2022 15:46:33 +0000
-Message-ID: <153609.r844757736@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jan 2022 15:46:46 +0000
+Message-ID: <153609.merged.1641397606@nixpkgs.nixlore.dev>
 In-Reply-To: <153609@nixpkgs.nixlore.dev>
 References: <153609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153609#pullrequestreview-844757736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153609
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 95c43155e1f7c8151906dc6b9a37492985ad2805.
