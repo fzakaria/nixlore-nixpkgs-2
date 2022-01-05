@@ -1,19 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpxsee:_10.0_=E2=86=92_10.1?=
-Date: Wed, 05 Jan 2022 22:59:17 +0000
-Message-ID: <153641.r845142318@nixpkgs.nixlore.dev>
-In-Reply-To: <153641@nixpkgs.nixlore.dev>
-References: <153641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nixos/pipewire: add systemWide option
+Date: Wed, 05 Jan 2022 23:00:56 +0000
+Message-ID: <153651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153641#pullrequestreview-845142318
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153651
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Manual backport to `release-21.11`, triggered by manually opening [a pull request](https://github.com/NixOS/nixpkgs/pull/153651) to backport #153426.
 
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64. Runs, macos 10.15.
+* [ ]  Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes). 
+   * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153651
+base-commit: feed45d391471db2ecdbe5ba7aa301ab290a0c8f
