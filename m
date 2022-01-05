@@ -1,99 +1,38 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] berry: 0.1.7 -> 0.1.9
-Date: Wed, 05 Jan 2022 21:08:41 +0000
-Message-ID: <153640.patch.c37e7faf1f05@nixpkgs.nixlore.dev>
-In-Reply-To: <153640@nixpkgs.nixlore.dev>
-References: <153640@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gpxsee:_10.0_=E2=86=92_10.1?=
+Date: Wed, 05 Jan 2022 21:19:43 +0000
+Message-ID: <153641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153640/commits/c37e7faf1f055e0113e0766ef6d37f0e12b11f2e
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153641
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/berry/default.nix         | 44 +++++++++++++------
- 1 file changed, 31 insertions(+), 13 deletions(-)
+###### Motivation for this change
+[Changelog](https://build.opensuse.org/package/view_file/home:tumic:GPXSee/gpxsee/gpxsee.changes)
 
-diff --git a/pkgs/applications/window-managers/berry/default.nix b/pkgs/applications/window-managers/berry/default.nix
-index b2d28ca55f23..23aa8ff8201e 100644
---- a/pkgs/applications/window-managers/berry/default.nix
-+++ b/pkgs/applications/window-managers/berry/default.nix
-@@ -1,24 +1,35 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
-+, copyDesktopItems
-+, fontconfig
-+, freetype
- , libX11
- , libXext
- , libXft
- , libXinerama
--, fontconfig
--, freetype
-+, makeDesktopItem
-+, pkg-config
-+, which
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "berry";
--  version = "0.1.7";
-+  version = "0.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "JLErvin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-2kFVOE5l1KQvDb5KDL7y0p4M7awJLrxJF871cyc0YZ8=";
-+    hash = "sha256-E1kjqSv2eylJ/9EGcxQrJ2P7VaehyUiirk0TxlPWSnM=";
-   };
- 
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    pkg-config
-+    which
-+  ];
-+
-   buildInputs =[
-     libX11
-     libXext
-@@ -28,16 +39,21 @@ stdenv.mkDerivation rec {
-     freetype
-   ];
- 
--  preBuild = ''
--    makeFlagsArray+=( PREFIX="${placeholder "out"}"
--                      X11INC="${libX11.dev}/include"
--                      X11LIB="${libX11}/lib"
--                      XINERAMALIBS="-lXinerama"
--                      XINERAMAFLAGS="-DXINERAMA"
--                      FREETYPELIBS="-lfontconfig -lXft"
--                      FREETYPEINC="${freetype.dev}/include/freetype2" )
-+  preConfigure = ''
-+    patchShebangs configure
-   '';
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      exec = "berry";
-+      comment = meta.description;
-+      desktopName = "Berry Window Manager";
-+      genericName = "Berry Window Manager";
-+      categories = "Utility;";
-+    })
-+  ];
-+
-   meta = with lib; {
-     description = "A healthy, bite-sized window manager";
-     longDescription = ''
-@@ -59,3 +75,5 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-   };
- }
-+# TODO: report upstream that `which` is not POSIX; the `command` shell builtin
-+# should be used instead
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153641
+base-commit: 06509d51b4e43c081ae8e5162d2805b53d3176b8
