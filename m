@@ -1,44 +1,60 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/elasticsearch: fix crashes on large datanodes
-Date: Wed, 05 Jan 2022 13:19:05 +0000
-Message-ID: <153596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/elasticsearch: fix crashes on large datanodes
+Date: Wed, 05 Jan 2022 13:19:06 +0000
+Message-ID: <153596.patch.420f522dfaf3@nixpkgs.nixlore.dev>
+In-Reply-To: <153596@nixpkgs.nixlore.dev>
+References: <153596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153596/commits/420f522dfaf3cb15e18db8e9602d296c4d460738
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-3a1e1f062432fbc867502187972b37f7a6f9fe63 adds a poststart script that checks if ES successfully started by curling the HTTP endpoint. On nodes with a lot of data or slower disks, this might take longer than the default systemd startup timeout of 90 seconds.
-
-Additionally,
-- default restart behavior changed to "always"
-- restartIfChanged added as an option to services.elasticsearch
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/commit/3a1e1f062432fbc867502187972b37f7a6f9fe63 adds a poststart script that
+checks if ES successfully started by curling the HTTP endpoint. On nodes with a lot of data or slower disks,
+this might take longer than the default systemd startup timeout of 90 seconds.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153596
-base-commit: a173e35a9e624423dce0b42f566c1e922e1735d9
+ nixos/modules/services/search/elasticsearch.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/nixos/modules/services/search/elasticsearch.nix b/nixos/modules/services/search/elasticsearch.nix
+index 6df147be0c49..307bfee22385 100644
+--- a/nixos/modules/services/search/elasticsearch.nix
++++ b/nixos/modules/services/search/elasticsearch.nix
+@@ -143,6 +143,17 @@ in
+       example = lib.literalExpression "[ pkgs.elasticsearchPlugins.discovery-ec2 ]";
+     };
+ 
++    restartIfChanged  = mkOption {
++      type = types.bool;
++      description = ''
++        Automatically restart the service on config change.
++        This can be set to false to defer restarts on a server or cluster.
++        Please consider the security implications of inadvertently running an older version,
++        and the possibility of unexpected behavior caused by inconsistent versions across a cluster when disabling this option.
++      '';
++      default = true;
++    };
++
+   };
+ 
+   ###### implementation
+@@ -153,6 +164,7 @@ in
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" ];
+       path = [ pkgs.inetutils ];
++      inherit (cfg) restartIfChanged;
+       environment = {
+         ES_HOME = cfg.dataDir;
+         ES_JAVA_OPTS = toString cfg.extraJavaOptions;
+@@ -163,6 +175,8 @@ in
+         User = "elasticsearch";
+         PermissionsStartOnly = true;
+         LimitNOFILE = "1024000";
++        Restart = "always";
++        TimeoutStartSec = "infinity";
+       };
+       preStart = ''
+         ${optionalString (!config.boot.isContainer) ''
