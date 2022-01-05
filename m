@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: switch to fetchFromGitHub
-Date: Wed, 05 Jan 2022 21:04:10 +0000
-Message-ID: <153482.c1006075382@nixpkgs.nixlore.dev>
-In-Reply-To: <153482@nixpkgs.nixlore.dev>
-References: <153482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 7zz: 21.04 -> 21.07
+Date: Wed, 05 Jan 2022 21:08:08 +0000
+Message-ID: <153526.c1006077911@nixpkgs.nixlore.dev>
+In-Reply-To: <153526@nixpkgs.nixlore.dev>
+References: <153526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153482#issuecomment-1006075382
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153526#issuecomment-1006077911
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Stunkymonkey you probably have the other hash in your local nix store and therefore this doesn't get detected
+@peterhoeg Can you review this one? I think it is better to merge it as is.
