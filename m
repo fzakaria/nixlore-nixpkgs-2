@@ -1,21 +1,25 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obb: switch to fetchFromGitHub and passthru.tests
-Date: Wed, 05 Jan 2022 14:58:49 +0000
-Message-ID: <153601.c1005758928@nixpkgs.nixlore.dev>
-In-Reply-To: <153601@nixpkgs.nixlore.dev>
-References: <153601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: 2021.12.7 -> 2021.12.8
+Date: Wed, 05 Jan 2022 15:01:08 +0000
+Message-ID: <153599.rc778889260@nixpkgs.nixlore.dev>
+In-Reply-To: <153599.patch.feb634ba0c13@nixpkgs.nixlore.dev>
+References: <153599@nixpkgs.nixlore.dev> <153599.patch.feb634ba0c13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153601#issuecomment-1005758928
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153599#discussion_r778889260
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also @legendofmiracles the reason for removing the version check is just that it's literally not implemented yet in `v0.0.1` -- I lifted it from the `babashka` derivation originally, where it does work.
+> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+> @@ -335,7 +334,6 @@
+>      "google_translate" = ps: with ps; [ gtts ];
+>      "google_travel_time" = ps: with ps; [ googlemaps ];
+>      "google_wifi" = ps: with ps; [ ];
+> -    "gpmdp" = ps: with ps; [ websocket-client ];
 
-Oh, thanks for clarifying. That was indeed a misunderstanding :sweat_smile:
-
-
-@thiagokokada I agree, it's a clear design flaw. Maybe one that can somehow be fixed... 
-But current best practices want otherwise, and many other packages also do the same hack.
+```
+homeassistant/components/gpmdp/manifest.json
+4:  "disabled": "Integration has incompatible requirements.",
+```
