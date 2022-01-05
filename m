@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.einops: fixed tests
-Date: Tue, 04 Jan 2022 23:30:42 +0000
-Message-ID: <152291.c1005248730@nixpkgs.nixlore.dev>
-In-Reply-To: <152291@nixpkgs.nixlore.dev>
-References: <152291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable MEMPROF on aarch64+musl
+Date: Wed, 05 Jan 2022 01:42:11 +0000
+Message-ID: <152323.c1005309902@nixpkgs.nixlore.dev>
+In-Reply-To: <152323@nixpkgs.nixlore.dev>
+References: <152323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152291#issuecomment-1005248730
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152323#issuecomment-1005309902
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.einops
+@sternenseemann fairly certain #153463 would fix this as well.
