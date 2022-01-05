@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 5.1.0 -> 5.1.1
-Date: Wed, 05 Jan 2022 23:09:34 +0000
-Message-ID: <153648.c1006149056@nixpkgs.nixlore.dev>
-In-Reply-To: <153648@nixpkgs.nixlore.dev>
-References: <153648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grib-api: remove
+Date: Wed, 05 Jan 2022 23:17:45 +0000
+Message-ID: <153650.r845151925@nixpkgs.nixlore.dev>
+In-Reply-To: <153650@nixpkgs.nixlore.dev>
+References: <153650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153648#issuecomment-1006149056
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153650#pullrequestreview-845151925
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153648` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Thx.
 
-- rpcs3
-- wolfssl
+Reviewed-by: knedlsepp <knedlsepp@users.noreply.github.com>
