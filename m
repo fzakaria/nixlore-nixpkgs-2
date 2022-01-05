@@ -1,39 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "jonathanfishbein1" <jonathanfishbein1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] netbsd.compat: don't use musl's sys/cdefs.h
-Date: Wed, 05 Jan 2022 16:24:37 +0000
-Message-ID: <153615.patch.2b9c5958a10a@nixpkgs.nixlore.dev>
-In-Reply-To: <153615@nixpkgs.nixlore.dev>
-References: <153615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Add ritwickdey.liveserver
+Date: Wed, 05 Jan 2022 16:26:04 +0000
+Message-ID: <153616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153615/commits/2b9c5958a10affa63551166c281bcd36ea021674
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153616
+X-GitHub-Login: jonathanfishbein1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building glib statically, a Meson check would fail, because the
-check would interpret any warning as failure, and it would see the
-warning that the musl sys/cdefs.h emits about the file being
-deprecated.
----
- pkgs/os-specific/bsd/netbsd/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 7a6604afe641..25ac9ce451cc 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -192,6 +192,12 @@ in lib.makeScopeWithSplicing
-     configurePlatforms = [ "build" "host" ];
-     configureFlags = [
-       "--cache-file=config.cache"
-+    ] ++ lib.optionals stdenv.hostPlatform.isMusl [
-+      # We include this header in our musl package only for legacy
-+      # compatibility, and compat works fine without it (and having it
-+      # know about sys/cdefs.h breaks packages like glib when built
-+      # statically).
-+      "ac_cv_header_sys_cdefs_h=no"
-     ];
- 
-     nativeBuildInputs = with buildPackages.netbsd; commonDeps ++ [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153616
+base-commit: d80f6b3f0646ccaac37ed3000d36e4ca71c9aa22
