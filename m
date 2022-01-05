@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspell: switch to fetchFromGitHub
-Date: Wed, 05 Jan 2022 14:38:57 +0000
-Message-ID: <153483.merged.1641393537@nixpkgs.nixlore.dev>
-In-Reply-To: <153483@nixpkgs.nixlore.dev>
-References: <153483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.dbf: init at 1.1.0
+Date: Wed, 05 Jan 2022 14:41:03 +0000
+Message-ID: <153488.merged.1641393663@nixpkgs.nixlore.dev>
+In-Reply-To: <153488@nixpkgs.nixlore.dev>
+References: <153488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153483
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153488
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2ba22d47bfa21022997c6f0c30efc5c28116bd17.
+Merged into master as a207408aa280e2dbf1db0bbc23a01a25237b911b.
