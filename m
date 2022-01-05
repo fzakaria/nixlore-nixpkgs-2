@@ -1,29 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tinc: add mic92 maintainer
-Date: Wed, 05 Jan 2022 18:29:31 +0000
-Message-ID: <153625.patch.db2953eb199b@nixpkgs.nixlore.dev>
-In-Reply-To: <153625@nixpkgs.nixlore.dev>
-References: <153625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlykey: set the group correctly in the udev rule
+Date: Wed, 05 Jan 2022 18:29:37 +0000
+Message-ID: <153618.merged.1641407377@nixpkgs.nixlore.dev>
+In-Reply-To: <153618@nixpkgs.nixlore.dev>
+References: <153618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153625/commits/db2953eb199bf02328ba06f045b5592625cbd939
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153618
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/tinc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
-index 9db433fa0735..31731b60d484 100644
---- a/nixos/modules/services/networking/tinc.nix
-+++ b/nixos/modules/services/networking/tinc.nix
-@@ -435,5 +435,5 @@ in
-     );
-   };
- 
--  meta.maintainers = with maintainers; [ minijackson ];
-+  meta.maintainers = with maintainers; [ minijackson mic92 ];
- }
+Merged into master as 1a4a216bf519b6c0926bfc64e86c2503671f792a.
