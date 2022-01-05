@@ -1,17 +1,50 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bionic-prebuild: Export static libc, libm, libdl as well
-Date: Wed, 05 Jan 2022 06:55:56 +0000
-Message-ID: <153571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Export static libc, libm, libdl from the prebuilt crt as well.
+Date: Wed, 05 Jan 2022 06:55:57 +0000
+Message-ID: <153571.patch.cc545663cec6@nixpkgs.nixlore.dev>
+In-Reply-To: <153571@nixpkgs.nixlore.dev>
+References: <153571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153571/commits/cc545663cec6603e4c889c259a7f657e9f4229dc
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building static android (linux-bionic) binaries requires us to have access to static versions of libc, libm, libdl, ... Export those as well.
-
+Adds enable{Static,Shared} flags as well.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153571
-base-commit: fc06653254a1d8e3840fff5f3ad23a9adf8fc3c8
+ pkgs/os-specific/linux/bionic-prebuilt/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bionic-prebuilt/default.nix b/pkgs/os-specific/linux/bionic-prebuilt/default.nix
+index 920732a2020d..8fa17036c4ad 100644
+--- a/pkgs/os-specific/linux/bionic-prebuilt/default.nix
++++ b/pkgs/os-specific/linux/bionic-prebuilt/default.nix
+@@ -1,4 +1,6 @@
+-{ stdenvNoCC, lib, fetchzip, pkgs
++{ stdenv, stdenvNoCC, lib, fetchzip, pkgs
++, enableStatic ? stdenv.hostPlatform.isStatic
++, enableShared ? !stdenv.hostPlatform.isStatic
+ }:
+ let
+ 
+@@ -92,10 +94,17 @@ stdenvNoCC.mkDerivation rec {
+     cp -v ${prebuilt_crt.out}/*.o $out/lib/
+     cp -v ${prebuilt_crt.out}/libgcc.a $out/lib/
+     cp -v ${prebuilt_ndk_crt.out}/*.o $out/lib/
++  '' + lib.optionalString enableShared ''
+     for i in libc.so libm.so libdl.so liblog.so; do
+       cp -v ${prebuilt_libs.out}/$i $out/lib/
+     done
+-
++  '' + lib.optionalString enableStatic ''
++    # no liblog.a; while it's also part of the base libraries,
++    # it's only available as shared object in the prebuilts.
++    for i in libc.a libm.a libdl.a; do
++      cp -v ${prebuilt_ndk_crt.out}/$i $out/lib/
++    done
++  '' + ''
+     mkdir -p $dev/include
+     cp -v $out/include/*.h $dev/include/
+   '';
