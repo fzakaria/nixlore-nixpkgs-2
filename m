@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3{8,9}Packages.scikit-learn: 1.0.1 -> 1.0.2
-Date: Wed, 05 Jan 2022 12:31:19 +0000
-Message-ID: <153524.c1005646224@nixpkgs.nixlore.dev>
-In-Reply-To: <153524@nixpkgs.nixlore.dev>
-References: <153524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cura: 4.12 -> 4.13, fix build
+Date: Wed, 05 Jan 2022 12:35:16 +0000
+Message-ID: <153555.c1005648765@nixpkgs.nixlore.dev>
+In-Reply-To: <153555@nixpkgs.nixlore.dev>
+References: <153555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153524#issuecomment-1005646224
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153555#issuecomment-1005648765
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for clarification. I did not see your PR. If it is fixed, i am against back porting.
+> 4.12.1 ref no longer exists
+
+I still see it here: https://github.com/Ultimaker/Cura/releases/tag/4.12.1
