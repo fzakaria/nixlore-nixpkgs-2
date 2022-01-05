@@ -1,35 +1,28 @@
-From: "NelsonJeppesen" <NelsonJeppesen@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kitty-themes: init at unstable-2022-01-01
-Date: Wed, 05 Jan 2022 18:16:27 +0000
-Message-ID: <153505.c1005965849@nixpkgs.nixlore.dev>
-In-Reply-To: <153505@nixpkgs.nixlore.dev>
-References: <153505@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jan 2022 18:43:02 +0000
+Message-ID: <153505.rc779054976@nixpkgs.nixlore.dev>
+In-Reply-To: <153505.patch.aae194d8b236@nixpkgs.nixlore.dev>
+References: <153505@nixpkgs.nixlore.dev> <153505.patch.aae194d8b236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153505#issuecomment-1005965849
-X-GitHub-Login: NelsonJeppesen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153505#discussion_r779054976
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Luflosi Thank you for your feedback. I've made the changes requested. Added myself to maintainers and ran the check script 
+> diff --git a/pkgs/misc/kitty-themes/default.nix b/pkgs/misc/kitty-themes/default.nix
+> @@ -0,0 +1,28 @@
+> +{
+> +  fetchFromGitHub, lib, stdenv
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "kitty-themes";
+> +  version = "2021-01-01";
 
+```suggestion
+  version = "2022-01-01";
 ```
-❯ ./maintainers/scripts/check-maintainer-github-handles.sh
-Academic tradition requires you to cite works you base your article on.
-If you use programs that use GNU Parallel to process data for an article in a
-scientific publication, please cite:
-
-  Tange, O. (2021, December 22). GNU Parallel 20211222 ('Støjberg').
-  Zenodo. https://doi.org/10.5281/zenodo.5797028
-
-This helps funding further development; AND IT WON'T COST YOU A CENT.
-If you pay 10000 EUR you should feel free to use GNU Parallel without citing.
-
-More about funding GNU Parallel and the citation notice:
-https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice
-
-To silence this citation notice: run 'parallel --citation' once.
-
-OK!				NelsonJeppesen
-```
+The commit below is from January 2022 and not January 2021. Please also update the title of the pull request and the commit message.
