@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable X86_SGX{_KVM} on x86_64 only
-Date: Wed, 05 Jan 2022 16:55:02 +0000
-Message-ID: <153525.merged.1641401702@nixpkgs.nixlore.dev>
-In-Reply-To: <153525@nixpkgs.nixlore.dev>
-References: <153525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.capstone: fix invalid sourceRoot
+Date: Wed, 05 Jan 2022 17:07:05 +0000
+Message-ID: <153486.c1005909522@nixpkgs.nixlore.dev>
+In-Reply-To: <153486@nixpkgs.nixlore.dev>
+References: <153486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153525
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153486#issuecomment-1005909522
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4b954f87cb2daeae2e3198f26a16bb908a9bb6e.
+@jonringer That definitely makes more sense. Should I create a new PR for this, or would this be better handled in #153386?
