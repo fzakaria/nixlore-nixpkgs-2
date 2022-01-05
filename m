@@ -1,89 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydmd: disable failing and long-running tests
-Date: Wed, 05 Jan 2022 14:15:06 +0000
-Message-ID: <153603.patch.5050956be287@nixpkgs.nixlore.dev>
-In-Reply-To: <153603@nixpkgs.nixlore.dev>
-References: <153603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pkgs.path: Avoid copying when used via flake
+Date: Wed, 05 Jan 2022 14:16:47 +0000
+Message-ID: <153594.c1005722715@nixpkgs.nixlore.dev>
+In-Reply-To: <153594@nixpkgs.nixlore.dev>
+References: <153594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153603/commits/5050956be28718c234e93048223f59e43113cc97
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153594#issuecomment-1005722715
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pydmd/default.nix          | 41 +++++++++++++------
- 1 file changed, 28 insertions(+), 13 deletions(-)
+yes, that was without flakes, we ran `nix-instantiate -vvvvv /nix/store/mf2c1hpfds2fv501d1jc6pxc07qym974-nixpkgs/nixos -A config.system.build.manual`, where the store path in there was a freshly added checkout of your branch. hadn't even checked the flake case because we remembered the non-flake case would suffer.
 
-diff --git a/pkgs/development/python-modules/pydmd/default.nix b/pkgs/development/python-modules/pydmd/default.nix
-index dd166b78f862..f80f90034784 100644
---- a/pkgs/development/python-modules/pydmd/default.nix
-+++ b/pkgs/development/python-modules/pydmd/default.nix
-@@ -1,18 +1,21 @@
- { lib
- , stdenv
--, python
--, fetchFromGitHub
- , buildPythonPackage
-+, fetchFromGitHub
- , future
-+, matplotlib
- , numpy
-+, pytestCheckHook
-+, pythonOlder
- , scipy
--, matplotlib
--, nose
- }:
- 
- buildPythonPackage rec {
-   pname = "pydmd";
-   version = "0.4";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "mathLab";
-@@ -21,19 +24,31 @@ buildPythonPackage rec {
-     sha256 = "1qwa3dyrrm20x0pzr7rklcw7433fd822n4m8bbbdd7z83xh6xm8g";
-   };
- 
--  propagatedBuildInputs = [ future numpy scipy matplotlib ];
--  checkInputs = [ nose ];
-+  propagatedBuildInputs = [
-+    future
-+    matplotlib
-+    numpy
-+    scipy
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # Those tests take over 1.5 h on hydra. Also, an error and two failures
-+    "tests/test_spdmd.py"
-+  ];
- 
--  checkPhase = ''
--    ${python.interpreter} test.py
--  '';
--  pythonImportsCheck = [ "pydmd" ];
-+  pythonImportsCheck = [
-+    "pydmd"
-+  ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Python Dynamic Mode Decomposition";
-     homepage = "https://mathlab.github.io/PyDMD/";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ yl3dy ];
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ yl3dy ];
-     broken = stdenv.hostPlatform.isAarch64;
-   };
- }
+checked the flake case with your additional commit now though, and we still see a lot of copying happening:
+```❯ nix show-derivation /nix/store/6gjsp6s79qggw0sz9lnbl2bin8lhd6pq-lazy-options.json.drv
+{
+  "/nix/store/6gjsp6s79qggw0sz9lnbl2bin8lhd6pq-lazy-options.json.drv": {
+    "outputs": {
+      "out": {
+        "path": "/nix/store/za8h4fvkrnvyyrsf4936scfwq6afmad0-lazy-options.json"
+      }
+    },
+    "inputSrcs": [
+      "/nix/store/6b1v21x04fxr6w84nl8424xd2x6r304g-lib",
+      "/nix/store/9krlzvny65gdc8s7kpb6lkx8cd02c25b-default-builder.sh",
+      "/nix/store/an5jjcrjay229b0kfckyza3dnfif0kzh-nixos",
+      "/nix/store/ns935b2vvx5i7hwmlz8c8bdxz1frhhxm-pkgs-lib"
+    ],
+```
+
+not sure there's a good way to solve this if `builtins.storePath` isn't available from pure evaluations. the best we can think of right now is to inject a differentiator from the flake: if it's not present use `storePath`, if it is present pull `lazy-options.json` from a nixpkgs flake output that contains exactly the derivation required to build lazy-options
