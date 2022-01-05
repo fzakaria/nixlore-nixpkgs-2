@@ -1,24 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oocsi: 0.4.2 -> 0.4.3
-Date: Wed, 05 Jan 2022 22:58:41 +0000
-Message-ID: <153649.r845141954@nixpkgs.nixlore.dev>
-In-Reply-To: <153649@nixpkgs.nixlore.dev>
-References: <153649@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpxsee:_10.0_=E2=86=92_10.1?=
+Date: Wed, 05 Jan 2022 22:59:17 +0000
+Message-ID: <153641.r845142318@nixpkgs.nixlore.dev>
+In-Reply-To: <153641@nixpkgs.nixlore.dev>
+References: <153641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153649#pullrequestreview-845141954
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153641#pullrequestreview-845142318
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. Runs, macos 10.15.
 
-Result of nixpkgs-review pr 153649 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.oocsi
-- python39Packages.oocsi
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
