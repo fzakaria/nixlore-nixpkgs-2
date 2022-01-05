@@ -1,37 +1,20 @@
-From: "Will Cohen" <willcohen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.10.3.1053 -> 1.10.3.1058
-Date: Wed, 05 Jan 2022 19:09:22 +0000
-Message-ID: <153634.patch.20d414175fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <153634@nixpkgs.nixlore.dev>
-References: <153634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] chromium: 96.0.4664.110 -> 97.0.4692.71
+Date: Wed, 05 Jan 2022 19:13:47 +0000
+Message-ID: <153635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153634/commits/20d414175fbdc2f8917fdfe929a825cc85e8ace3
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153635
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #153523.
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 9fba39d70c7f..45dc35681c38 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clojure";
--  version = "1.10.3.1053";
-+  version = "1.10.3.1058";
- 
-   src = fetchurl {
-     # https://clojure.org/releases/tools
-     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
--    sha256 = "p91+Ylx8HQL/o3Pq4Pd1c9GAMiOXvJSw+09LGYLj5Wo=";
-+    sha256 = "guIQjiWyulITZZSjt/kCtU5qo4FG/2IK2rwBI6Ttfe0=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153635
+base-commit: bcadd7560fe20a61d29123818744854c814aa5e5
