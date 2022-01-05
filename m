@@ -1,12 +1,12 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] haskellPackages.hlint: bump latest version
-Date: Wed, 05 Jan 2022 01:51:47 +0000
-Message-ID: <153536.patch.882ecaa53044@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] haskellPackages.text-short: bump latest version to fix eval errors
+Date: Wed, 05 Jan 2022 01:51:48 +0000
+Message-ID: <153536.patch.11b0130ebd95@nixpkgs.nixlore.dev>
 In-Reply-To: <153536@nixpkgs.nixlore.dev>
 References: <153536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153536/commits/882ecaa53044af65cf6aab5d62802454cbf0e87d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153536/commits/11b0130ebd95bdef797e02a8c5b20ebbe2daa71c
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,28 +18,28 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 25c0873729d7..d20cbb9db25c 100644
+index d20cbb9db25c..558e43469dca 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -117,7 +117,7 @@ self: super: {
-   retry = dontCheck super.retry;
+@@ -147,7 +147,7 @@ self: super: {
+   # https://github.com/lspitzner/butcher/issues/7
+   butcher = doJailbreak super.butcher;
+   # Fixes a bug triggered on GHC 9.0.1
+-  text-short = self.text-short_0_1_4;
++  text-short = self.text-short_0_1_5;
  
-   # Hlint needs >= 3.3.4 for ghc 9 support.
--  hlint = doDistribute super.hlint_3_3_5;
-+  hlint = doDistribute super.hlint_3_3_6;
- 
-   # 2021-09-18: ghc-api-compat and ghc-lib-* need >= 9.0.x versions for hls and hlint
-   ghc-api-compat = doDistribute super.ghc-api-compat_9_0_1;
+   # 2021-09-18: The following plugins don‘t work yet on ghc9.
+   haskell-language-server = appendConfigureFlags [
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 3b73361d2399..7b083ce3584a 100644
+index 7b083ce3584a..1082f792e83d 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -233,7 +233,7 @@ self: super: {
-         rev = "77a9702e10b772a7695c08682cd4f450fd0e9e46";
-         sha256 = "0hpp3iw7m7w2abr8vb86gdz3x6c8lj119zxln933k90ia7bmk8jc";
-       };
--    } (super.hlint_3_3_5.overrideScope (self: super: {
-+    } (super.hlint_3_3_6.overrideScope (self: super: {
-       ghc-lib-parser = self.ghc-lib-parser_9_2_1_20211101;
-       ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_2_0_1;
-     }))
+@@ -221,7 +221,7 @@ self: super: {
+   semigroupoids = overrideCabal (drv: { postPatch = "sed -i -e 's,hashable >= 1.2.7.0  && < 1.4,hashable >= 1.2.7.0  \\&\\& < 1.5,' semigroupoids.cabal";}) super.semigroupoids;
+ 
+   # Tests have a circular dependency on quickcheck-instances
+-  text-short = dontCheck super.text-short_0_1_4;
++  text-short = dontCheck super.text-short_0_1_5;
+ 
+   # Use hlint from git for GHC 9.2.1 support
+   hlint = doDistribute (
