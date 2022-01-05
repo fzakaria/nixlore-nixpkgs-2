@@ -1,40 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.parsy: switch to pytestCheckHook
-Date: Wed, 05 Jan 2022 14:53:04 +0000
-Message-ID: <153608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.parsy: switch to pytestCheckHook
+Date: Wed, 05 Jan 2022 14:53:05 +0000
+Message-ID: <153608.patch.43a1e275c443@nixpkgs.nixlore.dev>
+In-Reply-To: <153608@nixpkgs.nixlore.dev>
+References: <153608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153608/commits/43a1e275c44395751c3ff5af09d2b1cc1b79e331
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/162162792)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153608
-base-commit: 190f4640acdeffe196118e209ec32a2589b8644b
+ .../python-modules/parsy/default.nix          | 22 +++++++++++++------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/parsy/default.nix b/pkgs/development/python-modules/parsy/default.nix
+index 53743052f4e4..149eea715dbd 100644
+--- a/pkgs/development/python-modules/parsy/default.nix
++++ b/pkgs/development/python-modules/parsy/default.nix
+@@ -1,21 +1,29 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder, pytest }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "parsy";
+   version = "1.4.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "7c411373e520e97431f0b390db9d2cfc5089bc1d33f4f1584d2cdc9e6368f302";
+   };
+ 
+-  checkInputs = [ pytest ];
+-
+-  checkPhase = ''
+-    py.test test/
+-  '';
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  disabled = pythonOlder "3.4";
++  pythonImportsCheck = [
++    "parsy"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/python-parsy/parsy";
