@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django_2: 2.2.24 -> 2.2.26; python3Packages.django_3: 3.2.9 -> 3.2.11
-Date: Wed, 05 Jan 2022 13:20:15 +0000
-Message-ID: <153477.c1005679495@nixpkgs.nixlore.dev>
-In-Reply-To: <153477@nixpkgs.nixlore.dev>
-References: <153477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{12,13,git}: disable new runtimes in useLLVM build
+Date: Wed, 05 Jan 2022 13:24:26 +0000
+Message-ID: <153463.c1005682486@nixpkgs.nixlore.dev>
+In-Reply-To: <153463@nixpkgs.nixlore.dev>
+References: <153463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153477#issuecomment-1005679495
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153463#issuecomment-1005682486
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #153597 for `staging-21.11`.
+If you use it, sure. I'm just a bit hesitant to backport stuff in some kind of conditional that the average nixpkgs user will never hit if there's no consumer in the stable channel.
