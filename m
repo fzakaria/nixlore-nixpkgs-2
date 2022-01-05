@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 7zz: 21.04 -> 21.07
-Date: Wed, 05 Jan 2022 21:08:08 +0000
-Message-ID: <153526.c1006077911@nixpkgs.nixlore.dev>
-In-Reply-To: <153526@nixpkgs.nixlore.dev>
-References: <153526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: add systemWide option
+Date: Wed, 05 Jan 2022 21:33:08 +0000
+Message-ID: <153426.merged.1641418388@nixpkgs.nixlore.dev>
+In-Reply-To: <153426@nixpkgs.nixlore.dev>
+References: <153426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153526#issuecomment-1006077911
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153426
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Can you review this one? I think it is better to merge it as is.
+Merged into master as 989238ec03360b6a2efc09f3ac969cd34a1d85ad.
