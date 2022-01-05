@@ -1,15 +1,58 @@
-From: "cschramm" <cschramm@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-config-5.15.12 does not build
-Date: Wed, 05 Jan 2022 20:06:10 +0000
-Message-ID: <153493.c1006039578@nixpkgs.nixlore.dev>
-In-Reply-To: <153493@nixpkgs.nixlore.dev>
-References: <153493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: switch to fetchFromGitHub
+Date: Wed, 05 Jan 2022 20:09:45 +0000
+Message-ID: <153482.c1006041794@nixpkgs.nixlore.dev>
+In-Reply-To: <153482@nixpkgs.nixlore.dev>
+References: <153482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153493#issuecomment-1006039578
-X-GitHub-Login: cschramm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153482#issuecomment-1006041794
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Judging from other options like `NUMA` and `KEXEC_FILE` in the output it seems like it's not a 64 bit build of the kernel, although `system: "x86_64-linux"` hints at it. Those options do require a 64 bit build, though, so that they do not get read in that case. The condition for the SGX options is fixed in #153525, maybe that helps ... whatever the reason for the 32 bit build might be.
+Result of `nixpkgs-review pr 153482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- grass
+
+  36 packages built:
+
+- LASzip2
+- cloudcompare
+- fehlstart
+- graphene-hardened-malloc
+- keybinder
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.archive_tool
+- kodiPackages.iagl
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.libretro
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-snes9x
+- kodiPackages.netflix
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-sftp
+- libLAS
+- libcangjie
+- libcec
+- lxpanel
+- moonlight-embedded
+- python38Packages.pycangjie
+- python38Packages.pycec
+- python39Packages.pycangjie
+- python39Packages.pycec
