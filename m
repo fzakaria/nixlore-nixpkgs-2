@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] box2d: make src name independent
-Date: Wed, 05 Jan 2022 07:27:07 +0000
-Message-ID: <153567.c1005443838@nixpkgs.nixlore.dev>
-In-Reply-To: <153567@nixpkgs.nixlore.dev>
-References: <153567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bionic-prebuild: Export static libc, libm, libdl as well
+Date: Wed, 05 Jan 2022 07:28:09 +0000
+Message-ID: <153571.r844283948@nixpkgs.nixlore.dev>
+In-Reply-To: <153571@nixpkgs.nixlore.dev>
+References: <153571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153567#issuecomment-1005443838
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153571#pullrequestreview-844283948
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Stupid question: isn't it a postUnpack thing not prePatch?
+Approved.
 
-No, you haven't done `cd $sourceRoot` yet
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
