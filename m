@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: refactor tokens handling
-Date: Tue, 04 Jan 2022 19:55:17 +0000
-Message-ID: <148164.c1005125366@nixpkgs.nixlore.dev>
-In-Reply-To: <148164@nixpkgs.nixlore.dev>
-References: <148164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg-portals: add portals to systemPackages
+Date: Wed, 05 Jan 2022 00:38:07 +0000
+Message-ID: <148344.c1005281739@nixpkgs.nixlore.dev>
+In-Reply-To: <148344@nixpkgs.nixlore.dev>
+References: <148344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148164#issuecomment-1005125366
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#issuecomment-1005281739
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #153511 for `release-21.11`.
+I'd say the `pkgs.runCommand` solution seems cleaner than pathsToLink, especially considering how unclear this whole situation is. I'm be okay with merging that. Maybe do it only for the kde portal and only if that is enabled, to further reduce clutter?
