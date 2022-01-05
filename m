@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "apppppppple" <apppppppple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: Rework activation script restarts
-Date: Wed, 05 Jan 2022 12:05:53 +0000
-Message-ID: <150859.c1005628678@nixpkgs.nixlore.dev>
-In-Reply-To: <150859@nixpkgs.nixlore.dev>
-References: <150859@nixpkgs.nixlore.dev>
+Subject: Re: TLP fails to find config
+Date: Wed, 05 Jan 2022 12:18:44 +0000
+Message-ID: <150672.c1005637826@nixpkgs.nixlore.dev>
+In-Reply-To: <150672@nixpkgs.nixlore.dev>
+References: <150672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150859#issuecomment-1005628678
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150672#issuecomment-1005637826
+X-GitHub-Login: apppppppple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test switchTest
+Thanks! Out of curiosity, what is the TLP package used for? Is it just implementation details of the service or does it serve a different purpose?
