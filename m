@@ -1,41 +1,19 @@
-From: "jonathanfishbein1" <jonathanfishbein@protonmail.com>
+From: "Parasrah" <Parasrah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vscode-extensions.ritwickdey.liveserver: init at 5.6.1
-Date: Wed, 05 Jan 2022 16:26:09 +0000
-Message-ID: <153616.patch.3423f4593855@nixpkgs.nixlore.dev>
-In-Reply-To: <153616@nixpkgs.nixlore.dev>
-References: <153616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.9.2 -> 3.10.0
+Date: Wed, 05 Jan 2022 16:26:56 +0000
+Message-ID: <153562.r844804446@nixpkgs.nixlore.dev>
+In-Reply-To: <153562@nixpkgs.nixlore.dev>
+References: <153562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153616/commits/3423f4593855657b457169733b50cd6962391313
-X-GitHub-Login: jonathanfishbein1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153562#pullrequestreview-844804446
+X-GitHub-Login: Parasrah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Approved.
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index c71d373e1e16..cd5068da29ca 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1047,6 +1047,18 @@ let
-         };
-       };
- 
-+      ritwickdey.liveserver = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "liveserver";
-+          publisher = "ritwickdey";
-+          version = "5.6.1";
-+          sha256 = "sha256-QPMZMttYV+dQfWTniA7nko7kXukqU9g6Wj5YDYfL6hw=";
-+        };
-+        meta = with lib; {
-+          license = licenses.mit;
-+        };
-+      };
-+
-       llvm-vs-code-extensions.vscode-clangd = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "vscode-clangd";
+built on linux, everything seems to be working
+
+Reviewed-by: Parasrah <Parasrah@users.noreply.github.com>
