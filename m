@@ -1,40 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: 7.80.0 -> 7.81.0
-Date: Wed, 05 Jan 2022 23:05:29 +0000
-Message-ID: <153653.patch.20b0e16c3294@nixpkgs.nixlore.dev>
-In-Reply-To: <153653@nixpkgs.nixlore.dev>
-References: <153653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] onlykey: set the group correctly in the udev rule
+Date: Wed, 05 Jan 2022 23:05:37 +0000
+Message-ID: <153626.merged.1641423937@nixpkgs.nixlore.dev>
+In-Reply-To: <153626@nixpkgs.nixlore.dev>
+References: <153626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153653/commits/20b0e16c329467b563e3d9edf9dd60ba72f38f70
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153626
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.se/changes.html#7_81_0
----
- pkgs/tools/networking/curl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index a5abbc26a741..c3ca81c7c66a 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -43,14 +43,14 @@ assert gssSupport -> libkrb5 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "curl";
--  version = "7.80.0";
-+  version = "7.81.0";
- 
-   src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/${pname}-${version}.tar.bz2"
-       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] pname}-${version}/${pname}-${version}.tar.bz2"
-     ];
--    sha256 = "170qb2w2p5fga0vqhhnzi417z4h4vy764sz16pzhm5fd9471a3fx";
-+    sha256 = "sha256-Hno41wGOwGDx8W34OYVPCInpThIsTPpdOjfC3Fbx4lg=";
-   };
- 
-   patches = [
+Merged into release-21.11 as e67c94a1adbb5cf8a0448bc9c434589b2dd293c2.
