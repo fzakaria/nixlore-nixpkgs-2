@@ -1,24 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update alsa packages
-Date: Wed, 05 Jan 2022 16:56:16 +0000
-Message-ID: <151357.rc778981939@nixpkgs.nixlore.dev>
-In-Reply-To: <151357.patch.d7cb7ec41650@nixpkgs.nixlore.dev>
-References: <151357@nixpkgs.nixlore.dev> <151357.patch.d7cb7ec41650@nixpkgs.nixlore.dev>
+Subject: Re: Regressions due to a boost bump
+Date: Wed, 05 Jan 2022 18:12:11 +0000
+Message-ID: <151469.c1005959330@nixpkgs.nixlore.dev>
+In-Reply-To: <151469@nixpkgs.nixlore.dev>
+References: <151469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151357#discussion_r778981939
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151469#issuecomment-1005959330
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
-> @@ -43,5 +34,6 @@ stdenv.mkDerivation rec {
->  
->      license = licenses.lgpl21Plus;
->      platforms = platforms.linux;
-> +    maintainers = [ maintainers.l-as ];
-
-```suggestion
-    maintainers = with maintainers; [ l-as ];
-```
+colobot fixed with #153130
