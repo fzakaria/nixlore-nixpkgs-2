@@ -1,40 +1,76 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomad: 1.1.8 -> 1.2.3
-Date: Wed, 05 Jan 2022 01:08:57 +0000
-Message-ID: <153533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomad: 1.1.8 -> 1.2.3
+Date: Wed, 05 Jan 2022 01:08:58 +0000
+Message-ID: <153533.patch.4c6570f29cdc@nixpkgs.nixlore.dev>
+In-Reply-To: <153533@nixpkgs.nixlore.dev>
+References: <153533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153533/commits/4c6570f29cdce7977d13b61786a79efa76a3d504
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update to most recent nomad version 1.2.3
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153533
-base-commit: 6b1102d94bac18d5e8d3907e5f71abf9b1766cea
+ pkgs/applications/networking/cluster/nomad/1.2.nix   | 12 ++++++++++++
+ .../networking/cluster/nomad/generic.nix             |  2 +-
+ pkgs/top-level/all-packages.nix                      |  7 ++++++-
+ 3 files changed, 19 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/networking/cluster/nomad/1.2.nix
+
+diff --git a/pkgs/applications/networking/cluster/nomad/1.2.nix b/pkgs/applications/networking/cluster/nomad/1.2.nix
+new file mode 100644
+index 000000000000..1bf38a8457b5
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/nomad/1.2.nix
+@@ -0,0 +1,12 @@
++{ callPackage
++, buildGoModule
++, nvidia_x11
++, nvidiaGpuSupport
++}:
++
++callPackage ./genericModule.nix {
++  inherit buildGoModule nvidia_x11 nvidiaGpuSupport;
++  version = "1.2.3";
++  sha256 = "0qjj1pnq2yv4r8dv03m08ii4118drjnswf4n1r95dqh8j3bymv5i";
++  vendorSha256 = "0djh2184yg4b656wbhzxg1q1hsdnbrwsk79vc0426d0mqbzyy7dx";
++}
+diff --git a/pkgs/applications/networking/cluster/nomad/generic.nix b/pkgs/applications/networking/cluster/nomad/generic.nix
+index 586308dd424f..c028e476020a 100644
+--- a/pkgs/applications/networking/cluster/nomad/generic.nix
++++ b/pkgs/applications/networking/cluster/nomad/generic.nix
+@@ -44,6 +44,6 @@ buildGoPackage rec {
+     description = "A Distributed, Highly Available, Datacenter-Aware Scheduler";
+     platforms = platforms.unix;
+     license = licenses.mpl20;
+-    maintainers = with maintainers; [ rushmorem pradeepchhetri endocrimes maxeaubrey ];
++    maintainers = with maintainers; [ rushmorem pradeepchhetri endocrimes maxeaubrey techknowlogick ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b6dc7344b9f..edb280a2aa0c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8071,7 +8071,7 @@ with pkgs;
+ 
+   noip = callPackage ../tools/networking/noip { };
+ 
+-  nomad = nomad_1_1;
++  nomad = nomad_1_2;
+ 
+   # Nomad never updates major go versions within a release series and is unsupported
+   # on Go versions that it did not ship with. Due to historic bugs when compiled
+@@ -8088,6 +8088,11 @@ with pkgs;
+     inherit (linuxPackages) nvidia_x11;
+     nvidiaGpuSupport = config.cudaSupport or false;
+   };
++  nomad_1_2 = callPackage ../applications/networking/cluster/nomad/1.2.nix {
++    buildGoModule = buildGo117Module;
++    inherit (linuxPackages) nvidia_x11;
++    nvidiaGpuSupport = config.cudaSupport or false;
++  };
+ 
+   nomad-autoscaler = callPackage ../applications/networking/cluster/nomad-autoscaler { };
+ 
