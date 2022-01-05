@@ -1,15 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentoonz: 1.4.0 -> 1.5.0
-Date: Wed, 05 Jan 2022 18:42:18 +0000
-Message-ID: <151500.c1005984200@nixpkgs.nixlore.dev>
-In-Reply-To: <151500@nixpkgs.nixlore.dev>
-References: <151500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update alsa packages
+Date: Wed, 05 Jan 2022 23:34:54 +0000
+Message-ID: <151357.rc779206556@nixpkgs.nixlore.dev>
+In-Reply-To: <151357.rc778979717@nixpkgs.nixlore.dev>
+References: <151357@nixpkgs.nixlore.dev> <151357.rc778979717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151500#issuecomment-1005984200
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151357#discussion_r779206556
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #153627 for `release-21.11`.
+> diff --git a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
+> @@ -7,24 +7,15 @@
+> [...]
+>    pname = "alsa-lib";
+> -  version = "1.2.5.1";
+> +  version = "1.2.6.1";
+>  
+>    src = fetchurl {
+>      url = "mirror://alsa/lib/${pname}-${version}.tar.bz2";
+> -    sha256 = "sha256-YoQh2VDOyvI03j+JnVIMCmkjMTyWStdR/6wIHfMxQ44=";
+> +    sha256 = "rVgpk9Us21+xWaC+q2CmrFfqsMwb34XcTbbWGX8CMz8=";
+
+\*
+```suggestion
+    sha256 = "sha256-rVgpk9Us21+xWaC+q2CmrFfqsMwb34XcTbbWGX8CMz8=";
+```
