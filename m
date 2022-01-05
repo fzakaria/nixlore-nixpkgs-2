@@ -1,45 +1,91 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] misc updates
-Date: Wed, 05 Jan 2022 21:08:35 +0000
-Message-ID: <153640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] udevil: refactor
+Date: Wed, 05 Jan 2022 21:08:36 +0000
+Message-ID: <153640.patch.12146d9eb5dd@nixpkgs.nixlore.dev>
+In-Reply-To: <153640@nixpkgs.nixlore.dev>
+References: <153640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153640/commits/12146d9eb5dd15dd963d5b45ab273ba155f46d1f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-udevil: refactor
-grc: update meta.homepage
-udiskie: 2.3.3 -> 2.4.0
-ppsspp: 1.11 -> 1.12.3
-pekwm: 0.1.18 -> 0.2.1
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153640
-base-commit: 7dae53c963e2710f46a896dbad480c4738eb0b96
+ pkgs/applications/misc/udevil/default.nix | 44 ++++++++++++++++-------
+ 1 file changed, 31 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/misc/udevil/default.nix b/pkgs/applications/misc/udevil/default.nix
+index 9d1df5245edc..536d800001b2 100644
+--- a/pkgs/applications/misc/udevil/default.nix
++++ b/pkgs/applications/misc/udevil/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, stdenv, fetchFromGitHub, intltool, glib, pkg-config, udev, util-linux, acl }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, acl
++, glib
++, intltool
++, pkg-config
++, udev
++, util-linux
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "udevil";
+@@ -13,32 +22,41 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ intltool glib udev ];
++  buildInputs = [
++    glib
++    intltool
++    udev
++  ];
+ 
+-  configurePhase = ''
++  preConfigure = ''
+     substituteInPlace src/Makefile.in --replace "-o root -g root" ""
+     # do not set setuid bit in nix store
+     substituteInPlace src/Makefile.in --replace 4755 0755
+-    ./configure \
+-      --prefix=$out \
+-      --with-mount-prog=${util-linux}/bin/mount \
+-      --with-umount-prog=${util-linux}/bin/umount \
+-      --with-losetup-prog=${util-linux}/bin/losetup \
+-      --with-setfacl-prog=${acl.bin}/bin/setfacl \
+-      --sysconfdir=$prefix/etc
+   '';
+ 
++  configureFlags = [
++    "--with-mount-prog=${util-linux}/bin/mount"
++    "--with-umount-prog=${util-linux}/bin/umount"
++    "--with-losetup-prog=${util-linux}/bin/losetup"
++    "--with-setfacl-prog=${acl.bin}/bin/setfacl"
++    "--sysconfdir=${placeholder "out"}/etc"
++  ];
++
+   postInstall = ''
+     substituteInPlace $out/lib/systemd/system/devmon@.service \
+       --replace /usr/bin/devmon "$out/bin/devmon"
+   '';
+ 
+-  patches = [ ./device-info-sys-stat.patch ];
++  patches = [
++    # sys/stat.h header missing on src/device-info.h
++    ./device-info-sys-stat.patch
++  ];
+ 
+   meta = with lib; {
+-    description = "A command line Linux program which mounts and unmounts removable devices without a password, shows device info, and monitors device changes";
+     homepage = "https://ignorantguru.github.io/udevil/";
+-    platforms = platforms.linux;
++    description = "Mount without password";
+     license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.linux;
+   };
+ }
