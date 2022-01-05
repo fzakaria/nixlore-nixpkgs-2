@@ -1,91 +1,57 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] udiskie: 2.3.3 -> 2.4.0
-Date: Wed, 05 Jan 2022 21:08:38 +0000
-Message-ID: <153640.patch.21b86cc7e5a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] ppsspp: 1.11 -> 1.12.3
+Date: Wed, 05 Jan 2022 21:08:39 +0000
+Message-ID: <153640.patch.a06818a26553@nixpkgs.nixlore.dev>
 In-Reply-To: <153640@nixpkgs.nixlore.dev>
 References: <153640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153640/commits/21b86cc7e5a05997a538df850de2eb6a4240be91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153640/commits/a06818a265538519caa52ab868cb9eadf6ade637
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/udiskie/default.nix | 18 +++++++++++-------
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 12 insertions(+), 8 deletions(-)
+ pkgs/misc/emulators/ppsspp/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/misc/udiskie/default.nix b/pkgs/applications/misc/udiskie/default.nix
-index 7563fa0ca3d6..fb9c7021b15b 100644
---- a/pkgs/applications/misc/udiskie/default.nix
-+++ b/pkgs/applications/misc/udiskie/default.nix
-@@ -1,7 +1,7 @@
- { lib
+diff --git a/pkgs/misc/emulators/ppsspp/default.nix b/pkgs/misc/emulators/ppsspp/default.nix
+index 124b8cb8e690..b84d18a4e7a0 100644
+--- a/pkgs/misc/emulators/ppsspp/default.nix
++++ b/pkgs/misc/emulators/ppsspp/default.nix
+@@ -1,6 +1,5 @@
+ { mkDerivation
  , fetchFromGitHub
--, asciidoc-full
- , buildPythonApplication
-+, asciidoc-full
- , docopt
- , gettext
- , gobject-introspection
-@@ -19,15 +19,17 @@
+-, fetchpatch
+ , SDL2
+ , cmake
+ , ffmpeg
+@@ -17,25 +16,16 @@
  
- buildPythonApplication rec {
-   pname = "udiskie";
--  version = "2.3.3";
-+  version = "2.4.0";
+ mkDerivation rec {
+   pname = "ppsspp";
+-  version = "1.11";
++  version = "1.12.3";
  
    src = fetchFromGitHub {
-     owner = "coldfix";
-     repo = "udiskie";
+     owner = "hrydgard";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-OeNAcL7jd8GiPVUGxWwX4N/G/jzxfyifaoSD/hXXwyM=";
-+    hash = "sha256-T4kMPMXfehZT7P+TOd1llR2TbHPA/quNL545xxlmJfE=";
+     fetchSubmodules = true;
+-    sha256 = "sha256-vfp/vacIItlPP5dR7jzDT7oOUNFnjvvdR46yi79EJKU=";
++    sha256 = "sha256-S16rTB0svksW5MwrPV/+qpTK4uKZ7mFcmbOyEmMmzhY=";
    };
  
-+  outputs = [ "out" "man" ];
-+
-   nativeBuildInputs = [
-     asciidoc-full # Man page
-     gettext
-@@ -40,7 +42,7 @@ buildPythonApplication rec {
-     gtk3
-     libappindicator-gtk3
-     libnotify
--    librsvg # Because it uses SVG icons
-+    librsvg # SVG icons
-     udisks2
-   ];
- 
-@@ -50,11 +52,13 @@ buildPythonApplication rec {
-     pyyaml
-   ];
- 
--  postBuild = "make -C doc";
-+  postBuild = ''
-+    make -C doc
-+  '';
- 
-   postInstall = ''
--    mkdir -p $out/share/man/man8
--    cp -v doc/udiskie.8 $out/share/man/man8/
-+    mkdir -p $man/share/man/man8
-+    cp -v doc/udiskie.8 $man/share/man/man8/
-   '';
- 
-   checkInputs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8125d0ad73d0..1f949fd8ef13 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28370,7 +28370,7 @@ with pkgs;
- 
-   udevil = callPackage ../applications/misc/udevil {};
- 
--  udiskie = python3Packages.callPackage ../applications/misc/udiskie { };
-+  udiskie = python3.pkgs.callPackage ../applications/misc/udiskie { };
- 
-   sacc = callPackage ../applications/networking/gopher/sacc { };
- 
+-  patches = [
+-     # fix compability with ffmpeg 4.4, remove on next release after 1.11
+-    (fetchpatch {
+-      name = "fix_ffmpeg_4.4.patch";
+-      url = "https://patch-diff.githubusercontent.com/raw/hrydgard/ppsspp/pull/14176.patch";
+-      sha256 = "sha256-ecDoOydaLfL6+eFpahcO1TnRl866mZZVHlr6Qrib1mo=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace git-version.cmake --replace unknown ${src.rev}
+     substituteInPlace UI/NativeApp.cpp --replace /usr/share $out/share
