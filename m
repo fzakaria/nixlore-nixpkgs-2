@@ -1,31 +1,20 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoin-classic.src: fix sha
-Date: Wed, 05 Jan 2022 06:14:06 +0000
-Message-ID: <153568.patch.e604394699d9@nixpkgs.nixlore.dev>
-In-Reply-To: <153568@nixpkgs.nixlore.dev>
-References: <153568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] Gajim fixes
+Date: Wed, 05 Jan 2022 06:15:22 +0000
+Message-ID: <153569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153568/commits/e604394699d95482f3cf8e792cdb7666ac9407a9
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153569
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/bitcoin-classic/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #153518.
 
-diff --git a/pkgs/applications/blockchains/bitcoin-classic/default.nix b/pkgs/applications/blockchains/bitcoin-classic/default.nix
-index 533e3c7dca6e..8aacb50a1b54 100644
---- a/pkgs/applications/blockchains/bitcoin-classic/default.nix
-+++ b/pkgs/applications/blockchains/bitcoin-classic/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     owner = "bitcoinclassic";
-     repo = "bitcoinclassic";
-     rev = "v${version}";
--    sha256 = "sha256-V1cOB5FLotGS5jup/aVaiDiyr/v2KJ2SLcIu/Hrjuwk=";
-+    sha256 = "sha256-fVmFD1B4kKoejd2cmPPF5TJJQTAA6AVsGlVY8IIUNK4=";
-   };
- 
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153569
+base-commit: d1029cdb3cae4e57c005f1e18ed38ca3cf8da735
