@@ -1,17 +1,15 @@
-From: "karnawhat" <karnawhat@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XQuartz does not display anything on screen
-Date: Tue, 04 Jan 2022 21:59:28 +0000
-Message-ID: <151816.c1005201263@nixpkgs.nixlore.dev>
-In-Reply-To: <151816@nixpkgs.nixlore.dev>
-References: <151816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: Add settings option
+Date: Wed, 05 Jan 2022 00:08:48 +0000
+Message-ID: <152029.c1005267669@nixpkgs.nixlore.dev>
+In-Reply-To: <152029@nixpkgs.nixlore.dev>
+References: <152029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151816#issuecomment-1005201263
-X-GitHub-Login: karnawhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152029#issuecomment-1005267669
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan Any pointers on what might be the issue here? The only thing I can think of is upgrading XQuartz to the latest version (2.8.1) with the following (new) compilation [instructions](https://github.com/XQuartz/XQuartz/blob/XQuartz-2.8.1/compile.sh).
-
-Additionally, the current version of XQuartz as defined in `nixpkgs` is confusing. Rather than inherit the `xorg-server` version, we should use the official version provided by the authors.
+@aanderse I think this can be merged now :)
