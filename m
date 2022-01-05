@@ -1,15 +1,15 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: add support for aarch64-darwin
-Date: Wed, 05 Jan 2022 07:46:33 +0000
-Message-ID: <152800.c1005453232@nixpkgs.nixlore.dev>
-In-Reply-To: <152800@nixpkgs.nixlore.dev>
-References: <152800@nixpkgs.nixlore.dev>
+Subject: Re: [haskell-updates] Packages fail with a linker error on darwin
+Date: Wed, 05 Jan 2022 08:56:16 +0000
+Message-ID: <152859.c1005495472@nixpkgs.nixlore.dev>
+In-Reply-To: <152859@nixpkgs.nixlore.dev>
+References: <152859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152800#issuecomment-1005453232
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152859#issuecomment-1005495472
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos it works with my project's testsuite, it's a standalone binary on macos that nix downloads from release page so I'm not sure how that can segfault (the only idea is a mismatch between chromedriver and chrome version)
+Note that this issue is not really solved, we just worked around the worst instances. We are continuing to see new corruption-related problems in darwin builds.
