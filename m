@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Regressions due to a boost bump
-Date: Wed, 05 Jan 2022 18:12:11 +0000
-Message-ID: <151469.c1005959330@nixpkgs.nixlore.dev>
-In-Reply-To: <151469@nixpkgs.nixlore.dev>
-References: <151469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentoonz: 1.4.0 -> 1.5.0
+Date: Wed, 05 Jan 2022 18:38:07 +0000
+Message-ID: <151500.merged.1641407887@nixpkgs.nixlore.dev>
+In-Reply-To: <151500@nixpkgs.nixlore.dev>
+References: <151500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151469#issuecomment-1005959330
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151500
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-colobot fixed with #153130
+Merged into master as 2f8299f32199cbb0a8049bd422fd98842781dced.
