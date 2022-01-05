@@ -1,41 +1,32 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: Don't pass `--impure` to realization when building flake remotely and impurely
-Date: Wed, 05 Jan 2022 09:59:15 +0000
-Message-ID: <153583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: Don't pass `--impure` to realization when building flake remotely and impurely
+Date: Wed, 05 Jan 2022 09:59:16 +0000
+Message-ID: <153583.patch.cc24ae89dbc1@nixpkgs.nixlore.dev>
+In-Reply-To: <153583@nixpkgs.nixlore.dev>
+References: <153583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153583/commits/cc24ae89dbc1a3a8a56d345d9e4662877c5c780c
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 It doesn't work and it's not required for building.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153583
-base-commit: 4a198fea2c3c868e6269d2db50870c3b3d0cc3ca
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index bfe03ecc5d8d..5f950eb8b76b 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -247,6 +247,8 @@ nixFlakeBuild() {
+                 local k="$1"; shift 1
+                 evalArgs+=("$i" "$j" "$k")
+                 ;;
++              --impure) # We don't want this in buildArgs, it's only needed at evaluation time, and unsupported during realisation
++                ;;
+               *)
+                 buildArgs+=("$i")
+                 ;;
