@@ -1,31 +1,20 @@
-From: "Mathieu Post" <mathieupost@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golangci-lint: add fish completion
-Date: Wed, 05 Jan 2022 13:43:12 +0000
-Message-ID: <153600.patch.4606c0e5c6f5@nixpkgs.nixlore.dev>
-In-Reply-To: <153600@nixpkgs.nixlore.dev>
-References: <153600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pkgs.path: Avoid copying when used via flake
+Date: Wed, 05 Jan 2022 13:43:32 +0000
+Message-ID: <153594.c1005696738@nixpkgs.nixlore.dev>
+In-Reply-To: <153594@nixpkgs.nixlore.dev>
+References: <153594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153600/commits/4606c0e5c6f55e0d0e34e15b631c0c76f248dc90
-X-GitHub-Login: m9tdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153594#issuecomment-1005696738
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/golangci-lint/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Was that without the flake?
 
-diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
-index a142d9a9d9bf..706d8e428ff9 100644
---- a/pkgs/development/tools/golangci-lint/default.nix
-+++ b/pkgs/development/tools/golangci-lint/default.nix
-@@ -24,7 +24,7 @@ buildGoModule rec {
-   ];
- 
-   postInstall = ''
--    for shell in bash zsh; do
-+    for shell in bash zsh fish; do
-       HOME=$TMPDIR $out/bin/golangci-lint completion $shell > golangci-lint.$shell
-       installShellCompletion golangci-lint.$shell
-     done
+With the flake, it should use `outPath`, which is a string with context, so that should be efficient.
+Without the flake, it defaults to a `path` is a "path value" such that `isStorePath path == false`, at least when using a local checkout. I think this is where it went wrong? Or maybe I was holding it wrong again.
+
+I've pushed a commit. It's really kind of a flake-only optimization now, unless someone cares to set `config.path`.
