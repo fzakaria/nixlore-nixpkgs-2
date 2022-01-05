@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gcsfs: update homepage
-Date: Wed, 05 Jan 2022 15:46:46 +0000
-Message-ID: <153609.merged.1641397606@nixpkgs.nixlore.dev>
-In-Reply-To: <153609@nixpkgs.nixlore.dev>
-References: <153609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycm: disable failing test
+Date: Wed, 05 Jan 2022 15:46:54 +0000
+Message-ID: <153604.c1005841860@nixpkgs.nixlore.dev>
+In-Reply-To: <153604@nixpkgs.nixlore.dev>
+References: <153604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153609
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153604#issuecomment-1005841860
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95c43155e1f7c8151906dc6b9a37492985ad2805.
+@GrahamcOfBorg build python3Packages.pycm
