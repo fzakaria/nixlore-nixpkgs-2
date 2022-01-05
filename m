@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dm-tree: init at 0.1.6
-Date: Mon, 13 Dec 2021 01:09:35 +0000
-Message-ID: <137339.merged.1639357775@nixpkgs.nixlore.dev>
-In-Reply-To: <137339@nixpkgs.nixlore.dev>
-References: <137339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ite-backlight: init at v1.1
+Date: Wed, 05 Jan 2022 20:33:39 +0000
+Message-ID: <137129.r845038338@nixpkgs.nixlore.dev>
+In-Reply-To: <137129@nixpkgs.nixlore.dev>
+References: <137129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137339
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137129#pullrequestreview-845038338
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c473cc8714710179df205b153f4e9fa007107ff9.
+Approved.
+
+Diff LGTM, `nixpkgs-review` was happy, `ite-flash --help` worked.
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
