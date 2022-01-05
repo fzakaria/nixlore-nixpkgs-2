@@ -1,86 +1,41 @@
-From: "puzzlewolf" <mail@nora.pink>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird-sequoia: init 91.4.1+1.2.1
-Date: Wed, 05 Jan 2022 11:42:24 +0000
-Message-ID: <153590.patch.afb9ca6df4a6@nixpkgs.nixlore.dev>
-In-Reply-To: <153590@nixpkgs.nixlore.dev>
-References: <153590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgda: remove gcc6 override
+Date: Wed, 05 Jan 2022 11:42:40 +0000
+Message-ID: <153591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153590/commits/afb9ca6df4a6d547c99a5272737ba9feca4e4e6d
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153591
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #150808.
----
- .../mailreaders/thunderbird/sequoia.nix       | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix b/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix
-new file mode 100644
-index 000000000000..a37b20d115eb
---- /dev/null
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix
-@@ -0,0 +1,46 @@
-+{ lib, thunderbird, sequoia-octopus-librnp }:
-+let
-+  originalPackage = thunderbird;
-+
-+  # We use `overrideAttrs` instead of defining a new `mkDerivation` to keep
-+  # the original package's `output`, `passthru`, and so on.
-+  thunderbird-sequoia = originalPackage.overrideAttrs (old: rec {
-+    pname = "thunderbird-sequoia";
-+    version = "${old.version}+${sequoia-octopus-librnp.version}";
-+
-+    meta = with lib; {
-+      description = "Thunderbird with the Sequoia OpenPGP backend";
-+      homepage = "https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp";
-+      license = old.meta.license;
-+      maintainers = with maintainers; [ puzzlewolf ];
-+    };
-+
-+    propagatedBuildInputs = [
-+      sequoia-octopus-librnp
-+    ];
-+
-+    buildCommand = ''
-+      cp -a "${originalPackage}" "$out"
-+
-+      # Replace librnp.so
-+      chmod +w $out/lib/thunderbird
-+      rm $out/lib/thunderbird/librnp.so
-+      ln -s ${sequoia-octopus-librnp}/lib/libsequoia_octopus_librnp.so \
-+        $out/lib/thunderbird/librnp.so
-+      chmod -w $out/lib/thunderbird
-+
-+      # Thunderbird looks for shared libraries in the same directory as its binary,
-+      # so we need to fix the wrappers to run the binary from this derivation
-+      # so that it actually finds new librnp.so.
-+      chmod +w $out/bin
-+      for file in \
-+        "$out/bin/thunderbird" "$out/bin/.thunderbird-wrapped_" "$out/bin/.thunderbird-old"
-+      do
-+        substituteInPlace "$file" --replace "${originalPackage}" "$out"
-+      done
-+      chmod -w $out/bin
-+    '';
-+
-+  });
-+in
-+thunderbird-sequoia
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dd74fedb2266..8c6455311be3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28868,6 +28868,8 @@ with pkgs;
-     };
-   });
- 
-+  thunderbird-sequoia = callPackage ../applications/networking/mailreaders/thunderbird/sequoia.nix { };
-+
-   thunderbird-unwrapped = thunderbirdPackages.thunderbird;
-   thunderbird = wrapThunderbird thunderbird-unwrapped { };
-   thunderbird-wayland = wrapThunderbird thunderbird-unwrapped { forceWayland = true; };
+Removes unneeded gcc6Stdenv override, fixes aarch64-darwin build. Split to separate PR from #152348
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153591
+base-commit: 47d4afb1e8353d890bdc35f1548623b43c72b112
