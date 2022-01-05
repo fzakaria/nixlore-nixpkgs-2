@@ -1,27 +1,20 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cura: 4.12 -> 4.13, fix build
-Date: Wed, 05 Jan 2022 13:49:09 +0000
-Message-ID: <153555.rc778830930@nixpkgs.nixlore.dev>
-In-Reply-To: <153555.rc778801348@nixpkgs.nixlore.dev>
-References: <153555@nixpkgs.nixlore.dev> <153555.rc778801348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: optionally build the Python module
+Date: Wed, 05 Jan 2022 14:05:14 +0000
+Message-ID: <153476.c1005713201@nixpkgs.nixlore.dev>
+In-Reply-To: <153476@nixpkgs.nixlore.dev>
+References: <153476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153555#discussion_r778830930
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153476#issuecomment-1005713201
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
-> @@ -3,20 +3,20 @@
-> [...]
-> +    sha256 = "sha256-qopY532pNudxaqOiEA5z71TP4Ckp69fZQbK1rghS3JY=";
->    };
->  
->    materials = fetchFromGitHub {
->      owner = "Ultimaker";
->      repo = "fdm_materials";
->      rev = version;
-> -    sha256 = "0ykf14j4yx4cf12qw0d4bff9ixrx96m6wxqvi83sn721y7dsd2rs";
+> https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/networking/unbound/python.nix ?
 
-seems like i forgot to update this in my PR: #150544
+`--with-pyunbound` =/= `--with-pythonmod` The former provides a python module (bindings for libunbound) usable from a standalone python application. The latter makes it possible to hook into unbound (the standalone resolver) using python functions to execute custom transformation on DNS replies for example
+
+https://unbound.docs.nlnetlabs.nl/en/latest/developer/python-modules.html
+https://github.com/NLnetLabs/pythonunbound
