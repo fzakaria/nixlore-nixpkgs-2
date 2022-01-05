@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livepeer: 0.5.20 -> 0.5.24
-Date: Wed, 05 Jan 2022 22:56:37 +0000
-Message-ID: <153580.reopened.1641423397@nixpkgs.nixlore.dev>
-In-Reply-To: <153580@nixpkgs.nixlore.dev>
-References: <153580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oocsi: 0.4.2 -> 0.4.3
+Date: Wed, 05 Jan 2022 22:58:41 +0000
+Message-ID: <153649.r845141954@nixpkgs.nixlore.dev>
+In-Reply-To: <153649@nixpkgs.nixlore.dev>
+References: <153649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153580
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153649#pullrequestreview-845141954
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 153649 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.oocsi
+- python39Packages.oocsi
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
