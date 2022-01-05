@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Move GCE config to google-guest-agent
-Date: Wed, 05 Jan 2022 10:49:01 +0000
-Message-ID: <150837.rc778722707@nixpkgs.nixlore.dev>
-In-Reply-To: <150837.patch.6c3dd634ef79@nixpkgs.nixlore.dev>
-References: <150837@nixpkgs.nixlore.dev> <150837.patch.6c3dd634ef79@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jan 2022 11:26:51 +0000
+Message-ID: <150837.rc778745819@nixpkgs.nixlore.dev>
+In-Reply-To: <150837.rc778722707@nixpkgs.nixlore.dev>
+References: <150837@nixpkgs.nixlore.dev> <150837.rc778722707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150837#discussion_r778722707
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150837#discussion_r778745819
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  owner = "GoogleCloudPlatform";
 > +  rev = version;
 
-why are these defined here? they are uniquely used by `fetchFromGithub`
+Good catch, guess I just copied that from somewhere. Fixed.
