@@ -1,22 +1,35 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "NelsonJeppesen" <NelsonJeppesen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installer/cd-dvd/iso-image: avoid leaking build timestamps on non-x86
-Date: Wed, 05 Jan 2022 18:06:11 +0000
-Message-ID: <153409.rc779030824@nixpkgs.nixlore.dev>
-In-Reply-To: <153409.rc778552250@nixpkgs.nixlore.dev>
-References: <153409@nixpkgs.nixlore.dev> <153409.rc778552250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitty-themes: init at unstable-2022-01-01
+Date: Wed, 05 Jan 2022 18:16:27 +0000
+Message-ID: <153505.c1005965849@nixpkgs.nixlore.dev>
+In-Reply-To: <153505@nixpkgs.nixlore.dev>
+References: <153505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153409#discussion_r779030824
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153505#issuecomment-1005965849
+X-GitHub-Login: NelsonJeppesen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-iso9660-image.sh b/nixos/lib/make-iso9660-image.sh
-> @@ -105,6 +105,7 @@ mkdir -p $out/iso
->  # version-5 UUID's work)
->  xorriso="xorriso
->   -boot_image any gpt_disk_guid=$(uuid -v 5 daed2280-b91e-42c0-aed6-82c825ca41f3 $out | tr -d -)
-> + -volume_date all_file_dates =1
+@Luflosi Thank you for your feedback. I've made the changes requested. Added myself to maintainers and ran the check script 
 
-Alright, it's changed to use SOURCE_DATE_EPOCH, which is 1980. Thanks for the tip.
+```
+❯ ./maintainers/scripts/check-maintainer-github-handles.sh
+Academic tradition requires you to cite works you base your article on.
+If you use programs that use GNU Parallel to process data for an article in a
+scientific publication, please cite:
+
+  Tange, O. (2021, December 22). GNU Parallel 20211222 ('Støjberg').
+  Zenodo. https://doi.org/10.5281/zenodo.5797028
+
+This helps funding further development; AND IT WON'T COST YOU A CENT.
+If you pay 10000 EUR you should feel free to use GNU Parallel without citing.
+
+More about funding GNU Parallel and the citation notice:
+https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice
+
+To silence this citation notice: run 'parallel --citation' once.
+
+OK!				NelsonJeppesen
+```
