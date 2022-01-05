@@ -1,15 +1,19 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos: turn vmWithBootLoader into option (`nixos-rebuild build-vm`)
-Date: Wed, 05 Jan 2022 14:08:25 +0000
-Message-ID: <151082.c1005715733@nixpkgs.nixlore.dev>
-In-Reply-To: <151082@nixpkgs.nixlore.dev>
-References: <151082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocogitto: init as 4.0.1
+Date: Wed, 05 Jan 2022 18:07:53 +0000
+Message-ID: <151131.c1005956255@nixpkgs.nixlore.dev>
+In-Reply-To: <151131@nixpkgs.nixlore.dev>
+References: <151131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151082#issuecomment-1005715733
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151131#issuecomment-1005956255
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this ready to get merged?
+Result of `nixpkgs-review pr 151131` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cocogitto
