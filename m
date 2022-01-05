@@ -1,54 +1,50 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.telescope-github-nvim: init at 2021-08-25
-Date: Wed, 05 Jan 2022 18:50:06 +0000
-Message-ID: <153632.patch.eff5185ac320@nixpkgs.nixlore.dev>
-In-Reply-To: <153632@nixpkgs.nixlore.dev>
-References: <153632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumDev: Backport important fixes for Wayland
+Date: Wed, 05 Jan 2022 19:01:08 +0000
+Message-ID: <153633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153632/commits/eff5185ac32060d088c6d867a88bd50759f33b28
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153633
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+This will be required to prevent crashes on Wayland compositors that
+support version 4 of the wl_output protocol (available since Wayland
+1.20.0).  This should affect any compositor that is based on wlroots
+0.15.0 and soon more. Upstream will hopefully backport those patches
+soon (if not we could also apply them to M97 - only two trivial
+changes are necessary to apply the first patch).
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 1d6954da571e..f4f8fd36cb3f 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -6196,6 +6196,18 @@ final: prev:
-     meta.homepage = "https://github.com/nvim-telescope/telescope-fzy-native.nvim/";
-   };
- 
-+  telescope-github-nvim = buildVimPluginFrom2Nix {
-+    pname = "telescope-github.nvim";
-+    version = "2021-08-25";
-+    src = fetchFromGitHub {
-+      owner = "nvim-telescope";
-+      repo = "telescope-github.nvim";
-+      rev = "004a224de1770bf8b2d7b147359a127dc323c8e6";
-+      sha256 = "0jizqlasmnsyfcjd9fqdc0zf6xfpbfrwcdywpvn52x5cdrjascp7";
-+    };
-+    meta.homepage = "https://github.com/nvim-telescope/telescope-github.nvim/";
-+  };
-+
-   telescope-lsp-handlers-nvim = buildVimPluginFrom2Nix {
-     pname = "telescope-lsp-handlers.nvim";
-     version = "2021-09-07";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index d539a9251849..1fd7e1971592 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -564,6 +564,7 @@ nvim-telescope/telescope-frecency.nvim
- nvim-telescope/telescope-fzf-native.nvim
- nvim-telescope/telescope-fzf-writer.nvim
- nvim-telescope/telescope-fzy-native.nvim
-+nvim-telescope/telescope-github.nvim
- nvim-telescope/telescope-project.nvim
- nvim-telescope/telescope-symbols.nvim
- nvim-telescope/telescope-z.nvim
+More information:
+- Chromium bug report: https://bugs.chromium.org/p/chromium/issues/detail?id=1279574
+- wlroots bug report: https://gitlab.freedesktop.org/wlroots/wlroots/-/issues/3344
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153633
+base-commit: 75e9b9b058aaa2876aeef46a40559a956e07bd94
