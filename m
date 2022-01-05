@@ -1,25 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Move GCE config to google-guest-agent
-Date: Wed, 05 Jan 2022 11:26:51 +0000
-Message-ID: <150837.rc778745819@nixpkgs.nixlore.dev>
-In-Reply-To: <150837.rc778722707@nixpkgs.nixlore.dev>
-References: <150837@nixpkgs.nixlore.dev> <150837.rc778722707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: Rework activation script restarts
+Date: Wed, 05 Jan 2022 12:05:27 +0000
+Message-ID: <150859.c1005628380@nixpkgs.nixlore.dev>
+In-Reply-To: <150859@nixpkgs.nixlore.dev>
+References: <150859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150837#discussion_r778745819
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150859#issuecomment-1005628380
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/google-guest-agent/default.nix b/pkgs/tools/virtualization/google-guest-agent/default.nix
-> @@ -0,0 +1,40 @@
-> +{ buildGoModule, fetchFromGitHub, lib, coreutils }:
-> +
-> +buildGoModule rec {
-> +  pname = "guest-agent";
-> +  version = "20211214.00";
-> +  owner = "GoogleCloudPlatform";
-> +  rev = version;
-
-Good catch, guess I just copied that from somewhere. Fixed.
+Done and rebased due to merge conflicts
