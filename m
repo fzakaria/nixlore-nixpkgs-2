@@ -1,15 +1,15 @@
-From: "gcugnet" <gcugnet@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] exodus: 21.1.18 -> 21.8.19
-Date: Sun, 02 Jan 2022 22:15:04 +0000
-Message-ID: <136038.closed.1641161704@nixpkgs.nixlore.dev>
-In-Reply-To: <136038@nixpkgs.nixlore.dev>
-References: <136038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny: init at 1.6.1
+Date: Wed, 05 Jan 2022 17:39:23 +0000
+Message-ID: <136033.merged.1641404363@nixpkgs.nixlore.dev>
+In-Reply-To: <136033@nixpkgs.nixlore.dev>
+References: <136033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136038
-X-GitHub-Login: gcugnet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136033
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as defafc9a220440180a34f923be9772d9c89a8197.
