@@ -1,67 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mob: add optional speech support
-Date: Wed, 05 Jan 2022 22:25:31 +0000
-Message-ID: <153647.patch.4540a9dcd2fa@nixpkgs.nixlore.dev>
-In-Reply-To: <153647@nixpkgs.nixlore.dev>
-References: <153647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] psi-plus: 1.5.1582 -> 1.5.1596
+Date: Wed, 05 Jan 2022 22:28:34 +0000
+Message-ID: <153642.r845123008@nixpkgs.nixlore.dev>
+In-Reply-To: <153642@nixpkgs.nixlore.dev>
+References: <153642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153647/commits/4540a9dcd2fa6791678aef87d916777d5ab62ca0
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153642#pullrequestreview-845123008
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ports espeak-ng speech integration from the upstream repositories
-nix package.
----
- pkgs/applications/misc/mob/default.nix | 25 +++++++++++++++++++++----
- 1 file changed, 21 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
-index eaa20b5e7e26..c92eeaa72a7e 100644
---- a/pkgs/applications/misc/mob/default.nix
-+++ b/pkgs/applications/misc/mob/default.nix
-@@ -1,9 +1,15 @@
--{ lib, buildGoPackage, fetchFromGitHub}:
-+{ lib
-+, buildGoPackage
-+, fetchFromGitHub
-+
-+, withSpeech ? true
-+, makeWrapper
-+, espeak-ng
-+}:
- 
- buildGoPackage rec {
-   pname = "mob";
-   version = "2.1.0";
--  goPackagePath = "github.com/remotemobprogramming/mob";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-@@ -12,11 +18,22 @@ buildGoPackage rec {
-     sha256 = "sha256-K8ID8cetzCaMc/PVRNMyIhrshtEUiD6U/jI4e0TcOO4=";
-   };
- 
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  goPackagePath = "github.com/remotemobprogramming/mob";
-+
-+  preFixup = lib.optionalString withSpeech ''
-+    wrapProgram $out/bin/mob \
-+      --set MOB_VOICE_COMMAND "${lib.getBin espeak-ng}/bin/espeak"
-+  '';
-+
-   meta = with lib; {
--    description = "Tool for swift git handover";
-+    description = "Tool for smooth git handover";
-     homepage = "https://github.com/remotemobprogramming/mob";
-     license = licenses.mit;
--    maintainers = [ maintainers.ericdallo ];
-+    maintainers = with maintainers; [ ericdallo ];
-     platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+Result of `nixpkgs-review pr 153642` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- psi-plus
+
+Result of `nixpkgs-review pr 153642` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- psi-plus
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
