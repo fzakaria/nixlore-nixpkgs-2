@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] concatTextFile: init
-Date: Tue, 04 Jan 2022 20:17:48 +0000
-Message-ID: <147690.rc778361978@nixpkgs.nixlore.dev>
-In-Reply-To: <147690.patch.86e2880d1146@nixpkgs.nixlore.dev>
-References: <147690@nixpkgs.nixlore.dev> <147690.patch.86e2880d1146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses: Refactor eclipse plugin support to leverage p2
+Date: Wed, 05 Jan 2022 01:13:43 +0000
+Message-ID: <148006.c1005298520@nixpkgs.nixlore.dev>
+In-Reply-To: <148006@nixpkgs.nixlore.dev>
+References: <148006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690#discussion_r778361978
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148006#issuecomment-1005298520
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/test/concat-test.nix b/pkgs/build-support/trivial-builders/test/concat-test.nix
-> @@ -0,0 +1,11 @@
-> [...]
-> +let
-> +  stri = writeText "pathToTest";
-> +  txt1 = stri "abc";
-> +  txt2 = stri hello;
-> +  res = concatText "textToTest" [ txt1 txt2 ];
-> +in
-> +runCommand "test-concatPaths" { } ''
-> +  diff -U3 <(cat ${txt1} ${txt2}) ${res}
-
-Please add a test case for the empty list.
+Yeah, I think I agree that we need some documentation updates.  The errors I'm seeing are, I think, good progress.  But, it's not at all obvious to me how to go about resolving them.  I think I need to declare the plugin's dependencies explicitly somehow, but I don't know how to do that.  And I expect other users might run into similar problems.
