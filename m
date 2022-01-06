@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with tarball channel
-Date: Tue, 04 Jan 2022 07:39:17 +0000
-Message-ID: <129331.closed.1641281957@nixpkgs.nixlore.dev>
-In-Reply-To: <129331@nixpkgs.nixlore.dev>
-References: <129331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tayga: init
+Date: Thu, 06 Jan 2022 02:24:07 +0000
+Message-ID: <129390.c1006233083@nixpkgs.nixlore.dev>
+In-Reply-To: <129390@nixpkgs.nixlore.dev>
+References: <129390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129331
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129390#issuecomment-1006233083
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
