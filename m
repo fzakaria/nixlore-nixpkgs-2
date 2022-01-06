@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_gmic-qt:_2.7.1_=E2=86=92_3.0.0?=
-Date: Thu, 06 Jan 2022 09:22:01 +0000
-Message-ID: <152884.c1006404559@nixpkgs.nixlore.dev>
-In-Reply-To: <152884@nixpkgs.nixlore.dev>
-References: <152884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.typing-extensions: 3.10.0.2 -> 4.0.1, python3Packages.importlib-metadata: 4.8.2 -> 4.10.0
+Date: Thu, 06 Jan 2022 11:17:38 +0000
+Message-ID: <152660.c1006491962@nixpkgs.nixlore.dev>
+In-Reply-To: <152660@nixpkgs.nixlore.dev>
+References: <152660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152884#issuecomment-1006404559
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152660#issuecomment-1006491962
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah it's probably because there's both an `Images` and an `images` directories
-
-Reported upstream: https://github.com/dtschump/gmic-community/issues/255
+@ofborg build python3Packages.typing-extensions python3Packages.importlib-metadata
