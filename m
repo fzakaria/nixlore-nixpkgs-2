@@ -1,23 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.generics: Init at 1.0.1
-Date: Thu, 06 Jan 2022 19:27:05 +0000
-Message-ID: <153757.rc779807378@nixpkgs.nixlore.dev>
-In-Reply-To: <153757.rc779773028@nixpkgs.nixlore.dev>
-References: <153757@nixpkgs.nixlore.dev> <153757.rc779773028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovito: mark as broken on darwin
+Date: Thu, 06 Jan 2022 19:39:16 +0000
+Message-ID: <153753.merged.1641497956@nixpkgs.nixlore.dev>
+In-Reply-To: <153753@nixpkgs.nixlore.dev>
+References: <153753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153757#discussion_r779807378
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153753
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/generics/default.nix b/pkgs/development/libraries/agda/generics/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, mkDerivation, fetchFromGitHub, standard-library }:
-> +
-> +mkDerivation rec {
-> +  pname = "generics";
-> +  version = "rc";
-
-I think the usual thing is to put the github revision in the version in these cases
+Merged into master as cf0997074359fdda3c21d2801ad1c0fdca5e7f05.
