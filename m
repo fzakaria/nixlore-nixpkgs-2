@@ -1,41 +1,37 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [21.11] rizin: 0.3.0 -> 0.3.2
-Date: Thu, 06 Jan 2022 12:38:50 +0000
-Message-ID: <153716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rizin: 0.3.0 -> 0.3.1
+Date: Thu, 06 Jan 2022 12:38:51 +0000
+Message-ID: <153716.patch.cb68a9edb2d6@nixpkgs.nixlore.dev>
+In-Reply-To: <153716@nixpkgs.nixlore.dev>
+References: <153716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153716/commits/cb68a9edb2d6208289e166dc8c2cae6166852d1d
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #153662
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit e6f7d88851f5160c2ad72dd80789a8a04c7fdb32)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153716
-base-commit: d3179446efde6bc6f5b01f18438b9131fe8f1741
+ pkgs/development/tools/analysis/rizin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
+index d76c63044ccd..e632c3c3cc01 100644
+--- a/pkgs/development/tools/analysis/rizin/default.nix
++++ b/pkgs/development/tools/analysis/rizin/default.nix
+@@ -23,11 +23,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rizin";
+-  version = "0.3.0";
++  version = "0.3.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/rizinorg/rizin/releases/download/v${version}/rizin-src-v${version}.tar.xz";
+-    sha256 = "sha256-+XW12VIaRfRkLc3Li6ItF4VQfWLNRvxZW2VGtxVYJxY=";
++    sha256 = "sha256-muS3+cR75jZl/Q5ZN1srEPg8NxVquwRMpNYcHw/Ij34=";
+   };
+ 
+   mesonFlags = [
