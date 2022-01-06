@@ -1,17 +1,27 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qscintilla: cleanup
-Date: Thu, 06 Jan 2022 17:13:46 +0000
-Message-ID: <153744.c1006760169@nixpkgs.nixlore.dev>
-In-Reply-To: <153744@nixpkgs.nixlore.dev>
-References: <153744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird-sequoia: init 91.4.1+1.2.1
+Date: Thu, 06 Jan 2022 17:14:04 +0000
+Message-ID: <153590.rc779709462@nixpkgs.nixlore.dev>
+In-Reply-To: <153590.patch.afb9ca6df4a6@nixpkgs.nixlore.dev>
+References: <153590@nixpkgs.nixlore.dev> <153590.patch.afb9ca6df4a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153744#issuecomment-1006760169
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153590#discussion_r779709462
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me -- working on `nixpkgs-review` now.
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix b/pkgs/applications/networking/mailreaders/thunderbird/sequoia.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +      maintainers = with maintainers; [ puzzlewolf ];
+> +    };
+> +
+> +    propagatedBuildInputs = [
+> +      sequoia-octopus-librnp
+> +    ];
+> +
+> +    buildCommand = ''
 
-Sorry for not catching most of this before -- it was my first PR and I'm still getting the hang of the idioms!
+I'm still not very sure if using `buildCommand` is the best idea. The original Thunderbird basically overrides Firefox expression which uses `stdenv.mkDerivation` builder. I assume that overriding `buildCommand` of that builder isn't recommended by the manual. What can be done is overriding `postFixup`. An advantage would be cleaner override behavior (one wouldn't need to override `thunderbird` and pass it to the `thunderbird-sequoia`, but do it directly). The only downside I see is the need to rebuild Thunderbird, but only until the package lands in the nixpkgs binary cache. Anyway, the need to use `buildCommand` should be cleanly explained here.
