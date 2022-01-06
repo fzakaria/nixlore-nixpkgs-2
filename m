@@ -1,17 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable X86_SGX{_KVM} on x86_64 only
-Date: Thu, 06 Jan 2022 13:32:20 +0000
-Message-ID: <153525.c1006595380@nixpkgs.nixlore.dev>
-In-Reply-To: <153525@nixpkgs.nixlore.dev>
-References: <153525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3{8,9}Packages.scikit-learn: 1.0.1 -> 1.0.2
+Date: Thu, 06 Jan 2022 14:06:06 +0000
+Message-ID: <153524.r845657941@nixpkgs.nixlore.dev>
+In-Reply-To: <153524@nixpkgs.nixlore.dev>
+References: <153524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153525#issuecomment-1006595380
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153524#pullrequestreview-845657941
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We had default 5.15 linux in master for a while but that was reverted to 5.10 for the time being (for different reasons and never made it to channels), so I assume that's why.
+Approved.
 
-`pkgsi686Linux.linux_5_15` still fails for me on latest master, with the BTF error.
+* [x] Diff LGTM
+* [x] Commit LGTM
+* [x] Builds via ofborg on all platforms
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
