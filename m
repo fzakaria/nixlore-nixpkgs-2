@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3{8,9}Packages.scikit-learn: 1.0.1 -> 1.0.2
-Date: Thu, 06 Jan 2022 14:33:30 +0000
-Message-ID: <153524.merged.1641479610@nixpkgs.nixlore.dev>
-In-Reply-To: <153524@nixpkgs.nixlore.dev>
-References: <153524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: 20210621 -> 20220208
+Date: Thu, 06 Jan 2022 14:33:40 +0000
+Message-ID: <153484.rc779588967@nixpkgs.nixlore.dev>
+In-Reply-To: <153484.rc778270872@nixpkgs.nixlore.dev>
+References: <153484@nixpkgs.nixlore.dev> <153484.rc778270872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153524
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153484#discussion_r779588967
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4f818576620732ec564d21e88e96b579d9a0782.
+> diff --git a/pkgs/development/tools/build-managers/bmake/default.nix b/pkgs/development/tools/build-managers/bmake/default.nix
+> @@ -89,15 +90,14 @@ stdenv.mkDerivation rec {
+> [...]
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ thoughtpolice AndersonTorres ];
+> +    platforms = platforms.unix;
+>    };
+> +
+> +  passthru.tests.bmakeMusl = pkgsMusl.bmake;
+>  }
+> +# TODO: report the quirks and patches to bmake devteam (especially the Musl one)
+
+I agree for sure it would be better to be more systematic about patches and upstreams.  I think opening issues is a good start, because it's visible and can be commented on with updates in a single place.
