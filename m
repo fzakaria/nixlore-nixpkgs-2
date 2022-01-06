@@ -1,74 +1,89 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.oauthlib: 2020-05-08 -> 3.1.1
-Date: Thu, 06 Jan 2022 02:40:46 +0000
-Message-ID: <153675.patch.5274779f1927@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.django-oauth-toolkit: 1.2.0 -> 1.6.1
+Date: Thu, 06 Jan 2022 02:40:47 +0000
+Message-ID: <153675.patch.31f20a69d95d@nixpkgs.nixlore.dev>
 In-Reply-To: <153675@nixpkgs.nixlore.dev>
 References: <153675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153675/commits/5274779f1927cb869653ad987f0c24652bc5f84a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153675/commits/31f20a69d95d010261534fe22bc233e924e83d71
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Update the package and enable tests.
 ---
- .../python-modules/oauthlib/default.nix       | 31 ++++++++++++-------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+ .../django-oauth-toolkit/default.nix          | 50 ++++++++++++++++---
+ 1 file changed, 43 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oauthlib/default.nix b/pkgs/development/python-modules/oauthlib/default.nix
-index 5c4cbc78adb7..01e6ca29b5d9 100644
---- a/pkgs/development/python-modules/oauthlib/default.nix
-+++ b/pkgs/development/python-modules/oauthlib/default.nix
-@@ -1,31 +1,40 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, mock
--, pytest
--, cryptography
+diff --git a/pkgs/development/python-modules/django-oauth-toolkit/default.nix b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
+index e7cb4814cb48..6212c754f893 100644
+--- a/pkgs/development/python-modules/django-oauth-toolkit/default.nix
++++ b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
+@@ -1,22 +1,58 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
+-, django, requests, oauthlib
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
 +
 +# propagates
- , blinker
-+, cryptography
- , pyjwt
++, django
++, jwcrypto
++, requests
++, oauthlib
 +
-+# test
-+, mock
++# tests
++, djangorestframework
++, pytest-django
++, pytest-xdist
++, pytest-mock
 +, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "oauthlib";
--  version = "unstable-2020-05-08";
-+  version = "3.1.1";
+   pname = "django-oauth-toolkit";
+-  version = "1.2.0";
++  version = "1.6.1";
 +  format = "setuptools";
  
-   # master supports pyjwt==1.7.1
    src = fetchFromGitHub {
-     owner = pname;
+     owner = "jazzband";
      repo = pname;
--    rev = "46647402896db5f0d979eba9594623e889739060";
--    sha256 = "1wrdjdvlfcd74lckcgascnasrffg8sip0z673si4ag5kv4afiz3l";
-+    rev = "v${version}";
-+    hash = "sha256:1bgxpzh11i0x7h9py3a29cz5z714b3p498b62znnn5ciy0cr80sv";
+     rev = version;
+-    sha256 = "1zbksxrcxlqnapmlvx4rgvpqc4plgnq0xnf45cjwzwi1626zs8g6";
++    sha256 = "sha256-TOrFxQULwiuwpVFqRwRkfTW+GRudLNy6F/gIjUYjZhI=";
    };
  
--  checkInputs = [ mock pytest ];
--  propagatedBuildInputs = [ cryptography blinker pyjwt ];
+-  propagatedBuildInputs = [ django requests oauthlib ];
++  postPatch = ''
++    sed -i '/cov/d' tox.ini
++  '';
++
 +  propagatedBuildInputs = [
-+    blinker
-+    cryptography
-+    pyjwt
++    django
++    jwcrypto
++    oauthlib
++    requests
 +  ];
- 
--  checkPhase = ''
--    py.test tests/
--  '';
++
++  DJANGO_SETTINGS_MODULE = "tests.settings";
++
 +  checkInputs = [
-+    mock
++    djangorestframework
++    pytest-django
++    pytest-xdist
++    pytest-mock
 +    pytestCheckHook
 +  ];
  
+-  # django.core.exceptions.ImproperlyConfigured: Requested setting OAUTH2_PROVIDER, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings
+-  doCheck = false;
++  disabledTests = [
++    # Failed to get a valid response from authentication server. Status code: 404, Reason: Not Found.
++    "test_response_when_auth_server_response_return_404"
++  ];
+ 
    meta = with lib; {
-     homepage = "https://github.com/idan/oauthlib";
+     description = "OAuth2 goodies for the Djangonauts";
