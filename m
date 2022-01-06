@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv.composeAndroidPackages: failed to build ndk 23.0.7272597-rc3
-Date: Mon, 03 Jan 2022 20:35:36 +0000
-Message-ID: <126910.c1004343401@nixpkgs.nixlore.dev>
-In-Reply-To: <126910@nixpkgs.nixlore.dev>
-References: <126910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: create nvidia devices properly when multiple gpus exist
+Date: Thu, 06 Jan 2022 02:24:21 +0000
+Message-ID: <126604.c1006233199@nixpkgs.nixlore.dev>
+In-Reply-To: <126604@nixpkgs.nixlore.dev>
+References: <126604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126910#issuecomment-1004343401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126604#issuecomment-1006233199
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
