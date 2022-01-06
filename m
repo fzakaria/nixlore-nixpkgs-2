@@ -1,79 +1,66 @@
-From: "Lara" <lara@uwu.is>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: 14.6.0 -> 14.6.1
-Date: Thu, 06 Jan 2022 20:35:11 +0000
-Message-ID: <153764.patch.e1cae8c30cbe@nixpkgs.nixlore.dev>
-In-Reply-To: <153764@nixpkgs.nixlore.dev>
-References: <153764@nixpkgs.nixlore.dev>
+Subject: clojure-lsp fails to build on darwin
+Date: Thu, 06 Jan 2022 20:55:55 +0000
+Message-ID: <153765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153764/commits/e1cae8c30cbe9a5f6b256cfc43fd9a636e1be2d1
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153765
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitlab/data.json  | 10 +++++-----
- .../version-management/gitlab/gitaly/default.nix       |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix                |  2 +-
- 3 files changed, 8 insertions(+), 8 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 4a1e7f46ea38..4a47fdeaf2b2 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,14 +1,14 @@
- {
--  "version": "14.6.0",
--  "repo_hash": "0b77nh7xq5qalzhvfmsymmkrb78lmaffk464b074wi5c8gy3f5dn",
-+  "version": "14.6.1",
-+  "repo_hash": "0zgznf0f7jxyznil6q3fac2rvhaa2lhlpxcnbmkg9djyx1vcm7k1",
-   "yarn_hash": "1kcjbf8xn3bwac2s9i2i7dpgbkwcjh09wvgbgysm5yffpdswg6nl",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v14.6.0-ee",
-+  "rev": "v14.6.1-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "14.6.0",
-+    "GITALY_SERVER_VERSION": "14.6.1",
-     "GITLAB_PAGES_VERSION": "1.49.0",
-     "GITLAB_SHELL_VERSION": "13.22.1",
--    "GITLAB_WORKHORSE_VERSION": "14.6.0"
-+    "GITLAB_WORKHORSE_VERSION": "14.6.1"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 7cfcdf7dd746..04cfd0e47146 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -33,7 +33,7 @@ let
-       };
-   };
- 
--  version = "14.6.0";
-+  version = "14.6.1";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/v${lib.versions.major version}";
- in
- 
-@@ -45,7 +45,7 @@ buildGoModule {
-     owner = "gitlab-org";
-     repo = "gitaly";
-     rev = "v${version}";
--    sha256 = "sha256-YiDZtWRb1PnCAv+UCPRQFoCA12vf3xoHoJ1i/hW+vMg=";
-+    sha256 = "sha256-nbE71s+KoDC6EK26cmq+YIw9MFSQv1y6qwZAJXVXGj4=";
-   };
- 
-   vendorSha256 = "sha256-ZLd4E3+e25Hqmd6ZyF3X6BveMEg7OF0FX9IvNBWn3v0=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index fd8bdd2aef17..0ac84d8aa012 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "14.6.0";
-+  version = "14.6.1";
- 
-   src = fetchFromGitLab {
-     owner = data.owner;
+`/tmp` is not writable on darwin, which seems like it's preventing this from build from working since the move to `buildGraalvmNativeImage`.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Bump the clojure-lsp version
+2. nix-env -f $NIXPKGS -iA clojure-lsp
+
+Output:
+```
+...
+        at com.oracle.svm.hosted.NativeImageGenerator.doRun(NativeImageGenerator.java:527)
+        at com.oracle.svm.hosted.NativeImageGenerator.run(NativeImageGenerator.java:488)
+        at com.oracle.svm.hosted.NativeImageGeneratorRunner.buildImage(NativeImageGeneratorRunner.java:403)
+        at com.oracle.svm.hosted.NativeImageGeneratorRunner.build(NativeImageGeneratorRunner.java:569)
+        at com.oracle.svm.hosted.NativeImageGeneratorRunner.main(NativeImageGeneratorRunner.java:122)
+        at com.oracle.svm.hosted.NativeImageGeneratorRunner$JDK9Plus.main(NativeImageGeneratorRunner.java:599)
+Caused by: java.lang.IllegalStateException: Failed to extract lmdb/libraries/liblmdb/lmdb.h in /tmp
+        at datalevin.ni.Lib$Directives.extract(Lib.java:157)
+        at datalevin.ni.Lib$Directives.<clinit>(Lib.java:127)
+        ... 16 more
+[clojure-lsp:85266]      [total]:   5,628.35 ms,  1.19 GB
+```
+### Additional context
+
+If `extraNativeImageBuildArgs` is changed to `"-H:CLibraryPath=$TMPDIR"`, it still fails:
+```
+        at com.oracle.svm.hosted.NativeImageGeneratorRunner.build(NativeImageGeneratorRunner.java:569)
+        at com.oracle.svm.hosted.NativeImageGeneratorRunner.main(NativeImageGeneratorRunner.java:122)
+        at com.oracle.svm.hosted.NativeImageGeneratorRunner$JDK9Plus.main(NativeImageGeneratorRunner.java:599)
+Caused by: java.lang.IllegalStateException: Failed to create directory /nix/store/isr2gbnqc5rdmvng34p8h5dv512yzk92-graalvm11-ce-lib/lib/lmdb/libraries/liblmdb
+        at datalevin.ni.Lib$Directives.<clinit>(Lib.java:123)
+        ... 16 more
+[clojure-lsp:85488]      [total]:   4,384.00 ms,  0.95 GB
+```
+### Notify maintainers
+@ericdallo @babariviere @thiagokokada
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 21.2.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.5.1`
+ - channels(wcohen): `"darwin, home-manager"`
+ - channels(root): `"nixpkgs-21.11pre333180.98747f27ecf"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/153765
