@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bookstack: fix setup service
-Date: Thu, 06 Jan 2022 20:09:27 +0000
-Message-ID: <153706.merged.1641499767@nixpkgs.nixlore.dev>
-In-Reply-To: <153706@nixpkgs.nixlore.dev>
-References: <153706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ananicy: apply cgroup workaround if v2 is enabled
+Date: Thu, 06 Jan 2022 20:11:24 +0000
+Message-ID: <153762.r846023871@nixpkgs.nixlore.dev>
+In-Reply-To: <153762@nixpkgs.nixlore.dev>
+References: <153762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153706
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153762#pullrequestreview-846023871
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dc2454267248abb602e80d282cb1999555f5de5.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
