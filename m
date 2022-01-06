@@ -1,19 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable X86_SGX{_KVM} on x86_64 only
-Date: Thu, 06 Jan 2022 10:31:45 +0000
-Message-ID: <153525.c1006456252@nixpkgs.nixlore.dev>
-In-Reply-To: <153525@nixpkgs.nixlore.dev>
-References: <153525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.terminology: 1.11.0 -> 1.12.1
+Date: Thu, 06 Jan 2022 10:39:18 +0000
+Message-ID: <153420.r845496773@nixpkgs.nixlore.dev>
+In-Reply-To: <153420@nixpkgs.nixlore.dev>
+References: <153420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153525#issuecomment-1006456252
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153420#pullrequestreview-845496773
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For reference, 5.15 still won't build on i686 for me, with some modules throwing
-> 
-> > Failed to parse base BTF 'vmlinux': -22
+Approved.
 
-Why do you we still build i686 kernel?
+esult of `nixpkgs-review pr 153420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- enlightenment.terminology
+
+builds and runs
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
