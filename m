@@ -1,36 +1,17 @@
-From: "Clemens Lutz" <lutzcle@cml.li>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 5.8.6.739 -> 5.9.1.1380
-Date: Thu, 06 Jan 2022 12:50:25 +0000
-Message-ID: <153717.patch.958754bfd5fa@nixpkgs.nixlore.dev>
-In-Reply-To: <153717@nixpkgs.nixlore.dev>
-References: <153717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.11] rizin: 0.3.0 -> 0.3.2
+Date: Thu, 06 Jan 2022 12:55:00 +0000
+Message-ID: <153716.r845597333@nixpkgs.nixlore.dev>
+In-Reply-To: <153716@nixpkgs.nixlore.dev>
+References: <153716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153717/commits/958754bfd5fa702e3c561301ca442e9fc0e80d4f
-X-GitHub-Login: LutzCle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153716#pullrequestreview-845597333
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 9451dcd2d236..752fa7ba191f 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -28,11 +28,11 @@
- }:
- 
- let
--  version = "5.8.6.739";
-+  version = "5.9.1.1380";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
--      sha256 = "12gzdfxf6xy558smsfazvjj4g1rnaiw7l2lznzlh2qazyaq6f3mq";
-+      sha256 = "0r1w13y3ks377hdyil9s68vn09vh22zl6ni4693fm7cf6q49ayyw";
-     };
-   };
- 
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
