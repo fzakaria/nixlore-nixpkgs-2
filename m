@@ -1,25 +1,19 @@
-From: "NelsonJeppesen" <NelsonJeppesen@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kitty-themes: init at unstable-2022-01-01
-Date: Thu, 06 Jan 2022 03:26:48 +0000
-Message-ID: <153505.rc779276707@nixpkgs.nixlore.dev>
-In-Reply-To: <153505.rc779054976@nixpkgs.nixlore.dev>
-References: <153505@nixpkgs.nixlore.dev> <153505.rc779054976@nixpkgs.nixlore.dev>
+Subject: Re: `nix-store --optimize` and `nixos-rebuild switch` fail with missing `mobile-broadband-provider-info`
+Date: Thu, 06 Jan 2022 03:56:04 +0000
+Message-ID: <153532.c1006264906@nixpkgs.nixlore.dev>
+In-Reply-To: <153532@nixpkgs.nixlore.dev>
+References: <153532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153505#discussion_r779276707
-X-GitHub-Login: NelsonJeppesen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153532#issuecomment-1006264906
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/kitty-themes/default.nix b/pkgs/misc/kitty-themes/default.nix
-> @@ -0,0 +1,28 @@
-> +{
-> +  fetchFromGitHub, lib, stdenv
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "kitty-themes";
-> +  version = "2021-01-01";
-
-@Luflosi my apologies; updated
+Can you try
+```
+nix-store --verify-path /nix/store/647cb96gp8mvbbrqpdnzqqxpqgz5lmrr-mobile-broadband-provider-info-20210805
+nix-store --repair-path /nix/store/647cb96gp8mvbbrqpdnzqqxpqgz5lmrr-mobile-broadband-provider-info-20210805
+```
