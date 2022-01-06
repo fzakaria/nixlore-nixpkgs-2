@@ -1,41 +1,53 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-tools: 31.0.3 -> 31.0.3p1
-Date: Thu, 06 Jan 2022 15:01:04 +0000
-Message-ID: <153735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-tools: 31.0.3 -> 31.0.3p1
+Date: Thu, 06 Jan 2022 15:01:05 +0000
+Message-ID: <153735.patch.6754a1dad003@nixpkgs.nixlore.dev>
+In-Reply-To: <153735@nixpkgs.nixlore.dev>
+References: <153735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153735/commits/6754a1dad003e7483ad7b049f5a6c8537ebd56b9
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I only briefly tested `adb`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153735
-base-commit: e4f818576620732ec564d21e88e96b579d9a0782
+ pkgs/tools/misc/android-tools/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
+index de526cf0ccfc..5bc9e1d820fa 100644
+--- a/pkgs/tools/misc/android-tools/default.nix
++++ b/pkgs/tools/misc/android-tools/default.nix
+@@ -9,11 +9,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "android-tools";
+-  version = "31.0.3";
++  version = "31.0.3p1";
+ 
+   src = fetchurl {
+     url = "https://github.com/nmeum/android-tools/releases/download/${version}/android-tools-${version}.tar.xz";
+-    sha256 = "0adhws565ny90vzh5jpkbcai8sfs3b9acs0bgl6bm9z1nr2xklnp";
++    sha256 = "1f2svy381r798hjinrc2xiwz13gkkqxfill343zvv8jqkn8rzxhf";
+   };
+ 
+   patches = [
+@@ -40,7 +40,6 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     install -Dm755 ../vendor/avb/avbtool.py -t $out/bin
+-    install -Dm755 ../vendor/mkbootimg/mkbootimg.py $out/bin/mkbootimg
+   '';
+ 
+   meta = with lib; {
+@@ -56,6 +55,8 @@ stdenv.mkDerivation rec {
+       - fastboot
+       - mke2fs.android (required by fastboot)
+       - simg2img, img2simg, append2simg
++      - lpdump, lpmake, lpadd, lpflash, lpunpack
++      - mkbootimg, unpack_bootimg, repack_bootimg
+     '';
+     # https://developer.android.com/studio/command-line#tools-platform
+     # https://developer.android.com/studio/releases/platform-tools
