@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.charset-normalizer: 2.0.9 -> 2.0.10
-Date: Thu, 06 Jan 2022 11:22:35 +0000
-Message-ID: <153707.patch.ad4766b6c7f6@nixpkgs.nixlore.dev>
-In-Reply-To: <153707@nixpkgs.nixlore.dev>
-References: <153707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livepeer: 0.5.20 -> 0.5.24
+Date: Thu, 06 Jan 2022 11:28:55 +0000
+Message-ID: <153580.closed.1641468535@nixpkgs.nixlore.dev>
+In-Reply-To: <153580@nixpkgs.nixlore.dev>
+References: <153580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153707/commits/ad4766b6c7f6fadb4dcd22cdc15106befd2853dc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153580
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/charset-normalizer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
-index c29908e64999..ba7dd1db3b9a 100644
---- a/pkgs/development/python-modules/charset-normalizer/default.nix
-+++ b/pkgs/development/python-modules/charset-normalizer/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "charset-normalizer";
--  version = "2.0.9";
-+  version = "2.0.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.5";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "Ousret";
-     repo = "charset_normalizer";
-     rev = version;
--    hash = "sha256-S+7jyCv7yfecLd+g/rXvLA2e++nwKrEk2Xs7gUnF6uA=";
-+    hash = "sha256-QsUqrC2oycvyCbOzGmHahgNi40YZ0sujb3Cj8EnsGS8=";
-   };
- 
-   checkInputs = [
+Closed without merging.
