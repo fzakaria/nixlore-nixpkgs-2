@@ -1,39 +1,43 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "brandonweeks" <brandonweeks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nghttp3: unstable-2021.11.10 -> unstable-2021-12-22
-Date: Thu, 06 Jan 2022 06:51:19 +0000
-Message-ID: <153687.patch.3c846ac1c5d9@nixpkgs.nixlore.dev>
-In-Reply-To: <153687@nixpkgs.nixlore.dev>
-References: <153687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blockbench-electron: 3.7.5 -> 4.1.1
+Date: Thu, 06 Jan 2022 07:23:46 +0000
+Message-ID: <153688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153687/commits/3c846ac1c5d9be73f08616d87fad091854e97a45
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153688
+X-GitHub-Login: brandonweeks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nghttp3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/nghttp3/default.nix b/pkgs/development/libraries/nghttp3/default.nix
-index 85a66f940658..21b9fdf419c8 100644
---- a/pkgs/development/libraries/nghttp3/default.nix
-+++ b/pkgs/development/libraries/nghttp3/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nghttp3";
--  version = "unstable-2021-11-10";
-+  version = "unstable-2021-12-22";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = pname;
--    rev = "270e75447ed9e2a05b78ba89d0699d076230ea60";
--    sha256 = "01cla03cv8nd2rf5p77h0xzvn9f8sfwn8pp3r2jshvqp9ipa8065";
-+    rev = "8d8184acf850b06b53157bba39022bc7b7b5f1cd";
-+    sha256 = "sha256-pV1xdQa5RBz17jDINC2uN1Q+jpa2edDwqTqf8D5VU3E=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config cunit file ];
+https://github.com/JannisX11/blockbench/releases/tag/v4.1.1
+
+Notably this release now depends on Electron 16 instead of the no longer supported Electron 8.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153688
+base-commit: e465dd55ecf9ce4c17ffe6210b360c6c457d08b2
