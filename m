@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] baresip: 0.6.5 -> 1.1.0
-Date: Thu, 06 Jan 2022 19:18:15 +0000
-Message-ID: <153751.merged.1641496695@nixpkgs.nixlore.dev>
-In-Reply-To: <153751@nixpkgs.nixlore.dev>
-References: <153751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.generics: Init at 1.0.1
+Date: Thu, 06 Jan 2022 19:27:05 +0000
+Message-ID: <153757.rc779807378@nixpkgs.nixlore.dev>
+In-Reply-To: <153757.rc779773028@nixpkgs.nixlore.dev>
+References: <153757@nixpkgs.nixlore.dev> <153757.rc779773028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153751
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153757#discussion_r779807378
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a394ae4d79543f60315b4bdd5bc5e4adb73b4b4.
+> diff --git a/pkgs/development/libraries/agda/generics/default.nix b/pkgs/development/libraries/agda/generics/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, mkDerivation, fetchFromGitHub, standard-library }:
+> +
+> +mkDerivation rec {
+> +  pname = "generics";
+> +  version = "rc";
+
+I think the usual thing is to put the github revision in the version in these cases
