@@ -1,38 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rizin: 0.3.1 -> 0.3.2
-Date: Thu, 06 Jan 2022 00:08:16 +0000
-Message-ID: <153662.patch.5ef18697ff82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rizin: 0.3.1 -> 0.3.2
+Date: Thu, 06 Jan 2022 00:09:37 +0000
+Message-ID: <153662.c1006177066@nixpkgs.nixlore.dev>
 In-Reply-To: <153662@nixpkgs.nixlore.dev>
 References: <153662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153662/commits/5ef18697ff82531d707b6a2f7353edf0ddb3afeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153662#issuecomment-1006177066
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-43814
-https://github.com/rizinorg/rizin/releases/tag/v0.3.2
----
- pkgs/development/tools/analysis/rizin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
-index e632c3c3cc01..c316ef970f88 100644
---- a/pkgs/development/tools/analysis/rizin/default.nix
-+++ b/pkgs/development/tools/analysis/rizin/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rizin";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchurl {
-     url = "https://github.com/rizinorg/rizin/releases/download/v${version}/rizin-src-v${version}.tar.xz";
--    sha256 = "sha256-muS3+cR75jZl/Q5ZN1srEPg8NxVquwRMpNYcHw/Ij34=";
-+    sha256 = "sha256-T65gm1tfRD7dZSL8qZKMTAbQ65Lx/ecidFc9T1b7cig=";
-   };
- 
-   mesonFlags = [
+I will deal with the backport to 21.11 once this is approved.
