@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-device: add keyutils to extraDependencies
-Date: Thu, 06 Jan 2022 17:20:55 +0000
-Message-ID: <153724.c1006765316@nixpkgs.nixlore.dev>
-In-Reply-To: <153724@nixpkgs.nixlore.dev>
-References: <153724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Kernels 2022-01-06
+Date: Thu, 06 Jan 2022 17:23:44 +0000
+Message-ID: <153738.r845866221@nixpkgs.nixlore.dev>
+In-Reply-To: <153738@nixpkgs.nixlore.dev>
+References: <153738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153724#issuecomment-1006765316
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153738#pullrequestreview-845866221
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, I expected the solution to modify a different list than you &ndash; like in 43e30b1ead.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
