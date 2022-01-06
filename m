@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livepeer: 0.5.20 -> 0.5.24
-Date: Thu, 06 Jan 2022 10:36:47 +0000
-Message-ID: <153580.reopened.1641465407@nixpkgs.nixlore.dev>
-In-Reply-To: <153580@nixpkgs.nixlore.dev>
-References: <153580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird-sequoia: init 91.4.1+1.2.1
+Date: Thu, 06 Jan 2022 10:39:20 +0000
+Message-ID: <153590.rc779454322@nixpkgs.nixlore.dev>
+In-Reply-To: <153590.rc779050002@nixpkgs.nixlore.dev>
+References: <153590@nixpkgs.nixlore.dev> <153590.rc779050002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153580
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153590#discussion_r779454322
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/tools/security/sequoia/octopus-librnp.nix b/pkgs/tools/security/sequoia/octopus-librnp.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv, lib, rustPlatform, fetchFromGitLab, llvmPackages, pkg-config, openssl
+> +, sqlite, nettle, cargo, rustc, capnproto }:
+
+True, fixed, thanks for the review :)
