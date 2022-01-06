@@ -1,27 +1,38 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "hartwork" <hartwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow-metadata: init at 1.5.0
-Date: Thu, 06 Jan 2022 23:36:26 +0000
-Message-ID: <153767.rc779936054@nixpkgs.nixlore.dev>
-In-Reply-To: <153767.rc779927294@nixpkgs.nixlore.dev>
-References: <153767@nixpkgs.nixlore.dev> <153767.rc779927294@nixpkgs.nixlore.dev>
+Subject: uriparser: Please update to 0.9.6, includes security fixes
+Date: Thu, 06 Jan 2022 23:37:37 +0000
+Message-ID: <153777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153767#discussion_r779936054
-X-GitHub-Login: ndl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153777
+X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow-metadata/default.nix b/pkgs/development/python-modules/tensorflow-metadata/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  patches = [
-> +    ./build.patch
-> +  ];
-> +
-> +  # Default build pulls in Bazel + extra deps, given the actual build
-> +  # is literally three lines (see below) - replace it with custom build.
-> +  preBuild = ''
-> +    set -e
+uriparser 0.9.6 with security fixes has been released, the [change log](https://github.com/uriparser/uriparser/blob/uriparser-0.9.6/ChangeLog) has more details.
 
-Apparently yes (adding failing command aborts the build indeed even without this setting), thanks for noticing! Removed. Was confused by seeing it regularly in other derivations - looks like this is not a common knowledge?
+---
+
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: **uriparser**
+
+current version: **0.9.5**
+desired version: **0.9.6**
+
+###### Notify maintainers
+
+maintainers: @bosu
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/153777
