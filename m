@@ -1,310 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "brandonweeks" <brandonweeks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rich: 10.16.1 -> 10.16.2, python3Packages.censys: 2.1.0 -> 2.1.1
-Date: Thu, 06 Jan 2022 09:25:49 +0000
-Message-ID: <153652.c1006407080@nixpkgs.nixlore.dev>
-In-Reply-To: <153652@nixpkgs.nixlore.dev>
-References: <153652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openbazaar: remove
+Date: Thu, 06 Jan 2022 09:28:06 +0000
+Message-ID: <153699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153652#issuecomment-1006407080
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153699
+X-GitHub-Login: brandonweeks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153652` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  16 packages marked as broken and skipped:
+The organization behind OpenBazaar ceased operation in January 2021.
+The final commit to their repositories was in December 2020.
 
-- python38Packages.gradient
-- python38Packages.optuna
-- python38Packages.pymatgen-lammps
-- python38Packages.pymc3
-- python38Packages.pywick
-- python38Packages.shap
-- python38Packages.skorch
-- python38Packages.tvdb_api
-- python39Packages.gradient
-- python39Packages.optuna
-- python39Packages.pymatgen-lammps
-- python39Packages.pymc3
-- python39Packages.pywick
-- python39Packages.shap
-- python39Packages.skorch
-- python39Packages.tvdb_api
+https://twitter.com/openbazaar/status/1346104369566121986?s=20
+https://github.com/OpenBazaar/openbazaar-desktop
 
-  20 packages failed to build:
+OpenBazaar is also the last package that depends on Electron 6.
 
-- home-assistant
-- python38Packages.datashader
-- python38Packages.gradient-utils
-- python38Packages.ignite
-- python38Packages.pytorch-metric-learning
-- python38Packages.scikit-tda
-- python38Packages.spacy
-- python38Packages.spacy-transformers
-- python38Packages.textacy
-- python38Packages.umap-learn
-- python39Packages.datashader
-- python39Packages.gradient-utils
-- python39Packages.pytorch-metric-learning
-- python39Packages.scikit-tda
-- python39Packages.spacy
-- python39Packages.spacy-transformers
-- python39Packages.textacy
-- python39Packages.umap-learn
-- quark-engine
-- tts
+###### Things done
 
-  250 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- aiodnsbrute
-- ansible-lint (python39Packages.ansible-lint)
-- apache-airflow (python39Packages.apache-airflow)
-- apio
-- backblaze-b2
-- calibre-web
-- check_systemd
-- checkov
-- conan
-- cryptop
-- cve-bin-tool
-- deja-dup
-- dpt-rp1-py
-- duplicity
-- duply
-- evdevremapkeys
-- evillimiter
-- ffmpeg-normalize
-- flexget
-- gdown (python39Packages.gdown)
-- gnome-keysign
-- internetarchive (python39Packages.internetarchive)
-- jellyfin-mpv-shim
-- kaggle (python39Packages.kaggle)
-- keepkey_agent (python39Packages.keepkey_agent)
-- ldeep
-- ledger_agent (python39Packages.ledger_agent)
-- lieer
-- luigi
-- magic-wormhole (python39Packages.magic-wormhole)
-- maigret
-- manim
-- mathlibtools (python39Packages.mathlibtools)
-- mnamer
-- mnemosyne
-- napari (python39Packages.napari)
-- noto-fonts-emoji
-- nrfutil
-- ocrmypdf (python39Packages.ocrmypdf)
-- onlykey-agent
-- openai (python39Packages.openai)
-- paperless-ng
-- papis (python39Packages.papis)
-- past-time
-- pferd
-- piston-cli
-- plex-mpv-shim
-- python38Packages.accupy
-- python38Packages.afdko
-- python38Packages.aiosmb
-- python38Packages.angrop
-- python38Packages.ansible-kernel
-- python38Packages.ansible-lint
-- python38Packages.ansible-runner
-- python38Packages.apache-airflow
-- python38Packages.atomman
-- python38Packages.b2sdk
-- python38Packages.baselines
-- python38Packages.castepxbin
-- python38Packages.censys
-- python38Packages.cirq
-- python38Packages.cirq-aqt
-- python38Packages.cirq-core
-- python38Packages.cirq-google
-- python38Packages.cirq-ionq
-- python38Packages.cirq-pasqal
-- python38Packages.cirq-rigetti
-- python38Packages.cirq-web
-- python38Packages.datasets
-- python38Packages.dipy
-- python38Packages.dnachisel
-- python38Packages.enrich
-- python38Packages.ffmpeg-progress-yield
-- python38Packages.gdown
-- python38Packages.genome-collector
-- python38Packages.graphtage
-- python38Packages.gtts
-- python38Packages.habanero
-- python38Packages.holoviews
-- python38Packages.huggingface-hub
-- python38Packages.hvplot
-- python38Packages.hyperopt
-- python38Packages.intake
-- python38Packages.internetarchive
-- python38Packages.kaggle
-- python38Packages.keepkey_agent
-- python38Packages.ledger_agent
-- python38Packages.libagent
-- python38Packages.lsassy
-- python38Packages.magic-wormhole
-- python38Packages.mathlibtools
-- python38Packages.mesa
-- python38Packages.monty
-- python38Packages.moviepy
-- python38Packages.msldap
-- python38Packages.myfitnesspal
-- python38Packages.nagiosplugin
-- python38Packages.napari
-- python38Packages.nbsmoke
-- python38Packages.ndjson
-- python38Packages.nltk
-- python38Packages.nototools
-- python38Packages.ocrmypdf
-- python38Packages.openai
-- python38Packages.panel
-- python38Packages.papermill
-- python38Packages.papis
-- python38Packages.parfive
-- python38Packages.parsedmarc
-- python38Packages.pelican
-- python38Packages.perfplot
-- python38Packages.pipdate
-- python38Packages.plexapi
-- python38Packages.potentials
-- python38Packages.proglog
-- python38Packages.pymatgen
-- python38Packages.pypdf3
-- python38Packages.pypiserver
-- python38Packages.pyppeteer
-- python38Packages.pypykatz
-- python38Packages.pyro-ppl
-- python38Packages.pysychonaut
-- python38Packages.python-daemon
-- python38Packages.python-miio
-- python38Packages.python-mpv-jsonipc
-- python38Packages.pytomlpp
-- python38Packages.pytorch-lightning
-- python38Packages.rbtools
-- python38Packages.requests-cache
-- python38Packages.rich
-- python38Packages.rising
-- python38Packages.sacremoses
-- python38Packages.salmon-mail
-- python38Packages.socialscan
-- python38Packages.stanza
-- python38Packages.subprocess-tee
-- python38Packages.sumo
-- python38Packages.sunpy
-- python38Packages.surepy
-- python38Packages.thinc
-- python38Packages.toggl-cli
-- python38Packages.tokenizers
-- python38Packages.tqdm
-- python38Packages.transformers
-- python38Packages.trezor_agent
-- python38Packages.tubeup
-- python38Packages.twine
-- python39Packages.accupy
-- python39Packages.afdko
-- python39Packages.aiosmb
-- python39Packages.angrop
-- python39Packages.ansible-kernel
-- python39Packages.ansible-runner
-- python39Packages.atomman
-- python39Packages.b2sdk
-- python39Packages.baselines
-- python39Packages.castepxbin
-- python39Packages.censys
-- python39Packages.cirq
-- python39Packages.cirq-aqt
-- python39Packages.cirq-core
-- python39Packages.cirq-google
-- python39Packages.cirq-ionq
-- python39Packages.cirq-pasqal
-- python39Packages.cirq-rigetti
-- python39Packages.cirq-web
-- python39Packages.datasets
-- python39Packages.dipy
-- python39Packages.dnachisel
-- python39Packages.enrich
-- python39Packages.ffmpeg-progress-yield
-- python39Packages.genome-collector
-- python39Packages.graphtage
-- python39Packages.gtts
-- python39Packages.habanero
-- python39Packages.holoviews
-- python39Packages.huggingface-hub
-- python39Packages.hvplot
-- python39Packages.hyperopt
-- python39Packages.ignite
-- python39Packages.intake
-- python39Packages.libagent
-- python39Packages.lsassy
-- python39Packages.mesa
-- python39Packages.monty
-- python39Packages.moviepy
-- python39Packages.msldap
-- python39Packages.myfitnesspal
-- python39Packages.nagiosplugin
-- python39Packages.nbsmoke
-- python39Packages.ndjson
-- python39Packages.nltk
-- python39Packages.nototools
-- python39Packages.panel
-- python39Packages.papermill
-- python39Packages.parfive
-- python39Packages.parsedmarc
-- python39Packages.pelican
-- python39Packages.perfplot
-- python39Packages.pipdate
-- python39Packages.plexapi
-- python39Packages.potentials
-- python39Packages.proglog
-- python39Packages.pymatgen
-- python39Packages.pypdf3
-- python39Packages.pypiserver
-- python39Packages.pyppeteer
-- python39Packages.pypykatz
-- python39Packages.pyro-ppl
-- python39Packages.pysychonaut
-- python39Packages.python-daemon
-- python39Packages.python-miio
-- python39Packages.python-mpv-jsonipc
-- python39Packages.pytomlpp
-- python39Packages.pytorch-lightning
-- python39Packages.rbtools
-- python39Packages.requests-cache
-- python39Packages.rich
-- python39Packages.rising
-- python39Packages.sacremoses
-- python39Packages.salmon-mail
-- socialscan (python39Packages.socialscan)
-- python39Packages.stanza
-- python39Packages.subprocess-tee
-- python39Packages.sumo
-- python39Packages.sunpy
-- python39Packages.surepy
-- python39Packages.thinc
-- python39Packages.toggl-cli
-- python39Packages.tokenizers
-- python39Packages.tqdm
-- python39Packages.transformers
-- trezor_agent (python39Packages.trezor_agent)
-- python39Packages.tubeup
-- twine (python39Packages.twine)
-- r128gain
-- sacad
-- spotdl
-- sqlfluff
-- tahoe-lafs
-- tartube
-- tartube-yt-dlp
-- theharvester
-- tinyprog
-- tockloader
-- twitter-color-emoji
-- urlwatch
-- usbrip
-- wlc
-- ytmdl
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153699
+base-commit: b24e3b1341b3b8a65a7a8d979f551f800828b4aa
