@@ -1,22 +1,17 @@
-From: "lagunoff" <lagunoff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem with RDRAND on AMD Ryzen
-Date: Wed, 05 Jan 2022 22:36:54 +0000
-Message-ID: <152270.c1006132754@nixpkgs.nixlore.dev>
-In-Reply-To: <152270@nixpkgs.nixlore.dev>
-References: <152270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm12: create fix-llvm-issue-49955.patch
+Date: Thu, 06 Jan 2022 00:11:24 +0000
+Message-ID: <152321.c1006177898@nixpkgs.nixlore.dev>
+In-Reply-To: <152321@nixpkgs.nixlore.dev>
+References: <152321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152270#issuecomment-1006132754
-X-GitHub-Login: lagunoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152321#issuecomment-1006177898
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LunNova I tried to set the property you posted, run `nixos-rebuild` using old `nixos-20.09` channel, then reboot and tried to upgrade to `nixos-21.11` and still had same error 
-```sudo nixos-rebuild boot
-building Nix...
-building the system configuration...
-terminate called after throwing an instance of 'std::runtime_error'
-  what():  random_device: rdrand failed
-```
-actually I did a mistake in original report — the problem occurs when I try to install new system, not when I start it. I suppose the firmware comes with new kernel, I never had to installed it previously, I don't know how to check and how to update the firmware. Thanks for help @LunNova do you have any more ideas what I should try?
+> I do not know.
+
+Can you actually check if this is still an issue for LLVM 13 and HEAD and add the patch for these versions as well, if so? Otherwise we are just bound to run into this again at some point down the line (e. g. when we ship a GHC with LLVM 13 etc.).
