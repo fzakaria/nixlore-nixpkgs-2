@@ -1,17 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document interaction between `initialPassword` and `initialHashedPassword`
-Date: Thu, 06 Jan 2022 17:31:16 +0000
-Message-ID: <153083.c1006772726@nixpkgs.nixlore.dev>
-In-Reply-To: <153083@nixpkgs.nixlore.dev>
-References: <153083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add parinfer-rust
+Date: Thu, 06 Jan 2022 18:13:10 +0000
+Message-ID: <153215.c1006807311@nixpkgs.nixlore.dev>
+In-Reply-To: <153215@nixpkgs.nixlore.dev>
+References: <153215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153083#issuecomment-1006772726
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153215#issuecomment-1006807311
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The docs should mention the ability to set the password to "!"
+> Is this really needed? You can use it already as a (neo)vim like this:
+> 
+> ```nix
+> programs.neovim = {
+>   plugins = [pkgs.parinfer-rust];
+> }
+> ```
 
-The idea was that `!` and `!!` are deprecated and only kept for backward compatibility (basically not locking people out their computer). I would not document at all, if possible, or encourage to use `null` instead.
+Yea, may we should just make an alias from pkgs.parinfer-rust. The vim plugin closure is bigger:
+
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-153215-1]$ nix path-info -Sh /nix/store/i5f4kjrf6bg3wayx5a4yqaprwdbjzdk9-parinfer-rust-0.4.3
+/nix/store/i5f4kjrf6bg3wayx5a4yqaprwdbjzdk9-parinfer-rust-0.4.3	  33.3M
+
+[nix-shell:~/.cache/nixpkgs-review/pr-153215-1]$ nix path-info -Sh /nix/store/621yvflifahw9m2pd77xa1sd8ayr9zxn-vimplugin-parinfer-rust-0.4.3
+/nix/store/621yvflifahw9m2pd77xa1sd8ayr9zxn-vimplugin-parinfer-rust-0.4.3	  35.0M
+```
+
+and the plugin hardcodes a store path, so there's not much closure shrinking we can do
