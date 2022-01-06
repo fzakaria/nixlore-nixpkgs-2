@@ -1,15 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.efl: 1.26.0 -> 1.26.1
-Date: Thu, 06 Jan 2022 10:06:53 +0000
-Message-ID: <153423.merged.1641463613@nixpkgs.nixlore.dev>
-In-Reply-To: <153423@nixpkgs.nixlore.dev>
-References: <153423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable X86_SGX{_KVM} on x86_64 only
+Date: Thu, 06 Jan 2022 10:21:26 +0000
+Message-ID: <153525.c1006447806@nixpkgs.nixlore.dev>
+In-Reply-To: <153525@nixpkgs.nixlore.dev>
+References: <153525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153423
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153525#issuecomment-1006447806
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77fda7f672726e1a95c8cd200f27bccfc86c870b.
+For reference, 5.15 still won't build on i686 for me, with some modules throwing
+> Failed to parse base BTF 'vmlinux': -22
