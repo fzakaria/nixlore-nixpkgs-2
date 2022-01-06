@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fcitx5*: update
-Date: Thu, 06 Jan 2022 12:47:29 +0000
-Message-ID: <153149.c1006560604@nixpkgs.nixlore.dev>
-In-Reply-To: <153149@nixpkgs.nixlore.dev>
-References: <153149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] caddy: Omit `--adapter` from invocations if `null` supplied
+Date: Thu, 06 Jan 2022 15:46:43 +0000
+Message-ID: <153147.c1006694497@nixpkgs.nixlore.dev>
+In-Reply-To: <153147@nixpkgs.nixlore.dev>
+References: <153147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153149#issuecomment-1006560604
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153147#issuecomment-1006694497
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/678
+@aanderse do you have an opinion on this PR by any chance ?
