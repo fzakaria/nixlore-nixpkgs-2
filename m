@@ -1,89 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.django-oauth-toolkit: 1.2.0 -> 1.6.1
-Date: Thu, 06 Jan 2022 02:40:47 +0000
-Message-ID: <153675.patch.31f20a69d95d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.django-environ: rename from django_environ
+Date: Thu, 06 Jan 2022 02:40:48 +0000
+Message-ID: <153675.patch.37ec5df9460d@nixpkgs.nixlore.dev>
 In-Reply-To: <153675@nixpkgs.nixlore.dev>
 References: <153675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153675/commits/31f20a69d95d010261534fe22bc233e924e83d71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153675/commits/37ec5df9460dfcb5415aa9deb086b99a7a957cd0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the package and enable tests.
 ---
- .../django-oauth-toolkit/default.nix          | 50 ++++++++++++++++---
- 1 file changed, 43 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/django_guardian/default.nix | 4 ++--
+ pkgs/top-level/python-aliases.nix                           | 1 +
+ pkgs/top-level/python-packages.nix                          | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-oauth-toolkit/default.nix b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-index e7cb4814cb48..6212c754f893 100644
---- a/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-+++ b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-@@ -1,22 +1,58 @@
--{ lib, buildPythonPackage, fetchFromGitHub
--, django, requests, oauthlib
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+
-+# propagates
-+, django
-+, jwcrypto
-+, requests
-+, oauthlib
-+
-+# tests
-+, djangorestframework
-+, pytest-django
-+, pytest-xdist
-+, pytest-mock
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/django_guardian/default.nix b/pkgs/development/python-modules/django_guardian/default.nix
+index 9685e55bb1c3..c7bda13dd9ab 100644
+--- a/pkgs/development/python-modules/django_guardian/default.nix
++++ b/pkgs/development/python-modules/django_guardian/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildPythonPackage, fetchPypi
+-, django_environ, mock, django
++, django-environ, mock, django
+ , pytest, pytest-runner, pytest-django
  }:
- 
  buildPythonPackage rec {
-   pname = "django-oauth-toolkit";
--  version = "1.2.0";
-+  version = "1.6.1";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "jazzband";
-     repo = pname;
-     rev = version;
--    sha256 = "1zbksxrcxlqnapmlvx4rgvpqc4plgnq0xnf45cjwzwi1626zs8g6";
-+    sha256 = "sha256-TOrFxQULwiuwpVFqRwRkfTW+GRudLNy6F/gIjUYjZhI=";
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+     sha256 = "c58a68ae76922d33e6bdc0e69af1892097838de56e93e78a8361090bcd9f89a0";
    };
  
--  propagatedBuildInputs = [ django requests oauthlib ];
-+  postPatch = ''
-+    sed -i '/cov/d' tox.ini
-+  '';
-+
-+  propagatedBuildInputs = [
-+    django
-+    jwcrypto
-+    oauthlib
-+    requests
-+  ];
-+
-+  DJANGO_SETTINGS_MODULE = "tests.settings";
-+
-+  checkInputs = [
-+    djangorestframework
-+    pytest-django
-+    pytest-xdist
-+    pytest-mock
-+    pytestCheckHook
-+  ];
- 
--  # django.core.exceptions.ImproperlyConfigured: Requested setting OAUTH2_PROVIDER, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings
--  doCheck = false;
-+  disabledTests = [
-+    # Failed to get a valid response from authentication server. Status code: 404, Reason: Not Found.
-+    "test_response_when_auth_server_response_return_404"
-+  ];
+-  checkInputs = [ pytest pytest-runner pytest-django django_environ mock ];
++  checkInputs = [ pytest pytest-runner pytest-django django-environ mock ];
+   propagatedBuildInputs = [ django ];
  
    meta = with lib; {
-     description = "OAuth2 goodies for the Djangonauts";
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index f131cfcb06ee..1bccb391084a 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -44,6 +44,7 @@ mapAliases ({
+   diff_cover = diff-cover; # added 2021-07-02
+   discogs_client = discogs-client; # added 2021-07-02
+   djangorestframework-jwt = drf-jwt; # added 2021-07-20
++  django_environ = django-environ; # added 2021-12-25
+   django_redis = django-redis; # added 2021-10-11
+   django_taggit = django-taggit; # added 2021-10-11
+   dns = dnspython; # added 2017-12-10
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 622dbecc206a..19a99ee4f690 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2202,7 +2202,7 @@ in {
+ 
+   django-dynamic-preferences = callPackage ../development/python-modules/django-dynamic-preferences { };
+ 
+-  django_environ = callPackage ../development/python-modules/django_environ { };
++  django-environ = callPackage ../development/python-modules/django_environ { };
+ 
+   django_extensions = callPackage ../development/python-modules/django-extensions { };
+ 
