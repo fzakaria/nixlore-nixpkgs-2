@@ -1,71 +1,39 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yosys: 0.12+36 -> 0.12.54, with yosys-bluespec update
-Date: Thu, 06 Jan 2022 14:15:54 +0000
-Message-ID: <153727.patch.7c3054d77348@nixpkgs.nixlore.dev>
-In-Reply-To: <153727@nixpkgs.nixlore.dev>
-References: <153727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: 5.26.1 -> 5.27.0
+Date: Thu, 06 Jan 2022 14:19:45 +0000
+Message-ID: <153728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153727/commits/7c3054d77348492f3da02f228ab3e6ad35f159b9
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153728
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
----
- pkgs/development/compilers/yosys/default.nix          | 8 ++++----
- pkgs/development/compilers/yosys/plugins/bluespec.nix | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 9c3d9179f7ba..8f7de8736264 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -34,13 +34,13 @@
- 
- stdenv.mkDerivation rec {
-   pname   = "yosys";
--  version = "0.12+36";
-+  version = "0.12+54";
- 
-   src = fetchFromGitHub {
-     owner = "YosysHQ";
-     repo  = "yosys";
--    rev   = "60c3ea367c942459a95e610ed98f277ce46c0142";
--    hash  = "sha256-NcfhNUmb3IDG08XgS+NGbRLI8sn4aQkOA7RF7wucDug=";
-+    rev   = "59a71503448401d2476cf0872808e0a99c3a4d81";
-+    hash  = "sha256-cz4PQymaA9UW91lN+6iniFhbcPRpFNIAeC8ZkwYeg0U=";
-   };
- 
-   enableParallelBuilding = true;
-@@ -78,7 +78,7 @@ stdenv.mkDerivation rec {
-     fi
- 
-     if ! grep -q "YOSYS_VER := $version" Makefile; then
--      echo "ERROR: yosys version in Makefile isn't equivalent to version of the nix package (${version}), failing."
-+      echo "ERROR: yosys version in Makefile isn't equivalent to version of the nix package (allegedly ${version}), failing."
-       exit 1
-     fi
-   '';
-diff --git a/pkgs/development/compilers/yosys/plugins/bluespec.nix b/pkgs/development/compilers/yosys/plugins/bluespec.nix
-index 6e436cd0043b..519da019c251 100644
---- a/pkgs/development/compilers/yosys/plugins/bluespec.nix
-+++ b/pkgs/development/compilers/yosys/plugins/bluespec.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation {
-   pname = "yosys-bluespec";
--  version = "2021.08.19";
-+  version = "2021.09.08";
- 
-   src = fetchFromGitHub {
-     owner  = "thoughtpolice";
-     repo   = "yosys-bluespec";
--    rev    = "bcea1635c97747acd3bcb5b8f1968b3f57ae62bc";
--    sha256 = "0ipx9yjngs3haksdb440wlydviszwqnxgzynpp7yic2x3ai7i8m1";
-+    rev    = "f6f4127a4e96e18080fd5362b6769fa3e24c76b1";
-+    sha256 = "sha256-3cNFP/k4JsgLyUQHWU10Htl2Rh0staAcA3R4piD6hDE=";
-   };
- 
-   buildInputs = [ yosys readline zlib bluespec ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153728
+base-commit: f6ee491278eb30e4619253fef211f1c1a92f8f65
