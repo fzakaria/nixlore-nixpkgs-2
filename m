@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmic: 2.9.7 -> 2.9.8
-Date: Fri, 31 Dec 2021 04:50:18 +0000
-Message-ID: <130875.r842155459@nixpkgs.nixlore.dev>
-In-Reply-To: <130875@nixpkgs.nixlore.dev>
-References: <130875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [DRAFT] Add 1Password-GUI with BrowserHelper & KeyringHelper-Support
+Date: Thu, 06 Jan 2022 20:39:55 +0000
+Message-ID: <130652.closed.1641501595@nixpkgs.nixlore.dev>
+In-Reply-To: <130652@nixpkgs.nixlore.dev>
+References: <130652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130875#pullrequestreview-842155459
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130652
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes look okay: https://discuss.pixls.us/t/release-of-gmic-3-0/17226#from-297-to-298-11
+Closed without merging.
