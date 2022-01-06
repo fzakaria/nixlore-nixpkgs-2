@@ -1,73 +1,53 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.spacy-loggers: init at 1.0.1
-Date: Thu, 06 Jan 2022 21:51:42 +0000
-Message-ID: <153771.patch.a0ba92896ba7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.spacy: 3.2.0 -> 3.2.1
+Date: Thu, 06 Jan 2022 21:51:43 +0000
+Message-ID: <153771.patch.1f3b77cd0724@nixpkgs.nixlore.dev>
 In-Reply-To: <153771@nixpkgs.nixlore.dev>
 References: <153771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153771/commits/a0ba92896ba79e4b1f2c60d6f73860b6f1af9c52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153771/commits/1f3b77cd07246db9dfa75ed25d5ef5c892a2dc98
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spacy-loggers/default.nix  | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/spacy-loggers/default.nix
+ pkgs/development/python-modules/spacy/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spacy-loggers/default.nix b/pkgs/development/python-modules/spacy-loggers/default.nix
-new file mode 100644
-index 000000000000..7e4d572e1812
---- /dev/null
-+++ b/pkgs/development/python-modules/spacy-loggers/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, callPackage
-+, fetchPypi
-+, buildPythonPackage
-+, wandb
-+, wasabi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "spacy-loggers";
-+  version = "1.0.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-F9DiSbLmxlRsSfxlYaCmhfkajtvySlsrd1nq1EPHRlQ=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    wandb
-+    wasabi
-+  ];
-+
-+  pythonImportsCheck = [ "spacy_loggers" ];
-+
-+  # skipping the checks, becaus it requires a cycle dependency to spacy as well.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Logging utilities for spaCy";
-+    homepage = "https://github.com/explosion/spacy-loggers";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ stunkymonkey ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8d70a2b95665..a7411ec61645 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9132,6 +9132,8 @@ in {
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index 0d095cfef07e..05561e995a5c 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -25,17 +25,19 @@
+ , python
+ , tqdm
+ , typing-extensions
++, spacy-loggers
++, langcodes
+ }:
  
-   spacy-legacy = callPackage ../development/python-modules/spacy/legacy.nix { };
+ buildPythonPackage rec {
+   pname = "spacy";
+-  version = "3.2.0";
++  version = "3.2.1";
  
-+  spacy-loggers = callPackage ../development/python-modules/spacy-loggers { };
-+
-   spacy_models = callPackage ../development/python-modules/spacy/models.nix { };
+   disabled = pythonOlder "3.6";
  
-   spacy-pkuseg = callPackage ../development/python-modules/spacy-pkuseg { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "68e54b2a14ce74eeecea9bfb0b9bdadf8a4a8157765dbefa7e50d25a1bf0f2f3";
++    sha256 = "sha256-9uusURYndAqMorEXuR71UVyPCy+xF6aevgHQEN1PxTw=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -58,6 +60,8 @@ buildPythonPackage rec {
+     tqdm
+     typer
+     wasabi
++    spacy-loggers
++    langcodes
+   ] ++ lib.optional (pythonOlder "3.8") typing-extensions;
+ 
+   checkInputs = [
