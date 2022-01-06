@@ -1,41 +1,33 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icdiff: remove self (aneeshusa) from maintainers
-Date: Thu, 06 Jan 2022 05:05:29 +0000
-Message-ID: <153679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icdiff: remove self (aneeshusa) from maintainers
+Date: Thu, 06 Jan 2022 05:05:30 +0000
+Message-ID: <153679.patch.33fc3566162a@nixpkgs.nixlore.dev>
+In-Reply-To: <153679@nixpkgs.nixlore.dev>
+References: <153679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153679/commits/33fc3566162a338224bb34b74a8580f31afd7375
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 I've fully switched over to using delta
 and haven't used icdiff in over a year.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [N/A] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [N/A Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [N/A] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [N/A] (Package updates) Added a release notes entry if the change is major or breaking
-  - [N/A] (Module updates) Added a release notes entry if the change is significant
-  - [N/A] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [N/A] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153679
-base-commit: a1f94f18723e0b5b97d6ba129480bdba659a4302
+ pkgs/tools/text/icdiff/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/text/icdiff/default.nix b/pkgs/tools/text/icdiff/default.nix
+index c051560151a9..715a4dbaae2a 100644
+--- a/pkgs/tools/text/icdiff/default.nix
++++ b/pkgs/tools/text/icdiff/default.nix
+@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
+   meta = with lib; {
+     homepage = "https://www.jefftk.com/icdiff";
+     description = "Side-by-side highlighted command line diffs";
+-    maintainers = with maintainers; [ aneeshusa ];
++    maintainers = with maintainers; [ ];
+     license = licenses.psfl;
+   };
+ }
