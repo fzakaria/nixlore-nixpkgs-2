@@ -1,36 +1,40 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] update meta section
-Date: Thu, 06 Jan 2022 17:32:37 +0000
-Message-ID: <153749.patch.0ffd33310da7@nixpkgs.nixlore.dev>
-In-Reply-To: <153749@nixpkgs.nixlore.dev>
-References: <153749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apacheHttpd: 2.4.51 -> 2.4.52
+Date: Thu, 06 Jan 2022 17:33:38 +0000
+Message-ID: <153750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153749/commits/0ffd33310da781dc17063c3cf7cec3ab4d9c1569
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153750
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/nocodb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Frontport https://github.com/NixOS/nixpkgs/pull/152967 because of high severity fixes.
 
-diff --git a/pkgs/servers/web-apps/nocodb/default.nix b/pkgs/servers/web-apps/nocodb/default.nix
-index c397f0abb9da..96223d633359 100644
---- a/pkgs/servers/web-apps/nocodb/default.nix
-+++ b/pkgs/servers/web-apps/nocodb/default.nix
-@@ -29,10 +29,10 @@ let
-     '';
- 
-     meta = with lib; {
--      description = "Online collaborative whiteboard that is simple, free, easy to use and to deploy";
-+      description = "Open Source Airtable Alternative";
-       license = licenses.agpl3Plus;
--      homepage = "https://github.com/lovasoa/nocodb";
--      maintainers = with maintainers; [ iblech ];
-+      homepage = "https://nocodb.com";
-+      maintainers = with maintainers; [ onny ];
-       platforms = platforms.unix;
-     };
-   };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153750
+base-commit: f77a556c73cf19a6a7108693db307a43be507cbf
