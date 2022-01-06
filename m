@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tayga: init
-Date: Thu, 06 Jan 2022 02:24:07 +0000
-Message-ID: <129390.c1006233083@nixpkgs.nixlore.dev>
-In-Reply-To: <129390@nixpkgs.nixlore.dev>
-References: <129390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmalert: init
+Date: Thu, 06 Jan 2022 02:24:16 +0000
+Message-ID: <129526.c1006233156@nixpkgs.nixlore.dev>
+In-Reply-To: <129526@nixpkgs.nixlore.dev>
+References: <129526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129390#issuecomment-1006233083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129526#issuecomment-1006233156
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
