@@ -1,21 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages.@uppy/companion: init at 3.1.1
-Date: Thu, 06 Jan 2022 14:36:05 +0000
-Message-ID: <148330.c1006639432@nixpkgs.nixlore.dev>
-In-Reply-To: <148330@nixpkgs.nixlore.dev>
-References: <148330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: should only warn about KVM on Linux
+Date: Thu, 06 Jan 2022 19:37:59 +0000
+Message-ID: <148305.c1006879667@nixpkgs.nixlore.dev>
+In-Reply-To: <148305@nixpkgs.nixlore.dev>
+References: <148305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148330#issuecomment-1006639432
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148305#issuecomment-1006879667
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Thanks for your patience with reviewing this.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+I did what you suggested and used `lib.optionalString`.
 
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+I inlined the Linux-specific arguments to makeWrapper as well, but I left them inside a template expression because that works better for placing the required newlines after that optional expression.
