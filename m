@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm12: create fix-llvm-issue-49955.patch
-Date: Thu, 06 Jan 2022 01:30:00 +0000
-Message-ID: <152321.c1006211923@nixpkgs.nixlore.dev>
-In-Reply-To: <152321@nixpkgs.nixlore.dev>
-References: <152321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] funkwhale: init at 1.2.1
+Date: Thu, 06 Jan 2022 02:15:12 +0000
+Message-ID: <152160.c1006229430@nixpkgs.nixlore.dev>
+In-Reply-To: <152160@nixpkgs.nixlore.dev>
+References: <152160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152321#issuecomment-1006211923
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152160#issuecomment-1006229430
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @angerman. I can imagine trying to repro that is frustrating, we appreciate it.
+IFD fixed and we have ourselves an update script to take care of all these nasty hashes.
+
+Thanks for your help @piegamesde. And thank you to the lemmy maintainers for the update script basis.
