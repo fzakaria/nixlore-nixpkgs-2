@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.minio: init at 1.2.0
-Date: Wed, 05 Jan 2022 23:45:26 +0000
-Message-ID: <153296.merged.1641426326@nixpkgs.nixlore.dev>
-In-Reply-To: <153296@nixpkgs.nixlore.dev>
-References: <153296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: switch to fetchFromGitHub
+Date: Thu, 06 Jan 2022 00:14:41 +0000
+Message-ID: <153482.c1006179553@nixpkgs.nixlore.dev>
+In-Reply-To: <153482@nixpkgs.nixlore.dev>
+References: <153482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153296
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153482#issuecomment-1006179553
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c8b2ce6c023e664d341e62d7f5cf4616a7e352d.
+thanks @mohe2015 :+1: . It works now!
