@@ -1,25 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 1.5.8 -> 1.5.9
-Date: Thu, 06 Jan 2022 16:14:48 +0000
-Message-ID: <153733.c1006715680@nixpkgs.nixlore.dev>
-In-Reply-To: <153733@nixpkgs.nixlore.dev>
-References: <153733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_20_10: 20.10.9 -> 20.10.12
+Date: Thu, 06 Jan 2022 16:16:19 +0000
+Message-ID: <153730.r845792591@nixpkgs.nixlore.dev>
+In-Reply-To: <153730@nixpkgs.nixlore.dev>
+References: <153730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153733#issuecomment-1006715680
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153730#pullrequestreview-845792591
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-153733-to-release-21.11 origin/release-21.11
-cd .worktree/backport-153733-to-release-21.11
-git checkout -b backport-153733-to-release-21.11
-ancref=$(git merge-base e4f818576620732ec564d21e88e96b579d9a0782 8553a5d3dc2aa6bb10f4b0c67a51fe34ad03c49e)
-git cherry-pick -x $ancref..8553a5d3dc2aa6bb10f4b0c67a51fe34ad03c49e
-```
+https://github.com/containerd/containerd/releases/tag/v1.4.12
+https://docs.docker.com/engine/release-notes/#201011
+https://docs.docker.com/engine/release-notes/#201010
+
+All looks good. 20.10.12 is just a go version bump, which I guess is why it's not got any release notes?
+
+https://github.com/moby/moby/compare/v20.10.11...v20.10.12
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
