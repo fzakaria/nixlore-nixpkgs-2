@@ -1,23 +1,15 @@
-From: "anttisoikkeli" <anttisoikkeli@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roon-server: 1.8-850 -> 1.8-880
-Date: Thu, 06 Jan 2022 18:14:12 +0000
-Message-ID: <152251.c1006808023@nixpkgs.nixlore.dev>
-In-Reply-To: <152251@nixpkgs.nixlore.dev>
-References: <152251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorly: 0.4.5 -> 0.7.0
+Date: Thu, 06 Jan 2022 18:23:33 +0000
+Message-ID: <152362.merged.1641493413@nixpkgs.nixlore.dev>
+In-Reply-To: <152362@nixpkgs.nixlore.dev>
+References: <152362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152251#issuecomment-1006808023
-X-GitHub-Login: anttisoikkeli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152362
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found it, this fixes the problem:
-```
-sudo iptables -I INPUT 1 -p tcp --dport 9330:9332 -j ACCEPT
-```
-Source: https://community.roonlabs.com/t/connection-failed-and-chromecast-issues-roon-using-new-additional-network-ports-since-880/181528
-
-Now I just need to find out why the lines from my previous comment didn't fix anything, but that's not related to this ticket :)
-
-EDIT: Ports above 9332 not needed.
+Merged into master as 069bcc6b43f742b5afa9871802c76c290dfdba70.
