@@ -1,15 +1,36 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "jdheyburn" <jdheyburn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: copy channels before system eval
-Date: Thu, 06 Jan 2022 07:25:21 +0000
-Message-ID: <153620.c1006341117@nixpkgs.nixlore.dev>
-In-Reply-To: <153620@nixpkgs.nixlore.dev>
-References: <153620@nixpkgs.nixlore.dev>
+Subject: services.restic: Add option for starting restic backup after systemd unit completes
+Date: Thu, 06 Jan 2022 07:28:14 +0000
+Message-ID: <153689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153620#issuecomment-1006341117
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153689
+X-GitHub-Login: jdheyburn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not entirely sure why it worked, but guessing that previously libstore wasn't involved in handling paths. prior to the doc split all nixpkgs did was `import` expressions and copy paths to the store implicitly from path literals, now that source filtering is involved there are probably more checks going on.
+## Issue description
+Looking to see if anyone else in restic community sees value in allowing for an option in the config to invoke a restic backup After the conclusion of another service.
+
+Example use case: chaining restic backups sequentially so as to not overload the OS or other resources.
+
+```nix
+  services.restic.backups.my-backup = {
+     # removed for brevity
+     serviceConfig = {
+       after  = [ "some-other-service.service" ];
+     };
+  };
+```
+
+### Steps to reproduce
+N/A
+
+
+## Technical details
+
+N/A
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/153689
