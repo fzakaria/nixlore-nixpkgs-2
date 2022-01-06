@@ -1,68 +1,43 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.filebrowser_safe: update meta
-Date: Thu, 06 Jan 2022 01:03:33 +0000
-Message-ID: <153667.patch.9c2683eb75b8@nixpkgs.nixlore.dev>
-In-Reply-To: <153667@nixpkgs.nixlore.dev>
-References: <153667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-top: 0.2.0 -> 0.3.0
+Date: Thu, 06 Jan 2022 01:04:02 +0000
+Message-ID: <153668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153667/commits/9c2683eb75b8354bfb5ecf107c23598e7edf410b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153668
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../filebrowser_safe/default.nix              | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/filebrowser_safe/default.nix b/pkgs/development/python-modules/filebrowser_safe/default.nix
-index 860bab4c2d1b..28798dd838e3 100644
---- a/pkgs/development/python-modules/filebrowser_safe/default.nix
-+++ b/pkgs/development/python-modules/filebrowser_safe/default.nix
-@@ -2,18 +2,25 @@
- , buildPythonPackage
- , fetchPypi
- , django
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-+  pname = "filebrowser-safe";
-   version = "1.1.1";
--  pname = "filebrowser_safe";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "filebrowser_safe";
-+    inherit version;
-     sha256 = "499c5dbd9e112dfc436cae7713b2fb664a59015021f6c9d131e3b7980aeb5c94";
-   };
- 
--  buildInputs = [ django ];
-+  buildInputs = [
-+    django
-+  ];
- 
-   # There is no test embedded
-   doCheck = false;
-@@ -24,15 +31,10 @@ buildPythonPackage rec {
-       filebrowser_safe was created to provide a snapshot of the
-       FileBrowser asset manager for Django, to be referenced as a
-       dependency for the Mezzanine CMS for Django.
--
--      At the time of filebrowser_safe's creation, FileBrowser was
--      incorrectly packaged on PyPI, and had also dropped compatibility
--      with Django 1.1 - filebrowser_safe was therefore created to
--      address these specific issues.
-     '';
-     homepage = "https://github.com/stephenmcd/filebrowser-safe";
-     downloadPage = "https://pypi.python.org/pypi/filebrowser_safe/";
--    license = licenses.free;
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ prikhi ];
-     platforms = platforms.unix;
-   };
+New release upstream.
+
+https://github.com/samueldr/nix-top/commit/6cb88ff9870998156ac6311df1a3446d7fb69769
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153668
+base-commit: 0c8b2ce6c023e664d341e62d7f5cf4616a7e352d
