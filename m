@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] buildGoModule: use proxyVendor instead of runVend
-Date: Thu, 06 Jan 2022 04:00:59 +0000
-Message-ID: <152935.merged.1641441659@nixpkgs.nixlore.dev>
-In-Reply-To: <152935@nixpkgs.nixlore.dev>
-References: <152935@nixpkgs.nixlore.dev>
+Subject: Re: qt5.qtsvg fails to build on x86_64-darwin [21.11]
+Date: Thu, 06 Jan 2022 04:37:50 +0000
+Message-ID: <152902.c1006279000@nixpkgs.nixlore.dev>
+In-Reply-To: <152902@nixpkgs.nixlore.dev>
+References: <152902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152935
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152902#issuecomment-1006279000
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 082d7c22d8b25865a1cffeaf96022db2c698d2c7.
+@sternenseemann can you change the derivation hash of these too since it's blocking the channel? Do you have an issue for the darwin builder corruptions where we can track all the different instances of it and pull some context together?
