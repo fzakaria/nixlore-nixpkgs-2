@@ -1,21 +1,27 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice-fresh: 7.2.4.1 -> 7.2.5.2
-Date: Thu, 06 Jan 2022 22:24:44 +0000
-Message-ID: <153756.c1006979691@nixpkgs.nixlore.dev>
-In-Reply-To: <153756@nixpkgs.nixlore.dev>
-References: <153756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.42 -> 0.3.43
+Date: Thu, 06 Jan 2022 22:24:50 +0000
+Message-ID: <153658.rc779906840@nixpkgs.nixlore.dev>
+In-Reply-To: <153658.rc779902778@nixpkgs.nixlore.dev>
+References: <153658@nixpkgs.nixlore.dev> <153658.rc779902778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153756#issuecomment-1006979691
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153658#discussion_r779906840
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153756` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
+> @@ -44,13 +54,19 @@ stdenv.mkDerivation {
+> [...]
+>  
+>      # lttng tracing
+>      lttng-ust
+>  
+>      gtest
+>    ];
+>  
+> +  FONTCONFIG_FILE = fontsConf;
 
-  3 packages built:
-
-- libreoffice-fresh
-- libreoffice-fresh-unwrapped
-- libreoffice-qt
+I'm not even sure if this is the proper way to get rid of the fontconfig errors, it's just what I found was being done in other packages. It only gets rid of the "no config file" errors anyway, there are still like a thousand lines of "no writable cache".
