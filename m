@@ -1,15 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unicodedata2: 13.0.0-2 -> 14.0.0
-Date: Thu, 06 Jan 2022 09:15:16 +0000
-Message-ID: <151761.merged.1641460516@nixpkgs.nixlore.dev>
-In-Reply-To: <151761@nixpkgs.nixlore.dev>
-References: <151761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana: testnet cli init at 1.9.2
+Date: Thu, 06 Jan 2022 11:30:56 +0000
+Message-ID: <152055.rc779483565@nixpkgs.nixlore.dev>
+In-Reply-To: <152055.patch.18ae40ecd1ec@nixpkgs.nixlore.dev>
+References: <152055@nixpkgs.nixlore.dev> <152055.patch.18ae40ecd1ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151761
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152055#discussion_r779483565
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e57acb94b39867c43a7dcc64dfb886743c8f481f.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -30042,6 +30042,10 @@ with pkgs;
+>  
+>    sumokoin = callPackage ../applications/blockchains/sumokoin { boost = boost165; };
+>  
+> +  solana = callPackage ../applications/blockchains/solana {
+
+Should we call just the `solana` binary the “solana” package? I would expect “solana” to provide everything that the upstream installer does (`solana`, but also `solana-keygen`, `solana-validator`, `solana-test-validator`, `spl-token`, `cargo-build-bpf`, etc.)
+
+But I suppose we can start with just the `solana` binary, and maybe even many of the others as well, and then add the remaining things once we figure out how to do that?
