@@ -1,41 +1,103 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ovito: 3.4.0 -> 3.6.0
-Date: Thu, 06 Jan 2022 19:49:49 +0000
-Message-ID: <153760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ovito: 3.4.0 -> 3.6.0
+Date: Thu, 06 Jan 2022 19:49:50 +0000
+Message-ID: <153760.patch.0b5c462b4efb@nixpkgs.nixlore.dev>
+In-Reply-To: <153760@nixpkgs.nixlore.dev>
+References: <153760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153760/commits/0b5c462b4efb9f4e05b8cb70f925a53b51471ec4
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- version update
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153760
-base-commit: cf0997074359fdda3c21d2801ad1c0fdca5e7f05
+ pkgs/applications/graphics/ovito/default.nix | 40 +++++++++++++++-----
+ pkgs/top-level/all-packages.nix              |  4 +-
+ 2 files changed, 33 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ovito/default.nix b/pkgs/applications/graphics/ovito/default.nix
+index a9cef1e14090..45457ad8ebb1 100644
+--- a/pkgs/applications/graphics/ovito/default.nix
++++ b/pkgs/applications/graphics/ovito/default.nix
+@@ -1,16 +1,33 @@
+-{ mkDerivation, lib, stdenv, fetchFromGitLab, cmake
+-, boost, netcdf, hdf5, fftwSinglePrec, muparser, openssl, ffmpeg, python
+-, qtbase, qtsvg, qttools, qscintilla }:
++{ mkDerivation
++, lib
++, stdenv
++, fetchFromGitLab
++, cmake
++, boost
++, bzip2
++, ffmpeg
++, fftwSinglePrec
++, hdf5
++, muparser
++, netcdf
++, openssl
++, python3
++, qscintilla
++, qtbase
++, qtsvg
++, qttools
++, VideoDecodeAcceleration
++}:
+ 
+ mkDerivation rec {
+   pname = "ovito";
+-  version = "3.4.0";
++  version = "3.6.0";
+ 
+   src = fetchFromGitLab {
+     owner = "stuko";
+     repo = "ovito";
+     rev = "v${version}";
+-    sha256 = "1y3wr6yzpsl0qm7cicp2mppfszxd0fgx8hm99in9wff9qd0r16b5";
++    sha256 = "sha256-yQ8gSe/QM1RRNxk4bDJ+K5QX0eYjZ+iG3QOHj01tJhY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -19,17 +36,20 @@ mkDerivation rec {
+ 
+   buildInputs = [
+     boost
+-    netcdf
+-    hdf5
++    bzip2
++    ffmpeg
+     fftwSinglePrec
++    hdf5
+     muparser
++    netcdf
+     openssl
+-    ffmpeg
+-    python
++    python3
++    qscintilla
+     qtbase
+     qtsvg
+     qttools
+-    qscintilla
++  ] ++ lib.optionals stdenv.isDarwin [
++    VideoDecodeAcceleration
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d9ee5489869..a833997f2db5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8532,7 +8532,9 @@ with pkgs;
+ 
+   ovh-ttyrec = callPackage ../tools/misc/ovh-ttyrec { };
+ 
+-  ovito = libsForQt5.callPackage ../applications/graphics/ovito { };
++  ovito = libsForQt5.callPackage ../applications/graphics/ovito {
++    inherit (darwin.apple_sdk.frameworks) VideoDecodeAcceleration;
++  };
+ 
+   owncloud-client = libsForQt5.callPackage ../applications/networking/owncloud-client { };
+ 
