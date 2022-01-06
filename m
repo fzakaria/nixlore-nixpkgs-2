@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/tinywl: init
-Date: Thu, 06 Jan 2022 16:33:51 +0000
-Message-ID: <153741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/tinywl: init
+Date: Thu, 06 Jan 2022 16:33:52 +0000
+Message-ID: <153741.patch.e9efbc0bbb22@nixpkgs.nixlore.dev>
+In-Reply-To: <153741@nixpkgs.nixlore.dev>
+References: <153741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153741/commits/e9efbc0bbb222cc90d14ba919f77bb198dd2d55f
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,34 +23,120 @@ this test has tree advantages:
   after a new wlroots version is released and a lot of other packages
   depend on wlroots as well.
 - Determining whether a bug only affects Sway or wlroots/TinyWL as well.
-
-###### Motivation for this change
-
-At first I didn't deem a TinyWL test necessary but I increasingly find it helpful (s. advantages above).
-Edit: Oh and let me know if you want to co-maintain this test.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153741
-base-commit: b17f868724f1a6b9d11c515ac122222852979eba
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/tinywl.nix                        | 56 +++++++++++++++++++
+ .../window-managers/tinywl/default.nix        |  2 +-
+ pkgs/development/libraries/wlroots/0.15.nix   |  4 ++
+ 4 files changed, 62 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/tinywl.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 4f62980e8e91..dc28b3d6478c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -476,6 +476,7 @@ in
+   timezone = handleTest ./timezone.nix {};
+   tinc = handleTest ./tinc {};
+   tinydns = handleTest ./tinydns.nix {};
++  tinywl = handleTest ./tinywl.nix {};
+   tor = handleTest ./tor.nix {};
+   # traefik test relies on docker-containers
+   traefik = handleTestOn ["x86_64-linux"] ./traefik.nix {};
+diff --git a/nixos/tests/tinywl.nix b/nixos/tests/tinywl.nix
+new file mode 100644
+index 000000000000..b286cab77945
+--- /dev/null
++++ b/nixos/tests/tinywl.nix
+@@ -0,0 +1,56 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }:
++
++  {
++    name = "tinywl";
++    meta = {
++      maintainers = with lib.maintainers; [ primeos ];
++    };
++
++    machine = { config, ... }: {
++      # Automatically login on tty1 as a normal user:
++      imports = [ ./common/user-account.nix ];
++      services.getty.autologinUser = "alice";
++
++      environment = {
++        systemPackages = with pkgs; [ tinywl foot wayland-utils ];
++      };
++
++      # Automatically start TinyWL when logging in on tty1:
++      programs.bash.loginShellInit = ''
++        if [ "$(tty)" = "/dev/tty1" ]; then
++          set -e
++          test ! -e /tmp/tinywl.log # Only start tinywl once
++          readonly TEST_CMD="wayland-info |& tee /tmp/test-wayland.out && touch /tmp/test-wayland-exit-ok; read"
++          readonly FOOT_CMD="foot sh -c '$TEST_CMD'"
++          tinywl -s "$FOOT_CMD" |& tee /tmp/tinywl.log
++          touch /tmp/tinywl-exit-ok
++        fi
++      '';
++
++      # Switch to a different GPU driver (default: -vga std), otherwise TinyWL segfaults:
++      virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
++    };
++
++    testScript = { nodes, ... }: ''
++      start_all()
++      machine.wait_for_unit("multi-user.target")
++
++      # Wait for complete startup:
++      machine.wait_until_succeeds("pgrep tinywl")
++      machine.wait_for_file("/run/user/1000/wayland-0")
++      machine.wait_until_succeeds("pgrep foot")
++      machine.wait_for_file("/tmp/test-wayland-exit-ok")
++
++      # Make a screenshot and save the result:
++      machine.screenshot("tinywl_foot")
++      print(machine.succeed("cat /tmp/test-wayland.out"))
++      machine.copy_from_vm("/tmp/test-wayland.out")
++
++      # Terminate cleanly:
++      machine.send_key("alt-esc")
++      machine.wait_until_fails("pgrep foot")
++      machine.wait_until_fails("pgrep tinywl")
++      machine.wait_for_file("/tmp/tinywl-exit-ok")
++      machine.copy_from_vm("/tmp/tinywl.log")
++    '';
++  })
+diff --git a/pkgs/applications/window-managers/tinywl/default.nix b/pkgs/applications/window-managers/tinywl/default.nix
+index 965ec67b6e94..b89d9dafd900 100644
+--- a/pkgs/applications/window-managers/tinywl/default.nix
++++ b/pkgs/applications/window-managers/tinywl/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     homepage = "https://github.com/swaywm/wlroots/tree/master/tinywl";
+     description = ''A "minimum viable product" Wayland compositor based on wlroots'';
+-    maintainers = with maintainers; [ qyliss ];
++    maintainers = with maintainers; [ qyliss ] ++ wlroots.meta.maintainers;
+     license = licenses.cc0;
+     inherit (wlroots.meta) platforms;
+   };
+diff --git a/pkgs/development/libraries/wlroots/0.15.nix b/pkgs/development/libraries/wlroots/0.15.nix
+index 93ecf0bd3ab3..e7cf7bc9b4ce 100644
+--- a/pkgs/development/libraries/wlroots/0.15.nix
++++ b/pkgs/development/libraries/wlroots/0.15.nix
+@@ -2,6 +2,7 @@
+ , libGL, wayland, wayland-protocols, libinput, libxkbcommon, pixman
+ , xcbutilwm, libX11, libcap, xcbutilimage, xcbutilerrors, mesa
+ , libpng, ffmpeg, xcbutilrenderutil, seatd, vulkan-loader, glslang
++, nixosTests
+ 
+ , enableXWayland ? true, xwayland ? null
+ }:
+@@ -49,6 +50,9 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
++  # Test via TinyWL (the "minimum viable product" Wayland compositor based on wlroots):
++  passthru.tests.tinywl = nixosTests.tinywl;
++
+   meta = with lib; {
+     description = "A modular Wayland compositor library";
+     longDescription = ''
