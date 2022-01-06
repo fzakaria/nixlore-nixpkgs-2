@@ -1,27 +1,17 @@
 From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minigalaxy: init at 1.1.0
-Date: Thu, 06 Jan 2022 11:03:03 +0000
-Message-ID: <151136.rc779469004@nixpkgs.nixlore.dev>
-In-Reply-To: <151136.rc777225619@nixpkgs.nixlore.dev>
-References: <151136@nixpkgs.nixlore.dev> <151136.rc777225619@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jan 2022 12:37:31 +0000
+Message-ID: <151136.c1006553064@nixpkgs.nixlore.dev>
+In-Reply-To: <151136@nixpkgs.nixlore.dev>
+References: <151136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151136#discussion_r779469004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151136#issuecomment-1006553064
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/minigalaxy/default.nix b/pkgs/applications/misc/minigalaxy/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    sha256 = "sha256-BbtwLuG5TH/+06Ez8+mwSAjG1IWg9/3uxzjmgPHczAw=";
-> +  };
-> +
-> +  # Prevent homeless error
-> +  preCheck = "export HOME=$PWD";
-> +
-> +  checkPhase = ''
-> +    env HOME=$PWD LC_ALL=en_US.UTF-8 pytest
+> I wonder if it would be desirable to add wine as a dependency, Minigalaxy can use it to allow installing Windows games but it's an opt-in option that you can only turn On if Wine is found by Minigalaxy.
 
-fixed
+I tried to add wine support to the package but minigalaxy fails to find wine executable when installing a Windows game. Help would be appreciated if we want to support Windows games (I prefer to use Lutris for those because they require too much fiddling while Linux games with minigalaxy work out of the box)
