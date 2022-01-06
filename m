@@ -1,13 +1,13 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] qscintilla: fix build on darwin
-Date: Thu, 06 Jan 2022 17:32:03 +0000
-Message-ID: <150595.rc779723729@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jan 2022 17:35:34 +0000
+Message-ID: <150595.rc779728629@nixpkgs.nixlore.dev>
 In-Reply-To: <150595.rc779715750@nixpkgs.nixlore.dev>
 References: <150595@nixpkgs.nixlore.dev> <150595.rc779715750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595#discussion_r779723729
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595#discussion_r779728629
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +disabledIf (isPy3k || isPyPy)
 
-It was just a 100% copy of what was in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/qscintilla/default.nix -- I didn't do any of the refactoring you're looking into now!
+Thanks
