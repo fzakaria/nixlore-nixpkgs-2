@@ -1,24 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbsd: fixes for static Linux GLib
-Date: Thu, 06 Jan 2022 14:25:05 +0000
-Message-ID: <153615.c1006631264@nixpkgs.nixlore.dev>
-In-Reply-To: <153615@nixpkgs.nixlore.dev>
-References: <153615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quark-engine: relax prompt-toolkit constraint
+Date: Thu, 06 Jan 2022 14:26:13 +0000
+Message-ID: <153726.c1006632157@nixpkgs.nixlore.dev>
+In-Reply-To: <153726@nixpkgs.nixlore.dev>
+References: <153726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153615#issuecomment-1006631264
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153726#issuecomment-1006632157
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-John Ericson ***@***.***> writes:
+Result of `nixpkgs-review pr 153726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> @alyssais `compatSetupHook` is a `nativeBuildInput`, but still getting propagated?
+  1 package built:
 
-Apologies, that was an error in my commit message.  I've now corrected
-it.
-
-There is no netbsd.compatSetupHook.  netbsd.compat is a build input, and
-it comes with a setup hook.  It gets propagated, and so the setup hook
-comes along with it to every dependent build.
+- quark-engine
