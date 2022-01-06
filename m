@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsLLVM: cross compiled package set using llvm compilers
-Date: Mon, 13 Dec 2021 14:01:20 +0000
-Message-ID: <121323.c992509775@nixpkgs.nixlore.dev>
-In-Reply-To: <121323@nixpkgs.nixlore.dev>
-References: <121323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] natron: 2.3.15 -> 2.4.0
+Date: Thu, 06 Jan 2022 02:24:28 +0000
+Message-ID: <121212.c1006233255@nixpkgs.nixlore.dev>
+In-Reply-To: <121212@nixpkgs.nixlore.dev>
+References: <121212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121323#issuecomment-992509775
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121212#issuecomment-1006233255
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phirsch My idea would be to implement `-fsanitize=memory` as a hardening flag in `stdenv` (which would be disabled by default, I guess). Then there could be room for checking in the cc wrapper if that's actually supported (at least I would think so, not 100% sure) and it would also be possible to turn it off for packages where it wouldn't work either way (via `hardeningDisable`).
-
-In any case, you could also start a thread on discourse, but here is also fine, probably.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
