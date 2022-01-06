@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.706 -> 2.0.707
-Date: Thu, 06 Jan 2022 13:39:01 +0000
-Message-ID: <153719.c1006599570@nixpkgs.nixlore.dev>
-In-Reply-To: <153719@nixpkgs.nixlore.dev>
-References: <153719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebar3: 3.17.0 -> 3.18.0
+Date: Thu, 06 Jan 2022 13:39:20 +0000
+Message-ID: <153710.c1006599768@nixpkgs.nixlore.dev>
+In-Reply-To: <153710@nixpkgs.nixlore.dev>
+References: <153710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153719#issuecomment-1006599570
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153710#issuecomment-1006599768
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153719` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thank you!
 
-  1 package built:
-
-- checkov
+I don't believe we should delay this further.
