@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.postFixupSignHook: use absolute path to codesign_allocate
-Date: Thu, 06 Jan 2022 11:57:02 +0000
-Message-ID: <148282.c1006521863@nixpkgs.nixlore.dev>
-In-Reply-To: <148282@nixpkgs.nixlore.dev>
-References: <148282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.@uppy/companion: init at 3.1.1
+Date: Thu, 06 Jan 2022 14:36:05 +0000
+Message-ID: <148330.c1006639432@nixpkgs.nixlore.dev>
+In-Reply-To: <148330@nixpkgs.nixlore.dev>
+References: <148330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148282#issuecomment-1006521863
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148330#issuecomment-1006639432
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+**Reminder: Please review!**
 
-https://discourse.nixos.org/t/repairing-codesign-allocate-on-darwin/16326/6
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
