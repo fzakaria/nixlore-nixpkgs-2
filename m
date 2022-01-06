@@ -1,72 +1,71 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hannom: init at 2005
-Date: Thu, 06 Jan 2022 15:06:51 +0000
-Message-ID: <153737.patch.db94d4101fd5@nixpkgs.nixlore.dev>
-In-Reply-To: <153737@nixpkgs.nixlore.dev>
-References: <153737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uritemplate: 3.0.1 -> 4.1.1
+Date: Thu, 06 Jan 2022 15:12:09 +0000
+Message-ID: <153723.c1006667292@nixpkgs.nixlore.dev>
+In-Reply-To: <153723@nixpkgs.nixlore.dev>
+References: <153723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153737/commits/db94d4101fd5066d9961aa3ed88eacd1da863a49
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153723#issuecomment-1006667292
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/hannom/default.nix | 33 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/data/fonts/hannom/default.nix
+Result of `nixpkgs-review pr 153723` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/fonts/hannom/default.nix b/pkgs/data/fonts/hannom/default.nix
-new file mode 100644
-index 000000000000..0ca15b1b0d2e
---- /dev/null
-+++ b/pkgs/data/fonts/hannom/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, fetchzip }:
-+
-+let
-+  version = "2005";
-+in fetchzip {
-+  name = "hannom-${version}";
-+
-+  url = "mirror://sourceforge/vietunicode/hannom/hannom%20v${version}/hannomH.zip";
-+
-+  postFetch = ''
-+    mkdir -p $out/share/fonts
-+    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
-+  '';
-+
-+  sha256 = "sha256-zOYJxEHl4KM0ncVQDBs9+e3z8DxzF2ef3pRj0OVSuUo=";
-+
-+  meta = with lib; {
-+    description = "UNICODE Han Nom Font Set";
-+    homepage = "http://vietunicode.sourceforge.net/fonts/fonts_hannom.html";
-+    longDescription = ''
-+      The true type fonts HAN NOM A and HAN NOM B have been developed by Chan
-+      Nguyen Do Quoc Bao (Germany), To Minh Tam (USA) and Ni sinh Thien Vien Vien
-+      Chieu (Vietnam). Their work got started in 2001, completed in 2003, and
-+      publicized in 2005. These two true type fonts can be used with WIN-2000 or
-+      WIN-XP and Office XP or Office 2003 to display Han and Nom characters with
-+      code points by the Unicode Standard. Two sets of true type fonts are
-+      available with high and low resolutions.
-+    '';
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ wegank ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 33ce4b910e73..6fde37093276 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23491,6 +23491,8 @@ with pkgs;
- 
-   hicolor-icon-theme = callPackage ../data/icons/hicolor-icon-theme { };
- 
-+  hannom = callPackage ../data/fonts/hannom { };
-+
-   hanazono = callPackage ../data/fonts/hanazono { };
- 
-   hermit = callPackage ../data/fonts/hermit { };
+  1 package failed to build:
+
+- home-assistant
+
+  49 packages built:
+
+- beancount (python39Packages.beancount)
+- deja-dup
+- duplicity
+- duply
+- fava
+- gcalcli
+- git-annex-remote-googledrive
+- lieer (gmailieer)
+- kmymoney
+- ledger2beancount
+- python38Packages.beancount
+- python38Packages.beancount_docverif
+- python38Packages.certbot-dns-google
+- python38Packages.clldutils
+- python38Packages.coreapi
+- python38Packages.csvw
+- python38Packages.drf-yasg
+- python38Packages.drivelib
+- python38Packages.gidgethub
+- python38Packages.github3_py
+- python38Packages.goobook
+- python38Packages.google-api-python-client (python38Packages.google_api_python_client)
+- python38Packages.mapbox
+- python38Packages.oauthenticator
+- python38Packages.phonemizer
+- python38Packages.pydrive
+- python38Packages.segments
+- python38Packages.uritemplate
+- python38Packages.weboob
+- python38Packages.woob
+- python39Packages.beancount_docverif
+- python39Packages.certbot-dns-google
+- python39Packages.clldutils
+- python39Packages.coreapi
+- python39Packages.csvw
+- python39Packages.drf-yasg
+- python39Packages.drivelib
+- python39Packages.gidgethub
+- python39Packages.github3_py
+- python39Packages.goobook
+- python39Packages.google-api-python-client (python39Packages.google_api_python_client)
+- python39Packages.mapbox
+- python39Packages.oauthenticator
+- python39Packages.phonemizer
+- python39Packages.pydrive
+- python39Packages.segments
+- python39Packages.uritemplate
+- python39Packages.weboob
+- python39Packages.woob
