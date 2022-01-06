@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.42 -> 0.3.43
-Date: Thu, 06 Jan 2022 22:27:52 +0000
-Message-ID: <153658.rc779908251@nixpkgs.nixlore.dev>
-In-Reply-To: <153658.rc779902778@nixpkgs.nixlore.dev>
-References: <153658@nixpkgs.nixlore.dev> <153658.rc779902778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clojure-lsp: 2021.11.02 -> 2022.01.03
+Date: Thu, 06 Jan 2022 22:33:45 +0000
+Message-ID: <153770.c1006984520@nixpkgs.nixlore.dev>
+In-Reply-To: <153770@nixpkgs.nixlore.dev>
+References: <153770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153658#discussion_r779908251
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153770#issuecomment-1006984520
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
-> @@ -44,13 +54,19 @@ stdenv.mkDerivation {
-> [...]
->  
->      # lttng tracing
->      lttng-ust
->  
->      gtest
->    ];
->  
-> +  FONTCONFIG_FILE = fontsConf;
-
-Yeah, this is the proper “fix”. I am mostly interested what needs fonts in libcamera. It is typically needed by GUI tests or sometimes docs generation.
+I know what it is, with the latest clojjre-lsp version, we made it critical the classpath scan error that was already happening on nix, there is a flag to allow this error and proceed: `api exit-on-errors?`
+https://clojure-lsp.io/settings/
+We need to check the best way to set this, maybe just apply a patch adding this config to the integration sample test
