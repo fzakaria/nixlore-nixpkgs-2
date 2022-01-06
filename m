@@ -1,15 +1,21 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure-lsp: 2021.11.02 -> 2022.01.03
-Date: Thu, 06 Jan 2022 22:23:06 +0000
-Message-ID: <153770.c1006978745@nixpkgs.nixlore.dev>
-In-Reply-To: <153770@nixpkgs.nixlore.dev>
-References: <153770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-fresh: 7.2.4.1 -> 7.2.5.2
+Date: Thu, 06 Jan 2022 22:24:44 +0000
+Message-ID: <153756.c1006979691@nixpkgs.nixlore.dev>
+In-Reply-To: <153756@nixpkgs.nixlore.dev>
+References: <153756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153770#issuecomment-1006978745
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153756#issuecomment-1006979691
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra's errors for darwin appear similar: https://logs.nix.ci/?attempt_id=6116eb2a-5e97-4a26-858e-e971807e7cad&key=nixos%2Fnixpkgs.153770
+Result of `nixpkgs-review pr 153756` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt
