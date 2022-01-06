@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.uunf: fix aarch64-linux build
-Date: Thu, 06 Jan 2022 06:39:55 +0000
-Message-ID: <153630.merged.1641451195@nixpkgs.nixlore.dev>
-In-Reply-To: <153630@nixpkgs.nixlore.dev>
-References: <153630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] ocamlPackages.uunf: fix aarch64-linux build
+Date: Thu, 06 Jan 2022 06:43:56 +0000
+Message-ID: <153686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153630
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153686
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e465dd55ecf9ce4c17ffe6210b360c6c457d08b2.
+Bot-based backport to `release-21.11`, triggered by a label in #153630.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153686
+base-commit: d3179446efde6bc6f5b01f18438b9131fe8f1741
