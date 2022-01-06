@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos: turn vmWithBootLoader into option (`nixos-rebuild build-vm`)
-Date: Thu, 06 Jan 2022 13:16:06 +0000
-Message-ID: <151082.c1006583398@nixpkgs.nixlore.dev>
-In-Reply-To: <151082@nixpkgs.nixlore.dev>
-References: <151082@nixpkgs.nixlore.dev>
+Subject: Re: What is the correct way to disable directory indexing declaratively, using the nixos options in services.wordpress or services.httpd?
+Date: Thu, 06 Jan 2022 14:29:40 +0000
+Message-ID: <151159.c1006634817@nixpkgs.nixlore.dev>
+In-Reply-To: <151159@nixpkgs.nixlore.dev>
+References: <151159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151082#issuecomment-1006583398
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151159#issuecomment-1006634817
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think so.
+@zeta-00 are we good to close this issue?
