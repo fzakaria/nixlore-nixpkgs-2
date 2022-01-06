@@ -1,68 +1,41 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] em: init at 1.0.0
-Date: Thu, 06 Jan 2022 02:14:56 +0000
-Message-ID: <153673.patch.22ef914f4501@nixpkgs.nixlore.dev>
-In-Reply-To: <153673@nixpkgs.nixlore.dev>
-References: <153673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] htslib: 1.13 -> 1.14
+Date: Thu, 06 Jan 2022 02:26:15 +0000
+Message-ID: <153674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153673/commits/22ef914f45016582348ef081286677c3f356db37
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153674
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/em/default.nix | 29 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/editors/em/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/em/default.nix b/pkgs/applications/editors/em/default.nix
-new file mode 100644
-index 000000000000..89cc795f5674
---- /dev/null
-+++ b/pkgs/applications/editors/em/default.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "em";
-+  version = "1.0.0";
-+
-+  src = fetchurl {
-+    url = "http://pgas.freeshell.org/C/em/${pname}-${version}.tar.gz";
-+    hash = "sha256-ijMBkl7U1f9MTXgli9kUFB8ttMG6TMQnxfDMP9AblTQ=";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "http://pgas.freeshell.org/C/em/";
-+    description = "Editor for Mortals";
-+    longDescription = ''
-+      Em is a QMC variant of the standard Unix text editor - ed. It includes all
-+      of ed, so the documentation for ed is fully applicable to em. Em also has
-+      a number of new commands and facilities designed to improve its
-+      interaction and increase its usefulness to users at fast vdu terminals
-+      (such as the ITT's at QMC).
-+    '';
-+    license = licenses.publicDomain;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0cfe37021e46..ea931cdc59b1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25032,6 +25032,8 @@ with pkgs;
- 
-   elvis = callPackage ../applications/editors/elvis { };
- 
-+  em = callPackage ../applications/editors/em { };
-+
-   emacs = emacs27;
-   emacs-nox = emacs27-nox;
- 
+Fix pysam by bumping htslib to compatible version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153674
+base-commit: b29beb8e024c69630348ece6f332cf896fc0b828
