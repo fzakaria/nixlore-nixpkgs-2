@@ -1,41 +1,97 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "Anton Tayanovskyy" <anton@pulumi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pulumi 3.21.0
-Date: Thu, 06 Jan 2022 16:45:44 +0000
-Message-ID: <153743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Deterministic ordering in nix-expr codegen in pulumi/update.sh
+Date: Thu, 06 Jan 2022 16:45:45 +0000
+Message-ID: <153743.patch.5dfe65630630@nixpkgs.nixlore.dev>
+In-Reply-To: <153743@nixpkgs.nixlore.dev>
+References: <153743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153743/commits/5dfe656306305b6d1d8f493af42a4b74297c3b70
 X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade pulumi to 3.21.0
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153743
-base-commit: 28880f4fe7d50e9640289d24666ea9cfd5d57382
+ pkgs/tools/admin/pulumi/update.sh | 60 +++++++++++++++----------------
+ 1 file changed, 30 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/tools/admin/pulumi/update.sh b/pkgs/tools/admin/pulumi/update.sh
+index 051cf4c90b00..4c26f640ac1a 100755
+--- a/pkgs/tools/admin/pulumi/update.sh
++++ b/pkgs/tools/admin/pulumi/update.sh
+@@ -8,44 +8,44 @@ API_URL="https://api.github.com/repos/pulumi"
+ # https://www.pulumi.com/docs/get-started/install/versions/
+ VERSION="3.19.0"
+ 
+-# A hashmap containing a plugin's name and it's respective repository inside
+-# Pulumi's Github organization
++# An array of plugin names. The respective repository inside Pulumi's
++# Github organization is called pulumi-$name by convention.
+ 
+-declare -A pulumi_repos
+ pulumi_repos=(
+-    ["auth0"]="pulumi-auth0"
+-    ["aws"]="pulumi-aws"
+-    ["azure"]="pulumi-azure"
+-    ["cloudflare"]="pulumi-cloudflare"
+-    ["consul"]="pulumi-consul"
+-    ["datadog"]="pulumi-datadog"
+-    ["digitalocean"]="pulumi-digitalocean"
+-    ["docker"]="pulumi-docker"
+-    ["equinix-metal"]="pulumi-equinix-metal"
+-    ["gcp"]="pulumi-gcp"
+-    ["github"]="pulumi-github"
+-    ["gitlab"]="pulumi-gitlab"
+-    ["hcloud"]="pulumi-hcloud"
+-    ["kubernetes"]="pulumi-kubernetes"
+-    ["linode"]="pulumi-linode"
+-    ["mailgun"]="pulumi-mailgun"
+-    ["mysql"]="pulumi-mysql"
+-    ["openstack"]="pulumi-openstack"
+-    ["packet"]="pulumi-packet"
+-    ["postgresql"]="pulumi-postgresql"
+-    ["random"]="pulumi-random"
+-    ["vault"]="pulumi-vault"
+-    ["vsphere"]="pulumi-vsphere"
++    "auth0"
++    "aws"
++    "azure"
++    "cloudflare"
++    "consul"
++    "datadog"
++    "digitalocean"
++    "docker"
++    "equinix-metal"
++    "gcp"
++    "github"
++    "gitlab"
++    "hcloud"
++    "kubernetes"
++    "linode"
++    "mailgun"
++    "mysql"
++    "openstack"
++    "packet"
++    "postgresql"
++    "random"
++    "vault"
++    "vsphere"
+ )
+ 
+ # Contains latest release ${VERSION} from
+ # https://github.com/pulumi/pulumi-${NAME}/releases
+ 
+-# Dynamically builds the plugin array, using the hashmap's key/values and the
+-# API for getting the latest version.
++# Dynamically builds the plugin array, using the API for getting the
++# latest version.
+ plugins=()
+-for key in "${!pulumi_repos[@]}"; do
+-    plugins+=("${key}=$(curl -s ${API_URL}/${pulumi_repos[${key}]}/releases/latest | jq -M -r .tag_name | sed 's/v//g')")
++for key in "${pulumi_repos[@]}"; do
++    repo="pulumi-${key}"
++    plugins+=("${key}=$(curl -s ${API_URL}/${repo}/releases/latest | jq -M -r .tag_name | sed 's/v//g')")
+     sleep 1
+ done
+ 
