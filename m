@@ -1,39 +1,15 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquidctl: 1.7.2 -> 1.8.0
-Date: Thu, 06 Jan 2022 14:37:51 +0000
-Message-ID: <153732.patch.87fdca5a2af2@nixpkgs.nixlore.dev>
-In-Reply-To: <153732@nixpkgs.nixlore.dev>
-References: <153732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] opentoonz: 1.4.0 -> 1.5.0
+Date: Thu, 06 Jan 2022 14:40:51 +0000
+Message-ID: <153627.c1006643024@nixpkgs.nixlore.dev>
+In-Reply-To: <153627@nixpkgs.nixlore.dev>
+References: <153627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153732/commits/87fdca5a2af21981fadba9c89dc6de9922d6ffc5
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153627#issuecomment-1006643024
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/liquidctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
-index c37183e22ec0..66a1a5f61f9e 100644
---- a/pkgs/development/python-modules/liquidctl/default.nix
-+++ b/pkgs/development/python-modules/liquidctl/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "liquidctl";
--  version = "1.7.2";
-+  version = "1.8.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-fPSvxdr329SxAe4N7lTa7hddFp1WVUplkhYD1oDQXAI=";
-+    sha256 = "sha256-N0Ebd0zIHFmuiIozkAy4SV3o8rFA1wmrGd+dJo8jdk0=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Though this will **not** make it build on hydra.nixos.org, as it's marked as insecure.
