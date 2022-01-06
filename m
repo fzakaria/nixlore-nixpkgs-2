@@ -1,21 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ricochet" <ricochet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild is doing something bizarre if I run it from /run/opengl-driver/lib
-Date: Tue, 04 Jan 2022 21:26:31 +0000
-Message-ID: <144811.c1005182388@nixpkgs.nixlore.dev>
-In-Reply-To: <144811@nixpkgs.nixlore.dev>
-References: <144811@nixpkgs.nixlore.dev>
+Subject: Re: Except from https://tip.golang.org/doc/go1.17
+Date: Thu, 06 Jan 2022 21:16:45 +0000
+Message-ID: <144667.c1006940887@nixpkgs.nixlore.dev>
+In-Reply-To: <144667@nixpkgs.nixlore.dev>
+References: <144667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144811#issuecomment-1005182388
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144667#issuecomment-1006940887
+X-GitHub-Login: ricochet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this is what resolves `~/code/nixcfg` into `path:$HOME/code/nixcfg?narHash=blahblahblah`, do we need this?
-> 
-> https://github.com/NixOS/nixpkgs/blob/b67e752c29f18a0ca5534a07661366d6a2c2e649/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh#L345-L347
-> 
-> removing these lines fixes the issue for me
+go 1.17 may not be portable across different go versions, but go 1.16 will be EOL next month (when 1.18 releases).
 
-Opened another PR with this fix: https://github.com/NixOS/nixpkgs/pull/153515
+1.15 is EOL and should be removed.
+
+There isn't a remediation for this problem correct? The only answer I see is to move the versions forward with breaking changes.
