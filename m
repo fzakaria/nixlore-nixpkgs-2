@@ -1,27 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: 20210621 -> 20220208
-Date: Thu, 06 Jan 2022 14:33:40 +0000
-Message-ID: <153484.rc779588967@nixpkgs.nixlore.dev>
-In-Reply-To: <153484.rc778270872@nixpkgs.nixlore.dev>
-References: <153484@nixpkgs.nixlore.dev> <153484.rc778270872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PageEdit: init at 1.7.0
+Date: Thu, 06 Jan 2022 15:28:09 +0000
+Message-ID: <153403.r845744681@nixpkgs.nixlore.dev>
+In-Reply-To: <153403@nixpkgs.nixlore.dev>
+References: <153403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153484#discussion_r779588967
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153403#pullrequestreview-845744681
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bmake/default.nix b/pkgs/development/tools/build-managers/bmake/default.nix
-> @@ -89,15 +90,14 @@ stdenv.mkDerivation rec {
-> [...]
-> +    license = licenses.bsd3;
-> +    maintainers = with maintainers; [ thoughtpolice AndersonTorres ];
-> +    platforms = platforms.unix;
->    };
-> +
-> +  passthru.tests.bmakeMusl = pkgsMusl.bmake;
->  }
-> +# TODO: report the quirks and patches to bmake devteam (especially the Musl one)
+Approved.
 
-I agree for sure it would be better to be more systematic about patches and upstreams.  I think opening issues is a good start, because it's visible and can be commented on with updates in a single place.
+Builds and runs on linux x86_64
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
