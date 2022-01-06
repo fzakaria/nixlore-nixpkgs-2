@@ -1,15 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: code-server: please update from 3.8.0 -> 3.12.0
-Date: Mon, 03 Jan 2022 01:50:43 +0000
-Message-ID: <123546.closed.1641174643@nixpkgs.nixlore.dev>
-In-Reply-To: <123546@nixpkgs.nixlore.dev>
-References: <123546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix mdadm monitor service
+Date: Thu, 06 Jan 2022 02:24:22 +0000
+Message-ID: <123466.c1006233202@nixpkgs.nixlore.dev>
+In-Reply-To: <123466@nixpkgs.nixlore.dev>
+References: <123466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123546
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123466#issuecomment-1006233202
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
