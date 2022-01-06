@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quark-engine: relax prompt-toolkit constraint
-Date: Thu, 06 Jan 2022 19:14:16 +0000
-Message-ID: <153726.merged.1641496456@nixpkgs.nixlore.dev>
-In-Reply-To: <153726@nixpkgs.nixlore.dev>
-References: <153726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] baresip: 0.6.5 -> 1.1.0
+Date: Thu, 06 Jan 2022 19:18:11 +0000
+Message-ID: <153751.c1006855256@nixpkgs.nixlore.dev>
+In-Reply-To: <153751@nixpkgs.nixlore.dev>
+References: <153751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153726
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153751#issuecomment-1006855256
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b24e3b1341b3b8a65a7a8d979f551f800828b4aa.
+(checked upstream reference from the old homepage to the new repo)
