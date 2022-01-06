@@ -1,38 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 1.0.137 -> 1.0.138
-Date: Thu, 06 Jan 2022 21:40:18 +0000
-Message-ID: <153768.patch.5fb039e9d876@nixpkgs.nixlore.dev>
-In-Reply-To: <153768@nixpkgs.nixlore.dev>
-References: <153768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flax: init at 0.3.6
+Date: Thu, 06 Jan 2022 21:43:35 +0000
+Message-ID: <153761.rc779885212@nixpkgs.nixlore.dev>
+In-Reply-To: <153761.patch.7894aee1a3ce@nixpkgs.nixlore.dev>
+References: <153761@nixpkgs.nixlore.dev> <153761.patch.7894aee1a3ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153768/commits/5fb039e9d87694bb2860aa2fae77ec0bea8f30ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153761#discussion_r779885212
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubescape/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    matplotlib
+> +    msgpack
+> +    numpy
+> +    optax
+> +  ];
 
-diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
-index 8f5382d38108..e6fece66ea95 100644
---- a/pkgs/tools/security/kubescape/default.nix
-+++ b/pkgs/tools/security/kubescape/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "kubescape";
--  version = "1.0.137";
-+  version = "1.0.138";
- 
-   src = fetchFromGitHub {
-     owner = "armosec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2VjC5icIKF7VO7Tli/mk/gXbIzZxkFm7Aigwl+BVQ6g=";
-+    sha256 = "sha256-/Rp4eNlvlONiH3F6Zv9GDUF26tmSuhFGUL1MoKOFSEc=";
-   };
- 
-   nativeBuildInputs = [
+The `setup.py` file is mentioning [additional requirements](https://github.com/google/flax/blob/v0.3.6/setup.py#L27-L33).
