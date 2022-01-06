@@ -1,27 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.generics: Init at 1.0.1
-Date: Thu, 06 Jan 2022 21:07:12 +0000
-Message-ID: <153757.rc779865600@nixpkgs.nixlore.dev>
-In-Reply-To: <153757.rc779774256@nixpkgs.nixlore.dev>
-References: <153757@nixpkgs.nixlore.dev> <153757.rc779774256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-21.11] python3Packages.django_2: 2.2.24 -> 2.2.26; python3Packages.django_3: 3.2.9 -> 3.2.11
+Date: Thu, 06 Jan 2022 21:14:00 +0000
+Message-ID: <153597.r846074366@nixpkgs.nixlore.dev>
+In-Reply-To: <153597@nixpkgs.nixlore.dev>
+References: <153597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153757#discussion_r779865600
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153597#pullrequestreview-846074366
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/generics/default.nix b/pkgs/development/libraries/agda/generics/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  everythingFile = "./README.agda";
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "Library for datatype-generic programming in Agda";
-> +    homepage = src.meta.homepage;
-> +    license = licenses.publicDomain; # FIXME this isn't clear yet
+Approved.
 
-See https://github.com/flupe/generics/issues/5#issuecomment-1006867315, it's probably going to be MIT, but let's wait until this is published.
+`nixpkgs-review` reveals no new failures for packages matching `.*django.*`, nixos x86_64 & macos 10.15
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
