@@ -1,24 +1,20 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mobilizon
-Date: Thu, 06 Jan 2022 08:52:58 +0000
-Message-ID: <153697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.algebraic-data-types: 0.1.1 -> 0.2.1
+Date: Thu, 06 Jan 2022 08:54:14 +0000
+Message-ID: <153696.c1006386967@nixpkgs.nixlore.dev>
+In-Reply-To: <153696@nixpkgs.nixlore.dev>
+References: <153696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153697
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153696#issuecomment-1006386967
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Gather, organize and mobilize yourselves with a convivial, ethical, and emancipating tool.
+Result of `nixpkgs-review pr 153696` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  2 packages built:
 
-* homepage URL: https://joinmobilizon.org
-* source URL: https://framagit.org/framasoft/mobilizon/
-* license: agpl3
-* platforms: unix, linux, darwin,
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/153697
+- python38Packages.algebraic-data-types
+- python39Packages.algebraic-data-types
