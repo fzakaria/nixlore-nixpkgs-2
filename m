@@ -1,45 +1,19 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure-lsp: fix build on macOS
-Date: Thu, 06 Jan 2022 22:50:53 +0000
-Message-ID: <153775.patch.e1c79ccfe407@nixpkgs.nixlore.dev>
-In-Reply-To: <153775@nixpkgs.nixlore.dev>
-References: <153775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.11] rizin: 0.3.0 -> 0.3.2
+Date: Thu, 06 Jan 2022 22:57:51 +0000
+Message-ID: <153716.r846145447@nixpkgs.nixlore.dev>
+In-Reply-To: <153716@nixpkgs.nixlore.dev>
+References: <153716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153775/commits/e1c79ccfe4076fe4ac8d61aaf87565c7582bfd2e
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153716#pullrequestreview-846145447
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of setting the environment variable using Nix, use `preBuild`
-hook to inject the value `DTLV_LIB_EXTRACT_DIR` on directly to
-`nativeImageBuildArgs`. This will allow us to use a dynamically value
-generated with `mktemp -d`.
+Approved.
 
-Fix issue #153765.
----
- pkgs/development/tools/misc/clojure-lsp/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+`nixpkgs-review` happy, nixos x86_64 & aarch64
 
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index 5e3c750852df..2e11ad9f8add 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
-@@ -17,10 +17,14 @@ buildGraalvmNativeImage rec {
-   };
- 
-   # https://github.com/clojure-lsp/clojure-lsp/blob/2021.11.02-15.24.47/graalvm/native-unix-compile.sh#L18-L27
--  DTLV_LIB_EXTRACT_DIR = "/tmp";
-+  # Needs to be inject on `nativeImageBuildArgs` inside shell environment,
-+  # otherwise we can't expand to the value set in `mktemp -d` call
-+  preBuild = ''
-+    export DTLV_LIB_EXTRACT_DIR="$(mktemp -d)"
-+    nativeImageBuildArgs+=("-H:CLibraryPath=$DTLV_LIB_EXTRACT_DIR")
-+  '';
- 
-   extraNativeImageBuildArgs = [
--    "-H:CLibraryPath=${DTLV_LIB_EXTRACT_DIR}"
-     "--no-fallback"
-     "--native-image-info"
-   ];
+Reviewed-by: risicle <risicle@users.noreply.github.com>
