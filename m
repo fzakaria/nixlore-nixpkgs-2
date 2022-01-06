@@ -1,40 +1,95 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.datashader: relax xarray constraint
-Date: Thu, 06 Jan 2022 12:05:12 +0000
-Message-ID: <153711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.datashader: relax xarray constraint
+Date: Thu, 06 Jan 2022 12:05:13 +0000
+Message-ID: <153711.patch.e618a4d3ed5d@nixpkgs.nixlore.dev>
+In-Reply-To: <153711@nixpkgs.nixlore.dev>
+References: <153711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153711/commits/e618a4d3ed5daf6a2b25e7917c27a20d49a36e62
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/163299372)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153711
-base-commit: 7a3a6811562634ddea7a86ca0358897065e113aa
+ .../python-modules/datashader/default.nix     | 28 +++++++++++--------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
+index 587f73d81ed8..d4515b064833 100644
+--- a/pkgs/development/python-modules/datashader/default.nix
++++ b/pkgs/development/python-modules/datashader/default.nix
+@@ -25,19 +25,13 @@
+ buildPythonPackage rec {
+   pname = "datashader";
+   version = "0.13.0";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "sha256-6JscHm1QjDmXOLLa83qhAvY/xwvlPM6duQ1lSxnCVV8=";
+   };
+ 
+-  # the complete extra is for usage with conda, which we
+-  # don't care about
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "dask[complete]" "dask"
+-  '';
+-
+   propagatedBuildInputs = [
+     dask
+     bokeh
+@@ -56,13 +50,21 @@ buildPythonPackage rec {
+ 
+   checkInputs = [
+     pytestCheckHook
+-    pytest-xdist # not needed
++    pytest-xdist
+     nbsmoke
+     fastparquet
+     nbconvert
+     netcdf4
+   ];
+ 
++  # The complete extra is for usage with conda, which we
++  # don't care about
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "dask[complete]" "dask" \
++      --replace "xarray >=0.9.6" "xarray"
++  '';
++
+   preCheck = ''
+     export HOME=$TMPDIR
+   '';
+@@ -73,10 +75,10 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    # not compatible with current version of bokeh
++    # Not compatible with current version of bokeh
+     # see: https://github.com/holoviz/datashader/issues/1031
+     "test_interactive_image_update"
+-    # latest dask broken array marshalling
++    # Latest dask broken array marshalling
+     # see: https://github.com/holoviz/datashader/issues/1032
+     "test_raster_quadmesh_autorange_reversed"
+   ];
+@@ -86,10 +88,14 @@ buildPythonPackage rec {
+     "datashader/tests/test_datatypes.py"
+   ];
+ 
++  pythonImportsCheck = [
++    "datashader"
++  ];
++
+   meta = with lib;{
+     description = "Data visualization toolchain based on aggregating into a grid";
+     homepage = "https://datashader.org";
+     license = licenses.bsd3;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
