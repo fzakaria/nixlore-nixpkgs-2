@@ -1,39 +1,20 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] linux/hardened/patches/5.4: 5.4.169-hardened1 -> 5.4.170-hardened1
-Date: Thu, 06 Jan 2022 15:26:33 +0000
-Message-ID: <153738.patch.a40d8182da6c@nixpkgs.nixlore.dev>
-In-Reply-To: <153738@nixpkgs.nixlore.dev>
-References: <153738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] signal-desktop: 5.26.1 -> 5.27.0
+Date: Thu, 06 Jan 2022 15:27:37 +0000
+Message-ID: <153739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153738/commits/a40d8182da6c9a7aaccc05aceeaa49980870b58b
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153739
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #153728.
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 77b7036b92f5..94cbf548cf23 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -42,11 +42,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.169-hardened1.patch",
--            "sha256": "19mghwh66rmbjd7i0hxhysabarpz8l4wadw8schwc8q9kxy33py4",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.169-hardened1/linux-hardened-5.4.169-hardened1.patch"
-+            "name": "linux-hardened-5.4.170-hardened1.patch",
-+            "sha256": "0sy1114vw8lrbf4a1p3skg67am1f9bvl15d81mplx2bd98cpx0y8",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.170-hardened1/linux-hardened-5.4.170-hardened1.patch"
-         },
--        "sha256": "068sw1p50vcygi422bfjpahf2fxy3ifyp4ljnkwxbbvibzcq4hsm",
--        "version": "5.4.169"
-+        "sha256": "0b1qdmp2q0lpngfvvnwb248cnqn9akk2z4xawrfwziszrzh797xh",
-+        "version": "5.4.170"
-     }
- }
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153739
+base-commit: d3179446efde6bc6f5b01f18438b9131fe8f1741
