@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package wkhtmltopdf wants a patched qt
-Date: Mon, 03 Jan 2022 20:35:40 +0000
-Message-ID: <112926.c1004343436@nixpkgs.nixlore.dev>
-In-Reply-To: <112926@nixpkgs.nixlore.dev>
-References: <112926@nixpkgs.nixlore.dev>
+Subject: Re: maintainers/scripts/update.nix does not work with some packages
+Date: Fri, 07 Jan 2022 17:55:51 +0000
+Message-ID: <112583.c1007610725@nixpkgs.nixlore.dev>
+In-Reply-To: <112583@nixpkgs.nixlore.dev>
+References: <112583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112926#issuecomment-1004343436
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112583#issuecomment-1007610725
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Still important
