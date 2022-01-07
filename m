@@ -1,21 +1,26 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] root: explicitly opt-out GPL-licensed libraries/plugins
-Date: Fri, 07 Jan 2022 11:12:38 +0000
-Message-ID: <153787.c1007327230@nixpkgs.nixlore.dev>
-In-Reply-To: <153787@nixpkgs.nixlore.dev>
-References: <153787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/teleport: init + tests
+Date: Fri, 07 Jan 2022 11:19:52 +0000
+Message-ID: <153825.rc780202456@nixpkgs.nixlore.dev>
+In-Reply-To: <153825.patch.0806c2602a21@nixpkgs.nixlore.dev>
+References: <153825@nixpkgs.nixlore.dev> <153825.patch.0806c2602a21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153787#issuecomment-1007327230
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825#discussion_r780202456
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regarding the GSL, it seems like it's needed for MathMore, is that correct?
+> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
+> @@ -0,0 +1,88 @@
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.teleport;
+> +  pidFilePath = "/run/teleport.pid";
+> +  configJSON = pkgs.writeText "teleport.json" (builtins.toJSON cfg.settings);
 
-It turns out that MathMore is enabled (by default) once GSL is included, which is contrary to my previous understanding. Maybe I should leave it as is, sorry for the trouble.
-
-https://root.cern/doc/master/group__MathMore.html
-
-Should I open anothe PR to add OpenBLAS and LAPACK, or simply change the title and PR message and do it here?
+`pkgs.formats.json` is probably better suited here (also as the type for `settings`)
