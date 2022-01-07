@@ -1,23 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkYarnPackage: Change default arguments
-Date: Fri, 07 Jan 2022 12:12:55 +0000
-Message-ID: <153782.rc780226705@nixpkgs.nixlore.dev>
-In-Reply-To: <153782.patch.aff72617ab1b@nixpkgs.nixlore.dev>
-References: <153782@nixpkgs.nixlore.dev> <153782.patch.aff72617ab1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/teleport: init + tests
+Date: Fri, 07 Jan 2022 12:13:43 +0000
+Message-ID: <153825.rc780227076@nixpkgs.nixlore.dev>
+In-Reply-To: <153825.rc780209620@nixpkgs.nixlore.dev>
+References: <153825@nixpkgs.nixlore.dev> <153825.rc780209620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153782#discussion_r780226705
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825#discussion_r780227076
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/lemmy/ui.nix b/pkgs/servers/web-apps/lemmy/ui.nix
-> @@ -33,15 +33,16 @@ let
->      sha256 = pinData.uiSha256;
->    };
->  in
-> -mkYarnPackage {
-> +mkYarnPackage rec {
+> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +            teleport = {
+> +              nodename = "client";
+> +              advertise_ip = "192.168.1.2";
+> +              auth_token = "60bdc117-8ff4-478d-95e4-9914597847eb";
+> +              auth_servers = [ "192.168.1.1:3025" ];
+> +          }
+> +        '';
+> +        description = "Reference: https://goteleport.com/docs/setup/reference/config/";
 
-Usage of `rec` like this cause people to use attributes as if they're mere let bindings, resulting in unused environment variables in the builder. This makes maintenance harder and causes unnecessary rebuilds sometimes.
+Don't forget to use the syntax that makes links clickable! Users will love you ❤️
