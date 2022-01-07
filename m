@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 96.0.4664.110 -> 97.0.4692.71
-Date: Fri, 07 Jan 2022 22:23:44 +0000
-Message-ID: <153861.merged.1641594224@nixpkgs.nixlore.dev>
-In-Reply-To: <153861@nixpkgs.nixlore.dev>
-References: <153861@nixpkgs.nixlore.dev>
+Subject: Re: p4 hash mismatch on 21.05, 21.11, unstable
+Date: Fri, 07 Jan 2022 22:24:31 +0000
+Message-ID: <153881.c1007786929@nixpkgs.nixlore.dev>
+In-Reply-To: <153881@nixpkgs.nixlore.dev>
+References: <153881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153861
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153881#issuecomment-1007786929
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b9e3edac812a899b01d22c4160d76ad1037edf9.
+21.05 is EOL, but 21.11 and unstable can be fixed
