@@ -1,58 +1,41 @@
-From: "Marius DAVID" <mariusdavid@laposte.net>
+From: "iand675" <iand675@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] ffmpeg: add openh264
-Date: Fri, 07 Jan 2022 16:24:01 +0000
-Message-ID: <153863.patch.d25d9f988e1e@nixpkgs.nixlore.dev>
-In-Reply-To: <153863@nixpkgs.nixlore.dev>
-References: <153863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add several CLI tools for sending data to honeycomb.io
+Date: Fri, 07 Jan 2022 16:26:06 +0000
+Message-ID: <153864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153863/commits/d25d9f988e1e8135bfba38f26aa8e803ff452622
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153864
+X-GitHub-Login: iand675
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg-full/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 6f6db3e86cfe..8d2144f10395 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -107,7 +107,7 @@
- , opencore-amr ? null # AMR-NB de/encoder & AMR-WB decoder
- #, opencv ? null # Video filtering
- , openglExtlib ? false, libGL ? null, libGLU ? null # OpenGL rendering
--#, openh264 ? null # H.264/AVC encoder
-+, openh264 ? null # H.264/AVC encoder
- , openjpeg ? null # JPEG 2000 de/encoder
- , opensslExtlib ? false, openssl ? null
- , libpulseaudio ? null # Pulseaudio input support
-@@ -164,7 +164,7 @@
-  *
-  * Not packaged:
-  *   aacplus avisynth cdio-paranoia crystalhd libavc1394 libiec61883
-- *   libnut libquvi nvenc opencl openh264 oss shine twolame
-+ *   libnut libquvi nvenc opencl oss shine twolame
-  *   utvideo vo-aacenc vo-amrwbenc xvmc zvbi blackmagic-design-desktop-video
-  *
-  * Need fixes to support Darwin:
-@@ -382,7 +382,7 @@ stdenv.mkDerivation rec {
-     (enableFeature (opencore-amr != null && version3Licensing) "libopencore-amrnb")
-     #(enableFeature (opencv != null) "libopencv")
-     (enableFeature openglExtlib "opengl")
--    #(enableFeature (openh264 != null) "openh264")
-+    (enableFeature (openh264 != null) "libopenh264")
-     (enableFeature (openjpeg != null) "libopenjpeg")
-     (enableFeature (opensslExtlib && gplLicensing) "openssl")
-     (enableFeature (libpulseaudio != null) "libpulse")
-@@ -434,7 +434,7 @@ stdenv.mkDerivation rec {
-     libogg libopus librsvg libssh libtheora libvdpau libvorbis libvpx libwebp libX11
-     libxcb libXv libXext xz openal openjpeg libpulseaudio rav1e svt-av1 rtmpdump opencore-amr
-     samba SDL2 soxr speex srt vid-stab vo-amrwbenc x264 x265 xavs xvidcore
--    zeromq4 zimg zlib
-+    zeromq4 zimg zlib openh264
-   ] ++ optionals openglExtlib [ libGL libGLU ]
-     ++ optionals nonfreeLicensing [ fdk_aac openssl ]
-     ++ optional ((isLinux || isFreeBSD) && libva != null) libva
+Adds a few utility CLI tools for exporting data to the honeycomb.io tracing/event ingestion service.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153864
+base-commit: 398051479349f912bc431f31b72195e80a41e077
