@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.11] gmp, gmp5: add patch for CVE-2021-43618
-Date: Thu, 06 Jan 2022 19:07:39 +0000
-Message-ID: <152153.merged.1641496059@nixpkgs.nixlore.dev>
-In-Reply-To: <152153@nixpkgs.nixlore.dev>
-References: <152153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/gvfs: fix libmtp udev package path
+Date: Fri, 07 Jan 2022 03:35:50 +0000
+Message-ID: <152306.merged.1641526550@nixpkgs.nixlore.dev>
+In-Reply-To: <152306@nixpkgs.nixlore.dev>
+References: <152306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152153
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152306
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as 538c7e1a6a77c45fcd79a6e84d431f6ce8d58e35.
+Merged into release-21.11 as c1034ed1c45595935b37f656d6fca3a4a3664e36.
