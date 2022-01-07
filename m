@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-device: add keyutils to extraDependencies
-Date: Fri, 07 Jan 2022 13:06:06 +0000
-Message-ID: <153724.c1007391758@nixpkgs.nixlore.dev>
-In-Reply-To: <153724@nixpkgs.nixlore.dev>
-References: <153724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] calibre: fix build on staging-next due to missing setuptools
+Date: Fri, 07 Jan 2022 13:07:22 +0000
+Message-ID: <153795.c1007392726@nixpkgs.nixlore.dev>
+In-Reply-To: <153795@nixpkgs.nixlore.dev>
+References: <153795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153724#issuecomment-1007391758
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153795#issuecomment-1007392726
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That can be a problem in itself due to hindering debugging of (other) issues in installer tests for people, etc.
+Why so much timeout errors on ofborg?
