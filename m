@@ -1,49 +1,43 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/luksroot: Do not echo reads
-Date: Fri, 07 Jan 2022 19:23:07 +0000
-Message-ID: <153885.patch.c6234d24cf07@nixpkgs.nixlore.dev>
-In-Reply-To: <153885@nixpkgs.nixlore.dev>
-References: <153885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11: 390.143 -> 390.147
+Date: Fri, 07 Jan 2022 19:26:56 +0000
+Message-ID: <153886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153885/commits/c6234d24cf07a17ebd3c3f6c17b5138256b39be3
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153886
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/luksroot.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 097805c33f93..29d82bc82674 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -172,7 +172,7 @@ let
-                     echo -n "${dev.device}" > /crypt-ramfs/device
- 
-                     # and try reading it from /dev/console with a timeout
--                    IFS= read -t 1 -r passphrase
-+                    IFS= read -t 1 -rs passphrase
-                     if [ -n "$passphrase" ]; then
-                        ${if luks.reusePassphrases then ''
-                          # remember it for the next device
-@@ -265,7 +265,7 @@ let
-                     break
-                 else
-                     # Try reading it from /dev/console with a timeout
--                    IFS= read -t 1 -r k_user
-+                    IFS= read -t 1 -rs k_user
-                     if [ -n "$k_user" ]; then
-                        ${if luks.reusePassphrases then ''
-                          # Remember it for the next device
-@@ -373,7 +373,7 @@ let
-                     break
-                 else
-                     # and try reading it from /dev/console with a timeout
--                    IFS= read -t 1 -r pin
-+                    IFS= read -t 1 -rs pin
-                     if [ -n "$pin" ]; then
-                        ${if luks.reusePassphrases then ''
-                          # remember it for the next device
+New version. Should support newer kernel (e.g., 5.15) without patching (the current version has build issues).
+
+Currently a draft because I did not have tested it yet.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153886
+base-commit: 568e0bc498ee51fdd88e1e94089de05f2fdbd18b
