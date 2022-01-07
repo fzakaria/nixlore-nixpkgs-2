@@ -1,22 +1,23 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless-ng: use own redis instance
-Date: Fri, 07 Jan 2022 13:59:29 +0000
-Message-ID: <151812.rc780279407@nixpkgs.nixlore.dev>
-In-Reply-To: <151812.rc775531509@nixpkgs.nixlore.dev>
-References: <151812@nixpkgs.nixlore.dev> <151812.rc775531509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana: testnet cli init at 1.9.2
+Date: Fri, 07 Jan 2022 15:50:24 +0000
+Message-ID: <152055.c1007515190@nixpkgs.nixlore.dev>
+In-Reply-To: <152055@nixpkgs.nixlore.dev>
+References: <152055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151812#discussion_r780279407
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152055#issuecomment-1007515190
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
-> @@ -298,6 +309,7 @@ in
->          group = defaultUser;
->          uid = config.ids.uids.paperless;
->          home = cfg.dataDir;
-> +        extraGroups = [ config.services.redis.servers.paperless-ng.user ];
+Ok, I think I've addressed all the concerns.
 
-whoops sorry, done
+- I've renamed it to solana-testnet
+- I've added the environment variables and dependencies you mentioned.
+- I've checked again compilation.
+
+I would like to merge testnet and then we can make a separate PR for mainnet. We might run into additional troubles (compilation or otherwise). Also it would be good to have it available earlier for other people to potentially test and give feedback.
+
+Let me know if you have any other comment on testnet.
