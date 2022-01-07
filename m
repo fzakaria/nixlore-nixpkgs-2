@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_5: init at 3.5.1
-Date: Fri, 07 Jan 2022 01:42:51 +0000
-Message-ID: <153788.r846214292@nixpkgs.nixlore.dev>
-In-Reply-To: <153788@nixpkgs.nixlore.dev>
-References: <153788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.sunpy: 3.1.2 -> 3.1.3
+Date: Fri, 07 Jan 2022 01:43:55 +0000
+Message-ID: <153784.merged.1641519835@nixpkgs.nixlore.dev>
+In-Reply-To: <153784@nixpkgs.nixlore.dev>
+References: <153784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153788#pullrequestreview-846214292
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153784
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At the same time, we no longer build or distribute etcd's functional testing binaries as part of `etcd` as they don't really make sense for end-users of etcd.
-
-IIRC someone was using them but I guess they can be added later if needed.
+Merged into master as 94705393d650d9653561a43a30469c6e5f8a75f2.
