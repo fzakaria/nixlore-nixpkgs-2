@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] root: explicitly opt-out GPL-licensed libraries/plugins
-Date: Fri, 07 Jan 2022 02:30:29 +0000
-Message-ID: <153787.c1007091359@nixpkgs.nixlore.dev>
-In-Reply-To: <153787@nixpkgs.nixlore.dev>
-References: <153787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-fresh: 7.2.4.1 -> 7.2.5.2
+Date: Fri, 07 Jan 2022 02:34:14 +0000
+Message-ID: <153756.c1007092802@nixpkgs.nixlore.dev>
+In-Reply-To: <153756@nixpkgs.nixlore.dev>
+References: <153756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153787#issuecomment-1007091359
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153756#issuecomment-1007092802
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The analysis code would sometime be made public (put in a public GitHub repo or so). I've heard that once you publish (?) your code which is linked to a GPL-licensed library, you must license all of it under the terms of GPL.
+Cherry-picked and pushed to #150378
