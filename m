@@ -1,27 +1,17 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/teleport: init + tests
-Date: Fri, 07 Jan 2022 17:32:58 +0000
-Message-ID: <153825.rc780418235@nixpkgs.nixlore.dev>
-In-Reply-To: <153825.patch.77b442226d3a@nixpkgs.nixlore.dev>
-References: <153825@nixpkgs.nixlore.dev> <153825.patch.77b442226d3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] vscode-extensions.jakebecker.elixir-ls: init at 0.9.0
+Date: Fri, 07 Jan 2022 17:33:25 +0000
+Message-ID: <153873.r846834791@nixpkgs.nixlore.dev>
+In-Reply-To: <153873@nixpkgs.nixlore.dev>
+References: <153873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825#discussion_r780418235
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153873#pullrequestreview-846834791
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/teleport.nix b/nixos/tests/teleport.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +        standalone.wait_for_open_port("3080")
-> +        standalone.wait_for_open_port("3022")
-> +
-> +    standalone.shutdown()
-> +  '';
-> +})
-> +
-> +
+Approved.
 
-Extra line of trailing whitespace.
+Reviewed-by: datafoo <datafoo@users.noreply.github.com>
