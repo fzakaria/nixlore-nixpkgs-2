@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.discordpy is broken
-Date: Fri, 07 Jan 2022 22:10:59 +0000
-Message-ID: <153897.c1007776847@nixpkgs.nixlore.dev>
-In-Reply-To: <153897@nixpkgs.nixlore.dev>
-References: <153897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.boot-stage1: fix kernel build with 5.15
+Date: Fri, 07 Jan 2022 22:13:55 +0000
+Message-ID: <153871.c1007779003@nixpkgs.nixlore.dev>
+In-Reply-To: <153871@nixpkgs.nixlore.dev>
+References: <153871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153897#issuecomment-1007776847
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153871#issuecomment-1007779003
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will take a few hours for this to appear on the channel, but the underlying issue is resolved.
+cc @aszlig author of the module.
