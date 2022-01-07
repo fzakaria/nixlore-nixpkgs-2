@@ -1,19 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/teleport: init + tests
-Date: Fri, 07 Jan 2022 17:40:53 +0000
-Message-ID: <153825.r846834404@nixpkgs.nixlore.dev>
-In-Reply-To: <153825@nixpkgs.nixlore.dev>
-References: <153825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.davidanson.vscode-markdownlint: 0.42.1 -> 0.45.0
+Date: Fri, 07 Jan 2022 17:41:24 +0000
+Message-ID: <153832.c1007601099@nixpkgs.nixlore.dev>
+In-Reply-To: <153832@nixpkgs.nixlore.dev>
+References: <153832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825#pullrequestreview-846834404
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153832#issuecomment-1007601099
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I know nothing about `teleport`, but I know a bit about writing NixOS tests. 
-
-As @pennae said, you should also add this to `all-tests.nix`
+Backporting because no breaking changes between 0.42.1 -> 0.45.0 according to the [changelog](https://marketplace.visualstudio.com/items/DavidAnson.vscode-markdownlint/changelog).
