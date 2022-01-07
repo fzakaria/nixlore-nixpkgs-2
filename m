@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.bbox: init at 0.9.2
-Date: Fri, 07 Jan 2022 21:17:31 +0000
-Message-ID: <153896.patch.424073c2cd43@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.pyquaternion: init at 0.9.9
+Date: Fri, 07 Jan 2022 21:17:32 +0000
+Message-ID: <153896.patch.a27bb7859ab5@nixpkgs.nixlore.dev>
 In-Reply-To: <153896@nixpkgs.nixlore.dev>
 References: <153896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153896/commits/424073c2cd43225b76475047e1a398a73895375d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153896/commits/a27bb7859ab5dfbcd882839145735f0e456b07d4
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,57 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../python-modules/bbox/default.nix           | 30 +++++++++++++++++++
+ .../python-modules/pyquaternion/default.nix   | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/bbox/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyquaternion/default.nix
 
-diff --git a/pkgs/development/python-modules/bbox/default.nix b/pkgs/development/python-modules/bbox/default.nix
+diff --git a/pkgs/development/python-modules/pyquaternion/default.nix b/pkgs/development/python-modules/pyquaternion/default.nix
 new file mode 100644
-index 000000000000..a07551197b84
+index 000000000000..48c8d991175f
 --- /dev/null
-+++ b/pkgs/development/python-modules/bbox/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/pyquaternion/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, pythonOlder
-+, pyquaternion
 +, numpy
++, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bbox";
-+  version = "0.9.2";
-+
-+  disabled = pythonOlder "3.6";
++  pname = "pyquaternion";
++  version = "0.9.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-ucR7mg9eubEefjC7ratEgrb9h++a26z8KV38n3N2kcw=";
++    sha256 = "sha256-sfYa8hnLL+lmtft5oZISTy5jo/end6w8rfKVexqBvqg=";
 +  };
 +
-+  propagatedBuildInputs = [ pyquaternion numpy ];
++  # The VERSION.txt file is required for setup.py
++  # See: https://github.com/KieranWynn/pyquaternion/blob/master/setup.py#L14-L15
++  postPatch = ''
++    echo "${version}" > VERSION.txt
++  '';
 +
-+  pythonImportsCheck = [ "bbox" ];
++  propagatedBuildInputs = [ numpy ];
++
++  checkInputs = [ nose ];
++  pythonImportsCheck = [ "pyquaternion" ];
 +
 +  meta = with lib; {
-+    description = "Python library for 2D/3D bounding boxes";
-+    homepage = "https://github.com/varunagrawal/bbox";
++    description = "Library for representing and using quaternions.";
++    homepage = "http://kieranwynn.github.io/pyquaternion/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ lucasew ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a0965f2d554f..c12d327b9e80 100644
+index c12d327b9e80..3e8fb39565ff 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1130,6 +1130,8 @@ in {
+@@ -7250,6 +7250,8 @@ in {
  
-   bayespy = callPackage ../development/python-modules/bayespy { };
+   pyquery = callPackage ../development/python-modules/pyquery { };
  
-+  bbox = callPackage ../development/python-modules/bbox { };
++  pyquaternion = callPackage ../development/python-modules/pyquaternion { };
 +
-   bc-python-hcl2 = callPackage ../development/python-modules/bc-python-hcl2 { };
+   pyquil = callPackage ../development/python-modules/pyquil { };
  
-   bcdoc = callPackage ../development/python-modules/bcdoc { };
+   pyrabbit2 = callPackage ../development/python-modules/pyrabbit2 { };
