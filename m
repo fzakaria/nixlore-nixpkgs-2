@@ -1,73 +1,72 @@
 From: "Ian Duncan" <ian@iankduncan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] honeymarker: init at 0.2.1
-Date: Fri, 07 Jan 2022 16:26:08 +0000
-Message-ID: <153864.patch.a7e766f12106@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] honeyvent: init at 1.1.0
+Date: Fri, 07 Jan 2022 16:26:09 +0000
+Message-ID: <153864.patch.32c717749c39@nixpkgs.nixlore.dev>
 In-Reply-To: <153864@nixpkgs.nixlore.dev>
 References: <153864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153864/commits/a7e766f12106c905b50bb491af24131292030c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153864/commits/32c717749c398be042b8a6c6155a61e5b79e4366
 X-GitHub-Login: iand675
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tracing/honeycomb/honeymarker/default.nix | 21 +++++++++++++++++++
- .../honeycomb/honeymarker/versions.nix        |  6 ++++++
+ .../tracing/honeycomb/honeyvent/default.nix   | 21 +++++++++++++++++++
+ .../tracing/honeycomb/honeyvent/versions.nix  |  6 ++++++
  pkgs/top-level/all-packages.nix               |  2 ++
  3 files changed, 29 insertions(+)
- create mode 100644 pkgs/servers/tracing/honeycomb/honeymarker/default.nix
- create mode 100644 pkgs/servers/tracing/honeycomb/honeymarker/versions.nix
+ create mode 100644 pkgs/servers/tracing/honeycomb/honeyvent/default.nix
+ create mode 100644 pkgs/servers/tracing/honeycomb/honeyvent/versions.nix
 
-diff --git a/pkgs/servers/tracing/honeycomb/honeymarker/default.nix b/pkgs/servers/tracing/honeycomb/honeymarker/default.nix
+diff --git a/pkgs/servers/tracing/honeycomb/honeyvent/default.nix b/pkgs/servers/tracing/honeycomb/honeyvent/default.nix
 new file mode 100644
-index 000000000000..ab059b518e74
+index 000000000000..839b8ec053f7
 --- /dev/null
-+++ b/pkgs/servers/tracing/honeycomb/honeymarker/default.nix
++++ b/pkgs/servers/tracing/honeycomb/honeyvent/default.nix
 @@ -0,0 +1,21 @@
 +{ lib, buildGoModule, fetchurl }:
 +import ./versions.nix ({version, sha256}:
 +  buildGoModule {
-+  pname = "honeymarker";
++  pname = "honeyvent";
 +  inherit version;
-+  vendorSha256 = "sha256-ZuDobjC/nizZ7G0o/zVTQmDfDjcdBhfPcmkhgwFc7VU=";
++  vendorSha256 = null;
 +
 +  src = fetchurl {
-+    url = "https://github.com/honeycombio/honeymarker/archive/refs/tags/v${version}.tar.gz";
++    url = "https://github.com/honeycombio/honeyvent/archive/refs/tags/v${version}.tar.gz";
 +    inherit sha256;
 +  };
 +  inherit (buildGoModule.go) GOOS GOARCH;
 +
 +  meta = with lib; {
-+    description = "provides a simple CRUD interface for dealing with per-dataset markers on honeycomb.io";
++    description = "CLI for sending individual events to honeycomb.io";
 +    homepage = "https://honeycomb.io/";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.iand675 ];
 +  };
 +})
 +
-diff --git a/pkgs/servers/tracing/honeycomb/honeymarker/versions.nix b/pkgs/servers/tracing/honeycomb/honeymarker/versions.nix
+diff --git a/pkgs/servers/tracing/honeycomb/honeyvent/versions.nix b/pkgs/servers/tracing/honeycomb/honeyvent/versions.nix
 new file mode 100644
-index 000000000000..c7fde50e15d0
+index 000000000000..831de6c93372
 --- /dev/null
-+++ b/pkgs/servers/tracing/honeycomb/honeymarker/versions.nix
++++ b/pkgs/servers/tracing/honeycomb/honeyvent/versions.nix
 @@ -0,0 +1,6 @@
 +generic: {
-+  v0_2_1 = generic {
-+    version = "0.2.1";
-+    sha256 = "0gp427bsc1y7k6j1sqgl8r3kng5b0qhmqd4bpfb9139ivmp2sykk";
++  v1_1_0 = generic {
++    version = "1.1.0";
++    sha256 = "0ar2m25ngdd1wk7d70j2781wbrvhjhf9cj9qvp24jjrhqng6hvn7";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f8eb971f7101..4a27f45dfafa 100644
+index 4a27f45dfafa..6d03b0da1165 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34233,5 +34233,7 @@ with pkgs;
+@@ -34236,4 +34236,6 @@ with pkgs;
+   honeymarker = callPackage ../servers/tracing/honeycomb/honeymarker { };
  
-   zthrottle = callPackage ../tools/misc/zthrottle { };
- 
-+  honeymarker = callPackage ../servers/tracing/honeycomb/honeymarker { };
-+
    honeytail = callPackage ../servers/tracing/honeycomb/honeytail { };
++
++  honeyvent = callPackage ../servers/tracing/honeycomb/honeyvent { };
  }
