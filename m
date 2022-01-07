@@ -1,16 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klee: init at 2.2
-Date: Fri, 07 Jan 2022 08:13:09 +0000
-Message-ID: <153014.c1007217189@nixpkgs.nixlore.dev>
-In-Reply-To: <153014@nixpkgs.nixlore.dev>
-References: <153014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlite: 3.37.0 -> 3.37.2
+Date: Fri, 07 Jan 2022 08:39:50 +0000
+Message-ID: <153026.c1007231129@nixpkgs.nixlore.dev>
+In-Reply-To: <153026@nixpkgs.nixlore.dev>
+References: <153026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153014#issuecomment-1007217189
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153026#issuecomment-1007231129
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh it does not build on aarch64. Upstream does not support 32bits x86 platforms either apparently.
-We should add `platforms = [ "x86_64-linux" ];` in the meta block so Hydra won't spend time and resources trying to build it on unsupported platforms.
+@ofborg build sqldiff sqlite-analyzer
