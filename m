@@ -1,15 +1,29 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/*: split docs build
-Date: Thu, 06 Jan 2022 13:25:42 +0000
-Message-ID: <149532.c1006590647@nixpkgs.nixlore.dev>
-In-Reply-To: <149532@nixpkgs.nixlore.dev>
-References: <149532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/starship: init
+Date: Fri, 07 Jan 2022 17:36:18 +0000
+Message-ID: <149423.rc780420203@nixpkgs.nixlore.dev>
+In-Reply-To: <149423.patch.f366ae642909@nixpkgs.nixlore.dev>
+References: <149423@nixpkgs.nixlore.dev> <149423.patch.f366ae642909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532#issuecomment-1006590647
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149423#discussion_r780420203
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we had tried disabling docs in the installer yesterday and had no success. could've been because tiredness, but at the moment i'd rather disable the split build to unblock the channel and have more time to analyse things.
+> diff --git a/nixos/tests/starship.nix b/nixos/tests/starship.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +    environment.systemPackages = map
+> +      (shell: pkgs.writeScriptBin "expect-${shell}" ''
+> +        #!${pkgs.expect}/bin/expect -f
+> +
+> +        spawn env TERM=xterm ${shell} -i
+> +
+> +        expect "<starship>" {
+
+Please use `installCheckPhase` to test this. See https://github.com/NixOS/nixpkgs/issues/143681
+
+Besides that, LGTM
