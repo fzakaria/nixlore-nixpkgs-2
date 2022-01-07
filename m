@@ -1,13 +1,13 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] graphite-gtk-theme: init at unstable-2022-01-04
-Date: Fri, 07 Jan 2022 15:21:44 +0000
-Message-ID: <153497.rc780332812@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jan 2022 15:24:34 +0000
+Message-ID: <153497.rc780334805@nixpkgs.nixlore.dev>
 In-Reply-To: <153497.rc780323147@nixpkgs.nixlore.dev>
 References: <153497@nixpkgs.nixlore.dev> <153497.rc780323147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153497#discussion_r780332812
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153497#discussion_r780334805
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  graphite-gtk-theme = callPackage ../data/themes/graphite { };
 
-The discussion is here: https://github.com/NixOS/nixpkgs/pull/16328
+This is ironic because right below your package `gruvbox-dark-gtk` is using its full name :sweat_smile: .
+
+But sure enough, seems fair.
