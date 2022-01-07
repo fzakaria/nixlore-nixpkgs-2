@@ -1,15 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome-settings-daemon: pick up correct .wants directories
-Date: Fri, 07 Jan 2022 12:52:48 +0000
-Message-ID: <153840.c1007384302@nixpkgs.nixlore.dev>
-In-Reply-To: <153840@nixpkgs.nixlore.dev>
-References: <153840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/teleport: init + tests
+Date: Fri, 07 Jan 2022 12:53:46 +0000
+Message-ID: <153825.rc780245257@nixpkgs.nixlore.dev>
+In-Reply-To: <153825.rc780202456@nixpkgs.nixlore.dev>
+References: <153825@nixpkgs.nixlore.dev> <153825.rc780202456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153840#issuecomment-1007384302
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825#discussion_r780245257
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test gnome gnome-xorg
+> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
+> @@ -0,0 +1,88 @@
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.teleport;
+> +  pidFilePath = "/run/teleport.pid";
+> +  configJSON = pkgs.writeText "teleport.json" (builtins.toJSON cfg.settings);
+
+This is exactly what I was looking for! Thanks
