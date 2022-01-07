@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmysqlconnectorcpp: 8.0.23 -> 8.0.27
-Date: Fri, 07 Jan 2022 16:10:58 +0000
-Message-ID: <153186.merged.1641571858@nixpkgs.nixlore.dev>
-In-Reply-To: <153186@nixpkgs.nixlore.dev>
-References: <153186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcm: 202110 -> 202112
+Date: Fri, 07 Jan 2022 16:16:18 +0000
+Message-ID: <153167.c1007537090@nixpkgs.nixlore.dev>
+In-Reply-To: <153167@nixpkgs.nixlore.dev>
+References: <153167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153186
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153167#issuecomment-1007537090
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57bf320aad836878752f1b600f087db54abf0eee.
+Very interesting program. Can confirm it works on NixOS x64 (intel cpu)
