@@ -1,15 +1,27 @@
-From: "voidus" <voidus@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3Packages.pip-tools: 6.3.1 -> 6.4.0"
-Date: Fri, 07 Jan 2022 17:52:26 +0000
-Message-ID: <152882.c1007608244@nixpkgs.nixlore.dev>
-In-Reply-To: <152882@nixpkgs.nixlore.dev>
-References: <152882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmsh: 4.9.0 -> 4.9.2
+Date: Fri, 07 Jan 2022 23:30:14 +0000
+Message-ID: <152872.r847069885@nixpkgs.nixlore.dev>
+In-Reply-To: <152872@nixpkgs.nixlore.dev>
+References: <152872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152882#issuecomment-1007608244
-X-GitHub-Login: voidus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152872#pullrequestreview-847069885
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the prompt reply! I did realize I can just use the commit from this PR, so if anyone stumbles over this in the future, you don't need to rebuild everything.
+Approved.
+
+Result of `nixpkgs-review pr 152872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- gmsh
+- octavePackages.bim
+- octavePackages.msh
+- python38Packages.fipy
+- python39Packages.fipy
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
