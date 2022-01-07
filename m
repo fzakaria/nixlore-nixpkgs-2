@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-miio: 0.5.9.1 -> 0.5.9.2
-Date: Fri, 07 Jan 2022 07:11:39 +0000
-Message-ID: <153456.c1007189237@nixpkgs.nixlore.dev>
-In-Reply-To: <153456@nixpkgs.nixlore.dev>
-References: <153456@nixpkgs.nixlore.dev>
+Subject: Re: problem building alacritty
+Date: Fri, 07 Jan 2022 08:24:30 +0000
+Message-ID: <153304.c1007223179@nixpkgs.nixlore.dev>
+In-Reply-To: <153304@nixpkgs.nixlore.dev>
+References: <153304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153456#issuecomment-1007189237
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153304#issuecomment-1007223179
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything I need to do here to move this forward?
+I'm getting this problem with skim. Like alacritty, skim has `lto = true` in its release profile. Commenting that out allows `skim` to compile.
