@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ralfbiedert" <ralfbiedert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-notificationhubs: 7.0.0 -> 8.0.0
-Date: Fri, 07 Jan 2022 13:22:03 +0000
-Message-ID: <153828.merged.1641561723@nixpkgs.nixlore.dev>
-In-Reply-To: <153828@nixpkgs.nixlore.dev>
-References: <153828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: add globalConfig option
+Date: Fri, 07 Jan 2022 13:22:57 +0000
+Message-ID: <153729.c1007403637@nixpkgs.nixlore.dev>
+In-Reply-To: <153729@nixpkgs.nixlore.dev>
+References: <153729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153828
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153729#issuecomment-1007403637
+X-GitHub-Login: ralfbiedert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14cb8a3d3b83b177db8c40c455eca8edf43d2cda.
+Pulling your branch and running `nixos-rebuild switch  -I nixpkgs=/root/nixpkgs/` with a `globalConfig` set works for me. I have HTTP/3 again. Thanks!
