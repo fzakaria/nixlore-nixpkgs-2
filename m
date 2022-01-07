@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flax: init at 0.3.6
-Date: Fri, 07 Jan 2022 17:23:04 +0000
-Message-ID: <153761.c1007589110@nixpkgs.nixlore.dev>
-In-Reply-To: <153761@nixpkgs.nixlore.dev>
-References: <153761@nixpkgs.nixlore.dev>
+Subject: Re: Opencl regression: `OCL_ICD_VENDORS` not setup anymore?
+Date: Fri, 07 Jan 2022 17:23:18 +0000
+Message-ID: <153865.c1007589257@nixpkgs.nixlore.dev>
+In-Reply-To: <153865@nixpkgs.nixlore.dev>
+References: <153865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153761#issuecomment-1007589110
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153865#issuecomment-1007589257
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just merged, thanks @ndl! I'll use this one myself!
+Oh, now I see that 21.11 should contain that fix already, too.
