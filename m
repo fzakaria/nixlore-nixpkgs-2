@@ -1,39 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.GitPython: 3.1.24 -> 3.1.25
-Date: Fri, 07 Jan 2022 21:19:49 +0000
-Message-ID: <153898.patch.6b3742d988b0@nixpkgs.nixlore.dev>
-In-Reply-To: <153898@nixpkgs.nixlore.dev>
-References: <153898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dura: init at 0.1.0
+Date: Fri, 07 Jan 2022 21:21:00 +0000
+Message-ID: <153803.rc780536258@nixpkgs.nixlore.dev>
+In-Reply-To: <153803.rc780399952@nixpkgs.nixlore.dev>
+References: <153803@nixpkgs.nixlore.dev> <153803.rc780399952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153898/commits/6b3742d988b09bdbed0aa0503a4b426953ab4b7a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153803#discussion_r780536258
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/GitPython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/dura/default.nix b/pkgs/development/tools/misc/dura/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "dura";
+> +  version = "unstable-2022-01-07";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tkellogg";
+> +    repo = "dura";
+> +    rev = "a41863879772650f2538a978ca926357bae674db";
 
-diff --git a/pkgs/development/python-modules/GitPython/default.nix b/pkgs/development/python-modules/GitPython/default.nix
-index 7ae407908961..dc909f5bcee8 100644
---- a/pkgs/development/python-modules/GitPython/default.nix
-+++ b/pkgs/development/python-modules/GitPython/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "gitpython";
--  version = "3.1.24";
-+  version = "3.1.25";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "gitpython-developers";
-     repo = "GitPython";
-     rev = version;
--    sha256 = "sha256-KfR14EqXsDgIZUerk/hHDB0Z7IuqncbTNd/yNwrV9I0=";
-+    sha256 = "sha256-ienc7zvLe6t8rkMtC6wVIewUqQBFdFbLc8iPT6aPVrE=";
-   };
- 
-   patches = [
+Excellent, thanks !
+
+By the way, I had to disable the tests, for some reasons it was not working. Do you think you could have a look at it ?
