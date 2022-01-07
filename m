@@ -1,52 +1,31 @@
-From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
+From: "Yurii Matsiuk" <24990891+ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/teleport: add release notes
-Date: Fri, 07 Jan 2022 10:29:01 +0000
-Message-ID: <153825.patch.47dc5bf2b95b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Update nixos/modules/services/networking/teleport.nix
+Date: Fri, 07 Jan 2022 10:29:02 +0000
+Message-ID: <153825.patch.0806c2602a21@nixpkgs.nixlore.dev>
 In-Reply-To: <153825@nixpkgs.nixlore.dev>
 References: <153825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825/commits/47dc5bf2b95b466bcc434e2e089bbb91f640450b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825/commits/0806c2602a21a7450e614618725ce5ab12502c61
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: pennae <82953136+pennae@users.noreply.github.com>
 ---
- .../doc/manual/from_md/release-notes/rl-2205.section.xml | 9 +++++++++
- nixos/doc/manual/release-notes/rl-2205.section.md        | 2 ++
- 2 files changed, 11 insertions(+)
+ nixos/modules/services/networking/teleport.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 67c5a13421b0..47c8da54464d 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -119,6 +119,15 @@
-           <link xlink:href="options.html#opt-services.archisteamfarm.enable">services.archisteamfarm</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://goteleport.com">teleport</link>,
-+          allows engineers and security professionals to unify access
-+          for SSH servers, Kubernetes clusters, web applications, and
-+          databases across all environments. Available at
-+          <link linkend="opt-services.teleport.enable">services.teleport</link>.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-22.05-incompatibilities">
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 35316a283190..58d2ddd0dfec 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -37,6 +37,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - [ArchiSteamFarm](https://github.com/JustArchiNET/ArchiSteamFarm), a C# application with primary purpose of idling Steam cards from multiple accounts simultaneously. Available as [services.archisteamfarm](options.html#opt-services.archisteamfarm.enable).
- 
-+- [teleport](https://goteleport.com), allows engineers and security professionals to unify access for SSH servers, Kubernetes clusters, web applications, and databases across all environments. Available at [services.teleport](#opt-services.teleport.enable).
-+
- ## Backward Incompatibilities {#sec-release-22.05-incompatibilities}
- 
- - `pkgs.ghc` now refers to `pkgs.targetPackages.haskellPackages.ghc`.
+diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
+index d5f44f5a7823..454791621800 100644
+--- a/nixos/modules/services/networking/teleport.nix
++++ b/nixos/modules/services/networking/teleport.nix
+@@ -22,6 +22,7 @@ in
+               auth_token = "60bdc117-8ff4-478d-95e4-9914597847eb";
+               auth_servers = [ "192.168.1.1:3025" ];
+               log.severity = "DEBUG";
++            };
+             ssh_service = {
+               enabled = true;
+               labels = {
