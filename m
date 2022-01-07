@@ -1,13 +1,13 @@
-From: "davidmhewitt" <davidmhewitt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pantheon: manage user session with systemd
-Date: Fri, 07 Jan 2022 10:30:53 +0000
-Message-ID: <140429.rc780177518@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jan 2022 12:08:31 +0000
+Message-ID: <140429.rc780224699@nixpkgs.nixlore.dev>
 In-Reply-To: <140429.rc780134906@nixpkgs.nixlore.dev>
 References: <140429@nixpkgs.nixlore.dev> <140429.rc780134906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429#discussion_r780177518
-X-GitHub-Login: davidmhewitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429#discussion_r780224699
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,27 @@ Content-Transfer-Encoding: 8bit
 > +      ];
 > +
 
-It's been a while since I've looked at this, and I don't think I fully understand what you're doing with the nix packaging here, but the way this is supposed to work is that the `gnome-settings-daemon` package installs a set of systemd units and targets that automatically start with `gnome-session` targets.
+@davidmhewitt Haven't tested this, but I found this in `/etc/systemd/user/gnome-session@gnome.target.d/gnome.session.conf`:
 
-Since we launch Pantheon with `gnome-session`, all of the GNOME SettingsDaemon plugins should just work without us explicitly having to specify we want them to start, so I don't think there's anything to do "upstream" in elementary here. But please let us know what you find.
+```
+[Unit]
+# Must be in sync with gnome.session
+Wants=org.gnome.SettingsDaemon.A11ySettings.target
+Wants=org.gnome.SettingsDaemon.Color.target
+Wants=org.gnome.SettingsDaemon.Datetime.target
+Wants=org.gnome.SettingsDaemon.Housekeeping.target
+Wants=org.gnome.SettingsDaemon.Keyboard.target
+Wants=org.gnome.SettingsDaemon.MediaKeys.target
+Wants=org.gnome.SettingsDaemon.Power.target
+Wants=org.gnome.SettingsDaemon.PrintNotifications.target
+Wants=org.gnome.SettingsDaemon.Rfkill.target
+Wants=org.gnome.SettingsDaemon.ScreensaverProxy.target
+Wants=org.gnome.SettingsDaemon.Sharing.target
+Wants=org.gnome.SettingsDaemon.Smartcard.target
+Wants=org.gnome.SettingsDaemon.Sound.target
+Wants=org.gnome.SettingsDaemon.UsbProtection.target
+Wants=org.gnome.SettingsDaemon.Wacom.target
+Wants=org.gnome.SettingsDaemon.XSettings.target
+```
 
-Is this potentially an issue where different versions of GNOME components are being used together for some reason?
+I thought there should have something similar for `gnome-session@pantheon.target`...
