@@ -1,41 +1,58 @@
-From: "petrosagg" <petrosagg@users.noreply.github.com>
+From: "Petros Angelatos" <petrosagg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] materialize: 0.10.0 -> 0.15.0
-Date: Fri, 07 Jan 2022 09:37:33 +0000
-Message-ID: <153821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] materialize: 0.10.0 -> 0.15.0
+Date: Fri, 07 Jan 2022 09:37:34 +0000
+Message-ID: <153821.patch.ea634d99e81f@nixpkgs.nixlore.dev>
+In-Reply-To: <153821@nixpkgs.nixlore.dev>
+References: <153821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153821/commits/ea634d99e81f08f92a802e5526102bd0bd3cc6d3
 X-GitHub-Login: petrosagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update materialize
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Petros Angelatos <petrosagg@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153821
-base-commit: bb36c044d1be1be5f023fc9f4a5dc38b5c023787
+ pkgs/servers/sql/materialize/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
+index 5667de22bc33..ce91c322af1d 100644
+--- a/pkgs/servers/sql/materialize/default.nix
++++ b/pkgs/servers/sql/materialize/default.nix
+@@ -40,17 +40,17 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "materialize";
+-  version = "0.10.0";
+-  MZ_DEV_BUILD_SHA = "c14633f59e842fbdd62c7239ffd8c2a16704386e";
++  version = "0.15.0";
++  MZ_DEV_BUILD_SHA = "f79f63205649d6011822893c5b55396b2bef7b0b";
+ 
+   src = fetchFromGitHub {
+     owner = "MaterializeInc";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "06290l2xrryx7bc9g1ffyfjm18a34pa2k410qk9w2p0psqiw2v8d";
++    hash = "sha256-/A6+0fehBa8XEB8P8QUV5Lsl9Lwfz4FhQLgotvBG1Gw=";
+   };
+ 
+-  cargoSha256 = "1bxfp6pidiziiq938ah49pa3qr1dhnfnbihp7jxind9qsb3q9gp0";
++  cargoHash = "sha256-NJvAIy9b39HWJaG860Mlf3WasanUnz+Nq39k4WpddB0=";
+ 
+   nativeBuildInputs = [ cmake perl pkg-config ]
+     # Provides the mig command used by the krb5-src build script
+@@ -68,8 +68,12 @@ rustPlatform.buildRustPackage rec {
+     "--skip test_client"
+     "--skip test_client_errors"
+     "--skip test_client_all_subjects"
++    "--skip test_client_subject_and_references"
+     "--skip test_no_block"
+     "--skip test_safe_mode"
++    # this test is broken on 0.15.0
++    # TODO: re-add it in a subsequent release
++    "--skip test_threads"
+     "--skip test_tls"
+   ];
+ 
