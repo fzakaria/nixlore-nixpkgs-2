@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.minexr: init at 1.0.1
-Date: Fri, 07 Jan 2022 21:17:28 +0000
-Message-ID: <153896.patch.2a1bea692f4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.zcs: init at 0.1.17
+Date: Fri, 07 Jan 2022 21:17:29 +0000
+Message-ID: <153896.patch.86d2d4b0adbe@nixpkgs.nixlore.dev>
 In-Reply-To: <153896@nixpkgs.nixlore.dev>
 References: <153896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153896/commits/2a1bea692f4a4fc4afbdaf1c9fa32b605305f4ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153896/commits/86d2d4b0adbe7f5566eefb52648380ca670b1abd
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,58 +14,60 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../python-modules/minexr/default.nix         | 31 +++++++++++++++++++
+ .../python-modules/zcs/default.nix            | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/minexr/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zcs/default.nix
 
-diff --git a/pkgs/development/python-modules/minexr/default.nix b/pkgs/development/python-modules/minexr/default.nix
+diff --git a/pkgs/development/python-modules/zcs/default.nix b/pkgs/development/python-modules/zcs/default.nix
 new file mode 100644
-index 000000000000..0417fe7594fd
+index 000000000000..9f22cd1dfc86
 --- /dev/null
-+++ b/pkgs/development/python-modules/minexr/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/zcs/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, numpy
-+, pillow
++, fetchPypi
++, python
++, yacs
++, boxx
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "minexr";
-+  version = "1.0.1";
++  pname = "zcs";
++  version = "0.1.17";
 +
-+  src = fetchFromGitHub {
-+    owner = "cheind";
-+    repo = "py-minexr";
-+    rev = "v${version}";
-+    sha256 = "sha256-Om67ttAHxu7C3IwPB+JHYi78E9qBi1E6layMVg4+S3M=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-ZoQgAaJy3kKHLljyKA0Oo/D1kefE8X9FlsGDSNt1nPw=";
 +  };
 +
-+  propagatedBuildInputs = [ numpy ];
++  propagatedBuildInputs = [ yacs ];
 +
-+  pythonImportsCheck = [ "minexr" ];
-+  checkInputs = [ pytestCheckHook pillow ];
++  pythonImportsCheck = [ "zcs" ];
++
++  checkInputs = [ boxx ];
++  checkPhase = ''
++    ${python.interpreter} test/test_zcs.py
++  '';
 +
 +  meta = with lib; {
-+    description = "Minimal, standalone OpenEXR reader for single-part, uncompressed scan line files.";
-+    homepage = "https://github.com/cheind/py-minexr";
++    description = "A flexible powerful configuration system which takes advantage of both argparse and yacs";
++    homepage = "https://github.com/DIYer22/zcs";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ lucasew ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 01455f9c9c29..db6c5fb59f8e 100644
+index db6c5fb59f8e..51ab213bc37d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4970,6 +4970,8 @@ in {
+@@ -10601,6 +10601,8 @@ in {
  
-   millheater = callPackage ../development/python-modules/millheater { };
+   zconfig = callPackage ../development/python-modules/zconfig { };
  
-+  minexr = callPackage ../development/python-modules/minexr { };
++  zcs = callPackage ../development/python-modules/zcs { };
 +
-   miniaudio = callPackage ../development/python-modules/miniaudio { };
+   zdaemon = callPackage ../development/python-modules/zdaemon { };
  
-   minidb = callPackage ../development/python-modules/minidb { };
+   zeek = toPythonModule (pkgs.zeek.override {
