@@ -1,38 +1,51 @@
 From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] root: remove GSL from the buildInputs
-Date: Fri, 07 Jan 2022 01:21:50 +0000
-Message-ID: <153787.patch.21baa13a41c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] root: add openblas and lapack into buildInputs
+Date: Fri, 07 Jan 2022 01:21:51 +0000
+Message-ID: <153787.patch.985c6117e5e4@nixpkgs.nixlore.dev>
 In-Reply-To: <153787@nixpkgs.nixlore.dev>
 References: <153787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153787/commits/21baa13a41c0a662ddea11a673b5e2297c5806f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153787/commits/985c6117e5e4b7ac5b54713573028973c0856166
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/root/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/science/misc/root/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-index 225a81f1f66a..ae06bf5aef3a 100644
+index ae06bf5aef3a..43af1093415d 100644
 --- a/pkgs/applications/science/misc/root/default.nix
 +++ b/pkgs/applications/science/misc/root/default.nix
-@@ -8,7 +8,6 @@
+@@ -8,6 +8,7 @@
  , ftgl
  , gl2ps
  , glew
--, gsl
++, lapack
  , libX11
  , libXpm
  , libXft
-@@ -59,7 +58,6 @@ stdenv.mkDerivation rec {
+@@ -18,6 +19,7 @@
+ , llvm_9
+ , lz4
+ , xz
++, openblas
+ , pcre
+ , nlohmann_json
+ , pkg-config
+@@ -54,10 +56,12 @@ stdenv.mkDerivation rec {
+     pcre
+     zlib
+     zstd
++    lapack
+     libxml2
      llvm_9
      lz4
      xz
--    gsl
++    openblas
      xxHash
      libAfterImage
      giflib
