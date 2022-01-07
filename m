@@ -1,27 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] varnish: use jemalloc instead of glibc's malloc on linux.
-Date: Fri, 07 Jan 2022 17:53:58 +0000
-Message-ID: <153878.r846851836@nixpkgs.nixlore.dev>
-In-Reply-To: <153878@nixpkgs.nixlore.dev>
-References: <153878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.treex: init at 0.6.7
+Date: Fri, 07 Jan 2022 17:54:38 +0000
+Message-ID: <153879.c1007609856@nixpkgs.nixlore.dev>
+In-Reply-To: <153879@nixpkgs.nixlore.dev>
+References: <153879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153878#pullrequestreview-846851836
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153879#issuecomment-1007609856
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 153879` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  2 packages built:
 
-Result of nixpkgs-review pr 153878 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- collectd
-- collectd-data
-- prometheus-varnish-exporter
-- varnish
-- varnish60
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- python38Packages.treex
+- python39Packages.treex
