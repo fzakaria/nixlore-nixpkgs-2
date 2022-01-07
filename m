@@ -1,17 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm12: create fix-llvm-issue-49955.patch
-Date: Fri, 07 Jan 2022 17:42:15 +0000
-Message-ID: <152321.c1007601660@nixpkgs.nixlore.dev>
-In-Reply-To: <152321@nixpkgs.nixlore.dev>
-References: <152321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-21.11] convos: 6.26 -> 6.42
+Date: Fri, 07 Jan 2022 17:42:47 +0000
+Message-ID: <152407.r846842600@nixpkgs.nixlore.dev>
+In-Reply-To: <152407@nixpkgs.nixlore.dev>
+References: <152407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152321#issuecomment-1007601660
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152407#pullrequestreview-846842600
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so we'll go ahead like this? Small note: `llvm12` is not an actual attribute, commit message would need to be `llvm_12` or `llvmPackages_12.llvm`.
+Approved.
 
-I presume you want a backport for this?
+`convos daemon` seems to look good (don't know this application though)
+
+Edit: test also runs
+
+Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
