@@ -1,17 +1,20 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] vscode-extensions.bungcip.better-toml: init at 0.3.2
-Date: Fri, 07 Jan 2022 17:42:12 +0000
-Message-ID: <153874.r846842106@nixpkgs.nixlore.dev>
-In-Reply-To: <153874@nixpkgs.nixlore.dev>
-References: <153874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] vscode-extensions.stkb.rewrap: 1.14.0 -> 1.15.4
+Date: Fri, 07 Jan 2022 17:42:30 +0000
+Message-ID: <153880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153874#pullrequestreview-846842106
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153880
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #153834.
 
-Reviewed-by: datafoo <datafoo@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153880
+base-commit: ed46bfda0baaed96023b73c5ac173f21cddd86da
