@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "datafoo" <34766150+datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-21.11] vscode-extensions.apollographql.vscode-apollo: init at 1.19.9
-Date: Fri, 07 Jan 2022 10:14:54 +0000
-Message-ID: <153822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add datafoo
+Date: Fri, 07 Jan 2022 10:14:55 +0000
+Message-ID: <153822.patch.71e3d5aa1a7d@nixpkgs.nixlore.dev>
+In-Reply-To: <153822@nixpkgs.nixlore.dev>
+References: <153822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153822/commits/71e3d5aa1a7d63e7cfa3cd93955274d0af26a88d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #153731.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit d6f2a19ff4727475cd56c320dd7a5636d2e11c6c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153822
-base-commit: 5e39ca30d06786c4d17677b3ad10b2f9cc2dae77
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3c73c9b6677e..444c3457c818 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2605,6 +2605,12 @@
+     email = "christoph.senjak@googlemail.com";
+     name = "Christoph-Simon Senjak";
+   };
++  datafoo = {
++    email = "34766150+datafoo@users.noreply.github.com";
++    github = "datafoo";
++    githubId = 34766150;
++    name = "datafoo";
++  };
+   davhau = {
+     email = "d.hauer.it@gmail.com";
+     name = "David Hauer";
