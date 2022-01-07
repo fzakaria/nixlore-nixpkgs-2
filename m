@@ -1,13 +1,13 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pantheon: manage user session with systemd
-Date: Fri, 07 Jan 2022 14:03:39 +0000
-Message-ID: <140429.rc780281798@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jan 2022 22:54:57 +0000
+Message-ID: <140429.rc780573274@nixpkgs.nixlore.dev>
 In-Reply-To: <140429.rc780230300@nixpkgs.nixlore.dev>
 References: <140429@nixpkgs.nixlore.dev> <140429.rc780230300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429#discussion_r780281798
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429#discussion_r780573274
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "org.gnome.SettingsDaemon.Wwan.target"
 > +        "org.gnome.SettingsDaemon.XSettings.target"
 
-Maybe `nixos/modules/services/desktops/gnome/gnome-settings-daemon.nix` needs cleanup, I opened #153840, I think I also need a `services.gnome.gnome-settings-daemon.package` option in the future for legacy GSD used in Pantheon, maybe I will do that when this change is ready.
+See also https://github.com/NixOS/nixpkgs/commit/68ab37aa4491c8f870483c9eff888dc5fc88d2c8, not sure what the reasoning was any more.
