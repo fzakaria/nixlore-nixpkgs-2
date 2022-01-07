@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-requests: 2.26.3 -> 2.27.0
-Date: Fri, 07 Jan 2022 13:24:11 +0000
-Message-ID: <153831.c1007404561@nixpkgs.nixlore.dev>
-In-Reply-To: <153831@nixpkgs.nixlore.dev>
-References: <153831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_5: init at 3.5.1
+Date: Fri, 07 Jan 2022 13:24:42 +0000
+Message-ID: <153788.r846605215@nixpkgs.nixlore.dev>
+In-Reply-To: <153788@nixpkgs.nixlore.dev>
+References: <153788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153831#issuecomment-1007404561
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153788#pullrequestreview-846605215
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Awesome work, thanks for spliting CLI packages :)
 
-- hydra-check (python39Packages.hydra-check)
-- python38Packages.hydra-check
-- python38Packages.types-requests
-- python39Packages.types-requests
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
