@@ -1,87 +1,50 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] toggldesktop: switch to fetchFromGitHub
-Date: Fri, 07 Jan 2022 16:19:15 +0000
-Message-ID: <153862.patch.17c63d329d46@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] chickenPackages_4.egg2nix: switch to fetchFromGitHub
+Date: Fri, 07 Jan 2022 16:19:16 +0000
+Message-ID: <153862.patch.45eeb92d4435@nixpkgs.nixlore.dev>
 In-Reply-To: <153862@nixpkgs.nixlore.dev>
 References: <153862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153862/commits/17c63d329d46cb3de1ab22545e74e1d243b688d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153862/commits/45eeb92d4435ad6913d6281e2389cb2b6fee552f
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/toggldesktop/default.nix             | 34 ++++++++++++-------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+ .../development/compilers/chicken/4/egg2nix.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/misc/toggldesktop/default.nix b/pkgs/applications/misc/toggldesktop/default.nix
-index dfd68fd5ac19..6623a8775a93 100644
---- a/pkgs/applications/misc/toggldesktop/default.nix
-+++ b/pkgs/applications/misc/toggldesktop/default.nix
-@@ -1,4 +1,4 @@
--{ mkDerivation, lib, fetchzip, buildEnv, makeDesktopItem, runCommand, writeText, pkg-config
-+{ mkDerivation, lib, fetchFromGitHub, buildEnv, makeDesktopItem, runCommand, writeText, pkg-config
- , cmake, qmake, cacert, jsoncpp, libX11, libXScrnSaver, lua, openssl, poco
- , qtbase, qtwebengine, qtx11extras, sqlite }:
+diff --git a/pkgs/development/compilers/chicken/4/egg2nix.nix b/pkgs/development/compilers/chicken/4/egg2nix.nix
+index 422053ea9d81..dfbec7442ed4 100644
+--- a/pkgs/development/compilers/chicken/4/egg2nix.nix
++++ b/pkgs/development/compilers/chicken/4/egg2nix.nix
+@@ -1,18 +1,19 @@
+-{ lib, eggDerivation, fetchurl, chickenEggs }:
++{ lib, eggDerivation, fetchFromGitHub, chickenEggs }:
  
-@@ -6,18 +6,22 @@ let
-   name = "toggldesktop-${version}";
-   version = "7.4.231";
+ # Note: This mostly reimplements the default.nix already contained in
+ # the tarball. Is there a nicer way than duplicating code?
  
--  src = fetchzip {
--    url = "https://github.com/toggl/toggldesktop/archive/v${version}.tar.gz";
--    sha256 = "01hqkx9dljnhwnyqi6mmzfp02hnbi2j50rsfiasniqrkbi99x9v1";
+-let
++eggDerivation rec {
++  name = "egg2nix-${version}";
+   version = "0.5";
+-in
+-eggDerivation {
+-  src = fetchurl {
+-    url = "https://github.com/the-kenny/egg2nix/archive/${version}.tar.gz";
+-    sha256 = "0adal428v4i7h9lzs7sfq75q2mxhsbf1qqwzrsjv8j41paars20y";
++
 +  src = fetchFromGitHub {
-+    owner = "toggl";
-+    repo = "toggldesktop";
-+    rev = "v${version}";
-+    sha256 = "sha256-YaeeUlwz42i1ik5nUKSIy0IBrvu1moi95dBK2lKfGAY=";
++    owner = "the-kenny";
++    repo = "egg2nix";
++    rev = version;
++    sha256 = "sha256-5ov2SWVyTUQ6NHnZNPRywd9e7oIxHlVWv4uWbsNaj/s=";
    };
  
-   bugsnag-qt = mkDerivation rec {
-     pname = "bugsnag-qt";
-     version = "20180522.005732";
- 
--    src = fetchzip {
--      url = "https://github.com/alpakido/bugsnag-qt/archive/${version}.tar.gz";
--      sha256 = "02s6mlggh0i4a856md46dipy6mh47isap82jlwmjr7hfsk2ykgnq";
-+    src = fetchFromGitHub {
-+      owner = "alpakido";
-+      repo = "bugsnag-qt";
-+      rev = version;
-+      sha256 = "sha256-2L7pxdQOniwrp1Kgq3Q8BFbjb2yGtGoKUiQC+B6tRgs=";
-     };
- 
-     nativeBuildInputs = [ qmake ];
-@@ -28,9 +32,11 @@ let
-     pname = "qxtglobalshortcut";
-     version = "f584471dada2099ba06c574bdfdd8b078c2e3550";
- 
--    src = fetchzip {
--      url = "https://github.com/hluk/qxtglobalshortcut/archive/${version}.tar.gz";
--      sha256 = "1iy17gypav10z8aa62s5jb6mq9y4kb9ms4l61ydmk3xwlap7igw1";
-+    src = fetchFromGitHub {
-+      owner = "hluk";
-+      repo = "qxtglobalshortcut";
-+      rev = version;
-+      sha256 = "sha256-gb94rqK8j1mbD4YSXdOaxCdczZJFC6MU+iBsdf07wcc=";
-     };
- 
-     nativeBuildInputs = [ cmake ];
-@@ -41,9 +47,11 @@ let
-     pname = "qt-oauth-lib";
-     version = "20190125.190943";
- 
--    src = fetchzip {
--      url = "https://github.com/alpakido/qt-oauth-lib/archive/${version}.tar.gz";
--      sha256 = "0zmfgvdf6n79mgfvbda7lkdxxlzjmy86436gqi2r5x05vq04sfrj";
-+    src = fetchFromGitHub {
-+      owner = "alpakido";
-+      repo = "qt-oauth-lib";
-+      rev = version;
-+      sha256 = "sha256-MjtNAN4F9JJFxM8MYpCv8tPe26RHtbXdq+lY49p+rn4=";
-     };
- 
-     nativeBuildInputs = [ qmake ];
+-  name = "egg2nix-${version}";
+   buildInputs = with chickenEggs; [
+     matchable http-client
+   ];
