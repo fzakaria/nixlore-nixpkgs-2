@@ -1,31 +1,31 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/25] cde: update homepage
-Date: Fri, 07 Jan 2022 07:25:34 +0000
-Message-ID: <153809.patch.84ee8e02f45c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] ceph: update homepage
+Date: Fri, 07 Jan 2022 07:25:35 +0000
+Message-ID: <153809.patch.5e04dac5d6fd@nixpkgs.nixlore.dev>
 In-Reply-To: <153809@nixpkgs.nixlore.dev>
 References: <153809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153809/commits/84ee8e02f45cb4b4182c53b0c7aacf64f2219902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153809/commits/5e04dac5d6fdd4cce69e73946dbb39ce3f0e925b
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/cde/default.nix | 2 +-
+ pkgs/tools/filesystems/ceph/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/package-management/cde/default.nix b/pkgs/tools/package-management/cde/default.nix
-index f2c308de5a76..acebe4726755 100644
---- a/pkgs/tools/package-management/cde/default.nix
-+++ b/pkgs/tools/package-management/cde/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 2c6175bec13e..1162c4e69b12 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -85,7 +85,7 @@ let
+   };
  
-   meta = with lib; {
--    homepage = "https://pg.ucsd.edu/cde/manual/";
-+    homepage = "https://github.com/usnistgov/corr-CDE";
-     description = "A packaging tool for building portable packages";
-     license = licenses.gpl3Plus;
-     maintainers = [ maintainers.rlupton20 ];
+   getMeta = description: with lib; {
+-     homepage = "https://ceph.io/";
++     homepage = "https://ceph.io/en/";
+      inherit description;
+      license = with licenses; [ lgpl21 gpl2 bsd3 mit publicDomain ];
+      maintainers = with maintainers; [ adev ak johanot krav ];
