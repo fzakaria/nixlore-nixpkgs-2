@@ -1,39 +1,73 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_tev:_1.19_=E2=86=92_1.21?=
-Date: Fri, 07 Jan 2022 22:32:56 +0000
-Message-ID: <153913@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_tev:_1.19_=E2=86=92_1.21?=
+Date: Fri, 07 Jan 2022 22:32:57 +0000
+Message-ID: <153913.patch.36165baa55b2@nixpkgs.nixlore.dev>
+In-Reply-To: <153913@nixpkgs.nixlore.dev>
+References: <153913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153913/commits/36165baa55b2fea0b3e005329a3acce82428963c
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://github.com/Tom94/tev/releases)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153913
-base-commit: 0b9e3edac812a899b01d22c4160d76ad1037edf9
+ pkgs/applications/graphics/tev/default.nix | 21 +++++++--------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/graphics/tev/default.nix b/pkgs/applications/graphics/tev/default.nix
+index b82c3ff96288..95b45180b652 100644
+--- a/pkgs/applications/graphics/tev/default.nix
++++ b/pkgs/applications/graphics/tev/default.nix
+@@ -5,35 +5,28 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tev";
+-  version = "1.19";
++  version = "1.21";
+ 
+   src = fetchFromGitHub {
+     owner = "Tom94";
+     repo = pname;
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-laP47xOND6PMA6dwTcCupcTIW+9zCaxO6rHzvDSL9JU=";
++    sha256 = "sha256-6bTX0smQDPATwxTJFVKJn71YJzI1fy3tKjewmOe7ZOU=";
+   };
+ 
+   nativeBuildInputs = [ cmake wrapGAppsHook ];
+   buildInputs = [ libX11 libzip glfw libpng ]
+     ++ (with xorg; [ libXrandr libXinerama libXcursor libXi libXxf86vm libXext ]);
+ 
+-  dontWrapGApps = true; # We also need zenity (see below)
+-
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace "/usr/" "''${out}/"
+-  '';
+-
+   cmakeFlags = [
+     "-DTEV_DEPLOY=1" # Only relevant not to append "dev" to the version
+   ];
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/tev \
+-      "''${gappsWrapperArgs[@]}" \
+-      --prefix PATH ":" "${gnome.zenity}/bin"
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix PATH : "${gnome.zenity}/bin"
++    )
+   '';
+ 
+   meta = with lib; {
+@@ -52,7 +45,7 @@ stdenv.mkDerivation rec {
+     inherit (src.meta) homepage;
+     changelog = "https://github.com/Tom94/tev/releases/tag/v${version}";
+     license = licenses.bsd3;
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ ];
+   };
+ }
