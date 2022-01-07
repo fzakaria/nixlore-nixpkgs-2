@@ -1,40 +1,15 @@
-From: "Mrinal Purohit" <github@mrinalpurohit.in>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: 1.7.4 -> 1.9.1
-Date: Fri, 07 Jan 2022 09:19:37 +0000
-Message-ID: <153819.patch.12fb16f8ad2b@nixpkgs.nixlore.dev>
-In-Reply-To: <153819@nixpkgs.nixlore.dev>
-References: <153819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.apollographql.vscode-apollo: init at 1.19.9
+Date: Fri, 07 Jan 2022 09:22:00 +0000
+Message-ID: <153731.c1007256145@nixpkgs.nixlore.dev>
+In-Reply-To: <153731@nixpkgs.nixlore.dev>
+References: <153731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153819/commits/12fb16f8ad2b0971d1d73b45dd0a636cd1d33336
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153731#issuecomment-1007256145
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index d1cc0503efc2..9961416e0d3d 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -15,14 +15,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "1.7.4";
-+  version = "1.9.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-laFLm6A0EeprSHuqBi3p4ykgBbCinYU1sf0iRV0PY/M=";
-+    sha256 = "sha256-oIStnwbfp48QHkSlXgveH9AM2fmmrrSmwdvXxvbV/tg=";
-   };
- 
--  cargoHash = "sha256-0ybig1S56cJjf6QGWuDasfsIiwRhK+bpWNKOjs4D7P8=";
-+  cargoHash = "sha256-DOPFVa2w+ldG7fnundBGb+jM0t2E2jS0nJIIzekD2QE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+If I want this to be backported on 21.11, do I have to follow the [procedure](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#backporting-changes) or can I just add the `backport release-21.11` label like in this [example](https://github.com/NixOS/nixpkgs/pull/153811#issue-1096097082)?
