@@ -1,84 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.bitcoin-utils-fork-minimal: init at 0.4.11.4
-Date: Fri, 07 Jan 2022 10:23:19 +0000
-Message-ID: <153824.patch.8aae0b20f3af@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.block-io: update inputs
+Date: Fri, 07 Jan 2022 10:23:20 +0000
+Message-ID: <153824.patch.77f5a8eabc6e@nixpkgs.nixlore.dev>
 In-Reply-To: <153824@nixpkgs.nixlore.dev>
 References: <153824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153824/commits/8aae0b20f3af9df3890535de0b3b8935213a393a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153824/commits/77f5a8eabc6ee208f215569642d32ca1c788308a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bitcoin-utils-fork-minimal/default.nix    | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/bitcoin-utils-fork-minimal/default.nix
+ .../python-modules/block-io/default.nix       | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bitcoin-utils-fork-minimal/default.nix b/pkgs/development/python-modules/bitcoin-utils-fork-minimal/default.nix
-new file mode 100644
-index 000000000000..820fa883676a
---- /dev/null
-+++ b/pkgs/development/python-modules/bitcoin-utils-fork-minimal/default.nix
-@@ -0,0 +1,45 @@
+diff --git a/pkgs/development/python-modules/block-io/default.nix b/pkgs/development/python-modules/block-io/default.nix
+index f634bf17ecc0..64ffc5ff4b3e 100644
+--- a/pkgs/development/python-modules/block-io/default.nix
++++ b/pkgs/development/python-modules/block-io/default.nix
+@@ -1,8 +1,20 @@
+-{ lib, fetchPypi, buildPythonPackage, base58, ecdsa, pycryptodome, requests, six, setuptools }:
 +{ lib
-+, base58
-+, buildPythonPackage
-+, ecdsa
 +, fetchPypi
-+, sympy
++, bitcoin-utils-fork-minimal
++, buildPythonPackage
++, base58
++, pycryptodome
++, requests
++, setuptools
++, pythonOlder
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "bitcoin-utils-fork-minimal";
-+  version = "0.4.11.4";
+ 
+ buildPythonPackage rec {
+   pname = "block-io";
+   version = "2.0.5";
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-n3tEQkl6KBAno4LY67lZme3TIvsm35VA2yyfWYuIE1c=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    base58
-+    ecdsa
-+    sympy
-+  ];
-+
-+  preConfigure = ''
-+    substituteInPlace setup.py \
-+      --replace "sympy==1.3" "sympy>=1.3" \
-+      --replace "base58==2.1.0" "base58>=2.1.0" \
-+      --replace "ecdsa==0.13.3" "ecdsa>=0.13.3"
-+  '';
-+
-+  # Project doesn't ship tests
-+  doCheck = false;
-+
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -11,24 +23,24 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     base58
+-    ecdsa
++    bitcoin-utils-fork-minimal
+     pycryptodome
+     requests
+-    six
+     setuptools
+   ];
+ 
+   preConfigure = ''
+     substituteInPlace setup.py \
+-      --replace "ecdsa==0.15" "ecdsa>=0.15" \
+-      --replace "base58==1.0.3" "base58>=1.0.3"
++      --replace "base58==2.1.0" "base58>=2.1.0"
+   '';
+ 
+   # Tests needs a BlockIO API key to run properly
+   # https://github.com/BlockIo/block_io-python/blob/79006bc8974544b70a2d8e9f19c759941d32648e/test.py#L18
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "block_io" ];
 +  pythonImportsCheck = [
-+    "bitcoinutils"
++    "block_io"
 +  ];
-+
-+  meta = with lib; {
-+    description = "Bitcoin utility functions";
-+    homepage = "https://github.com/doersf/python-bitcoin-utils";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 66056a0392ec..7d36016f1752 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1200,6 +1200,8 @@ in {
  
-   bitcoin-price-api = callPackage ../development/python-modules/bitcoin-price-api { };
- 
-+  bitcoin-utils-fork-minimal = callPackage ../development/python-modules/bitcoin-utils-fork-minimal { };
-+
-   bitcoinrpc = callPackage ../development/python-modules/bitcoinrpc { };
- 
-   bitlist = callPackage ../development/python-modules/bitlist { };
+   meta = with lib; {
+     description = "Integrate Bitcoin, Dogecoin and Litecoin in your Python applications using block.io";
