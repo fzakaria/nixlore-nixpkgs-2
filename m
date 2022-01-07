@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hahomematic: 0.13.3 -> 0.14.0
-Date: Fri, 07 Jan 2022 08:50:13 +0000
-Message-ID: <153813.c1007236693@nixpkgs.nixlore.dev>
-In-Reply-To: <153813@nixpkgs.nixlore.dev>
-References: <153813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-spanner: 3.12.0 -> 3.12.1
+Date: Fri, 07 Jan 2022 08:50:57 +0000
+Message-ID: <153805.r846394914@nixpkgs.nixlore.dev>
+In-Reply-To: <153805@nixpkgs.nixlore.dev>
+References: <153805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153813#issuecomment-1007236693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153805#pullrequestreview-846394914
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- python39Packages.hahomematic
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
