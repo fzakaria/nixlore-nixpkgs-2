@@ -1,19 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-gtk-theme: init at unstable-2022-01-04
-Date: Fri, 07 Jan 2022 15:04:20 +0000
-Message-ID: <153497.c1007478307@nixpkgs.nixlore.dev>
-In-Reply-To: <153497@nixpkgs.nixlore.dev>
-References: <153497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: also passthru driverInteractive
+Date: Fri, 07 Jan 2022 15:04:34 +0000
+Message-ID: <153273.c1007478525@nixpkgs.nixlore.dev>
+In-Reply-To: <153273@nixpkgs.nixlore.dev>
+References: <153273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153497#issuecomment-1007478307
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153273#issuecomment-1007478525
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- graphite-gtk-theme
+Gonna merge this, since it's pretty trivial and there were no real objections.
