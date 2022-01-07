@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.boxx: init at 0.9.9
-Date: Fri, 07 Jan 2022 21:17:33 +0000
-Message-ID: <153896.patch.d2b979b35497@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] blender-with-packages: add wrapper to load python packages with blender
+Date: Fri, 07 Jan 2022 21:17:34 +0000
+Message-ID: <153896.patch.56b407d573f3@nixpkgs.nixlore.dev>
 In-Reply-To: <153896@nixpkgs.nixlore.dev>
 References: <153896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153896/commits/d2b979b35497b20ce9f4b6616c206686014b5061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153896/commits/56b407d573f33218365404e720812a9377819824
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,84 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../python-modules/boxx/default.nix           | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/boxx/default.nix
+ pkgs/applications/misc/blender/wrapper.nix | 39 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/misc/blender/wrapper.nix
 
-diff --git a/pkgs/development/python-modules/boxx/default.nix b/pkgs/development/python-modules/boxx/default.nix
+diff --git a/pkgs/applications/misc/blender/wrapper.nix b/pkgs/applications/misc/blender/wrapper.nix
 new file mode 100644
-index 000000000000..a3f0db80fafe
+index 000000000000..24ff72e14f6c
 --- /dev/null
-+++ b/pkgs/development/python-modules/boxx/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, python
-+, xvfb-run
-+, matplotlib
-+, scikitimage
-+, numpy
-+, pandas
-+, imageio
-+, snakeviz
-+, fn
-+, pyopengl
-+, seaborn
-+, pytorch
-+, torchvision
++++ b/pkgs/applications/misc/blender/wrapper.nix
+@@ -0,0 +1,39 @@
++{ stdenv
++, lib
++, blender
++, makeWrapper
++, python39Packages
 +}:
++{ name ? "wrapped"
++, packages ? []
++}:
++stdenv.mkDerivation {
++  pname = "blender-${name}";
++  inherit (blender) version;
++  src = blender;
 +
-+buildPythonPackage rec {
-+  pname = "boxx";
-+  version = "0.9.9";
++  nativeBuildInputs = [ python39Packages.wrapPython makeWrapper ];
++  installPhase = ''
++    mkdir $out/{share/applications,bin} -p
++    sed 's/Exec=blender/Exec=blender-${name}/g' $src/share/applications/blender.desktop > $out/share/applications/blender-${name}.desktop
++    cp -r $src/share/blender $out/share
++    cp -r $src/share/doc $out/share
++    cp -r $src/share/icons $out/share
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-Mc6R6ruUVhFs2D0CTJsAiM9aGOusS973hRS5r2kQsy4=";
-+  };
++    buildPythonPath "$pythonPath"
 +
-+  propagatedBuildInputs = [
-+    matplotlib
-+    scikitimage
-+    numpy
-+    pandas
-+    imageio
-+    snakeviz
-+    fn
-+    pyopengl
-+    seaborn
-+  ];
-+
-+  pythonImportsCheck = [ "boxx" ];
-+  checkInputs = [
-+    xvfb-run
-+    pytorch
-+    torchvision
-+  ];
-+
-+  checkPhase = ''
-+    xvfb-run ${python.interpreter} -m unittest
++    echo '#!/usr/bin/env bash ' >> $out/bin/blender-${name}
++    for p in $program_PATH; do
++      echo "export PATH=\$PATH:$p " >> $out/bin/blender-${name}
++    done
++    for p in $program_PYTHONPATH; do
++      echo "export PYTHONPATH=\$PYTHONPATH:$p " >> $out/bin/blender-${name}
++    done
++    echo 'exec ${blender}/bin/blender "$@"' >> $out/bin/blender-${name}
++    chmod +x $out/bin/blender-${name}
 +  '';
 +
-+  meta = with lib; {
-+    description = "Tool-box for efficient build and debug in Python. Especially for Scientific Computing and Computer Vision.";
-+    homepage = "https://github.com/DIYer22/boxx";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ lucasew ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3e8fb39565ff..cfba39a3e0d1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1304,6 +1304,8 @@ in {
- 
-   bottleneck = callPackage ../development/python-modules/bottleneck { };
- 
-+  boxx = callPackage ../development/python-modules/boxx { };
++  pythonPath = packages;
 +
-   bpycv = callPackage ../development/python-modules/bpycv {};
++  meta = blender.meta;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b04f94e9d66d..18e92b9997a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24484,6 +24484,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Cocoa CoreGraphics ForceFeedback OpenAL OpenGL;
+   };
  
-   bpython = callPackage ../development/python-modules/bpython { };
++  blender-with-packages = callPackage ../applications/misc/blender/wrapper.nix {};
++
+   blflash = callPackage ../tools/misc/blflash { };
+ 
+   blogc = callPackage ../applications/misc/blogc { };
