@@ -1,27 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguard-dnsproxy: init
-Date: Fri, 07 Jan 2022 12:35:23 +0000
-Message-ID: <153799.rc780236751@nixpkgs.nixlore.dev>
-In-Reply-To: <153799.patch.5f361eda7874@nixpkgs.nixlore.dev>
-References: <153799@nixpkgs.nixlore.dev> <153799.patch.5f361eda7874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkYarnPackage: Change default arguments
+Date: Fri, 07 Jan 2022 12:41:02 +0000
+Message-ID: <153782.rc780239406@nixpkgs.nixlore.dev>
+In-Reply-To: <153782.rc780225077@nixpkgs.nixlore.dev>
+References: <153782@nixpkgs.nixlore.dev> <153782.rc780225077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153799#discussion_r780236751
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153782#discussion_r780239406
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/adguard-dnsproxy.nix b/nixos/modules/services/networking/adguard-dnsproxy.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +  meta.maintainers = with lib.maintainers; [ ckie ];
-> +  options.services.adguard-dnsproxy = {
-> +    enable = mkEnableOption
-> +      "dnsproxy, a simple DNS proxy with DoH, DoT, DoQ and DNSCrypt support";
-> +    extraOptions = mkOption {
-> +      type = types.listOf types.str;
-> +      default = [ ];
-> +      description = "Extra arguments to pass to dnsproxy";
+> diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+> @@ -160,8 +160,8 @@ in rec {
+>  
+>    mkYarnWorkspace = {
+>      src,
+> -    packageJSON ? src + "/package.json",
+> -    yarnLock ? src + "/yarn.lock",
+> +    packageJSON,
+> +    yarnLock,
 
-Please end all `description` values in a trailing period.
+I can add a release notes entry for it
