@@ -1,20 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome-settings-daemon: pick up correct .wants directories
-Date: Fri, 07 Jan 2022 14:45:30 +0000
-Message-ID: <153840.r846675725@nixpkgs.nixlore.dev>
-In-Reply-To: <153840@nixpkgs.nixlore.dev>
-References: <153840@nixpkgs.nixlore.dev>
+Subject: Re: Unifi Service doesn't let devices join.
+Date: Fri, 07 Jan 2022 14:51:17 +0000
+Message-ID: <153747.c1007467871@nixpkgs.nixlore.dev>
+In-Reply-To: <153747@nixpkgs.nixlore.dev>
+References: <153747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153840#pullrequestreview-846675725
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153747#issuecomment-1007467871
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I took your changes then made a build on my system.
-After that I ran `systemctl --user | grep SettingsDaemon` and got 33 lines as you mentioned
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+No worries 🙂 So unless you've got some further questions / reports, would you mind closing this issue? 🙂
