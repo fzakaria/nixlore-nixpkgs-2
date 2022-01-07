@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosImages: add to pkgs
-Date: Fri, 07 Jan 2022 09:50:07 +0000
-Message-ID: <153551.r846433205@nixpkgs.nixlore.dev>
-In-Reply-To: <153551@nixpkgs.nixlore.dev>
-References: <153551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 7zz: 21.04 -> 21.07
+Date: Fri, 07 Jan 2022 09:50:28 +0000
+Message-ID: <153526.c1007273635@nixpkgs.nixlore.dev>
+In-Reply-To: <153526@nixpkgs.nixlore.dev>
+References: <153526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153551#pullrequestreview-846433205
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153526#issuecomment-1007273635
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Normally, NixOS goes on top of Nixpkgs, so doing it the other way around will cause issues if expectations aren't managed and no checks are done.
+@GrahamcOfBorg build _7zz
