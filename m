@@ -1,46 +1,41 @@
-From: "Ingolf Wagner" <contact@ingolf-wagner.de>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terranix: 2.5.0 -> 2.5.3
-Date: Fri, 07 Jan 2022 14:23:04 +0000
-Message-ID: <153850.patch.c94adc5bb297@nixpkgs.nixlore.dev>
-In-Reply-To: <153850@nixpkgs.nixlore.dev>
-References: <153850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-llvm-lines: 0.4.12 -> 0.4.13
+Date: Fri, 07 Jan 2022 14:25:15 +0000
+Message-ID: <153851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153850/commits/c94adc5bb2974572870c3a538e7f51c21c2a4300
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153851
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terranix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/terranix/default.nix b/pkgs/applications/networking/cluster/terranix/default.nix
-index a8541336b3de..98ce3c474ff2 100644
---- a/pkgs/applications/networking/cluster/terranix/default.nix
-+++ b/pkgs/applications/networking/cluster/terranix/default.nix
-@@ -2,20 +2,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "terranix";
--  version = "2.5.0";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "mrVanDalo";
-     repo = "terranix";
-     rev = version;
--    sha256 = "sha256-HDiyJGgyDUoLnpL8N+wDm3cM/vEfYYc/p4N1kKH/kLk=";
-+    sha256 = "sha256-Jhq0pkyF1KWJ6HgeWLoRfIxo7QHvOwwXzsIxZQgQtK4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-   installPhase = ''
-     mkdir -p $out/{bin,core,modules,lib}
--    mv bin core modules lib $out/
-+    mv bin core modules lib share $out/
- 
-     wrapProgram $out/bin/terranix-doc-json \
-       --prefix PATH : ${lib.makeBinPath [ jq nix ]}
+https://github.com/dtolnay/cargo-llvm-lines/compare/0.4.12...0.4.13
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153851
+base-commit: 256efb151240733658b0a1196760dbefdb4b6640
