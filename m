@@ -1,40 +1,85 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hydra: disable failing tests
-Date: Fri, 07 Jan 2022 10:37:46 +0000
-Message-ID: <153826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hydra: disable failing tests
+Date: Fri, 07 Jan 2022 10:37:47 +0000
+Message-ID: <153826.patch.00bcc4cfdab8@nixpkgs.nixlore.dev>
+In-Reply-To: <153826@nixpkgs.nixlore.dev>
+References: <153826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153826/commits/00bcc4cfdab88c05285cf983633de499b1442bc6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/162220417)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153826
-base-commit: 9bc01c54624b128a9533f912849cd7f2d2bab9f2
+ .../python-modules/hydra/default.nix          | 43 +++++++++++++++----
+ 1 file changed, 35 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hydra/default.nix b/pkgs/development/python-modules/hydra/default.nix
+index 5fb15be0a3f9..645df973fa6a 100644
+--- a/pkgs/development/python-modules/hydra/default.nix
++++ b/pkgs/development/python-modules/hydra/default.nix
+@@ -1,9 +1,18 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, pytestCheckHook
+-, importlib-resources, omegaconf, jre_headless, antlr4-python3-runtime }:
++{ lib
++, antlr4-python3-runtime
++, buildPythonPackage
++, fetchFromGitHub
++, importlib-resources
++, jre_headless
++, omegaconf
++, pytestCheckHook
++, pythonOlder
++}:
+ 
+ buildPythonPackage rec {
+   pname = "hydra";
+   version = "1.1.1";
++  format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -14,17 +23,35 @@ buildPythonPackage rec {
+     sha256 = "sha256:1svzysrjg47gb6lxx66fzd8wbhpbbsppprpbqssf5aqvhxgay3qk";
+   };
+ 
+-  nativeBuildInputs = [ jre_headless ];
+-  checkInputs = [ pytestCheckHook ];
+-  propagatedBuildInputs = [ omegaconf antlr4-python3-runtime ]
+-    ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
++  nativeBuildInputs = [
++    jre_headless
++  ];
++
++  propagatedBuildInputs = [
++    antlr4-python3-runtime
++    omegaconf
++  ] ++ lib.optionals (pythonOlder "3.9") [
++    importlib-resources
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  # test environment setup broken under Nix for a few tests:
++  # Test environment setup broken under Nix for a few tests:
+   disabledTests = [
+     "test_bash_completion_with_dot_in_path"
+     "test_install_uninstall"
++    "test_config_search_path"
++  ];
++
++  disabledTestPaths = [
++    "tests/test_hydra.py"
++  ];
++
++  pythonImportsCheck = [
++    "hydra"
+   ];
+-  disabledTestPaths = [ "tests/test_hydra.py" ];
+ 
+   meta = with lib; {
+     description = "A framework for configuring complex applications";
