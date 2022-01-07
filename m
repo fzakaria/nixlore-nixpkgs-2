@@ -1,38 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "shanesveller" <shanesveller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-12-21 -> 2022-01-06
-Date: Fri, 07 Jan 2022 21:35:44 +0000
-Message-ID: <153900.patch.8f684fd11eb8@nixpkgs.nixlore.dev>
-In-Reply-To: <153900@nixpkgs.nixlore.dev>
-References: <153900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gfold: init at 3.0.0
+Date: Fri, 07 Jan 2022 21:35:58 +0000
+Message-ID: <153893.c1007757495@nixpkgs.nixlore.dev>
+In-Reply-To: <153893@nixpkgs.nixlore.dev>
+References: <153893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153900/commits/8f684fd11eb8d827b1eb5bd5309b4e04dfd8019a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153893#issuecomment-1007757495
+X-GitHub-Login: shanesveller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 153893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index a6d5a3855a87..6875c327dccb 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-12-21";
-+  version = "2022-01-06";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-HTs8dGDSYU/Ih/8CS+4C4AtERxQHwlmpfrA0YrrKoyY=";
-+    sha256 = "sha256-SvzrUVuOzqcc4YzBYxuE8S0tFNb2Pr2FEj8KSpuKKGU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  1 package built:
+
+- gfold
