@@ -1,13 +1,13 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "alarsyo" <alarsyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/paperless-ng: use own redis instance
-Date: Fri, 07 Jan 2022 13:57:19 +0000
-Message-ID: <151812.rc780278198@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jan 2022 13:59:29 +0000
+Message-ID: <151812.rc780279407@nixpkgs.nixlore.dev>
 In-Reply-To: <151812.rc775531509@nixpkgs.nixlore.dev>
 References: <151812@nixpkgs.nixlore.dev> <151812.rc775531509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151812#discussion_r780278198
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151812#discussion_r780279407
+X-GitHub-Login: alarsyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          home = cfg.dataDir;
 > +        extraGroups = [ config.services.redis.servers.paperless-ng.user ];
 
-Did you push your changes? :)
+whoops sorry, done
