@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] vscode-extensions.jakebecker.elixir-ls: init at 0.9.0
-Date: Fri, 07 Jan 2022 17:39:53 +0000
-Message-ID: <153873.r846840185@nixpkgs.nixlore.dev>
-In-Reply-To: <153873@nixpkgs.nixlore.dev>
-References: <153873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ca-certs-nss: 3.71.0.1 -> 3.74
+Date: Fri, 07 Jan 2022 17:40:52 +0000
+Message-ID: <153842.merged.1641577252@nixpkgs.nixlore.dev>
+In-Reply-To: <153842@nixpkgs.nixlore.dev>
+References: <153842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153873#pullrequestreview-846840185
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153842
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 153873 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- vscode-extensions.jakebecker.elixir-ls
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 628e9059a9e16e53c851f27e432c5f104beff17a.
