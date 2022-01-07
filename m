@@ -1,41 +1,131 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "Alexander Tsvyashchenko" <ndl@endl.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.treex: init at 0.6.7
-Date: Fri, 07 Jan 2022 17:41:35 +0000
-Message-ID: <153879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.treex: init at 0.6.7
+Date: Fri, 07 Jan 2022 17:41:36 +0000
+Message-ID: <153879.patch.a5f7429ef095@nixpkgs.nixlore.dev>
+In-Reply-To: <153879@nixpkgs.nixlore.dev>
+References: <153879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153879/commits/a5f7429ef095b403eac47eae94efd57ed16d5cbe
 X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Part of "extra JAX libraries / frameworks" implementation, see the discussion in #152754
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153879
-base-commit: 628e9059a9e16e53c851f27e432c5f104beff17a
+ .../python-modules/treex/default.nix          | 71 +++++++++++++++++++
+ .../python-modules/treex/relax-deps.patch     | 13 ++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/treex/default.nix
+ create mode 100644 pkgs/development/python-modules/treex/relax-deps.patch
+
+diff --git a/pkgs/development/python-modules/treex/default.nix b/pkgs/development/python-modules/treex/default.nix
+new file mode 100644
+index 000000000000..bdea03896cb5
+--- /dev/null
++++ b/pkgs/development/python-modules/treex/default.nix
+@@ -0,0 +1,71 @@
++{ buildPythonPackage
++, cloudpickle
++, dm-haiku
++, einops
++, fetchFromGitHub
++, flax
++, hypothesis
++, keras
++, lib
++, poetry-core
++, pytestCheckHook
++, pyyaml
++, rich
++, tensorflow
++, treeo
++}:
++
++buildPythonPackage rec {
++  pname = "treex";
++  version = "0.6.7";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "cgarciae";
++    repo = pname;
++    rev = version;
++    sha256 = "1hl3wj71c7cp7jzkhyjy7xgs2vc8c89icq0bgfr49y4pwv69n43m";
++  };
++
++  patches = [
++    ./relax-deps.patch
++  ];
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    einops
++    flax
++    pyyaml
++    rich
++    treeo
++  ];
++
++  checkInputs = [
++    cloudpickle
++    dm-haiku
++    hypothesis
++    keras
++    pytestCheckHook
++    tensorflow
++  ];
++
++  pythonImportsCheck = [
++    "treex"
++  ];
++
++  disabledTestPaths = [
++    # Require `torchmetrics` which is not packaged in `nixpkgs`.
++    "tests/metrics/test_mean_absolute_error.py"
++    "tests/metrics/test_mean_square_error.py"
++  ];
++
++  meta = with lib; {
++    description = "Pytree Module system for Deep Learning in JAX";
++    homepage = "https://github.com/cgarciae/treex";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ndl ];
++  };
++}
+diff --git a/pkgs/development/python-modules/treex/relax-deps.patch b/pkgs/development/python-modules/treex/relax-deps.patch
+new file mode 100644
+index 000000000000..5b00082ba30c
+--- /dev/null
++++ b/pkgs/development/python-modules/treex/relax-deps.patch
+@@ -0,0 +1,13 @@
++diff --git a/pyproject.toml b/pyproject.toml
++index 7b9ef68..ec11f32 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -18,7 +18,7 @@ python = "^3.7"
++ flax = "^0.3.4"
++ PyYAML = "^5.4.1"
++ rich = "^10.7.0"
++-optax = "^0.0.9"
+++optax = ">=0.0.9"
++ einops = "^0.3.2"
++ treeo = "^0.0.9"
++ # treeo = { path = "../treeo", develop = true }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6ab59cdf54a6..d6f550d791c8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9808,6 +9808,8 @@ in {
+ 
+   treeo = callPackage ../development/python-modules/treeo { };
+ 
++  treex = callPackage ../development/python-modules/treex { };
++
+   treq = callPackage ../development/python-modules/treq { };
+ 
+   trezor_agent = callPackage ../development/python-modules/trezor_agent { };
