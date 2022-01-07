@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rstudio-server: Initial commit for rstudio-server and associated wrapper
-Date: Thu, 06 Jan 2022 05:21:45 +0000
-Message-ID: <95831.c1006293663@nixpkgs.nixlore.dev>
-In-Reply-To: <95831@nixpkgs.nixlore.dev>
-References: <95831@nixpkgs.nixlore.dev>
+Subject: Re: mkYarnPackage/mkYarnModules has no documentation
+Date: Fri, 07 Jan 2022 00:32:21 +0000
+Message-ID: <95821.c1007043046@nixpkgs.nixlore.dev>
+In-Reply-To: <95821@nixpkgs.nixlore.dev>
+References: <95821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#issuecomment-1006293663
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95821#issuecomment-1007043046
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be better if you could squash this down to a couple of commits, one adding the rstudio-server expression and another adding the module + tests. There's now a conflict with the ids to resolve, just needs to be bumped.
+I didn't know whom to ping so now I ping everybody in here: #153782 :)
