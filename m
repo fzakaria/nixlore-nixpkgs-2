@@ -1,17 +1,27 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: 4.3.9 -> 4.4.0
-Date: Fri, 07 Jan 2022 21:48:01 +0000
-Message-ID: <153848.c1007763516@nixpkgs.nixlore.dev>
-In-Reply-To: <153848@nixpkgs.nixlore.dev>
-References: <153848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_5: init at 3.5.1
+Date: Fri, 07 Jan 2022 21:49:40 +0000
+Message-ID: <153788.rc780548624@nixpkgs.nixlore.dev>
+In-Reply-To: <153788.rc779975121@nixpkgs.nixlore.dev>
+References: <153788@nixpkgs.nixlore.dev> <153788.rc779975121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153848#issuecomment-1007763516
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153788#discussion_r780548624
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got the same nixpkgs-review results on my computer.
+> diff --git a/pkgs/servers/etcd/3.5.nix b/pkgs/servers/etcd/3.5.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  };
+> +
+> +  commonMeta = with lib; {
+> +    description = "Distributed reliable key-value store for the most critical data of a distributed system";
+> +    license = licenses.asl20;
+> +    homepage = "https://etcd.io/";
+> +    maintainers = with maintainers; [ offline zowoq endocrimes ];
+> +    platforms = platforms.unix;
 
-Binary launches as expected.
+weird, bumped.
