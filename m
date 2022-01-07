@@ -1,27 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wireplumber: init, add NixOS module
-Date: Fri, 07 Jan 2022 12:42:39 +0000
-Message-ID: <150548.rc780240136@nixpkgs.nixlore.dev>
-In-Reply-To: <150548.patch.9972c89fd04d@nixpkgs.nixlore.dev>
-References: <150548@nixpkgs.nixlore.dev> <150548.patch.9972c89fd04d@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jan 2022 12:43:19 +0000
+Message-ID: <150548.r846571357@nixpkgs.nixlore.dev>
+In-Reply-To: <150548@nixpkgs.nixlore.dev>
+References: <150548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150548#discussion_r780240136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150548#pullrequestreview-846571357
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +  pipewire,
-> +
-> +  # options
-> +  enableDocs ? true,
-> +  enableGI ? stdenv.hostPlatform == stdenv.buildPlatform
-> +}:
-> +let
-> +  mesonEnable = b: if b then "enabled" else "disabled";
-
-Maybe name this `mesonEnableFeature`, see the discussion in https://github.com/NixOS/nixpkgs/pull/153658#discussion_r779913430
+Just few more nits, looks great otherwise.
