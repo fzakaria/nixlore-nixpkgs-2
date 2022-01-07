@@ -1,27 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.apollographql.vscode-apollo: init at 1.19.9
-Date: Fri, 07 Jan 2022 02:51:45 +0000
-Message-ID: <153731.rc779995905@nixpkgs.nixlore.dev>
-In-Reply-To: <153731.rc779589653@nixpkgs.nixlore.dev>
-References: <153731@nixpkgs.nixlore.dev> <153731.rc779589653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-device: add keyutils to extraDependencies
+Date: Fri, 07 Jan 2022 02:51:59 +0000
+Message-ID: <153724.c1007099102@nixpkgs.nixlore.dev>
+In-Reply-To: <153724@nixpkgs.nixlore.dev>
+References: <153724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153731#discussion_r779995905
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153724#issuecomment-1007099102
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -144,6 +144,23 @@ let
-> [...]
->        };
->  
-> +      apollographql.vscode-apollo = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "vscode-apollo";
-> +          publisher = "apollographql";
-> +          version = "1.19.9";
-> +          sha256 = "sha256-iJpzNKcuQrfq4Z0LXuadt6OKXelBbDQg/vuc7NJ2I5o=";
-
-[TOFU](https://en.wikipedia.org/wiki/Trust_on_first_use) I think, that is to supply the fixed-output derivation with a probably-wrong output hash, and force the build to fail with a hash mismatch error, which contains in its error message the actual output hash. You may use tools like [nix-prefetch](https://github.com/msteen/nix-prefetch) and [nix-universal-prefetch](https://github.com/samueldr/nix-universal-prefetch) to do this.
+wasn't sure whether that was the right one to add to; it felt like the problem wasn't limited to the installer tests since it tried to build things that should already be included in the installer closure. but since the problem seems to have resolved itself in the interim anyway, should we maybe close this one and have another look when the test breaks again? :confused:
