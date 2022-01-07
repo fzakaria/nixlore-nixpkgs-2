@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opendrop: init at 0.13.0
-Date: Thu, 06 Jan 2022 01:46:21 +0000
-Message-ID: <147127.c1006217995@nixpkgs.nixlore.dev>
-In-Reply-To: <147127@nixpkgs.nixlore.dev>
-References: <147127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.discordpy: relax aiohttp constraint
+Date: Fri, 07 Jan 2022 22:05:15 +0000
+Message-ID: <147246.c1007773418@nixpkgs.nixlore.dev>
+In-Reply-To: <147246@nixpkgs.nixlore.dev>
+References: <147246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147127#issuecomment-1006217995
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147246#issuecomment-1007773418
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@delneg That's good to know! I was not able to test this with my current hardware, so that gives a lot of confidence on the result of this package
+Successfully created backport PR #153905 for `release-21.11`.
