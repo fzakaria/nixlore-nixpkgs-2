@@ -1,13 +1,13 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "davidmhewitt" <davidmhewitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pantheon: manage user session with systemd
-Date: Fri, 07 Jan 2022 09:37:22 +0000
-Message-ID: <140429.rc780134906@nixpkgs.nixlore.dev>
-In-Reply-To: <140429.patch.a4bca9aaef02@nixpkgs.nixlore.dev>
-References: <140429@nixpkgs.nixlore.dev> <140429.patch.a4bca9aaef02@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jan 2022 10:30:53 +0000
+Message-ID: <140429.rc780177518@nixpkgs.nixlore.dev>
+In-Reply-To: <140429.rc780134906@nixpkgs.nixlore.dev>
+References: <140429@nixpkgs.nixlore.dev> <140429.rc780134906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429#discussion_r780134906
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429#discussion_r780177518
+X-GitHub-Login: davidmhewitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      ];
 > +
 
-Maybe this can fix the media key issue (cc @davidak) but I am not sure if this is the correct place to put this... Shall this included in upstream (cc @davidmhewitt)?
+It's been a while since I've looked at this, and I don't think I fully understand what you're doing with the nix packaging here, but the way this is supposed to work is that the `gnome-settings-daemon` package installs a set of systemd units and targets that automatically start with `gnome-session` targets.
+
+Since we launch Pantheon with `gnome-session`, all of the GNOME SettingsDaemon plugins should just work without us explicitly having to specify we want them to start, so I don't think there's anything to do "upstream" in elementary here. But please let us know what you find.
+
+Is this potentially an issue where different versions of GNOME components are being used together for some reason?
