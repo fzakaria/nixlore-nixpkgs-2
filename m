@@ -1,41 +1,23 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pip: add pip-tools to tests
-Date: Fri, 07 Jan 2022 17:46:22 +0000
-Message-ID: <153883.patch.63a27095a3aa@nixpkgs.nixlore.dev>
-In-Reply-To: <153883@nixpkgs.nixlore.dev>
-References: <153883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] vscode-extensions.bungcip.better-toml: init at 0.3.2
+Date: Fri, 07 Jan 2022 17:47:02 +0000
+Message-ID: <153874.r846846088@nixpkgs.nixlore.dev>
+In-Reply-To: <153874@nixpkgs.nixlore.dev>
+References: <153874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153883/commits/63a27095a3aa910b78d5805bcab41e9f9a3df4ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153874#pullrequestreview-846846088
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pip/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
-index fc447bfb98a0..ab5e3b8a3357 100644
---- a/pkgs/development/python-modules/pip/default.nix
-+++ b/pkgs/development/python-modules/pip/default.nix
-@@ -7,6 +7,9 @@
- , virtualenv
- , pretend
- , pytest
-+
-+# coupled downsteam dependencies
-+, pip-tools
- }:
- 
- buildPythonPackage rec {
-@@ -32,6 +35,8 @@ buildPythonPackage rec {
-   # Pip wants pytest, but tests are not distributed
-   doCheck = false;
- 
-+  passthru.tests = { inherit pip-tools; };
-+
-   meta = {
-     description = "The PyPA recommended tool for installing Python packages";
-     license = with lib.licenses; [ mit ];
+LGTM
+
+Result of nixpkgs-review pr 153874 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- vscode-extensions.bungcip.better-toml
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
