@@ -1,19 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tally: 1.0.0 -> 1.0.2
-Date: Fri, 07 Jan 2022 15:31:35 +0000
-Message-ID: <153855.c1007498707@nixpkgs.nixlore.dev>
-In-Reply-To: <153855@nixpkgs.nixlore.dev>
-References: <153855@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_fetchCargoTarball_fails_with_=E2=80=9Cgzip:_Cannot_exec:_No?= =?utf-8?q?_such_file_or_directory=E2=80=9D?=
+Date: Fri, 07 Jan 2022 15:32:59 +0000
+Message-ID: <153774.c1007499660@nixpkgs.nixlore.dev>
+In-Reply-To: <153774@nixpkgs.nixlore.dev>
+References: <153774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153855#issuecomment-1007498707
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153774#issuecomment-1007499660
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cargo-tally
+That is really strange.  I can't see any reason why gzip would cause this type of failure.
