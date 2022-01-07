@@ -1,27 +1,27 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/teleport: init + tests
-Date: Fri, 07 Jan 2022 14:03:36 +0000
-Message-ID: <153825.rc780281766@nixpkgs.nixlore.dev>
-In-Reply-To: <153825.rc780277561@nixpkgs.nixlore.dev>
-References: <153825@nixpkgs.nixlore.dev> <153825.rc780277561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguard-dnsproxy: init
+Date: Fri, 07 Jan 2022 14:04:01 +0000
+Message-ID: <153799.rc780281976@nixpkgs.nixlore.dev>
+In-Reply-To: <153799.patch.5f361eda7874@nixpkgs.nixlore.dev>
+References: <153799@nixpkgs.nixlore.dev> <153799.patch.5f361eda7874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825#discussion_r780281766
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153799#discussion_r780281976
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/nixos/modules/services/networking/adguard-dnsproxy.nix b/nixos/modules/services/networking/adguard-dnsproxy.nix
+> @@ -0,0 +1,98 @@
 > [...]
+> +      ++ optional cfg.verbose "--verbose";
 > +
-> +    };
-> +  };
-> +
-> +  config = mkIf config.services.teleport.enable {
-> +    environment.systemPackages = [ pkgs.teleport ];
-> +
-> +    systemd.services.teleport = {
+> +    systemd.services.adguard-dnsproxy = {
+> +      description = "adguard-dnsproxy";
+> +      wants = [ "network-online.target" "nss-lookup.target" ];
+> +      before = [ "nss-lookup.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
 
-There are certain conditions when we `can` run as non-root, those are very limited use cases and imply some limitations (for example if we run `teleport` as non-root user we can't use `teleport/tsh` to ssh to _itself_ - ssh needs `root`). Adding ability to switch user in the module will require a complexity of different assertions. Thant makes it more complicated and fragile.
+Where do these hardening options come from? Upstream documentation? Experimentation?
