@@ -1,15 +1,20 @@
-From: "shanesveller" <shanesveller@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gfold: init at 3.0.0
-Date: Fri, 07 Jan 2022 23:30:17 +0000
-Message-ID: <153893.c1007818798@nixpkgs.nixlore.dev>
-In-Reply-To: <153893@nixpkgs.nixlore.dev>
-References: <153893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.11] libredirect: build fat library for x86_64, arm64, arm64e on darwin
+Date: Fri, 07 Jan 2022 23:37:01 +0000
+Message-ID: <153917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153893#issuecomment-1007818798
-X-GitHub-Login: shanesveller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153917
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The utility shells out to the Git CLI during execution - is `makeWrapper` the best preferred approach for this concern?
+Bot-based backport to `staging-21.11`, triggered by a label in #153441.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153917
+base-commit: b2793983547c62a3312a4e20e4402939afa66800
