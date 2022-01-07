@@ -1,31 +1,31 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] [TMP] nixosTests.pulseaudio: disable aplay (broken?)
-Date: Fri, 07 Jan 2022 23:21:31 +0000
-Message-ID: <153916.patch.ff6343944183@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] FIXUP: audio_capture
+Date: Fri, 07 Jan 2022 23:21:32 +0000
+Message-ID: <153916.patch.3b6bd665857a@nixpkgs.nixlore.dev>
 In-Reply-To: <153916@nixpkgs.nixlore.dev>
 References: <153916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153916/commits/ff6343944183191b662c869359fdce8977943a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153916/commits/3b6bd665857a8f42b3d47141c2384a008afa300a
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/pulseaudio.nix | 2 +-
+ nixos/lib/test-driver/test_driver/machine.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/pulseaudio.nix b/nixos/tests/pulseaudio.nix
-index bc78d007fcbd..1ff53260b97d 100644
---- a/nixos/tests/pulseaudio.nix
-+++ b/nixos/tests/pulseaudio.nix
-@@ -13,7 +13,7 @@ let
-           pkgs.writeScriptBin key ''
-             set -euxo pipefail
-             ${sox}/bin/play ${testFile}
--            ${sox}/bin/sox ${testFile} -t wav - | ${alsa-utils}/bin/aplay
-+            # ${sox}/bin/sox ${testFile} -t wav - | ${alsa-utils}/bin/aplay
-             touch /tmp/${key}_success
-           '';
+diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+index 965100507cc2..1239569bdbc9 100644
+--- a/nixos/lib/test-driver/test_driver/machine.py
++++ b/nixos/lib/test-driver/test_driver/machine.py
+@@ -746,7 +746,7 @@ class Machine:
  
+         def capture_info() -> Optional[Tuple[int, int]]:
+             output = self.send_monitor_command("info capture")
+-            lines = output.split("\r\n")
++            lines = output.splitlines()
+             for line in lines:
+                 match = info_capture_regex.match(line)
+                 if match is None:
