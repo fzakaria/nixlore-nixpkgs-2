@@ -1,84 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.bitcoinrpc: init at 0.5.0
-Date: Fri, 07 Jan 2022 10:23:18 +0000
-Message-ID: <153824.patch.465d38d53afc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.bitcoin-utils-fork-minimal: init at 0.4.11.4
+Date: Fri, 07 Jan 2022 10:23:19 +0000
+Message-ID: <153824.patch.8aae0b20f3af@nixpkgs.nixlore.dev>
 In-Reply-To: <153824@nixpkgs.nixlore.dev>
 References: <153824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153824/commits/465d38d53afce5697dcf21a513f6564b267bb1b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153824/commits/8aae0b20f3af9df3890535de0b3b8935213a393a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bitcoinrpc/default.nix     | 45 +++++++++++++++++++
+ .../bitcoin-utils-fork-minimal/default.nix    | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/bitcoinrpc/default.nix
+ create mode 100644 pkgs/development/python-modules/bitcoin-utils-fork-minimal/default.nix
 
-diff --git a/pkgs/development/python-modules/bitcoinrpc/default.nix b/pkgs/development/python-modules/bitcoinrpc/default.nix
+diff --git a/pkgs/development/python-modules/bitcoin-utils-fork-minimal/default.nix b/pkgs/development/python-modules/bitcoin-utils-fork-minimal/default.nix
 new file mode 100644
-index 000000000000..200f3edf038a
+index 000000000000..820fa883676a
 --- /dev/null
-+++ b/pkgs/development/python-modules/bitcoinrpc/default.nix
++++ b/pkgs/development/python-modules/bitcoin-utils-fork-minimal/default.nix
 @@ -0,0 +1,45 @@
 +{ lib
-+, fetchFromGitHub
++, base58
 +, buildPythonPackage
-+, orjson
-+, httpx
-+, typing-extensions
-+, pytestCheckHook
-+, pythonOlder
++, ecdsa
++, fetchPypi
++, sympy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bitcoinrpc";
-+  version = "0.5.0";
++  pname = "bitcoin-utils-fork-minimal";
++  version = "0.4.11.4";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "bibajz";
-+    repo = "bitcoin-python-async-rpc";
-+    rev = "v${version}";
-+    hash = "sha256-uxkSz99X9ior7l825PaXGIC5XJzO/Opv0vTyY1ixvxU=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-n3tEQkl6KBAno4LY67lZme3TIvsm35VA2yyfWYuIE1c=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    orjson
-+    httpx
-+    typing-extensions
++    base58
++    ecdsa
++    sympy
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
++  preConfigure = ''
++    substituteInPlace setup.py \
++      --replace "sympy==1.3" "sympy>=1.3" \
++      --replace "base58==2.1.0" "base58>=2.1.0" \
++      --replace "ecdsa==0.13.3" "ecdsa>=0.13.3"
++  '';
++
++  # Project doesn't ship tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "bitcoinrpc"
++    "bitcoinutils"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Bitcoin JSON-RPC client";
-+    homepage = "https://github.com/bibajz/bitcoin-python-async-rpc";
++    description = "Bitcoin utility functions";
++    homepage = "https://github.com/doersf/python-bitcoin-utils";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3432418fd8b3..66056a0392ec 100644
+index 66056a0392ec..7d36016f1752 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -1200,6 +1200,8 @@ in {
  
    bitcoin-price-api = callPackage ../development/python-modules/bitcoin-price-api { };
  
-+  bitcoinrpc = callPackage ../development/python-modules/bitcoinrpc { };
++  bitcoin-utils-fork-minimal = callPackage ../development/python-modules/bitcoin-utils-fork-minimal { };
 +
-   bitlist = callPackage ../development/python-modules/bitlist { };
+   bitcoinrpc = callPackage ../development/python-modules/bitcoinrpc { };
  
-   bitmath = callPackage ../development/python-modules/bitmath { };
+   bitlist = callPackage ../development/python-modules/bitlist { };
