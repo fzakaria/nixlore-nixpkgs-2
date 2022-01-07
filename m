@@ -1,15 +1,29 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mercurial: attempt to fix build on Hydra (extend timeout and add CA bundle)
-Date: Fri, 07 Jan 2022 11:36:12 +0000
-Message-ID: <153718.c1007340225@nixpkgs.nixlore.dev>
-In-Reply-To: <153718@nixpkgs.nixlore.dev>
-References: <153718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/teleport: init + tests
+Date: Fri, 07 Jan 2022 11:36:14 +0000
+Message-ID: <153825.rc780210417@nixpkgs.nixlore.dev>
+In-Reply-To: <153825.patch.0806c2602a21@nixpkgs.nixlore.dev>
+References: <153825@nixpkgs.nixlore.dev> <153825.patch.0806c2602a21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153718#issuecomment-1007340225
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825#discussion_r780210417
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's give it a shot :)
+> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +      after = [ "network.target" ];
+> +      serviceConfig = {
+> +        ExecStart = "${pkgs.teleport}/bin/teleport start" +
+> +          optionalString (length cmdlineArgs != 0) (" \\\n  " +
+> +            concatStringsSep " \\\n  " cmdlineArgs);
+> +        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+> +        LimitNOFILE = 65536;
+> +        PIDFile = "${pidFilePath}";
+
+```suggestion
+        PIDFile = pidFilePath;
+```
