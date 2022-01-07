@@ -1,36 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add new assert function: assertSubListOf
-Date: Fri, 07 Jan 2022 12:59:31 +0000
-Message-ID: <153740.c1007387867@nixpkgs.nixlore.dev>
-In-Reply-To: <153740@nixpkgs.nixlore.dev>
-References: <153740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buho: init at 2.1.1
+Date: Fri, 07 Jan 2022 13:04:12 +0000
+Message-ID: <153838.c1007390582@nixpkgs.nixlore.dev>
+In-Reply-To: <153838@nixpkgs.nixlore.dev>
+References: <153838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153740#issuecomment-1007387867
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153838#issuecomment-1007390582
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth Do you think something like the following is more reasonable?
+Hm I'm able to run the application but somehow the icons are missing :(
 
-```nix
-let
-  checkSubList = name: given: valid:
-    let
-      unexpected = lib.subtractLists valid given;
-    in
-      lib.throwIfNot (unexpected == []) "unexpected ${name}: ${builtins.toString unexpected}; valid ones: ${builtins.toString valid}";
-in
-checkSubList "theme variants" themeVariants [ "default" "purple" "pink" "red" "orange" "yellow" "green" "teal" "blue" "all" ]
-checkSubList "color variants" colorVariants [ "standard" "light" "dark" ]
-checkSubList "size variants" sizeVariants [ "standard" "compact" ]
-checkSubList "tweaks" tweaks [ "nord" "black" "midblack" "rimless" "normal" ]
-
-stdenvNoCC.mkDerivation rec {
-```
-
-```console
-$ nix-build --option sandbox true -K -E 'with import ./. {}; graphite-gtk-theme.override { themeVariants = ["red"]; tweaks = ["xiii" "midblack" "rimless" "normal" "bad"]; }'
-error: unexpected tweaks: xiii bad; valid ones: nord black midblack rimless normal
-```
+![image](https://user-images.githubusercontent.com/757752/148547866-73c9c751-fd0a-4fee-9152-490358015dc5.png)
