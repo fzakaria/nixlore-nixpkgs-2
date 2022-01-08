@@ -1,15 +1,15 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimc: unstable-2021-09-08 -> 0.6.14
-Date: Sat, 08 Jan 2022 21:31:32 +0000
-Message-ID: <150285.closed.1641677492@nixpkgs.nixlore.dev>
-In-Reply-To: <150285@nixpkgs.nixlore.dev>
-References: <150285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjxl: fix/enable for aarch64
+Date: Sat, 08 Jan 2022 21:32:26 +0000
+Message-ID: <150449.merged.1641677546@nixpkgs.nixlore.dev>
+In-Reply-To: <150449@nixpkgs.nixlore.dev>
+References: <150449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150285
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150449
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 1fd1c8860fab7873f4148bfd5ee7f8805ee01d1b.
