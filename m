@@ -1,15 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.python-heatclient: 2.4.0 -> 2.5.0
-Date: Sat, 08 Jan 2022 17:17:34 +0000
-Message-ID: <153979.merged.1641662254@nixpkgs.nixlore.dev>
-In-Reply-To: <153979@nixpkgs.nixlore.dev>
-References: <153979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: 390.143 -> 390.147
+Date: Sat, 08 Jan 2022 17:18:45 +0000
+Message-ID: <153886.c1008069350@nixpkgs.nixlore.dev>
+In-Reply-To: <153886@nixpkgs.nixlore.dev>
+References: <153886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153979
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153886#issuecomment-1008069350
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1756aab760c857fb9f67607b3a6b7c174a96cd9.
+Result of `nixpkgs-review pr 153886` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- linuxKernel.packages.hardkernel_4_14.nvidia_x11_legacy390
+- linuxPackages_hardkernel_latest.nvidia_x11_legacy390
+
+  1 package failed to build:
+
+- bumblebee
+
+  20 packages built:
+
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy390
+- linuxPackages_4_14_hardened.nvidia_x11_legacy390 (linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy390)
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy390
+- linuxPackages_4_19_hardened.nvidia_x11_legacy390 (linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy390)
+- linuxKernel.packages.linux_4_4.nvidia_x11_legacy390
+- linuxKernel.packages.linux_4_9.nvidia_x11_legacy390
+- linuxPackages.nvidia_x11_legacy390 (linuxKernel.packages.linux_5_10.nvidia_x11_legacy390)
+- linuxPackages_hardened.nvidia_x11_legacy390 (linuxPackages_5_10_hardened.nvidia_x11_legacy390)
+- linuxPackages_latest.nvidia_x11_legacy390 (linuxKernel.packages.linux_5_15.nvidia_x11_legacy390)
+- linuxPackages_5_15_hardened.nvidia_x11_legacy390 (linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy390)
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy390
+- linuxPackages_5_4_hardened.nvidia_x11_legacy390 (linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy390)
+- linuxPackages_latest-libre.nvidia_x11_legacy390 (linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy390)
+- linuxPackages-libre.nvidia_x11_legacy390 (linuxKernel.packages.linux_libre.nvidia_x11_legacy390)
+- linuxPackages_lqx.nvidia_x11_legacy390 (linuxKernel.packages.linux_lqx.nvidia_x11_legacy390)
+- linuxPackages_testing_bcachefs.nvidia_x11_legacy390 (linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy390)
+- linuxPackages_xanmod.nvidia_x11_legacy390 (linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390)
+- linuxPackages_zen.nvidia_x11_legacy390 (linuxKernel.packages.linux_zen.nvidia_x11_legacy390)
+- mangohud
+- primus
+
+---
+
+The updated driver seems to work fine on a machine and do not break anything (https://bumblebee-project.org/ is currently down).
