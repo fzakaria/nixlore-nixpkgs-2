@@ -1,39 +1,15 @@
-From: "Joel" <joel@joel.tokyo>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mypy: 0.930 -> 0.931
-Date: Sat, 08 Jan 2022 05:28:07 +0000
-Message-ID: <153946.patch.8722d1569127@nixpkgs.nixlore.dev>
-In-Reply-To: <153946@nixpkgs.nixlore.dev>
-References: <153946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.naumovs.color-highlight: 2.3.0 -> 2.5.0
+Date: Sat, 08 Jan 2022 05:33:50 +0000
+Message-ID: <153830.merged.1641620030@nixpkgs.nixlore.dev>
+In-Reply-To: <153830@nixpkgs.nixlore.dev>
+References: <153830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153946/commits/8722d1569127fefcda863820484a6689cdc98e1e
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153830
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-index 149aefb9a57f..5c5e985641ff 100644
---- a/pkgs/development/python-modules/mypy/default.nix
-+++ b/pkgs/development/python-modules/mypy/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "mypy";
--  version = "0.930";
-+  version = "0.931";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "python";
-     repo = "mypy";
-     rev = "v${version}";
--    sha256 = "sha256-0yo6f9hRYFfwdfukOGNNTgPCIFO2MZdfMvzbci7FWRs=";
-+    sha256 = "1v83flrdxh8grcp40qw04q4hzjflih9xwib64078vsxv2w36f817";
-   };
- 
-   patches = [
+Merged into master as 068c0a56c52a27588c37126d930251d517dffaba.
