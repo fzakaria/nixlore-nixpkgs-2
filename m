@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pantheon: manage user session with systemd
-Date: Fri, 07 Jan 2022 22:54:57 +0000
-Message-ID: <140429.rc780573274@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jan 2022 02:54:17 +0000
+Message-ID: <140429.rc780623154@nixpkgs.nixlore.dev>
 In-Reply-To: <140429.rc780230300@nixpkgs.nixlore.dev>
 References: <140429@nixpkgs.nixlore.dev> <140429.rc780230300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429#discussion_r780573274
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429#discussion_r780623154
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "org.gnome.SettingsDaemon.Wwan.target"
 > +        "org.gnome.SettingsDaemon.XSettings.target"
 
-See also https://github.com/NixOS/nixpkgs/commit/68ab37aa4491c8f870483c9eff888dc5fc88d2c8, not sure what the reasoning was any more.
+Ooops, then I guess https://github.com/NixOS/nixpkgs/pull/153840 itself is a reason...
