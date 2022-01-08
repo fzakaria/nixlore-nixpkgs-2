@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.bpycv: init at 0.2.43
-Date: Sat, 08 Jan 2022 17:25:14 +0000
-Message-ID: <153896.rc780688301@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jan 2022 17:25:37 +0000
+Message-ID: <153896.rc780688349@nixpkgs.nixlore.dev>
 In-Reply-To: <153896.patch.2913e23931dc@nixpkgs.nixlore.dev>
 References: <153896@nixpkgs.nixlore.dev> <153896.patch.2913e23931dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153896#discussion_r780688301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153896#discussion_r780688349
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/bpycv/default.nix b/pkgs/development/python-modules/bpycv/default.nix
 > @@ -0,0 +1,140 @@
 > [...]
-> +  version = "0.2.43";
+> +    pushd $TEMPDIR
+> +      cp -r ${bpycv_example_data} example_data
+> +      ls example_data
+> +      chmod +w -R example_data
+> +      blender -b -P ${testScript}
+> +    popd
+> +  '';
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-6LXhKuNkX3yKeZARLXmOVNAUQhJghtzKhnszJ1G/a8U=";
-> +  };
-> +
-> +  patchPhase = ''
 
-```suggestion
-  postPatch = ''
-```
+Missing pythonImportsCheck.
