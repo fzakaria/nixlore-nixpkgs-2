@@ -1,17 +1,17 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_fetchCargoTarball_fails_with_=E2=80=9Cgzip:_Cannot_exec:_No?= =?utf-8?q?_such_file_or_directory=E2=80=9D?=
-Date: Sat, 08 Jan 2022 01:30:10 +0000
-Message-ID: <153774.c1007857935@nixpkgs.nixlore.dev>
-In-Reply-To: <153774@nixpkgs.nixlore.dev>
-References: <153774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Kernels 2022-01-06
+Date: Sat, 08 Jan 2022 01:39:39 +0000
+Message-ID: <153738.r847106447@nixpkgs.nixlore.dev>
+In-Reply-To: <153738@nixpkgs.nixlore.dev>
+References: <153738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153774#issuecomment-1007857935
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153738#pullrequestreview-847106447
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Try `nix-store --verify`
+Approved.
 
-This didn’t find anything. I also tried with `--check-contents`, it also found nothing.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
