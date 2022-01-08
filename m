@@ -1,27 +1,17 @@
-From: "NeverBehave" <NeverBehave@users.noreply.github.com>
+From: "NelsonJeppesen" <NelsonJeppesen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] novnc: init at 1.3.0
-Date: Sat, 08 Jan 2022 03:31:40 +0000
-Message-ID: <153540.rc780626400@nixpkgs.nixlore.dev>
-In-Reply-To: <153540.rc780608904@nixpkgs.nixlore.dev>
-References: <153540@nixpkgs.nixlore.dev> <153540.rc780608904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitty-themes: init at unstable-2022-01-01
+Date: Sat, 08 Jan 2022 03:58:16 +0000
+Message-ID: <153505.c1007880330@nixpkgs.nixlore.dev>
+In-Reply-To: <153505@nixpkgs.nixlore.dev>
+References: <153505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153540#discussion_r780626400
-X-GitHub-Login: NeverBehave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153505#issuecomment-1007880330
+X-GitHub-Login: NelsonJeppesen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/novnc/default.nix b/pkgs/data/misc/novnc/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Z+bks7kcwj+Z3uf/t0u25DnGOM60QhSH6uuoIi59jqU=";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out
-> +    cp -r $src/* $out
-> +  '';
+> Oh, wait, I just found another thing. The version should be `unstable-2022-01-01` instead of `2022-01-01` because it's a commit and not a real released version.
 
-Thanks! Updated
+Roger - updated commit, version and pr
