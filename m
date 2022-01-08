@@ -1,350 +1,208 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] v8_5_x: remove
-Date: Sat, 08 Jan 2022 13:52:34 +0000
-Message-ID: <154007.patch.4c9323384591@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] v8_8_x: init at 8.8.278.14
+Date: Sat, 08 Jan 2022 13:52:35 +0000
+Message-ID: <154007.patch.7b161cef226d@nixpkgs.nixlore.dev>
 In-Reply-To: <154007@nixpkgs.nixlore.dev>
 References: <154007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154007/commits/4c9323384591a24eefe5fc67c38e17f8dbe932b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154007/commits/7b161cef226d3eba674918d58bae77046d2fd91a
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not used in the tree anymore.
 ---
- pkgs/development/libraries/v8/5_x.nix         | 199 ------------------
- .../libraries/v8/libv8-5.4.232.patch          |  97 ---------
- pkgs/top-level/all-packages.nix               |   8 -
- 3 files changed, 304 deletions(-)
- delete mode 100644 pkgs/development/libraries/v8/5_x.nix
- delete mode 100644 pkgs/development/libraries/v8/libv8-5.4.232.patch
+ pkgs/development/libraries/v8/8_x.nix | 169 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |   2 +
+ 2 files changed, 171 insertions(+)
+ create mode 100644 pkgs/development/libraries/v8/8_x.nix
 
-diff --git a/pkgs/development/libraries/v8/5_x.nix b/pkgs/development/libraries/v8/5_x.nix
-deleted file mode 100644
-index 441a5559b527..000000000000
---- a/pkgs/development/libraries/v8/5_x.nix
-+++ /dev/null
-@@ -1,199 +0,0 @@
--{ stdenv, lib, fetchgit, fetchFromGitHub, gyp, readline, python, which, icu
--, patchelf, coreutils, xcbuild
--, doCheck ? false
--, static ? false
--}:
--
--assert readline != null;
--
--let
--  arch = if stdenv.isx86_64 then "x64"
--            else if stdenv.isi686 then "ia32"
--            else if stdenv.isAarch64 then "arm64"
--            else if stdenv.isAarch32 then "arm"
--            else throw "Unknown architecture for v8";
--  git_url = "https://chromium.googlesource.com";
--  clangFlag = if stdenv.isDarwin then "1" else "0";
--  sharedFlag = if static then "static_library" else "shared_library";
--
--  deps = {
--    build = fetchgit {
--      url = "${git_url}/chromium/src/build.git";
--      rev = "2c67d4d74b6b3673228fab191918500a582ef3b0";
--      sha256 = "0jc7hci5yh792pw0ahjfxrk5xzllnlrv9llmwlgcgn2x8x6bn34q";
--    };
--    "tools/gyp" = fetchgit {
--      url = "${git_url}/external/gyp.git";
--      rev = "e7079f0e0e14108ab0dba58728ff219637458563";
--      sha256 = "0yd1ds13z0r9d2sb67f9i1gjn1zgzwyfv96qqqp6pn5pcfbialg6";
--    };
--    "third_party/icu" = fetchgit {
--      url = "${git_url}/chromium/deps/icu.git";
--      rev = "b5ecbb29a26532f72ef482569b223d5a51fd50bf";
--      sha256 = "0ld47wdnk8grcba221z67l3pnphv9zwifk4y44f5b946w3iwmpns";
--    };
--    buildtools = fetchgit {
--      url = "${git_url}/chromium/buildtools.git";
--      rev = "60f7f9a8b421ebf9a46041dfa2ff11c0fe59c582";
--      sha256 = "0i10bw7yhslklqwcx5krs3k05sicb73cpwd0mkaz96yxsvmkvjq0";
--    };
--    "base/trace_event/common" = fetchgit {
--      url = "${git_url}/chromium/src/base/trace_event/common.git";
--      rev = "315bf1e2d45be7d53346c31cfcc37424a32c30c8";
--      sha256 = "1pp2ygvp20j6g4868hrmiw0j704kdvsi9d9wx2gbk7w79rc36695";
--    };
--    "platform/inspector_protocol" = fetchgit {
--      url = "${git_url}/chromium/src/third_party/WebKit/Source/platform/inspector_protocol.git";
--      rev = "f49542089820a34a9a6e33264e09b73779407512";
--      sha256 = "1lwpass3p4rpp2kjmxxxpkqyv4lznxhf4i0yy7mmrd7jkpc7kn8k";
--    };
--    "tools/mb" = fetchgit {
--      url = "${git_url}/chromium/src/tools/mb.git";
--      rev = "0c4dc43c454f26936ddf3074ab8e9a41e3dc03a3";
--      sha256 = "0f96qphbmwn1pprv0a6xf68p01s1jzx2sz6pmadqbrs1dgh1xwnk";
--    };
--    "tools/swarming_client" = fetchgit {
--      url = "${git_url}/external/swarming.client.git";
--      rev = "7f63a272f7d9785ce41b6d10bb3106c49a968e57";
--      sha256 = "1pmb8bq4qifjf2dzz8c4jdwhlvwgrl9ycjaalcyh1sbh4lx3yvv2";
--    };
--    "testing/gtest" = fetchgit {
--      url = "${git_url}/external/github.com/google/googletest.git";
--      rev = "6f8a66431cb592dad629028a50b3dd418a408c87";
--      sha256 = "0bdba2lr6pg15bla9600zg0r0vm4lnrx0wqz84p376wfdxra24vw";
--    };
--    "testing/gmock" = fetchgit {
--      url = "${git_url}/external/googlemock.git";
--      rev = "0421b6f358139f02e102c9c332ce19a33faf75be";
--      sha256 = "1xiky4v98maxs8fg1avcd56y0alv3hw8qyrlpd899zgzbq2k10pp";
--    };
--    "test/benchmarks/data" = fetchgit {
--      url = "${git_url}/v8/deps/third_party/benchmarks.git";
--      rev = "05d7188267b4560491ff9155c5ee13e207ecd65f";
--      sha256 = "0ad2ay14bn67d61ks4dmzadfnhkj9bw28r4yjdjjyzck7qbnzchl";
--    };
--    "test/mozilla/data" = fetchgit {
--      url = "${git_url}/v8/deps/third_party/mozilla-tests.git";
--      rev = "f6c578a10ea707b1a8ab0b88943fe5115ce2b9be";
--      sha256 = "0rfdan76yfawqxbwwb35aa57b723j3z9fx5a2w16nls02yk2kqyn";
--    };
--    "test/simdjs/data" = fetchgit {
--      url = "${git_url}/external/github.com/tc39/ecmascript_simd.git";
--      rev = "baf493985cb9ea7cdbd0d68704860a8156de9556";
--      sha256 = "178r0k40a58c1187gfzqz2i6as34l8cliy1g1x870wyy0qcvlq2q";
--    };
--    "test/test262/data" = fetchgit {
--      url = "${git_url}/external/github.com/tc39/test262.git";
--      rev = "88bc7fe7586f161201c5f14f55c9c489f82b1b67";
--      sha256 = "0gc7fmaqrgwb6rl02jnrm3synpwzzg0dfqy3zm386r1qcisl93xs";
--    };
--    "test/test262/harness" = fetchgit {
--      url = "${git_url}/external/github.com/test262-utils/test262-harness-py.git";
--      rev = "cbd968f54f7a95c6556d53ba852292a4c49d11d8";
--      sha256 = "094c3600a4wh1m3fvvlivn290kik1pzzvwabq77lk8bh4jkkv7ki";
--    };
--    "tools/clang" = fetchgit {
--      url = "${git_url}/chromium/src/tools/clang.git";
--      rev = "496622ab4aaa5be7e5a9b80617013cb02f45dc87";
--      sha256 = "1gkhk2bzpxwzkirzcqfixxpprbr8mn6rk00krm25daarm3smydmf";
--    };
--  };
--
--in
--
--stdenv.mkDerivation rec {
--  pname = "v8";
--  version = "5.4.232";
--
--  inherit doCheck;
--
--  src = fetchFromGitHub {
--    owner = "v8";
--    repo = "v8";
--    rev = version;
--    sha256 = "1nqxbkz75m8xrjih0sj3f3iqvif4192vxdaxzy8r787rihjwg9nx";
--  };
--
--  postUnpack = ''
--    ${lib.concatStringsSep "\n" (
--      lib.mapAttrsToList (n: v: ''
--        mkdir -p $sourceRoot/${n}
--        cp -r ${v}/* $sourceRoot/${n}
--      '') deps)}
--  '';
--
--  # Patch based off of:
--  # https://github.com/cowboyd/libv8/tree/v5.1.281.67.0/patches
--  patches = lib.optional (!doCheck) ./libv8-5.4.232.patch;
--
--  postPatch = ''
--    sed -i 's,#!/usr/bin/env python,#!${python}/bin/python,' gypfiles/gyp_v8
--    sed -i 's,/bin/echo,${coreutils}/bin/echo,' gypfiles/standalone.gypi
--    sed -i '/CR_CLANG_REVISION/ d' gypfiles/standalone.gypi
--    sed -i 's/-Wno-format-pedantic//g' gypfiles/standalone.gypi
--  '';
--
--  configurePhase = ''
--    PYTHONPATH="tools/generate_shim_headers:$PYTHONPATH" \
--    PYTHONPATH="$(toPythonPath ${gyp}):$PYTHONPATH" \
--      gypfiles/gyp_v8 \
--        -f make \
--        --generator-output="out" \
--        -Dflock_index=0 \
--        -Dclang=${clangFlag} \
--        -Dv8_enable_i18n_support=1 \
--        -Duse_system_icu=1 \
--        -Dcomponent=${sharedFlag} \
--        -Dconsole=readline \
--        -Dv8_target_arch=${arch} \
--        -Dv8_use_external_startup_data=0
--  '';
--
--  nativeBuildInputs = [ which ];
--  buildInputs = [ readline python icu ]
--    ++ lib.optional stdenv.isDarwin xcbuild
--    ++ lib.optional stdenv.isLinux patchelf;
--
--  NIX_CFLAGS_COMPILE = "-Wno-error=strict-overflow -Wno-error=unused-function -Wno-error=attributes"
--    + lib.optionalString stdenv.cc.isClang " -Wno-error=unused-lambda-capture";
--
--  buildFlags = [
--    "LINK=c++"
--    "-C out"
--    "builddir=$(CURDIR)/Release"
--    "BUILDTYPE=Release"
--  ];
--
--  enableParallelBuilding = true;
--
--  dontUpdateAutotoolsGnuConfigScripts = if stdenv.isAarch64 then true else null;
--
--  # the `libv8_libplatform` target is _only_ built as a static library,
--  # and is expected to be statically linked in when needed.
--  # see the following link for further commentary:
--  # https://github.com/cowboyd/therubyracer/issues/391
--  installPhase = ''
--    install -vD out/Release/d8 "$out/bin/d8"
--    install -vD out/Release/mksnapshot "$out/bin/mksnapshot"
--    ${if static then ""
--    else if stdenv.isDarwin then ''
--    install -vD out/Release/libv8.dylib "$out/lib/libv8.dylib"
--    install_name_tool -change /usr/local/lib/libv8.dylib $out/lib/libv8.dylib -change /usr/lib/libgcc_s.1.dylib ${stdenv.cc.cc.lib}/lib/libgcc_s.1.dylib $out/bin/d8
--    install_name_tool -id $out/lib/libv8.dylib -change /usr/lib/libgcc_s.1.dylib ${stdenv.cc.cc.lib}/lib/libgcc_s.1.dylib $out/lib/libv8.dylib
--    '' else ''
--    install -vD out/Release/lib.target/libv8.so "$out/lib/libv8.so"
--    ''}
--    mkdir -p "$out/include"
--    cp -vr include/*.h "$out/include"
--    cp -vr include/libplatform "$out/include"
--    mkdir -p "$out/lib"
--    cp -v  out/Release/*.a "$out/lib"
--  '';
--
--  meta = with lib; {
--    description = "Google's open source JavaScript engine";
--    maintainers = with maintainers; [ cstrahan proglodyte ];
--    platforms = platforms.linux ++ platforms.darwin;
--    license = licenses.bsd3;
--  };
--}
-diff --git a/pkgs/development/libraries/v8/libv8-5.4.232.patch b/pkgs/development/libraries/v8/libv8-5.4.232.patch
-deleted file mode 100644
-index 16c227cfe38d..000000000000
---- a/pkgs/development/libraries/v8/libv8-5.4.232.patch
-+++ /dev/null
-@@ -1,97 +0,0 @@
--From c9f42d1314c6026efcfcc01824f4e2fdfd05ebcf Mon Sep 17 00:00:00 2001
--From: Ben Sklaroff <bsklaroff@gmail.com>
--Date: Sat, 23 Jul 2016 18:16:55 -0400
--Subject: [PATCH] libv8-5.4.232
--
-----
-- Makefile                 |  5 +----
-- gypfiles/all.gyp         | 32 --------------------------------
-- gypfiles/standalone.gypi |  5 ++++-
-- 3 files changed, 5 insertions(+), 37 deletions(-)
--
--diff --git a/Makefile b/Makefile
--index 5ea5c58..d1b2d73 100644
----- a/Makefile
--+++ b/Makefile
--@@ -261,11 +261,8 @@ GYPFILES = third_party/icu/icu.gypi third_party/icu/icu.gyp \
-- 	   gypfiles/shim_headers.gypi gypfiles/features.gypi \
--            gypfiles/standalone.gypi \
-- 	   gypfiles/toolchain.gypi gypfiles/all.gyp gypfiles/mac/asan.gyp \
---	   test/cctest/cctest.gyp test/fuzzer/fuzzer.gyp \
---	   test/unittests/unittests.gyp src/v8.gyp \
---	   tools/parser-shell.gyp testing/gmock.gyp testing/gtest.gyp \
-- 	   buildtools/third_party/libc++abi/libc++abi.gyp \
---	   buildtools/third_party/libc++/libc++.gyp samples/samples.gyp \
--+	   buildtools/third_party/libc++/libc++.gyp \
-- 	   src/third_party/vtune/v8vtune.gyp src/d8.gyp
-- 
-- # If vtunejit=on, the v8vtune.gyp will be appended.
--diff --git a/gypfiles/all.gyp b/gypfiles/all.gyp
--index ff1bea4..96820a0 100644
----- a/gypfiles/all.gyp
--+++ b/gypfiles/all.gyp
--@@ -16,38 +16,6 @@
--             '../tools/parser-shell.gyp:parser-shell',
--           ],
--         }],
---        # These items don't compile for Android on Mac.
---        ['host_os!="mac" or OS!="android"', {
---          'dependencies': [
---            '../samples/samples.gyp:*',
---            '../test/cctest/cctest.gyp:*',
---            '../test/fuzzer/fuzzer.gyp:*',
---            '../test/unittests/unittests.gyp:*',
---            ],
---        }],
---        ['test_isolation_mode != "noop"', {
---          'dependencies': [
---            '../test/bot_default.gyp:*',
---            '../test/benchmarks/benchmarks.gyp:*',
---            '../test/default.gyp:*',
---            '../test/ignition.gyp:*',
---            '../test/intl/intl.gyp:*',
---            '../test/message/message.gyp:*',
---            '../test/mjsunit/mjsunit.gyp:*',
---            '../test/mozilla/mozilla.gyp:*',
---            '../test/optimize_for_size.gyp:*',
---            '../test/perf.gyp:*',
---            '../test/preparser/preparser.gyp:*',
---            '../test/simdjs/simdjs.gyp:*',
---            '../test/test262/test262.gyp:*',
---            '../test/webkit/webkit.gyp:*',
---            '../tools/check-static-initializers.gyp:*',
---            '../tools/gcmole/run_gcmole.gyp:*',
---            '../tools/jsfunfuzz/jsfunfuzz.gyp:*',
---            '../tools/run-deopt-fuzzer.gyp:*',
---            '../tools/run-valgrind.gyp:*',
---          ],
---        }],
--       ]
--     }
--   ]
--diff --git a/gypfiles/standalone.gypi b/gypfiles/standalone.gypi
--index 89f06a0..a43976d 100644
----- a/gypfiles/standalone.gypi
--+++ b/gypfiles/standalone.gypi
--@@ -506,6 +506,9 @@
--       }],  # fastbuild!=0
--     ],
--     'target_conditions': [
--+      ['_type=="static_library"', {
--+        'standalone_static_library': 1,
--+      }],
--       ['v8_code == 0', {
--         'defines!': [
--           'DEBUG',
--@@ -770,7 +773,7 @@
--           [ 'visibility=="hidden" and v8_enable_backtrace==0', {
--             'cflags': [ '-fvisibility=hidden' ],
--           }],
---          [ 'component=="shared_library"', {
--+          [ 'component=="shared_library" or component=="static_library" and (v8_target_arch=="x64" or v8_target_arch=="arm64" or v8_target_arch=="arm")', {
--             'cflags': [ '-fPIC', ],
--           }],
--           [ 'clang==0 and coverage==1', {
---- 
--2.9.0
--
+diff --git a/pkgs/development/libraries/v8/8_x.nix b/pkgs/development/libraries/v8/8_x.nix
+new file mode 100644
+index 000000000000..5d95a0716eff
+--- /dev/null
++++ b/pkgs/development/libraries/v8/8_x.nix
+@@ -0,0 +1,169 @@
++{ stdenv, lib, fetchgit, fetchFromGitHub
++, gn, ninja, python3, glib, pkg-config, icu
++, xcbuild, darwin
++, fetchpatch
++}:
++
++# Use update.sh to update all checksums.
++
++let
++  version = "8.8.278.14";
++  v8Src = fetchgit {
++    url = "https://chromium.googlesource.com/v8/v8";
++    rev = version;
++    sha256 = "0w6zldyas9w6p394876ssn3pnr5rjzjy1a5dcsmdkfj51m4rlg8m";
++  };
++
++  git_url = "https://chromium.googlesource.com";
++
++  # This data is from the DEPS file in the root of a V8 checkout.
++  deps = {
++    "base/trace_event/common" = fetchgit {
++      url    = "${git_url}/chromium/src/base/trace_event/common.git";
++      rev    = "eb94f1c7aa96207f469008f29989a43feb2718f8";
++      sha256 = "14gym38ncc9cysknv3jrql7jvcpjxf2d1dh4m8jgqb967jyzy5cj";
++    };
++    "build" = fetchgit {
++      url    = "${git_url}/chromium/src/build.git";
++      rev    = "2101eff1ac4bfd25f2dfa71ad632a600a38c1ed9";
++      sha256 = "0i3xcwzi4pkv4xpgjkbmcpj5h6mji80zqskkx0jx3sx0ji63fylz";
++    };
++    "third_party/googletest/src" = fetchgit {
++      url    = "${git_url}/external/github.com/google/googletest.git";
++      rev    = "4fe018038f87675c083d0cfb6a6b57c274fb1753";
++      sha256 = "1ilm9dmnm2v4y6l1wyfsajsbqv56j29ldfbpd0ykg4q90gpxz201";
++    };
++    "third_party/icu" = fetchgit {
++      url    = "${git_url}/chromium/deps/icu.git";
++      rev    = "c2a4cae149aae7fd30c4cbe3cf1b30df03b386f1";
++      sha256 = "0lgzxf7hmfsgqazs74v5li9ifg8r0jx5m3gxh1mnw33vpwp7qqf4";
++    };
++    "third_party/zlib" = fetchgit {
++      url    = "${git_url}/chromium/src/third_party/zlib.git";
++      rev    = "e84c9a3fd75fdc39055b7ae27d6ec508e50bd39e";
++      sha256 = "03z30djnb3srhd0nvlxvx58sjqm2bvxk7j3vp4fk6h7a0sa2bdpi";
++    };
++    "third_party/jinja2" = fetchgit {
++      url    = "${git_url}/chromium/src/third_party/jinja2.git";
++      rev    = "a82a4944a7f2496639f34a89c9923be5908b80aa";
++      sha256 = "02mkjwkrzhrg16zx97z792l0faz7gc8vga8w10r5y94p98jymnyz";
++    };
++    "third_party/markupsafe" = fetchgit {
++      url    = "${git_url}/chromium/src/third_party/markupsafe.git";
++      rev    = "0944e71f4b2cb9a871bcbe353f95e889b64a611a";
++      sha256 = "052ij8i7nkqchbvzv6ykj929hvfxjbzq7az2l01r0l2gfazhvdb9";
++    };
++  };
++
++  # See `gn_version` in DEPS.
++  gnSrc = fetchgit {
++    url = "https://gn.googlesource.com/gn";
++    rev = "53d92014bf94c3893886470a1c7c1289f8818db0";
++    sha256 = "1xcm07qjk6m2czi150fiqqxql067i832adck6zxrishm70c9jbr9";
++  };
++
++  myGn = gn.overrideAttrs (oldAttrs: {
++    version = "for-v8";
++    src = gnSrc;
++  });
++
++in
++
++stdenv.mkDerivation rec {
++  pname = "v8";
++  inherit version;
++
++  doCheck = true;
++
++  patches = [
++    ./darwin.patch
++  ];
++
++  src = v8Src;
++
++  postUnpack = ''
++    ${lib.concatStringsSep "\n" (
++      lib.mapAttrsToList (n: v: ''
++        mkdir -p $sourceRoot/${n}
++        cp -r ${v}/* $sourceRoot/${n}
++      '') deps)}
++    chmod u+w -R .
++  '';
++
++  postPatch = ''
++    ${lib.optionalString stdenv.isAarch64 ''
++      substituteInPlace build/toolchain/linux/BUILD.gn \
++        --replace 'toolprefix = "aarch64-linux-gnu-"' 'toolprefix = ""'
++    ''}
++    ${lib.optionalString stdenv.isDarwin ''
++      substituteInPlace build/config/compiler/compiler.gni \
++        --replace 'strip_absolute_paths_from_debug_symbols = true' \
++                  'strip_absolute_paths_from_debug_symbols = false'
++      substituteInPlace build/config/compiler/BUILD.gn \
++        --replace 'current_toolchain == host_toolchain || !use_xcode_clang' \
++                  'false'
++    ''}
++    echo 'checkout_google_benchmark = false' > build/config/gclient_args.gni
++  '';
++
++  gnFlags = [
++    "use_custom_libcxx=false"
++    "is_clang=${lib.boolToString stdenv.cc.isClang}"
++    "use_sysroot=false"
++    # "use_system_icu=true"
++    "clang_use_chrome_plugins=false"
++    "is_component_build=false"
++    "v8_use_external_startup_data=false"
++    "v8_monolithic=true"
++    "is_debug=true"
++    "is_official_build=false"
++    "treat_warnings_as_errors=false"
++    "v8_enable_i18n_support=true"
++    "use_gold=false"
++    # ''custom_toolchain="//build/toolchain/linux/unbundle:default"''
++    ''host_toolchain="//build/toolchain/linux/unbundle:default"''
++    ''v8_snapshot_toolchain="//build/toolchain/linux/unbundle:default"''
++  ] ++ lib.optional stdenv.cc.isClang ''clang_base_path="${stdenv.cc}"'';
++
++  NIX_CFLAGS_COMPILE = "-O2";
++  FORCE_MAC_SDK_MIN = stdenv.targetPlatform.sdkVer or "10.12";
++
++  nativeBuildInputs = [
++    myGn
++    ninja
++    pkg-config
++    python3
++  ] ++ lib.optionals stdenv.isDarwin [
++    xcbuild
++    darwin.DarwinTools
++    python3.pkgs.setuptools
++  ];
++  buildInputs = [ glib icu ];
++
++  ninjaFlags = [ ":d8" "v8_monolith" ];
++
++  enableParallelBuilding = true;
++
++  installPhase = ''
++    install -D d8 $out/bin/d8
++    install -D -m644 obj/libv8_monolith.a $out/lib/libv8.a
++    install -D -m644 icudtl.dat $out/share/v8/icudtl.dat
++    cp -r ../../include $out
++
++    mkdir -p $out/lib/pkgconfig
++    cat > $out/lib/pkgconfig/v8.pc << EOF
++    Name: v8
++    Description: V8 JavaScript Engine
++    Version: ${version}
++    Libs: -L$out/lib -lv8 -pthread
++    Cflags: -I$out/include
++    EOF
++  '';
++
++  meta = with lib; {
++    description = "Google's open source JavaScript engine";
++    maintainers = with maintainers; [ cstrahan proglodyte matthewbauer ];
++    platforms = platforms.unix;
++    license = licenses.bsd3;
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e459341c5b88..8114e0b1f11a 100644
+index 8114e0b1f11a..e49d9577474d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20186,14 +20186,6 @@ with pkgs;
-     gnutls = gnutls;
-   });
+@@ -20188,6 +20188,8 @@ with pkgs;
  
--  v8_5_x = callPackage ../development/libraries/v8/5_x.nix ({
--    inherit (python2Packages) python gyp;
--    icu = icu58; # v8-5.4.232 fails against icu4c-59.1
--  } // lib.optionalAttrs stdenv.isLinux {
--    # doesn't build with gcc7
--    stdenv = gcc6Stdenv;
--  });
--
    v8 = callPackage ../development/libraries/v8 { };
  
++  v8_8_x = callPackage ../development/libraries/v8/8_x.nix { };
++
    vaapiIntel = callPackage ../development/libraries/vaapi-intel { };
+ 
+   vaapi-intel-hybrid = callPackage ../development/libraries/vaapi-intel-hybrid { };
