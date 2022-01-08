@@ -1,19 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] lvm2-2_02: fix build
-Date: Sat, 08 Jan 2022 21:08:37 +0000
-Message-ID: <154041.r847195892@nixpkgs.nixlore.dev>
-In-Reply-To: <154041@nixpkgs.nixlore.dev>
-References: <154041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update elisp packages
+Date: Sat, 08 Jan 2022 21:10:35 +0000
+Message-ID: <154040.merged.1641676235@nixpkgs.nixlore.dev>
+In-Reply-To: <154040@nixpkgs.nixlore.dev>
+References: <154040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154041#pullrequestreview-847195892
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154040
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fixes build for me on `linux-x86_64`. Thank you!
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Merged into master as 14e3ff46fdcf1dde1f69800d8082796a7eeadb80.
