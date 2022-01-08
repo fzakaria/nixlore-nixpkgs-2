@@ -1,39 +1,88 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsStatic.openssh: fix static build
-Date: Sat, 08 Jan 2022 20:47:49 +0000
-Message-ID: <154048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsStatic.openssh: fix static build
+Date: Sat, 08 Jan 2022 20:47:50 +0000
+Message-ID: <154048.patch.8a81d0fe5d06@nixpkgs.nixlore.dev>
+In-Reply-To: <154048@nixpkgs.nixlore.dev>
+References: <154048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154048/commits/8a81d0fe5d068ea896b30816c3d64bf80785b950
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154048
-base-commit: 1359b15b13705748b2d70c7ee5323d85d5fee87e
+ pkgs/tools/networking/openssh/common.nix | 29 ++++++++++++------------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index 229edd37eeef..4b30ff90fb94 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -26,6 +26,7 @@
+ , libfido2
+ , hostname
+ , nixosTests
++, pkgsStatic
+ , withFIDO ? stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isMusl
+ , linkOpenssl ? true
+ }:
+@@ -64,21 +65,18 @@ stdenv.mkDerivation rec {
+     # to use: `configure' wants `gcc', but `make' wants `ld'.
+     unset LD
+   ''
+-  # Upstream build system does not support static build, so we fall back
+-  # on fragile patching of configure script.
+-  #
+-  # libedit is found by pkg-config, but without --static flag, required
+-  # to get also transitive dependencies for static linkage, hence sed
+-  # expression.
+-  #
+-  # Kerberos can be found either by krb5-config or by fall-back shell
+-  # code in openssh's configure.ac. Neither of them support static
+-  # build, but patching code for krb5-config is simpler, so to get it
+-  # into PATH, libkrb5.dev is added into buildInputs.
++  # Upstream configure script does not understand that we are building
++  # statically, and pkg-config must be invoked differently.
+   + optionalString stdenv.hostPlatform.isStatic ''
+     sed -i "s,PKGCONFIG --libs,PKGCONFIG --libs --static,g" configure
+-    sed -i 's#KRB5CONF --libs`#KRB5CONF --libs` -lkrb5support -lkeyutils#g' configure
+-    sed -i 's#KRB5CONF --libs gssapi`#KRB5CONF --libs gssapi` -lkrb5support -lkeyutils#g' configure
++  '';
++
++  # Link dependencies of -lkrb5. Upstream build system does not handle it.
++  postConfigure = optionalString stdenv.hostPlatform.isStatic ''
++      sed -i -r -e 's/-lkrb5 /-lkrb5 -lkrb5support -lkeyutils /g' \
++                -e 's/-lkrb5$/-lkrb5 -lkrb5support -lkeyutils /g' \
++          Makefile
++      sed -i -r -e 's/^LIBS=/LIBS=-laudit /' Makefile
+   '';
+ 
+   # I set --disable-strip because later we strip anyway. And it fails to strip
+@@ -107,7 +105,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+   enableParallelChecking = false;
+   checkInputs = optional (!stdenv.isDarwin) hostname;
+-  preCheck = ''
++  preCheck = lib.optionalString (!stdenv.hostPlatform.isStatic) (''
+     # construct a dummy HOME
+     export HOME=$(realpath ../dummy-home)
+     mkdir -p ~/.ssh
+@@ -150,7 +148,7 @@ stdenv.mkDerivation rec {
+ 
+     # set up NIX_REDIRECTS for direct invocations
+     set -a; source ~/.ssh/environment.base; set +a
+-  '';
++  '');
+   # integration tests hard to get working on darwin with its shaky
+   # sandbox
+   # t-exec tests fail on musl
+@@ -172,6 +170,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru.tests = {
+     borgbackup-integration = nixosTests.borgbackup;
++    static = pkgsStatic.openssh;
+   };
+ 
+   meta = {
