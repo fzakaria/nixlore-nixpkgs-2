@@ -1,47 +1,64 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] go, buildGoModule, buildGoPackage: default to 1.17
-Date: Sat, 08 Jan 2022 22:25:08 +0000
-Message-ID: <154059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] go, buildGoModule, buildGoPackage: default to 1.17
+Date: Sat, 08 Jan 2022 22:25:09 +0000
+Message-ID: <154059.patch.47a89959405e@nixpkgs.nixlore.dev>
+In-Reply-To: <154059@nixpkgs.nixlore.dev>
+References: <154059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154059/commits/47a89959405ea0c254cf0a16b1aec0a7baecdb46
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-___
-The `1.17` update is more complex than usual, it has a breaking change with how it handles `vendor` directories.
-
-We need to verify the `vendorSha256` FOD hashes and update them if required.
-
-Rather than trying to push through one large `1.16 -> 1.17` PR which may have hundreds of `vendorSha256` changes I'm planning to do it in smaller batches and then drop the overrides after we've changed the default.
-
-Closes #144667
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154059
-base-commit: 84a3eb3743fca1f9ecde6ad75bacd16e2ed03256
+ pkgs/top-level/all-packages.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24ed89fdc883..684083d12ef8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12539,7 +12539,7 @@ with pkgs;
+     buildPackages = buildPackages // { stdenv = buildPackages.gcc8Stdenv; };
+   });
+ 
+-  go = go_1_16;
++  go = go_1_17;
+ 
+   go-repo-root = callPackage ../development/tools/go-repo-root { };
+ 
+@@ -20844,30 +20844,20 @@ with pkgs;
+   buildGo116Package = callPackage ../development/go-packages/generic {
+     go = buildPackages.go_1_16;
+   };
+-  # go_1_17 has go module changes which may not be portable
+-  # across different go versions and/or platforms:
+-  # https://github.com/NixOS/nixpkgs/issues/144667
+-  #
+-  # That's why `buildGoPackage != buildGo117Package`.
+   buildGo117Package = callPackage ../development/go-packages/generic {
+     go = buildPackages.go_1_17;
+   };
+ 
+-  buildGoPackage = buildGo116Package;
++  buildGoPackage = buildGo117Package;
+ 
+   buildGo116Module = callPackage ../development/go-modules/generic {
+     go = buildPackages.go_1_16;
+   };
+-  # go_1_17 has go module changes which may not be portable
+-  # across different go versions and/or platforms:
+-  # https://github.com/NixOS/nixpkgs/issues/144667
+-  #
+-  # That's why `buildGoModule != buildGo117Module`.
+   buildGo117Module = callPackage ../development/go-modules/generic {
+     go = buildPackages.go_1_17;
+   };
+ 
+-  buildGoModule = buildGo116Module;
++  buildGoModule = buildGo117Module;
+ 
+   go2nix = callPackage ../development/tools/go2nix { };
+ 
