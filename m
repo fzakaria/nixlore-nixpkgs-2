@@ -1,13 +1,13 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/starship: init
-Date: Fri, 07 Jan 2022 17:36:18 +0000
-Message-ID: <149423.rc780420203@nixpkgs.nixlore.dev>
-In-Reply-To: <149423.patch.f366ae642909@nixpkgs.nixlore.dev>
-References: <149423@nixpkgs.nixlore.dev> <149423.patch.f366ae642909@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jan 2022 03:36:17 +0000
+Message-ID: <149423.rc780626750@nixpkgs.nixlore.dev>
+In-Reply-To: <149423.rc780420203@nixpkgs.nixlore.dev>
+References: <149423@nixpkgs.nixlore.dev> <149423.rc780420203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149423#discussion_r780420203
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149423#discussion_r780626750
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        expect "<starship>" {
 
-Please use `installCheckPhase` to test this. See https://github.com/NixOS/nixpkgs/issues/143681
-
-Besides that, LGTM
+personally wouldn't say this is an unnecessary VM test since it checks that the module has done the correct setup for shells to use the prompt. can that even be done from installCheck?
