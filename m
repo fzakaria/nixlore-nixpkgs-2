@@ -1,15 +1,15 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update
-Date: Fri, 07 Jan 2022 15:17:10 +0000
-Message-ID: <153041.closed.1641568630@nixpkgs.nixlore.dev>
-In-Reply-To: <153041@nixpkgs.nixlore.dev>
-References: <153041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/thelounge: add plugins option
+Date: Sat, 08 Jan 2022 22:14:30 +0000
+Message-ID: <153038.reopened.1641680070@nixpkgs.nixlore.dev>
+In-Reply-To: <153038@nixpkgs.nixlore.dev>
+References: <153038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153041
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153038
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
