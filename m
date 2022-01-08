@@ -1,139 +1,41 @@
-From: "pennae" <github@quasiparticle.net>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/kubernetes: move all k8s docs out of the sandbox
-Date: Sat, 08 Jan 2022 06:13:07 +0000
-Message-ID: <153951.patch.7b91df17fe7d@nixpkgs.nixlore.dev>
-In-Reply-To: <153951@nixpkgs.nixlore.dev>
-References: <153951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5: apply makeScope overrides to qtModule
+Date: Sat, 08 Jan 2022 06:23:24 +0000
+Message-ID: <153952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153951/commits/7b91df17fe7d16af4d79ff08b86483d99409304f
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153952
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise the manual won't build.
+###### Motivation for this change
 
-ideally they'll move back into the sandbox at some point, but we're
-obviously not qualified to put them there.
+`qtModule` was defined outside of `addPackages`, which caused it to use a `self` variable that isn't affected by updates using `overrideScope`. This caused overrides to qtbase to be incompletely applied. I also entirely removed the outer self variable to prevent it from being accidently used again.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/cluster/kubernetes/addon-manager.nix     | 1 +
- nixos/modules/services/cluster/kubernetes/addons/dns.nix        | 2 ++
- nixos/modules/services/cluster/kubernetes/apiserver.nix         | 1 +
- .../modules/services/cluster/kubernetes/controller-manager.nix  | 2 ++
- nixos/modules/services/cluster/kubernetes/default.nix           | 2 ++
- nixos/modules/services/cluster/kubernetes/flannel.nix           | 2 ++
- nixos/modules/services/cluster/kubernetes/kubelet.nix           | 2 ++
- nixos/modules/services/cluster/kubernetes/pki.nix               | 2 ++
- nixos/modules/services/cluster/kubernetes/proxy.nix             | 2 ++
- nixos/modules/services/cluster/kubernetes/scheduler.nix         | 2 ++
- 10 files changed, 18 insertions(+)
-
-diff --git a/nixos/modules/services/cluster/kubernetes/addon-manager.nix b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-index 9159d5915eb7..b677d900ff50 100644
---- a/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-+++ b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-@@ -167,4 +167,5 @@ in
-     };
-   };
- 
-+  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/cluster/kubernetes/addons/dns.nix b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
-index 10f45db7883f..7bd4991f43f7 100644
---- a/nixos/modules/services/cluster/kubernetes/addons/dns.nix
-+++ b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
-@@ -363,4 +363,6 @@ in {
- 
-     services.kubernetes.kubelet.clusterDns = mkDefault cfg.clusterIp;
-   };
-+
-+  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/cluster/kubernetes/apiserver.nix b/nixos/modules/services/cluster/kubernetes/apiserver.nix
-index 5b97c571d763..a192e93badc2 100644
---- a/nixos/modules/services/cluster/kubernetes/apiserver.nix
-+++ b/nixos/modules/services/cluster/kubernetes/apiserver.nix
-@@ -496,4 +496,5 @@ in
- 
-   ];
- 
-+  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/cluster/kubernetes/controller-manager.nix b/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-index ed25715fab7d..7c317e94deeb 100644
---- a/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-+++ b/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-@@ -171,4 +171,6 @@ in
- 
-     services.kubernetes.controllerManager.kubeconfig.server = mkDefault top.apiserverAddress;
-   };
-+
-+  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-index 17625d97136c..ae10657202d9 100644
---- a/nixos/modules/services/cluster/kubernetes/default.nix
-+++ b/nixos/modules/services/cluster/kubernetes/default.nix
-@@ -313,4 +313,6 @@ in {
-                           else "${cfg.masterAddress}:${toString cfg.apiserver.securePort}"}");
-     })
-   ];
-+
-+  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/cluster/kubernetes/flannel.nix b/nixos/modules/services/cluster/kubernetes/flannel.nix
-index fecea7a15f3d..cb81eaaf0160 100644
---- a/nixos/modules/services/cluster/kubernetes/flannel.nix
-+++ b/nixos/modules/services/cluster/kubernetes/flannel.nix
-@@ -95,4 +95,6 @@ in
- 
-     };
-   };
-+
-+  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-index 3e8eac96f6ba..253355c20cb2 100644
---- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
-+++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-@@ -395,4 +395,6 @@ in
-     })
- 
-   ];
-+
-+  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/cluster/kubernetes/pki.nix b/nixos/modules/services/cluster/kubernetes/pki.nix
-index 76ab03cd520b..88bde4e91557 100644
---- a/nixos/modules/services/cluster/kubernetes/pki.nix
-+++ b/nixos/modules/services/cluster/kubernetes/pki.nix
-@@ -401,4 +401,6 @@ in
-         };
-       };
-     });
-+
-+  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/cluster/kubernetes/proxy.nix b/nixos/modules/services/cluster/kubernetes/proxy.nix
-index 5f3da034120b..0fd98d1c1576 100644
---- a/nixos/modules/services/cluster/kubernetes/proxy.nix
-+++ b/nixos/modules/services/cluster/kubernetes/proxy.nix
-@@ -97,4 +97,6 @@ in
- 
-     services.kubernetes.proxy.kubeconfig.server = mkDefault top.apiserverAddress;
-   };
-+
-+  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/cluster/kubernetes/scheduler.nix b/nixos/modules/services/cluster/kubernetes/scheduler.nix
-index 87263ee72fa4..2a522f1db89c 100644
---- a/nixos/modules/services/cluster/kubernetes/scheduler.nix
-+++ b/nixos/modules/services/cluster/kubernetes/scheduler.nix
-@@ -96,4 +96,6 @@ in
- 
-     services.kubernetes.scheduler.kubeconfig.server = mkDefault top.apiserverAddress;
-   };
-+
-+  meta.buildDocsInSandbox = false;
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/153952
+base-commit: 068c0a56c52a27588c37126d930251d517dffaba
