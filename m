@@ -1,17 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.libvirt: remove separate derivation
-Date: Sat, 08 Jan 2022 01:05:30 +0000
-Message-ID: <153263.r847093987@nixpkgs.nixlore.dev>
-In-Reply-To: <153263@nixpkgs.nixlore.dev>
-References: <153263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] novnc: init at 1.3.0
+Date: Sat, 08 Jan 2022 01:28:01 +0000
+Message-ID: <153540.rc780608800@nixpkgs.nixlore.dev>
+In-Reply-To: <153540.r847097481@nixpkgs.nixlore.dev>
+References: <153540@nixpkgs.nixlore.dev> <153540.r847097481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153263#pullrequestreview-847093987
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153540#discussion_r780608800
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/misc/novnc/default.nix b/pkgs/data/misc/novnc/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "novnc";
+> +    repo = "noVNC";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-Z+bks7kcwj+Z3uf/t0u25DnGOM60QhSH6uuoIi59jqU=";
+> +  };
+> +
+> +  installPhase = ''
 
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+Do not forget the hooks.
