@@ -1,15 +1,19 @@
-From: "crabtw" <crabtw@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_13.clang: add nostdlibinc flag
-Date: Sat, 08 Jan 2022 08:24:28 +0000
-Message-ID: <153963.c1007911910@nixpkgs.nixlore.dev>
-In-Reply-To: <153963@nixpkgs.nixlore.dev>
-References: <153963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.types-toml: 0.10.1 -> 0.10.2
+Date: Sat, 08 Jan 2022 08:25:20 +0000
+Message-ID: <153957.r847133547@nixpkgs.nixlore.dev>
+In-Reply-To: <153957@nixpkgs.nixlore.dev>
+References: <153957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153963#issuecomment-1007911910
-X-GitHub-Login: crabtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153957#pullrequestreview-847133547
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @lovek323 @raskin @dtzWill @primeos
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
