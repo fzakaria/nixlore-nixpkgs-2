@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway: Various improvements (package, module, and documentation)
-Date: Thu, 06 Jan 2022 02:24:51 +0000
-Message-ID: <121925.c1006233427@nixpkgs.nixlore.dev>
-In-Reply-To: <121925@nixpkgs.nixlore.dev>
-References: <121925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: use SHA512SUM in update.nix
+Date: Sat, 08 Jan 2022 23:07:12 +0000
+Message-ID: <121761.c1008174684@nixpkgs.nixlore.dev>
+In-Reply-To: <121761@nixpkgs.nixlore.dev>
+References: <121761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121925#issuecomment-1006233427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121761#issuecomment-1008174684
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
