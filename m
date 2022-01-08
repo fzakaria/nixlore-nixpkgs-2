@@ -1,27 +1,27 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/teleport: init + tests
-Date: Sat, 08 Jan 2022 08:09:15 +0000
-Message-ID: <153825.rc780645170@nixpkgs.nixlore.dev>
-In-Reply-To: <153825.rc780420700@nixpkgs.nixlore.dev>
-References: <153825@nixpkgs.nixlore.dev> <153825.rc780420700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] parallels: update support for Parallels Tools
+Date: Sat, 08 Jan 2022 08:10:37 +0000
+Message-ID: <153665.rc780645270@nixpkgs.nixlore.dev>
+In-Reply-To: <153665.patch.ea93ecb476d6@nixpkgs.nixlore.dev>
+References: <153665@nixpkgs.nixlore.dev> <153665.patch.ea93ecb476d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825#discussion_r780645170
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153665#discussion_r780645270
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/teleport.nix b/nixos/tests/teleport.nix
-> @@ -0,0 +1,86 @@
+> diff --git a/nixos/modules/virtualisation/parallels-guest.nix b/nixos/modules/virtualisation/parallels-guest.nix
+> @@ -45,34 +47,36 @@ in
 > [...]
-> +      services.teleport.enable = true;
-> +    };
-> +  };
-> +
-> +  testScript = ''
-> +    with subtest("start client after server is inititalized and accepting connections"):
-> +        server.wait_for_open_port("3025")
-> +        client.wait_for_open_port("3022")
+> +        Option "NoMTRR"
+> +      '';
+>      };
+>  
+>      hardware.opengl.package = prl-tools;
+>      hardware.opengl.package32 = pkgs.pkgsi686Linux.linuxPackages.prl-tools.override { libsOnly = true; kernel = null; };
+> -    hardware.opengl.setLdLibraryPath = true;
+> +    hardware.opengl.extraPackages = [ pkgs.mesa.drivers ];
 
-I got your point now! 👍🏻
+Why are they needed when we use Parallels driver?
