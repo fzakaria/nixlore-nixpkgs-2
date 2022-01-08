@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dura: init at 0.1.0
-Date: Sat, 08 Jan 2022 01:24:04 +0000
-Message-ID: <153803.r847096229@nixpkgs.nixlore.dev>
-In-Reply-To: <153803@nixpkgs.nixlore.dev>
-References: <153803@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_fetchCargoTarball_fails_with_=E2=80=9Cgzip:_Cannot_exec:_No?= =?utf-8?q?_such_file_or_directory=E2=80=9D?=
+Date: Sat, 08 Jan 2022 01:30:10 +0000
+Message-ID: <153774.c1007857935@nixpkgs.nixlore.dev>
+In-Reply-To: <153774@nixpkgs.nixlore.dev>
+References: <153774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153803#pullrequestreview-847096229
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153774#issuecomment-1007857935
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Try `nix-store --verify`
+
+This didn’t find anything. I also tried with `--check-contents`, it also found nothing.
