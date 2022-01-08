@@ -1,27 +1,79 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "Dr Perceptron" <92106371+drperceptron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] xorg.xorgserver: 1.20.13 -> 21.1.3
-Date: Sat, 08 Jan 2022 11:56:02 +0000
-Message-ID: <153994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libxcvt: init at 0.1.1
+Date: Sat, 08 Jan 2022 11:56:03 +0000
+Message-ID: <153994.patch.12d22cda2d89@nixpkgs.nixlore.dev>
+In-Reply-To: <153994@nixpkgs.nixlore.dev>
+References: <153994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153994/commits/12d22cda2d89951af900e21b4d1a8c2bdcdda260
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://lists.x.org/archives/xorg-announce/2021-October/003115.html
-https://lists.x.org/archives/xorg-announce/2021-November/003116.html
-https://lists.x.org/archives/xorg-announce/2021-December/003125.html
-https://lists.x.org/archives/xorg-announce/2022-January/003127.html
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153994
-base-commit: 77f02854488a9bf8ef7db1a28d57e616d3424bcd
+ pkgs/servers/x11/xorg/default.nix                 | 15 +++++++++++++++
+ .../x11/xorg/generate-expr-from-tarballs.pl       |  3 ++-
+ pkgs/servers/x11/xorg/tarballs.list               |  1 +
+ 3 files changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 085048ae68dc..932372d2b3dc 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -1344,6 +1344,21 @@ lib.makeScope newScope (self: with self; {
+     meta.platforms = lib.platforms.unix;
+   }) {};
+ 
++  # THIS IS A GENERATED FILE.  DO NOT EDIT!
++  libxcvt = callPackage ({ stdenv, pkg-config, fetchurl, meson, ninja }: stdenv.mkDerivation {
++    pname = "libxcvt";
++    version = "0.1.1";
++    builder = ./builder.sh;
++    src = fetchurl {
++      url = "mirror://xorg/individual/lib/libxcvt-0.1.1.tar.xz";
++      sha256 = "0acc7vrj5kfb19zvyl7f29rnsvx383dvwc19k70r8prm1lccxsr7";
++    };
++    hardeningDisable = [ "bindnow" "relro" ];
++    nativeBuildInputs = [ pkg-config meson ninja ];
++    buildInputs = [ ];
++    meta.platforms = lib.platforms.unix;
++  }) {};
++
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libxkbfile = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, libX11 }: stdenv.mkDerivation {
+     pname = "libxkbfile";
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 62873ceda482..bd81f7fa513b 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -23,7 +23,7 @@ my %pcMap;
+ my %extraAttrs;
+ 
+ 
+-my @missingPCs = ("fontconfig", "libdrm", "libXaw", "zlib", "perl", "python3", "mkfontscale", "bdftopcf", "libxslt", "openssl", "gperf", "m4", "libinput", "libevdev", "mtdev", "xorgproto", "cairo", "gettext" );
++my @missingPCs = ("fontconfig", "libdrm", "libXaw", "zlib", "perl", "python3", "mkfontscale", "bdftopcf", "libxslt", "openssl", "gperf", "m4", "libinput", "libevdev", "mtdev", "xorgproto", "cairo", "gettext", "meson", "ninja" );
+ $pcMap{$_} = $_ foreach @missingPCs;
+ $pcMap{"freetype2"} = "freetype";
+ $pcMap{"libpng12"} = "libpng";
+@@ -229,6 +229,7 @@ while (<>) {
+ 
+     push @nativeRequires, "gettext" if $file =~ /USE_GETTEXT/;
+     push @requires, "libxslt" if $pkg =~ /libxcb/;
++    push @nativeRequires, "meson", "ninja" if $pkg =~ /libxcvt/;
+     push @nativeRequires, "m4" if $pkg =~ /xcbutil/;
+     push @requires, "gperf", "xorgproto" if $pkg =~ /xcbutil/;
+ 
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 75503b3a7395..96a5ac712f46 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -181,6 +181,7 @@ mirror://xorg/individual/lib/libXaw3d-1.6.3.tar.bz2
+ mirror://xorg/individual/lib/libxcb-1.14.tar.xz
+ mirror://xorg/individual/lib/libXcomposite-0.4.5.tar.bz2
+ mirror://xorg/individual/lib/libXcursor-1.2.0.tar.bz2
++mirror://xorg/individual/lib/libxcvt-0.1.1.tar.xz
+ mirror://xorg/individual/lib/libXdamage-1.1.5.tar.bz2
+ mirror://xorg/individual/lib/libXdmcp-1.1.3.tar.bz2
+ mirror://xorg/individual/lib/libXext-1.3.4.tar.bz2
