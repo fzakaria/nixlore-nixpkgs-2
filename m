@@ -1,15 +1,15 @@
-From: "iclanzan" <iclanzan@users.noreply.github.com>
+From: "datMaffin" <datMaffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] roc-toolkit: init at master
-Date: Tue, 04 Jan 2022 15:11:56 +0000
-Message-ID: <139054.closed.1641309116@nixpkgs.nixlore.dev>
-In-Reply-To: <139054@nixpkgs.nixlore.dev>
-References: <139054@nixpkgs.nixlore.dev>
+Subject: Re: KeePass cannot save config
+Date: Sat, 08 Jan 2022 01:34:23 +0000
+Message-ID: <138737.c1007859020@nixpkgs.nixlore.dev>
+In-Reply-To: <138737@nixpkgs.nixlore.dev>
+References: <138737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139054
-X-GitHub-Login: iclanzan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138737#issuecomment-1007859020
+X-GitHub-Login: datMaffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks like there is a recent issue upstream that seems related: https://sourceforge.net/p/keepass/bugs/2119/
