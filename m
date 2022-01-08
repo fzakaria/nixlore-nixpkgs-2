@@ -1,56 +1,86 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] nixos/hadoop: module and package improvements
-Date: Sat, 08 Jan 2022 13:15:26 +0000
-Message-ID: <154004@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] nixos/hadoop: fix mkenableoption text
+Date: Sat, 08 Jan 2022 13:15:27 +0000
+Message-ID: <154004.patch.6efa931c518e@nixpkgs.nixlore.dev>
+In-Reply-To: <154004@nixpkgs.nixlore.dev>
+References: <154004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154004/commits/6efa931c518e8fdc725527e465bceb0b8fb60a4a
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Disable openfirewallports by default
-- Fix typos in mkenableoption
-- Replace a lot of boilerplate in HDFS with parametric code
-- HADOOP_CONF_DIR to env so that other packages like spark can pick up the config
-- Add hadoop nixos tests as passthrough packages
-- Fix nixos tests for hadoop 2 and 3.2
-- fix yarn nodemanager on hadoop packages without autoPatchelfHook
-- fix native libraries support with Java 8
-- Add a hadoop gateway role
-- add option to pass JVM flags and environment variables
-- add definitions for useful role-specific configs
-- add support for cgroup based CPU utilization enforcement
-
-TODO in future PRs:
-- add support for cgroup based memory utilization enforcement
-
-This is turning out to be tricky. The default memory limit enforcement system will have to do for now.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154004
-base-commit: 9a75b8d585f9f0e818cd45dff3729c9b5b00db4f
+ nixos/modules/services/cluster/hadoop/hdfs.nix | 10 +++++-----
+ nixos/modules/services/cluster/hadoop/yarn.nix |  4 ++--
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/cluster/hadoop/hdfs.nix b/nixos/modules/services/cluster/hadoop/hdfs.nix
+index be667aa82d8a..8c373968364f 100644
+--- a/nixos/modules/services/cluster/hadoop/hdfs.nix
++++ b/nixos/modules/services/cluster/hadoop/hdfs.nix
+@@ -17,7 +17,7 @@ in
+ {
+   options.services.hadoop.hdfs = {
+     namenode = {
+-      enable = mkEnableOption "Whether to run the HDFS NameNode";
++      enable = mkEnableOption "HDFS NameNode";
+       formatOnInit = mkOption {
+         type = types.bool;
+         default = false;
+@@ -37,7 +37,7 @@ in
+       };
+     };
+     datanode = {
+-      enable = mkEnableOption "Whether to run the HDFS DataNode";
++      enable = mkEnableOption "HDFS DataNode";
+       inherit restartIfChanged;
+       openFirewall = mkOption {
+         type = types.bool;
+@@ -48,7 +48,7 @@ in
+       };
+     };
+     journalnode = {
+-      enable = mkEnableOption "Whether to run the HDFS JournalNode";
++      enable = mkEnableOption "HDFS JournalNode";
+       inherit restartIfChanged;
+       openFirewall = mkOption {
+         type = types.bool;
+@@ -59,11 +59,11 @@ in
+       };
+     };
+     zkfc = {
+-      enable = mkEnableOption "Whether to run the HDFS ZooKeeper failover controller";
++      enable = mkEnableOption "HDFS ZooKeeper failover controller";
+       inherit restartIfChanged;
+     };
+     httpfs = {
+-      enable = mkEnableOption "Whether to run the HDFS HTTPfs server";
++      enable = mkEnableOption "HDFS HTTPfs server";
+       tempPath = mkOption {
+         type = types.path;
+         default = "/tmp/hadoop/httpfs";
+diff --git a/nixos/modules/services/cluster/hadoop/yarn.nix b/nixos/modules/services/cluster/hadoop/yarn.nix
+index 37c26ea10f76..cc42d8f388a1 100644
+--- a/nixos/modules/services/cluster/hadoop/yarn.nix
++++ b/nixos/modules/services/cluster/hadoop/yarn.nix
+@@ -17,7 +17,7 @@ in
+ {
+   options.services.hadoop.yarn = {
+     resourcemanager = {
+-      enable = mkEnableOption "Whether to run the Hadoop YARN ResourceManager";
++      enable = mkEnableOption "Hadoop YARN ResourceManager";
+       inherit restartIfChanged;
+       openFirewall = mkOption {
+         type = types.bool;
+@@ -28,7 +28,7 @@ in
+       };
+     };
+     nodemanager = {
+-      enable = mkEnableOption "Whether to run the Hadoop YARN NodeManager";
++      enable = mkEnableOption "Hadoop YARN NodeManager";
+       inherit restartIfChanged;
+       addBinBash = mkOption {
+         type = types.bool;
