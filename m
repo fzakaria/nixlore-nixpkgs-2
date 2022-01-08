@@ -1,27 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cylp: init at 0.91.4
-Date: Sat, 08 Jan 2022 22:05:45 +0000
-Message-ID: <154026.rc780712037@nixpkgs.nixlore.dev>
-In-Reply-To: <154026.rc780708501@nixpkgs.nixlore.dev>
-References: <154026@nixpkgs.nixlore.dev> <154026.rc780708501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deluge: 2.0.3 -> 2.0.5
+Date: Sat, 08 Jan 2022 22:07:18 +0000
+Message-ID: <153927.merged.1641679638@nixpkgs.nixlore.dev>
+In-Reply-To: <153927@nixpkgs.nixlore.dev>
+References: <153927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154026#discussion_r780712037
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153927
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cylp/default.nix b/pkgs/development/python-modules/cylp/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  pytestFlagsArray = [ "-s" ];
-> +
-> +  preCheck = ''
-> +    cd cylp/tests
-> +    rm __init__.py
-> +  '';
-> +
-> +  # https://github.com/coin-or/CyLP/commit/e5bab3cca81c0ad9886bcd8127923a436bcdaf9b
-
-See comment below
+Merged into master as b892a024442257257f634ef701ae6b6274a11cc5.
