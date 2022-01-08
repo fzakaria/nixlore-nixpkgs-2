@@ -1,15 +1,15 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "drperceptron" <drperceptron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.mini-nvim: init at 2021-12-19 (for the third time)
-Date: Thu, 06 Jan 2022 21:24:29 +0000
-Message-ID: <151437.closed.1641504269@nixpkgs.nixlore.dev>
-In-Reply-To: <151437@nixpkgs.nixlore.dev>
-References: <151437@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild for nixos-21.11: `boot.kernel.sysctl.net.core.rmem_max` is defined multiple times
+Date: Sat, 08 Jan 2022 04:38:30 +0000
+Message-ID: <151512.closed.1641616710@nixpkgs.nixlore.dev>
+In-Reply-To: <151512@nixpkgs.nixlore.dev>
+References: <151512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151437
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151512
+X-GitHub-Login: drperceptron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
