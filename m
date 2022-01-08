@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pytest-cases: 3.6.7 -> 3.6.8
-Date: Sat, 08 Jan 2022 02:37:25 +0000
-Message-ID: <153937.patch.92abdbb1ad0c@nixpkgs.nixlore.dev>
-In-Reply-To: <153937@nixpkgs.nixlore.dev>
-References: <153937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguard-dnsproxy: init
+Date: Sat, 08 Jan 2022 02:43:48 +0000
+Message-ID: <153799.c1007871732@nixpkgs.nixlore.dev>
+In-Reply-To: <153799@nixpkgs.nixlore.dev>
+References: <153799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153937/commits/92abdbb1ad0c095e7ab72fdc92632247944cf9b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153799#issuecomment-1007871732
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-cases/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> `dnscrypt-proxy2` and `dnsproxy` are already both packages, so I don't think adding a module of the same name can cause any additional confusion, at least. Personally I think it is more confusing to have the module associated with the `dnsproxy` package have a different name.
 
-diff --git a/pkgs/development/python-modules/pytest-cases/default.nix b/pkgs/development/python-modules/pytest-cases/default.nix
-index ccbf5401bd21..c3374032d333 100644
---- a/pkgs/development/python-modules/pytest-cases/default.nix
-+++ b/pkgs/development/python-modules/pytest-cases/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-cases";
--  version = "3.6.7";
-+  version = "3.6.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-ZUAXmIww/tdm7nDAj2VDXq0B6raHeDX1ywxnnv3EVIE=";
-+    sha256 = "d423e87b30e1080cc162d86c72bfa35861cccfe3539125e81c68ba142ab974bc";
-   };
- 
-   nativeBuildInputs = [
+I have a tendency to be persistent so I ought to make my point:
+
+Here's what I think a user would do: (and the cycle I have repeated many times before)
+- You are looking to solve your DNS proxying problem
+- You [DDG](https://duck.com) for something like "dns proxy site:github.com" 
+- You find [AdguardTeam/dnsproxy](https://github.com/AdguardTeam/dnsproxy) (just like I did!)
+- You search in the NixOS manpage or [website](https://search.nixos.org/options) to see if it's there
+- You find a `dnsproxy` and a `dnscrypt-proxy2` and it is unclear.
+  + Alternatively, you find a `adguard-dnsproxy`. Now it's clear it's what you want.
+  
+Although there is the one downside where the "adguard" name implies adblocking but the `enable` option description should clear that up relatively quickly for our theoretical user. I also get your semantics (NixOS module name == package name sure does feel nice) but I don't think they're worth the UX decrease.
