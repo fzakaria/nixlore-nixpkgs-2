@@ -1,44 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffyml: 1.8.3 -> 1.8.5
-Date: Sun, 13 Dec 2026 15:45:44 +0000
-Message-ID: <601902.patch.16285cb04552@nixpkgs.nixlore.dev>
-In-Reply-To: <601902@nixpkgs.nixlore.dev>
-References: <601902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Zettlr: 2.0.2 -> 2.1.1
+Date: Sat, 08 Jan 2022 21:52:06 +0000
+Message-ID: <154056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601902/commits/16285cb045528e23f07a827c6e6eb96d48bafce4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154056
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/diffyml/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/by-name/di/diffyml/package.nix b/pkgs/by-name/di/diffyml/package.nix
-index 87ff039c5f80..4eb47596244d 100644
---- a/pkgs/by-name/di/diffyml/package.nix
-+++ b/pkgs/by-name/di/diffyml/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "diffyml";
--  version = "1.8.3";
-+  version = "1.8.5";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "szhekpisov";
-     repo = "diffyml";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sIZujFk6SH+4e5iBmQkEy8gmaN9LCSU6mnrkB6FHqYo=";
-+    hash = "sha256-Z+wNCEodCDDYH4AqyHcfxNUj+Ay/qkF/VPwUrdfrTEM=";
-   };
- 
--  vendorHash = "sha256-vjGhS7nhjXlms1ZsRG6Qy/7ategUIgwiBwk943cz9Lk=";
-+  vendorHash = "sha256-i9/7BGDMvMIbVBaYM4cMUtLzK7m7ZEdsYuvOKlLzSAo=";
- 
-   # bench/compare and doc/gen-cli-ref are internal dev tools, not user-facing.
-   excludedPackages = [
+Update Zettlr to last version
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154056
+base-commit: acae534d06565ee054916bfb3c747a188ba1f203
