@@ -1,27 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] BaGet package and service
-Date: Sat, 08 Jan 2022 17:11:56 +0000
-Message-ID: <154013.rc780687159@nixpkgs.nixlore.dev>
-In-Reply-To: <154013.rc780686461@nixpkgs.nixlore.dev>
-References: <154013@nixpkgs.nixlore.dev> <154013.rc780686461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] parallels: update support for Parallels Tools
+Date: Sat, 08 Jan 2022 17:12:58 +0000
+Message-ID: <153665.rc780687246@nixpkgs.nixlore.dev>
+In-Reply-To: <153665.rc780645366@nixpkgs.nixlore.dev>
+References: <153665@nixpkgs.nixlore.dev> <153665.rc780645366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154013#discussion_r780687159
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153665#discussion_r780687246
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/baget.nix b/nixos/modules/services/web-apps/baget.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/pkgs/os-specific/linux/prl-tools/default.nix b/pkgs/os-specific/linux/prl-tools/default.nix
+> @@ -57,109 +64,63 @@ stdenv.mkDerivation rec {
 > [...]
-> +        WorkingDirectory = "/var/lib/baget";
-> +        DynamicUser = true;
-> +        PermissionsStartOnly = true;
-> +        StateDirectory = "baget";
-> +        StateDirectoryMode = "0700";
-> +      };
-> +      preStart = ''
-> +        sed "s,REPLACE_WITH_API_KEY,$(cat ${cfg.apiKeyFile})," ${configFile} > /var/lib/baget/appsettings.json
+> -
+> -      cd lib
+> -      libGLname=$(echo libGL.so*)
+> -      ln -s $libGLname libGL.so
+> -      ln -s $libGLname libGL.so.1
+> +      cd $out/lib
+> +      ln -s libPrlWl.so.1.0.0 libPrlWl.so.1
+> +      ${if aarch64 then "" else "
 
-Didn't know it exists! I'll try it out.
+Indeed. In this case, I think we should only copy ```lib/libPrl*.0.0``` in the install phase.
