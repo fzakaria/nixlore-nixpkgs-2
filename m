@@ -1,22 +1,18 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimc: unstable-2021-09-08 -> 0.6.14
-Date: Sat, 08 Jan 2022 17:37:09 +0000
-Message-ID: <150285.c1008074433@nixpkgs.nixlore.dev>
-In-Reply-To: <150285@nixpkgs.nixlore.dev>
-References: <150285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] systemd v250
+Date: Sat, 08 Jan 2022 18:11:23 +0000
+Message-ID: <150491.c1008086330@nixpkgs.nixlore.dev>
+In-Reply-To: <150491@nixpkgs.nixlore.dev>
+References: <150491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150285#issuecomment-1008074433
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150491#issuecomment-1008086330
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It tried to package `multimc-bin` but it looks like it can't find the $HOME directory and tries to write to nix store.
-![image](https://user-images.githubusercontent.com/96225281/148653826-610b6820-e1e6-4498-8d08-2bce3cabc613.png)
-
-I pushed the derivation in my PR but i run out of ideas about fixing this.
-
-Also multimc doesn't push their binary tarballs with versioned names. So with every version update the package will be broken.
-
-Edit: Nvm i didn't see the new flag. I also added it to `multimc-bin`. It launches now.
+An error is displayed during system startup:
+```
+[   31.884744] systemd[2461]: /nix/store/iqms6zimc01336b0s0m0a30hg3nc48pp-systemd-250.1/lib/systemd/system-generators/systemd-gpt-auto-generator failed with exit status 1.
+```
