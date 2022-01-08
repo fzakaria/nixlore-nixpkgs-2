@@ -1,71 +1,45 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: ensure web servers using certs can access them
-Date: Sat, 08 Jan 2022 13:52:19 +0000
-Message-ID: <153942.r847157470@nixpkgs.nixlore.dev>
-In-Reply-To: <153942@nixpkgs.nixlore.dev>
-References: <153942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] v8: 8.4.255 -> 9.6.180.21
+Date: Sat, 08 Jan 2022 13:52:32 +0000
+Message-ID: <154007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153942#pullrequestreview-847157470
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154007
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-Thanks for doing this PR! I have found an issue however.
+Update V8 and upgrade `update.sh` script so that it works.
 
-It's not always the case that the group of the certs will match the group of the service using them. Consider when you have multiple services using one cert (wildcard cert for many endpoints). In that case, you would assign the user of the service to the "acme" group, and leave the cert's group unchanged.
+We also drop old V8 versions from the repository and set PLV8 to use old 8.x branch.
 
-Here's a patch for the test suite that works on master but fails on this branch:
+###### Things done
 
-```patch
-diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
-index 0dd7743c52b..2dd06a50f40 100644
---- a/nixos/tests/acme.nix
-+++ b/nixos/tests/acme.nix
-@@ -54,15 +54,15 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: let
-     baseConfig = { nodes, config, specialConfig ? {} }: lib.mkMerge [
-       {
-         security.acme = {
--          defaults = (dnsConfig nodes) // {
--            inherit group;
--          };
-+          defaults = (dnsConfig nodes);
-           # One manual wildcard cert
-           certs."example.test" = {
-             domain = "*.example.test";
-           };
-         };
- 
-+        users.users."${config.services."${server}".user}".extraGroups = ["acme"];
-+
-         services."${server}" = {
-           enable = true;
-           virtualHosts = {
-@@ -252,15 +252,15 @@ in {
-       } // (let
-         baseCaddyConfig = { nodes, config, ... }: {
-           security.acme = {
--            defaults = (dnsConfig nodes) // {
--              group = config.services.caddy.group;
--            };
-+            defaults = (dnsConfig nodes);
-             # One manual wildcard cert
-             certs."example.test" = {
-               domain = "*.example.test";
-             };
-           };
- 
-+          users.users."${config.services.caddy.user}".extraGroups = ["acme"];
-+
-           services.caddy = {
-             enable = true;
-             virtualHosts."a.exmaple.test" = {
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
+Tested by linking against the library and running my project.
 
-This assertion will need to check if _any_ of the service's available groups match the cert's group, especially if it's going to fail the build rather than generate a warning.
-
-I think this patch should be added to this PR too, since it will inherently make the test suite test both cases. The general tests already set specific cert groups, so making the server-specific tests use the extraGroups method covers this case.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154007
+base-commit: 9ef985aa84f1c2b1da55a8a3ab341182c79c34eb
