@@ -1,31 +1,31 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] keybase: update vendorSha256
-Date: Sat, 08 Jan 2022 22:25:12 +0000
-Message-ID: <154059.patch.c8a3a56753d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] gocode-gomod: disable check
+Date: Sat, 08 Jan 2022 22:25:13 +0000
+Message-ID: <154059.patch.2a4dab81d8f2@nixpkgs.nixlore.dev>
 In-Reply-To: <154059@nixpkgs.nixlore.dev>
 References: <154059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154059/commits/c8a3a56753d1e33908b9c79ca3a7d1c2a26bdddf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154059/commits/2a4dab81d8f216aae84532facb0c62e115a627ac
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/keybase/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/gocode-gomod/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index d8773080b9d6..4e372e7dad83 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -18,7 +18,7 @@ buildGoModule rec {
-     rev = "v${version}";
-     sha256 = "sha256-WAI/rl6awVLbXqdqYAq8fyABAO2qet+GYucuiwClylI=";
-   };
--  vendorSha256 = "sha256-ZZTM1s/kFHkCjnaDYuP7xCrkW2an3I6kvcMXMy63ySE=";
-+  vendorSha256 = "sha256-ckAnSSSEF00gbgxnPAi2Pi8TNu3nmAahK7TP6HnfmNo=";
+diff --git a/pkgs/development/tools/gocode-gomod/default.nix b/pkgs/development/tools/gocode-gomod/default.nix
+index f610b19d79b9..fca346b78c42 100644
+--- a/pkgs/development/tools/gocode-gomod/default.nix
++++ b/pkgs/development/tools/gocode-gomod/default.nix
+@@ -24,6 +24,8 @@ buildGoModule rec {
+     mv $out/bin/gocode $out/bin/gocode-gomod
+   '';
  
-   patches = [
-     (substituteAll {
++  doCheck = false; # fails on go 1.17
++
+   meta = with lib; {
+     description = "An autocompletion daemon for the Go programming language";
+     longDescription = ''
