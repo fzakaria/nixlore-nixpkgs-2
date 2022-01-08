@@ -1,54 +1,45 @@
-From: "johkneisl" <johkneisl@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dolphin file manager doesn't create PDF and DJVU thumbnails
-Date: Sat, 08 Jan 2022 10:32:39 +0000
-Message-ID: <153983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam_pgsql: 0.7.3.2 -> unstable-2020-05-05
+Date: Sat, 08 Jan 2022 10:32:48 +0000
+Message-ID: <153984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153983
-X-GitHub-Login: johkneisl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153984
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-KDE's file manager Dolphin doesn't create thumbnails of PDF files, despite being configured to do so and libsForQt5.kdegraphics-thumbnailers being installed. Thumbnails for images, videos, directories, and text files are created as expected.
+Last stable release happened in 2014, and since then several important
+patches were made, including segfault fixes.
 
-### Steps To Reproduce
-1. Install Dolphin and kdegraphics-thumbnailer on NixOS
-2. Open Dolphin -> Configure Dolphin... -> Previews -> Select "PostScript, PDF and DVI Files" and "DjVu Files".
-Set "No Limit" for previews and save.
-3. Open Dolphin, set View -> Show Previews.
+###### Motivation for this change
+Update the package.
 
-### Expected behavior
-Thumbnails of PDF files are created.
+###### Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-![image](https://user-images.githubusercontent.com/97337894/148640681-eded3f4f-9f42-4e25-b176-c4b8d67d95fe.png)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-
-### Additional context
-When I create a new user on my system, I can reproduce the problem.
-PDF thumbnails can be created with either Nautilus+evince installed or Thunar+Tumbler installed.
-Those thumbnails are not picked up by Dolphin, but by some other apps, such as index-fm.
-Potentially relevant entry in the systemd journal:
-    krunner[19796]: kf.kio.slaves.thumbnail.djvu: QProcess::FailedToStart ""
-Installing several further KDE packages, following a working configuration by another user [here](https://gitlab.com/liketechnik/nixos-files/-/blob/master/profiles/graphical/default.nix#L27) doesn't resolve the problem. 
-
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.89, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.1`
- - channels(root): `"nixos-22.05pre343944.ff377a78794"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+Tested by using `auth_pam` in nginx.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/153983
+GitHub: https://github.com/NixOS/nixpkgs/pull/153984
+base-commit: e8e6c6aceb0d1fc7ed7d38676a3cd73c46eecb5a
