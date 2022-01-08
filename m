@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/release-process: remove
-Date: Sat, 08 Jan 2022 19:30:48 +0000
-Message-ID: <107140.c1008118255@nixpkgs.nixlore.dev>
-In-Reply-To: <107140@nixpkgs.nixlore.dev>
-References: <107140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: honor services.tor.torsocks.server
+Date: Sat, 08 Jan 2022 23:06:58 +0000
+Message-ID: <107349.c1008174596@nixpkgs.nixlore.dev>
+In-Reply-To: <107349@nixpkgs.nixlore.dev>
+References: <107349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107140#issuecomment-1008118255
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107349#issuecomment-1008174596
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind. This is a duplicate of https://github.com/NixOS/nixpkgs/pull/124418 now. closing
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
