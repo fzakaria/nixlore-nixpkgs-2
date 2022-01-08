@@ -1,27 +1,15 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] Darwin stdenv bump LLVM to 11
-Date: Sun, 26 Dec 2021 01:13:09 +0000
-Message-ID: <126411.rc775183792@nixpkgs.nixlore.dev>
-In-Reply-To: <126411.rc734714077@nixpkgs.nixlore.dev>
-References: <126411@nixpkgs.nixlore.dev> <126411.rc734714077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nyxt: fix darwin build
+Date: Sat, 08 Jan 2022 23:07:07 +0000
+Message-ID: <126082.c1008174656@nixpkgs.nixlore.dev>
+In-Reply-To: <126082@nixpkgs.nixlore.dev>
+References: <126082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#discussion_r775183792
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126082#issuecomment-1008174656
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
-> @@ -13,27 +15,22 @@ if isPyPy then null else buildPythonPackage rec {
-> [...]
->  
->    # The tests use -Werror but with python3.6 clang detects some unreachable code.
->    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang
-> -    "-Wno-unused-command-line-argument -Wno-unreachable-code";
-> +    "-Wno-unused-command-line-argument -Wno-unreachable-code -Wno-c++11-narrowing";
->  
-> -  doCheck = !stdenv.hostPlatform.isMusl && !stdenv.isDarwin; # TODO: Investigate
-> +  doCheck = !stdenv.hostPlatform.isMusl;
-
-https://github.com/NixOS/nixpkgs/pull/152166
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
