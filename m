@@ -1,109 +1,31 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "nixdaemon" <nixdaemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] notcurses: 2.4.9 -> 3.0.3
-Date: Sat, 08 Jan 2022 04:08:44 +0000
-Message-ID: <153943.patch.72f8b239059c@nixpkgs.nixlore.dev>
-In-Reply-To: <153943@nixpkgs.nixlore.dev>
-References: <153943@nixpkgs.nixlore.dev>
+Subject: openmw-tes3mp: 0.7.1 -> 0.7.0-alpha
+Date: Sat, 08 Jan 2022 04:12:49 +0000
+Message-ID: <153944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153943/commits/72f8b239059c4019bcebd6f58ca07dedea546c89
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153944
+X-GitHub-Login: nixdaemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/notcurses/default.nix           | 58 +++++++++++--------
- 1 file changed, 35 insertions(+), 23 deletions(-)
+### Describe the bug
+the latest version of [openmw-tes3mp](https://github.com/NixOS/nixpkgs/blob/nixos-21.11/pkgs/games/openmw/tes3mp.nix) in nixpkgs does not match the release version people use to host TES3MP servers ( 0.7.0-alpha). as a result, when someone tries to connect, they are kicked because their client's version doesn't match the server version.
 
-diff --git a/pkgs/development/libraries/notcurses/default.nix b/pkgs/development/libraries/notcurses/default.nix
-index 07ef398e6f8a..444cc5034e67 100644
---- a/pkgs/development/libraries/notcurses/default.nix
-+++ b/pkgs/development/libraries/notcurses/default.nix
-@@ -1,51 +1,63 @@
--{ stdenv
-+{ lib
-+, stdenv
-+, fetchFromGitHub
- , cmake
--, pkg-config
--, pandoc
-+, libdeflate
- , libunistring
- , ncurses
-+, pandoc
-+, pkg-config
- , zlib
--, ffmpeg
--, fetchFromGitHub
--, lib
--, multimediaSupport ? true
-+, multimediaSupport ? true, ffmpeg
-+, qrcodegenSupport ? true, qrcodegen
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "notcurses";
--  version = "2.4.9";
-+  version = "3.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "dankamongmen";
-     repo = "notcurses";
-     rev = "v${version}";
--    sha256 = "sha256-J7yTNMvmcm69B+yF0PYLXFG8kkcnffWyUx3kEFU0ToI=";
-+    sha256 = "sha256-jIUIr7roX9ciYkNmvS9m14RdNgFTElwrKadYzi0lCP0=";
-   };
- 
-   outputs = [ "out" "dev" ];
- 
--  nativeBuildInputs = [ cmake pkg-config pandoc ];
--
--  buildInputs = [ libunistring ncurses zlib ]
--    ++ lib.optional multimediaSupport ffmpeg;
--
--  cmakeFlags = [ "-DUSE_QRCODEGEN=OFF" ]
-+  nativeBuildInputs = [
-+    cmake
-+    pandoc
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libdeflate
-+    libunistring
-+    ncurses
-+    zlib
-+  ]
-+  ++ lib.optional qrcodegenSupport qrcodegen
-+  ++ lib.optional multimediaSupport ffmpeg;
-+
-+  cmakeFlags =
-+    lib.optional (qrcodegenSupport) "-DUSE_QRCODEGEN=ON"
-     ++ lib.optional (!multimediaSupport) "-DUSE_MULTIMEDIA=none";
- 
-   meta = with lib; {
--    description = "blingful TUIs and character graphics";
-+    homepage = "https://github.com/dankamongmen/notcurses";
-+    description = "Blingful TUIs and character graphics";
-     longDescription = ''
--      A library facilitating complex TUIs on modern terminal emulators,
--      supporting vivid colors, multimedia, and Unicode to the maximum degree
--      possible. Things can be done with Notcurses that simply can't be done
--      with NCURSES.
-+      Notcurses is a library facilitating complex TUIs on modern terminal
-+      emulators, supporting vivid colors, multimedia, and Unicode to the maximum
-+      degree possible. Things can be done with Notcurses that simply can't be
-+      done with NCURSES.
- 
-       It is not a source-compatible X/Open Curses implementation, nor a
-       replacement for NCURSES on existing systems.
-     '';
--    homepage = "https://github.com/dankamongmen/notcurses";
-     license = licenses.asl20;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ jb55 ];
-+    maintainers = with maintainers; [ jb55 AndersonTorres ];
-+    inherit (ncurses.meta) platforms;
-   };
- }
+### Steps To Reproduce
+steps to reproduce the behavior:
+1. install openmw-tes3mp (this will require data files from the game The Elder Scrolls III: Morrowind)
+2. connect to a server ( I have a server up that is hosted at https://bottom.rs )
+3. watch yourself get kicked
+
+### Expected behavior
+the packaged version of TES3MP should connect to a server without an issue
+
+### Additional Content
+the 0.7.0-alpha builds are advertised by the TES3MP community and it's developers as stable builds, listed here: https://github.com/TES3MP/openmw-tes3mp/releases/tag/0.7.0-alpha and that 0.7.1 is a dev build that is not meant for general use, usually with breaking features and additions that are still being tested out.
+
+this is my first time filing a bug in this repo and i am not sure if this is the right place
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/153944
