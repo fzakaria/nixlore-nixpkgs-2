@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] parallels: update support for Parallels Tools
-Date: Sat, 08 Jan 2022 17:12:58 +0000
-Message-ID: <153665.rc780687246@nixpkgs.nixlore.dev>
-In-Reply-To: <153665.rc780645366@nixpkgs.nixlore.dev>
-References: <153665@nixpkgs.nixlore.dev> <153665.rc780645366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] BaGet package and service
+Date: Sat, 08 Jan 2022 17:13:22 +0000
+Message-ID: <154013.rc780687280@nixpkgs.nixlore.dev>
+In-Reply-To: <154013.rc780686661@nixpkgs.nixlore.dev>
+References: <154013@nixpkgs.nixlore.dev> <154013.rc780686661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153665#discussion_r780687246
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154013#discussion_r780687280
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/prl-tools/default.nix b/pkgs/os-specific/linux/prl-tools/default.nix
-> @@ -57,109 +64,63 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/web-apps/baget.nix b/nixos/modules/services/web-apps/baget.nix
+> @@ -0,0 +1,104 @@
 > [...]
-> -
-> -      cd lib
-> -      libGLname=$(echo libGL.so*)
-> -      ln -s $libGLname libGL.so
-> -      ln -s $libGLname libGL.so.1
-> +      cd $out/lib
-> +      ln -s libPrlWl.so.1.0.0 libPrlWl.so.1
-> +      ${if aarch64 then "" else "
+> +
+> +with lib;
+> +
+> +let
+> +
+> +  cfg = config.services.baget;
+> +
+> +  defaultConfig = {
 
-Indeed. In this case, I think we should only copy ```lib/libPrl*.0.0``` in the install phase.
+Yeah, this is an upstream configuration -- I don't remember exactly, but I think I set only options that BaGet requires on launch, and took them from documentation or an example config file.
