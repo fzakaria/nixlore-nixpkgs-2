@@ -1,19 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: replace some URLs with https variants + fix homepage redirects
-Date: Sat, 08 Jan 2022 17:20:01 +0000
-Message-ID: <153746.c1008069751@nixpkgs.nixlore.dev>
-In-Reply-To: <153746@nixpkgs.nixlore.dev>
-References: <153746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] BaGet package and service
+Date: Sat, 08 Jan 2022 17:20:04 +0000
+Message-ID: <154013.rc780687832@nixpkgs.nixlore.dev>
+In-Reply-To: <154013.rc780686395@nixpkgs.nixlore.dev>
+References: <154013@nixpkgs.nixlore.dev> <154013.rc780686395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153746#issuecomment-1008069751
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154013#discussion_r780687832
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For all Lua modules the nix file is generated from LuaRocks informations. So for example here: [luarocks.org/modules/jorj/cyrussasl](https://luarocks.org/modules/jorj/cyrussasl) the repo URL is using http which is taken from the rockspec file of the upstream project. No use changing it here, it will be changed back the next time the file is generated.
-> 
-> The same should be true for `node-packages.nix`
+> diff --git a/nixos/modules/services/web-apps/baget.nix b/nixos/modules/services/web-apps/baget.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +      wantedBy = [ "multi-user.target" ];
+> +      wants = [ "network-online.target" ];
+> +      after = [ "network.target" "network-online.target" ];
+> +      serviceConfig = {
+> +        ExecStart = "${pkgs.baget}/bin/BaGet";
+> +        WorkingDirectory = "/var/lib/baget";
+> +        DynamicUser = true;
+> +        PermissionsStartOnly = true;
 
-If the replacement script was used that is unfortunate but there is no point in fixing it manually back.
+one of the permission specifiers does just that; prefix a line with `+` and it'll run with full root privileges. you could eg
+```nix
+ExecStartPre = "+${writeScript "baget-pre-start" '' ... ''}"
+```
+there's a couple more that do other (more restricted) things, describe in the `systemd.service` manpage under ExecStart.
