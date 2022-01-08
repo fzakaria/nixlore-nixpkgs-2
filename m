@@ -1,15 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mercurialFull: skip an unstable experimental test, add maintainer
-Date: Sat, 08 Jan 2022 12:57:56 +0000
-Message-ID: <153998.c1007985328@nixpkgs.nixlore.dev>
-In-Reply-To: <153998@nixpkgs.nixlore.dev>
-References: <153998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr-exporter: init at 0.1.0 (3ce854a5)
+Date: Sat, 08 Jan 2022 13:00:19 +0000
+Message-ID: <153987.rc780666936@nixpkgs.nixlore.dev>
+In-Reply-To: <153987.rc780663485@nixpkgs.nixlore.dev>
+References: <153987@nixpkgs.nixlore.dev> <153987.rc780663485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153998#issuecomment-1007985328
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153987#discussion_r780666936
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mercurial mercurialFull
+> diff --git a/nixos/modules/services/networking/mtr-exporter/mtr-exporter.nix b/nixos/modules/services/networking/mtr-exporter/mtr-exporter.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +      enable = true;
+> +      serviceConfig = {
+> +        ExecStart = concatStringsSep " " ([
+> +          "${cfg.package}/bin/mtr-exporter"
+> +          "-mtr ${cfg.mtrPackage}/bin/mtr"
+> +          "-schedule '@every ${toString cfg.interval}s'"
+> +          "-bind ${cfg.address}:${toString cfg.port}"
+> +        ] ++ [ "--" ] ++ cfg.mtrFlags ++ [ cfg.target ]);
+
+Sure, why not.
