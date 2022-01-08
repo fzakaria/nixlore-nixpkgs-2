@@ -1,21 +1,20 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: 2.0.12 -> 2.0.14
-Date: Sat, 08 Jan 2022 00:24:32 +0000
-Message-ID: <153844.r847085369@nixpkgs.nixlore.dev>
-In-Reply-To: <153844@nixpkgs.nixlore.dev>
-References: <153844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] fio: add missing six dependency
+Date: Sat, 08 Jan 2022 00:27:27 +0000
+Message-ID: <153926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153844#pullrequestreview-847085369
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153926
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #153918.
 
-Mosquitto typically doesn't break in patch releases and changes do not appear to be risky to me as listed in changelog.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Someone running it once would be nice though.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153926
+base-commit: 36480448d470bf41bb21267cf9062a1542c4a95f
