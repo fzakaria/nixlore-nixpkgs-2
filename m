@@ -1,29 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtr-exporter: init at 0.1.0 (3ce854a5)
-Date: Sat, 08 Jan 2022 15:05:42 +0000
-Message-ID: <153987.rc780676660@nixpkgs.nixlore.dev>
-In-Reply-To: <153987.patch.7d988867ffbd@nixpkgs.nixlore.dev>
-References: <153987@nixpkgs.nixlore.dev> <153987.patch.7d988867ffbd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aegisub: add support for aarch64-linux
+Date: Sat, 08 Jan 2022 15:05:54 +0000
+Message-ID: <153925.c1008018914@nixpkgs.nixlore.dev>
+In-Reply-To: <153925@nixpkgs.nixlore.dev>
+References: <153925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153987#discussion_r780676660
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153925#issuecomment-1008018914
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/mtr-exporter.nix b/nixos/modules/services/networking/mtr-exporter.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +        interval = mkOption {
-> +          type = types.int;
-> +          default = 60;
-> +          description = "Interval between MTR checks in seconds.";
-> +        };
-> +
-> +        port = mkOption {
-> +          type = types.int;
+It seems to me that luajit has become a hard dependency in the upstream versions (that saying, Aegisub uses its FFI library). When using luajit on aarch64-linux, Aegisub crashes on startup with the following error:
 
-```suggestion
-          type = types.port;
 ```
+terminate called without an active exception
+[2]   IOT instruction (core dumped)  result/bin/aegisub
+```
+
+[This](https://gist.github.com/wegank/4499dce41162878bab18a0f5a41a5cb5) is the derivation file that I'm using. Not sure if it will work on x86_64-linux.
