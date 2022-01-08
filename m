@@ -1,27 +1,22 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtr-exporter: init at 0.1.0 (3ce854a5)
-Date: Sat, 08 Jan 2022 11:41:51 +0000
-Message-ID: <153987.rc780660975@nixpkgs.nixlore.dev>
-In-Reply-To: <153987.r847148087@nixpkgs.nixlore.dev>
-References: <153987@nixpkgs.nixlore.dev> <153987.r847148087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mdformat: 0.7.11 -> 0.7.12
+Date: Sat, 08 Jan 2022 11:42:31 +0000
+Message-ID: <153990.c1007968308@nixpkgs.nixlore.dev>
+In-Reply-To: <153990@nixpkgs.nixlore.dev>
+References: <153990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153987#discussion_r780660975
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153990#issuecomment-1007968308
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/mtr-exporter/mtr-exporter.nix b/nixos/modules/services/networking/mtr-exporter/mtr-exporter.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +        };
-> +      };
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.mtr-exporter = {
-> +      enable = true;
+Result of `nixpkgs-review pr 153990` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-this is the default, no need to set it explicitly
+  4 packages built:
+
+- python38Packages.mdformat
+- python38Packages.mypy-boto3-builder
+- python39Packages.mdformat
+- python39Packages.mypy-boto3-builder
