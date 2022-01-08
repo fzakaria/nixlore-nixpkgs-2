@@ -1,65 +1,47 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "drperceptron" <drperceptron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacs.pkgs.railgun: Remove package
-Date: Sat, 08 Jan 2022 07:59:21 +0000
-Message-ID: <153959.patch.42a688848938@nixpkgs.nixlore.dev>
-In-Reply-To: <153959@nixpkgs.nixlore.dev>
-References: <153959@nixpkgs.nixlore.dev>
+Subject: `.../vim-plugins/update.py` assumes experimental feature `nix-command` is enabled
+Date: Sat, 08 Jan 2022 08:00:42 +0000
+Message-ID: <153960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153959/commits/42a6888489388aade6b6ace55791588f31a77d37
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153960
+X-GitHub-Login: drperceptron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't build & seems unmaintained.
----
- .../emacs/elisp-packages/manual-packages.nix  |  2 --
- .../emacs/elisp-packages/railgun/default.nix  | 25 -------------------
- 2 files changed, 27 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs/elisp-packages/railgun/default.nix
+### Describe the bug
+When attempting to add a Vim plugin, `update.py` fails.
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index c9eda3a548a0..a2a38e60fc3c 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -225,8 +225,6 @@
-     };
-   };
- 
--  railgun = callPackage ./railgun { };
--
-   structured-haskell-mode = self.shm;
- 
-   sv-kalender = callPackage ./sv-kalender { };
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/railgun/default.nix b/pkgs/applications/editors/emacs/elisp-packages/railgun/default.nix
-deleted file mode 100644
-index 87a20caf9f07..000000000000
---- a/pkgs/applications/editors/emacs/elisp-packages/railgun/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ lib
--, trivialBuild
--, fetchFromGitHub
--, emacs
--}:
--
--trivialBuild {
--  pname = "railgun";
--  version= "0.pre+unstable=2012-10-17";
--
--  src = fetchFromGitHub {
--    owner = "mbriggs";
--    repo = "railgun.el";
--    rev = "66aaa1b091baef53a69d0d7425f48d184b865fb8";
--    hash = "sha256-0L+jFgrXEPMTptx53RDdyH4BiA+7uInHceXL0eROoAM=";
--  };
--
--  buildInputs = [ emacs ];
--
--  meta = with lib; {
--    homepage = "https://github.com/mbriggs/railgun.el";
--    description = "Propel yourself through a rails project with the power of magnets";
--    inherit (emacs.meta) platforms;
--  };
--}
+### Steps To Reproduce
+1. `cd pkgs/misc/vim-plugins`
+2. Run `./update.py`
+```
+...
+error: experimental Nix feature 'nix-command' is disabled; use '--extra-experimental-features nix-command' to override
+```
+
+### Expected behavior
+It updates `generated.nix` without error.
+
+### Additional context
+I believe previous developers have this feature enabled in their system/user Nix configuration.
+
+### Notify maintainers
+@figsoda
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.89, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(zxcv): `""`
+ - channels(root): `"nixos-21.11.335037.e67c94a1adb"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/153960
