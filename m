@@ -1,27 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.spacy: 3.2.1 fix
-Date: Sat, 08 Jan 2022 23:14:30 +0000
-Message-ID: <153771.rc780716272@nixpkgs.nixlore.dev>
-In-Reply-To: <153771.r847201616@nixpkgs.nixlore.dev>
-References: <153771@nixpkgs.nixlore.dev> <153771.r847201616@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jan 2022 23:15:02 +0000
+Message-ID: <153771.r847201616@nixpkgs.nixlore.dev>
+In-Reply-To: <153771@nixpkgs.nixlore.dev>
+References: <153771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153771#discussion_r780716272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153771#pullrequestreview-847201616
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yaspin/default.nix b/pkgs/development/python-modules/yaspin/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    termcolor
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
-
-Can you please check if we could use `pytestCheckHook`?
+New packages should have a maintainer set.
