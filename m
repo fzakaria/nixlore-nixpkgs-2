@@ -1,27 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] BaGet package and service
-Date: Sat, 08 Jan 2022 16:57:39 +0000
-Message-ID: <154013.rc780685871@nixpkgs.nixlore.dev>
-In-Reply-To: <154013.patch.74a88c4961fa@nixpkgs.nixlore.dev>
-References: <154013@nixpkgs.nixlore.dev> <154013.patch.74a88c4961fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] parallels: update support for Parallels Tools
+Date: Sat, 08 Jan 2022 17:01:29 +0000
+Message-ID: <153665.rc780686167@nixpkgs.nixlore.dev>
+In-Reply-To: <153665.rc780645270@nixpkgs.nixlore.dev>
+References: <153665@nixpkgs.nixlore.dev> <153665.rc780645270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154013#discussion_r780685871
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153665#discussion_r780686167
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/baget.nix b/nixos/modules/services/web-apps/baget.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/nixos/modules/virtualisation/parallels-guest.nix b/nixos/modules/virtualisation/parallels-guest.nix
+> @@ -45,34 +47,36 @@ in
 > [...]
-> +        };
-> +      };
-> +    };
-> +  };
-> +
-> +  configAttrs = recursiveUpdate defaultConfig cfg.extraConfig // { "ApiKey" = "REPLACE_WITH_API_KEY"; };
-> +
-> +  configFile = pkgs.writeText "appsettings.json" (builtins.toJSON configAttrs);
+> +        Option "NoMTRR"
+> +      '';
+>      };
+>  
+>      hardware.opengl.package = prl-tools;
+>      hardware.opengl.package32 = pkgs.pkgsi686Linux.linuxPackages.prl-tools.override { libsOnly = true; kernel = null; };
+> -    hardware.opengl.setLdLibraryPath = true;
+> +    hardware.opengl.extraPackages = [ pkgs.mesa.drivers ];
 
-better to use `pkgs.formats.json` to generate this, and as the type for `extraConfig`
+Seems that we should use the [VirGL 3D driver](https://virgil3d.github.io/) provided by Mesa instead.
