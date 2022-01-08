@@ -1,40 +1,89 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <muscaln@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] multimc: unstable-2021-09-08 -> 0.6.14
-Date: Sat, 08 Jan 2022 08:53:51 +0000
-Message-ID: <153967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] multimc: format
+Date: Sat, 08 Jan 2022 08:53:52 +0000
+Message-ID: <153967.patch.5b254c17cfe8@nixpkgs.nixlore.dev>
+In-Reply-To: <153967@nixpkgs.nixlore.dev>
+References: <153967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153967/commits/5b254c17cfe87af57fbca4649e19301ee81d6ff2
 X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-MultiMC debranded their source code. Also they removed some of things that required to make it work. Patches mostly reverts those changes.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153967
-base-commit: 048fd95f106ef4dca58ff01159207a027ab612d9
+ pkgs/games/multimc/default.nix | 38 +++++++++++++++++++++++++++++-----
+ 1 file changed, 33 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
+index 732a66ef8b41..ac6aa44254bf 100644
+--- a/pkgs/games/multimc/default.nix
++++ b/pkgs/games/multimc/default.nix
+@@ -1,10 +1,35 @@
+-{ lib, mkDerivation, fetchFromGitHub, cmake, jdk8, jdk, zlib, file, makeWrapper, xorg, libpulseaudio, qtbase, libGL, msaClientID ? "" }:
++{ lib
++, mkDerivation
++, fetchFromGitHub
++, cmake
++, jdk8
++, jdk
++, zlib
++, file
++, makeWrapper
++, xorg
++, libpulseaudio
++, qtbase
++, libGL
++, msaClientID ? ""
++}:
+ 
+ let
+-  libpath = with xorg; lib.makeLibraryPath [ libX11 libXext libXcursor libXrandr libXxf86vm libpulseaudio libGL ];
+-in mkDerivation rec {
++  gameLibraryPath = with xorg; lib.makeLibraryPath [
++    libX11
++    libXext
++    libXcursor
++    libXrandr
++    libXxf86vm
++    libpulseaudio
++    libGL
++  ];
++in
++  
++mkDerivation rec {
+   pname = "multimc";
+   version = "unstable-2021-09-08";
++  
+   src = fetchFromGitHub {
+     owner = "MultiMC";
+     repo = "MultiMC5";
+@@ -12,6 +37,7 @@ in mkDerivation rec {
+     sha256 = "3G9QPoAbC+uVfUYR0Kq6hnxl9c2mvCzIEYGjwfarQJ8=";
+     fetchSubmodules = true;
+   };
++  
+   nativeBuildInputs = [ cmake file makeWrapper ];
+   buildInputs = [ qtbase jdk8 zlib ];
+ 
+@@ -36,7 +62,7 @@ in mkDerivation rec {
+ 
+     # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
+     wrapProgram $out/bin/multimc \
+-      --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} \
++      --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${gameLibraryPath} \
+       --prefix PATH : ${lib.makeBinPath [ xorg.xrandr ]}
+   '';
+ 
+@@ -44,7 +70,9 @@ in mkDerivation rec {
+     homepage = "https://multimc.org/";
+     description = "A free, open source launcher for Minecraft";
+     longDescription = ''
+-      Allows you to have multiple, separate instances of Minecraft (each with their own mods, texture packs, saves, etc) and helps you manage them and their associated options with a simple interface.
++      Allows you to have multiple, separate instances of
++      Minecraft (each with their own mods, texture packs, saves, etc)
++      and helps you manage them and their associated options with a simple interface.
+     '';
+     platforms = platforms.linux;
+     license = licenses.asl20;
