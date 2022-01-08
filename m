@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv/check-meta: description may not end in period
-Date: Thu, 06 Jan 2022 02:24:29 +0000
-Message-ID: <123015.c1006233260@nixpkgs.nixlore.dev>
-In-Reply-To: <123015@nixpkgs.nixlore.dev>
-References: <123015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: Fix Blu-ray ISO playback
+Date: Sat, 08 Jan 2022 09:09:55 +0000
+Message-ID: <122597.c1007920221@nixpkgs.nixlore.dev>
+In-Reply-To: <122597@nixpkgs.nixlore.dev>
+References: <122597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123015#issuecomment-1006233260
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122597#issuecomment-1007920221
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Let's package `libudfread` separately (so other packages can use it and so it's visible to tools like `vulnix`): #153971
