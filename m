@@ -1,15 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uWSGI configuration generation fixes
-Date: Sat, 08 Jan 2022 08:08:24 +0000
-Message-ID: <153589.c1007907228@nixpkgs.nixlore.dev>
-In-Reply-To: <153589@nixpkgs.nixlore.dev>
-References: <153589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/teleport: init + tests
+Date: Sat, 08 Jan 2022 08:09:15 +0000
+Message-ID: <153825.rc780645170@nixpkgs.nixlore.dev>
+In-Reply-To: <153825.rc780420700@nixpkgs.nixlore.dev>
+References: <153825@nixpkgs.nixlore.dev> <153825.rc780420700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153589#issuecomment-1007907228
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825#discussion_r780645170
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to merge this tomorrow if no objections arise -- it's tested in production.
+> diff --git a/nixos/tests/teleport.nix b/nixos/tests/teleport.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +      services.teleport.enable = true;
+> +    };
+> +  };
+> +
+> +  testScript = ''
+> +    with subtest("start client after server is inititalized and accepting connections"):
+> +        server.wait_for_open_port("3025")
+> +        client.wait_for_open_port("3022")
+
+I got your point now! 👍🏻
