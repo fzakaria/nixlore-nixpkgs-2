@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obinskit: 1.1.8 -> 1.2.11
-Date: Sat, 08 Jan 2022 05:02:06 +0000
-Message-ID: <153692.merged.1641618126@nixpkgs.nixlore.dev>
-In-Reply-To: <153692@nixpkgs.nixlore.dev>
-References: <153692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.42 -> 0.3.43
+Date: Sat, 08 Jan 2022 05:05:14 +0000
+Message-ID: <153658.r847121715@nixpkgs.nixlore.dev>
+In-Reply-To: <153658@nixpkgs.nixlore.dev>
+References: <153658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153692
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153658#pullrequestreview-847121715
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf6c60cdf75f3643278bda3cc4d3ff31fab1463a.
+Approved.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
