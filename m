@@ -1,27 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prosody-filer: init at unstable-2021-05-24
-Date: Sat, 08 Jan 2022 15:45:15 +0000
-Message-ID: <153986.rc780679928@nixpkgs.nixlore.dev>
-In-Reply-To: <153986.rc780676407@nixpkgs.nixlore.dev>
-References: <153986@nixpkgs.nixlore.dev> <153986.rc780676407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr-exporter: init at 0.1.0 (3ce854a5)
+Date: Sat, 08 Jan 2022 15:50:29 +0000
+Message-ID: <153987.rc780680383@nixpkgs.nixlore.dev>
+In-Reply-To: <153987.rc780676613@nixpkgs.nixlore.dev>
+References: <153987@nixpkgs.nixlore.dev> <153987.rc780676613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153986#discussion_r780679928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153987#discussion_r780680383
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/prosody-filer.nix b/nixos/modules/services/web-apps/prosody-filer.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/nixos/modules/services/networking/mtr-exporter.nix b/nixos/modules/services/networking/mtr-exporter.nix
+> @@ -0,0 +1,79 @@
 > [...]
-> +      };
-> +    };
-> +  };
+> +        mtrFlags = mkOption {
+> +          type = with types; listOf str;
+> +          default = [];
+> +          example = ["-G1"];
+> +          description = "Additional flags to pass to MTR.";
+> +        };
 > +
-> +  config = mkIf cfg.enable {
-> +    services.prosody-filer.settings = {
-> +      listenport = mkDefault "127.0.0.1:5050";
-> +      uploadSubDir = mkDefault "upload/";
+> +        package = mkOption {
 
-Ah perfect. Thanks!
+Do overlays adequately cover that case? Or are package options worth having?
