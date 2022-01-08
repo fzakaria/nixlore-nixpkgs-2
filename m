@@ -1,48 +1,49 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] signal-desktop: 5.27.1 -> 5.29.1
-Date: Sat, 08 Jan 2022 13:07:55 +0000
-Message-ID: <154003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] signal-desktop: 5.27.1 -> 5.28.0
+Date: Sat, 08 Jan 2022 13:07:56 +0000
+Message-ID: <154003.patch.e06082eda06e@nixpkgs.nixlore.dev>
+In-Reply-To: <154003@nixpkgs.nixlore.dev>
+References: <154003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154003/commits/e06082eda06ee586de17e0a060e8cd0eddd20c69
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Status
+This update breaks Ozone/Wayland due to an Electron update [0].
+This isn't ideal but we cannot block Signal-Desktop updates indefinitely
+based on that. It's an upstream issue that is tracked by both
+Signal-Desktop [1] and Electron [2]. Unfortunately, there are no known
+fixes/workarounds yet.
 
-When I start Signal-Desktop on my system (Wayland without XWayland) it occasionally segfaults so it looks like this version isn't ready yet:
-```
-[13148483.755087] signal-desktop[3674961]: segfault at 7e801c4f000 ip 00005610aa0d3392 sp 00007ffcd29e9fa0 error 4 in signal-desktop[5610a943a000+6a11000]
-[13148529.849201] signal-desktop[3675089]: segfault at 7f348a37c000 ip 0000563adeaca392 sp 00007fffb88f3e50 error 4 in signal-desktop[563adde31000+6a11000]
-```
-Note:
-> New year, new initial setup screen. We've redesigned the initial setup screens just in time for 2022.
-
-Might break the test (TODO).
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[0]: https://github.com/signalapp/Signal-Desktop/commit/46ddcc50f9efbd492126dad9f215a2a66e39995b
+[1]: https://github.com/signalapp/Signal-Desktop/issues/5719
+[2]: https://github.com/electron/electron/issues/32436
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154003
-base-commit: cb6cc73cd107321a3db3a830d3612cf96c25594a
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index f1bcd1012797..612cb7b33f52 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -24,7 +24,7 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "5.27.1"; # Please backport all updates to the stable channel.
++  version = "5.28.0"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -34,7 +34,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "0z0v7q0rpxdx7ic78jv7wp1hq8nrfp51jjdr6d85x0hsfdj0z1mc";
++    sha256 = "0lv96gzzjdnb75aim9ys9v79gg1bgjc51avikssrxg5fnmi30n3k";
+   };
+ 
+   nativeBuildInputs = [
