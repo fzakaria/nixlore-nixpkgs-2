@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.types-requests: 2.27.0 -> 2.27.2
-Date: Sat, 08 Jan 2022 08:29:40 +0000
-Message-ID: <153929.merged.1641630580@nixpkgs.nixlore.dev>
-In-Reply-To: <153929@nixpkgs.nixlore.dev>
-References: <153929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gns3: 2.2.18 -> 2.2.28
+Date: Sat, 08 Jan 2022 08:31:42 +0000
+Message-ID: <153703.c1007914158@nixpkgs.nixlore.dev>
+In-Reply-To: <153703@nixpkgs.nixlore.dev>
+References: <153703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153703#issuecomment-1007914158
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d03c27efbd8f060e02bb6df132ec6d036371aa3a.
+@ofborg test gns3
