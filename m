@@ -1,64 +1,31 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] go, buildGoModule, buildGoPackage: default to 1.17
-Date: Sat, 08 Jan 2022 22:25:09 +0000
-Message-ID: <154059.patch.47a89959405e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] gopls: update vendorSha256
+Date: Sat, 08 Jan 2022 22:25:10 +0000
+Message-ID: <154059.patch.c76d51fcedff@nixpkgs.nixlore.dev>
 In-Reply-To: <154059@nixpkgs.nixlore.dev>
 References: <154059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154059/commits/47a89959405ea0c254cf0a16b1aec0a7baecdb46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154059/commits/c76d51fcedff5f8d68e1c3391ddf452edad1e974
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ pkgs/development/tools/gopls/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24ed89fdc883..684083d12ef8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12539,7 +12539,7 @@ with pkgs;
-     buildPackages = buildPackages // { stdenv = buildPackages.gcc8Stdenv; };
-   });
- 
--  go = go_1_16;
-+  go = go_1_17;
- 
-   go-repo-root = callPackage ../development/tools/go-repo-root { };
- 
-@@ -20844,30 +20844,20 @@ with pkgs;
-   buildGo116Package = callPackage ../development/go-packages/generic {
-     go = buildPackages.go_1_16;
-   };
--  # go_1_17 has go module changes which may not be portable
--  # across different go versions and/or platforms:
--  # https://github.com/NixOS/nixpkgs/issues/144667
--  #
--  # That's why `buildGoPackage != buildGo117Package`.
-   buildGo117Package = callPackage ../development/go-packages/generic {
-     go = buildPackages.go_1_17;
+diff --git a/pkgs/development/tools/gopls/default.nix b/pkgs/development/tools/gopls/default.nix
+index d541393a8946..ae813c0f6ee9 100644
+--- a/pkgs/development/tools/gopls/default.nix
++++ b/pkgs/development/tools/gopls/default.nix
+@@ -12,7 +12,7 @@ buildGoModule rec {
    };
  
--  buildGoPackage = buildGo116Package;
-+  buildGoPackage = buildGo117Package;
+   modRoot = "gopls";
+-  vendorSha256 = "sha256-nKjJjtVHk/RLIHI/5v8tO4RcaLLZhr0A6llYGsB0ifQ=";
++  vendorSha256 = "sha256-8osb5C5G58x9KWCxqiepmN6J0jp+q6aR+As/pJeeTKM=";
  
-   buildGo116Module = callPackage ../development/go-modules/generic {
-     go = buildPackages.go_1_16;
-   };
--  # go_1_17 has go module changes which may not be portable
--  # across different go versions and/or platforms:
--  # https://github.com/NixOS/nixpkgs/issues/144667
--  #
--  # That's why `buildGoModule != buildGo117Module`.
-   buildGo117Module = callPackage ../development/go-modules/generic {
-     go = buildPackages.go_1_17;
-   };
- 
--  buildGoModule = buildGo116Module;
-+  buildGoModule = buildGo117Module;
- 
-   go2nix = callPackage ../development/tools/go2nix { };
+   doCheck = false;
  
