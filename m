@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoronix-test-suite: 10.6.1 -> 10.8.0
-Date: Sat, 08 Jan 2022 15:04:38 +0000
-Message-ID: <153156.merged.1641654278@nixpkgs.nixlore.dev>
-In-Reply-To: <153156@nixpkgs.nixlore.dev>
-References: <153156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add parinfer-rust
+Date: Sat, 08 Jan 2022 16:07:26 +0000
+Message-ID: <153215.c1008043149@nixpkgs.nixlore.dev>
+In-Reply-To: <153215@nixpkgs.nixlore.dev>
+References: <153215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153156
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153215#issuecomment-1008043149
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ef985aa84f1c2b1da55a8a3ab341182c79c34eb.
+Ooh I didn't realize the package would just work. Nice! I pushed an alias.
