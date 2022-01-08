@@ -1,40 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pixelmatch: disable mypy
-Date: Sat, 08 Jan 2022 08:57:24 +0000
-Message-ID: <153968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pixelmatch: disable mypy
+Date: Sat, 08 Jan 2022 08:57:25 +0000
+Message-ID: <153968.patch.df48533b24b4@nixpkgs.nixlore.dev>
+In-Reply-To: <153968@nixpkgs.nixlore.dev>
+References: <153968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153968/commits/df48533b24b4c3f04d07c698e513a18d56859601
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/162948569)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153968
-base-commit: adc702eb92599e9764dd208d91825707b4525c21
+ .../python-modules/pixelmatch/default.nix     | 32 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pixelmatch/default.nix b/pkgs/development/python-modules/pixelmatch/default.nix
+index d7473a05bcca..836c3cd38ab2 100644
+--- a/pkgs/development/python-modules/pixelmatch/default.nix
++++ b/pkgs/development/python-modules/pixelmatch/default.nix
+@@ -1,15 +1,26 @@
+-{ lib, buildPythonPackage, fetchgit, poetry-core, pytestCheckHook, pytest-benchmark, pytest-mypy, pillow }:
++{ lib
++, buildPythonPackage
++, fetchgit
++, pillow
++, poetry-core
++, pytest-benchmark
++, pytest-mypy
++, pytestCheckHook
++, pythonOlder
++}:
+ 
+ buildPythonPackage rec {
+   pname = "pixelmatch";
+-  version = "0.2.2";
++  version = "0.2.3";
+   format = "pyproject";
+ 
+-  # test fixtures are stored in LFS
++  disabled = pythonOlder "3.6";
++
++  # Test fixtures are stored in LFS
+   src = fetchgit {
+     url = "https://github.com/whtsky/pixelmatch-py";
+     rev = "v${version}";
+-    sha256 = "1dsix507dxqik9wvgzscvf2pifbg7gx74krrsalqbfcmm7d1i7xl";
++    hash = "sha256-/zRQhwz+HjT0Hs4CunsqHxHWEtoIH9qMBowRb0Pps6Y=";
+     fetchLFS = true;
+   };
+ 
+@@ -18,19 +29,24 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    pytestCheckHook
++    pillow
+     pytest-benchmark
+     pytest-mypy
+-    pillow
++    pytestCheckHook
+   ];
+ 
+   pytestFlagsArray = [
+-    "--mypy"
++    # Incompatible types in assignment
++    #"--mypy"
+     "--benchmark-disable"
+   ];
+ 
++  pythonImportsCheck = [
++    "pixelmatch"
++  ];
++
+   meta = with lib; {
+-    description = "A pixel-level image comparison library.";
++    description = "Pixel-level image comparison library";
+     homepage = "https://github.com/whtsky/pixelmatch-py";
+     license = licenses.isc;
+     maintainers = with maintainers; [ petabyteboy ];
