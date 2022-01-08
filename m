@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] md-tangle: init at 1.9.1
-Date: Sat, 08 Jan 2022 23:06:54 +0000
-Message-ID: <129785.c1008174566@nixpkgs.nixlore.dev>
-In-Reply-To: <129785@nixpkgs.nixlore.dev>
-References: <129785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] test-driver.py: handle qemu process exit
+Date: Sat, 08 Jan 2022 23:06:56 +0000
+Message-ID: <129829.c1008174584@nixpkgs.nixlore.dev>
+In-Reply-To: <129829@nixpkgs.nixlore.dev>
+References: <129829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129785#issuecomment-1008174566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129829#issuecomment-1008174584
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
