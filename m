@@ -1,45 +1,37 @@
-From: "hartwork" <hartwork@users.noreply.github.com>
+From: "Sebastian Pipping" <sebastian@pipping.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uriparser: 0.9.5 -> 0.9.5 (security, fixes #153777)
-Date: Sat, 08 Jan 2022 18:59:16 +0000
-Message-ID: <154033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uriparser: 0.9.5 -> 0.9.5 (security, fixes #153777)
+Date: Sat, 08 Jan 2022 18:59:17 +0000
+Message-ID: <154033.patch.86b4d69a1488@nixpkgs.nixlore.dev>
+In-Reply-To: <154033@nixpkgs.nixlore.dev>
+References: <154033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154033/commits/86b4d69a1488057fee23e9809822c31eb91ad78b
 X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release including security fixes, see [change log](https://github.com/uriparser/uriparser/blob/uriparser-0.9.6/ChangeLog) for details.
-
-Fixes #153777
-
-CC @bosu
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154033
-base-commit: 048fd95f106ef4dca58ff01159207a027ab612d9
+ pkgs/development/libraries/uriparser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/uriparser/default.nix b/pkgs/development/libraries/uriparser/default.nix
+index db36e31ae874..0c48c6500c53 100644
+--- a/pkgs/development/libraries/uriparser/default.nix
++++ b/pkgs/development/libraries/uriparser/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "uriparser";
+-  version = "0.9.5";
++  version = "0.9.6";
+ 
+   # Release tarball differs from source tarball
+   src = fetchurl {
+     url = "https://github.com/uriparser/uriparser/releases/download/${pname}-${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "0v30qr5hl3xybl9nzwaw46kblwn94w5xpri22wanrrpjlzmn306x";
++    sha256 = "9ce4c3f151e78579f23937b44abecb428126863ad02e594e115e882353de905b";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
