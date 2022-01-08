@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] epson-escpr2: 1.1.42 -> 1.1.45
-Date: Sat, 08 Jan 2022 12:01:41 +0000
-Message-ID: <152815.merged.1641643301@nixpkgs.nixlore.dev>
-In-Reply-To: <152815@nixpkgs.nixlore.dev>
-References: <152815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update nginx packages
+Date: Sat, 08 Jan 2022 13:02:00 +0000
+Message-ID: <152566.c1007985878@nixpkgs.nixlore.dev>
+In-Reply-To: <152566@nixpkgs.nixlore.dev>
+References: <152566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152815
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152566#issuecomment-1007985878
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 9388dd514dbbf1d285834439dea783d1143a89e2.
+cc @ajs124 @dasJ @Mic92
