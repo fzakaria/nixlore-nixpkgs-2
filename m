@@ -1,44 +1,40 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvpn: 2.5.2 -> 2.5.5
-Date: Sat, 08 Jan 2022 18:16:20 +0000
-Message-ID: <154028.patch.75741425ce52@nixpkgs.nixlore.dev>
-In-Reply-To: <154028@nixpkgs.nixlore.dev>
-References: <154028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-template: replace sha256 with cargoLock
+Date: Sat, 08 Jan 2022 18:17:44 +0000
+Message-ID: <154029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154028/commits/75741425ce52a783a65dbbf9633bcb9451ec5c46
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154029
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, increase the minimum version that requires iproute2 (for documentation
-purposes only, since we are upgrading to a later version). Until 2.5.4, iproute2
-was required to set the MAC address on the VPN interface.
----
- pkgs/tools/networking/openvpn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Curious if Ofborg hates this.
 
-diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
-index 46375b60fe46..e2805f0ccf05 100644
---- a/pkgs/tools/networking/openvpn/default.nix
-+++ b/pkgs/tools/networking/openvpn/default.nix
-@@ -24,7 +24,7 @@ let
- 
-   generic = { version, sha256 }:
-     let
--      withIpRoute = stdenv.isLinux && (versionOlder version "2.5");
-+      withIpRoute = stdenv.isLinux && (versionOlder version "2.5.4");
-     in
-     stdenv.mkDerivation
-       rec {
-@@ -83,7 +83,7 @@ in
-   };
- 
-   openvpn = generic {
--    version = "2.5.2";
--    sha256 = "sha256-sSdDg2kB82Xvr4KrJJOWfhshwh60POmo2hACoXycHcg=";
-+    version = "2.5.5";
-+    sha256 = "sha256-EZvWn6AhCDj2zaonNpbcc476IA9FTb4R6237dd+2ADs=";
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154029
+base-commit: 048fd95f106ef4dca58ff01159207a027ab612d9
