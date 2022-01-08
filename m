@@ -1,36 +1,39 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] emacsPackages.tramp: 2.5.1 -> 2.5.2
-Date: Sat, 08 Jan 2022 21:44:44 +0000
-Message-ID: <154055.patch.ce9d3bee88fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] emacsPackages.bqn-mode: 0.pre+date=2021-12-03 -> 0.pre+date=2022-01-07
+Date: Sat, 08 Jan 2022 21:44:45 +0000
+Message-ID: <154055.patch.6ee417ace669@nixpkgs.nixlore.dev>
 In-Reply-To: <154055@nixpkgs.nixlore.dev>
 References: <154055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154055/commits/ce9d3bee88fd01fc4f8e8ec911a1778f6479091c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154055/commits/6ee417ace669ff6f051d00797046dc11c694cbc7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs/elisp-packages/tramp/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../editors/emacs/elisp-packages/bqn-mode/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix b/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix
-index fee2cca6926a..b898a4461621 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/bqn-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/bqn-mode/default.nix
+index 026136d21ea7..80e1b7d115df 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/bqn-mode/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/bqn-mode/default.nix
+@@ -5,13 +5,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "tramp";
--  version = "2.5.1";
-+  version = "2.5.2";
+ trivialBuild {
+   pname = "bqn-mode";
+-  version = "0.pre+date=2021-12-03";
++  version = "0.pre+date=2022-01-07";
  
-   src = fetchurl {
-     url = "mirror://gnu/tramp/${pname}-${version}.tar.gz";
--    hash = "sha256-+jjWBcj2dP9Xyj4dzpAX86KnajVa9eFDcjD9xTw6vks=";
-+    hash = "sha256-vSwU484g+WahCJXG8T/efT2k1w0nVbeK3dS1Ee2res4=";
+   src = fetchFromGitHub {
+     owner = "museoa";
+     repo = "bqn-mode";
+-    rev = "38fba1193e0d1101f3b90bd76e419c011651ad6f";
+-    sha256 = "0fdfz3kmrdgmx2i6fgrrj1cvapvrgnc3ahnwx3aayrpl1f091439";
++    rev = "86ef8b4d32d272b2765cd4a6e6e0b70a4f3e99a2";
++    hash = "sha256-6ygV/iNzzpZ77w+Dh/snHAzUxrbfaU9TxuNOtJK6pNQ=";
    };
  
-   buildInputs = [
+   meta = with lib; {
