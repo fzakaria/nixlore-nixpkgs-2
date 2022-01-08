@@ -1,17 +1,15 @@
-From: "liketechnik" <liketechnik@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LD_LIBRARY_PATH not set correctly,causing plasmasession to not start
-Date: Fri, 07 Jan 2022 21:25:56 +0000
-Message-ID: <118802.c1007752246@nixpkgs.nixlore.dev>
-In-Reply-To: <118802@nixpkgs.nixlore.dev>
-References: <118802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: prevent build result from being garbage-collected in switch
+Date: Sat, 08 Jan 2022 23:07:20 +0000
+Message-ID: <118946.c1008174720@nixpkgs.nixlore.dev>
+In-Reply-To: <118946@nixpkgs.nixlore.dev>
+References: <118946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118802#issuecomment-1007752246
-X-GitHub-Login: liketechnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118946#issuecomment-1008174720
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After latest update it now workd without the workaround. My bad, just the usual brokeness of updating plasma
-
-That means if I'm currently hitting this issue again (on 21.11), I'll just have to wait with updating for some time, and at a later point the updates will just start working again?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
