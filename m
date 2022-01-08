@@ -1,40 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] signal-desktop: 5.29.0 -> 5.29.1
-Date: Sat, 08 Jan 2022 13:07:58 +0000
-Message-ID: <154003.patch.eeb0e220cddb@nixpkgs.nixlore.dev>
-In-Reply-To: <154003@nixpkgs.nixlore.dev>
-References: <154003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr-exporter: init at 0.1.0 (3ce854a5)
+Date: Sat, 08 Jan 2022 13:08:32 +0000
+Message-ID: <153987.r847153995@nixpkgs.nixlore.dev>
+In-Reply-To: <153987@nixpkgs.nixlore.dev>
+References: <153987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154003/commits/eeb0e220cddb17b00f7f84e25dbd036520c27a22
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153987#pullrequestreview-847153995
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 6cd0edaf53a6..5ed9c192b68a 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -24,7 +24,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.29.0"; # Please backport all updates to the stable channel.
-+  version = "5.29.1"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -34,7 +34,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "01h90s238xls0c87aknd82j96ja8if06xl5imfxajgcsdjvxwb4a";
-+    sha256 = "1a56mnmv0lnizmd4dl8fya3mdsy0jy5qr5bqb72m9cipq0069alc";
-   };
- 
-   nativeBuildInputs = [
+the derivation for mtr-exporter looks much better now too, hadn't even looked too closely at first! :+1:
