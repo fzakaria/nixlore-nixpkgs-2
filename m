@@ -1,40 +1,96 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_speechd:_0.10.2_=E2=86=92_0.11.0?=
-Date: Sat, 08 Jan 2022 21:20:06 +0000
-Message-ID: <154050@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_speechd:_0.10.2_=E2=86=92_0.11.1?=
+Date: Sat, 08 Jan 2022 21:20:07 +0000
+Message-ID: <154050.patch.3ace1a91eca7@nixpkgs.nixlore.dev>
+In-Reply-To: <154050@nixpkgs.nixlore.dev>
+References: <154050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154050/commits/3ace1a91eca77224ebf79a36699f6389cca831b5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/brailcom/speechd/releases/tag/0.11.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/brailcom/speechd/releases/tag/0.11.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154050
-base-commit: a142f0a0046ae65c05e8a2e403b9097054e798ad
+ .../development/libraries/speechd/default.nix | 32 +++++--------------
+ 1 file changed, 8 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
+index 80034a5a9cf0..3dbfdd8cdfa5 100644
+--- a/pkgs/development/libraries/speechd/default.nix
++++ b/pkgs/development/libraries/speechd/default.nix
+@@ -1,8 +1,8 @@
+-{ lib, stdenv
++{ stdenv
++, lib
+ , substituteAll
+ , pkg-config
+ , fetchurl
+-, fetchpatch
+ , python3Packages
+ , gettext
+ , itstool
+@@ -27,24 +27,13 @@
+ let
+   inherit (lib) optional optionals;
+   inherit (python3Packages) python pyxdg wrapPython;
+-
+-  # speechd hard-codes espeak, even when built without support for it.
+-  selectedDefaultModule =
+-    if withEspeak then
+-      "espeak-ng"
+-    else if withPico then
+-      "pico"
+-    else if withFlite then
+-      "flite"
+-    else
+-      throw "You need to enable at least one output module.";
+ in stdenv.mkDerivation rec {
+   pname = "speech-dispatcher";
+-  version = "0.10.2";
++  version = "0.11.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/brailcom/speechd/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-sGMZ8gHhXlbGKWZTr1vPwwDLNI6XLVF9+LBurHfq4tw=";
++    sha256 = "sha256-0doS7T2shPE3mbai7Dm6LTyiGoST9E3BhVvQupbC3cY=";
+   };
+ 
+   patches = [
+@@ -52,13 +41,6 @@ in stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       utillinux = util-linux;
+     })
+-
+-    # Fix build with Glib 2.68
+-    # https://github.com/brailcom/speechd/pull/462
+-    (fetchpatch {
+-      url = "https://github.com/brailcom/speechd/commit/a2faab416e42cbdf3d73f98578a89eb7a235e25a.patch";
+-      sha256 = "8Q7tUdKKBBtgXZZnj59OcJOkrCNeBR9gkBjhKlpW0hQ=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
+@@ -108,7 +90,6 @@ in stdenv.mkDerivation rec {
+   ;
+ 
+   postPatch = ''
+-    substituteInPlace config/speechd.conf --replace "DefaultModule espeak" "DefaultModule ${selectedDefaultModule}"
+     substituteInPlace src/modules/pico.c --replace "/usr/share/pico/lang" "${svox}/share/pico/lang"
+   '';
+ 
+@@ -122,7 +103,10 @@ in stdenv.mkDerivation rec {
+     description = "Common interface to speech synthesis";
+     homepage = "https://devel.freebsoft.org/speechd";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ berce ];
++    maintainers = with maintainers; [
++      berce
++      jtojnar
++    ];
+     platforms = platforms.linux;
+   };
+ }
