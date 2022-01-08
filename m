@@ -1,15 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.11] pipewire: 0.3.40 -> 0.3.42
-Date: Sat, 08 Jan 2022 18:50:48 +0000
-Message-ID: <153124.closed.1641667848@nixpkgs.nixlore.dev>
-In-Reply-To: <153124@nixpkgs.nixlore.dev>
-References: <153124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add parinfer-rust
+Date: Sat, 08 Jan 2022 19:24:40 +0000
+Message-ID: <153215.r847188880@nixpkgs.nixlore.dev>
+In-Reply-To: <153215@nixpkgs.nixlore.dev>
+References: <153215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153124
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153215#pullrequestreview-847188880
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
