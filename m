@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nexus: 3.32.0-03 -> 3.37.3-02
-Date: Sat, 08 Jan 2022 17:02:01 +0000
-Message-ID: <154012.merged.1641661321@nixpkgs.nixlore.dev>
-In-Reply-To: <154012@nixpkgs.nixlore.dev>
-References: <154012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] BaGet package and service
+Date: Sat, 08 Jan 2022 17:03:32 +0000
+Message-ID: <154013.rc780686395@nixpkgs.nixlore.dev>
+In-Reply-To: <154013.patch.74a88c4961fa@nixpkgs.nixlore.dev>
+References: <154013@nixpkgs.nixlore.dev> <154013.patch.74a88c4961fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154012
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154013#discussion_r780686395
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 180d0d594343a80ae4b6cf8ff2cf58124330bd50.
+> diff --git a/nixos/modules/services/web-apps/baget.nix b/nixos/modules/services/web-apps/baget.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +      wantedBy = [ "multi-user.target" ];
+> +      wants = [ "network-online.target" ];
+> +      after = [ "network.target" "network-online.target" ];
+> +      serviceConfig = {
+> +        ExecStart = "${pkgs.baget}/bin/BaGet";
+> +        WorkingDirectory = "/var/lib/baget";
+> +        DynamicUser = true;
+> +        PermissionsStartOnly = true;
+
+this was deprecated a while ago in favor of permission specifiers in `Exec*` lines. don't think there's a way to generate those with the systemd module though.
