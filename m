@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.18.3 -> 0.19.0
-Date: Sat, 08 Jan 2022 19:22:18 +0000
-Message-ID: <154024.merged.1641669738@nixpkgs.nixlore.dev>
-In-Reply-To: <154024@nixpkgs.nixlore.dev>
-References: <154024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.formbox: 0.1.0 -> 0.3.0
+Date: Sat, 08 Jan 2022 19:26:12 +0000
+Message-ID: <153966.r847189020@nixpkgs.nixlore.dev>
+In-Reply-To: <153966@nixpkgs.nixlore.dev>
+References: <153966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154024
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153966#pullrequestreview-847189020
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9249829f81fd00083d39fb543ecd7b76fc904020.
+commit message should be:
+```
+python3Packages.formbox: 0.1.0 -> 0.2.0
+```
