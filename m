@@ -1,39 +1,43 @@
-From: "Joel" <joel@joel.tokyo>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iso-codes: 4.6.0. -> 4.9.0
-Date: Sat, 08 Jan 2022 00:16:41 +0000
-Message-ID: <153924.patch.294c21181833@nixpkgs.nixlore.dev>
-In-Reply-To: <153924@nixpkgs.nixlore.dev>
-References: <153924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aegisub: add support for aarch64-linux
+Date: Sat, 08 Jan 2022 00:18:39 +0000
+Message-ID: <153925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153924/commits/294c211818331eae1d118bb574f0ef144d6f75d1
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153925
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/iso-codes/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/iso-codes/default.nix b/pkgs/development/libraries/iso-codes/default.nix
-index 75ace8097c9b..1b4396bfee07 100644
---- a/pkgs/development/libraries/iso-codes/default.nix
-+++ b/pkgs/development/libraries/iso-codes/default.nix
-@@ -1,12 +1,12 @@
--{lib, stdenv, fetchurl, gettext, python3}:
-+{ lib, stdenv, fetchurl, gettext, python3 }:
- 
- stdenv.mkDerivation rec {
-   pname = "iso-codes";
--  version = "4.6.0";
-+  version = "4.9.0";
- 
-   src = fetchurl {
--    url = "https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/${pname}-${version}/${pname}-${pname}-${version}.tar.bz2";
--    sha256 = "sha256-Ivd5538QpTFXP2r6ca/g12IZ0ZW1nduu0z4kiSb9Mxs=";
-+    url = "https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v${version}/${pname}-v${version}.tar.gz";
-+    sha256 = "02lq602ghws423w04jsyjr92p0nmrfp59n1m5hbbi1c6fhxryghc";
-   };
- 
-   patchPhase = ''
+This pull request adds support for more platforms to Aegisub, including aarch64-linux, by using Debian's [patch](https://sources.debian.org/patches/aegisub/3.2.2+dfsg-6/remove-vendor-luajit-dependency.patch/) to remove the vendor luajit dependency in the package. Fully tested on aarch64-linux.
+
+As the Aegisub's website has been [down for one year](https://tracker.debian.org/pkg/aegisub), this pull request also proposes to switch to the official GitHub repository.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153925
+base-commit: df6bc254d20eac663fed46d042223990ac64a826
