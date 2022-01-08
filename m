@@ -1,43 +1,57 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "Matej Urbas" <matej.urbas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubyPackages.imap-backup: init at 4.1.2
-Date: Sat, 08 Jan 2022 19:14:45 +0000
-Message-ID: <154034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages.imap-backup: init at 4.1.2
+Date: Sat, 08 Jan 2022 19:14:46 +0000
+Message-ID: <154034.patch.d8f76b3b86b6@nixpkgs.nixlore.dev>
+In-Reply-To: <154034@nixpkgs.nixlore.dev>
+References: <154034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154034/commits/d8f76b3b86b61dadbf2c8435154355bdc69dc129
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `imap-backup` gem has not yet been packages in nixpkgs.
-
-###### Things done
-
-Ran `bin/imap-backup setup` and `bin/imap-backup`, which successfully backed up my IMAP folders.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154034
-base-commit: d8c384e6b81598689e0e96b341f1b149a88a2ddc
+ pkgs/top-level/ruby-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index 3a7c16c08714..6b0aedbafba2 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -1311,6 +1311,17 @@
+     };
+     version = "0.1.4";
+   };
++  imap-backup = {
++    dependencies = ["highline" "mail" "os" "rake" "thor"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "sha256-rdhY5MKSS6mtgoh+OJ6fNx66vs4Ul2OATY7jNkuyxnc=";
++      type = "gem";
++    };
++    version = "4.1.2";
++  };
+   jaro_winkler = {
+     groups = ["default"];
+     platforms = [];
+@@ -1914,6 +1925,16 @@
+     };
+     version = "1.0.1";
+   };
++  os = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "sha256-V4FtajNOe9au0Ej0sDCCJsX7AnQztn2QqatDXzUQjT8=";
++      type = "gem";
++    };
++    version = "1.1.4";
++  };
+   osx_keychain = {
+     dependencies = ["RubyInline"];
+     groups = ["default"];
