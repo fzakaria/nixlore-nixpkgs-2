@@ -1,10 +1,12 @@
-From: "TommyLuco" <TommyLuco@users.noreply.github.com>
+From: "TommyLuco" <77845290+TommyLuco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update greetd.nix
-Date: Sat, 08 Jan 2022 13:21:05 +0000
-Message-ID: <154005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update greetd.nix
+Date: Sat, 08 Jan 2022 13:21:06 +0000
+Message-ID: <154005.patch.3afd59f3284c@nixpkgs.nixlore.dev>
+In-Reply-To: <154005@nixpkgs.nixlore.dev>
+References: <154005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154005/commits/3afd59f3284c97573c245b1de61ca865bbbd77a3
 X-GitHub-Login: TommyLuco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,20 @@ Content-Transfer-Encoding: 8bit
 VT default = 7;
 This should be the default to prevent systemd messages appearing in the greeter. Especially when using tuigreet.
 TTY1 is in use for systemd message and the default TTY.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154005
-base-commit: 7d885432343b04661e0e2828eee657b172a184f1
+ nixos/modules/services/display-managers/greetd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
+index 895961707d36..c712256c6236 100644
+--- a/nixos/modules/services/display-managers/greetd.nix
++++ b/nixos/modules/services/display-managers/greetd.nix
+@@ -34,7 +34,7 @@ in
+ 
+     vt = mkOption  {
+       type = types.int;
+-      default = 1;
++      default = 7;
+       description = ''
+         The virtual console (tty) that greetd should use. This option also disables getty on that tty.
+       '';
