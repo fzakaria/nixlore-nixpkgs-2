@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.typesystem: 0.2.4 -> 0.4.1, python3Packages.orm: 0.1.5 -> 0.3.1
-Date: Sat, 08 Jan 2022 19:08:53 +0000
-Message-ID: <153992.r847187658@nixpkgs.nixlore.dev>
-In-Reply-To: <153992@nixpkgs.nixlore.dev>
-References: <153992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.enamlx: 0.5.0 -> 0.6.0
+Date: Sat, 08 Jan 2022 19:09:06 +0000
+Message-ID: <153982.r847187671@nixpkgs.nixlore.dev>
+In-Reply-To: <153982@nixpkgs.nixlore.dev>
+References: <153982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153992#pullrequestreview-847187658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153982#pullrequestreview-847187671
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 153992 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+Result of nixpkgs-review pr 153982 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-- python38Packages.orm
-- python38Packages.typesystem
-- python39Packages.orm
-- python39Packages.typesystem
+- inkcut
+- inkscape-extensions.inkcut
+- python38Packages.enamlx
+- python39Packages.enamlx
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
