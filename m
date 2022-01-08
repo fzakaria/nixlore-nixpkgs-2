@@ -1,19 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.jellyfish: 0.8.9 -> 0.9.0
-Date: Sat, 08 Jan 2022 22:36:53 +0000
-Message-ID: <153930.r847199948@nixpkgs.nixlore.dev>
-In-Reply-To: <153930@nixpkgs.nixlore.dev>
-References: <153930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polymc: init at 1.0.4
+Date: Sat, 08 Jan 2022 22:46:36 +0000
+Message-ID: <154051.rc780714535@nixpkgs.nixlore.dev>
+In-Reply-To: <154051.patch.f4ef264724d8@nixpkgs.nixlore.dev>
+References: <154051@nixpkgs.nixlore.dev> <154051.patch.f4ef264724d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153930#pullrequestreview-847199948
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154051#discussion_r780714535
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/polymc/default.nix b/pkgs/games/polymc/default.nix
+> @@ -23,34 +23,44 @@ in mkDerivation rec {
+> [...]
+> -    homepage = "https://multimc.org/";
+> +    homepage = "https://polymc.org/";
+>      description = "A free, open source launcher for Minecraft";
+>      longDescription = ''
+>        Allows you to have multiple, separate instances of Minecraft (each with their own mods, texture packs, saves, etc) and helps you manage them and their associated options with a simple interface.
+>      '';
+>      platforms = platforms.linux;
+>      license = licenses.asl20;
 
-`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+```suggestion
+    license = licenses.gpl3Plus;
+```
+Per upstream.
