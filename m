@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: do not resolve flake path
-Date: Sat, 08 Jan 2022 10:10:48 +0000
-Message-ID: <153515.c1007943430@nixpkgs.nixlore.dev>
-In-Reply-To: <153515@nixpkgs.nixlore.dev>
-References: <153515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] novnc: init at 1.3.0
+Date: Sat, 08 Jan 2022 11:37:17 +0000
+Message-ID: <153540.c1007967286@nixpkgs.nixlore.dev>
+In-Reply-To: <153540@nixpkgs.nixlore.dev>
+References: <153540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153515#issuecomment-1007943430
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153540#issuecomment-1007967286
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome work, I ran into this a couple of times but I was too lazy to debug it, glad to see it was fixed :tada:
+This is a bit strange. Is this just a Javascript lib, or an executable script too?
