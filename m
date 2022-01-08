@@ -1,39 +1,53 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] elisp misc updates
-Date: Sat, 08 Jan 2022 21:44:42 +0000
-Message-ID: <154055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] emacsPackages.apheleia: 1.1.2+unstable=2021-10-03 -> 1.2
+Date: Sat, 08 Jan 2022 21:44:43 +0000
+Message-ID: <154055.patch.34b6ed857301@nixpkgs.nixlore.dev>
+In-Reply-To: <154055@nixpkgs.nixlore.dev>
+References: <154055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154055/commits/34b6ed85730156d554ed2adaf4656f6c302050ce
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154055
-base-commit: acae534d06565ee054916bfb3c747a188ba1f203
+ .../emacs/elisp-packages/apheleia/default.nix        | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix b/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
+index 0d9028e59fc9..e7d673e3391b 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
+@@ -7,13 +7,13 @@
+ 
+ trivialBuild rec {
+   pname = "apheleia";
+-  version = "1.1.2+unstable=2021-10-03";
++  version = "1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "raxod502";
+     repo = pname;
+-    rev = "8b9d576f2fda10d0c9051fc03c1eb1d9791e32fd";
+-    hash = "sha256-QwGlCdHBll16mbfQxGw1EORZFUxYCZSt8ThYTTGjRpo=";
++    rev = "v${version}";
++    hash = "sha256-yd9yhQOs0+RB8RKaXnV/kClDm8cO97RkC8yw5b8IKRo=";
+   };
+ 
+   buildInputs = [
+@@ -23,8 +23,12 @@ trivialBuild rec {
+   meta = with lib; {
+     homepage = "https://github.com/raxod502/apheleia";
+     description = "Asynchronous buffer reformat";
++    longDescription = ''
++      Run code formatter on buffer contents without moving point, using RCS
++      patches and dynamic programming.
++    '';
+     license = licenses.mit;
+     maintainers = with maintainers; [ AndersonTorres leungbk ];
+-    platforms = emacs.meta.platforms;
++    inherit (emacs.meta) platforms;
+   };
+ }
