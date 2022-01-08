@@ -1,15 +1,16 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] multimc: unstable-2021-09-08 -> 0.6.14
-Date: Sat, 08 Jan 2022 22:55:52 +0000
-Message-ID: <153967.closed.1641682552@nixpkgs.nixlore.dev>
-In-Reply-To: <153967@nixpkgs.nixlore.dev>
-References: <153967@nixpkgs.nixlore.dev>
+Subject: Re: sumneko-lua-language-server build fails on a Darwin system
+Date: Sat, 08 Jan 2022 22:56:33 +0000
+Message-ID: <153804.c1008172023@nixpkgs.nixlore.dev>
+In-Reply-To: <153804@nixpkgs.nixlore.dev>
+References: <153804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153967
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153804#issuecomment-1008172023
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for pinging. I do not own an Intel Macos but I hope I can fix this issue with PR https://github.com/NixOS/nixpkgs/pull/154062 .
+Can you please check if my PR fixes the issue.
