@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] aws-sdk-cpp: fix cmake config
-Date: Sat, 08 Jan 2022 10:51:51 +0000
-Message-ID: <153836.merged.1641639111@nixpkgs.nixlore.dev>
-In-Reply-To: <153836@nixpkgs.nixlore.dev>
-References: <153836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flux-led: 0.27.40 -> 0.27.43
+Date: Sat, 08 Jan 2022 10:52:25 +0000
+Message-ID: <153976.merged.1641639145@nixpkgs.nixlore.dev>
+In-Reply-To: <153976@nixpkgs.nixlore.dev>
+References: <153976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153836
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153976
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as ad484cca94e82df332076df49b1677dc089d9235.
+Merged into master as 5626c63c2857692bebbc06fd7ca825671035b011.
