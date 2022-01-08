@@ -1,39 +1,48 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lvm2-2_02: fix build
-Date: Sat, 08 Jan 2022 20:19:33 +0000
-Message-ID: <154041.patch.ceae285c5f87@nixpkgs.nixlore.dev>
-In-Reply-To: <154041@nixpkgs.nixlore.dev>
-References: <154041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timg: 1.4.2 -> 1.4.3
+Date: Sat, 08 Jan 2022 20:20:40 +0000
+Message-ID: <154042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154041/commits/ceae285c5f8779427f8d71c26630fefb3a60ba63
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154042
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2cc29125a722d913a80aaf94c51bdd72219aac07 updated this without taking
-account for the older version of the package still around.
----
- pkgs/os-specific/linux/lvm2/common.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Update version. Also include openslide support. The needed
+dependency library became available since last release thanks
+to @lromor.
 
-diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
-index 5ee368c242fd..0749292531bb 100644
---- a/pkgs/os-specific/linux/lvm2/common.nix
-+++ b/pkgs/os-specific/linux/lvm2/common.nix
-@@ -66,9 +66,13 @@ stdenv.mkDerivation rec {
-     substituteInPlace scripts/lvm2_activation_generator_systemd_red_hat.c \
-       --replace /usr/bin/udevadm /run/current-system/systemd/bin/udevadm
-     # https://github.com/lvmteam/lvm2/issues/36
-+  '' + lib.optionalString (lib.versionOlder version "2.03.14") ''
-+    substituteInPlace udev/69-dm-lvm-metad.rules.in \
-+      --replace "(BINDIR)/systemd-run" /run/current-system/systemd/bin/systemd-run
-+  '' + lib.optionalString (lib.versionAtLeast version "2.03.14") ''
-     substituteInPlace udev/69-dm-lvm.rules.in \
-       --replace "/usr/bin/systemd-run" /run/current-system/systemd/bin/systemd-run
--
-+  '' + ''
-     substituteInPlace make.tmpl.in --replace "@systemdsystemunitdir@" "$out/lib/systemd/system"
-   '' + lib.optionalString (lib.versionAtLeast version "2.03") ''
-     substituteInPlace libdm/make.tmpl.in --replace "@systemdsystemunitdir@" "$out/lib/systemd/system"
+Signed-off-by: Henner Zeller <h.zeller@acm.org>
+
+###### Motivation for this change
+
+Update to latest version.
+(I am owner of this package)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154042
+base-commit: 0a19fe8310099fe1857e1be505df7db97da9d035
