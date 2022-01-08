@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixes #106455:eclipse internal browser cannot open https sites
-Date: Sat, 08 Jan 2022 23:06:57 +0000
-Message-ID: <127786.c1008174590@nixpkgs.nixlore.dev>
-In-Reply-To: <127786@nixpkgs.nixlore.dev>
-References: <127786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wikidpad: init wikidpad-master-2019-07-31
+Date: Sat, 08 Jan 2022 23:06:59 +0000
+Message-ID: <127724.c1008174600@nixpkgs.nixlore.dev>
+In-Reply-To: <127724@nixpkgs.nixlore.dev>
+References: <127724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127786#issuecomment-1008174590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127724#issuecomment-1008174600
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
