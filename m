@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm: 6.2 -> 6.3
-Date: Sat, 08 Jan 2022 00:00:17 +0000
-Message-ID: <153894.merged.1641600017@nixpkgs.nixlore.dev>
-In-Reply-To: <153894@nixpkgs.nixlore.dev>
-References: <153894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.hashicorp.terraform: 2.17.0 -> 2.18.0
+Date: Sat, 08 Jan 2022 00:03:36 +0000
+Message-ID: <153906.merged.1641600216@nixpkgs.nixlore.dev>
+In-Reply-To: <153906@nixpkgs.nixlore.dev>
+References: <153906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153906
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dada50c25954d2dff05e971073ca6ff42fab1ca6.
+Merged into master as ec66a6a08f2f5f50eaa92e16eec19f0a119a108e.
