@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pynetbox: 6.4.1 -> 6.5.0
-Date: Sat, 08 Jan 2022 04:58:22 +0000
-Message-ID: <153945.r847121292@nixpkgs.nixlore.dev>
-In-Reply-To: <153945@nixpkgs.nixlore.dev>
-References: <153945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obinskit: 1.1.8 -> 1.2.11
+Date: Sat, 08 Jan 2022 05:02:06 +0000
+Message-ID: <153692.merged.1641618126@nixpkgs.nixlore.dev>
+In-Reply-To: <153692@nixpkgs.nixlore.dev>
+References: <153692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153945#pullrequestreview-847121292
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153692
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 153945 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.pynetbox
-- python39Packages.pynetbox
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as cf6c60cdf75f3643278bda3cc4d3ff31fab1463a.
