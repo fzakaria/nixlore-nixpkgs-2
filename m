@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Per-user packages fail to install with altered user.name
-Date: Thu, 06 Jan 2022 14:41:34 +0000
-Message-ID: <107353.c1006643541@nixpkgs.nixlore.dev>
-In-Reply-To: <107353@nixpkgs.nixlore.dev>
-References: <107353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/release-process: remove
+Date: Sat, 08 Jan 2022 06:53:53 +0000
+Message-ID: <107140.c1007898336@nixpkgs.nixlore.dev>
+In-Reply-To: <107140@nixpkgs.nixlore.dev>
+References: <107140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107353#issuecomment-1006643541
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107140#issuecomment-1007898336
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/etc-profiles-per-user-user/17004/2
+Any updates on this? Looks like it's a good idea to remove unnecessary info about release process in the manual.
