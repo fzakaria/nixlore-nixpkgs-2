@@ -1,41 +1,55 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tautulli: add some missing files, update licence and update 2.8.0 -> 2.8.1
-Date: Sat, 08 Jan 2022 15:52:47 +0000
-Message-ID: <154019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tautulli: add some missing files and update licence
+Date: Sat, 08 Jan 2022 15:52:48 +0000
+Message-ID: <154019.patch.417101172d11@nixpkgs.nixlore.dev>
+In-Reply-To: <154019@nixpkgs.nixlore.dev>
+References: <154019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154019/commits/417101172d118da24deb027aad999be8013f2e7d
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes the update message and also adds changelogs to the menu.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154019
-base-commit: 27d2fe1e69deb1894f9113a1fe2ca43fb89c8ad1
+ pkgs/servers/tautulli/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
+index 96f8dca234fe..2dea927fca91 100644
+--- a/pkgs/servers/tautulli/default.nix
++++ b/pkgs/servers/tautulli/default.nix
+@@ -16,8 +16,13 @@ buildPythonApplication rec {
+   };
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin $out/libexec/tautulli
+-    cp -R contrib data lib plexpy Tautulli.py $out/libexec/tautulli
++    cp -R contrib data lib plexpy Tautulli.py CHANGELOG.md $out/libexec/tautulli
++
++    echo "master" > $out/libexec/tautulli/branch.txt
++    echo "v${version}" > $out/libexec/tautulli/version.txt
+ 
+     # Can't just symlink to the main script, since it uses __file__ to
+     # import bundled packages and manage the service
+@@ -26,6 +31,8 @@ buildPythonApplication rec {
+ 
+     # Creat backwards compatibility symlink to bin/plexpy
+     ln -s $out/bin/tautulli $out/bin/plexpy
++
++    runHook postInstall
+   '';
+ 
+   checkPhase = ''
+@@ -39,7 +46,7 @@ buildPythonApplication rec {
+   meta  = with lib; {
+     description = "A Python based monitoring and tracking tool for Plex Media Server";
+     homepage = "https://tautulli.com/";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ csingley ];
+   };
