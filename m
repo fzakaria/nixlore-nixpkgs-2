@@ -1,86 +1,113 @@
 From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] nixos/hadoop: fix mkenableoption text
-Date: Sat, 08 Jan 2022 13:15:27 +0000
-Message-ID: <154004.patch.6efa931c518e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] nixos/hadoop: refactor HDFS options
+Date: Sat, 08 Jan 2022 13:15:28 +0000
+Message-ID: <154004.patch.dd5f004b06a1@nixpkgs.nixlore.dev>
 In-Reply-To: <154004@nixpkgs.nixlore.dev>
 References: <154004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154004/commits/6efa931c518e8fdc725527e465bceb0b8fb60a4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154004/commits/dd5f004b06a16e7c291bd159f792b718b7fce0b3
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/cluster/hadoop/hdfs.nix | 10 +++++-----
- nixos/modules/services/cluster/hadoop/yarn.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ .../modules/services/cluster/hadoop/hdfs.nix  | 69 +++++--------------
+ 1 file changed, 19 insertions(+), 50 deletions(-)
 
 diff --git a/nixos/modules/services/cluster/hadoop/hdfs.nix b/nixos/modules/services/cluster/hadoop/hdfs.nix
-index be667aa82d8a..8c373968364f 100644
+index 8c373968364f..9caa3d07525d 100644
 --- a/nixos/modules/services/cluster/hadoop/hdfs.nix
 +++ b/nixos/modules/services/cluster/hadoop/hdfs.nix
-@@ -17,7 +17,7 @@ in
+@@ -13,71 +13,40 @@ let
+     '';
+     default = false;
+   };
++  openFirewall = serviceName: mkOption {
++    type = types.bool;
++    default = true;
++    description = "Open firewall ports for ${serviceName}.";
++  };
++  hadoopServiceOption = { serviceName, firewallOption ? true }: {
++    enable = mkEnableOption serviceName;
++    inherit restartIfChanged;
++  } // (if firewallOption then {openFirewall = openFirewall serviceName;} else {});
+ in
  {
    options.services.hadoop.hdfs = {
-     namenode = {
--      enable = mkEnableOption "Whether to run the HDFS NameNode";
-+      enable = mkEnableOption "HDFS NameNode";
+-    namenode = {
+-      enable = mkEnableOption "HDFS NameNode";
++    namenode = hadoopServiceOption { serviceName = "HDFS NameNode"; } // {
        formatOnInit = mkOption {
          type = types.bool;
          default = false;
-@@ -37,7 +37,7 @@ in
+         description = ''
+           Format HDFS namenode on first start. This is useful for quickly spinning up ephemeral HDFS clusters with a single namenode.
+-          For HA clusters, initialization involves multiple steps across multiple nodes. Follow [this guide](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSHighAvailabilityWithQJM.html)
+-          to initialize an HA cluster manually.
+-        '';
+-      };
+-      inherit restartIfChanged;
+-      openFirewall = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Open firewall ports for namenode
+-        '';
+-      };
+-    };
+-    datanode = {
+-      enable = mkEnableOption "HDFS DataNode";
+-      inherit restartIfChanged;
+-      openFirewall = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Open firewall ports for datanode
++          For HA clusters, initialization involves multiple steps across multiple nodes. Follow this guide to initialize an HA cluster manually:
++          <link xlink:href="https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSHighAvailabilityWithQJM.html"/>
+         '';
        };
      };
-     datanode = {
--      enable = mkEnableOption "Whether to run the HDFS DataNode";
-+      enable = mkEnableOption "HDFS DataNode";
-       inherit restartIfChanged;
-       openFirewall = mkOption {
-         type = types.bool;
-@@ -48,7 +48,7 @@ in
-       };
+-    journalnode = {
+-      enable = mkEnableOption "HDFS JournalNode";
+-      inherit restartIfChanged;
+-      openFirewall = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Open firewall ports for journalnode
+-        '';
+-      };
+-    };
+-    zkfc = {
+-      enable = mkEnableOption "HDFS ZooKeeper failover controller";
+-      inherit restartIfChanged;
++    datanode = hadoopServiceOption { serviceName = "HDFS DataNode"; };
++    journalnode = hadoopServiceOption { serviceName = "HDFS JournalNode"; };
++    zkfc = hadoopServiceOption {
++      serviceName = "HDFS ZooKeeper failover controller";
++      firewallOption = false;
      };
-     journalnode = {
--      enable = mkEnableOption "Whether to run the HDFS JournalNode";
-+      enable = mkEnableOption "HDFS JournalNode";
-       inherit restartIfChanged;
-       openFirewall = mkOption {
-         type = types.bool;
-@@ -59,11 +59,11 @@ in
-       };
-     };
-     zkfc = {
--      enable = mkEnableOption "Whether to run the HDFS ZooKeeper failover controller";
-+      enable = mkEnableOption "HDFS ZooKeeper failover controller";
-       inherit restartIfChanged;
-     };
-     httpfs = {
--      enable = mkEnableOption "Whether to run the HDFS HTTPfs server";
-+      enable = mkEnableOption "HDFS HTTPfs server";
+-    httpfs = {
+-      enable = mkEnableOption "HDFS HTTPfs server";
++    httpfs = hadoopServiceOption { serviceName = "HDFS JournalNode"; } // {
        tempPath = mkOption {
          type = types.path;
          default = "/tmp/hadoop/httpfs";
-diff --git a/nixos/modules/services/cluster/hadoop/yarn.nix b/nixos/modules/services/cluster/hadoop/yarn.nix
-index 37c26ea10f76..cc42d8f388a1 100644
---- a/nixos/modules/services/cluster/hadoop/yarn.nix
-+++ b/nixos/modules/services/cluster/hadoop/yarn.nix
-@@ -17,7 +17,7 @@ in
- {
-   options.services.hadoop.yarn = {
-     resourcemanager = {
--      enable = mkEnableOption "Whether to run the Hadoop YARN ResourceManager";
-+      enable = mkEnableOption "Hadoop YARN ResourceManager";
-       inherit restartIfChanged;
-       openFirewall = mkOption {
-         type = types.bool;
-@@ -28,7 +28,7 @@ in
+-        description = ''
+-          HTTPFS_TEMP path used by HTTPFS
+-        '';
+-      };
+-      inherit restartIfChanged;
+-      openFirewall = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Open firewall ports for HTTPFS
+-        '';
++        description = "HTTPFS_TEMP path used by HTTPFS";
        };
      };
-     nodemanager = {
--      enable = mkEnableOption "Whether to run the Hadoop YARN NodeManager";
-+      enable = mkEnableOption "Hadoop YARN NodeManager";
-       inherit restartIfChanged;
-       addBinBash = mkOption {
-         type = types.bool;
+   };
