@@ -1,39 +1,41 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Misc updates
-Date: Sat, 08 Jan 2022 02:56:31 +0000
-Message-ID: <153938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spigot: add installCheckPhase
+Date: Sat, 08 Jan 2022 02:56:32 +0000
+Message-ID: <153938.patch.6a252629526a@nixpkgs.nixlore.dev>
+In-Reply-To: <153938@nixpkgs.nixlore.dev>
+References: <153938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153938/commits/6a252629526a004d16fa9b81a5cb4b6aaa2afa01
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Just some easy math functions.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153938
-base-commit: 85a078a25d7d41d805ef5fb3e90af7476d5fefd4
+ pkgs/tools/misc/spigot/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/tools/misc/spigot/default.nix b/pkgs/tools/misc/spigot/default.nix
+index fbbae937a8d9..b2abec09741d 100644
+--- a/pkgs/tools/misc/spigot/default.nix
++++ b/pkgs/tools/misc/spigot/default.nix
+@@ -33,6 +33,17 @@ stdenv.mkDerivation rec {
+ 
+   strictDeps = true;
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    [ `$out/bin/spigot -b 10 -d 10 e` == "2.7182818284" ] || exit 1
++    [ `$out/bin/spigot -b 10 -d 10 pi` == "3.1415926535" ] || exit 1
++    [ `$out/bin/spigot -b 10 -d 10 sqrt\(2\)` == "1.4142135623" ] || exit 1
++
++    runHook postInstallCheck
++  '';
++
+   meta = with lib; {
+     homepage = "https://www.chiark.greenend.org.uk/~sgtatham/spigot/";
+     description = "A command-line exact real calculator";
