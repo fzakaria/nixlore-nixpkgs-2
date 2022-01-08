@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_16: 1.16.12 -> 1.16.13
-Date: Sat, 08 Jan 2022 00:38:32 +0000
-Message-ID: <153776.merged.1641602312@nixpkgs.nixlore.dev>
-In-Reply-To: <153776@nixpkgs.nixlore.dev>
-References: <153776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_17: 1.17.5 -> 1.17.6
+Date: Sat, 08 Jan 2022 00:38:36 +0000
+Message-ID: <153778.merged.1641602316@nixpkgs.nixlore.dev>
+In-Reply-To: <153778@nixpkgs.nixlore.dev>
+References: <153778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153778
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as fe00d45c50de7dc3a4fe3803f13b5b5119244d2f.
+Merged into master as cacab72b753b3793bc3d6bbe41374044d990cfa9.
