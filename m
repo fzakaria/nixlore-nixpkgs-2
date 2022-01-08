@@ -1,19 +1,24 @@
-From: "nixdaemon" <nixdaemon@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openmw-tes3mp: 0.7.1 -> 0.7.0-alpha
-Date: Sat, 08 Jan 2022 04:40:10 +0000
-Message-ID: <153944.c1007884528@nixpkgs.nixlore.dev>
-In-Reply-To: <153944@nixpkgs.nixlore.dev>
-References: <153944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pylgnetcast: 0.3.5 -> 0.3.7
+Date: Sat, 08 Jan 2022 04:52:24 +0000
+Message-ID: <153941.r847120995@nixpkgs.nixlore.dev>
+In-Reply-To: <153941@nixpkgs.nixlore.dev>
+References: <153941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153944#issuecomment-1007884528
-X-GitHub-Login: nixdaemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153941#pullrequestreview-847120995
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems this pr is what breaks this https://github.com/NixOS/nixpkgs/pull/123607
+Approved.
 
-this pr rectifies ffmpeg3 vulns, but also changes the branch used from a stable build to an indev build, breaking compatibility with currently hosted public servers as a unintended side effect.
+LGTM
 
-cc @peterhoeg as you're listed as the maintainer in the nix file
+Result of nixpkgs-review pr 153941 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.pylgnetcast
+- python39Packages.pylgnetcast
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
