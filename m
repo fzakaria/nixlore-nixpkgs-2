@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.typing-extensions: 3.10.0.2 -> 4.0.1, python3Packages.importlib-metadata: 4.8.2 -> 4.10.0
-Date: Sat, 08 Jan 2022 11:06:59 +0000
-Message-ID: <152660.merged.1641640019@nixpkgs.nixlore.dev>
-In-Reply-To: <152660@nixpkgs.nixlore.dev>
-References: <152660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] epson-escpr2: 1.1.42 -> 1.1.45
+Date: Sat, 08 Jan 2022 12:01:41 +0000
+Message-ID: <152815.merged.1641643301@nixpkgs.nixlore.dev>
+In-Reply-To: <152815@nixpkgs.nixlore.dev>
+References: <152815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152660
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152815
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 09634364bcf26cd57cd1b1e2b623ca27230a1030.
+Merged into release-21.11 as 9388dd514dbbf1d285834439dea783d1143a89e2.
