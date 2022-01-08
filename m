@@ -1,15 +1,15 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde/plasma5: 5.23.4 -> 5.23.5
-Date: Sat, 08 Jan 2022 16:33:48 +0000
-Message-ID: <153663.c1008050813@nixpkgs.nixlore.dev>
-In-Reply-To: <153663@nixpkgs.nixlore.dev>
-References: <153663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde/gear: 21.12.0 -> 21.12.1
+Date: Sat, 08 Jan 2022 16:34:38 +0000
+Message-ID: <153721.c1008051130@nixpkgs.nixlore.dev>
+In-Reply-To: <153721@nixpkgs.nixlore.dev>
+References: <153721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153663#issuecomment-1008050813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153721#issuecomment-1008051130
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Could you please change the target of this pull request to `staging` because it is a mass rebuild?
