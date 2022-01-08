@@ -1,39 +1,71 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libredirect: fix musl build
-Date: Sat, 08 Jan 2022 09:03:45 +0000
-Message-ID: <153969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libredirect: fix musl build
+Date: Sat, 08 Jan 2022 09:03:46 +0000
+Message-ID: <153969.patch.862e433558b9@nixpkgs.nixlore.dev>
+In-Reply-To: <153969@nixpkgs.nixlore.dev>
+References: <153969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153969/commits/862e433558b98028b11a2a89742aa5be3330c29a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+On musl open64/fopen64 and co. are just aliases to their non-suffix
+variants. Furthmore, Musl do not has nss
+Also mark some linux specific system calls as such for better
+portability with other unixes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153969
-base-commit: adc702eb92599e9764dd208d91825707b4525c21
+ pkgs/build-support/libredirect/libredirect.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
+index 7dac4684722f..c34bdb20aa13 100644
+--- a/pkgs/build-support/libredirect/libredirect.c
++++ b/pkgs/build-support/libredirect/libredirect.c
+@@ -112,7 +112,7 @@ WRAPPER(int, open)(const char * path, int flags, ...)
+ }
+ WRAPPER_DEF(open)
+ 
+-#ifndef __APPLE__
++#ifdef __GLIBC__
+ WRAPPER(int, open64)(const char * path, int flags, ...)
+ {
+     int (*open64_real) (const char *, int, mode_t) = LOOKUP_REAL(open64);
+@@ -152,7 +152,7 @@ WRAPPER(FILE *, fopen)(const char * path, const char * mode)
+ }
+ WRAPPER_DEF(fopen)
+ 
+-#ifndef __APPLE__
++#ifdef __GLIBC__
+ WRAPPER(FILE *, __nss_files_fopen)(const char * path)
+ {
+     FILE * (*__nss_files_fopen_real) (const char *) = LOOKUP_REAL(__nss_files_fopen);
+@@ -162,7 +162,7 @@ WRAPPER(FILE *, __nss_files_fopen)(const char * path)
+ WRAPPER_DEF(__nss_files_fopen)
+ #endif
+ 
+-#ifndef __APPLE__
++#ifdef __GLIBC__
+ WRAPPER(FILE *, fopen64)(const char * path, const char * mode)
+ {
+     FILE * (*fopen64_real) (const char *, const char *) = LOOKUP_REAL(fopen64);
+@@ -172,7 +172,7 @@ WRAPPER(FILE *, fopen64)(const char * path, const char * mode)
+ WRAPPER_DEF(fopen64)
+ #endif
+ 
+-#ifndef __APPLE__
++#ifdef __linux__
+ WRAPPER(int, __xstat)(int ver, const char * path, struct stat * st)
+ {
+     int (*__xstat_real) (int ver, const char *, struct stat *) = LOOKUP_REAL(__xstat);
+@@ -182,7 +182,7 @@ WRAPPER(int, __xstat)(int ver, const char * path, struct stat * st)
+ WRAPPER_DEF(__xstat)
+ #endif
+ 
+-#ifndef __APPLE__
++#ifdef __GLIBC__
+ WRAPPER(int, __xstat64)(int ver, const char * path, struct stat64 * st)
+ {
+     int (*__xstat64_real) (int ver, const char *, struct stat64 *) = LOOKUP_REAL(__xstat64);
