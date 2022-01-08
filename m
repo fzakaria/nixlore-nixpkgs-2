@@ -1,10 +1,12 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam_pgsql: 0.7.3.2 -> unstable-2020-05-05
-Date: Sat, 08 Jan 2022 10:32:48 +0000
-Message-ID: <153984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam_pgsql: 0.7.3.2 -> unstable-2020-05-05
+Date: Sat, 08 Jan 2022 10:32:49 +0000
+Message-ID: <153984.patch.39ef2e189bdf@nixpkgs.nixlore.dev>
+In-Reply-To: <153984@nixpkgs.nixlore.dev>
+References: <153984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153984/commits/39ef2e189bdfbc5457af850ac77398c8a18ad21a
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,34 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Last stable release happened in 2014, and since then several important
 patches were made, including segfault fixes.
-
-###### Motivation for this change
-Update the package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tested by using `auth_pam` in nginx.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/153984
-base-commit: e8e6c6aceb0d1fc7ed7d38676a3cd73c46eecb5a
+ pkgs/os-specific/linux/pam_pgsql/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/pam_pgsql/default.nix b/pkgs/os-specific/linux/pam_pgsql/default.nix
+index bca02c170661..3cfa6733efa8 100644
+--- a/pkgs/os-specific/linux/pam_pgsql/default.nix
++++ b/pkgs/os-specific/linux/pam_pgsql/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pam_pgsql";
+-  version = "0.7.3.2";
++  version = "unstable-2020-05-05";
+ 
+   src = fetchFromGitHub {
+     owner = "pam-pgsql";
+     repo = "pam-pgsql";
+-    rev = "release-${version}";
+-    sha256 = "1a68krq5m07zspdxwl1wmkr5j98zr9bdg4776kvplrsdcg97h4jk";
++    rev = "f9fd1e1a0daf754e6764a31db5cbec6f9fc02b3d";
++    sha256 = "1bvddrwyk1479wibyayzc24h62qzfnlbk9qvdhb31yw9yn17gp6k";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
