@@ -1,43 +1,48 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/documentation: fix docs cross build
-Date: Sat, 08 Jan 2022 15:16:10 +0000
-Message-ID: <154015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/documentation: fix docs cross build
+Date: Sat, 08 Jan 2022 15:16:11 +0000
+Message-ID: <154015.patch.9d3ba92d635a@nixpkgs.nixlore.dev>
+In-Reply-To: <154015@nixpkgs.nixlore.dev>
+References: <154015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154015/commits/9d3ba92d635aaf728423488205b04f15e8953887
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 a few things should've used buildPackages/nativeBuildInputs to not not require
 the host architecture for building docs. tested by building aarch64-linux docs
 on x86_64-linux, and the result looks good.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] for aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154015
-base-commit: 9ef985aa84f1c2b1da55a8a3ab341182c79c34eb
+ nixos/doc/manual/default.nix         | 2 +-
+ nixos/modules/misc/documentation.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index 52d500c64d33..e96bc47b4a53 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -214,7 +214,7 @@ in rec {
+ 
+   manualEpub = runCommand "nixos-manual-epub"
+     { inherit sources;
+-      buildInputs = [ libxml2.bin libxslt.bin zip ];
++      nativeBuildInputs = [ buildPackages.libxml2.bin buildPackages.libxslt.bin buildPackages.zip ];
+     }
+     ''
+       # Generate the epub manual.
+diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+index 7d8fc08b60e3..b7746ddc2115 100644
+--- a/nixos/modules/misc/documentation.nix
++++ b/nixos/modules/misc/documentation.nix
+@@ -76,7 +76,7 @@ let
+         } ''
+           export NIX_STORE_DIR=$TMPDIR/store
+           export NIX_STATE_DIR=$TMPDIR/state
+-          ${pkgs.nix}/bin/nix-instantiate \
++          ${pkgs.buildPackages.nix}/bin/nix-instantiate \
+             --show-trace \
+             --eval --json --strict \
+             --argstr libPath "$libPath" \
