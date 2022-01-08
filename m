@@ -1,17 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.33.106 -> 1.34.80
-Date: Sat, 08 Jan 2022 00:20:37 +0000
-Message-ID: <153912.r847084485@nixpkgs.nixlore.dev>
-In-Reply-To: <153912@nixpkgs.nixlore.dev>
-References: <153912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 2.0.12 -> 2.0.14
+Date: Sat, 08 Jan 2022 00:23:11 +0000
+Message-ID: <153844.c1007838109@nixpkgs.nixlore.dev>
+In-Reply-To: <153844@nixpkgs.nixlore.dev>
+References: <153844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153912#pullrequestreview-847084485
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153844#issuecomment-1007838109
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/eclipse/mosquitto/blob/master/ChangeLog.txt
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Diff LGTM. Haven't tested otherwise.
