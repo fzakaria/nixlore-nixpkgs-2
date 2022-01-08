@@ -1,36 +1,20 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cylp: init at 0.91.4
-Date: Sat, 08 Jan 2022 18:49:13 +0000
-Message-ID: <154026.c1008102196@nixpkgs.nixlore.dev>
-In-Reply-To: <154026@nixpkgs.nixlore.dev>
-References: <154026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] pipewire: 0.3.40 -> 0.3.42
+Date: Sat, 08 Jan 2022 18:54:56 +0000
+Message-ID: <154032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154026#issuecomment-1008102196
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154032
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #150999.
 
-  18 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python38Packages.cvxpy
-- python38Packages.cylp
-- python38Packages.qiskit
-- python38Packages.qiskit-aer
-- python38Packages.qiskit-aqua
-- python38Packages.qiskit-finance
-- python38Packages.qiskit-ibmq-provider
-- python38Packages.qiskit-ignis
-- python38Packages.qiskit-optimization
-- python39Packages.cvxpy
-- python39Packages.cylp
-- python39Packages.qiskit
-- python39Packages.qiskit-aer
-- python39Packages.qiskit-aqua
-- python39Packages.qiskit-finance
-- python39Packages.qiskit-ibmq-provider
-- python39Packages.qiskit-ignis
-- python39Packages.qiskit-optimization
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154032
+base-commit: f530bcb14300770f5887348e2156a39b419418fc
