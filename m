@@ -1,27 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.{ghcWithPackages, ghcWithHoogle}: make overrideable
-Date: Fri, 07 Jan 2022 23:32:38 +0000
-Message-ID: <146770.rc780585098@nixpkgs.nixlore.dev>
-In-Reply-To: <146770.rc773612191@nixpkgs.nixlore.dev>
-References: <146770@nixpkgs.nixlore.dev> <146770.rc773612191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/test-driver: add polling_condition
+Date: Sat, 08 Jan 2022 12:13:49 +0000
+Message-ID: <146905.c1007972037@nixpkgs.nixlore.dev>
+In-Reply-To: <146905@nixpkgs.nixlore.dev>
+References: <146905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146770#discussion_r780585098
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146905#issuecomment-1007972037
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -87,8 +87,11 @@ let
-> [...]
->        auto = builtins.intersectAttrs (lib.functionArgs drv) scope;
->  
-> +      # Converts a returned function to a functor attribute set if necessary
-> +      ensureAttrs = v: if builtins.isFunction v then { __functor = _: v; } else v;
-> +
->        # this wraps the `drv` function to add a `overrideScope` function to the result.
-> -      drvScope = allArgs: drv allArgs // {
-> +      drvScope = allArgs: ensureAttrs (drv allArgs) // {
+thank you very much for your patience. the code looks good.
 
-I'd rather say that this is a potential bug in top level `callPackage` or a pitfall — in principle the behavior of top level `callPackage` is the same: cnovert a function to a functor set in order to be able to add the `override` attribute. Haven't tried debugging this particular case though.
+as it makes the test driver more complicated with another public interface, i would feel much better having a test that tries to test the polling condition behavior for correctness. can you write one for that, too? we can merge this pull request before and then have another pr for the test to relieve you from the burden of potential rebasing.
