@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_18303_=E2=86=92_18360?=
-Date: Sat, 08 Jan 2022 08:06:18 +0000
-Message-ID: <153914.c1007906383@nixpkgs.nixlore.dev>
-In-Reply-To: <153914@nixpkgs.nixlore.dev>
-References: <153914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uWSGI configuration generation fixes
+Date: Sat, 08 Jan 2022 08:08:24 +0000
+Message-ID: <153589.c1007907228@nixpkgs.nixlore.dev>
+In-Reply-To: <153589@nixpkgs.nixlore.dev>
+References: <153589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153914#issuecomment-1007906383
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153589#issuecomment-1007907228
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Merged to master now.
+Going to merge this tomorrow if no objections arise -- it's tested in production.
