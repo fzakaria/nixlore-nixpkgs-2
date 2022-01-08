@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: add authorization section
-Date: Sat, 08 Jan 2022 19:35:28 +0000
-Message-ID: <153314.c1008120395@nixpkgs.nixlore.dev>
-In-Reply-To: <153314@nixpkgs.nixlore.dev>
-References: <153314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: optionally build the Python module
+Date: Sat, 08 Jan 2022 19:52:04 +0000
+Message-ID: <153476.c1008126896@nixpkgs.nixlore.dev>
+In-Reply-To: <153476@nixpkgs.nixlore.dev>
+References: <153476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153314#issuecomment-1008120395
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153476#issuecomment-1008126896
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  FAILED: parsing YAML file /nix/store/q7kv6q6j9msw14z37mwb8idj3mn5sgay-prometheus.yml-checkconfig-checked: authorization is not compatible with bearer_token & bearer_token_file
-```
-
-#154054
+Builds on macos 10.15 with python enabled.
