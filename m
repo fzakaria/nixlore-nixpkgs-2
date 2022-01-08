@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-12-21 -> 2022-01-06
-Date: Sat, 08 Jan 2022 07:06:03 +0000
-Message-ID: <153900.merged.1641625563@nixpkgs.nixlore.dev>
-In-Reply-To: <153900@nixpkgs.nixlore.dev>
-References: <153900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix kubernetes
+Date: Sat, 08 Jan 2022 07:13:27 +0000
+Message-ID: <153951.merged.1641626007@nixpkgs.nixlore.dev>
+In-Reply-To: <153951@nixpkgs.nixlore.dev>
+References: <153951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153900
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153951
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5308c5bbbdc46be559f55595f10484ac47895b3e.
+Merged into master as 2d356a19690de6bd20f89ffbc36135b7c3c36da5.
