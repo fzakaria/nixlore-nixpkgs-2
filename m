@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrdc: add option to specify a log file location
-Date: Thu, 06 Jan 2022 02:24:22 +0000
-Message-ID: <100986.c1006233201@nixpkgs.nixlore.dev>
-In-Reply-To: <100986@nixpkgs.nixlore.dev>
-References: <100986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matomo: point path.geoip2 outside of the nix store.
+Date: Sat, 08 Jan 2022 23:07:20 +0000
+Message-ID: <100617.c1008174721@nixpkgs.nixlore.dev>
+In-Reply-To: <100617@nixpkgs.nixlore.dev>
+References: <100617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100986#issuecomment-1006233201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100617#issuecomment-1008174721
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
