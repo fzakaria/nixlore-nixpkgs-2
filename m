@@ -1,18 +1,17 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure-lsp: 2021.11.02 -> 2022.01.03
-Date: Sat, 08 Jan 2022 20:03:57 +0000
-Message-ID: <153770.c1008129624@nixpkgs.nixlore.dev>
-In-Reply-To: <153770@nixpkgs.nixlore.dev>
-References: <153770@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_icewm:_2.6.0_=E2=86=92_2.9.4?=
+Date: Sat, 08 Jan 2022 20:05:28 +0000
+Message-ID: <154022.c1008130054@nixpkgs.nixlore.dev>
+In-Reply-To: <154022@nixpkgs.nixlore.dev>
+References: <154022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153770#issuecomment-1008129624
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154022#issuecomment-1008130054
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> perhaps I should try some variant of makeWrapper around a test version of the built lsp to see if that helps pass the check test?
+> Why it is bugging with a → ?
 
-@willcohen sounds like a good approach to me.
-Also, [this stale PR](https://github.com/clojure-lsp/clojure-lsp/pull/604) may give some ideas, it was a try of making a flakes derivation on the clojure-lsp project
+Discussed here: https://discourse.nixos.org/t/vs-in-a-commit-message/11180
