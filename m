@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] uriparser: 0.9.5 -> 0.9.5 (security, fixes #153777)
-Date: Sat, 08 Jan 2022 20:52:47 +0000
-Message-ID: <154043.merged.1641675167@nixpkgs.nixlore.dev>
-In-Reply-To: <154043@nixpkgs.nixlore.dev>
-References: <154043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cylp: init at 0.91.4
+Date: Sat, 08 Jan 2022 20:59:05 +0000
+Message-ID: <154026.rc780708207@nixpkgs.nixlore.dev>
+In-Reply-To: <154026.patch.e23f5501d6a0@nixpkgs.nixlore.dev>
+References: <154026@nixpkgs.nixlore.dev> <154026.patch.e23f5501d6a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154043
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154026#discussion_r780708207
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 42993dd7b6672d9b6051adf3b9f0e5546aec2bb4.
+> diff --git a/pkgs/development/python-modules/cylp/default.nix b/pkgs/development/python-modules/cylp/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  ];
+> +
+> +  preBuild = ''
+> +    # Leak some memory, reverting this commit. Otherwise there's a segfault
+> +    # that's being debugged in https://github.com/coin-or/CyLP/issues/105
+> +    substituteInPlace cylp/cy/CyClpSimplex.pyx --replace \
+> +      'del self.CppSelf' \
+> +      'pass'
+
+This would typically be in ``postPatch``
