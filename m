@@ -1,27 +1,20 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtr-exporter: init at 0.1.0 (3ce854a5)
-Date: Sat, 08 Jan 2022 13:06:08 +0000
-Message-ID: <153987.rc780667383@nixpkgs.nixlore.dev>
-In-Reply-To: <153987.patch.7d988867ffbd@nixpkgs.nixlore.dev>
-References: <153987@nixpkgs.nixlore.dev> <153987.patch.7d988867ffbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.11] llvm12: create fix-llvm-issue-49955.patch
+Date: Sat, 08 Jan 2022 13:06:23 +0000
+Message-ID: <154000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153987#discussion_r780667383
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154000
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/mtr-exporter.nix b/nixos/modules/services/networking/mtr-exporter.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +          -mtr ${cfg.mtrPackage}/bin/mtr \
-> +          -schedule '@every ${toString cfg.interval}s' \
-> +          -bind ${escapeShellArg cfg.address}:${toString cfg.port} \
-> +          -- \
-> +          ${escapeShellArgs (cfg.mtrFlags ++ [ cfg.target ])}
-> +      '';
-> +      wantedBy = [ "multi-user.target" ];
-> +      requires = [ "network.target" ];
+Bot-based backport to `staging-21.11`, triggered by a label in #152321.
 
-an `after` for each `requires` is usually also a good idea to ensure proper sequencing
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154000
+base-commit: dc9260396a519cfc6bc0e1edb191719cb28394b7
