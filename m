@@ -1,58 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.html-sanitizer: 1.9.1 -> 1.9.2
-Date: Sat, 08 Jan 2022 11:18:25 +0000
-Message-ID: <153991.patch.b7c59e048242@nixpkgs.nixlore.dev>
-In-Reply-To: <153991@nixpkgs.nixlore.dev>
-References: <153991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastjsonschema: 2.15.1 -> 2.15.2
+Date: Sat, 08 Jan 2022 11:31:59 +0000
+Message-ID: <153978.c1007965425@nixpkgs.nixlore.dev>
+In-Reply-To: <153978@nixpkgs.nixlore.dev>
+References: <153978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153991/commits/b7c59e048242b132e7dc54501c2b35c6258c23d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153978#issuecomment-1007965425
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/html-sanitizer/default.nix    | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 153978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/html-sanitizer/default.nix b/pkgs/development/python-modules/html-sanitizer/default.nix
-index 546f1acad094..ef029586bebf 100644
---- a/pkgs/development/python-modules/html-sanitizer/default.nix
-+++ b/pkgs/development/python-modules/html-sanitizer/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "html-sanitizer";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "matthiask";
-     repo = pname;
-     rev = version;
--    sha256 = "0nnv34924r0yn01rwlk749j5ijy7yxyj302s1i57yjrkqr3zlvas";
-+    sha256 = "sha256-ZPyGF7N+EZHfgqZfRQx4x1r83BMur+Zg2kdtVISn3I8=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -26,9 +26,17 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pytestFlagsArray = [ "html_sanitizer/tests.py" ];
-+  pytestFlagsArray = [
-+    "html_sanitizer/tests.py"
-+  ];
-+
-+  disabledTests = [
-+    "test_billion_laughs"
-+  ];
- 
--  pythonImportsCheck = [ "html_sanitizer" ];
-+  pythonImportsCheck = [
-+    "html_sanitizer"
-+  ];
- 
-   meta = with lib; {
-     description = "Allowlist-based and very opinionated HTML sanitizer";
+  24 packages built:
+
+- python38Packages.fastjsonschema
+- python38Packages.qiskit
+- python38Packages.qiskit-aer
+- python38Packages.qiskit-aqua
+- python38Packages.qiskit-finance
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.qiskit-ignis
+- python38Packages.qiskit-machine-learning
+- python38Packages.qiskit-nature
+- python38Packages.qiskit-optimization
+- python38Packages.qiskit-terra
+- python38Packages.typical
+- python39Packages.fastjsonschema
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-aqua
+- python39Packages.qiskit-finance
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-machine-learning
+- python39Packages.qiskit-nature
+- python39Packages.qiskit-optimization
+- python39Packages.qiskit-terra
+- python39Packages.typical
