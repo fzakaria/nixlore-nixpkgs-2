@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kubernetes: add codeowner, maintainer team
-Date: Sat, 08 Jan 2022 06:52:32 +0000
-Message-ID: <153949.c1007898169@nixpkgs.nixlore.dev>
-In-Reply-To: <153949@nixpkgs.nixlore.dev>
-References: <153949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.awscrt: 0.12.6 -> 0.13.0
+Date: Sat, 08 Jan 2022 06:54:02 +0000
+Message-ID: <153956.r847127533@nixpkgs.nixlore.dev>
+In-Reply-To: <153956@nixpkgs.nixlore.dev>
+References: <153956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153949#issuecomment-1007898169
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153956#pullrequestreview-847127533
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll update this to add a kubernetes team.
+Approved.
+
+Reviewed-by: davegallant <davegallant@users.noreply.github.com>
