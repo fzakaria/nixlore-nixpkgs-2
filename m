@@ -1,47 +1,45 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gdal: 3.3.2 -> 3.4.1
-Date: Sat, 08 Jan 2022 19:49:48 +0000
-Message-ID: <154037.patch.7247a85036be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] t-rex: 0.14.2 -> 0.14.3-beta4
+Date: Sat, 08 Jan 2022 19:49:49 +0000
+Message-ID: <154037.patch.367ef7e81fc1@nixpkgs.nixlore.dev>
 In-Reply-To: <154037@nixpkgs.nixlore.dev>
 References: <154037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154037/commits/7247a85036bef18e7bc569ad7f79a104d947a15a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154037/commits/367ef7e81fc1e92572c59cc077cee07c1369fc4d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+unusual to bump to a beta, but this appears to be the only available
+version with gdal 3.4 support
 ---
- pkgs/development/libraries/gdal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/t-rex/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 62735dfa9b0c..124c0a48cde6 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -7,13 +7,13 @@ with lib;
+diff --git a/pkgs/servers/t-rex/default.nix b/pkgs/servers/t-rex/default.nix
+index 48903b913031..8475d5df4d97 100644
+--- a/pkgs/servers/t-rex/default.nix
++++ b/pkgs/servers/t-rex/default.nix
+@@ -2,16 +2,17 @@
  
- stdenv.mkDerivation rec {
-   pname = "gdal";
--  version = "3.3.2";
-+  version = "3.4.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "t-rex";
+-  version = "0.14.2";
++  version = "0.14.3-beta4";
  
    src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "gdal";
+     owner = "t-rex-tileserver";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-fla3EMDmuW0+vmmU0sgtLsGfO7dDApLQ2EoKJeR/1IM=";
-+    sha256 = "11rjdaxmsp9n3r9xhmgd7ksy8bh5fazwsxdj0xvl4hsy6bcn4n97";
+-    hash = "sha256-QNowkQzEYLOgJ2h0yq+gShmW5WgqPF3iiSejqwrOrHo=";
++    hash = "sha256-EG/nnHxnBwlxreJ+RWHvKqLpaVtlU95+YTJynEnypOE=";
++
    };
  
-   sourceRoot = "source/gdal";
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     expat
-     libxml2
-     postgresql
--  ] ++ (with pythonPackages; [ python numpy wrapPython ])
-+  ] ++ (with pythonPackages; [ python setuptools numpy wrapPython ])
-     ++ lib.optional stdenv.isDarwin libiconv
-     ++ lib.optionals netcdfSupport [ netcdf hdf5 curl ];
+-  cargoHash = "sha256-k10DjLJCJLqjmtEED5pwQDt3mOiey89UYC36lG+3AmM=";
++  cargoHash = "sha256-noDZNFZlfX6lZ4czsSrHXe7xbBLTD0Gz8i5EyfEp8lc=";
+ 
+   nativeBuildInputs = [ pkg-config ];
  
