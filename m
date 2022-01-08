@@ -1,15 +1,20 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timedoctor: update maintainer
-Date: Sat, 08 Jan 2022 02:10:37 +0000
-Message-ID: <153904.merged.1641607837@nixpkgs.nixlore.dev>
-In-Reply-To: <153904@nixpkgs.nixlore.dev>
-References: <153904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] nixos-rebuild: do not resolve flake path
+Date: Sat, 08 Jan 2022 02:23:21 +0000
+Message-ID: <153935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153904
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153935
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f92067535a875b8a9ec4801d4068024a13c207c1.
+Bot-based backport to `release-21.11`, triggered by a label in #153515.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153935
+base-commit: 36480448d470bf41bb21267cf9062a1542c4a95f
