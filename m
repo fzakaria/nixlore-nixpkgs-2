@@ -1,61 +1,40 @@
 From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libudfread: Init at 1.1.2
-Date: Sat, 08 Jan 2022 09:09:42 +0000
-Message-ID: <153971.patch.14398f74ac81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kodi: Build with libudfread
+Date: Sat, 08 Jan 2022 09:09:43 +0000
+Message-ID: <153971.patch.58fe065d8b63@nixpkgs.nixlore.dev>
 In-Reply-To: <153971@nixpkgs.nixlore.dev>
 References: <153971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153971/commits/14398f74ac8186cbaaad31852b024001a448e7c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153971/commits/58fe065d8b6379519519a803f5f7f929c1b1678c
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libudfread/default.nix          | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/libraries/libudfread/default.nix
+ pkgs/applications/video/kodi/unwrapped.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libudfread/default.nix b/pkgs/development/libraries/libudfread/default.nix
-new file mode 100644
-index 000000000000..d4f9a0d06b46
---- /dev/null
-+++ b/pkgs/development/libraries/libudfread/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, stdenv, fetchurl, autoreconfHook, }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libudfread";
-+  version = "1.1.2";
-+
-+  src = fetchurl {
-+    url =
-+      "https://code.videolan.org/videolan/${pname}/-/archive/${version}/${pname}-${version}.tar.gz";
-+    sha256 = "1idsfxff1x264n8jd7077qrd61rycsd09fwmc4ar7l4qmhk6gw9b";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  meta = with lib; {
-+    description = "UDF reader";
-+    homepage = "https://code.videolan.org/videolan/libudfread";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ chkno ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82bd5f88666f..c87f50681c9c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18536,6 +18536,8 @@ with pkgs;
- 
-   libudev-zero = callPackage ../development/libraries/libudev-zero { };
- 
-+  libudfread = callPackage ../development/libraries/libudfread { };
-+
-   libuecc = callPackage ../development/libraries/libuecc { };
- 
-   libui = callPackage ../development/libraries/libui {
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index dc5e41aeac5b..89eeed890485 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -10,7 +10,7 @@
+ , libjpeg, libpng, libtiff
+ , libmpeg2, libsamplerate, libmad
+ , libogg, libvorbis, flac, libxslt
+-, lzo, libcdio, libmodplug, libass, libbluray
++, lzo, libcdio, libmodplug, libass, libbluray, libudfread
+ , sqlite, libmysqlclient, nasm, gnutls, libva, libdrm
+ , curl, bzip2, zip, unzip, glxinfo
+ , libcec, libcec_platform, dcadec, libuuid
+@@ -118,7 +118,7 @@ in stdenv.mkDerivation {
+       libjpeg libpng libtiff
+       libmpeg2 libsamplerate libmad
+       libogg libvorbis flac libxslt systemd
+-      lzo libcdio libmodplug libass libbluray
++      lzo libcdio libmodplug libass libbluray libudfread
+       sqlite libmysqlclient avahi lame
+       curl bzip2 zip unzip glxinfo
+       libcec libcec_platform dcadec libuuid
