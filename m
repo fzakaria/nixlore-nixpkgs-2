@@ -1,22 +1,27 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cylp: init at 0.91.4
-Date: Sat, 08 Jan 2022 19:05:28 +0000
-Message-ID: <154026.rc780699613@nixpkgs.nixlore.dev>
-In-Reply-To: <154026.rc780699359@nixpkgs.nixlore.dev>
-References: <154026@nixpkgs.nixlore.dev> <154026.rc780699359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.lightgbm: 3.3.1 -> 3.3.2
+Date: Sat, 08 Jan 2022 19:05:31 +0000
+Message-ID: <154010.r847187425@nixpkgs.nixlore.dev>
+In-Reply-To: <154010@nixpkgs.nixlore.dev>
+References: <154010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154026#discussion_r780699613
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154010#pullrequestreview-847187425
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
-> @@ -33,6 +34,7 @@ buildPythonPackage rec {
->      osqp
->      scipy
->      scs
-> +    cylp
+Approved.
 
-Coin-OR happens to be the _best_ open source solver that CVXPY supports as a backend, IMHO.
+LGTM
+
+Result of nixpkgs-review pr 154010 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages marked as broken and skipped:
+
+- python38Packages.optuna
+- python39Packages.optuna    2 packages built:
+
+- python38Packages.lightgbm
+- python39Packages.lightgbm
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
