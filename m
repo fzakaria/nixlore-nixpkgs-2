@@ -1,27 +1,27 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cylp: init at 0.91.4
-Date: Sat, 08 Jan 2022 22:22:23 +0000
-Message-ID: <154026.rc780712802@nixpkgs.nixlore.dev>
-In-Reply-To: <154026.rc780708730@nixpkgs.nixlore.dev>
-References: <154026@nixpkgs.nixlore.dev> <154026.rc780708730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dura: init at 0.1.0
+Date: Sat, 08 Jan 2022 22:29:07 +0000
+Message-ID: <153803.rc780713148@nixpkgs.nixlore.dev>
+In-Reply-To: <153803.rc780399952@nixpkgs.nixlore.dev>
+References: <153803@nixpkgs.nixlore.dev> <153803.rc780399952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154026#discussion_r780712802
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153803#discussion_r780713148
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cylp/default.nix b/pkgs/development/python-modules/cylp/default.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/development/tools/misc/dura/default.nix b/pkgs/development/tools/misc/dura/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +  preBuild = ''
-> +    # Leak some memory, reverting this commit. Otherwise there's a segfault
-> +    # that's being debugged in https://github.com/coin-or/CyLP/issues/105
-> +    substituteInPlace cylp/cy/CyClpSimplex.pyx --replace \
-> +      'del self.CppSelf' \
-> +      'pass'
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "dura";
+> +  version = "unstable-2022-01-07";
 > +
-> +    # Rebuild all cython files
+> +  src = fetchFromGitHub {
+> +    owner = "tkellogg";
+> +    repo = "dura";
+> +    rev = "a41863879772650f2538a978ca926357bae674db";
 
-I wrote a bit more in the comment about why this is a good idea. They ship codegen'd  C++ files on github, but for us its better to regenerate them.
+That seems to have been an upstream problem with tests (see tkellogg/dura#54), although fixing that still leaves unrelated tests failing.
