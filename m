@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uriparser: 0.9.5 -> 0.9.5 (security, fixes #153777)
-Date: Sat, 08 Jan 2022 20:22:25 +0000
-Message-ID: <154033.c1008137594@nixpkgs.nixlore.dev>
-In-Reply-To: <154033@nixpkgs.nixlore.dev>
-References: <154033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions: update installed extensions
+Date: Sat, 08 Jan 2022 20:23:26 +0000
+Message-ID: <153915.c1008138054@nixpkgs.nixlore.dev>
+In-Reply-To: <153915@nixpkgs.nixlore.dev>
+References: <153915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154033#issuecomment-1008137594
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153915#issuecomment-1008138054
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> Do you mind doing a rebase?
+> 
+> `git pull -r origin master`
+
+Done
