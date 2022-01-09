@@ -1,19 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: remove electron_{3,4,5}
-Date: Sun, 09 Jan 2022 11:17:24 +0000
-Message-ID: <153695.r847245076@nixpkgs.nixlore.dev>
-In-Reply-To: <153695@nixpkgs.nixlore.dev>
-References: <153695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] BaGet package and service
+Date: Sun, 09 Jan 2022 12:13:00 +0000
+Message-ID: <154013.c1008286074@nixpkgs.nixlore.dev>
+In-Reply-To: <154013@nixpkgs.nixlore.dev>
+References: <154013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153695#pullrequestreview-847245076
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154013#issuecomment-1008286074
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+Seems good. Thank you for your input again, @pennae! I'll merge it tomorrow to give time for other members if they wish to leave feedback.
