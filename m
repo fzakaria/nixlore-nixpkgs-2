@@ -1,48 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.urllib3: 1.26.7 -> 1.26.8
-Date: Sun, 09 Jan 2022 23:33:44 +0000
-Message-ID: <154205.patch.b5e392c3e7ce@nixpkgs.nixlore.dev>
-In-Reply-To: <154205@nixpkgs.nixlore.dev>
-References: <154205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gns3-{gui,server}: 2.2.28 -> 2.2.29
+Date: Sun, 09 Jan 2022 23:37:35 +0000
+Message-ID: <154145.r847320050@nixpkgs.nixlore.dev>
+In-Reply-To: <154145@nixpkgs.nixlore.dev>
+References: <154145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154205/commits/b5e392c3e7ce57c7ffedffa884d4aec87f818393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154145#pullrequestreview-847320050
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urllib3/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
-index 91bc6e68eb36..4c1a61b09fc6 100644
---- a/pkgs/development/python-modules/urllib3/default.nix
-+++ b/pkgs/development/python-modules/urllib3/default.nix
-@@ -18,11 +18,12 @@
- 
- buildPythonPackage rec {
-   pname = "urllib3";
--  version = "1.26.7";
-+  version = "1.26.8";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-SYfGVVT3otvzDBj9SHeO8SSvb6t3GjdxA9oFheIzbs4=";
-+    hash = "sha256-Dnwz2aY+fd/LhngKrIe+/C+930bFjbtIfghV987sKDw=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -61,7 +62,9 @@ buildPythonPackage rec {
-     export CI # Increases LONG_TIMEOUT
-   '';
- 
--  pythonImportsCheck = [ "urllib3" ];
-+  pythonImportsCheck = [
-+    "urllib3"
-+  ];
- 
-   meta = with lib; {
-     description = "Powerful, sanity-friendly HTTP client for Python";
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
