@@ -1,17 +1,293 @@
-From: "leotaku" <leotaku@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sddm: Grant SDDM access to icons in home directories
-Date: Sun, 09 Jan 2022 23:42:04 +0000
-Message-ID: <154152.c1008447970@nixpkgs.nixlore.dev>
-In-Reply-To: <154152@nixpkgs.nixlore.dev>
-References: <154152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: 2021.20210408 -> 2021.20211227
+Date: Sun, 09 Jan 2022 23:49:51 +0000
+Message-ID: <154105.c1008449037@nixpkgs.nixlore.dev>
+In-Reply-To: <154105@nixpkgs.nixlore.dev>
+References: <154105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154152#issuecomment-1008447970
-X-GitHub-Login: leotaku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154105#issuecomment-1008449037
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Alternatively `sddm` can look in a directory other than home, right?
+Result of `nixpkgs-review pr 154105` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Correct, it can also look for icons in the directory specified by the `FacesDir` setting, which defaults to `/usr/share/sddm/faces/`.
+  6 packages marked as broken and skipped:
+
+- gnome.gnome-documents
+- hyper-haskell
+- octave-jit
+- octavePackages.fem-fenics
+- octavePackages.vibes
+- octavePackages.vrml
+
+  4 packages failed to build:
+
+- python310Packages.cnvkit
+- python310Packages.fipy
+- python310Packages.pplpy
+- python39Packages.cnvkit
+
+  259 packages built:
+
+- R
+- adapta-gtk-theme
+- afterstep
+- alsa-tools
+- apostrophe
+- apt
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asymptote
+- auctex
+- auto-multiple-choice
+- autofs5
+- biber
+- bibletime
+- blahtexml
+- bluespec
+- btrbk
+- bumblebee
+- cddlib
+- chrome-gnome-shell
+- clevis
+- crowbar
+- csound
+- csound-qt
+- cubicsdr
+- dblatex
+- dblatexFull
+- denemo
+- diffoscope
+- digikam
+- dillo
+- disorderfs
+- dot2tex (python39Packages.dot2tex)
+- dump1090
+- dwarf-fortress-packages.dwarf-fortress-full
+- dwarf-therapist (dwarf-fortress-packages.dwarf-therapist)
+- dwarf-fortress-packages.dwarf-therapist-original
+- eclib
+- enblend-enfuse
+- ensemble-chorus
+- eureka-editor
+- evince (gnome.evince)
+- exrdisplay
+- faust2csound
+- fldigi
+- fllog
+- flmsg
+- flpsed
+- flrig
+- fltk (fltk13)
+- fltk14
+- flwrap
+- frescobaldi
+- gama
+- gfan
+- giac
+- giac-with-xcas
+- giada
+- glom
+- gmsh
+- gnome.gnome-books
+- gnome.gnome-session (gnome.gnome_session)
+- gnome.gnome-shell (gnome.gnome_shell)
+- gnome.gnome-terminal (gnome.gnome_terminal)
+- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
+- gnome.sushi
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- gnss-sdr
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.limesdr
+- gnuradio3_8Packages.osmosdr
+- gp2c
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- gummi
+- herwig
+- hugin
+- ipe
+- ja2-stracciatella
+- jwm-settings-manager
+- rep (kakounePlugins.rep)
+- lcalc
+- librsb
+- lilypond
+- lilypond-with-fonts
+- limesuite
+- liquidwar
+- lmms
+- luksmeta
+- manim
+- mate.atril
+- minc_widgets
+- mitscheme
+- mitschemeX11
+- modem-manager-gui
+- mup
+- ne
+- new-session-manager
+- nuweb
+- octave
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.geometry
+- octavePackages.gsl
+- octavePackages.image
+- octavePackages.image-acquisition
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.level-set
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.mapping
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.ocl
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.parallel
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.sparsersb
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tisean
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- openems
+- openmolcas
+- openwebrx
+- pantheon.elementary-session-settings
+- pantheon.evince
+- paperwork
+- pari
+- paulstretch
+- perl532Packages.Po4a
+- perl534Packages.Po4a
+- phosh
+- polymake
+- posterazor
+- postgresql11Packages.plr
+- postgresql12Packages.plr
+- postgresqlPackages.plr (postgresql13Packages.plr)
+- postgresql14Packages.plr
+- pothos
+- pynac
+- python310Packages.cypari2
+- python310Packages.cysignals
+- python310Packages.dot2tex
+- python310Packages.fpylll
+- python310Packages.pypandoc
+- python310Packages.python-csxcad
+- python310Packages.python-openems
+- python310Packages.rivet
+- python310Packages.rpy2
+- python310Packages.soapysdr-with-plugins
+- python310Packages.sphinxcontrib-bayesnet
+- python310Packages.sphinxcontrib-tikz
+- python39Packages.cypari2
+- python39Packages.cysignals
+- python39Packages.fipy
+- python39Packages.fpylll
+- python39Packages.pplpy
+- python39Packages.pypandoc
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- rivet (python39Packages.rivet)
+- python39Packages.rpy2
+- python39Packages.soapysdr-with-plugins
+- python39Packages.sphinxcontrib-bayesnet
+- python39Packages.sphinxcontrib-tikz
+- qradiolink
+- rakarrack
+- rstudio
+- rstudioWrapper
+- rtl_433
+- sage
+- sageWithDoc
+- sdrangel
+- seaview
+- sherpa
+- singular
+- skribilo
+- soapysdr-with-plugins
+- solfege
+- spark (spark3)
+- spark2
+- spring
+- springLobby
+- sssd
+- sympow
+- tang
+- tectonic
+- texlive.combined.scheme-basic
+- texlive.combined.scheme-context
+- texlive.combined.scheme-full
+- texlive.combined.scheme-gust
+- texlive.combined.scheme-infraonly
+- texlive.combined.scheme-medium
+- texlive.combined.scheme-minimal
+- texlive.combined.scheme-small
+- texlive.combined.scheme-tetex
+- texmacs
+- thepeg
+- tigervnc
+- udiskie
+- urh
+- vimix-gtk-themes
+- virtualgl
+- virtualglLib
+- welle-io
+- whitesur-gtk-theme
+- xautoclick
+- yoshimi
+- yosys-bluespec
+- zathura
+- zettlr
+- zynaddsubfx-fltk
