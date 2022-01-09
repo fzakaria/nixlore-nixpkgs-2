@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kodi: Fix Blu-ray image playback by adding missing libudfread dependency
-Date: Sun, 09 Jan 2022 16:39:12 +0000
-Message-ID: <153971.merged.1641746352@nixpkgs.nixlore.dev>
-In-Reply-To: <153971@nixpkgs.nixlore.dev>
-References: <153971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdata: 1.31.0 -> 1.32.1
+Date: Sun, 09 Jan 2022 17:09:05 +0000
+Message-ID: <153903.c1008337456@nixpkgs.nixlore.dev>
+In-Reply-To: <153903@nixpkgs.nixlore.dev>
+References: <153903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153971
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153903#issuecomment-1008337456
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a5fad6a02ee0a5e22907e6b1f2e4a30d5ba4436.
+Could this be backported?
