@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacula: fix for #89057 - systemd and bacula fight
-Date: Mon, 03 Jan 2022 20:34:30 +0000
-Message-ID: <106689.c1004342889@nixpkgs.nixlore.dev>
-In-Reply-To: <106689@nixpkgs.nixlore.dev>
-References: <106689@nixpkgs.nixlore.dev>
+Subject: Re: ZFS autoexpand doesn't work
+Date: Sun, 09 Jan 2022 17:07:16 +0000
+Message-ID: <106745.c1008337160@nixpkgs.nixlore.dev>
+In-Reply-To: <106745@nixpkgs.nixlore.dev>
+References: <106745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106689#issuecomment-1004342889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106745#issuecomment-1008337160
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
