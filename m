@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] bepasty: 0.5.0 -> 1.0.0
-Date: Sat, 08 Jan 2022 23:07:18 +0000
-Message-ID: <116429.c1008174712@nixpkgs.nixlore.dev>
-In-Reply-To: <116429@nixpkgs.nixlore.dev>
-References: <116429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] grakn: init at 2.0.0-alpha-9
+Date: Sun, 09 Jan 2022 07:07:07 +0000
+Message-ID: <116392.c1008242786@nixpkgs.nixlore.dev>
+In-Reply-To: <116392@nixpkgs.nixlore.dev>
+References: <116392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116429#issuecomment-1008174712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116392#issuecomment-1008242786
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
