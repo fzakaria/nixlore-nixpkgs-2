@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tautulli: add some missing files, update licence and update 2.8.0 -> 2.8.1
-Date: Sun, 09 Jan 2022 02:53:36 +0000
-Message-ID: <154019.c1008218027@nixpkgs.nixlore.dev>
-In-Reply-To: <154019@nixpkgs.nixlore.dev>
-References: <154019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Start decoupling X and graphics support with `videoDrivers`
+Date: Sun, 09 Jan 2022 02:54:01 +0000
+Message-ID: <153808.c1008218063@nixpkgs.nixlore.dev>
+In-Reply-To: <153808@nixpkgs.nixlore.dev>
+References: <153808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154019#issuecomment-1008218027
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153808#issuecomment-1008218063
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please insert the hooks on installPhase
+I like this. It is narrow in scope and the new option name fits well.
