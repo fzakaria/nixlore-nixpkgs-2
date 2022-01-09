@@ -1,27 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/thelounge: add plugins option
-Date: Sun, 09 Jan 2022 02:32:13 +0000
-Message-ID: <153038.rc780727241@nixpkgs.nixlore.dev>
-In-Reply-To: <153038.patch.fe20f479e9a6@nixpkgs.nixlore.dev>
-References: <153038@nixpkgs.nixlore.dev> <153038.patch.fe20f479e9a6@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jan 2022 02:32:53 +0000
+Message-ID: <153038.rc780727293@nixpkgs.nixlore.dev>
+In-Reply-To: <153038.patch.e5e46f1add33@nixpkgs.nixlore.dev>
+References: <153038@nixpkgs.nixlore.dev> <153038.patch.e5e46f1add33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153038#discussion_r780727241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153038#discussion_r780727293
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/thelounge-packages-path.patch b/pkgs/development/node-packages/thelounge-packages-path.patch
-> @@ -0,0 +1,15 @@
+> diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+> @@ -289,6 +289,45 @@
 > [...]
-> ++++ b/src/helper.js
-> +@@ -110,6 +110,10 @@ function setHome(newPath) {
-> + 	userLogsPath = path.join(homePath, "logs");
-> + 	clientCertificatesPath = path.join(homePath, "certificates");
-> + 
-> ++	if (process.env.THELOUNGE_PACKAGES !== undefined) {
-> ++		packagesPath = process.env.THELOUNGE_PACKAGES;
-> ++	}
+> +, "thelounge-theme-purplenight"
+> +, "thelounge-theme-scoutlink"
+> +, "thelounge-theme-seraphimrp"
+> +, "thelounge-theme-solarized"
+> +, "thelounge-theme-solarized-fork-monospace"
+> +, "thelounge-theme-zenburn"
+> +, "thelounge-theme-zenburn-monospace"
+> +, "thelounge-theme-zenburn-sourcecodepro"
 
-Is that something we could upstream?
+It would be awesome if they would be discoverable under `thelounge.plugins`.
