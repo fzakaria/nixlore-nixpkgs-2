@@ -1,15 +1,15 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: init at 1.6.1
-Date: Wed, 05 Jan 2022 18:21:07 +0000
-Message-ID: <136033.c1005969190@nixpkgs.nixlore.dev>
-In-Reply-To: <136033@nixpkgs.nixlore.dev>
-References: <136033@nixpkgs.nixlore.dev>
+Subject: Re: NixOS's systemd abstraction doesn't work with systemd template units
+Date: Sun, 09 Jan 2022 10:09:37 +0000
+Message-ID: <135557.c1008267831@nixpkgs.nixlore.dev>
+In-Reply-To: <135557@nixpkgs.nixlore.dev>
+References: <135557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136033#issuecomment-1005969190
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135557#issuecomment-1008267831
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You sir are a @legendofmiracles :smile:  Thanks!
+I think we should first model Exec* correctly before we revise are replace `.script`. https://github.com/NixOS/nixpkgs/issues/154123
