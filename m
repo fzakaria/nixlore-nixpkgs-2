@@ -1,103 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django-extensions: 3.1.3 -> 3.1.5
-Date: Sun, 09 Jan 2022 15:35:02 +0000
-Message-ID: <154153.patch.9baa45ff0d82@nixpkgs.nixlore.dev>
-In-Reply-To: <154153@nixpkgs.nixlore.dev>
-References: <154153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/systemd: provide a typed interface to Exec directives
+Date: Sun, 09 Jan 2022 15:35:09 +0000
+Message-ID: <154154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154153/commits/9baa45ff0d82f6f2463820f65e397604ac7cca93
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154154
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../django-extensions/default.nix             | 47 +++++++++----------
- 1 file changed, 21 insertions(+), 26 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
-index 541f0434ec00..c4b023886935 100644
---- a/pkgs/development/python-modules/django-extensions/default.nix
-+++ b/pkgs/development/python-modules/django-extensions/default.nix
-@@ -1,59 +1,54 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, django
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, django
- , factory_boy
--, glibcLocales
- , mock
- , pygments
--, pytest
--, pytest-cov
- , pytest-django
--, python-dateutil
-+, pytestCheckHook
- , shortuuid
--, six
--, tox
--, typing ? null
- , vobject
- , werkzeug
- }:
- 
- buildPythonPackage rec {
-   pname = "django-extensions";
--  version = "3.1.3";
-+  version = "3.1.5";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "03mhikhh49z8bxajbjf1j790b9c9vl4zf4f86iwz7g0zrd7jqlvm";
-+    sha256 = "sha256-NAMa78KhAuoJfp0Cb0Codz84sRfRQ1JhSLNYRI4GBPM=";
-   };
- 
--  LC_ALL = "en_US.UTF-8";
--  __darwinAllowLocalNetworking = true;
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--cov=django_extensions --cov-report html --cov-report term" ""
-+  '';
- 
--  propagatedBuildInputs = [ six ]
--    ++ lib.optional (pythonOlder "3.5") typing;
-+  propagatedBuildInputs = [
-+    django
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
- 
-   checkInputs = [
--    django
-     factory_boy
--    glibcLocales
-     mock
-     pygments # not explicitly declared in setup.py, but some tests require it
--    pytest
--    pytest-cov
-     pytest-django
--    python-dateutil
-+    pytestCheckHook
-     shortuuid
--    tox
-     vobject
-     werkzeug
-   ];
- 
--  # remove tests that need network access
--  checkPhase = ''
--    rm tests/management/commands/test_pipchecker.py
--    DJANGO_SETTINGS_MODULE=tests.testapp.settings \
--      pytest django_extensions tests
--  '';
-+  disabledTestPaths = [
-+    # requires network access
-+    "tests/management/commands/test_pipchecker.py"
-+  ];
- 
-   meta = with lib; {
-     description = "A collection of custom extensions for the Django Framework";
+implements #154123. only very lightly tested so far. documentation also still needs updating/writing.
+
+@roberth @NixOS/systemd
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154154
+base-commit: e4eed15d8b0af4dfcb8d420c93e039328a968ddd
