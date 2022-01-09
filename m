@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openjfx-modular-sdk, openjfx-sdk: add OpenJFX SDK
-Date: Sat, 08 Jan 2022 23:07:18 +0000
-Message-ID: <114559.c1008174709@nixpkgs.nixlore.dev>
-In-Reply-To: <114559@nixpkgs.nixlore.dev>
-References: <114559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune.cr: init at unstable-2021-04-30
+Date: Sun, 09 Jan 2022 07:06:56 +0000
+Message-ID: <115011.c1008242749@nixpkgs.nixlore.dev>
+In-Reply-To: <115011@nixpkgs.nixlore.dev>
+References: <115011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114559#issuecomment-1008174709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115011#issuecomment-1008242749
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
