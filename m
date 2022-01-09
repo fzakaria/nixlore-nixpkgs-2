@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.watchdog 2.0.0 is broken on darwin
-Date: Mon, 03 Jan 2022 20:35:37 +0000
-Message-ID: <113777.c1004343411@nixpkgs.nixlore.dev>
-In-Reply-To: <113777@nixpkgs.nixlore.dev>
-References: <113777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: etc
+Date: Sun, 09 Jan 2022 00:07:00 +0000
+Message-ID: <113661.c1008189890@nixpkgs.nixlore.dev>
+In-Reply-To: <113661@nixpkgs.nixlore.dev>
+References: <113661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113777#issuecomment-1004343411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#issuecomment-1008189890
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
