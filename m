@@ -1,15 +1,27 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "rkjnsn" <rkjnsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkg request: appflowy: an open source notion clone/replacement
-Date: Sat, 08 Jan 2022 20:29:50 +0000
-Message-ID: <146724.c1008141100@nixpkgs.nixlore.dev>
-In-Reply-To: <146724@nixpkgs.nixlore.dev>
-References: <146724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] xfce4-screensaver: init at 4.16.0
+Date: Sun, 09 Jan 2022 08:33:20 +0000
+Message-ID: <146665.rc780750255@nixpkgs.nixlore.dev>
+In-Reply-To: <146665.rc754315118@nixpkgs.nixlore.dev>
+References: <146665@nixpkgs.nixlore.dev> <146665.rc754315118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146724#issuecomment-1008141100
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146665#discussion_r780750255
+X-GitHub-Login: rkjnsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there, since the pull request #153333 has been merged into master, I close this issue
+> diff --git a/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix b/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  ];
+> +
+> +  configureFlags = [ "--without-console-kit" ];
+> +
+> +  makeFlags = [ "DBUS_SESSION_SERVICE_DIR=$(out)/etc" ];
+> +
+> +  meta =  {
+> +    description = "Screensaver for Xfce";
+
+Done.
