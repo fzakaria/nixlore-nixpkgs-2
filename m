@@ -1,52 +1,32 @@
-From: "Alexander Khodyrev" <a@akho.name>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shotcut: add wrapGAppsHook
-Date: Sun, 09 Jan 2022 19:07:06 +0000
-Message-ID: <154177.patch.ea47f3d004cf@nixpkgs.nixlore.dev>
-In-Reply-To: <154177@nixpkgs.nixlore.dev>
-References: <154177@nixpkgs.nixlore.dev>
+Subject: `lib.types.*.check`: return a message
+Date: Sun, 09 Jan 2022 19:14:40 +0000
+Message-ID: <154178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154177/commits/ea47f3d004cf245cb82b4d0a6c1b6830abf830ef
-X-GitHub-Login: akho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154178
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/shotcut/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-index 5abc6c47a134..239ab7c538a3 100644
---- a/pkgs/applications/video/shotcut/default.nix
-+++ b/pkgs/applications/video/shotcut/default.nix
-@@ -17,6 +17,7 @@
- , qmake
- , qttools
- , gitUpdater
-+, wrapGAppsHook
- }:
- 
- assert lib.versionAtLeast mlt.version "6.24.0";
-@@ -32,7 +33,7 @@ mkDerivation rec {
-     sha256 = "1y46n5gmlayfl46l0vhg5g5dbbc0sg909mxb68sia0clkaas8xrh";
-   };
- 
--  nativeBuildInputs = [ pkg-config qmake ];
-+  nativeBuildInputs = [ pkg-config qmake wrapGAppsHook ];
-   buildInputs = [
-     SDL2
-     frei0r
-@@ -74,6 +75,12 @@ mkDerivation rec {
-     cp -r src/qml $out/share/shotcut/
-   '';
- 
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   passthru.updateScript = gitUpdater {
-     rev-prefix = "v";
-   };
+We can improve type error messages by returning a string instead of `false`.
+
+The module system can improve its error messages with these strings.
+
+Other users of `types` can benefit from this too, for example validating configuration parameters in Nixpkgs, such as #153740
+
+To implement this without breaking anything, we can make this variation of the type checking function optional.
+
+So we'll keep the `check : any -> bool` attribute on types, add `getErrorMessage : any -> nullOr str` and add helper functions that are compatible with old / out-of-tree types.
+
+One helper would be `getTypeErrorMessage: type -> a -> nullOr str` which returns a generic message like `"value is not of type ${type.description}"`.
+
+Another helper could be `validate : type -> a -> a` which uses `getTypeErrorMessage` to throw an error message as appropriate. It could also transform the value; supporting the `coerceTo` type.
+
+We could deprecate the `check` attr at some point, by logging when `lib.types.*.check` is used.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/154178
