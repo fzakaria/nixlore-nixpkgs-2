@@ -1,63 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Safe and readable ExecStart for systemd proposal
-Date: Sun, 09 Jan 2022 10:08:06 +0000
-Message-ID: <154123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorflow-datasets: init at 4.4.0
+Date: Sun, 09 Jan 2022 10:08:56 +0000
+Message-ID: <154117.rc780760250@nixpkgs.nixlore.dev>
+In-Reply-To: <154117.patch.5ee24d78aeaf@nixpkgs.nixlore.dev>
+References: <154117@nixpkgs.nixlore.dev> <154117.patch.5ee24d78aeaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154123
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154117#discussion_r780760250
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/development/python-modules/tensorflow-datasets/default.nix b/pkgs/development/python-modules/tensorflow-datasets/default.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +    # Not a test, should not be executed.
+> +    "tensorflow_datasets/testing/test_utils.py"
+> +
+> +    # Require `gcld3` and `nltk.punkt` which are not packaged in `nixpkgs`.
+> +    "tensorflow_datasets/text/c4_test.py"
+> +    "tensorflow_datasets/text/c4_utils_test.py"
+> +
+> +    # Requires `bs4` which is not packaged in `nixpkgs`.
 
-`ExecStart` is hard to read and write.
- - Cryptic prefixes
- - Surprising escaping (ref unescaping: #154113, although perhaps a clean slate is preferable https://github.com/NixOS/nixpkgs/pull/154113#discussion_r780763630)
-
-`script` is only suitable for a subset of use cases. (#135557, maybe other problems?)
- - No prefixes
- - No substitutions whatsoever
- - Only `ExecStart`
-
-### Expected behavior
-
- - Uphold the rule that a string is a string unless explicitly requested to be modified.
- - Use module system `enum`s instead of cryptic prefixes (or perhaps add a `bool` if a prefix can always be combined etc; haven't fully dissected those)
- - Manage expectations: these aren't bash statements
-
-It might look like this:
-
-```nix
-systemd.services.foo = {
-  execStarts = [  # plural; it's a list
-    { mode = "privileged";  # `+` prefix; TODO need to research exactly how prefixes combine
-      exe = "echoAll";
-      args = [ "$a" { substitute = "%i"; } ];  # escaped by default. not escaped when in { substitute = x; }
-    }
-  ]
-}
-```
-
-Maybe even s/args/argv. More explicit, but also cryptic if you don't know C.
-
-### Additional context
-
-`man systemd.service` (Exec* family of fields)
-`man systemd.unit` (substitutions)
-
-### Notify maintainers
-
-@NixOS/systemd
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/154123
+python3Packages.beautifulsoup4
