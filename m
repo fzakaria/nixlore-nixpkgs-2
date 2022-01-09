@@ -1,26 +1,49 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Safe and readable ExecStart for systemd proposal
-Date: Sun, 09 Jan 2022 12:32:08 +0000
-Message-ID: <154123.c1008289001@nixpkgs.nixlore.dev>
-In-Reply-To: <154123@nixpkgs.nixlore.dev>
-References: <154123@nixpkgs.nixlore.dev>
+Subject: NixOS does not boot with WQHD (1440p) displays in default configuration on amdgpu
+Date: Sun, 09 Jan 2022 12:34:16 +0000
+Message-ID: <154132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154123#issuecomment-1008289001
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154132
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how about this:
+### Describe the bug
+I've recently switched out my old Full HD (1080p) monitors connected over HDMI, for new WQHD (1440p) monitors connected over DisplayPort. This worked fine out of the box on Windows. However, I could not boot into NixOS; during the boot process, presumably during KMS, the screen would blank completely with no way to get graphics back.
 
-systemd.services gains new attributes `{start,preStart,postStart,reload,stop,postStop}Commands`. type for each is list of a new submodule type:
- - `argv0: nullOr string = null`, equivalent to setting the `@` prefix and inserting a first argument when not null
- - `mayFail: bool = false`, equivalent to the `-` command prefix
- - `unrestricted: nullOr (oneOf [ "full" "credentials" ]) = null`, equivalent to `+` and `!` respectively.
- - `exe: string`
- - `args: listOf (oneOf [ int float string expansion ]) = [ ]`, where the strings are escaped before being inserted into the file. `expansion` could be an attrset type that allows either a single `env` attr to expand an env var, or a single `substitute` attr to expand a complete string by systemd's rules. (the distinction is useful because systemd expand `$FOO` and `${FOO}` differently, and when expanding env vars we usually want `${FOO}` everywhere)
+After some searching around, I ran into [this thread](https://forum.manjaro.org/t/can-not-boot-when-using-a-3440x1440-monitor/61456), which describes a similar issue, with roughly the same journalctl output as I had. It mentions that the problem can be resolved by doing early KMS; in the case of NixOS, this turned out to involve setting `boot.initrd.kernelModules = [ "amdgpu" ];`, which solved the issue and let the system boot correctly.
 
-the  `!!` command prefix is out of scope because all our kernels support ambient capabilities. clearing an `Exec*` directive from the commands is also out of scope for now, but could be done later when the first entry of a command list is `{ }`. scripts could be supported by providing another attr `script` that is mutually exclusive with `exe` but retains the `args` list to get expanded `%something`s into the script.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have an existing install (using amdgpu) with 1080p monitors over HDMI?
+2. Replace the monitors with 1440p monitors over DisplayPort.
+3. Try to boot, run into a blank screen.
 
-*Commands attrs are mutually exclusive with their corresponding script counterparts.
+### Expected behavior
+The system should boot correctly after switching out the monitors, without requiring further manual configuration.
+
+### Screenshots
+n/a, the screen is blank :)
+
+### Additional context
+The issue could be resolved on a NixOS level by automatically adding `amdgpu` to `boot.initrd.kernelModules`, at least when the `amdgpu` driver is being used. I don't know whether this has any undesirable tradeoffs.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.89, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(sven): `""`
+ - channels(root): `"nixos-21.11.335005.c6019d8efb5"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/154132
