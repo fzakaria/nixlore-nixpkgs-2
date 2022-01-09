@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshd: disable trigger limit for systemd socket
-Date: Sun, 09 Jan 2022 00:46:32 +0000
-Message-ID: <103946.c1008200501@nixpkgs.nixlore.dev>
-In-Reply-To: <103946@nixpkgs.nixlore.dev>
-References: <103946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: allow setuid/setgid syscalls
+Date: Sun, 09 Jan 2022 07:06:54 +0000
+Message-ID: <103910.c1008242741@nixpkgs.nixlore.dev>
+In-Reply-To: <103910@nixpkgs.nixlore.dev>
+References: <103910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103946#issuecomment-1008200501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103910#issuecomment-1008242741
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lopsided98 can you rebase on master to fix the github actions?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
