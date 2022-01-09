@@ -1,17 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python310 is broken on x86_64-darwin
-Date: Sun, 09 Jan 2022 09:49:33 +0000
-Message-ID: <154120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kup: init at 0.9.1
+Date: Sun, 09 Jan 2022 09:55:16 +0000
+Message-ID: <154112.r847236319@nixpkgs.nixlore.dev>
+In-Reply-To: <154112@nixpkgs.nixlore.dev>
+References: <154112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154120
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154112#pullrequestreview-847236319
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://hydra.nixos.org/build/163469637
-`python310Packages` are now a thing: #152307
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/154120
+Reviewed-by: bachp <bachp@users.noreply.github.com>
