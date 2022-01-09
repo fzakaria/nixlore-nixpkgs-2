@@ -1,293 +1,41 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlive: 2021.20210408 -> 2021.20211227
-Date: Sun, 09 Jan 2022 23:49:51 +0000
-Message-ID: <154105.c1008449037@nixpkgs.nixlore.dev>
-In-Reply-To: <154105@nixpkgs.nixlore.dev>
-References: <154105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: add manpages
+Date: Sun, 09 Jan 2022 23:57:20 +0000
+Message-ID: <154206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154105#issuecomment-1008449037
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154206
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154105` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+need asciidoctors
 
-  6 packages marked as broken and skipped:
+###### Motivation for this change
 
-- gnome.gnome-documents
-- hyper-haskell
-- octave-jit
-- octavePackages.fem-fenics
-- octavePackages.vibes
-- octavePackages.vrml
+###### Things done
 
-  4 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.cnvkit
-- python310Packages.fipy
-- python310Packages.pplpy
-- python39Packages.cnvkit
-
-  259 packages built:
-
-- R
-- adapta-gtk-theme
-- afterstep
-- alsa-tools
-- apostrophe
-- apt
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asymptote
-- auctex
-- auto-multiple-choice
-- autofs5
-- biber
-- bibletime
-- blahtexml
-- bluespec
-- btrbk
-- bumblebee
-- cddlib
-- chrome-gnome-shell
-- clevis
-- crowbar
-- csound
-- csound-qt
-- cubicsdr
-- dblatex
-- dblatexFull
-- denemo
-- diffoscope
-- digikam
-- dillo
-- disorderfs
-- dot2tex (python39Packages.dot2tex)
-- dump1090
-- dwarf-fortress-packages.dwarf-fortress-full
-- dwarf-therapist (dwarf-fortress-packages.dwarf-therapist)
-- dwarf-fortress-packages.dwarf-therapist-original
-- eclib
-- enblend-enfuse
-- ensemble-chorus
-- eureka-editor
-- evince (gnome.evince)
-- exrdisplay
-- faust2csound
-- fldigi
-- fllog
-- flmsg
-- flpsed
-- flrig
-- fltk (fltk13)
-- fltk14
-- flwrap
-- frescobaldi
-- gama
-- gfan
-- giac
-- giac-with-xcas
-- giada
-- glom
-- gmsh
-- gnome.gnome-books
-- gnome.gnome-session (gnome.gnome_session)
-- gnome.gnome-shell (gnome.gnome_shell)
-- gnome.gnome-terminal (gnome.gnome_terminal)
-- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
-- gnome.sushi
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- gnss-sdr
-- gnuradio3_8Packages.ais
-- gnuradio3_8Packages.limesdr
-- gnuradio3_8Packages.osmosdr
-- gp2c
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- gummi
-- herwig
-- hugin
-- ipe
-- ja2-stracciatella
-- jwm-settings-manager
-- rep (kakounePlugins.rep)
-- lcalc
-- librsb
-- lilypond
-- lilypond-with-fonts
-- limesuite
-- liquidwar
-- lmms
-- luksmeta
-- manim
-- mate.atril
-- minc_widgets
-- mitscheme
-- mitschemeX11
-- modem-manager-gui
-- mup
-- ne
-- new-session-manager
-- nuweb
-- octave
-- octaveFull
-- octavePackages.arduino
-- octavePackages.audio
-- octavePackages.bim
-- octavePackages.bsltl
-- octavePackages.cgi
-- octavePackages.communications
-- octavePackages.control
-- octavePackages.data-smoothing
-- octavePackages.database
-- octavePackages.dataframe
-- octavePackages.dicom
-- octavePackages.divand
-- octavePackages.doctest
-- octavePackages.econometrics
-- octavePackages.financial
-- octavePackages.fits
-- octavePackages.fpl
-- octavePackages.fuzzy-logic-toolkit
-- octavePackages.ga
-- octavePackages.general
-- octavePackages.generate_html
-- octavePackages.geometry
-- octavePackages.gsl
-- octavePackages.image
-- octavePackages.image-acquisition
-- octavePackages.instrument-control
-- octavePackages.interval
-- octavePackages.io
-- octavePackages.level-set
-- octavePackages.linear-algebra
-- octavePackages.lssa
-- octavePackages.ltfat
-- octavePackages.mapping
-- octavePackages.matgeom
-- octavePackages.miscellaneous
-- octavePackages.msh
-- octavePackages.mvn
-- octavePackages.nan
-- octavePackages.ncarray
-- octavePackages.netcdf
-- octavePackages.nurbs
-- octavePackages.ocl
-- octavePackages.octclip
-- octavePackages.octproj
-- octavePackages.optics
-- octavePackages.optim
-- octavePackages.optiminterp
-- octavePackages.parallel
-- octavePackages.quaternion
-- octavePackages.queueing
-- octavePackages.signal
-- octavePackages.sockets
-- octavePackages.sparsersb
-- octavePackages.splines
-- octavePackages.statistics
-- octavePackages.stk
-- octavePackages.strings
-- octavePackages.struct
-- octavePackages.symbolic
-- octavePackages.tisean
-- octavePackages.tsa
-- octavePackages.video
-- octavePackages.windows
-- octavePackages.zeromq
-- openems
-- openmolcas
-- openwebrx
-- pantheon.elementary-session-settings
-- pantheon.evince
-- paperwork
-- pari
-- paulstretch
-- perl532Packages.Po4a
-- perl534Packages.Po4a
-- phosh
-- polymake
-- posterazor
-- postgresql11Packages.plr
-- postgresql12Packages.plr
-- postgresqlPackages.plr (postgresql13Packages.plr)
-- postgresql14Packages.plr
-- pothos
-- pynac
-- python310Packages.cypari2
-- python310Packages.cysignals
-- python310Packages.dot2tex
-- python310Packages.fpylll
-- python310Packages.pypandoc
-- python310Packages.python-csxcad
-- python310Packages.python-openems
-- python310Packages.rivet
-- python310Packages.rpy2
-- python310Packages.soapysdr-with-plugins
-- python310Packages.sphinxcontrib-bayesnet
-- python310Packages.sphinxcontrib-tikz
-- python39Packages.cypari2
-- python39Packages.cysignals
-- python39Packages.fipy
-- python39Packages.fpylll
-- python39Packages.pplpy
-- python39Packages.pypandoc
-- python39Packages.python-csxcad
-- python39Packages.python-openems
-- rivet (python39Packages.rivet)
-- python39Packages.rpy2
-- python39Packages.soapysdr-with-plugins
-- python39Packages.sphinxcontrib-bayesnet
-- python39Packages.sphinxcontrib-tikz
-- qradiolink
-- rakarrack
-- rstudio
-- rstudioWrapper
-- rtl_433
-- sage
-- sageWithDoc
-- sdrangel
-- seaview
-- sherpa
-- singular
-- skribilo
-- soapysdr-with-plugins
-- solfege
-- spark (spark3)
-- spark2
-- spring
-- springLobby
-- sssd
-- sympow
-- tang
-- tectonic
-- texlive.combined.scheme-basic
-- texlive.combined.scheme-context
-- texlive.combined.scheme-full
-- texlive.combined.scheme-gust
-- texlive.combined.scheme-infraonly
-- texlive.combined.scheme-medium
-- texlive.combined.scheme-minimal
-- texlive.combined.scheme-small
-- texlive.combined.scheme-tetex
-- texmacs
-- thepeg
-- tigervnc
-- udiskie
-- urh
-- vimix-gtk-themes
-- virtualgl
-- virtualglLib
-- welle-io
-- whitesur-gtk-theme
-- xautoclick
-- yoshimi
-- yosys-bluespec
-- zathura
-- zettlr
-- zynaddsubfx-fltk
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154206
+base-commit: 536dfd02249058e7f626c4c2c883cec936328952
