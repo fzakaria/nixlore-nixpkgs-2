@@ -1,20 +1,17 @@
-From: "kero0" <kero0@users.noreply.github.com>
+From: "PartemImperium" <PartemImperium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2021.Q4.2 -> 2021.Q4.3
-Date: Sun, 09 Jan 2022 01:56:25 +0000
-Message-ID: <153339.c1008211500@nixpkgs.nixlore.dev>
-In-Reply-To: <153339@nixpkgs.nixlore.dev>
-References: <153339@nixpkgs.nixlore.dev>
+Subject: Re: Inkscape does not do anything in aarch64-darwin.
+Date: Sun, 09 Jan 2022 03:36:57 +0000
+Message-ID: <153444.c1008222625@nixpkgs.nixlore.dev>
+In-Reply-To: <153444@nixpkgs.nixlore.dev>
+References: <153444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153339#issuecomment-1008211500
-X-GitHub-Login: kero0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153444#issuecomment-1008222625
+X-GitHub-Login: PartemImperium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey I think this may have the wrong hash. Since this has been merged I've been getting this error
+I noticed that even in x86 darwin the window that opens at first cant be quit (working as expected). I did an override to install it as x86 (on my m1 so it runs in rosetta). When opened I hit the checkmark to not open that window on app start. After that I went back to the m1 native version and it opened a blank document and the whole window is solid black. Quiting with cmd + q works now and when opened it goes to a new document again. Still with a solid black screen. 
 
-`warning: dumping very large path (> 256 MiB); this may run out of memory
-error: hash mismatch in fixed-output derivation '/nix/store/b253vhdbfr7qd1khdiw63j66108485gm-amdvlk-src.drv':
-         specified: sha256-9HKkpWbDiSqMI1KraIXnFioEnTYFh6Sddtm72vZMsK4=
-            got:    sha256-M+58gJjP33yOuq6RYN73HG7wACPaYRz7WFC/AFFGMzw=`
+I dont know what would cause the GUI to fail in this way but it may help identify the issue.
