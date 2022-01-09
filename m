@@ -1,74 +1,41 @@
-From: "David Wilemski" <david@wilemski.org>
+From: "bradfitz" <bradfitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] csv-diff: init at 1.1
-Date: Sun, 09 Jan 2022 03:40:54 +0000
-Message-ID: <154099.patch.3db7d5096f93@nixpkgs.nixlore.dev>
-In-Reply-To: <154099@nixpkgs.nixlore.dev>
-References: <154099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: remove old xversion tag
+Date: Sun, 09 Jan 2022 03:55:47 +0000
+Message-ID: <154100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154099/commits/3db7d5096f936e8edebf54d31ff15203f27bcc3a
-X-GitHub-Login: davidwilemski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154100
+X-GitHub-Login: bradfitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/csv-diff/default.nix | 35 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/misc/csv-diff/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/csv-diff/default.nix b/pkgs/tools/misc/csv-diff/default.nix
-new file mode 100644
-index 000000000000..37e619abfbe3
---- /dev/null
-+++ b/pkgs/tools/misc/csv-diff/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, python3, fetchFromGitHub }:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "csv-diff";
-+  version = "1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "simonw";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-gKdVyW5LYAGfpnComGi93atHoHGYu95QchKklYLsBe0=";
-+  };
-+
-+  # We shouldn't need pytest-runner to build or install the package given that
-+  # we are using pytestCheckHook
-+  postPatch = ''
-+    sed -e "/pytest-runner/d" -i setup.py
-+  '';
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    click
-+    dictdiffer
-+  ];
-+
-+  checkInputs = [
-+    python3.pkgs.pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python CLI tool and library for diffing CSV and JSON files";
-+    homepage = "https://github.com/simonw/csv-diff";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ davidwilemski ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fe1c97840eb7..fd7498c55a75 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2704,6 +2704,8 @@ with pkgs;
- 
-   csv2latex = callPackage ../tools/misc/csv2latex { };
- 
-+  csv-diff = callPackage ../tools/misc/csv-diff { };
-+
-   csvs-to-sqlite = callPackage ../tools/misc/csvs-to-sqlite { };
- 
-   cucumber = callPackage ../development/tools/cucumber {};
+No-op cleanup. Tailscale stopped using that tag several releases ago.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154100
+base-commit: cf26d7da025a6df4ea053a9f17e4e1d50cf5fa92
