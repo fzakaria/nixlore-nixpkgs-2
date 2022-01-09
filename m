@@ -1,27 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/thelounge: add plugins option
-Date: Sun, 09 Jan 2022 02:32:53 +0000
-Message-ID: <153038.rc780727293@nixpkgs.nixlore.dev>
-In-Reply-To: <153038.patch.e5e46f1add33@nixpkgs.nixlore.dev>
-References: <153038@nixpkgs.nixlore.dev> <153038.patch.e5e46f1add33@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jan 2022 02:33:36 +0000
+Message-ID: <153038.rc780727319@nixpkgs.nixlore.dev>
+In-Reply-To: <153038.patch.0028d75b1c91@nixpkgs.nixlore.dev>
+References: <153038@nixpkgs.nixlore.dev> <153038.patch.0028d75b1c91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153038#discussion_r780727293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153038#discussion_r780727319
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-> @@ -289,6 +289,45 @@
+> diff --git a/nixos/modules/services/networking/thelounge.nix b/nixos/modules/services/networking/thelounge.nix
+> @@ -67,9 +87,14 @@ in {
 > [...]
-> +, "thelounge-theme-purplenight"
-> +, "thelounge-theme-scoutlink"
-> +, "thelounge-theme-seraphimrp"
-> +, "thelounge-theme-solarized"
-> +, "thelounge-theme-solarized-fork-monospace"
-> +, "thelounge-theme-zenburn"
-> +, "thelounge-theme-zenburn-monospace"
-> +, "thelounge-theme-zenburn-sourcecodepro"
+>        };
+>      };
+>  
+>      environment.systemPackages = [ pkgs.thelounge ];
+>    };
+> +
+> +  meta = {
+> +    maintainers = with lib.maintainers; [ winter ];
 
-It would be awesome if they would be discoverable under `thelounge.plugins`.
+Thanks!
