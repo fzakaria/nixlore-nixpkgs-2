@@ -1,12 +1,12 @@
 From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] polymc: init at 1.0.4
-Date: Sun, 09 Jan 2022 18:37:17 +0000
-Message-ID: <154051.rc780817029@nixpkgs.nixlore.dev>
-In-Reply-To: <154051.rc780787773@nixpkgs.nixlore.dev>
-References: <154051@nixpkgs.nixlore.dev> <154051.rc780787773@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jan 2022 18:37:26 +0000
+Message-ID: <154051.rc780817037@nixpkgs.nixlore.dev>
+In-Reply-To: <154051.rc780754132@nixpkgs.nixlore.dev>
+References: <154051@nixpkgs.nixlore.dev> <154051.rc780754132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154051#discussion_r780817029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154051#discussion_r780817037
 X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/games/polymc/default.nix b/pkgs/games/polymc/default.nix
 > @@ -0,0 +1,71 @@
 > [...]
-> +      icon = "launcher";
-> +      exec = "polymc";
-> +      categories = "Game";
-> +      terminal = "false";
-> +    })
-> +  ];
 > +
 > +  postInstall = ''
+> +    install -Dm644 ../launcher/resources/multimc/scalable/launcher.svg $out/share/pixmaps/polymc.svg
+> +
+> +    # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
+> +    wrapProgram $out/bin/polymc \
+> +      --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} \
+> +      --prefix PATH : ${lib.makeBinPath [ xorg.xrandr ]} \
 
-Made it more readable
+fixed.
