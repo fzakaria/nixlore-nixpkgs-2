@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] unicorn: add patch for CVE-2021-44078
-Date: Sun, 09 Jan 2022 13:13:11 +0000
-Message-ID: <153003.merged.1641733991@nixpkgs.nixlore.dev>
-In-Reply-To: <153003@nixpkgs.nixlore.dev>
-References: <153003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dokuwiki: Drop deprecated old interface
+Date: Sun, 09 Jan 2022 14:36:33 +0000
+Message-ID: <152676.c1008309649@nixpkgs.nixlore.dev>
+In-Reply-To: <152676@nixpkgs.nixlore.dev>
+References: <152676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153003
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152676#issuecomment-1008309649
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 81f44dbfe88463ca98a35204282951867615ed7d.
+Should we not add a note in the release notes ?
