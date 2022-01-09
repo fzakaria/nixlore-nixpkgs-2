@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uWSGI configuration generation fixes
-Date: Sun, 09 Jan 2022 06:54:03 +0000
-Message-ID: <153589.c1008241381@nixpkgs.nixlore.dev>
-In-Reply-To: <153589@nixpkgs.nixlore.dev>
-References: <153589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polymc: init at 1.0.4
+Date: Sun, 09 Jan 2022 06:54:47 +0000
+Message-ID: <154051.rc780742188@nixpkgs.nixlore.dev>
+In-Reply-To: <154051.rc780720089@nixpkgs.nixlore.dev>
+References: <154051@nixpkgs.nixlore.dev> <154051.rc780720089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153589#issuecomment-1008241381
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154051#discussion_r780742188
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #154107 for `release-21.11`.
+> diff --git a/pkgs/games/polymc/default.nix b/pkgs/games/polymc/default.nix
+> @@ -23,34 +24,43 @@ in mkDerivation rec {
+> [...]
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace '17b47edd-c884-4997-926d-9e7f9a6b4647' '${msaClientID}'
+>    '';
+>  
+> -  cmakeFlags = [ "-DMultiMC_LAYOUT=lin-system" ];
+> +  cmakeFlags = [ "-DLauncher_LAYOUT=lin-system" ];
+> +
+> +  desktopItem = makeDesktopItem {
+
+done
