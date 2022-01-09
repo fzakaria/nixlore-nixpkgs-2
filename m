@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: use SHA512SUM in update.nix
-Date: Sat, 08 Jan 2022 23:07:12 +0000
-Message-ID: <121761.c1008174684@nixpkgs.nixlore.dev>
-In-Reply-To: <121761@nixpkgs.nixlore.dev>
-References: <121761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix derivations setting `createFindlibDestdir` in `nix-shell`
+Date: Sun, 09 Jan 2022 07:07:02 +0000
+Message-ID: <121992.c1008242765@nixpkgs.nixlore.dev>
+In-Reply-To: <121992@nixpkgs.nixlore.dev>
+References: <121992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121761#issuecomment-1008174684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121992#issuecomment-1008242765
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
