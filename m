@@ -1,71 +1,60 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.checkListOfEnum: init
-Date: Sun, 09 Jan 2022 22:35:27 +0000
-Message-ID: <154196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.checkListOfEnum: init
+Date: Sun, 09 Jan 2022 22:35:28 +0000
+Message-ID: <154196.patch.4fc67da841d1@nixpkgs.nixlore.dev>
+In-Reply-To: <154196@nixpkgs.nixlore.dev>
+References: <154196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154196/commits/4fc67da841d1c80b8d774a7b8c8e6baf13f9496e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a new function `checkListOfEnum` to the library. It allows to check if all elements of a given list are values from a given enumeration, returning the identity function, or throwing an error message otherwise.
-
-It is useful to validate arguments in functions. For instance:
-```nix
-{ lib
-, stdenvNoCC
-, fetchFromGitHub
-, gnome-themes-extra
-, gtk-engine-murrine
-, jdupes
-, sassc
-, themeVariants ? [] # default: blue
-, colorVariants ? [] # default: all
-, sizeVariants ? [] # default: standard
-, tweaks ? []
-, wallpapers ? false
-}:
-
-let
-  pname = "graphite-gtk-theme";
-in
-lib.checkListOfEnum "${pname}: theme variants" [ "default" "purple" "pink" "red" "orange" "yellow" "green" "teal" "blue" "all" ] themeVariants
-lib.checkListOfEnum "${pname}: color variants" [ "standard" "light" "dark" ] colorVariants
-lib.checkListOfEnum "${pname}: size variants" [ "standard" "compact" ] sizeVariants
-lib.checkListOfEnum "${pname}: tweaks" [ "nord" "black" "midblack" "rimless" "normal" ] tweaks
-
-stdenv.mkDerivation {
-  inherit pname;
-  # ...
-```
-See also the discussion at https://github.com/NixOS/nixpkgs/pull/153740.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154196
-base-commit: 5335212bf4742bd1f883288cfb43a4b5312128f1
+ lib/default.nix |  2 +-
+ lib/trivial.nix | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index fe5d2db0db8f..2dfe62e82a8b 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -66,7 +66,7 @@ let
+       stringLength sub substring tail trace;
+     inherit (self.trivial) id const pipe concat or and bitAnd bitOr bitXor
+       bitNot boolToString mergeAttrs flip mapNullable inNixShell isFloat min max
+-      importJSON importTOML warn warnIf throwIfNot
++      importJSON importTOML warn warnIf throwIfNot checkListOfEnum
+       info showWarnings nixpkgsVersion version
+       mod compare splitByAndCompare functionArgs setFunctionArgs isFunction
+       toHexString toBaseDigits;
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index c961d3aa7301..575aaf6a7ad4 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -347,6 +347,23 @@ rec {
+   */
+   throwIfNot = cond: msg: if cond then x: x else throw msg;
+ 
++  /* Check if the elements in a list are valid values from a enum, returning the identity function, or throwing an error message otherwise.
++
++     Example:
++       let colorVariants = ["bright" "dark" "black"]
++       in checkListOfEnum "color variants" [ "standard" "light" "dark" ] colorVariants;
++       =>
++       error: color variants: bright, black unexpected; valid ones: standard, light, dark
++
++     Type: String -> List ComparableVal -> List ComparableVal -> a -> a
++  */
++  checkListOfEnum = msg: valid: given:
++    let
++      unexpected = lib.subtractLists valid given;
++    in
++      lib.throwIfNot (unexpected == [])
++        "${msg}: ${builtins.concatStringsSep ", " (builtins.map builtins.toString unexpected)} unexpected; valid ones: ${builtins.concatStringsSep ", " (builtins.map builtins.toString valid)}";
++
+   info = msg: builtins.trace "INFO: ${msg}";
+ 
+   showWarnings = warnings: res: lib.foldr (w: x: warn w x) res warnings;
