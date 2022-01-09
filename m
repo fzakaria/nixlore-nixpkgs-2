@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update firmware partition with generic-extlinux-compatible
-Date: Sun, 09 Jan 2022 09:07:17 +0000
-Message-ID: <108048.c1008258284@nixpkgs.nixlore.dev>
-In-Reply-To: <108048@nixpkgs.nixlore.dev>
-References: <108048@nixpkgs.nixlore.dev>
+Subject: Re: josm: build from source
+Date: Sun, 09 Jan 2022 09:07:20 +0000
+Message-ID: <107714.c1008258290@nixpkgs.nixlore.dev>
+In-Reply-To: <107714@nixpkgs.nixlore.dev>
+References: <107714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108048#issuecomment-1008258284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107714#issuecomment-1008258290
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
