@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setuptoolsCheckHook: deprecate
-Date: Sun, 09 Jan 2022 08:07:02 +0000
-Message-ID: <124002.c1008249176@nixpkgs.nixlore.dev>
-In-Reply-To: <124002@nixpkgs.nixlore.dev>
-References: <124002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwindows: init at unstable-2022-01-29
+Date: Sun, 09 Jan 2022 08:07:05 +0000
+Message-ID: <123954.c1008249193@nixpkgs.nixlore.dev>
+In-Reply-To: <123954@nixpkgs.nixlore.dev>
+References: <123954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124002#issuecomment-1008249176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123954#issuecomment-1008249193
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
