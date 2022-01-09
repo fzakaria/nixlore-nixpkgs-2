@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "hhoeflin" <hhoeflin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scikit-learn: 0.24.1 -> 1.0.1
-Date: Tue, 04 Jan 2022 19:10:16 +0000
-Message-ID: <144254.closed.1641323416@nixpkgs.nixlore.dev>
-In-Reply-To: <144254@nixpkgs.nixlore.dev>
-References: <144254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: Fix the build in non-root sandboxes
+Date: Sun, 09 Jan 2022 15:23:14 +0000
+Message-ID: <144398.c1008317787@nixpkgs.nixlore.dev>
+In-Reply-To: <144398@nixpkgs.nixlore.dev>
+References: <144398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144254
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144398#issuecomment-1008317787
+X-GitHub-Login: hhoeflin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Will this be merged? One of my builds is also affected by this. Thanks
