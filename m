@@ -1,52 +1,27 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyradios: add pythonImportsCheck
-Date: Sun, 09 Jan 2022 03:15:37 +0000
-Message-ID: <154098.patch.fbeaf5f375df@nixpkgs.nixlore.dev>
-In-Reply-To: <154098@nixpkgs.nixlore.dev>
-References: <154098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker: Unconditionally add checkInputs to nativeBuildInputs
+Date: Sun, 09 Jan 2022 03:21:48 +0000
+Message-ID: <154096.rc780729747@nixpkgs.nixlore.dev>
+In-Reply-To: <154096.patch.f8fa83ff137e@nixpkgs.nixlore.dev>
+References: <154096@nixpkgs.nixlore.dev> <154096.patch.f8fa83ff137e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154098/commits/fbeaf5f375df2a0ac68af35b520a0cfcd9e4f3ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154096#discussion_r780729747
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyradios/default.nix          | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+> @@ -73,10 +73,10 @@ stdenv.mkDerivation rec {
+> [...]
+>      json-glib
+>      libstemmer
+> +    python3.pkgs.pygobject3
+>    ];
+>  
+>    checkInputs = with python3.pkgs; [
+> -    pygobject3
+>      tappy
 
-diff --git a/pkgs/development/python-modules/pyradios/default.nix b/pkgs/development/python-modules/pyradios/default.nix
-index 7db9cbd3aaee..a6ec41f48d11 100644
---- a/pkgs/development/python-modules/pyradios/default.nix
-+++ b/pkgs/development/python-modules/pyradios/default.nix
-@@ -1,7 +1,17 @@
--{ lib, buildPythonPackage, fetchPypi, appdirs, requests }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, appdirs
-+, requests
-+, pythonOlder
-+}:
-+
- buildPythonPackage rec {
-   pname = "pyradios";
-   version = "1.0.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -15,6 +25,10 @@ buildPythonPackage rec {
- 
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "pyradios"
-+  ];
-+
-   meta = with lib; {
-     description = "Python client for the https://api.radio-browser.info";
-     homepage = "https://github.com/andreztz/pyradios";
+Looks like the check was added in https://gitlab.gnome.org/GNOME/tracker/-/commit/8569c99d2926d55419affa6c5269053d5c4dc97a. And also it appears tappy is not needed any more https://gitlab.gnome.org/GNOME/tracker/-/merge_requests/385.
