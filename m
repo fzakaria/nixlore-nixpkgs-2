@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conduktor: init at 2.15.1
-Date: Sun, 09 Jan 2022 07:07:06 +0000
-Message-ID: <107642.c1008242784@nixpkgs.nixlore.dev>
-In-Reply-To: <107642@nixpkgs.nixlore.dev>
-References: <107642@nixpkgs.nixlore.dev>
+Subject: Re: update firmware partition with generic-extlinux-compatible
+Date: Sun, 09 Jan 2022 09:07:17 +0000
+Message-ID: <108048.c1008258284@nixpkgs.nixlore.dev>
+In-Reply-To: <108048@nixpkgs.nixlore.dev>
+References: <108048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107642#issuecomment-1008242784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108048#issuecomment-1008258284
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
