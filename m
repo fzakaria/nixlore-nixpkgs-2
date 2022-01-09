@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: 4.26.9 -> 5.0.7
-Date: Sun, 09 Jan 2022 14:14:23 +0000
-Message-ID: <153461.rc780787000@nixpkgs.nixlore.dev>
-In-Reply-To: <153461.rc780786712@nixpkgs.nixlore.dev>
-References: <153461@nixpkgs.nixlore.dev> <153461.rc780786712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGraalVmNativeImage: enable utf-8 by default
+Date: Sun, 09 Jan 2022 14:14:29 +0000
+Message-ID: <153457.merged.1641737669@nixpkgs.nixlore.dev>
+In-Reply-To: <153457@nixpkgs.nixlore.dev>
+References: <153457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153461#discussion_r780787000
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153457
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-> @@ -1,50 +1,25 @@
-> [...]
->      description = "Symfony CLI";
-> -    homepage = "https://symfony.com/download";
-> -    license = licenses.unfree;
-> +    homepage = "https://github.com/symfony-cli/symfony-cli";
-> +    license = licenses.agpl3Plus;
->      maintainers = with maintainers; [ drupol ];
-> -    platforms = [ "x86_64-linux" "aarch64-linux" "i686-linux" "x86_64-darwin" ];
-> +    platforms = platforms.linux ++ platforms.darwin;
-
-How can I make sure of this ?
+Merged into master as de94824ee48116353b8e250da2cf7d28f8e5f055.
