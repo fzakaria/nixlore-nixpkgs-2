@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Extend writeShellScript and friends
-Date: Sun, 09 Jan 2022 07:07:15 +0000
-Message-ID: <123608.c1008242809@nixpkgs.nixlore.dev>
-In-Reply-To: <123608@nixpkgs.nixlore.dev>
-References: <123608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfonts-patcher: init at v2.1.0
+Date: Sun, 09 Jan 2022 08:06:53 +0000
+Message-ID: <124042.c1008249146@nixpkgs.nixlore.dev>
+In-Reply-To: <124042@nixpkgs.nixlore.dev>
+References: <124042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123608#issuecomment-1008242809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124042#issuecomment-1008249146
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
