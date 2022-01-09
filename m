@@ -1,15 +1,15 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-static: Add static dependencies to LDFLAGS
-Date: Tue, 28 Dec 2021 12:02:23 +0000
-Message-ID: <103443.closed.1640692943@nixpkgs.nixlore.dev>
-In-Reply-To: <103443@nixpkgs.nixlore.dev>
-References: <103443@nixpkgs.nixlore.dev>
+Subject: Re: JVM default library path includes system folders
+Date: Sun, 09 Jan 2022 18:07:24 +0000
+Message-ID: <103493.c1008346957@nixpkgs.nixlore.dev>
+In-Reply-To: <103493@nixpkgs.nixlore.dev>
+References: <103493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103443
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103493#issuecomment-1008346957
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
