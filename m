@@ -1,96 +1,43 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mauikit-station: init at 2.1.1
-Date: Sun, 09 Jan 2022 12:44:42 +0000
-Message-ID: <154134.patch.e347fe7549f0@nixpkgs.nixlore.dev>
-In-Reply-To: <154134@nixpkgs.nixlore.dev>
-References: <154134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mautrix-signal: 2021-11-12 -> 2022-01-13
+Date: Sun, 09 Jan 2022 12:48:07 +0000
+Message-ID: <154135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154134/commits/e347fe7549f04fd93157758e3cf0d64b0398bc82
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154135
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/maui-station/default.nix             | 57 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/applications/misc/maui-station/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/maui-station/default.nix b/pkgs/applications/misc/maui-station/default.nix
-new file mode 100644
-index 000000000000..fabadb5bc574
---- /dev/null
-+++ b/pkgs/applications/misc/maui-station/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, mkDerivation
-+, fetchFromGitLab
-+, cmake
-+, extra-cmake-modules
-+, applet-window-buttons
-+, karchive
-+, kcoreaddons
-+, ki18n
-+, kio
-+, kirigami2
-+, mauikit
-+, mauikit-filebrowsing
-+, qtmultimedia
-+, qtquickcontrols2
-+, qmltermwidget
-+}:
-+
-+mkDerivation rec {
-+  pname = "station";
-+  version = "2.1.1";
-+
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "maui";
-+    repo = "station";
-+    rev = "v${version}";
-+    sha256 = "sha256-3kKN/uITyJ//8FuwK1C2cJOfie7OS4oF0tAI2KEb05g=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+  ];
-+
-+  buildInputs = [
-+    applet-window-buttons
-+    karchive
-+    kcoreaddons
-+    ki18n
-+    kio
-+    kirigami2
-+    mauikit
-+    mauikit-filebrowsing
-+    qtmultimedia
-+    qtquickcontrols2
-+    qmltermwidget
-+  ];
-+
-+  meta = with lib; {
-+    description = "Convergent terminal emulator";
-+    homepage = "https://invent.kde.org/maui/station";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ onny ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9331260436c4..a4566039616b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28505,6 +28505,8 @@ with pkgs;
- 
-   sndpeek = callPackage ../applications/audio/sndpeek { };
- 
-+  maui-station = libsForQt5.callPackage ../applications/misc/maui-station { };
-+
-   sxhkd = callPackage ../applications/window-managers/sxhkd { };
- 
-   mpop = callPackage ../applications/networking/mpop {
+Works now with the version of asyncpg that's in nixpkgs. Should also work together with Conduit from now on.
+
+Closes: https://github.com/NixOS/nixpkgs/issues/154133
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154135
+base-commit: 9bbea0851787d29d5c751011f8c0708deff960af
