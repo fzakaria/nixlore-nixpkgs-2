@@ -1,15 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prosody-filer: init at unstable-2021-05-24
-Date: Sun, 09 Jan 2022 12:14:20 +0000
-Message-ID: <153986.c1008286280@nixpkgs.nixlore.dev>
-In-Reply-To: <153986@nixpkgs.nixlore.dev>
-References: <153986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr-exporter: init at 0.1.0 (3ce854a5)
+Date: Sun, 09 Jan 2022 12:36:36 +0000
+Message-ID: <153987.rc780776182@nixpkgs.nixlore.dev>
+In-Reply-To: <153987.patch.7d988867ffbd@nixpkgs.nixlore.dev>
+References: <153987@nixpkgs.nixlore.dev> <153987.patch.7d988867ffbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153986#issuecomment-1008286280
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153987#discussion_r780776182
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/nixos/modules/services/networking/mtr-exporter.nix b/nixos/modules/services/networking/mtr-exporter.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.mtr-exporter = {
+> +      script = ''
+> +        ${pkgs.mtr-exporter}/bin/mtr-exporter \
+
+forgot to say this last time: this should be an `exec ${pkgs.mtr-exporter} ...`, otherwise the launching shell script will stick around even though it's no longer useful
