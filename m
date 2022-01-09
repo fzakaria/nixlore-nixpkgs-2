@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is there suppose to be a dynamic resolved user?
-Date: Sun, 09 Jan 2022 18:06:58 +0000
-Message-ID: <127851.c1008346863@nixpkgs.nixlore.dev>
-In-Reply-To: <127851@nixpkgs.nixlore.dev>
-References: <127851@nixpkgs.nixlore.dev>
+Subject: Re: qtbase-5.15.2 fails to build
+Date: Sun, 09 Jan 2022 18:07:02 +0000
+Message-ID: <127688.c1008346877@nixpkgs.nixlore.dev>
+In-Reply-To: <127688@nixpkgs.nixlore.dev>
+References: <127688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127851#issuecomment-1008346863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127688#issuecomment-1008346877
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
