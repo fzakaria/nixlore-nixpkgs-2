@@ -1,15 +1,26 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apache-beam: init at 2.35.0
-Date: Sun, 09 Jan 2022 01:18:12 +0000
-Message-ID: <153780.merged.1641691092@nixpkgs.nixlore.dev>
-In-Reply-To: <153780@nixpkgs.nixlore.dev>
-References: <153780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tautulli: add some missing files, update licence and update 2.8.0 -> 2.8.1
+Date: Sun, 09 Jan 2022 01:22:03 +0000
+Message-ID: <154019.rc780723404@nixpkgs.nixlore.dev>
+In-Reply-To: <154019.rc780721800@nixpkgs.nixlore.dev>
+References: <154019@nixpkgs.nixlore.dev> <154019.rc780721800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153780
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154019#discussion_r780723404
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a142f0a0046ae65c05e8a2e403b9097054e798ad.
+> diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
+> @@ -17,7 +17,10 @@ buildPythonApplication rec {
+>  
+>    installPhase = ''
+>      mkdir -p $out/bin $out/libexec/tautulli
+> -    cp -R contrib data lib plexpy Tautulli.py $out/libexec/tautulli
+> +    cp -R contrib data lib plexpy Tautulli.py CHANGELOG.md $out/libexec/tautulli
+> +
+> +    echo "master" > $out/libexec/tautulli/branch.txt
+> +    echo "v${version}" > $out/libexec/tautulli/version.txt
+
+Yes, this fixes the bug where the update prompt can't detect the correct version and shows something like `unknown version`. I've gotten the file content from [linuxserver/tautulli](https://hub.docker.com/r/linuxserver/tautulli).
