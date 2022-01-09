@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keycloak module cannot be built
-Date: Sun, 09 Jan 2022 09:07:05 +0000
-Message-ID: <128757.c1008258243@nixpkgs.nixlore.dev>
-In-Reply-To: <128757@nixpkgs.nixlore.dev>
-References: <128757@nixpkgs.nixlore.dev>
+Subject: Re: netcdf4: build fails on aarch64-darwin
+Date: Sun, 09 Jan 2022 09:07:08 +0000
+Message-ID: <128717.c1008258259@nixpkgs.nixlore.dev>
+In-Reply-To: <128717@nixpkgs.nixlore.dev>
+References: <128717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128757#issuecomment-1008258243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128717#issuecomment-1008258259
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
