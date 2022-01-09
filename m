@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextinspace: 1.0.6 -> 2.0.3
-Date: Sun, 09 Jan 2022 17:57:31 +0000
-Message-ID: <154077.merged.1641751051@nixpkgs.nixlore.dev>
-In-Reply-To: <154077@nixpkgs.nixlore.dev>
-References: <154077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd: provide a typed interface to Exec directives
+Date: Sun, 09 Jan 2022 17:58:04 +0000
+Message-ID: <154154.rc780813168@nixpkgs.nixlore.dev>
+In-Reply-To: <154154.patch.0a6a1fbf5334@nixpkgs.nixlore.dev>
+References: <154154@nixpkgs.nixlore.dev> <154154.patch.0a6a1fbf5334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154077
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154154#discussion_r780813168
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8aea087b1914cdeb766a0c5b38695b05222e41ca.
+> diff --git a/nixos/tests/systemd-escaping.nix b/nixos/tests/systemd-escaping.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +{
+> +  name = "systemd-escaping";
+> +
+> +  machine = { pkgs, lib, utils, ... }: {
+> +    systemd.services.echo =
+> +      { description = "Echo to the journal";
+> +        serviceConfig.Type = "oneshot";
+> +        serviceConfig.ExecStart = ''
+
+I think you mean to use `startCommands` here.
