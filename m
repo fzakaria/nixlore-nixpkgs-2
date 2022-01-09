@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] python3Packages.scrapy: disable flaky test
-Date: Sun, 09 Jan 2022 08:06:57 +0000
-Message-ID: <124303.c1008249157@nixpkgs.nixlore.dev>
-In-Reply-To: <124303@nixpkgs.nixlore.dev>
-References: <124303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plocate: basic WIP module
+Date: Sun, 09 Jan 2022 08:06:58 +0000
+Message-ID: <124260.c1008249162@nixpkgs.nixlore.dev>
+In-Reply-To: <124260@nixpkgs.nixlore.dev>
+References: <124260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124303#issuecomment-1008249157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124260#issuecomment-1008249162
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
