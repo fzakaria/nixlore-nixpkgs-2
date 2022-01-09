@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.19.3 -> 1.20.1
-Date: Sun, 09 Jan 2022 22:24:13 +0000
-Message-ID: <154156.merged.1641767053@nixpkgs.nixlore.dev>
-In-Reply-To: <154156@nixpkgs.nixlore.dev>
-References: <154156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chiapos: unbreak
+Date: Sun, 09 Jan 2022 22:30:30 +0000
+Message-ID: <154191.c1008436692@nixpkgs.nixlore.dev>
+In-Reply-To: <154191@nixpkgs.nixlore.dev>
+References: <154191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154156
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154191#issuecomment-1008436692
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5335212bf4742bd1f883288cfb43a4b5312128f1.
+Result of `nixpkgs-review pr 154191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- chia
+- python310Packages.chiapos
+- python39Packages.chiapos
