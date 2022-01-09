@@ -1,15 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libredirect: build fat library for x86_64, arm64, arm64e on darwin
-Date: Sun, 09 Jan 2022 06:50:42 +0000
-Message-ID: <153441.c1008241072@nixpkgs.nixlore.dev>
-In-Reply-To: <153441@nixpkgs.nixlore.dev>
-References: <153441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] haskellPackages: update stackage and hackage
+Date: Sun, 09 Jan 2022 08:11:14 +0000
+Message-ID: <153536.c1008249814@nixpkgs.nixlore.dev>
+In-Reply-To: <153536@nixpkgs.nixlore.dev>
+References: <153536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153441#issuecomment-1008241072
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153536#issuecomment-1008249814
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK. So perhaps x86_64 doesn't matter as rosetta stuff doesn't come into play but whatever, once were are doing fat-binary stuff might as well go all in. Thanks for explaining to me.
+From https://github.com/cdepillabout/nix-haskell-updates-status/blob/3e8dc712f1ad827248dcef5b4171f02a736bf598/README.md, it looks like the following problems still exist:
+
+- `ghcup` is failing because of a problem with `streamly`: https://hydra.nixos.org/build/163224645
+- `neuron`, `neuron-notes`, and `reflex-dom` are all failing because of a problem with `reflex-dom-core`: https://hydra.nixos.org/build/163226546
+
+@maralorn
+
+Other than these two problems, this branch seems to be ready to be merged in.
