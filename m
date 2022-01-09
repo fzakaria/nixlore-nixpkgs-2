@@ -1,40 +1,53 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] subtitleeditor: use enchant2
-Date: Sun, 09 Jan 2022 14:37:53 +0000
-Message-ID: <154146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] subtitleeditor: use enchant2
+Date: Sun, 09 Jan 2022 14:37:54 +0000
+Message-ID: <154146.patch.45129c9dec3c@nixpkgs.nixlore.dev>
+In-Reply-To: <154146@nixpkgs.nixlore.dev>
+References: <154146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154146/commits/45129c9dec3c0492f71f9e3b36d7692a3094ec52
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#38506
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154146
-base-commit: 939a6495bd0983a3c0fb73a5bbc9223b76f3a358
+ pkgs/applications/video/subtitleeditor/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                    | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/video/subtitleeditor/default.nix b/pkgs/applications/video/subtitleeditor/default.nix
+index b1c8f436884c..56d830a2ac76 100644
+--- a/pkgs/applications/video/subtitleeditor/default.nix
++++ b/pkgs/applications/video/subtitleeditor/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "subtitleeditor";
+-  version = "0.54.0";
++  version = "unstable-2019-11-30";
+ 
+   src = fetchFromGitHub {
+     owner = "kitone";
+     repo = "subtitleeditor";
+-    rev = version;
+-    sha256 = "0vxcscc9m6gymgj173ahk2g9hlk9588z5fdaavmkpyriqdlhwm11";
++    rev = "4c215f4cff4483c44361a2f1d45efc4c6670787f";
++    sha256 = "sha256-1Q1nd3GJ6iDGQv4SM2S1ehVW6kPdbqTn8KTtTb0obiQ=";
+   };
+ 
+   nativeBuildInputs =  [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b04f94e9d66d..2f14635d5e4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19998,7 +19998,7 @@ with pkgs;
+ 
+   subdl = callPackage ../applications/video/subdl { };
+ 
+-  subtitleeditor = callPackage ../applications/video/subtitleeditor { enchant = enchant1; };
++  subtitleeditor = callPackage ../applications/video/subtitleeditor { };
+ 
+   suil = callPackage ../development/libraries/audio/suil { };
+ 
