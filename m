@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ddclient: make nsupdate protocol usuable
-Date: Sun, 09 Jan 2022 12:40:31 +0000
-Message-ID: <154124.c1008290307@nixpkgs.nixlore.dev>
-In-Reply-To: <154124@nixpkgs.nixlore.dev>
-References: <154124@nixpkgs.nixlore.dev>
+Subject: Re: mautrix-signal fails to build
+Date: Sun, 09 Jan 2022 12:42:13 +0000
+Message-ID: <154133.c1008290535@nixpkgs.nixlore.dev>
+In-Reply-To: <154133@nixpkgs.nixlore.dev>
+References: <154133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154124#issuecomment-1008290307
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154133#issuecomment-1008290535
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed.
+Ping @eadwu as the maintainer of asyncpg and @jonringer who updated the library last time.
