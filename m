@@ -1,19 +1,15 @@
-From: "thelegy" <thelegy@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polymc: init at 1.0.4
-Date: Sun, 09 Jan 2022 07:46:24 +0000
-Message-ID: <154051.c1008246874@nixpkgs.nixlore.dev>
-In-Reply-To: <154051@nixpkgs.nixlore.dev>
-References: <154051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.formbox: 0.1.0 -> 0.3.0
+Date: Sun, 09 Jan 2022 07:50:27 +0000
+Message-ID: <153966.c1008247285@nixpkgs.nixlore.dev>
+In-Reply-To: <153966@nixpkgs.nixlore.dev>
+References: <153966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154051#issuecomment-1008246874
-X-GitHub-Login: thelegy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153966#issuecomment-1008247285
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we insert the msa client-id in the buildprocess without referencing to the upstream client-id? Maybe with some kind of regex replacement actually referencing the field name and not its upstream value?
-
-I am unsure if microsofts terms and services would allow for that: they treat the msa client-ids as secrets. If polymc decides to bake theirs into their repo it is their decision but I feel we should not needlessly replicate that attitude.
-
-A more practical reasoning might be, that replacing a particular client-id will break (probably without any errors and thus no one noticing) when the upstream value changes.
+Oops, sorry, fixed now.
