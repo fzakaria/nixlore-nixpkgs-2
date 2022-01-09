@@ -1,37 +1,53 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdal: add patch for CVE-2021-45943
-Date: Sun, 09 Jan 2022 00:42:27 +0000
-Message-ID: <154080.patch.f52bf3e2305d@nixpkgs.nixlore.dev>
-In-Reply-To: <154080@nixpkgs.nixlore.dev>
-References: <154080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.natsort: 7.2.0 -> 8.0.2
+Date: Sun, 09 Jan 2022 00:57:23 +0000
+Message-ID: <154075.c1008202850@nixpkgs.nixlore.dev>
+In-Reply-To: <154075@nixpkgs.nixlore.dev>
+References: <154075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154080/commits/f52bf3e2305da839d6e721fe4e12b7344dd8dfcc
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154075#issuecomment-1008202850
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gdal/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Result of `nixpkgs-review pr 154075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 62735dfa9b0c..848c3360f561 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -18,6 +18,14 @@ stdenv.mkDerivation rec {
- 
-   sourceRoot = "source/gdal";
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-45943.patch";
-+      url = "https://github.com/OSGeo/gdal/commit/1ca6a3e5168c200763fa46d8aa7e698d0b757e7e.patch";
-+      sha256 = "0iimmlz3r1hfpkkh69z63483gglnmmwbg9j35sz8fac488irlnnn";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config unzip ];
- 
-   buildInputs = [
+  1 package failed to build:
+
+- privacyidea
+
+  31 packages built:
+
+- agda-pkg
+- apache-airflow (python39Packages.apache-airflow)
+- archivebox
+- cum
+- i3-resurrect
+- paperwork
+- playonlinux
+- python38Packages.Nikola
+- python38Packages.aiocron
+- python38Packages.apache-airflow
+- python38Packages.croniter
+- python38Packages.natsort
+- python38Packages.nestedtext
+- python38Packages.paperwork-backend
+- python38Packages.paperwork-shell
+- python38Packages.python-miio
+- python38Packages.scikit-bio
+- python39Packages.Nikola
+- python39Packages.aiocron
+- python39Packages.croniter
+- python39Packages.natsort
+- python39Packages.nestedtext
+- python39Packages.paperwork-backend
+- python39Packages.paperwork-shell
+- python39Packages.python-miio
+- python39Packages.scikit-bio
+- safeeyes
+- sigal
+- skytemple
+- stig
+- tebreak
