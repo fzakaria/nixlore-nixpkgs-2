@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: auto-generate asserts and attrset library docs
-Date: Sun, 09 Jan 2022 00:07:01 +0000
-Message-ID: <126213.c1008189896@nixpkgs.nixlore.dev>
-In-Reply-To: <126213@nixpkgs.nixlore.dev>
-References: <126213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli{-unstable}: move to `-bin`
+Date: Sun, 09 Jan 2022 00:07:03 +0000
+Message-ID: <126363.c1008189910@nixpkgs.nixlore.dev>
+In-Reply-To: <126363@nixpkgs.nixlore.dev>
+References: <126363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126213#issuecomment-1008189896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126363#issuecomment-1008189910
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
