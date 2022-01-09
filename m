@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abootimg: fix cross compilation and set strictDeps
-Date: Sun, 09 Jan 2022 10:19:26 +0000
-Message-ID: <154083.merged.1641723566@nixpkgs.nixlore.dev>
-In-Reply-To: <154083@nixpkgs.nixlore.dev>
-References: <154083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add functions and documentation for escaping systemd Exec* directives
+Date: Sun, 09 Jan 2022 10:19:34 +0000
+Message-ID: <154113.rc780761466@nixpkgs.nixlore.dev>
+In-Reply-To: <154113.rc780757522@nixpkgs.nixlore.dev>
+References: <154113@nixpkgs.nixlore.dev> <154113.rc780757522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154083
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154113#discussion_r780761466
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05ba8d213c5c029eabce6dc08ee4310bf99aa7d8.
+> diff --git a/nixos/doc/manual/development/writing-modules.chapter.md b/nixos/doc/manual/development/writing-modules.chapter.md
+> @@ -153,6 +164,48 @@ in {
+> [...]
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.echo;
+> +  echoAll = pkgs.writeScript "echo-all" ''
+> +    #! ${pkgs.runtimeShell}
+> +    for s in "$@"; do
+> +      echo "$s"
+
+`printf %s "$s"` is safe I believe.
