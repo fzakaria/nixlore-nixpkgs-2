@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "PartemImperium" <PartemImperium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: 1.31.0 -> 1.32.1
-Date: Sun, 09 Jan 2022 17:09:05 +0000
-Message-ID: <153903.c1008337456@nixpkgs.nixlore.dev>
-In-Reply-To: <153903@nixpkgs.nixlore.dev>
-References: <153903@nixpkgs.nixlore.dev>
+Subject: Re: Stats
+Date: Sun, 09 Jan 2022 17:10:30 +0000
+Message-ID: <153577.c1008337693@nixpkgs.nixlore.dev>
+In-Reply-To: <153577@nixpkgs.nixlore.dev>
+References: <153577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153903#issuecomment-1008337456
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153577#issuecomment-1008337693
+X-GitHub-Login: PartemImperium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be backported?
+I though doing bin packages was for when the source code is not available. In this case the source code is available I just don't know how to build it within nix as I haven't done that yet (and haven't found a good guide for building swift/objective c apps for darwin).
