@@ -1,15 +1,19 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/bcachefs: use multi-disk
-Date: Sun, 09 Jan 2022 18:14:58 +0000
-Message-ID: <153077.c1008348168@nixpkgs.nixlore.dev>
-In-Reply-To: <153077@nixpkgs.nixlore.dev>
-References: <153077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fcitx5*: update
+Date: Sun, 09 Jan 2022 20:48:05 +0000
+Message-ID: <153149.r847302570@nixpkgs.nixlore.dev>
+In-Reply-To: <153149@nixpkgs.nixlore.dev>
+References: <153149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153077#issuecomment-1008348168
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153149#pullrequestreview-847302570
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marijanp All good for merge?
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>
