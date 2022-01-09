@@ -1,42 +1,189 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "yuu" <yuu@tutamail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] modelio: init at 5.1.0
-Date: Sun, 09 Jan 2022 21:23:14 +0000
-Message-ID: <154188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] modelio: init at 4.1.0
+Date: Sun, 09 Jan 2022 21:23:15 +0000
+Message-ID: <154188.patch.f97670518121@nixpkgs.nixlore.dev>
+In-Reply-To: <154188@nixpkgs.nixlore.dev>
+References: <154188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154188/commits/f9767051812168cf49c1537b1a2b01df4744d22d
 X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add free UML and BPMN modeling app https://github.com/ModelioOpenSource/Modelio.
-
-Part of https://github.com/NixOS/nixpkgs/issues/164019
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154188
-base-commit: 00a94dded0de4f719f83e6c7126b31c6a902afa9
+ pkgs/tools/misc/modelio/default.nix | 148 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |   4 +
+ 2 files changed, 152 insertions(+)
+ create mode 100644 pkgs/tools/misc/modelio/default.nix
+
+diff --git a/pkgs/tools/misc/modelio/default.nix b/pkgs/tools/misc/modelio/default.nix
+new file mode 100644
+index 000000000000..18c33c38ae9f
+--- /dev/null
++++ b/pkgs/tools/misc/modelio/default.nix
+@@ -0,0 +1,148 @@
++# Ref.: https://fzakaria.com/2020/07/20/packaging-a-maven-application-with-nix.html
++
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchurl
++, makeWrapper
++, eclipse-sdk
++, maven3
++, openjdk8_headless
++, atk
++, cairo
++, freetype
++, gcc
++, glib
++, glibc
++, gtk2
++, jre8
++, libXtst
++, perl
++, python
++, swt
++, webkitgtk
++}:
++
++with lib;
++
++let
++  pname = "modelio";
++  version = "4.1.0";
++  src = fetchFromGitHub {
++    owner = "modelioopensource";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "02hd2ldslppby0l4qzb8nr17dnzckir4rjp3bri6slj6422kfds1";
++  };
++
++  maven360 = maven3.overrideAttrs (oldAttrs: rec {
++    pname = "apache-maven";
++    version = "3.6.0";
++    src = fetchurl {
++      url = "https://archive.apache.org/dist/maven/maven-3/${version}/binaries/${pname}-${version}-bin.tar.gz";
++      sha256 = "0ds61yy6hs7jgmld64b65ss6kpn5cwb186hw3i4il7vaydm386va";
++    };
++  });
++
++  # maven-jdk8 = maven.override {
++  #   jdk = openjdk8;
++  # };
++
++  # Perform fake build to a fixed-output derivation of the files downloaded from
++  # maven central.
++  dependencies = stdenv.mkDerivation {
++    name = "${pname}-${version}-dependencies";
++    src = ./.;
++
++    nativeBuildInputs = [ maven360 openjdk8_headless ];
++
++    buildPhase = ''
++      while mvn \
++        --define maven.repo.local=$out/.m2 \
++        --define maven.wagon.rto=5000 \
++        package; \
++        [ $? = 1]; do
++          printf "%s\n" "Timeout, restart maven to continue downloading"
++        done
++    '';
++
++    # Keep only *.{pom,jar,sha1,nbm}, and delete all ephemeral files with
++    # lastModfied timestamps inside.
++    installPhase = ''
++      find $out/.m2 -type f \
++        -regex \
++        '.+\(\.lastUpdated\|resolver-status\.properties\|_remote\.repositories\)' \
++        -delete
++    '';
++
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++    outputHash = "sha256-Ap+NMST9N34/3DX5rWndG3dxu7jrIY+wwWSUAvieGZs=";
++  };
++in stdenv.mkDerivation rec {
++  inherit pname version src;
++
++  nativeBuildInputs = [
++    eclipse-sdk
++    maven360
++    openjdk8_headless
++  ];
++
++  buildInputs = [
++    atk # libatk
++    cairo # libcairo
++    freetype # libfreetype.so.6
++    gcc # stdc++ 6
++    glib # libglib2
++    glibc # libc6
++    gtk2 # libgtk2
++    jre8 # java 8
++    libXtst # libxtst6
++    perl # plugins/**/bin/{antRun.pl,runant.pl,...}
++    python # plugins/**/bin/{runant.py,...}
++    swt #
++    webkitgtk # libwebkitgtk-1.0
++  ];
++
++  # patches = [ ./pom.xml.patch ];
++
++  buildPhase = ''
++    # 'maven.repo.local' must be writable, so copy it out of the nix store.
++    cp --archive ${dependencies}/.m2 ./ && chmod --recursive +w .m2
++
++    pwd
++    ls -la
++    ls -la .m2
++
++    mvn --offline \
++      --file AGGREGATOR/pom.xml \
++      --define maven.repo.local=$(pwd)/.m2 \
++      package
++  '';
++
++  installPhase = ''
++    mkdir --parents $out/bin
++
++    install -D --mode=644 \
++      "$src/products/target/products/org.modelio.product/linux/gtk/x86_64/Modelio 4.1/*" \
++      --target $out
++
++    ln --symbolic $out/usr/lib/modelio-open-source4.1/modelio $out/bin/modelio
++    ln --symbolic $out/usr/lib/modelio-open-source4.1/modelio.sh $out/bin/modelio.sh
++
++    rm --recursive --force $out/usr/lib/modelio-open-source4.1/jre
++    ln --symbolic ${jre8.home}/jre $out/usr/lib/modelio-open-source4.1/jre
++
++    rm --recursive --force $out/lib
++    ln --symbolic ${dependencies}/.m2 $out/lib
++  '';
++
++  meta = with lib; {
++    description = "Free, extensible modeling environment for UML and BPMN";
++    homepage = "https://www.modelio.org";
++    changelog = "https://github.com/ModelioOpenSource/Modelio/releases";
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ yuu ];
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 550cbd3a9ddb..b6fa9097a18b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4570,6 +4570,10 @@ with pkgs;
+     inherit (gst_all_1) gstreamer gst-plugins-base;
+   };
+ 
++  modelio = callPackage ../tools/misc/modelio {
++    inherit (eclipses) eclipse-sdk;
++  };
++
+   mons = callPackage ../tools/misc/mons {};
+ 
+   monsoon = callPackage ../tools/security/monsoon {};
