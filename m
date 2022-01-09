@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Start decoupling X and graphics support with `videoDrivers`
-Date: Sun, 09 Jan 2022 02:54:01 +0000
-Message-ID: <153808.c1008218063@nixpkgs.nixlore.dev>
-In-Reply-To: <153808@nixpkgs.nixlore.dev>
-References: <153808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] BaGet package and service
+Date: Sun, 09 Jan 2022 03:41:18 +0000
+Message-ID: <154013.r847211633@nixpkgs.nixlore.dev>
+In-Reply-To: <154013@nixpkgs.nixlore.dev>
+References: <154013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153808#issuecomment-1008218063
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154013#pullrequestreview-847211633
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like this. It is narrow in scope and the new option name fits well.
+looks good! just one observation that might not even be important at all.
