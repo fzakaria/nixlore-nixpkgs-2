@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PyQt5 fails in nix-shell ("Could not find the Qt platform plugin")
-Date: Sun, 09 Jan 2022 18:07:13 +0000
-Message-ID: <127277.c1008346927@nixpkgs.nixlore.dev>
-In-Reply-To: <127277@nixpkgs.nixlore.dev>
-References: <127277@nixpkgs.nixlore.dev>
+Subject: Re: Package request: npmPackage.graphql-request
+Date: Sun, 09 Jan 2022 18:07:16 +0000
+Message-ID: <127523.c1008346933@nixpkgs.nixlore.dev>
+In-Reply-To: <127523@nixpkgs.nixlore.dev>
+References: <127523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127277#issuecomment-1008346927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127523#issuecomment-1008346933
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
