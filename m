@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] getmail6: 6.18.5 -> 6.18.6
-Date: Sun, 09 Jan 2022 17:08:52 +0000
-Message-ID: <154162.patch.39fc43985911@nixpkgs.nixlore.dev>
-In-Reply-To: <154162@nixpkgs.nixlore.dev>
-References: <154162@nixpkgs.nixlore.dev>
+Subject: Building a NixOS system with the linux_rpi* kernels fails with `Module ... not found in directory`
+Date: Sun, 09 Jan 2022 17:10:29 +0000
+Message-ID: <154163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154162/commits/39fc43985911719350305e2b215dae51011598b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154163
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/getmail6/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Building a sd-image for the raspberry-pi 4 fails with
+`modprobe: FATAL: Module sun4i-drm not found in directory /nix/store/azccsmgqmvhy8vmdr1f4rcpf1rbxvgx5-linux-5.10.52-1.20210805-modules/lib/modules/5.10.52`
 
-diff --git a/pkgs/tools/networking/getmail6/default.nix b/pkgs/tools/networking/getmail6/default.nix
-index 15fa401ec062..54c9c9fca050 100644
---- a/pkgs/tools/networking/getmail6/default.nix
-+++ b/pkgs/tools/networking/getmail6/default.nix
-@@ -5,13 +5,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "getmail6";
--  version = "6.18.5";
-+  version = "6.18.6";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1bckrnvjkkbrybs9ccknd4vakzvd7vpp541p2cpv4isaizyxp2ji";
-+    sha256 = "08a5yw6ll1kmd1ardj8rzhsw4wl48zzdc87g5lh4p5snv8w2m4ja";
-   };
- 
-   # needs a Docker setup
+### Steps To Reproduce
+Steps to reproduce the behavior:
+run `nix-build '<nixpkgs/nixos>' -A config.system.build.sdImage -I nixos-config=./minimal.nix  --argstr system aarch64-linux`
+
+with `minimal.nix` being:
+```
+{ config, pkgs, lib, ... }:
+{
+
+ imports = [
+   <nixpkgs/nixos/modules/installer/sd-card/sd-image-aarch64-installer.nix>
+ ];
+  boot = {
+    kernelPackages = pkgs.linuxPackages_rpi4;
+  };
+}
+```
+### Expected behavior
+An image is being produced
+
+### Additional context
+[Seems like it is this issue](https://github.com/NixOS/nixpkgs/issues/111683#issuecomment-968435872)
+
+### Notify maintainers
+@samueldr
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+- host os: `Linux 5.15.11, NixOS, 22.05 (Quokka)`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.5.1`
+- channels(philipp): `""`
+- channels(root): `"home-manager, nixos, nixos-hardware"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/154163
