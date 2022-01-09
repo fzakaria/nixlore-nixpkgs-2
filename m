@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "diogox" <diogox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jetbrains.goland: Fix debugging
-Date: Sun, 09 Jan 2022 15:47:41 +0000
-Message-ID: <154016.rc780797986@nixpkgs.nixlore.dev>
-In-Reply-To: <154016.patch.4cb152fceaf8@nixpkgs.nixlore.dev>
-References: <154016@nixpkgs.nixlore.dev> <154016.patch.4cb152fceaf8@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jan 2022 15:57:31 +0000
+Message-ID: <154016.rc780799244@nixpkgs.nixlore.dev>
+In-Reply-To: <154016.rc780797986@nixpkgs.nixlore.dev>
+References: <154016@nixpkgs.nixlore.dev> <154016.rc780797986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154016#discussion_r780797986
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154016#discussion_r780799244
+X-GitHub-Login: diogox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        wrapProgram $out/bin/goland \
 > +          --set CGO_CPPFLAGS "-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0"
 
-Would be prefix not better here, so that users still have a chance to expand this?
+I'm not a Nix expert by any means, but wouldn't prefix add flags to the `goland` binary when launched instead of setting the `CGO_CPPFLAGS` environment variable like we want to do here?
