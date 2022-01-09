@@ -1,24 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3:_Add_manpage_symlink_to_fix_=E2=80=98ma?= =?utf-8?q?n_python=E2=80=99?=
-Date: Sun, 09 Jan 2022 13:36:59 +0000
-Message-ID: <153527.rc780782808@nixpkgs.nixlore.dev>
-In-Reply-To: <153527.patch.9c55f23e53d8@nixpkgs.nixlore.dev>
-References: <153527@nixpkgs.nixlore.dev> <153527.patch.9c55f23e53d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 4.26.9 -> 5.0.7
+Date: Sun, 09 Jan 2022 14:11:26 +0000
+Message-ID: <153461.rc780786712@nixpkgs.nixlore.dev>
+In-Reply-To: <153461.patch.d230a3fd7589@nixpkgs.nixlore.dev>
+References: <153461@nixpkgs.nixlore.dev> <153461.patch.d230a3fd7589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153527#discussion_r780782808
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153461#discussion_r780786712
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -389,7 +389,10 @@ in with passthru; stdenv.mkDerivation {
->      done
->      touch $out/lib/${libPrefix}/test/__init__.py
->  
-> -    ln -s "$out/include/${executable}m" "$out/include/${executable}"
-> +    # This is gone in Python ≥ 3.8
-> +    if [ -e "$out/include/${executable}m" ]; then
+> diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
+> @@ -1,50 +1,25 @@
+> [...]
+>      description = "Symfony CLI";
+> -    homepage = "https://symfony.com/download";
+> -    license = licenses.unfree;
+> +    homepage = "https://github.com/symfony-cli/symfony-cli";
+> +    license = licenses.agpl3Plus;
+>      maintainers = with maintainers; [ drupol ];
+> -    platforms = [ "x86_64-linux" "aarch64-linux" "i686-linux" "x86_64-darwin" ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-maybe we can fix `passthru.executable` instead
+Does not Go set these by default?
