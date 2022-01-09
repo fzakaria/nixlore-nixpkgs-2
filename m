@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.loader.grub.configurationLimit doesn't work as expected
-Date: Sun, 09 Jan 2022 09:07:03 +0000
-Message-ID: <128956.c1008258232@nixpkgs.nixlore.dev>
-In-Reply-To: <128956@nixpkgs.nixlore.dev>
-References: <128956@nixpkgs.nixlore.dev>
+Subject: Re: keycloak module cannot be built
+Date: Sun, 09 Jan 2022 09:07:05 +0000
+Message-ID: <128757.c1008258243@nixpkgs.nixlore.dev>
+In-Reply-To: <128757@nixpkgs.nixlore.dev>
+References: <128757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128956#issuecomment-1008258232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128757#issuecomment-1008258243
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
