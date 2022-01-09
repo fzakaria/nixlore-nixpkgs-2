@@ -1,27 +1,15 @@
-From: "curbengh" <curbengh@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Caddy 2: custom plugins support
-Date: Tue, 21 Dec 2021 11:02:27 +0000
-Message-ID: <89268.c998684289@nixpkgs.nixlore.dev>
-In-Reply-To: <89268@nixpkgs.nixlore.dev>
-References: <89268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wip: postfix: refactored tls certificate configuration
+Date: Sun, 09 Jan 2022 07:07:16 +0000
+Message-ID: <89178.c1008242812@nixpkgs.nixlore.dev>
+In-Reply-To: <89178@nixpkgs.nixlore.dev>
+References: <89178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89268#issuecomment-998684289
-X-GitHub-Login: curbengh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89178#issuecomment-1008242812
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this can already be achieved with existing `services.caddy.package`.
-
-`configuration.nix`
-``` nix
-  services.caddy = {
-    package = (pkgs.callPackage ./custom-caddy.nix {
-      plugins = [ "github.com/tarent/loginsrv/caddy" ];
-      vendorSha256 = "xxx";
-    });
-  };
-```
-
-`custom-caddy.nix` would be similar to the example package file given in https://github.com/NixOS/nixpkgs/issues/89268#issuecomment-636529668.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
