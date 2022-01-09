@@ -1,117 +1,133 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jamesdsp: init at 2.3
-Date: Sun, 09 Jan 2022 16:30:56 +0000
-Message-ID: <154158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jamesdsp: init at 2.3
+Date: Sun, 09 Jan 2022 16:30:57 +0000
+Message-ID: <154158.patch.148590bfd5bd@nixpkgs.nixlore.dev>
+In-Reply-To: <154158@nixpkgs.nixlore.dev>
+References: <154158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154158/commits/148590bfd5bdf2032ac59c3e690b5f2ed0de0f54
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-Currently build fails with
-```
-@nix { "action": "setPhase", "phase": "qmakePrePhase" }
-qmakePrePhase
-@nix { "action": "setPhase", "phase": "qtPreHook" }
-qtPreHook
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/dh2yqrg55z31bjq6gnzmdyip4nwi9hka-source
-source root is source
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-applying patch /nix/store/6h6vqgqc7m6y5c3i5i3dai294jsg89xv-0001-Make-project-work-on-nix.patch
-patching file src/src.pro
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-QMAKEPATH=/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev:/nix/store/rwpanwlkx2r4dma2wxnk6qiafzfg7rnb-qtwayland-5.15.3-dev:/nix/store/c20wg6mbqmwrzqvq1q3y49q1b63q86fv-qtdeclarative-5.15.3-dev:/nix/store/c766n1l0albg5idqih4s4h02nrcnclvn-qtsvg-5.15.3-dev
-qmake PREFIX=/nix/store/0ana5z3pd3bgif0sgn067rdxwcqzvjrk-jamesdsp-2.3 NIX_OUTPUT_OUT=/nix/store/0ana5z3pd3bgif0sgn067rdxwcqzvjrk-jamesdsp-2.3 NIX_OUTPUT_DEV=/nix/store/0ana5z3pd3bgif0sgn067rdxwcqzvjrk-jamesdsp-2.3 NIX_OUTPUT_BIN=/nix/store/0ana5z3pd3bgif0sgn067rdxwcqzvjrk-jamesdsp-2.3 NIX_OUTPUT_DOC=/nix/store/0ana5z3pd3bgif0sgn067rdxwcqzvjrk-jamesdsp-2.3/share/doc/qt-5.15.3 NIX_OUTPUT_QML=/nix/store/0ana5z3pd3bgif0sgn067rdxwcqzvjrk-jamesdsp-2.3/lib/qt-5.15.3/qml NIX_OUTPUT_PLUGIN=/nix/store/0ana5z3pd3bgif0sgn067rdxwcqzvjrk-jamesdsp-2.3/lib/qt-5.15.3/plugins CONFIG+=release
-Info: creating stash file /build/source/.qmake.stash
-qmake: enabled parallel building
-@nix { "action": "setPhase", "phase": "buildPhase" }
-building
-cd libjamesdsp/ && ( test -e Makefile || /nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/bin/qmake -o Makefile /build/source/libjamesdsp/libjamesdsp.pro ) && make -f Makefile 
-make[1]: Entering directory '/build/source/build/libjamesdsp'
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o arbEqConv.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/arbEqConv.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o bs2b.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/bs2b.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o convolver1D.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/convolver1D.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o crossfeed.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/crossfeed.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o dbb.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/dbb.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o dynamic.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/dynamic.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o cpthread.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/cpthread.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o fft.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/fft.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o nseel-compiler.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-compiler.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o nseel-ram.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/nseel-ram.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o FFTConvolver.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FFTConvolver.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o cos_fib_paraunitary.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FilterDesign/cos_fib_paraunitary.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o eqnerror.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FilterDesign/eqnerror.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o firls.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FilterDesign/firls.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o generalFdesign.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FilterDesign/generalFdesign.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o polyphaseASRC.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/FilterDesign/polyphaseASRC.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o MersenneTwister.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/MersenneTwister.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o inv.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/SolveLinearSystem/inv.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o mldivide.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/SolveLinearSystem/mldivide.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o mrdivide.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/SolveLinearSystem/mrdivide.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o pinv.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/SolveLinearSystem/pinv.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o qr_fact.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/SolveLinearSystem/qr_fact.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o codelet.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/codelet.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o cpoly.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/cpoly.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o samplerate.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/libsamplerate/samplerate.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o src_sinc.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/libsamplerate/src_sinc.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o quadprog.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/quadprog.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o solvopt.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/numericSys/solvopt.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o s_str.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/s_str.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o y.tab.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/eel2/y.tab.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o firEqualizer.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/firEqualizer.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o liveprogWrapper.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/liveprogWrapper.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o reverb.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/reverb.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o stereoEnhancement.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/stereoEnhancement.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o vacuumTube.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/vacuumTube.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o vdc.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/Effects/vdc.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o binaryBlobs.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/binaryBlobs.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o ArbFIRGen.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/generalDSP/ArbFIRGen.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o TwoStageFFTConvolver.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/generalDSP/TwoStageFFTConvolver.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o digitalFilters.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/generalDSP/digitalFilters.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o generalProg.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/generalDSP/generalProg.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o interpolation.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/generalDSP/interpolation.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o spectralInterpolatorFloat.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/generalDSP/spectralInterpolatorFloat.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o jdspController.o ../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp/jdspController.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o EELStdOutExtension.o ../../libjamesdsp/EELStdOutExtension.c
-gcc -c -pipe -std=gnu11 -O2 -O2 -fPIC -w -D_REENTRANT -DLIBJAMESDSP_PLUGIN -DCUSTOM_CMD -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -I../../libjamesdsp -I. -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp/jdsp -I../../libjamesdsp/subtree/Main/libjamesdsp/jni/jamesdsp -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtGui -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/include/QtCore -I. -I/nix/store/lvaaigk4j4941jhld2jpfi99s2b5yagx-libglvnd-1.4.0-dev/include -I/nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/mkspecs/linux-g++ -o JdspImpResToolbox.o ../../libjamesdsp/JdspImpResToolbox.c
-rm -f liblibjamesdsp.a
-ar cqs liblibjamesdsp.a arbEqConv.o bs2b.o convolver1D.o crossfeed.o dbb.o dynamic.o cpthread.o fft.o nseel-compiler.o nseel-ram.o FFTConvolver.o cos_fib_paraunitary.o eqnerror.o firls.o generalFdesign.o polyphaseASRC.o MersenneTwister.o inv.o mldivide.o mrdivide.o pinv.o qr_fact.o codelet.o cpoly.o samplerate.o src_sinc.o quadprog.o solvopt.o s_str.o y.tab.o firEqualizer.o liveprogWrapper.o reverb.o stereoEnhancement.o vacuumTube.o vdc.o binaryBlobs.o ArbFIRGen.o TwoStageFFTConvolver.o digitalFilters.o generalProg.o interpolation.o spectralInterpolatorFloat.o jdspController.o EELStdOutExtension.o JdspImpResToolbox.o
-make[1]: Leaving directory '/build/source/build/libjamesdsp'
-cd src/ && ( test -e Makefile || /nix/store/9rxahhjjksmy3gb4hwpapc7hxad233c6-qtbase-5.15.3-dev/bin/qmake -o Makefile /build/source/src/src.pro ) && make -f Makefile 
-Project ERROR: glibmm-2.4 development package not found
-make: *** [Makefile:73: sub-src-make_first] Error 3
-
-```
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154158
-base-commit: f612da79b462f0c86f5c0513a1fa495a768f717f
+ .../0001-Make-project-work-on-nix.patch       | 25 ++++++++
+ pkgs/applications/audio/jamesdsp/default.nix  | 61 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 88 insertions(+)
+ create mode 100644 pkgs/applications/audio/jamesdsp/0001-Make-project-work-on-nix.patch
+ create mode 100644 pkgs/applications/audio/jamesdsp/default.nix
+
+diff --git a/pkgs/applications/audio/jamesdsp/0001-Make-project-work-on-nix.patch b/pkgs/applications/audio/jamesdsp/0001-Make-project-work-on-nix.patch
+new file mode 100644
+index 000000000000..41c43a259d08
+--- /dev/null
++++ b/pkgs/applications/audio/jamesdsp/0001-Make-project-work-on-nix.patch
+@@ -0,0 +1,25 @@
++From a5ba2ae3355a2b7a3f21c4a9469e52e13392395c Mon Sep 17 00:00:00 2001
++From: Pasquale <p3dimaria@hotmail.it>
++Date: Sun, 9 Jan 2022 17:18:34 +0100
++Subject: [PATCH] Make project work on nix
++
++---
++ src/src.pro | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/src/src.pro b/src/src.pro
++index 54466ee..cd4cb33 100644
++--- a/src/src.pro
+++++ b/src/src.pro
++@@ -13,7 +13,7 @@ TEMPLATE = app
++ 
++ USE_PULSEAUDIO: DEFINES += USE_PULSEAUDIO
++ 
++-DEFINES += APP_VERSION=$$system(git describe --tags --long --always)
+++DEFINES += APP_VERSION=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
++ DEFINES += JDSP_VERSION=4.1.0
++ 
++ include(../3rdparty/3rdparty.pri)
++-- 
++2.33.1
++
+diff --git a/pkgs/applications/audio/jamesdsp/default.nix b/pkgs/applications/audio/jamesdsp/default.nix
+new file mode 100644
+index 000000000000..62ec50b19f22
+--- /dev/null
++++ b/pkgs/applications/audio/jamesdsp/default.nix
+@@ -0,0 +1,61 @@
++{ lib
++, mkDerivation
++, fetchFromGitHub
++, pipewire
++, qtsvg
++, glibmm
++, libspatialaudio
++, qmake
++, git
++, makeDesktopItem
++, pkg-config
++, libarchive
++}:
++
++mkDerivation rec{
++  pname = "jamesdsp";
++  version = "2.3";
++  src = fetchFromGitHub rec{
++    owner = "Audio4Linux";
++    repo = "JDSP4Linux";
++    fetchSubmodules = true;
++    rev = version;
++    hash = "sha256-Hkzurr+s+vvSyOMCYH9kHI+nIm6mL9yORGNzY2FXslc=";
++  };
++
++  patches = [ ./0001-Make-project-work-on-nix.patch ];
++  nativeBuildInputs = [ qmake pkg-config ];
++  buildInputs = [ glibmm libarchive pipewire ];
++
++  propagatedBuildInput = [
++    qtsvg
++    pipewire
++    glibmm
++    libspatialaudio
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "jamesdsp.desktop";
++      desktopName = "JamesDSP";
++      genericName = "Audio effects processor";
++      exec = "jamesdsp";
++      icon = "jamesdsp";
++      comment = "JamesDSP for Linux";
++      categories = "AudioVideo;Audio";
++      startupNotify = false;
++      terminal = false;
++      type = "Application";
++      extraDesktopEntries = {
++        Keywords = "equalizer;audio;effect";
++      };
++    })
++  ];
++
++  meta = with lib;{
++    description = "An audio effect processor for PipeWire clients";
++    homepage = "https://github.com/Audio4Linux/JDSP4Linux";
++    license = licenses.gpl3Only;
++    mantainer = with mantainers;[ pasqui23 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e1fb8216d4b..42727c5026ef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6803,6 +6803,8 @@ with pkgs;
+ 
+   jadx = callPackage ../tools/security/jadx { };
+ 
++  jamesdsp = libsForQt5.callPackage ../applications/audio/jamesdsp/default.nix { };
++
+   jazzy = callPackage ../development/tools/jazzy { };
+ 
+   jc = with python3Packages; toPythonApplication jc;
