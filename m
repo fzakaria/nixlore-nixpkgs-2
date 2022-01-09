@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-history-search-multi-word: init at unstable-2021-11-13
-Date: Sun, 09 Jan 2022 18:18:52 +0000
-Message-ID: <153623.merged.1641752332@nixpkgs.nixlore.dev>
-In-Reply-To: <153623@nixpkgs.nixlore.dev>
-References: <153623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polymc: init at 1.0.4
+Date: Sun, 09 Jan 2022 18:37:17 +0000
+Message-ID: <154051.rc780817029@nixpkgs.nixlore.dev>
+In-Reply-To: <154051.rc780787773@nixpkgs.nixlore.dev>
+References: <154051@nixpkgs.nixlore.dev> <154051.rc780787773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153623
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154051#discussion_r780817029
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d3c9ddee10930727dc5d1ddd0aae7d77dec667c.
+> diff --git a/pkgs/games/polymc/default.nix b/pkgs/games/polymc/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +      icon = "launcher";
+> +      exec = "polymc";
+> +      categories = "Game";
+> +      terminal = "false";
+> +    })
+> +  ];
+> +
+> +  postInstall = ''
+
+Made it more readable
