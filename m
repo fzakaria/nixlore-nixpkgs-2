@@ -1,25 +1,25 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "diogox" <diogox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Idris2: Refactor default.nix
-Date: Sun, 09 Jan 2022 17:33:25 +0000
-Message-ID: <154052.rc780810541@nixpkgs.nixlore.dev>
-In-Reply-To: <154052.patch.205b0f2c5e82@nixpkgs.nixlore.dev>
-References: <154052@nixpkgs.nixlore.dev> <154052.patch.205b0f2c5e82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.goland: Fix debugging
+Date: Sun, 09 Jan 2022 17:35:33 +0000
+Message-ID: <154016.rc780810764@nixpkgs.nixlore.dev>
+In-Reply-To: <154016.rc780797986@nixpkgs.nixlore.dev>
+References: <154016@nixpkgs.nixlore.dev> <154016.rc780797986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154052#discussion_r780810541
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154016#discussion_r780810764
+X-GitHub-Login: diogox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
-> @@ -91,6 +92,6 @@ stdenv.mkDerivation rec {
->      homepage = "https://github.com/idris-lang/Idris2";
->      license = lib.licenses.bsd3;
->      maintainers = with lib.maintainers; [ fabianhjr wchresta ];
-> -    inherit (chez.meta) platforms;
-> +    inherit (chez.meta) platforms badPlatforms;
+> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+> @@ -93,8 +93,8 @@ let
+>          chmod +x $out/goland*/plugins/go/lib/dlv/linux/dlv
+>  
+>          # fortify source breaks build since delve compiles with -O0
+> -        wrapProgram $out/goland*/plugins/go/lib/dlv/linux/dlv \
+> -          --prefix disableHardening " " fortify
+> +        wrapProgram $out/bin/goland \
+> +          --set CGO_CPPFLAGS "-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0"
 
-Why inherit chez's badPlatforms?
-
-Maybe x86_64-linux (only usage of chez) + (chezRacket) platforms?
+Fair enough. Let's go with that :+1:
