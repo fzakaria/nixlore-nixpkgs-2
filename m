@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gns3-{gui,server}: 2.2.28 -> 2.2.29
-Date: Sun, 09 Jan 2022 23:37:40 +0000
-Message-ID: <154145.merged.1641771460@nixpkgs.nixlore.dev>
-In-Reply-To: <154145@nixpkgs.nixlore.dev>
-References: <154145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sddm: Grant SDDM access to icons in home directories
+Date: Sun, 09 Jan 2022 23:37:50 +0000
+Message-ID: <154152.c1008447439@nixpkgs.nixlore.dev>
+In-Reply-To: <154152@nixpkgs.nixlore.dev>
+References: <154152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154145
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154152#issuecomment-1008447439
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 536dfd02249058e7f626c4c2c883cec936328952.
+Alternatively `sddm` can look in a directory other than home, right?
