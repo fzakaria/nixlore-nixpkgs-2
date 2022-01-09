@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform, terraform-providers: updates, switch to go_1_17
-Date: Sun, 09 Jan 2022 23:01:19 +0000
-Message-ID: <154111.merged.1641769279@nixpkgs.nixlore.dev>
-In-Reply-To: <154111@nixpkgs.nixlore.dev>
-References: <154111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gns3-{gui,server}: 2.2.28 -> 2.2.29
+Date: Sun, 09 Jan 2022 23:04:39 +0000
+Message-ID: <154145.c1008441575@nixpkgs.nixlore.dev>
+In-Reply-To: <154145@nixpkgs.nixlore.dev>
+References: <154145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154111
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154145#issuecomment-1008441575
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as addbaf25a16c9edd48d426c2fc07ef8abdd8cc8d.
+Result of `nixpkgs-review pr 154145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- gns3-gui
+- gns3-server
