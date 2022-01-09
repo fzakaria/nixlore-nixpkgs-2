@@ -1,15 +1,28 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Safe and readable ExecStart for systemd proposal
-Date: Sun, 09 Jan 2022 10:29:07 +0000
-Message-ID: <154123.c1008270935@nixpkgs.nixlore.dev>
-In-Reply-To: <154123@nixpkgs.nixlore.dev>
-References: <154123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add functions and documentation for escaping systemd Exec* directives
+Date: Sun, 09 Jan 2022 10:29:30 +0000
+Message-ID: <154113.rc780762518@nixpkgs.nixlore.dev>
+In-Reply-To: <154113.rc780756718@nixpkgs.nixlore.dev>
+References: <154113@nixpkgs.nixlore.dev> <154113.rc780756718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154123#issuecomment-1008270935
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154113#discussion_r780762518
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this sounds like a very good idea. not sure about calling the marker attr `substitute` though and what to do about string-coercible attrsets. maybe we should take inspiration from the module system and use a `{ type = "_rawArgument"; value = "%i"; }` and a wrapper function `rawArg`? but that's going into bikeshedding :)
+> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+> @@ -45,6 +45,23 @@ rec {
+> [...]
+> +  # a subset of these.
+> +  # Additionally we escape % to disallow expansion of % specifiers. Any lone ;
+> +  # in the input will be turned it ";" and thus lose its special meaning.
+> +  # Every $ is escaped to $$, this makes it unnecessary to disable environment
+> +  # substitution for the directive.
+> +  escapeSystemdExecArg = arg:
+> +    let
+> +      s = builtins.toJSON (toString arg);
+
+That makes sense. Maybe disallow attrsets and lists though, because those must be converted to a string beforehand anyway, and it's not something we should do for the caller. `null` should probably be an error or filtered out like `builtins.derivation` does.
+At this point I think we'd better explicitly enumerate the types we do support.
