@@ -1,15 +1,27 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] open-music-kontrollers: init
-Date: Sun, 09 Jan 2022 00:07:21 +0000
-Message-ID: <106822.c1008190013@nixpkgs.nixlore.dev>
-In-Reply-To: <106822@nixpkgs.nixlore.dev>
-References: <106822@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jan 2022 11:19:23 +0000
+Message-ID: <106822.rc780768026@nixpkgs.nixlore.dev>
+In-Reply-To: <106822.rc638402586@nixpkgs.nixlore.dev>
+References: <106822@nixpkgs.nixlore.dev> <106822.rc638402586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106822#issuecomment-1008190013
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106822#discussion_r780768026
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/pkgs/applications/audio/open-music-kontrollers/generic.nix b/pkgs/applications/audio/open-music-kontrollers/generic.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  inherit version;
+> +
+> +  inherit postPatch;
+> +
+> +  inherit description;
+> +
+> +  src = fetchurl {
+> +    url = url;
+
+Is this in an ok state now?
