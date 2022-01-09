@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cinnamon applets
-Date: Sun, 09 Jan 2022 00:07:59 +0000
-Message-ID: <129963.c1008190184@nixpkgs.nixlore.dev>
-In-Reply-To: <129963@nixpkgs.nixlore.dev>
-References: <129963@nixpkgs.nixlore.dev>
+Subject: Re: Support PDF output for PlantUML
+Date: Sun, 09 Jan 2022 00:08:01 +0000
+Message-ID: <129937.c1008190204@nixpkgs.nixlore.dev>
+In-Reply-To: <129937@nixpkgs.nixlore.dev>
+References: <129937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129963#issuecomment-1008190184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129937#issuecomment-1008190204
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
