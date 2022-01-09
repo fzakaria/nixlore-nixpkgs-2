@@ -1,22 +1,41 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cachix,hercules-ci-agent: don't pin nix_2_4
-Date: Sun, 09 Jan 2022 18:54:09 +0000
-Message-ID: <154174.c1008354094@nixpkgs.nixlore.dev>
-In-Reply-To: <154174@nixpkgs.nixlore.dev>
-References: <154174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bats: use resholvePackage
+Date: Sun, 09 Jan 2022 18:59:28 +0000
+Message-ID: <154175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154174#issuecomment-1008354094
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154175
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would really like this to work, but `hercules-ci-cnix-*` are language bindings that are quite sensitive to changes in the C++ interface, which is allowed to change between minor releases (and rightfully so, even in my biased opinion).
+###### Motivation for this change
 
-I'll probably "improve" the `Setup.hs` so it can send precise and more convenient version information to the preprocessor. That will make keeping up to date a bit more feasible, but I'm not sure if that's going to be enough.
+Convert package to use `resholvePackage`
 
-I think a good side effect of the new release schedule is that we can have more useful patch releases, so that should help with not being "out of date" as much. I am concerned about the pace of minor releases though. Maybe upstream's release automation isn't as good as their backport automation yet.
+###### Things done
 
-EDIT: "How" can this have a green status?
-@ofborg build hercules-ci-agent
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154175
+base-commit: 234b4a1534252017b77e93d067ec8300951c77cc
