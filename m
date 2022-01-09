@@ -1,29 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd: provide a typed interface to Exec directives
-Date: Sun, 09 Jan 2022 18:05:23 +0000
-Message-ID: <154154.rc780813909@nixpkgs.nixlore.dev>
-In-Reply-To: <154154.patch.0a6a1fbf5334@nixpkgs.nixlore.dev>
-References: <154154@nixpkgs.nixlore.dev> <154154.patch.0a6a1fbf5334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commit-formatter: init at 0.2.1
+Date: Sun, 09 Jan 2022 18:06:34 +0000
+Message-ID: <154110.c1008346811@nixpkgs.nixlore.dev>
+In-Reply-To: <154110@nixpkgs.nixlore.dev>
+References: <154110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154154#discussion_r780813909
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154110#issuecomment-1008346811
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
-> @@ -309,6 +430,16 @@ in rec {
-> [...]
-> +    };
-> +
-> +    postStopCommands = mkOption {
-> +      type = types.listOf serviceCommandType;
-> +      default = [ ];
-> +      description = ''
-> +        Commands executed after the service's main process
-> +        has exited.Mutually exclusive with postStop.
+Result of `nixpkgs-review pr 154110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-        has exited. Mutually exclusive with postStop.
-```
+  1 package built:
+
+- commit-formatter
