@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] RFC42 style knot config
-Date: Sun, 09 Jan 2022 07:07:00 +0000
-Message-ID: <125543.c1008242760@nixpkgs.nixlore.dev>
-In-Reply-To: <125543@nixpkgs.nixlore.dev>
-References: <125543@nixpkgs.nixlore.dev>
+Subject: Re: some firmware packages timestamped with 1980 in iso_minimal
+Date: Sun, 09 Jan 2022 17:07:04 +0000
+Message-ID: <125380.c1008337104@nixpkgs.nixlore.dev>
+In-Reply-To: <125380@nixpkgs.nixlore.dev>
+References: <125380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125543#issuecomment-1008242760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125380#issuecomment-1008337104
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
