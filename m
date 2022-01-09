@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_5: init at 3.5.1
-Date: Sun, 09 Jan 2022 21:58:15 +0000
-Message-ID: <153788.merged.1641765495@nixpkgs.nixlore.dev>
-In-Reply-To: <153788@nixpkgs.nixlore.dev>
-References: <153788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polymc: init at 1.0.4
+Date: Sun, 09 Jan 2022 22:36:13 +0000
+Message-ID: <154051.r847313425@nixpkgs.nixlore.dev>
+In-Reply-To: <154051@nixpkgs.nixlore.dev>
+References: <154051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153788
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154051#pullrequestreview-847313425
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd2aeade45130a03710553066e416ef8d9ebedee.
+Approved.
+
+Reviewed-by: erdnaxe <erdnaxe@users.noreply.github.com>
