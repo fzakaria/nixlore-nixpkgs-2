@@ -1,38 +1,22 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cachix,hercules-ci-agent: don't pin nix_2_4
-Date: Sun, 09 Jan 2022 18:47:28 +0000
-Message-ID: <154174.patch.07b90289d178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cachix,hercules-ci-agent: don't pin nix_2_4
+Date: Sun, 09 Jan 2022 18:54:09 +0000
+Message-ID: <154174.c1008354094@nixpkgs.nixlore.dev>
 In-Reply-To: <154174@nixpkgs.nixlore.dev>
 References: <154174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154174/commits/07b90289d178647ddcee07ddc422834ef42950e9
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154174#issuecomment-1008354094
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I would really like this to work, but `hercules-ci-cnix-*` are language bindings that are quite sensitive to changes in the C++ interface, which is allowed to change between minor releases (and rightfully so, even in my biased opinion).
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 86a60fd9097a..996441c7ba48 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -966,11 +966,11 @@ self: super: builtins.intersectAttrs super {
- 
-   rel8 = addTestToolDepend pkgs.postgresql super.rel8;
- 
--  cachix = generateOptparseApplicativeCompletion "cachix" (super.cachix.override { nix = pkgs.nix_2_4; });
-+  cachix = generateOptparseApplicativeCompletion "cachix" super.cachix;
- 
--  hercules-ci-agent = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-agent.override { nix = pkgs.nix_2_4; });
--  hercules-ci-cnix-expr = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-cnix-expr.override { nix = pkgs.nix_2_4; });
--  hercules-ci-cnix-store = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-cnix-store.override { nix = pkgs.nix_2_4; });
-+  hercules-ci-agent = appendConfigureFlag "-fnix-2_4" super.hercules-ci-agent;
-+  hercules-ci-cnix-expr = appendConfigureFlag "-fnix-2_4" super.hercules-ci-cnix-expr;
-+  hercules-ci-cnix-store = appendConfigureFlag "-fnix-2_4" super.hercules-ci-cnix-store;
- 
-   # Enable extra optimisations which increase build time, but also
-   # later compiler performance, so we should do this for user's benefit.
+I'll probably "improve" the `Setup.hs` so it can send precise and more convenient version information to the preprocessor. That will make keeping up to date a bit more feasible, but I'm not sure if that's going to be enough.
+
+I think a good side effect of the new release schedule is that we can have more useful patch releases, so that should help with not being "out of date" as much. I am concerned about the pace of minor releases though. Maybe upstream's release automation isn't as good as their backport automation yet.
+
+EDIT: "How" can this have a green status?
+@ofborg build hercules-ci-agent
