@@ -1,40 +1,98 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vvave: init at 2.1.1
-Date: Sun, 09 Jan 2022 12:28:48 +0000
-Message-ID: <154131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vvave: init at 2.1.1
+Date: Sun, 09 Jan 2022 12:28:49 +0000
+Message-ID: <154131.patch.a0e539ac408b@nixpkgs.nixlore.dev>
+In-Reply-To: <154131@nixpkgs.nixlore.dev>
+References: <154131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154131/commits/a0e539ac408b9509723f930151fc900e5b0463ce
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR adds the Mauikit application [Vvave](https://invent.kde.org/maui/vvave), a adaptive multimedia player.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154131
-base-commit: aadd312b18d4bb833adadd5cb0f49dbd83c9a344
+ pkgs/applications/video/vvave/default.nix | 59 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/applications/video/vvave/default.nix
+
+diff --git a/pkgs/applications/video/vvave/default.nix b/pkgs/applications/video/vvave/default.nix
+new file mode 100644
+index 000000000000..1612ce420012
+--- /dev/null
++++ b/pkgs/applications/video/vvave/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, mkDerivation
++, fetchFromGitLab
++, cmake
++, extra-cmake-modules
++, applet-window-buttons
++, karchive
++, kcoreaddons
++, ki18n
++, kio
++, kirigami2
++, mauikit
++, mauikit-accounts
++, mauikit-filebrowsing
++, qtmultimedia
++, qtquickcontrols2
++, taglib
++}:
++
++mkDerivation rec {
++  pname = "vvave";
++  version = "2.1.1";
++
++  src = fetchFromGitLab {
++    domain = "invent.kde.org";
++    owner = "maui";
++    repo = "vvave";
++    rev = "v${version}";
++    sha256 = "sha256-ykX1kd3106KTDTJQIGk6miSgbj+oROiXQl/nkCjTphE=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++  ];
++
++  buildInputs = [
++    applet-window-buttons
++    karchive
++    kcoreaddons
++    ki18n
++    kio
++    kirigami2
++    mauikit
++    mauikit-accounts
++    mauikit-filebrowsing
++    qtmultimedia
++    qtquickcontrols2
++    taglib
++  ];
++
++  meta = with lib; {
++    description = "Multi-platform media player";
++    homepage = "https://invent.kde.org/maui/vvave";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ onny ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9331260436c4..445d0e0f1253 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30385,6 +30385,8 @@ with pkgs;
+     jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
+ 
++  vvave = libsForQt5.callPackage ../applications/video/vvave { };
++
+   vwm = callPackage ../applications/window-managers/vwm { };
+ 
+   yeahwm = callPackage ../applications/window-managers/yeahwm { };
