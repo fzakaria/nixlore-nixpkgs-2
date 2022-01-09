@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliza: update source URL
-Date: Sun, 09 Jan 2022 00:07:05 +0000
-Message-ID: <126512.c1008189923@nixpkgs.nixlore.dev>
-In-Reply-To: <126512@nixpkgs.nixlore.dev>
-References: <126512@nixpkgs.nixlore.dev>
+Subject: Re: xrdp configuration cannot easily get access to xsession start scripts
+Date: Sun, 09 Jan 2022 09:07:22 +0000
+Message-ID: <126265.c1008258297@nixpkgs.nixlore.dev>
+In-Reply-To: <126265@nixpkgs.nixlore.dev>
+References: <126265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126512#issuecomment-1008189923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126265#issuecomment-1008258297
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
