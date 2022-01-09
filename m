@@ -1,40 +1,103 @@
-From: "mateusdcc" <mateusdcc@users.noreply.github.com>
+From: "Mateus Cavalcanti" <mateusdccavalcanti@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add yex-lang language interpreter
-Date: Sun, 09 Jan 2022 16:07:00 +0000
-Message-ID: <154155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Adding yex-lang interpreter
+Date: Sun, 09 Jan 2022 16:07:01 +0000
+Message-ID: <154155.patch.e56c5170923a@nixpkgs.nixlore.dev>
+In-Reply-To: <154155@nixpkgs.nixlore.dev>
+References: <154155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154155/commits/e56c5170923ae7aada412983a55071f5d2a22911
 X-GitHub-Login: mateusdcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Yex is a functional scripting language written in rust. Yex-lang is improving everyday, and is being made as hobby by the community.
+Removing useless file
 
-###### Things done
+Removing useless files
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Update pkgs/development/interpreters/yex-lang/derivation.nix
 
+Co-authored-by: Bobby Rong <rjl931189261@126.com>
+
+Update pkgs/development/interpreters/yex-lang/derivation.nix
+
+Co-authored-by: Bobby Rong <rjl931189261@126.com>
+
+Update pkgs/development/interpreters/yex-lang/derivation.nix
+
+Co-authored-by: Bobby Rong <rjl931189261@126.com>
+
+Changing files
+
+Fixing position
+
+Update pkgs/development/interpreters/yex-lang/default.nix
+
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+
+Update pkgs/development/interpreters/yex-lang/default.nix
+
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+
+Removing white space
+
+Improving description
+
+Update pkgs/development/interpreters/yex-lang/default.nix
+
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+
+Update pkgs/development/interpreters/yex-lang/default.nix
+
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+
+Removing period
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154155
-base-commit: adde93f135a011e77c46de20798674fa371ba903
+ .../interpreters/yex-lang/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/interpreters/yex-lang/default.nix
+
+diff --git a/pkgs/development/interpreters/yex-lang/default.nix b/pkgs/development/interpreters/yex-lang/default.nix
+new file mode 100644
+index 000000000000..87ffb0df0700
+--- /dev/null
++++ b/pkgs/development/interpreters/yex-lang/default.nix
+@@ -0,0 +1,24 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "yex-lang";
++  version = "unstable-2021-12-25";
++
++  src = fetchFromGitHub {
++    owner = "nonamesc";
++    repo = "yex-lang";
++    rev = "a97def1431b73b8693700f530ec023f1776eaf83";
++    sha256 = "074x9j0ihjpaghnwywq5zyxfad2h6m57c2i58wkz6chma6vcjk08";
++    fetchSubmodules = true;
++  };
++
++  cargoSha256 = "017nszw07gzd2awadasxqyzx4zpb3y6db1zykcixddqxlyg1wwwq";
++
++  meta = with lib; {
++    description = "A cool functional scripting language written in rust";
++    homepage = "https://github.com/yex-lang/yex-lang";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea6272bb365f..1002a5075996 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13893,6 +13893,7 @@ with pkgs;
+ 
+   wasm3 = callPackage ../development/interpreters/wasm3 { };
+ 
++  yex-lang = callPackage ../development/interpreters/yex-lang { };
+ 
+   ### DEVELOPMENT / MISC
+ 
