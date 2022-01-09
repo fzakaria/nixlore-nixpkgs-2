@@ -1,47 +1,67 @@
-From: "Josh Hoffer" <jhoffer@sansorgan.es>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] systemd: removed unknown meson options
-Date: Sun, 09 Jan 2022 18:31:41 +0000
-Message-ID: <154172.patch.c113ccb7f229@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] shared-mime-info: 2.1 -> unstable-2021-12-03
+Date: Sun, 09 Jan 2022 18:31:42 +0000
+Message-ID: <154172.patch.5e57e25d9df2@nixpkgs.nixlore.dev>
 In-Reply-To: <154172@nixpkgs.nixlore.dev>
 References: <154172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154172/commits/c113ccb7f229d6203f772d28541f19395459534f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154172/commits/5e57e25d9df2c72044e9ac9c47c4e7c2bd8f7bcd
 X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+We need https://gitlab.freedesktop.org/xdg/shared-mime-info/-/merge_requests/162
+("migrate from itstool to msgfmt for creating translated XML") to fix
+the build with Meson 0.60.0.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index e22b8f877bf6..813c255c5362 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -415,7 +415,7 @@ stdenv.mkDerivation {
-     "-Dnetworkd=${lib.boolToString withNetworkd}"
-     "-Doomd=${lib.boolToString withOomd}"
-     "-Dpolkit=${lib.boolToString withPolkit}"
--    "-Dcryptsetup=${lib.boolToString withCryptsetup}"
-+    "-Dlibcryptsetup=${lib.boolToString withCryptsetup}"
-     "-Dportabled=${lib.boolToString withPortabled}"
-     "-Dhwdb=${lib.boolToString withHwdb}"
-     "-Dremote=${lib.boolToString withRemote}"
-@@ -453,7 +453,6 @@ stdenv.mkDerivation {
-     "-Dsysvinit-path="
-     "-Dsysvrcnd-path="
+Signed-off-by: Patrick Hilhorst <git@hilhorst.be>
+---
+ pkgs/data/misc/shared-mime-info/default.nix | 20 +++++---------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/data/misc/shared-mime-info/default.nix b/pkgs/data/misc/shared-mime-info/default.nix
+index 4c60895897fe..2feb5e2f5a47 100644
+--- a/pkgs/data/misc/shared-mime-info/default.nix
++++ b/pkgs/data/misc/shared-mime-info/default.nix
+@@ -13,34 +13,24 @@
+ }:
  
--    "-Dkill-path=${coreutils}/bin/kill"
-     "-Dkmod-path=${kmod}/bin/kmod"
-     "-Dsulogin-path=${util-linux}/bin/sulogin"
-     "-Dmount-path=${util-linux}/bin/mount"
-@@ -471,7 +470,6 @@ stdenv.mkDerivation {
-   ] ++ lib.optionals withEfi [
-     "-Defi-libdir=${toString gnu-efi}/lib"
-     "-Defi-includedir=${toString gnu-efi}/include/efi"
--    "-Defi-ldsdir=${toString gnu-efi}/lib"
-   ] ++ lib.optionals (withShellCompletions == false) [
-     "-Dbashcompletiondir=no"
-     "-Dzshcompletiondir=no"
+ stdenv.mkDerivation rec {
+-  pname = "shared-mime-info";
+-  version = "2.1";
++  pname = "shared-mime-info-unstable";
++  version = "2021-12-03";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "xdg";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "07bxv44p43pqq4ymfnyy50yli7lwdqymhvclna42rkn1cazq3vb5";
++    repo = "shared-mime-info";
++    rev = "5a406b06792e26a83c7346b3c2443c0bd8d4cdb2";
++    sha256 = "1v7dx7mr0m4lcff1aasg9gxn280zn0ffn6fjg9xc44pnllg01n6s";
+   };
+ 
+-  patches = [
+-    # xmlto is only used for building the docs, which are not installed anyways.
+-    (fetchpatch {
+-      name = "xmlto-optional.patch";
+-      url = "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/merge_requests/110.patch";
+-      sha256 = "0p5gxlcmn8ji5bc7pd105s1halqwa1d28lfx9yj43rn6mav7allx";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
+     gettext
+-    itstool
+     libxml2
+   ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) shared-mime-info;
+ 
