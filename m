@@ -1,96 +1,88 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.httpbin: enable tests
-Date: Sun, 09 Jan 2022 10:07:13 +0000
-Message-ID: <154122.patch.78d2b96bdaf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pytest-httpbin: 1.0.0 -> 1.0.1
+Date: Sun, 09 Jan 2022 10:07:14 +0000
+Message-ID: <154122.patch.bc10b11d15f6@nixpkgs.nixlore.dev>
 In-Reply-To: <154122@nixpkgs.nixlore.dev>
 References: <154122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154122/commits/78d2b96bdaf2ff1ae8ea424ac0f985aeadfb6e1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154122/commits/bc10b11d15f6c220de39d7b0e3d0bd18751b9199
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/httpbin/default.nix        | 48 +++++++++++++++----
- 1 file changed, 40 insertions(+), 8 deletions(-)
+ .../python-modules/pytest-httpbin/default.nix | 49 ++++++++++++-------
+ 1 file changed, 30 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httpbin/default.nix b/pkgs/development/python-modules/httpbin/default.nix
-index ace9a7041e3f..8359fcf0a096 100644
---- a/pkgs/development/python-modules/httpbin/default.nix
-+++ b/pkgs/development/python-modules/httpbin/default.nix
-@@ -1,33 +1,65 @@
- { lib
-+, brotlipy
- , buildPythonPackage
-+, decorator
- , fetchPypi
- , flask
- , flask-limiter
--, markupsafe
--, decorator
- , itsdangerous
-+, markupsafe
- , raven
- , six
--, brotlipy
+diff --git a/pkgs/development/python-modules/pytest-httpbin/default.nix b/pkgs/development/python-modules/pytest-httpbin/default.nix
+index 836da1e157ff..0069eb6f179e 100644
+--- a/pkgs/development/python-modules/pytest-httpbin/default.nix
++++ b/pkgs/development/python-modules/pytest-httpbin/default.nix
+@@ -1,35 +1,46 @@
+-{ buildPythonPackage
+-, lib
+-, fetchPypi
+-, pytest
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
+ , httpbin
++, pytest
 +, pytestCheckHook
++, requests
+ , six
  }:
  
  buildPythonPackage rec {
-   pname = "httpbin";
-   version = "0.7.0";
-+  format = "setuptools";
+   pname = "pytest-httpbin";
+-  version = "1.0.0";
++  version = "1.0.1";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1yldvf3585zcwj4vxvfm4yr9wwlz3pa2mx2pazqz8x8mr687gcyb";
-+    hash = "sha256-y7N3kMkVdfTxV1f0KtQdn3KesifV7b6J5OwXVIbbjfo=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0wlvw5qgkax7f0i5ks1562s37h2hdmn5yxnp1rajcc2289zm9knq";
++  src = fetchFromGitHub {
++    owner = "kevin1024";
++    repo = "pytest-httpbin";
++    rev = "v${version}";
++    hash = "sha256-Vngd8Vum96+rdG8Nz1+aHrO6WZjiAz+0CeIovaH8N+s=";
    };
  
--  propagatedBuildInputs = [ brotlipy flask flask-limiter markupsafe decorator itsdangerous raven six ];
+-  checkInputs = [ pytest ];
++  buildInputs = [
++    pytest
++  ];
+ 
+-  propagatedBuildInputs = [ httpbin six ];
 +  propagatedBuildInputs = [
-+    brotlipy
-+    flask
-+    flask-limiter
-+    markupsafe
-+    decorator
-+    itsdangerous
-+    raven
++    httpbin
 +    six
 +  ];
-+
+ 
+-  checkPhase = ''
+-    py.test
+-  '';
 +  checkInputs = [
 +    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [
-+    "test_httpbin.py"
-+  ];
-+
-+  disabledTests = [
-+    # Tests seems to be outdated
-+    "test_anything"
-+    "test_get"
-+    "test_redirect_n_equals_to_1"
-+    "test_redirect_n_higher_than_1"
-+    "test_redirect_to_post"
-+    "test_relative_redirect_n_equals_to_1"
-+    "test_relative_redirect_n_higher_than_1"
++    requests
 +  ];
  
--  # No tests
+-  # https://github.com/kevin1024/pytest-httpbin/pull/51
 -  doCheck = false;
 +  pythonImportsCheck = [
-+    "httpbin"
++    "pytest_httpbin"
 +  ];
  
-   meta = with lib; {
-+    description = "HTTP Request and Response Service";
-     homepage = "https://github.com/kennethreitz/httpbin";
--    description = "HTTP Request & Response Service";
-     license = licenses.mit;
+-  meta = {
+-    description = "Easily test your HTTP library against a local copy of httpbin.org";
++  meta = with lib; {
++    description = "Test your HTTP library against a local copy of httpbin.org";
+     homepage = "https://github.com/kevin1024/pytest-httpbin";
+-    license = lib.licenses.mit;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ ];
    };
  }
+-
