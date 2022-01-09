@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.tgcrypto: 1.2.2 -> 1.2.3
-Date: Sun, 09 Jan 2022 09:17:16 +0000
-Message-ID: <154116.patch.643de06a72f1@nixpkgs.nixlore.dev>
-In-Reply-To: <154116@nixpkgs.nixlore.dev>
-References: <154116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commit-formatter: init at 0.2.1
+Date: Sun, 09 Jan 2022 09:17:20 +0000
+Message-ID: <154110.rc780754441@nixpkgs.nixlore.dev>
+In-Reply-To: <154110.patch.1ed1e00d2be9@nixpkgs.nixlore.dev>
+References: <154110@nixpkgs.nixlore.dev> <154110.patch.1ed1e00d2be9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154116/commits/643de06a72f1fda3b139f6ec98ec1c807d702acf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154110#discussion_r780754441
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tgcrypto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/commit-formatter/default.nix b/pkgs/applications/version-management/commit-formatter/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  };
+> +
+> +  cargoSha256 = "AeHQCoP1HOftlOt/Yala3AXocMlwwIXIO2i1AsFSvGQ=";
+> +
+> +  meta = with lib; {
+> +    description = "A CLI tool to help you write git commit ";
+> +    homepage = "https://github.com/Eliot00/commit-formatter";
+> +    license = licenses.asl20;
 
-diff --git a/pkgs/development/python-modules/tgcrypto/default.nix b/pkgs/development/python-modules/tgcrypto/default.nix
-index 7fd62d7bcbe3..728676b53b38 100644
---- a/pkgs/development/python-modules/tgcrypto/default.nix
-+++ b/pkgs/development/python-modules/tgcrypto/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "tgcrypto";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = "pyrogram";
-     repo = "tgcrypto";
-     rev = "v${version}";
--    sha256 = "1vyjycjb2n790371kf47qc0mkvd4bxmhh65cfxjsrcjpiri7shjf";
-+    sha256 = "06g1kv3skq2948h0sjf64s1cr2p1rhxnx5pf9nmvhxkmri1xmfzs";
-   };
- 
-   checkInputs = [
+Looks like that it's dual-licensed ([MIT](https://github.com/Eliot00/commit-formatter/blob/main/LICENSE-MIT) and [ASL](https://github.com/Eliot00/commit-formatter/blob/main/LICENSE-APACHE)).
+
+```suggestion
+    license = with licenses; [ asl20 /* or */ mit ];
+```
