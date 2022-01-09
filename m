@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "NomisIV" <NomisIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airwindows: init at unstable-2022-01-29
-Date: Sun, 09 Jan 2022 11:15:13 +0000
-Message-ID: <123954.reopened.1641726913@nixpkgs.nixlore.dev>
-In-Reply-To: <123954@nixpkgs.nixlore.dev>
-References: <123954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfonts-patcher: init at v2.1.0
+Date: Sun, 09 Jan 2022 11:19:21 +0000
+Message-ID: <124042.closed.1641727161@nixpkgs.nixlore.dev>
+In-Reply-To: <124042@nixpkgs.nixlore.dev>
+References: <124042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123954
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124042
+X-GitHub-Login: NomisIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
