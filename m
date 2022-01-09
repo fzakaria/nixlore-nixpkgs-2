@@ -1,35 +1,27 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter: 0.20.1 -> 0.20.2
-Date: Sun, 09 Jan 2022 18:26:36 +0000
-Message-ID: <154171.patch.a69654467e93@nixpkgs.nixlore.dev>
-In-Reply-To: <154171@nixpkgs.nixlore.dev>
-References: <154171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd: provide a typed interface to Exec directives
+Date: Sun, 09 Jan 2022 18:28:13 +0000
+Message-ID: <154154.rc780816152@nixpkgs.nixlore.dev>
+In-Reply-To: <154154.rc780813168@nixpkgs.nixlore.dev>
+References: <154154@nixpkgs.nixlore.dev> <154154.rc780813168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154171/commits/a69654467e933f62f78c7aa8dc996f2aecb01656
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154154#discussion_r780816152
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/tree-sitter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/systemd-escaping.nix b/nixos/tests/systemd-escaping.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +{
+> +  name = "systemd-escaping";
+> +
+> +  machine = { pkgs, lib, utils, ... }: {
+> +    systemd.services.echo =
+> +      { description = "Echo to the journal";
+> +        serviceConfig.Type = "oneshot";
+> +        serviceConfig.ExecStart = ''
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index 9495e331bd13..29fafb6493c8 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -29,9 +29,9 @@ let
-   # 2) nix-build -A tree-sitter.updater.update-all-grammars
-   # 3) OPTIONAL: Set GITHUB_TOKEN env variable to avoid api rate limit
-   # 4) run the ./result script that is output by that (it updates ./grammars)
--  version = "0.20.1";
--  sha256 = "sha256-JKbL05hFWI0jhAnRT9D0SWCoRPFqoMD4+LQQ1zyWc7g=";
--  cargoSha256 = "sha256-64O+3GrDqhRGth20B2/+jNDYSnwvT3SqYVqYNthiCB0=";
-+  version = "0.20.2";
-+  sha256 = "sha256-XCTS58q1XCl7XH6SLTZDZv22nUPBK8d4oqk063ZObkg=";
-+  cargoSha256 = "sha256-fKS9Q3BFGzyMnbNH6ItYnPj4dybeX7ucQfzYiOxVvhA=";
- 
-   src = fetchFromGitHub {
-     owner = "tree-sitter";
+we'll replace this with a test for the new `*Commands` attrs once the interface can be considered settled. right now it's just here to keep escapeSystemdExecArg honest :)
