@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-wrapper: unset GDK_BACKEND with forceWayland
-Date: Sun, 09 Jan 2022 07:07:08 +0000
-Message-ID: <119804.c1008242788@nixpkgs.nixlore.dev>
-In-Reply-To: <119804@nixpkgs.nixlore.dev>
-References: <119804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
+Date: Sun, 09 Jan 2022 08:06:55 +0000
+Message-ID: <120010.c1008249151@nixpkgs.nixlore.dev>
+In-Reply-To: <120010@nixpkgs.nixlore.dev>
+References: <120010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119804#issuecomment-1008242788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#issuecomment-1008249151
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
