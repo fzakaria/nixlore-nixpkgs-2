@@ -1,17 +1,15 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astrolog: fix cross compilation
-Date: Sun, 09 Jan 2022 09:32:41 +0000
-Message-ID: <154084.r847234016@nixpkgs.nixlore.dev>
-In-Reply-To: <154084@nixpkgs.nixlore.dev>
-References: <154084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.pyradios: 0.0.22 -> 1.0.1
+Date: Sun, 09 Jan 2022 09:32:49 +0000
+Message-ID: <154098.closed.1641720769@nixpkgs.nixlore.dev>
+In-Reply-To: <154098@nixpkgs.nixlore.dev>
+References: <154098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154084#pullrequestreview-847234016
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154098
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kmein <kmein@users.noreply.github.com>
+Closed without merging.
