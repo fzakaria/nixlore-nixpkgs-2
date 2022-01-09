@@ -1,27 +1,17 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tracker: Unconditionally add checkInputs to nativeBuildInputs
-Date: Sun, 09 Jan 2022 03:21:48 +0000
-Message-ID: <154096.rc780729747@nixpkgs.nixlore.dev>
-In-Reply-To: <154096.patch.f8fa83ff137e@nixpkgs.nixlore.dev>
-References: <154096@nixpkgs.nixlore.dev> <154096.patch.f8fa83ff137e@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jan 2022 03:24:05 +0000
+Message-ID: <154096.c1008221526@nixpkgs.nixlore.dev>
+In-Reply-To: <154096@nixpkgs.nixlore.dev>
+References: <154096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154096#discussion_r780729747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154096#issuecomment-1008221526
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-> @@ -73,10 +73,10 @@ stdenv.mkDerivation rec {
-> [...]
->      json-glib
->      libstemmer
-> +    python3.pkgs.pygobject3
->    ];
->  
->    checkInputs = with python3.pkgs; [
-> -    pygobject3
->      tappy
+Maybe something is disabling `doCheck`? `checkInputs` should be normally passed to `nativeBuildInputs`.
 
-Looks like the check was added in https://gitlab.gnome.org/GNOME/tracker/-/commit/8569c99d2926d55419affa6c5269053d5c4dc97a. And also it appears tappy is not needed any more https://gitlab.gnome.org/GNOME/tracker/-/merge_requests/385.
+https://github.com/NixOS/nixpkgs/blob/cf26d7da025a6df4ea053a9f17e4e1d50cf5fa92/pkgs/stdenv/generic/make-derivation.nix#L150
