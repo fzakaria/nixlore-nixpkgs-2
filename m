@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.packages.laravel-installer: init at 4.2.7
-Date: Thu, 06 Jan 2022 02:24:08 +0000
-Message-ID: <128796.c1006233091@nixpkgs.nixlore.dev>
-In-Reply-To: <128796@nixpkgs.nixlore.dev>
-References: <128796@nixpkgs.nixlore.dev>
+Subject: Re: boot.loader.grub.configurationLimit doesn't work as expected
+Date: Sun, 09 Jan 2022 09:07:03 +0000
+Message-ID: <128956.c1008258232@nixpkgs.nixlore.dev>
+In-Reply-To: <128956@nixpkgs.nixlore.dev>
+References: <128956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128796#issuecomment-1006233091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128956#issuecomment-1008258232
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
