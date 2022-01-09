@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP / no fixups yet
-Date: Thu, 06 Jan 2022 02:24:50 +0000
-Message-ID: <127962.c1006233419@nixpkgs.nixlore.dev>
-In-Reply-To: <127962@nixpkgs.nixlore.dev>
-References: <127962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] joystickwake: init at 0.2.4
+Date: Sun, 09 Jan 2022 09:06:54 +0000
+Message-ID: <128019.c1008258209@nixpkgs.nixlore.dev>
+In-Reply-To: <128019@nixpkgs.nixlore.dev>
+References: <128019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127962#issuecomment-1006233419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128019#issuecomment-1008258209
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
