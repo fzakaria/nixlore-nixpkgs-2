@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcvt: init at 0.1.1
-Date: Sat, 08 Jan 2022 11:56:58 +0000
-Message-ID: <151862.c1007969898@nixpkgs.nixlore.dev>
-In-Reply-To: <151862@nixpkgs.nixlore.dev>
-References: <151862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.tensorboardx: fix tests
+Date: Sun, 09 Jan 2022 15:28:45 +0000
+Message-ID: <151737.c1008318798@nixpkgs.nixlore.dev>
+In-Reply-To: <151737@nixpkgs.nixlore.dev>
+References: <151737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151862#issuecomment-1007969898
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151737#issuecomment-1008318798
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/153994
+@ofborg build python3.pkgs.tensorboardx
