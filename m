@@ -1,41 +1,96 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shunit2: 2019-08-10 (unstable) -> 2.1.8 and use resholvePackage
-Date: Sun, 09 Jan 2022 18:01:18 +0000
-Message-ID: <154169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shunit2: use resholvePackage
+Date: Sun, 09 Jan 2022 18:01:19 +0000
+Message-ID: <154169.patch.a712c83fe13a@nixpkgs.nixlore.dev>
+In-Reply-To: <154169@nixpkgs.nixlore.dev>
+References: <154169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154169/commits/a712c83fe13a1e6a9099fb2eeb3ed269a5b91bd7
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Convert shunit2 to use `resholvePackage`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154169
-base-commit: 234b4a1534252017b77e93d067ec8300951c77cc
+ pkgs/tools/misc/shunit2/default.nix | 62 ++++++++++++++++++++++++++++-
+ 1 file changed, 60 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/shunit2/default.nix b/pkgs/tools/misc/shunit2/default.nix
+index 1895acacac27..07265fb89cd0 100644
+--- a/pkgs/tools/misc/shunit2/default.nix
++++ b/pkgs/tools/misc/shunit2/default.nix
+@@ -1,6 +1,15 @@
+-{ lib, stdenv, fetchFromGitHub }:
++{ lib
++, resholvePackage
++, fetchFromGitHub
++, bash
++, coreutils
++, gnused
++, gnugrep
++, findutils
++, ncurses
++}:
+ 
+-stdenv.mkDerivation {
++resholvePackage {
+   pname = "shunit2";
+   version = "2019-08-10";
+ 
+@@ -22,6 +31,55 @@ stdenv.mkDerivation {
+     $out/bin/shunit2
+   '';
+ 
++  solutions = {
++    shunit = {
++      # Caution: see __SHUNIT_CMD_ECHO_ESC before changing
++      interpreter = "${bash}/bin/sh";
++      scripts = [ "bin/shunit2" ];
++      inputs = [ coreutils gnused gnugrep findutils ncurses ];
++      # resholve's Nix API is analogous to the CLI flags
++      # documented in 'man resholve'
++      fake = {
++        # "missing" functions shunit2 expects the user to declare
++        function = [
++          "oneTimeSetUp"
++          "oneTimeTearDown"
++          "setUp"
++          "tearDown"
++          "suite"
++          "noexec"
++        ];
++        # shunit2 is both bash and zsh compatible, and in
++        # some zsh-specific code it uses this non-bash builtin
++        builtin = [ "setopt" ];
++      };
++      fix = {
++        # stray absolute path; make it resolve from coreutils
++        "/usr/bin/od" = true;
++        /*
++        Caution: this one is contextually debatable. shunit2
++        sets this variable after testing whether `echo -e test`
++        yields `test` or `-e test`. Since we're setting the
++        interpreter, we can pre-test this. But if we go fiddle
++        the interpreter later, I guess we _could_ break it.
++        */
++        "$__SHUNIT_CMD_ECHO_ESC" = [ "'echo -e'" ];
++        "$SHUNIT_CMD_TPUT" = [ "tput" ]; # from ncurses
++      };
++      keep = {
++        # dynamically defined in shunit2:_shunit_mktempFunc
++        eval = [ "shunit_condition_" "_shunit_test_" "_shunit_prepForSourcing" ];
++
++        # dynamic based on CLI flag
++        "$_SHUNIT_LINENO_" = true;
++      };
++      execer = [
++        # drop after https://github.com/abathur/binlore/issues/2
++        "cannot:${ncurses}/bin/tput"
++      ];
++    };
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/kward/shunit2";
+     description = "A xUnit based unit test framework for Bourne based shell scripts";
