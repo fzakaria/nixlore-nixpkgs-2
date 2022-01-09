@@ -1,15 +1,15 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support PDF output for PlantUML
-Date: Sun, 09 Jan 2022 06:48:50 +0000
-Message-ID: <129937.c1008240860@nixpkgs.nixlore.dev>
-In-Reply-To: <129937@nixpkgs.nixlore.dev>
-References: <129937@nixpkgs.nixlore.dev>
+Subject: Re: Syslinux fails to build when disabling cache
+Date: Sun, 09 Jan 2022 09:06:59 +0000
+Message-ID: <130033.c1008258218@nixpkgs.nixlore.dev>
+In-Reply-To: <130033@nixpkgs.nixlore.dev>
+References: <130033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129937#issuecomment-1008240860
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130033#issuecomment-1008258218
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Inactivity does not imply the lack of importance.](https://drewdevault.com/2021/10/26/stalebot.html)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
