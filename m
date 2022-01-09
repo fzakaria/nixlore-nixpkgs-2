@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.cocotb: 1.6.0 -> 1.6.1
-Date: Sun, 09 Jan 2022 04:07:39 +0000
-Message-ID: <154101.patch.745b35facdba@nixpkgs.nixlore.dev>
-In-Reply-To: <154101@nixpkgs.nixlore.dev>
-References: <154101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] touchegg: 2.0.12 -> 2.0.13
+Date: Sun, 09 Jan 2022 04:32:15 +0000
+Message-ID: <154102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154101/commits/745b35facdba2c3b96171ab74267bef3dc4cbd35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154102
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cocotb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+```
 
-diff --git a/pkgs/development/python-modules/cocotb/default.nix b/pkgs/development/python-modules/cocotb/default.nix
-index b197ded1fa84..7cf357cc4c65 100644
---- a/pkgs/development/python-modules/cocotb/default.nix
-+++ b/pkgs/development/python-modules/cocotb/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "cocotb";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   # - we need to use the tarball from PyPi
-   #   or the full git checkout (with .git)
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   #   because it does not include required metadata
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a695544ab314e6d795b72ece9e67b51c6668c569b21303158e00452db43c5756";
-+    sha256 = "b644a15ea1e62c55041176468976541cba30a8a5e99a5e9a2c07ee595c2b4e95";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+  - Improve pinch detection when the fingers are placed horizontally or vertically
+
+    https://github.com/JoseExposito/touchegg/issues/541
+
+  - Allow to run in multiple X displays
+
+    https://github.com/JoseExposito/touchegg/issues/538
+
+  - Allow to configure the number of times a repeated action is executed
+
+    https://github.com/JoseExposito/touchegg/issues/553
+
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154102
+base-commit: cf26d7da025a6df4ea053a9f17e4e1d50cf5fa92
