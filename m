@@ -1,12 +1,12 @@
 From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bats: use resholvePackage
-Date: Sun, 09 Jan 2022 23:25:41 +0000
-Message-ID: <154175.c1008445810@nixpkgs.nixlore.dev>
-In-Reply-To: <154175@nixpkgs.nixlore.dev>
-References: <154175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yadm: use resholvePackage
+Date: Sun, 09 Jan 2022 23:25:59 +0000
+Message-ID: <154190.c1008445857@nixpkgs.nixlore.dev>
+In-Reply-To: <154190@nixpkgs.nixlore.dev>
+References: <154190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154175#issuecomment-1008445810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154190#issuecomment-1008445857
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
