@@ -1,43 +1,70 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "polygon" <polygon@wh2.tu-dresden.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elf2uf2-rs: Init at 2021-12-12
-Date: Sun, 09 Jan 2022 00:57:41 +0000
-Message-ID: <154081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elf2uf2-rs: Init at unstable-2021-12-12
+Date: Sun, 09 Jan 2022 00:57:42 +0000
+Message-ID: <154081.patch.250cadf958c8@nixpkgs.nixlore.dev>
+In-Reply-To: <154081@nixpkgs.nixlore.dev>
+References: <154081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154081/commits/250cadf958c83052a925d6d8a795d1f6f9753382
 X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This tool converts ELF files to UF2 files. Some micro-controllers (e.g. RPi 2040 which is on the RPi pico) use this for firmware upgrades.
-
-Upstream has no release yet unfortunately. Hence, setting version to latest commit.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154081
-base-commit: f7fba6ae71166c812ea88c1ed72bcd16b95ee231
+ .../embedded/elf2uf2-rs/default.nix           | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/embedded/elf2uf2-rs/default.nix
+
+diff --git a/pkgs/development/embedded/elf2uf2-rs/default.nix b/pkgs/development/embedded/elf2uf2-rs/default.nix
+new file mode 100644
+index 000000000000..fac10a28107f
+--- /dev/null
++++ b/pkgs/development/embedded/elf2uf2-rs/default.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, udev }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "elf2uf2-rs";
++  version = "unstable-2021-12-12";
++
++  src = fetchFromGitHub {
++    owner = "JoNil";
++    repo = pname;
++    rev = "91ae98873ed01971ab1543b98266a5ad2ec09210";
++    sha256 = "sha256-DGrT+YdDLdTYy5SWcQ+DNbpifGjrF8UTXyEeE/ug564=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    udev
++  ];
++
++  cargoSha256 = "sha256-5ui1+987xICP2wUSHy4YzKskn52W51Pi4DbEh+GbSPE=";
++
++  meta = with lib; {
++    description = "Convert ELF files to UF2 for USB Flashing Bootloaders";
++    homepage = "https://github.com/JoNil/elf2uf2-rs";
++    license = with licenses; [ bsd0 ];
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ polygon ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 698b50eefdb1..b85903a03766 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14677,6 +14677,8 @@ with pkgs;
+ 
+   egypt = callPackage ../development/tools/analysis/egypt { };
+ 
++  elf2uf2-rs = callPackage ../development/embedded/elf2uf2-rs { };
++
+   elfinfo = callPackage ../development/tools/misc/elfinfo { };
+ 
+   elfkickers = callPackage ../development/tools/misc/elfkickers { };
