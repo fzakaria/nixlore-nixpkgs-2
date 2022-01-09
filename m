@@ -1,31 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commit-formatter: init at 0.2.1
-Date: Sun, 09 Jan 2022 09:17:20 +0000
-Message-ID: <154110.rc780754441@nixpkgs.nixlore.dev>
-In-Reply-To: <154110.patch.1ed1e00d2be9@nixpkgs.nixlore.dev>
-References: <154110@nixpkgs.nixlore.dev> <154110.patch.1ed1e00d2be9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.tensorflow-datasets: init at 4.4.0
+Date: Sun, 09 Jan 2022 09:18:59 +0000
+Message-ID: <154117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154110#discussion_r780754441
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154117
+X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/commit-formatter/default.nix b/pkgs/applications/version-management/commit-formatter/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  };
-> +
-> +  cargoSha256 = "AeHQCoP1HOftlOt/Yala3AXocMlwwIXIO2i1AsFSvGQ=";
-> +
-> +  meta = with lib; {
-> +    description = "A CLI tool to help you write git commit ";
-> +    homepage = "https://github.com/Eliot00/commit-formatter";
-> +    license = licenses.asl20;
+###### Motivation for this change
 
-Looks like that it's dual-licensed ([MIT](https://github.com/Eliot00/commit-formatter/blob/main/LICENSE-MIT) and [ASL](https://github.com/Eliot00/commit-formatter/blob/main/LICENSE-APACHE)).
+`tensorflow-datasets` is a collection of ML datasets with a common API to access these that's often used both in TF-based and other ML applications.
 
-```suggestion
-    license = with licenses; [ asl20 /* or */ mit ];
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154117
+base-commit: bd2aeade45130a03710553066e416ef8d9ebedee
