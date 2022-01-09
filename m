@@ -1,34 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/thelounge: add plugins option
-Date: Sun, 09 Jan 2022 04:05:34 +0000
-Message-ID: <153038.rc780732236@nixpkgs.nixlore.dev>
-In-Reply-To: <153038.rc780731473@nixpkgs.nixlore.dev>
-References: <153038@nixpkgs.nixlore.dev> <153038.rc780731473@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jan 2022 14:03:10 +0000
+Message-ID: <153038.rc780785733@nixpkgs.nixlore.dev>
+In-Reply-To: <153038.patch.fe20f479e9a6@nixpkgs.nixlore.dev>
+References: <153038@nixpkgs.nixlore.dev> <153038.patch.fe20f479e9a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153038#discussion_r780732236
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153038#discussion_r780785733
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10178,6 +10178,15 @@ with pkgs;
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -436,13 +436,14 @@ let
 > [...]
-> +  theLoungePlugins = with lib; let
-> +    pkgs = filterAttrs (name: _: hasPrefix "thelounge-" name) nodePackages;
-> +    getPackagesWithPrefix = prefix: mapAttrs' (name: pkg: nameValuePair (removePrefix ("thelounge-" + prefix + "-") name) pkg) pkgs;
-> +  in
-> +  {
-> +    plugins = getPackagesWithPrefix "plugin";
-> +    themes = getPackagesWithPrefix "theme";
-> +  };
+> +    thelounge = super.thelounge.overrideAttrs (_: {
+>        buildInputs = [ self.node-pre-gyp ];
+>        postInstall = ''
+>          echo /var/lib/thelounge > $out/lib/node_modules/thelounge/.thelounge_home
+>          patch -d $out/lib/node_modules/thelounge -p1 < ${./thelounge-packages-path.patch}
+>        '';
+> -    };
+> +      meta.maintainers = with lib.maintainers; [ winter ];
 
-Fixed.
-```
-nix-repl> builtins.attrNames theLoungePlugins.plugins
-[ "closepms" "giphy" "shortcuts" ]
-
-nix-repl> builtins.attrNames theLoungePlugins.themes
-[ "abyss" "amoled" "amoled-sourcecodepro" "bdefault" "bmorning" "chord" "classic" "common" "crypto" "discordapp" "dracula" "dracula-official" "flat-blue" "flat-dark" "gruvbox" "hexified" "ion" "light" "midnight" "mininapse" "monokai-console" "mortified" "neuron-fork" "new-morning" "new-morning-compact" "nologo" "nord" "onedark" "purplenight" "scoutlink" "seraphimrp" "solarized" "solarized-fork-monospace" "zenburn" "zenburn-monospace" "zenburn-sourcecodepro" ]
-```
+If setting the maintainer does not work that way I think we should rather drop this commit.
