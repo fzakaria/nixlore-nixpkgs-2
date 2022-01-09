@@ -1,15 +1,15 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: no webcam video after 5.7.29123.0808
-Date: Fri, 07 Jan 2022 17:28:32 +0000
-Message-ID: <144562.c1007592785@nixpkgs.nixlore.dev>
-In-Reply-To: <144562@nixpkgs.nixlore.dev>
-References: <144562@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.packaging is out of date
+Date: Sun, 09 Jan 2022 04:58:39 +0000
+Message-ID: <144678.c1008230477@nixpkgs.nixlore.dev>
+In-Reply-To: <144678@nixpkgs.nixlore.dev>
+References: <144678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144562#issuecomment-1007592785
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144678#issuecomment-1008230477
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Funny.. I came looking for this same issue but for MS Teams 🤔 Zoom works fine for me running 5.8.6.739 but teams shows the same.. Just a black box. I assume you were unable to resolve this issue, right @neilmayhew ?
+#152550
