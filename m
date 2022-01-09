@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrading from 21.11 to unstable fails due to systemd being newer in 21.11
-Date: Sun, 09 Jan 2022 00:44:27 +0000
-Message-ID: <152795.closed.1641689067@nixpkgs.nixlore.dev>
-In-Reply-To: <152795@nixpkgs.nixlore.dev>
-References: <152795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: don't depend on OpenGL on darwin
+Date: Sun, 09 Jan 2022 00:57:51 +0000
+Message-ID: <152993.merged.1641689871@nixpkgs.nixlore.dev>
+In-Reply-To: <152993@nixpkgs.nixlore.dev>
+References: <152993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152795
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152993
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as c33156dc0352d0270954f1d9c62166c2e035bb16.
