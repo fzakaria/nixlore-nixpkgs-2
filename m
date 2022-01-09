@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] test-driver.py: handle qemu process exit
-Date: Sat, 08 Jan 2022 23:06:56 +0000
-Message-ID: <129829.c1008174584@nixpkgs.nixlore.dev>
-In-Reply-To: <129829@nixpkgs.nixlore.dev>
-References: <129829@nixpkgs.nixlore.dev>
+Subject: Re: cinnamon Menu Editor - Properties, Edit Desktop File dont work
+Date: Sun, 09 Jan 2022 00:07:58 +0000
+Message-ID: <129946.c1008190174@nixpkgs.nixlore.dev>
+In-Reply-To: <129946@nixpkgs.nixlore.dev>
+References: <129946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129829#issuecomment-1008174584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129946#issuecomment-1008190174
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
