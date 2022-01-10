@@ -1,21 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cylp: init at 0.91.4
-Date: Mon, 10 Jan 2022 13:04:22 +0000
-Message-ID: <154026.r847791365@nixpkgs.nixlore.dev>
-In-Reply-To: <154026@nixpkgs.nixlore.dev>
-References: <154026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] os-specific/linux/vmm_clock: add vmm_clock
+Date: Mon, 10 Jan 2022 13:07:02 +0000
+Message-ID: <153923.rc781174990@nixpkgs.nixlore.dev>
+In-Reply-To: <153923.rc780814570@nixpkgs.nixlore.dev>
+References: <153923@nixpkgs.nixlore.dev> <153923.rc780814570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154026#pullrequestreview-847791365
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153923#discussion_r781174990
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/vmm_clock/default.nix b/pkgs/os-specific/linux/vmm_clock/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  '';
+> +
+> +  makeFlags = [
+> +    "DEPMOD=echo"
+> +    "INSTALL_MOD_PATH=$(out)"
+> +    "KERNELRELEASE=${kernel.modDirVersion}"
+> +    "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+> +  ];
 
-* [x] Diff LGTM. Thanks for addressing comments
-* [x] Commits LGTM
-* [x] Built cvxpy on x86_64-linux, didn't build downstream of that.
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+updated! thanks!
