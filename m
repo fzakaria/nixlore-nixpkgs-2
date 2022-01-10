@@ -1,41 +1,56 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc9: Add no-sys-dir patch for RISC-V
-Date: Mon, 10 Jan 2022 03:30:46 +0000
-Message-ID: <154230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc9: Add no-sys-dir patch for RISC-V
+Date: Mon, 10 Jan 2022 03:30:47 +0000
+Message-ID: <154230.patch.295207576a6a@nixpkgs.nixlore.dev>
+In-Reply-To: <154230@nixpkgs.nixlore.dev>
+References: <154230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154230/commits/295207576a6a51e3569717dc59c52873675a2e76
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Same as the patches in gcc{10,11} (#147942).
-This fixes gfortran on native riscv64-linux.
-
-Ref: #101651
-
-###### Things done
-
-- Built on platform(s)
-  - [x] riscv64-linux
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Same as in gcc{10,11} (#147942).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154230
-base-commit: 2ae06932dc9e2613a6891180510ace21db2645a3
+ pkgs/development/compilers/gcc/9/default.nix    |  1 +
+ .../compilers/gcc/no-sys-dirs-riscv-gcc9.patch  | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/compilers/gcc/no-sys-dirs-riscv-gcc9.patch
+
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+index ebdc55ee3f8f..9d21ed667f6c 100644
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ b/pkgs/development/compilers/gcc/9/default.nix
+@@ -82,6 +82,7 @@ let majorVersion = "9";
+       ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+       ++ optional targetPlatform.isNetBSD ../libstdc++-netbsd-ctypes.patch
+       ++ optional noSysDirs ../no-sys-dirs.patch
++      ++ optional (noSysDirs && hostPlatform.isRiscV) ../no-sys-dirs-riscv-gcc9.patch
+       /* ++ optional (hostPlatform != buildPlatform) (fetchpatch { # XXX: Refine when this should be applied
+         url = "https://git.busybox.net/buildroot/plain/package/gcc/${version}/0900-remove-selftests.patch?id=11271540bfe6adafbc133caf6b5b902a816f5f02";
+         sha256 = ""; # TODO: uncomment and check hash when available.
+diff --git a/pkgs/development/compilers/gcc/no-sys-dirs-riscv-gcc9.patch b/pkgs/development/compilers/gcc/no-sys-dirs-riscv-gcc9.patch
+new file mode 100644
+index 000000000000..afe3f26360e4
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/no-sys-dirs-riscv-gcc9.patch
+@@ -0,0 +1,17 @@
++diff --git a/gcc/config/riscv/riscv.h b/gcc/config/riscv/riscv.h
++index 701f5ea1544..8de333caf54 100644
++--- a/gcc/config/riscv/riscv.h
+++++ b/gcc/config/riscv/riscv.h
++@@ -886,11 +886,7 @@ extern unsigned riscv_stack_boundary;
++   "%{mabi=lp64f:lp64f}" \
++   "%{mabi=lp64d:lp64d}" \
++ 
++-#define STARTFILE_PREFIX_SPEC 			\
++-   "/lib" XLEN_SPEC "/" ABI_SPEC "/ "		\
++-   "/usr/lib" XLEN_SPEC "/" ABI_SPEC "/ "	\
++-   "/lib/ "					\
++-   "/usr/lib/ "
+++#define STARTFILE_PREFIX_SPEC ""
++ 
++ /* ISA constants needed for code generation.  */
++ #define OPCODE_LW    0x2003
