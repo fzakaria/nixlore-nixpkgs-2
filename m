@@ -1,22 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray, v2ray-domain-list-community: switch to go_1_17, update `vendorSha256`
-Date: Mon, 10 Jan 2022 02:31:56 +0000
-Message-ID: <154208.c1008496839@nixpkgs.nixlore.dev>
-In-Reply-To: <154208@nixpkgs.nixlore.dev>
-References: <154208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] clojure-lsp: fix build on macOS
+Date: Mon, 10 Jan 2022 02:32:17 +0000
+Message-ID: <154219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154208#issuecomment-1008496839
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154219
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #153775.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- v2ray
-- v2ray-domain-list-community
-
-Resulting binary runs fine, LGTM.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154219
+base-commit: d4301363eb0c2a2fc9ec97fa0087f61099b124f4
