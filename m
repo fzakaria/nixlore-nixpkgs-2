@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solana: testnet cli init at 1.9.2
-Date: Mon, 10 Jan 2022 12:49:05 +0000
-Message-ID: <152055.c1008843036@nixpkgs.nixlore.dev>
-In-Reply-To: <152055@nixpkgs.nixlore.dev>
-References: <152055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/modules: optimize byName
+Date: Mon, 10 Jan 2022 13:02:08 +0000
+Message-ID: <152046.c1008852090@nixpkgs.nixlore.dev>
+In-Reply-To: <152046@nixpkgs.nixlore.dev>
+References: <152046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152055#issuecomment-1008843036
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152046#issuecomment-1008852090
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've taken care of all your comments. When you have a moment, could you review one more time ?
+Can confirm with nginx, specialisation, installer.simple (modulo channel source change; `nix-diff` is amazing)
+
+It seems that we don't have an established method for testing polyfills, but I don't think it's important enough to require this, unless you expect to add many more.
