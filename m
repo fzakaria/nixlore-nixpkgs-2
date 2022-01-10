@@ -1,42 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] graphite-gtk-theme: unstable-2022-01-04 -> unstable-2022-01-07
-Date: Mon, 10 Jan 2022 12:22:25 +0000
-Message-ID: <154279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] graphite-gtk-theme: unstable-2022-01-04 -> unstable-2022-01-07
+Date: Mon, 10 Jan 2022 12:22:26 +0000
+Message-ID: <154279.patch.df3408b9d55e@nixpkgs.nixlore.dev>
+In-Reply-To: <154279@nixpkgs.nixlore.dev>
+References: <154279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154279/commits/df3408b9d55e0d568d2c7b548cc0b4ddeeefbd75
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- graphite-gtk-theme: unstable-2022-01-04 -> unstable-2022-01-07
-- graphite-gtk-theme: use lib.checkListOfEnum to validate arguments
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154279
-base-commit: b426ea250c498a995d97b03907fde9ef592e6b9f
+ pkgs/data/themes/graphite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/graphite/default.nix b/pkgs/data/themes/graphite/default.nix
+index 42d4c5c7534f..b1cc84524a86 100644
+--- a/pkgs/data/themes/graphite/default.nix
++++ b/pkgs/data/themes/graphite/default.nix
+@@ -30,13 +30,13 @@ throwIfNotSubList "${pname}: tweaks" tweaks [ "nord" "black" "midblack" "rimless
+ 
+ stdenvNoCC.mkDerivation {
+   inherit pname;
+-  version = "unstable-2022-01-04";
++  version = "unstable-2022-01-07";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+-    rev = "947cac4966377d8f5b5a4e2966ec2b9a6041d205";
+-    sha256 = "11pl8hzk4fwniqdib0ffvjilpspr1n5pg1gw39kal13wxh4sdg28";
++    rev = "78e5421fee63b4c2a2a3d2e321538367b01a24ec";
++    sha256 = "1vfvv1gfbr9yr9mz0kb7c7ij6pxcryni1fjs87gn4hpyzns431wk";
+   };
+ 
+   nativeBuildInputs = [
