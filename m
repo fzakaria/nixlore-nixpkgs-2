@@ -1,54 +1,34 @@
 From: "Alexander Nortung" <alex_nortung@live.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] vimPlugins.vim-svelte: init at 2021-04-21
-Date: Mon, 10 Jan 2022 21:30:56 +0000
-Message-ID: <154341.patch.21972788106d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] vimPlugins.coc-svelte: etc
+Date: Mon, 10 Jan 2022 21:30:57 +0000
+Message-ID: <154341.patch.7c9f25275cde@nixpkgs.nixlore.dev>
 In-Reply-To: <154341@nixpkgs.nixlore.dev>
 References: <154341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154341/commits/21972788106d85a26ff9c51b2f18eb8b23e2ee0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154341/commits/7c9f25275cde747b9d0b6116e92cde93d4b72509
 X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixed sha256
+
+Co-authored-by: Jonathan Ringer <jonringer@users.noreply.github.com>
 ---
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ pkgs/misc/vim-plugins/generated.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index a899f947d7fa..22277eedcc6c 100644
+index 22277eedcc6c..d9343b411db7 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -10520,6 +10520,18 @@ final: prev:
-     meta.homepage = "https://github.com/tpope/vim-surround/";
+@@ -898,7 +898,7 @@ final: prev:
+       owner = "coc-extensions";
+       repo = "coc-svelte";
+       rev = "5743da35da727ce8bf8a8b9733ee7ff61d476b4e";
+-      sha256 = "1467b0bfnn8scgni405xfsj3zk8vfgj44mnm1lvr9ir696r2gmp0";
++      sha256 = "0p941kcqnv4wgcybmhnpzrvxm2y9d2fkd4n186zav7mwfzn736jq";
+     };
+     meta.homepage = "https://github.com/coc-extensions/coc-svelte/";
    };
- 
-+  vim-svelte = buildVimPluginFrom2Nix {
-+    name = "vim-svelte";
-+    version = "2021-04-21";
-+    src = fetchFromGitHub {
-+      owner = "evanleck";
-+      repo = "vim-svelte";
-+      rev = "5f88e5a0fe7dcece0008dae3453edbd99153a042";
-+      sha256 = "1467b0bfnn8scgni405xfsj3zk8vfgj44mnm1lvr9ir696r2gmp0";
-+    };
-+    meta.homepage = "https://github.com/evanleck/vim-svelte/";
-+  };
-+
-   vim-swap = buildVimPluginFrom2Nix {
-     pname = "vim-swap";
-     version = "2021-08-08";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index e2a2e7ca7dd1..d7db0a30d439 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -154,6 +154,7 @@ ervandew/supertab
- esneider/YUNOcommit.vim
- euclidianAce/BetterLua.vim
- euclio/vim-markdown-composer
-+evanleck/vim-svelte
- f-person/git-blame.nvim
- f3fora/cmp-spell
- famiu/bufdelete.nvim
