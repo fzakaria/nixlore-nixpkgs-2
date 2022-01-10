@@ -1,15 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/teleport: init + tests
-Date: Mon, 10 Jan 2022 07:40:15 +0000
-Message-ID: <153825.r847441216@nixpkgs.nixlore.dev>
-In-Reply-To: <153825@nixpkgs.nixlore.dev>
-References: <153825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtrx: 7.1 -> 8.2.1 (resurrected)
+Date: Mon, 10 Jan 2022 07:58:02 +0000
+Message-ID: <153781.rc780956851@nixpkgs.nixlore.dev>
+In-Reply-To: <153781.rc780607163@nixpkgs.nixlore.dev>
+References: <153781@nixpkgs.nixlore.dev> <153781.rc780607163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825#pullrequestreview-847441216
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153781#discussion_r780956851
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looking good! just one more thing that could actually be important.
+> diff --git a/pkgs/tools/compression/dtrx/default.nix b/pkgs/tools/compression/dtrx/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +, unzipSupport ? false
+> +, unrarSupport ? false }:
+> +
+> +let
+> +  archivers = lib.makeBinPath ([ gnutar lhasa rpm binutils cpio gzip p7zip cabextract unshield ]
+> +  ++ lib.optional (unzipSupport) unzip
+> +  ++ lib.optional (unrarSupport) unrar
+> +  ++ [ bzip2 xz lzip ]);
+
+I reverted the commit which removed dtrx. I have no idea!
