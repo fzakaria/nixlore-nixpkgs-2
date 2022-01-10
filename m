@@ -1,19 +1,45 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "alsa-ucm-conf: 1.2.5.1 -> 1.2.6.3"
-Date: Mon, 10 Jan 2022 11:01:08 +0000
-Message-ID: <154271.r847663587@nixpkgs.nixlore.dev>
-In-Reply-To: <154271@nixpkgs.nixlore.dev>
-References: <154271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olm: 3.2.8 -> 3.2.9
+Date: Mon, 10 Jan 2022 11:03:28 +0000
+Message-ID: <154268.c1008762351@nixpkgs.nixlore.dev>
+In-Reply-To: <154268@nixpkgs.nixlore.dev>
+References: <154268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154271#pullrequestreview-847663587
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154268#issuecomment-1008762351
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 154268` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, but https://hydra.nixos.org/build/163692545#tabs-summary says Firefox has already been rebuilt with the new alsa.
+  3 packages failed to build:
 
-Reviewed-by: L-as <L-as@users.noreply.github.com>
+- mautrix-facebook
+- mautrix-signal
+- python310Packages.matrix-nio
+
+  21 packages built:
+
+- chatty
+- go-neb
+- gomuks
+- matrix-commander
+- matrixcli
+- mautrix-telegram
+- mautrix-whatsapp
+- mirage-im
+- mtxclient
+- neochat
+- nheko
+- olm
+- opsdroid
+- pantalaimon
+- pantalaimon-headless
+- purple-matrix
+- python310Packages.python-olm
+- python39Packages.matrix-nio
+- python39Packages.python-olm
+- weechatScripts.weechat-matrix
+- weechatScripts.weechat-matrix-bridge
