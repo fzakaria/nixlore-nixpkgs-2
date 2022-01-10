@@ -1,110 +1,42 @@
-From: "feijoas" <feijoas@users.noreply.github.com>
+From: "brandonweeks" <brandonweeks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `systemctl suspend` suddenly requires root
-Date: Mon, 10 Jan 2022 05:53:53 +0000
-Message-ID: <154252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: enable IO_STRICT_DEVMEM
+Date: Mon, 10 Jan 2022 05:54:36 +0000
+Message-ID: <154253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154252
-X-GitHub-Login: feijoas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154253
+X-GitHub-Login: brandonweeks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After the last upgrade I am no longer able to suspend from gnome. The computer suspends for a few seconds, then resumes.
-```console
-journalctl | grep -C 10 systemd-sleep | tail -n 20                   
-Jan 08 15:23:42 yoga kernel: R13: 00007f06f00013d0 R14: 00007f0714019990 R15: 00007f06f0006ed0
-Jan 08 15:23:42 yoga kernel:  </TASK>
-Jan 08 15:23:42 yoga kernel: 
-Jan 08 15:23:42 yoga kernel: OOM killer enabled.
-Jan 08 15:23:42 yoga rtkit-daemon[3030]: The canary thread is apparently starving. Taking action.
-Jan 08 15:23:42 yoga rtkit-daemon[3030]: Demoting known real-time threads.
-Jan 08 15:23:42 yoga rtkit-daemon[3030]: Demoted 0 threads.
-Jan 08 15:23:42 yoga kernel: Restarting tasks ... done.
-Jan 08 15:23:42 yoga bluetoothd[1531]: Controller resume with wake event 0x0
-Jan 08 15:23:42 yoga systemd-sleep[221134]: Failed to put system to sleep. System resumed again: Device or resource busy
-Jan 08 15:23:42 yoga kernel: PM: suspend exit
-Jan 08 15:23:42 yoga systemd[1]: systemd-suspend.service: Main process exited, code=exited, status=1/FAILURE
-Jan 08 15:23:42 yoga systemd[1]: systemd-suspend.service: Failed with result 'exit-code'.
-Jan 08 15:23:42 yoga systemd[1]: Failed to start System Suspend.
-Jan 08 15:23:42 yoga systemd[1]: Dependency failed for Suspend.
-Jan 08 15:23:42 yoga systemd[1]: suspend.target: Job suspend.target/start failed with result 'dependency'.
-Jan 08 15:23:42 yoga systemd[1]: systemd-suspend.service: Consumed 3.004s CPU time, no IP traffic.
-Jan 08 15:23:42 yoga systemd[1]: Stopped target Sleep.
-Jan 08 15:23:42 yoga systemd[1]: Starting Post-Resume Actions...
-Jan 08 15:23:42 yoga systemd-logind[1673]: Operation 'sleep' finished.
-```
-However, `sudo systemctl suspend` works as expected.
+###### Motivation for this change
+[`CONFIG_IO_STRICT_DEVMEM`](https://github.com/torvalds/linux/blob/df0cc57e057f18e44dac8e6c18aba47ab53202f9/lib/Kconfig.debug#L1769) "only allows userspace access to *idle* io-memory ranges ." This option is enabled by every major distro kernel aside from [RHEL](https://gitlab.com/cki-project/kernel-ark/-/blob/os-build/redhat/configs/fedora/generic/CONFIG_IO_STRICT_DEVMEM) ([Arch](https://github.com/archlinux/svntogit-packages/blob/241502fd3e61dd22233ef112b994e67b224dd78e/trunk/config#L10591), [Debian](https://salsa.debian.org/kernel-team/linux/-/blob/master/debian/config/config#L6663), [Fedora](https://gitlab.com/cki-project/kernel-ark/-/blob/os-build/redhat/configs/ark/generic/CONFIG_IO_STRICT_DEVMEM), [Ubuntu](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1855338)). Users can set the `iomem=relaxed` kernel command line parameter to use utilities such as `flashrom`.
 
-I have  `boot.kernelParams = [ "mem_sleep_default=deep" ];` in my configuration.
+`CONFIG_STRICT_DEVMEM` has existed since the 2.6 days and is security relevant, so make it not optional while I'm here.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. close lid on laptop or use "suspend" from menu or use `systemctl suspend`
+###### Things done
 
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.12, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.6.0pre20211217_6e6e998`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-```console
-cat flake.lock
-{
-  "nodes": {
-    "home-manager": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1641459437,
-        "narHash": "sha256-z0IOcc6LLbVhyri/aTyWzRqJs3p1pBK9idOiMwCWiqs=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "c751aeb19e84a0a777f36fd5ea73482a066bb406",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "nixpkgs": {
-      "locked": {
-        "lastModified": 1641463613,
-        "narHash": "sha256-xZN9igqdZvnhSeTx8OlGby/OaYQHwgXVrBrPW0gLEh8=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "77fda7f672726e1a95c8cd200f27bccfc86c870b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "root": {
-      "inputs": {
-        "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
-      }
-    }
-  },
-  "root": "root",
-  "version": 7
-}
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/154252
+GitHub: https://github.com/NixOS/nixpkgs/pull/154253
+base-commit: b1ac54ae9be759a5254512d3794ccf198bd81eb6
