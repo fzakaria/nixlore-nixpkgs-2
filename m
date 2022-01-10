@@ -1,15 +1,30 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zsh-prezto:_unstable-2021-06-02_=E2=86=92_unsta?= =?utf-8?q?ble-2021-11-16?=
-Date: Mon, 10 Jan 2022 04:56:57 +0000
-Message-ID: <153955.merged.1641790617@nixpkgs.nixlore.dev>
-In-Reply-To: <153955@nixpkgs.nixlore.dev>
-References: <153955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/teleport: init + tests
+Date: Mon, 10 Jan 2022 07:27:45 +0000
+Message-ID: <153825.rc780937374@nixpkgs.nixlore.dev>
+In-Reply-To: <153825.patch.0806c2602a21@nixpkgs.nixlore.dev>
+References: <153825@nixpkgs.nixlore.dev> <153825.patch.0806c2602a21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153955
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153825#discussion_r780937374
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eab138577c248bcc7c2d5680d562b6673427a79c.
+> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    ++ optional cfg.diag.enable "--diag-addr=${cfg.diag.addr}:${toString cfg.diag.port}"
+> +    ++ optional (cfg.settings != { }) "--config=${settingsYaml.generate "teleport.yaml" cfg.settings}"
+> +    ++ cfg.extraOpts;
+> +in
+> +{
+> +  options = {
+> +    services.teleport = with lib.types; {
+> +      enable = mkEnableOption "Teleport service";
+
+nit:
+```suggestion
+      enable = mkEnableOption "the Teleport service";
+```
