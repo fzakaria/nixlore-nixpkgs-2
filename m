@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lexicon: 3.5.2 -> 3.9.0
-Date: Mon, 10 Jan 2022 20:27:45 +0000
-Message-ID: <154263.merged.1641846465@nixpkgs.nixlore.dev>
-In-Reply-To: <154263@nixpkgs.nixlore.dev>
-References: <154263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: Fix musl build
+Date: Mon, 10 Jan 2022 20:27:55 +0000
+Message-ID: <154321.r848306143@nixpkgs.nixlore.dev>
+In-Reply-To: <154321@nixpkgs.nixlore.dev>
+References: <154321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154263
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154321#pullrequestreview-848306143
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c2ec4a338b8cb3b6c8ac5ac97b1deeb72db70d7.
+Approved.
+
+Though when I'm writing, I prefer simple URLs like `https://github.com/libbpf/libbpf/pull/41.diff`
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
