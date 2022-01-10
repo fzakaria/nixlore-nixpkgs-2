@@ -1,15 +1,19 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "Fedcomp" <Fedcomp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure-lsp: 2021.11.02 -> 2022.01.03
-Date: Mon, 10 Jan 2022 14:15:41 +0000
-Message-ID: <153770.c1008913913@nixpkgs.nixlore.dev>
-In-Reply-To: <153770@nixpkgs.nixlore.dev>
-References: <153770@nixpkgs.nixlore.dev>
+Subject: Re: Tor module is missing all client bridges functionality (can't use private bridges from tor project)
+Date: Mon, 10 Jan 2022 14:21:46 +0000
+Message-ID: <153921.c1008919802@nixpkgs.nixlore.dev>
+In-Reply-To: <153921@nixpkgs.nixlore.dev>
+References: <153921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153770#issuecomment-1008913913
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153921#issuecomment-1008919802
+X-GitHub-Login: Fedcomp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay -- I'll keep poking around. Thanks!
+Oh sorry i didn't know about nixos-freeform modules. I though i am locked to only typed options. 
+
+> this [is suggested by the migration instruction given when using extraConfig]
+
+The message from that suggestion did not help because i didn't know about freeform modules. Sorry.
