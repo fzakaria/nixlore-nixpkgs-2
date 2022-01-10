@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: prevent build result from being garbage-collected in switch
-Date: Sat, 08 Jan 2022 23:07:20 +0000
-Message-ID: <118946.c1008174720@nixpkgs.nixlore.dev>
-In-Reply-To: <118946@nixpkgs.nixlore.dev>
-References: <118946@nixpkgs.nixlore.dev>
+Subject: Re: Remove wlroots_0_12 (tracking issue)
+Date: Mon, 10 Jan 2022 18:37:34 +0000
+Message-ID: <118838.closed.1641839854@nixpkgs.nixlore.dev>
+In-Reply-To: <118838@nixpkgs.nixlore.dev>
+References: <118838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118946#issuecomment-1008174720
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118838
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
