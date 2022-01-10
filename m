@@ -1,33 +1,20 @@
-From: "michielboekhoff" <michielboekhoff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux config: SoundWire generic machine driver
-Date: Mon, 10 Jan 2022 10:34:33 +0000
-Message-ID: <154220.c1008738280@nixpkgs.nixlore.dev>
-In-Reply-To: <154220@nixpkgs.nixlore.dev>
-References: <154220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] mosquitto: 2.0.12 -> 2.0.14
+Date: Mon, 10 Jan 2022 10:38:05 +0000
+Message-ID: <154269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154220#issuecomment-1008738280
-X-GitHub-Login: michielboekhoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154269
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this is just me, but this patch is causing issues on my local system when using it without `ignoreConfigErrors`:
+Bot-based backport to `release-21.11`, triggered by a label in #153844.
 
-```
-error: builder for '/nix/store/gsr9chjrslzcx6cw2h3wy8qs1dl7c8sb-linux-config-5.10.90.drv' failed with exit code 255;
-       last 10 log lines:
-       > GOT: make: Leaving directory '/build/linux-5.10.90'
-       > warning: unused option: DEBUG_STACKOVERFLOW
-       > warning: unused option: EXT4_ENCRYPTION
-       > warning: unused option: F2FS_FS_ENCRYPTION
-       > warning: unused option: RCU_PERF_TEST
-       > error: unused option: SND_SOC_INTEL_SOUNDWIRE_SOF_MACH
-       > warning: unused option: XEN_SCRUB_PAGES
-       > warning: unused option: XEN_SELFBALLOONING
-       > warning: unused option: XEN_STUB
-       > warning: unused option: XEN_TMEM
-       For full logs, run 'nix log /nix/store/gsr9chjrslzcx6cw2h3wy8qs1dl7c8sb-linux-config-5.10.90.drv'.
-```
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-The error seems to be triggered [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/generate-config.pl#L150) because the module is not optional (if I'm reading it right).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154269
+base-commit: 79c7b6a353e22f0eec342dead0bc69fb7ce846db
