@@ -1,30 +1,23 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] keycloak: 15.1.0 -> 16.1.0 + module improvements
-Date: Mon, 10 Jan 2022 16:43:09 +0000
-Message-ID: <154193.rc781362647@nixpkgs.nixlore.dev>
-In-Reply-To: <154193.patch.97a0cf62f098@nixpkgs.nixlore.dev>
-References: <154193@nixpkgs.nixlore.dev> <154193.patch.97a0cf62f098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Rename `meson_0_60` to `meson` and update some packages
+Date: Mon, 10 Jan 2022 16:44:52 +0000
+Message-ID: <154172.c1009099197@nixpkgs.nixlore.dev>
+In-Reply-To: <154172@nixpkgs.nixlore.dev>
+References: <154172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154193#discussion_r781362647
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154172#issuecomment-1009099197
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
-> @@ -503,57 +555,65 @@ in
-> [...]
-> -             starts from `state.path`. Only subattrsets that are JBoss
-> -             paths, i.e. follows the `key=value` format, are recursed
-> +          /* Recurses into the `nodeValue` attrset. Only subattrsets that
-> +             are JBoss paths, i.e. follows the `key=value` format, are recursed
->               into - the rest are considered JBoss attributes / maps.
->            */
-> -          recurse = state: node:
-> +          recurse = path: nodeValue:
+> Removing them would require rewriting the history.
 
-```suggestion
-          recurse = nodePath: nodeValue:
-```
-Alternatively `nodeValue` -> `node`, but I'd prefer my suggestion.
+That shouldn't be hard, and I think it would make it much clearer for people looking back to see what happened if we squashed all the reverts and both of the upgrades together.  (It would also be nice to move the package fixes ahead of the meson changes in the PR to avoid having commits where those packages are broken, which would make things easier for people trying to bisect those packages in future.)  I'm happy to volunteer to do that rebase if you want.
+
+> Where? I only see a green checkmark.
+
+[I see the following:](https://logs.nix.ci/?key=nixos/nixpkgs.154172&attempt_id=22f7af76-2f54-47f4-b00f-2ec5cd9c7cdd) (but I'm not sure it's related to Meson)
+
+> Test "paths" failed with error: "command `test -f /testpath-modified` unexpectedly succeeded"
