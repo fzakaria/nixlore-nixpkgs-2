@@ -1,105 +1,124 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.s3transfer: enable tests
-Date: Mon, 10 Jan 2022 12:50:45 +0000
-Message-ID: <154280.patch.adf8815c8ea7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] awscli2: 2.3.4 -> 2.4.9
+Date: Mon, 10 Jan 2022 12:50:46 +0000
+Message-ID: <154280.patch.315b52cb98c4@nixpkgs.nixlore.dev>
 In-Reply-To: <154280@nixpkgs.nixlore.dev>
 References: <154280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154280/commits/adf8815c8ea78ad0bcada51fe41f1015a67ee5ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154280/commits/315b52cb98c48f08c55aa3401491f5261d32e873
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/s3transfer/default.nix     | 55 ++++++++++---------
- 1 file changed, 30 insertions(+), 25 deletions(-)
+ pkgs/tools/admin/awscli2/default.nix | 53 +++++++++++++++-------------
+ 1 file changed, 28 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
-index 9ed50fb9e49e..d1d428bcba47 100644
---- a/pkgs/development/python-modules/s3transfer/default.nix
-+++ b/pkgs/development/python-modules/s3transfer/default.nix
-@@ -1,52 +1,57 @@
- { lib
--, fetchPypi
--, pythonOlder
-+, botocore
- , buildPythonPackage
- , docutils
+diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+index 6726fde94f49..2a2d55dc1955 100644
+--- a/pkgs/tools/admin/awscli2/default.nix
++++ b/pkgs/tools/admin/awscli2/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, python3, groff, less, fetchFromGitHub }:
++{ lib
++, python3
++, groff
++, less
 +, fetchFromGitHub
- , mock
--, nose
--, coverage
-+, pytestCheckHook
-+, pythonOlder
- , wheel
--, unittest2
--, botocore
--, futures ? null
- }:
- 
- buildPythonPackage rec {
-   pname = "s3transfer";
-   version = "0.5.0";
-+  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-UO2CPh3FhorUDI3JIHL3V6oOZToZKEXJSjtnb0pi2kw=";
-+  disabled = pythonOlder "3.6";
++}:
+ let
+   py = python3.override {
+     packageOverrides = self: super: {
+@@ -10,7 +15,9 @@ let
+           sha256 = "sha256:1cmfkcv2zzirxsb989vx1hvna9nv24pghcvypl0zaxsjphv97mka";
+         };
+       });
 +
-+  src = fetchFromGitHub {
-+    owner = "boto";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-0Dl7oKB2xxq/a8do3HgBUIGay88yOGBUdOGo+QCtnUE=";
+       botocore = super.botocore.overridePythonAttrs (oldAttrs: rec {
++        # Releases: https://github.com/boto/botocore/commits/v2
+         version = "2.0.0dev155";
+         src = fetchFromGitHub {
+           owner = "boto";
+@@ -20,6 +27,7 @@ let
+         };
+         propagatedBuildInputs = super.botocore.propagatedBuildInputs ++ [py.pkgs.awscrt];
+       });
++
+       prompt-toolkit = super.prompt-toolkit.overridePythonAttrs (oldAttrs: rec {
+         version = "2.0.10";
+         src = oldAttrs.src.override {
+@@ -27,41 +35,21 @@ let
+           sha256 = "1nr990i4b04rnlw1ghd0xmgvvvhih698mb6lb6jylr76cs7zcnpi";
+         };
+       });
+-      s3transfer = super.s3transfer.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.4.2";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "sha256-ywIvSxZVHt67sxo3fT8JYA262nNj2MXbeXbn9Hcy4bI=";
+-        };
+-      });
+     };
    };
  
--  propagatedBuildInputs =
--    [
--      botocore
--    ] ++ lib.optional (pythonOlder "3") futures;
-+  propagatedBuildInputs = [
-+    botocore
-+  ];
+ in
+ with py.pkgs; buildPythonApplication rec {
+   pname = "awscli2";
+-  version = "2.3.4"; # N.B: if you change this, change botocore to a matching version too
++  version = "2.4.9"; # N.B: if you change this, change botocore to a matching version too
  
-   buildInputs = [
-     docutils
-     mock
--    nose
--    coverage
-+    pytestCheckHook
-     wheel
--    unittest2
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-cli";
+     rev = version;
+-    sha256 = "sha256-C/NrU+1AixuN4T1N5Zs8xduUQiwuQWvXkitQRnPJdNw=";
++    sha256 = "sha256-ihmbw+gS7zZz/nebrmpEr9MR+dVabc70DBPPSrm3eeE=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "colorama>=0.2.5,<0.4.4" "colorama" \
+-      --replace "cryptography>=3.3.2,<3.4.0" "cryptography" \
+-      --replace "docutils>=0.10,<0.16" "docutils" \
+-      --replace "ruamel.yaml>=0.15.0,<0.16.0" "ruamel.yaml" \
+-      --replace "s3transfer>=0.4.2,<0.5.0" "s3transfer" \
+-      --replace "wcwidth<0.2.0" "wcwidth" \
+-      --replace "distro>=1.5.0,<1.6.0" "distro"
+-  '';
+-
+-  checkInputs = [ jsonschema mock pytestCheckHook pytest-xdist ];
+-
+   propagatedBuildInputs = [
+     awscrt
+     bcdoc
+@@ -76,11 +64,26 @@ with py.pkgs; buildPythonApplication rec {
+     pyyaml
+     rsa
+     ruamel-yaml
+-    s3transfer
+-    six
+     wcwidth
    ];
  
--  checkPhase = ''
--    pushd s3transfer/tests
--    nosetests -v unit/ functional/
--    popd
--  '';
-+  disabledTestPaths = [
-+    # Requires network access
-+    "tests/integration/test_copy.py"
-+    "tests/integration/test_delete.py"
-+    "tests/integration/test_download.py"
-+    "tests/integration/test_processpool.py"
-+    "tests/integration/test_s3transfer.py"
-+    "tests/integration/test_upload.py"
++  checkInputs = [
++    jsonschema
++    mock
++    pytestCheckHook
++    pytest-xdist
 +  ];
++
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "colorama>=0.2.5,<0.4.4" "colorama" \
++      --replace "cryptography>=3.3.2,<3.4.0" "cryptography" \
++      --replace "docutils>=0.10,<0.16" "docutils" \
++      --replace "ruamel.yaml>=0.15.0,<0.16.0" "ruamel.yaml" \
++      --replace "wcwidth<0.2.0" "wcwidth" \
++      --replace "distro>=1.5.0,<1.6.0" "distro"
++  '';
++
+   checkPhase = ''
+     export PATH=$PATH:$out/bin
  
--  # version on pypi has no tests/ dir
--  doCheck = false;
-+  pythonImportsCheck = [
-+    "s3transfer"
-+  ];
- 
-   meta = with lib; {
-+    description = "Library for managing Amazon S3 transfers";
-     homepage = "https://github.com/boto/s3transfer";
-     license = licenses.asl20;
--    description = "A library for managing Amazon S3 transfers";
-+    maintainers = with maintainers; [ ];
-   };
- }
