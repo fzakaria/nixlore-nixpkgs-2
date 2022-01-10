@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: Fix musl build
-Date: Mon, 10 Jan 2022 20:27:55 +0000
-Message-ID: <154321.r848306143@nixpkgs.nixlore.dev>
-In-Reply-To: <154321@nixpkgs.nixlore.dev>
-References: <154321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] buildGoModule packages: update vendorSha256
+Date: Mon, 10 Jan 2022 20:31:22 +0000
+Message-ID: <154315.merged.1641846682@nixpkgs.nixlore.dev>
+In-Reply-To: <154315@nixpkgs.nixlore.dev>
+References: <154315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154321#pullrequestreview-848306143
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154315
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Though when I'm writing, I prefer simple URLs like `https://github.com/libbpf/libbpf/pull/41.diff`
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Merged into master as 31f8c0e0c57140da875cd7433253611d6f38f01b.
