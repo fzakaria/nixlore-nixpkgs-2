@@ -1,15 +1,15 @@
-From: "Fedcomp" <Fedcomp@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tor module is missing all client bridges functionality (can't use private bridges from tor project)
-Date: Mon, 10 Jan 2022 14:21:46 +0000
-Message-ID: <153921.closed.1641824506@nixpkgs.nixlore.dev>
-In-Reply-To: <153921@nixpkgs.nixlore.dev>
-References: <153921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] os-specific/linux/vmm_clock: add vmm_clock
+Date: Mon, 10 Jan 2022 14:22:35 +0000
+Message-ID: <153923.merged.1641824555@nixpkgs.nixlore.dev>
+In-Reply-To: <153923@nixpkgs.nixlore.dev>
+References: <153923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153921
-X-GitHub-Login: Fedcomp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153923
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a9eb0470c34fe26969e3bbba4b632204426c0b13.
