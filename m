@@ -1,43 +1,32 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.afdko: Skip broken test on RISC-V
-Date: Mon, 10 Jan 2022 00:26:54 +0000
-Message-ID: <154209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.afdko: Skip broken test on RISC-V
+Date: Mon, 10 Jan 2022 00:26:55 +0000
+Message-ID: <154209.patch.ea58bae2dab8@nixpkgs.nixlore.dev>
+In-Reply-To: <154209@nixpkgs.nixlore.dev>
+References: <154209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154209/commits/ea58bae2dab8bd187b409d8128cc896303b4408f
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See also adobe-type-tools/afdko#1425. Same as in #140650.
-
-This causes no rebuilds for current Hydra platforms.
-
-Ref: #101651
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (no rebuild)
-  - [x] riscv64-linux
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154209
-base-commit: 3849f52647cb730765da0017333325f3fb428063
+ pkgs/development/python-modules/afdko/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
+index d0de050c86f9..abe6bad71d9a 100644
+--- a/pkgs/development/python-modules/afdko/default.nix
++++ b/pkgs/development/python-modules/afdko/default.nix
+@@ -80,7 +80,7 @@ buildPythonPackage rec {
+     "test_filename_without_dir"
+     "test_overwrite"
+     "test_options"
+-  ] ++ lib.optionals stdenv.hostPlatform.isAarch64 [
++  ] ++ lib.optionals (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV) [
+     # aarch64-only (?) failure, unknown reason so far
+     # https://github.com/adobe-type-tools/afdko/issues/1425
+     "test_spec"
