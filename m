@@ -1,25 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: fix build on darwin
-Date: Mon, 10 Jan 2022 18:00:47 +0000
-Message-ID: <154302.rc781423601@nixpkgs.nixlore.dev>
-In-Reply-To: <154302.rc781414935@nixpkgs.nixlore.dev>
-References: <154302@nixpkgs.nixlore.dev> <154302.rc781414935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: 0.34.2 -> 0.34.3
+Date: Mon, 10 Jan 2022 18:02:26 +0000
+Message-ID: <154309.c1009185794@nixpkgs.nixlore.dev>
+In-Reply-To: <154309@nixpkgs.nixlore.dev>
+References: <154309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154302#discussion_r781423601
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154309#issuecomment-1009185794
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
-> @@ -55,7 +55,9 @@ stdenv.mkDerivation {
->    checkFlags = map (T: "TESTNUM=${T}") (lib.stringToCharacters "ABCDEVW");
->  
->    # XXX: think/discuss about this, also with respect to nixos vs nix-on-X
-> -  postInstall = ''
-> +  postInstall = lib.optional stdenv.isDarwin ''
-> +    make install.bin install.modules install.fns
-> +    '' ++ lib.optional stdenv.isLinux ''
-
-Sorry for missing that! Running nixpkgs-review now.
+So can we revert until the version where tests don't fail, instead of bumping to yet another version?
