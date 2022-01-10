@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonathanfishbein1" <jonathanfishbein1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: ensure web servers using certs can access them
-Date: Mon, 10 Jan 2022 20:42:51 +0000
-Message-ID: <153942.c1009325662@nixpkgs.nixlore.dev>
-In-Reply-To: <153942@nixpkgs.nixlore.dev>
-References: <153942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add Live Server vscode extension
+Date: Mon, 10 Jan 2022 20:49:20 +0000
+Message-ID: <154035.closed.1641847760@nixpkgs.nixlore.dev>
+In-Reply-To: <154035@nixpkgs.nixlore.dev>
+References: <154035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153942#issuecomment-1009325662
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154035
+X-GitHub-Login: jonathanfishbein1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test acme
+Closed without merging.
