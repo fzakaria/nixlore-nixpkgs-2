@@ -1,47 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] werf: update vendorSha256
-Date: Mon, 10 Jan 2022 18:59:42 +0000
-Message-ID: <154315.patch.7f4b94055b12@nixpkgs.nixlore.dev>
-In-Reply-To: <154315@nixpkgs.nixlore.dev>
-References: <154315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensbi: init at 1.0
+Date: Mon, 10 Jan 2022 19:19:50 +0000
+Message-ID: <154241.rc781481919@nixpkgs.nixlore.dev>
+In-Reply-To: <154241.rc780916570@nixpkgs.nixlore.dev>
+References: <154241@nixpkgs.nixlore.dev> <154241.rc780916570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154315/commits/7f4b94055b12fbaf89d7241ec884afbf7000efda
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154241#discussion_r781481919
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/werf/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                       | 4 +++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/opensbi/default.nix b/pkgs/misc/opensbi/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner = "riscv";
+> +    repo = "opensbi";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-OgzcH+RLU680qF3+lUiWFFbif6YtjIknJriGlRqcOGs=";
+> +  };
+> +
+> +  makeFlags = [
+> +    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
 
-diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
-index 6883a33964c0..50aa5af8a100 100644
---- a/pkgs/applications/networking/cluster/werf/default.nix
-+++ b/pkgs/applications/networking/cluster/werf/default.nix
-@@ -19,7 +19,7 @@ buildGoModule rec {
-     rev = "v${version}";
-     sha256 = "sha256-yLrCE0C8+LIXnBm4xG4q0vXtjTyau6mjkZ+/o/lbGhI=";
-   };
--  vendorSha256 = "sha256-xALB4QCIVpN0s1rR/fvHZFlFDf2trtG8yJKJLBRH4pw=";
-+  vendorSha256 = "sha256-2pJpzu6TDkZ7tecwf7NfxN/gwSBIZmCFi2aJ+KTPkbM=";
-   proxyVendor = true;
- 
-   nativeBuildInputs = [ pkg-config ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11b00137e9d2..cd87772b1288 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34212,7 +34212,9 @@ with pkgs;
- 
-   webwormhole = callPackage ../tools/networking/webwormhole { };
- 
--  werf = callPackage ../applications/networking/cluster/werf {};
-+  werf = callPackage ../applications/networking/cluster/werf {
-+    buildGoModule = buildGo117Module;
-+  };
- 
-   wifi-password = callPackage ../os-specific/darwin/wifi-password {};
- 
+You are right. I've had it since 0.9 but can't remember why I added it.
