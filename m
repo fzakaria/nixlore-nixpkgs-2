@@ -1,13 +1,13 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] curl: update build configuration
-Date: Mon, 10 Jan 2022 18:26:19 +0000
-Message-ID: <145610.rc781443374@nixpkgs.nixlore.dev>
-In-Reply-To: <145610.patch.507301b3573d@nixpkgs.nixlore.dev>
-References: <145610@nixpkgs.nixlore.dev> <145610.patch.507301b3573d@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jan 2022 18:28:49 +0000
+Message-ID: <145610.rc781446244@nixpkgs.nixlore.dev>
+In-Reply-To: <145610.rc781443374@nixpkgs.nixlore.dev>
+References: <145610@nixpkgs.nixlore.dev> <145610.rc781443374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145610#discussion_r781443374
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145610#discussion_r781446244
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +      # Build without manual
 > +      "--disable-manual"
 
-@Izorkin does this removes the man page for all curl variants?
+Command `man curl` works.
