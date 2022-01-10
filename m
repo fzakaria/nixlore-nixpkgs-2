@@ -1,43 +1,80 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opensbi: init at 1.0
-Date: Mon, 10 Jan 2022 04:33:27 +0000
-Message-ID: <154241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensbi: init at 1.0
+Date: Mon, 10 Jan 2022 04:33:28 +0000
+Message-ID: <154241.patch.5d48d8158662@nixpkgs.nixlore.dev>
+In-Reply-To: <154241@nixpkgs.nixlore.dev>
+References: <154241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154241/commits/5d48d8158662b175e747250d8697b3ca3463ee27
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With 1.0, patches are no longer required for HiFive Unmatched so I think it's time to finally upstream this to Nixpkgs.
-
-Tested by building natively on riscv64-linux as well as cross-compiling from x86_64-linux. Works on QEMU as well as on Unmatched.
-
-Ref: #101651
-
-###### Things done
-
-- Built on platform(s)
-  - [x] riscv64-linux
-  - [x] riscv64-linux (cross from x86_64-linux)
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Joerie de Gram <j.de.gram@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154241
-base-commit: f0c39f6d838343edb0b1f8e1be9dd6dffe1b21b2
+ pkgs/misc/opensbi/default.nix   | 40 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/misc/opensbi/default.nix
+
+diff --git a/pkgs/misc/opensbi/default.nix b/pkgs/misc/opensbi/default.nix
+new file mode 100644
+index 000000000000..3a3e9edf93a2
+--- /dev/null
++++ b/pkgs/misc/opensbi/default.nix
+@@ -0,0 +1,40 @@
++{ lib, stdenv, fetchFromGitHub
++, withPlatform ? "generic"
++, withPayload ? null
++, withFDT ? null
++}:
++
++stdenv.mkDerivation rec {
++  pname = "opensbi";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "riscv-software-src";
++    repo = "opensbi";
++    rev = "v${version}";
++    sha256 = "sha256-OgzcH+RLU680qF3+lUiWFFbif6YtjIknJriGlRqcOGs=";
++  };
++
++  installFlags = [
++    "I=$(out)"
++  ];
++
++  makeFlags = [
++    "PLATFORM=${withPlatform}"
++  ] ++ lib.optionals (withPayload != null) [
++    "FW_PAYLOAD_PATH=${withPayload}"
++  ] ++ lib.optionals (withFDT != null) [
++    "FW_FDT_PATH=${withFDT}"
++  ];
++
++  dontStrip = true;
++  dontPatchELF = true;
++
++  meta = with lib; {
++    description = "RISC-V Open Source Supervisor Binary Interface";
++    homepage = "https://github.com/riscv-software-src/opensbi";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ ius nickcao zhaofengli ];
++    platforms = [ "riscv64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 698b50eefdb1..a4e93767a601 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8408,6 +8408,8 @@ with pkgs;
+     luaPackages = lua53Packages;
+   };
+ 
++  opensbi = callPackage ../misc/opensbi { };
++
+   opensc = callPackage ../tools/security/opensc {
+     inherit (darwin.apple_sdk.frameworks) Carbon PCSC;
+   };
