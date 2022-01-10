@@ -1,82 +1,46 @@
-From: "Nicolas Berbiche" <nicolas@normie.dev>
+From: "eigengrau" <eigengrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SwayNotificationCenter: init at 0.3
-Date: Mon, 10 Jan 2022 07:08:48 +0000
-Message-ID: <154259.patch.ec3c2071785f@nixpkgs.nixlore.dev>
-In-Reply-To: <154259@nixpkgs.nixlore.dev>
-References: <154259@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?nix-serve:_cannot_determine_user=E2=80=99s_home_directory?=
+Date: Mon, 10 Jan 2022 07:23:21 +0000
+Message-ID: <154260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154259/commits/ec3c2071785f854fd043080dd9d94e0f251ccc13
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154260
+X-GitHub-Login: eigengrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/swaynotificationcenter/default.nix   | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/applications/misc/swaynotificationcenter/default.nix
+### Describe the bug
+When using the nix-serve module, nix-serve responds with an internal server error when any .narinfo resource is requested.
 
-diff --git a/pkgs/applications/misc/swaynotificationcenter/default.nix b/pkgs/applications/misc/swaynotificationcenter/default.nix
-new file mode 100644
-index 000000000000..a93436362adf
---- /dev/null
-+++ b/pkgs/applications/misc/swaynotificationcenter/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, pkg-config
-+, vala
-+, gtk3
-+, glib
-+, gtk-layer-shell
-+, dbus
-+, dbus-glib
-+, json-glib
-+, librsvg
-+, libhandy
-+, gobject-introspection
-+, gdk-pixbuf
-+, wrapGAppsHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "SwayNotificationCenter";
-+  version = "0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "ErikReider";
-+    repo = "SwayNotificationCenter";
-+    rev = "v${version}";
-+    hash = "sha256-gXo/V2FHkHZBRmaimqJCzi0BqS4tP9IniIlubBmK5u0=";
-+  };
-+
-+  nativeBuildInputs = [ gobject-introspection meson ninja pkg-config vala wrapGAppsHook ];
-+
-+  buildInputs = [ dbus dbus-glib gdk-pixbuf glib gtk-layer-shell gtk3 json-glib libhandy librsvg ];
-+
-+  meta = with lib; {
-+    description = "Simple notification daemon with a GUI built for Sway";
-+    homepage = "https://github.com/ErikReider/SwayNotificationCenter";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.berbiche ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0940dc15be86..5fc3883368a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26005,6 +26005,8 @@ with pkgs;
- 
-   swaylock-effects = callPackage ../applications/window-managers/sway/lock-effects.nix { };
- 
-+  swaynotificationcenter = callPackage ../applications/misc/swaynotificationcenter { };
-+
-   tiramisu = callPackage ../applications/misc/tiramisu { };
- 
-   rootbar = callPackage ../applications/misc/rootbar {};
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `services.nix-serve.enable = true`
+2. `nix-build '<nixpkgs>' -A hello`
+2. `curl http://localhost:5000/bn2zlzs294rkxxjvx7153akgbwxpzi96.narinfo`
+3. Observe that the server returns HTTP 500
+4. Observe that nix-serve logs `cannot determine user's home directory at /nix/store/70q6vzakmlvxgxk8qaw3ljp4r8adh4pj-nix-serve-0.2-e4675e3/libexec/nix-serve/nix-serve.psgi line 26.`
+
+### Expected behavior
+nix-serve should return the requested narinfo.
+
+### Additional context
+This appears to be related to the use of a systemd dynamic user in the service configuration. nix-serve (or rather the Nix Perl-module it pulls in) appears to expect that `HOME` is set. When setting `systemd.services.nix-serve.environment.HOME = "/";`, the problem no longer manifests.
+
+### Notify maintainers
+@Mic92
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.89, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.1`
+ - channels(root): `"nixos-21.05.4255.d5b65f812cd"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/154260
