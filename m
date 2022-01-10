@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: 4.26.9 -> 5.0.7
-Date: Mon, 10 Jan 2022 12:33:21 +0000
-Message-ID: <153461.merged.1641818001@nixpkgs.nixlore.dev>
-In-Reply-To: <153461@nixpkgs.nixlore.dev>
-References: <153461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuhi: init at 0.5
+Date: Mon, 10 Jan 2022 14:21:56 +0000
+Message-ID: <153353.merged.1641824516@nixpkgs.nixlore.dev>
+In-Reply-To: <153353@nixpkgs.nixlore.dev>
+References: <153353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153461
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153353
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 474ff276cf61e815cbc0583f64516b1deacf027c.
+Merged into master as 492de558b5167878c5574e90a2d414807e3f7a51.
