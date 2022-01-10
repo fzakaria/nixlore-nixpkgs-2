@@ -1,33 +1,23 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] rPackages.geomorph: fix build
-Date: Mon, 10 Jan 2022 21:22:48 +0000
-Message-ID: <154339.patch.16216b2e043a@nixpkgs.nixlore.dev>
-In-Reply-To: <154339@nixpkgs.nixlore.dev>
-References: <154339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlfluff: 0.9.0 -> 0.9.1
+Date: Mon, 10 Jan 2022 21:23:02 +0000
+Message-ID: <154338.c1009356392@nixpkgs.nixlore.dev>
+In-Reply-To: <154338@nixpkgs.nixlore.dev>
+References: <154338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154339/commits/16216b2e043ac97054098d4ff38707d7b379ff51
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154338#issuecomment-1009356392
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 154338` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 9e04b1817563..edddcf70765e 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1299,6 +1299,10 @@ let
-     RandomFieldsUtils = old.RandomFieldsUtils.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
- 
-     flowClust = old.flowClust.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
-+
-+    geomorph = old.geomorph.overrideDerivation (attrs: {
-+      RGL_USE_NULL = "true";
-+    });
-   };
- in
-   self
+  5 packages built:
+
+- python310Packages.fortiosapi
+- python310Packages.oyaml
+- python39Packages.fortiosapi
+- python39Packages.oyaml
+- sqlfluff
