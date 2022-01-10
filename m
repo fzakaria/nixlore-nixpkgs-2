@@ -1,39 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mipsel-linux stdenv does not evaluate from flake
-Date: Mon, 10 Jan 2022 11:51:14 +0000
-Message-ID: <154277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] remote-touchpad: 1.0.4 -> 1.0.5
+Date: Mon, 10 Jan 2022 12:22:06 +0000
+Message-ID: <154278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154277
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154278
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+(cherry picked from commit cacd9fcfb0928d729dfbcebb2a40c764c26c634c)
 
-The flake output `legacyPackages.mipsel-linux.stdenv` does not eval. It would be preferable if it did, because then flakes could map over all the outputs of the Nixpkgs flake, like this:
-```
-{ self, nixpkgs }: {
-  overlay = final: prev: { };
-  legacyPackages = nixpkgs.lib.attrsets.mapAttrs
-    (sys: pkgs: pkgs.extend self.overlay)
-    nixpkgs.legacyPackages;
-}
-```
+###### Motivation for this change
 
-Error message is `error: attribute 'busybox' missing` from [pkgs/stdenv/linux/bootstrap-tools/default.nix:6](https://github.com/NixOS/nixpkgs/blob/b426ea250c498a995d97b03907fde9ef592e6b9f/pkgs/stdenv/linux/bootstrap-tools/default.nix#L6).
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build nixpkgs#legacyPackages.mipsel-linux.stdenv`
-
-### Expected behavior
-A cleaner error, a broken package, or no `mipsel` in `flake.nix`.
-
-### Notify maintainers
-
-@viric
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/154277
+GitHub: https://github.com/NixOS/nixpkgs/pull/154278
+base-commit: 79c7b6a353e22f0eec342dead0bc69fb7ce846db
