@@ -1,40 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.requests-toolbelt: disable warnings
-Date: Mon, 10 Jan 2022 21:17:39 +0000
-Message-ID: <154336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.requests-toolbelt: switch to pytestCheckHook
+Date: Mon, 10 Jan 2022 21:17:40 +0000
+Message-ID: <154336.patch.d0a0625e3c2b@nixpkgs.nixlore.dev>
+In-Reply-To: <154336@nixpkgs.nixlore.dev>
+References: <154336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154336/commits/d0a0625e3c2bcf074454e94ff129e65d251e8453
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/163470180)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154336
-base-commit: 570c0e27c525f2d919c5ddc835e94ca1d380c047
+ .../requests-toolbelt/default.nix             | 42 ++++++++++++-------
+ 1 file changed, 27 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/requests-toolbelt/default.nix b/pkgs/development/python-modules/requests-toolbelt/default.nix
+index 3ad219025a92..07c87bb17c0a 100644
+--- a/pkgs/development/python-modules/requests-toolbelt/default.nix
++++ b/pkgs/development/python-modules/requests-toolbelt/default.nix
+@@ -1,36 +1,48 @@
+ { lib
++, betamax
+ , buildPythonPackage
+ , fetchPypi
+-, requests
+-, betamax
+ , mock
+-, pytest
+ , pyopenssl
++, pytestCheckHook
++, requests
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "requests-toolbelt";
+   version = "0.9.1";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "968089d4584ad4ad7c171454f0a5c6dac23971e9472521ea3b6d49d610aa6fc0";
++    hash = "sha256-loCJ1FhK1K18FxRU8KXG2sI5celHJSHqO21J1hCqb8A=";
+   };
+ 
+-  checkInputs = [ pyopenssl betamax mock pytest ];
+-  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  checkInputs = [
++    betamax
++    mock
++    pyopenssl
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    "test_no_content_length_header"
++    "test_read_file"
++    "test_reads_file_from_url_wrapper"
++    "test_x509_der"
++    "test_x509_pem"
++  ];
+ 
+-  checkPhase = ''
+-    # disabled tests access the network
+-    py.test tests -k "not test_no_content_length_header \
+-                  and not test_read_file \
+-                  and not test_reads_file_from_url_wrapper \
+-                  and not test_x509_der \
+-                  and not test_x509_pem"
+-  '';
++  pythonImportsCheck = [
++    "requests_toolbelt"
++  ];
+ 
+   meta = {
+-    description = "A toolbelt of useful classes and functions to be used with python-requests";
++    description = "Toolbelt of useful classes and functions to be used with requests";
+     homepage = "http://toolbelt.rtfd.org";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ matthiasbeyer ];
