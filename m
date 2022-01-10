@@ -1,29 +1,38 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] rPackages: CRAN and BioC update
-Date: Mon, 10 Jan 2022 21:22:46 +0000
-Message-ID: <154339.patch.18b3b8e2a796@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] rPackages.ragg: fix build
+Date: Mon, 10 Jan 2022 21:22:47 +0000
+Message-ID: <154339.patch.cad7decdd2c5@nixpkgs.nixlore.dev>
 In-Reply-To: <154339@nixpkgs.nixlore.dev>
 References: <154339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154339/commits/18b3b8e2a79606b913dfaafcd1d1c68f61b14128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154339/commits/cad7decdd2c559668adcd462e7fb54c1cb1c49bd
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../r-modules/bioc-annotation-packages.nix    |    2 +-
- .../r-modules/bioc-experiment-packages.nix    |    8 +-
- pkgs/development/r-modules/bioc-packages.nix  |  109 +-
- pkgs/development/r-modules/cran-packages.nix  | 1309 +++++++++--------
- 4 files changed, 770 insertions(+), 658 deletions(-)
+ pkgs/development/r-modules/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[nixlore: this patch is 995468 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
-diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
-diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/18b3b8e2a79606b913dfaafcd1d1c68f61b14128.patch
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 1c9c479edd47..9e04b1817563 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -492,6 +492,7 @@ let
+     RcppMeCab = [ pkgs.pkg-config ];
+     HilbertVisGUI = with pkgs; [ pkg-config which ];
+     textshaping = [ pkgs.pkg-config ];
++    ragg = [ pkgs.pkg-config ];
+   };
+ 
+   packagesWithBuildInputs = {
+@@ -647,6 +648,7 @@ let
+     textshaping = with pkgs; [ harfbuzz.dev freetype.dev fribidi libpng ];
+     DropletUtils = [ pkgs.zlib.dev ];
+     RMariaDB = [ pkgs.libmysqlclient.dev ];
++    ragg = with pkgs; [ freetype.dev libpng.dev libtiff.dev zlib.dev libjpeg.dev bzip2.dev ];
+   };
+ 
+   packagesRequiringX = [
