@@ -1,43 +1,41 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs-basic-release-checks: Print trace on lib.warn
-Date: Mon, 10 Jan 2022 11:45:34 +0000
-Message-ID: <154275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs-basic-release-checks: Print trace on lib.warn
+Date: Mon, 10 Jan 2022 11:45:35 +0000
+Message-ID: <154275.patch.625feda5da13@nixpkgs.nixlore.dev>
+In-Reply-To: <154275@nixpkgs.nixlore.dev>
+References: <154275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154275/commits/625feda5da1316de7f14f49cce1a075b0d35e602
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make troubleshooting extraneous warnings easy.
-
-This will only print a trace for the first warning, but I think that's the right trade-off. If many warnings exist, they'll generally have the same, single cause, because we check this in CI. This change makes finding that cause easier.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154275
-base-commit: b426ea250c498a995d97b03907fde9ef592e6b9f
+ pkgs/top-level/nixpkgs-basic-release-checks.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/top-level/nixpkgs-basic-release-checks.nix b/pkgs/top-level/nixpkgs-basic-release-checks.nix
+index 758c8bf06c36..fd302dfa5a10 100644
+--- a/pkgs/top-level/nixpkgs-basic-release-checks.nix
++++ b/pkgs/top-level/nixpkgs-basic-release-checks.nix
+@@ -33,6 +33,10 @@ pkgs.runCommand "nixpkgs-release-checks" { src = nixpkgs; buildInputs = [nix]; }
+     for platform in ${pkgs.lib.concatStringsSep " " supportedSystems}; do
+         header "checking Nixpkgs on $platform"
+ 
++        # To get a call trace; see https://nixos.org/manual/nixpkgs/stable/#function-library-lib.trivial.warn
++        # Relies on impure eval
++        export NIX_ABORT_ON_WARN=true
++
+         nix-env -f $src \
+             --show-trace --argstr system "$platform" \
+             --arg config '{ allowAliases = false; }' \
+@@ -40,6 +44,7 @@ pkgs.runCommand "nixpkgs-release-checks" { src = nixpkgs; buildInputs = [nix]; }
+             -qa --drv-path --system-filter \* --system \
+             "''${opts[@]}" 2>&1 >/dev/null | tee eval-warnings.log
+ 
++        # Catch any trace calls not caught by NIX_ABORT_ON_WARN (lib.warn)
+         if [ -s eval-warnings.log ]; then
+             echo "Nixpkgs on $platform evaluated with warnings, aborting"
+             exit 1
