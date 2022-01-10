@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] python3Packages.lxml: 4.6.3 -> 4.6.5
-Date: Sun, 09 Jan 2022 15:56:24 +0000
-Message-ID: <150917.merged.1641743784@nixpkgs.nixlore.dev>
-In-Reply-To: <150917@nixpkgs.nixlore.dev>
-References: <150917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Move GCE config to google-guest-agent
+Date: Mon, 10 Jan 2022 08:31:29 +0000
+Message-ID: <150837.c1008640414@nixpkgs.nixlore.dev>
+In-Reply-To: <150837@nixpkgs.nixlore.dev>
+References: <150837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150917
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150837#issuecomment-1008640414
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as 9d9ed1518086df2e88703fa6e16b998c21ad0736.
+> Overall both PRs do the same thing, so I'm okay with closing this one and helping with #144761. First we need to investigate why does my PR work correctly with OS Login (or at least used to work). I also see some interesting comments re:ZFS there.
+
+As I was saying in 166761, I currently do not have any bandwidth to move it forward. Let's rather push your PR forward.
+
+WRT. oslogin: the guest agent is going to try to setup the PAM module, NSS config & ssh config (see https://github.com/GoogleCloudPlatform/guest-agent/blob/main/google_guest_agent/oslogin.go#L99). It'll fail on NixOS (these paths are read-only). 
+
+Your PR is working fine because you're setting these using the NixOS module system. However, I think we should try to prevent the agent from trying to setup these as we do in #144761. We should upstream the patch allowing us to disable this config.
+
+---------------------------------------------------------------
+
+Apart from this, I don't see any major blocker in this PR. Ping me when you fix this and I'll properly review this PR.
