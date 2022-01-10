@@ -1,15 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rippled: unbreak build
-Date: Sun, 09 Jan 2022 16:50:20 +0000
-Message-ID: <121950.closed.1641747020@nixpkgs.nixlore.dev>
-In-Reply-To: <121950@nixpkgs.nixlore.dev>
-References: <121950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix derivations setting `createFindlibDestdir` in `nix-shell`
+Date: Mon, 10 Jan 2022 16:27:16 +0000
+Message-ID: <121992.c1009057919@nixpkgs.nixlore.dev>
+In-Reply-To: <121992@nixpkgs.nixlore.dev>
+References: <121992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121950
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121992#issuecomment-1009057919
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Something in a similar spirit was incidentally implemented in #133008: a3ab43d3a45338f845a0f8a12ed34e84c8b79dae.
