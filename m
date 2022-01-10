@@ -1,15 +1,15 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solana: testnet cli init at 1.9.2
-Date: Mon, 10 Jan 2022 09:59:24 +0000
-Message-ID: <152055.r847576739@nixpkgs.nixlore.dev>
-In-Reply-To: <152055@nixpkgs.nixlore.dev>
-References: <152055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-plugins: 1.2.5 -> 1.2.6
+Date: Mon, 10 Jan 2022 10:36:50 +0000
+Message-ID: <151649.c1008739969@nixpkgs.nixlore.dev>
+In-Reply-To: <151649@nixpkgs.nixlore.dev>
+References: <151649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152055#pullrequestreview-847576739
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151649#issuecomment-1008739969
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With one more change it now compiles, and I can confirm that the binary works then.
+@bobby285271 please merge this too
