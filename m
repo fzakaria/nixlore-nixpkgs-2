@@ -1,17 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_latest: 5.15.12 -> 5.16
-Date: Mon, 10 Jan 2022 17:14:07 +0000
-Message-ID: <154237.c1009144518@nixpkgs.nixlore.dev>
-In-Reply-To: <154237@nixpkgs.nixlore.dev>
-References: <154237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notmuch: 0.34.2 -> 0.34.3
+Date: Mon, 10 Jan 2022 17:20:13 +0000
+Message-ID: <154309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154237#issuecomment-1009144518
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154309
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mweinelt I'd have preferred that be a separate PR, like I did for all the other modules, so that it can be discussed separately e.g. for backporting, but it's not a big deal.
+###### Motivation for this change
 
-Ah I misread what you wrote in the OP, my bad. I even misread that even the older version was successfully built. Doesn't seem to be my day.
+I noticed the tests fail, with and without this version bump. cc @flokli @puckipedia .
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154309
+base-commit: de568b1772d4e5bea499c74cdc8bd2c52207b574
