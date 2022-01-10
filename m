@@ -1,32 +1,40 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kaptan: remove PyYAML version restriction
-Date: Mon, 10 Jan 2022 14:51:21 +0000
-Message-ID: <154291.patch.ab84ad50e379@nixpkgs.nixlore.dev>
-In-Reply-To: <154291@nixpkgs.nixlore.dev>
-References: <154291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aria2: fix cross compilation and set strictDeps
+Date: Mon, 10 Jan 2022 14:54:15 +0000
+Message-ID: <154094.r847921311@nixpkgs.nixlore.dev>
+In-Reply-To: <154094@nixpkgs.nixlore.dev>
+References: <154094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154291/commits/ab84ad50e379af8a8ae944505f1a0d3c059614d1
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154094#pullrequestreview-847921311
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/development/python-modules/kaptan/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/kaptan/default.nix b/pkgs/development/python-modules/kaptan/default.nix
-index c5f00393839e..309ecda49ccc 100644
---- a/pkgs/development/python-modules/kaptan/default.nix
-+++ b/pkgs/development/python-modules/kaptan/default.nix
-@@ -16,6 +16,8 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     sed -i "s/==.*//g" requirements/test.txt
-+
-+    substituteInPlace requirements/base.txt --replace 'PyYAML>=3.13,<6' 'PyYAML>=3.13'
-   '';
- 
-   propagatedBuildInputs = [ pyyaml ];
+Result of `nixpkgs-review pr 154094` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- python310Packages.aria2p
+
+  8 packages built:
+
+- aria (aria2)
+- kiwix
+- persepolis
+- python39Packages.aria2p
+- tartube
+- tartube-yt-dlp
+- uget
+- uget-integrator
+
+---
+
+python310Packages.aria2p already failing on Hydra because of trio 0.19 not with Py310.
+
+aria2 doc is still built with spinx.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
