@@ -1,21 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Rename `meson_0_60` to `meson` and update some packages
-Date: Mon, 10 Jan 2022 15:05:20 +0000
-Message-ID: <154172.c1008960774@nixpkgs.nixlore.dev>
-In-Reply-To: <154172@nixpkgs.nixlore.dev>
-References: <154172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.css-parser: 1.0.6 -> 1.0.7
+Date: Mon, 10 Jan 2022 15:08:34 +0000
+Message-ID: <154258.merged.1641827314@nixpkgs.nixlore.dev>
+In-Reply-To: <154258@nixpkgs.nixlore.dev>
+References: <154258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154172#issuecomment-1008960774
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154258
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Those commits are from the previous PR.
-
-Are they needed here? It looks like they can be ignored...
-
-> Ci passes. Should we merge this?
-
-Looks like ofborg is complaining.
+Merged into master as f6c33a246884572da108df05fc4e955757b0f7ee.
