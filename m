@@ -1,17 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-lib: 1.2.5.1 -> 1.2.6.1
-Date: Mon, 10 Jan 2022 12:52:33 +0000
-Message-ID: <154276.c1008845419@nixpkgs.nixlore.dev>
-In-Reply-To: <154276@nixpkgs.nixlore.dev>
-References: <154276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable IO_STRICT_DEVMEM
+Date: Mon, 10 Jan 2022 12:57:54 +0000
+Message-ID: <154253.merged.1641819474@nixpkgs.nixlore.dev>
+In-Reply-To: <154253@nixpkgs.nixlore.dev>
+References: <154253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154276#issuecomment-1008845419
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154253
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a linux machine at hand to test, but the ci passes.
-The last problem with the alsa update was that it was failing on aarch64. It looks like it's okay now.
-This looks good to me.
+Merged into master as 325f561c68809d8dd5a001fc99d3bdcbdec1e349.
