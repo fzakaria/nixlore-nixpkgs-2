@@ -1,19 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.pytest-httpx: 0.15.0 -> 0.17.3
-Date: Mon, 10 Jan 2022 10:24:00 +0000
-Message-ID: <153406.c1008728561@nixpkgs.nixlore.dev>
-In-Reply-To: <153406@nixpkgs.nixlore.dev>
-References: <153406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: optionally build the Python module
+Date: Mon, 10 Jan 2022 10:26:08 +0000
+Message-ID: <153476.rc781057530@nixpkgs.nixlore.dev>
+In-Reply-To: <153476.rc779924001@nixpkgs.nixlore.dev>
+References: <153476@nixpkgs.nixlore.dev> <153476.rc779924001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153406#issuecomment-1008728561
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153476#discussion_r781057530
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issues:
+> diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+> @@ -100,12 +107,21 @@ stdenv.mkDerivation rec {
+>  
+>    doCheck = true;
+>  
+> +  postPatch = ''
+> +    substituteInPlace Makefile.in \
+> +      --replace "\$(DESTDIR)\$(PYTHON_SITE_PKG)" "$out/${python.sitePackages}"
 
-- python3Packages.pyrmvtransport: https://github.com/cgtobi/PyRMVtransport/issues/56
-- python3Packages.denonavr: https://github.com/ol-iver/denonavr/issues/228 
-- python39Packages.devolo-plc-api: https://github.com/2Fake/devolo_plc_api/issues/72
+Nice catch
