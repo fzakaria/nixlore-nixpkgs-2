@@ -1,21 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] varnish: build modules for varnish 6 & 7.
-Date: Mon, 10 Jan 2022 23:14:15 +0000
-Message-ID: <154337.r848452282@nixpkgs.nixlore.dev>
-In-Reply-To: <154337@nixpkgs.nixlore.dev>
-References: <154337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wg-netmanager: init at 0.2.8
+Date: Mon, 10 Jan 2022 23:15:03 +0000
+Message-ID: <154305.c1009439140@nixpkgs.nixlore.dev>
+In-Reply-To: <154305@nixpkgs.nixlore.dev>
+References: <154305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154337#pullrequestreview-848452282
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154305#issuecomment-1009439140
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+FYI: you can modify everything locally and then override what you pushed before with the --force flag in git push. 
 
-LGTM
-
-Result of nixpkgs-review pr 154337 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+No need to create a new PR, but I do appreciate the enthusiasm
