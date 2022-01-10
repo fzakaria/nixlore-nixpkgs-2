@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "tuxinaut" <tuxinaut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "alsa-ucm-conf: 1.2.5.1 -> 1.2.6.3"
-Date: Mon, 10 Jan 2022 11:25:51 +0000
-Message-ID: <154271.closed.1641813951@nixpkgs.nixlore.dev>
-In-Reply-To: <154271@nixpkgs.nixlore.dev>
-References: <154271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lychee: 0.8.1 -> 0.8.2
+Date: Mon, 10 Jan 2022 11:26:40 +0000
+Message-ID: <154254.r847695453@nixpkgs.nixlore.dev>
+In-Reply-To: <154254@nixpkgs.nixlore.dev>
+References: <154254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154271
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154254#pullrequestreview-847695453
+X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: tuxinaut <tuxinaut@users.noreply.github.com>
