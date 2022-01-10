@@ -1,61 +1,43 @@
-From: "kosmonavtika" <kosmonavtika@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: First letter of host key filename dropped in initrd-ssh when using path instead of string
-Date: Mon, 10 Jan 2022 11:28:23 +0000
-Message-ID: <154273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alsa-firmware: 1.2.1 -> 1.2.4
+Date: Mon, 10 Jan 2022 11:44:03 +0000
+Message-ID: <154274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154273
-X-GitHub-Login: kosmonavtika
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154274
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to use add host keys to initrd for SSH using a path, `initrd-ssh.nix` will drop the first character in the filename (in the example below, the `i` in `initrd_host_rsa_key` and `initrd_host_ed25519_key`). 
+###### Motivation for this change
 
-```
-hostKeys = [
-  "/etc/ssh/initrd_host_rsa_key"
-  "/etc/ssh/initrd_host_ed25519_key"
-];
-```
+From #151357
 
-This will cause SSH in initrd to fail, because it will be looking for `/etc/ssh/nitrd_host_rsa_key` which doesn't exist.
+I removed some unneeded old patches too.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Configure initrd SSH with host keys provided as paths and not as strings
-2. Reboot system
-3. initrd will be looking for the wrong file, i.e. `/etc/ssh/nitrd_host_rsa_key`
+###### Things done
 
-### Expected behavior
-The expected behavior is that initrd doesn't drop the first character of the host key filename.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-The problematic line seems to be this one: https://github.com/NixOS/nixpkgs/commit/d930466b7728e5515991cb73c060fc3f32bdc001#diff-2ceb0271cb3e52ffed8acd3a5f29b63999489c31245680733ea4ef66df0712c3R104. 
-
-### Notify maintainers
-@emilazy 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.06 MiB download, 0.30 MiB unpacked):
-  /nix/store/gd7ihraqqpginv5cmhgk347nfn2iiqkj-bash-interactive-5.1-p8-dev
-copying path '/nix/store/gd7ihraqqpginv5cmhgk347nfn2iiqkj-bash-interactive-5.1-p8-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.12-hardened1, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.335119.79c7b6a353e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/154273
+GitHub: https://github.com/NixOS/nixpkgs/pull/154274
+base-commit: b426ea250c498a995d97b03907fde9ef592e6b9f
