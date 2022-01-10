@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.goodwe: 0.2.12 -> 0.2.13
-Date: Mon, 10 Jan 2022 06:05:24 +0000
-Message-ID: <154255.patch.c91c09ec2560@nixpkgs.nixlore.dev>
-In-Reply-To: <154255@nixpkgs.nixlore.dev>
-References: <154255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/networkd: add/update Link/Netdev Options
+Date: Mon, 10 Jan 2022 06:06:01 +0000
+Message-ID: <154207.rc780908736@nixpkgs.nixlore.dev>
+In-Reply-To: <154207.patch.94bae00848d9@nixpkgs.nixlore.dev>
+References: <154207@nixpkgs.nixlore.dev> <154207.patch.94bae00848d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154255/commits/c91c09ec25605c22d570c32dbb3944cb00528ed2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154207#discussion_r780908736
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/goodwe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -67,12 +83,37 @@ let
+>          (assertInt "CombinedChannels")
+>          (assertRange "CombinedChannels" 1 4294967295)
+>          (assertInt "RxBufferSize")
+> +        (assertInt "RxMiniBufferSize")
+> +        (assertInt "RxJumboBufferSize")
+>          (assertInt "TxBufferSize")
+> +        (assertValueOneOf "RxFlowControl" boolValues)
 
-diff --git a/pkgs/development/python-modules/goodwe/default.nix b/pkgs/development/python-modules/goodwe/default.nix
-index b940163b089c..07abaab181fc 100644
---- a/pkgs/development/python-modules/goodwe/default.nix
-+++ b/pkgs/development/python-modules/goodwe/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "goodwe";
--  version = "0.2.12";
-+  version = "0.2.13";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "marcelblijleven";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "153qv1x7yphfpf2nkcbd4fl6i7fjc3j5dvmyr7f59f1cm469sp10";
-+    sha256 = "189szff4sl5pc670wv8syl6zcv3p748s33w11biig0vbd59kdr1l";
-   };
- 
-   checkInputs = [
+```suggestion
+        (assertValueOneOf "RxFlowControl" boolValues)
+        (assertValueOneOf "TxFlowControl" boolValues)
+```
