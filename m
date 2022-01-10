@@ -1,78 +1,26 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grype: 0.28.0 -> 0.30.0
-Date: Mon, 10 Jan 2022 16:57:14 +0000
-Message-ID: <154303.patch.2c1382227a3f@nixpkgs.nixlore.dev>
-In-Reply-To: <154303@nixpkgs.nixlore.dev>
-References: <154303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maubot: init at 0.4.1
+Date: Mon, 10 Jan 2022 16:58:54 +0000
+Message-ID: <154261.rc781376481@nixpkgs.nixlore.dev>
+In-Reply-To: <154261.rc781238809@nixpkgs.nixlore.dev>
+References: <154261@nixpkgs.nixlore.dev> <154261.rc781238809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154303/commits/2c1382227a3fc95ebd98795be8eaf50150233334
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154261#discussion_r781376481
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/grype/default.nix | 30 +++++++++++++++------------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/tools/networking/maubot/default.nix b/pkgs/tools/networking/maubot/default.nix
+> @@ -0,0 +1,72 @@
+> +{ lib
+> +, python3
+> +}:
+> +let python = python3.override {
 
-diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
-index 9d327f37af6a..1d0cc1e956f3 100644
---- a/pkgs/tools/security/grype/default.nix
-+++ b/pkgs/tools/security/grype/default.nix
-@@ -1,23 +1,19 @@
--{ lib
--, buildGoModule
--, docker
--, fetchFromGitHub
--}:
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
- 
- buildGoModule rec {
-   pname = "grype";
--  version = "0.28.0";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Mc0bO9BDcIXEoHwhQDbX9g84kagcT3gVz8PPxXpG7dw=";
-+    sha256 = "sha256-nUNjC1NNscqv+cirC/4/FlrbOomBXxnOoHvCVpBUOUs=";
-   };
- 
--  vendorSha256 = "sha256-su0dg9Gidd8tQKM5IzX6/GC5jk8SCIO+qsI3UGlvpwg=";
-+  vendorSha256 = "sha256-XUj9Az/N/ZzCJF6a7EipPTntwlFYuVhg8JoS+GJES+w=";
- 
--  propagatedBuildInputs = [ docker ];
-+  nativeBuildInputs = [ installShellFiles ];
- 
-   ldflags = [
-     "-s" "-w" "-X github.com/anchore/grype/internal/version.version=${version}"
-@@ -26,14 +22,22 @@ buildGoModule rec {
-   # Tests require a running Docker instance
-   doCheck = false;
- 
-+  postInstall = ''
-+    installShellCompletion --cmd grype \
-+      --bash <($out/bin/grype completion bash) \
-+      --fish <($out/bin/grype completion fish) \
-+      --zsh <($out/bin/grype completion zsh)
-+  '';
-+
-   meta = with lib; {
-+    homepage = "https://github.com/anchore/grype";
-+    changelog = "https://github.com/anchore/grype/releases/tag/v${version}";
-     description = "Vulnerability scanner for container images and filesystems";
-     longDescription = ''
--      As a vulnerability scanner is grype abale to scan the contents of a container
--      image or filesystem to find known vulnerabilities.
-+      As a vulnerability scanner grype is able to scan the contents of a
-+      container image or filesystem to find known vulnerabilities.
-     '';
--    homepage = "https://github.com/anchore/grype";
-     license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ fab ];
-+    maintainers = with maintainers; [ fab jk ];
-   };
- }
+Fair, it's something reviewers can't ever agree on :laughing:.
+
+In general I wouldn't have made this suggestion if there had been more arguments, with only 2, things never become hard to look at in diffs imo.
+
+It would be great if we could still get a new line after the arguments, separating it from the overlays.
