@@ -1,40 +1,63 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "Francesco Zanini" <francesco@zanini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sshportal: init at 1.18.5
-Date: Mon, 10 Jan 2022 20:04:25 +0000
-Message-ID: <154324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sshportal: init at 1.18.5
+Date: Mon, 10 Jan 2022 20:04:26 +0000
+Message-ID: <154324.patch.20c764c2f85a@nixpkgs.nixlore.dev>
+In-Reply-To: <154324@nixpkgs.nixlore.dev>
+References: <154324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154324/commits/20c764c2f85ac39b900d95cf98e599d98833f510
 X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add package `sshportal`, a simple, fun and transparent SSH (and telnet) bastion server.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154324
-base-commit: 5f9052b82b1f1463a2b66bda410c2c59784337cf
+ pkgs/servers/sshportal/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/servers/sshportal/default.nix
+
+diff --git a/pkgs/servers/sshportal/default.nix b/pkgs/servers/sshportal/default.nix
+new file mode 100644
+index 000000000000..73aec946fd91
+--- /dev/null
++++ b/pkgs/servers/sshportal/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "sshportal";
++  version = "1.18.5";
++
++  src = fetchFromGitHub {
++    owner = "moul";
++    repo = "sshportal";
++    rev = "v${version}";
++    sha256 = "1d9zws7b6ng23vyk8di5jmnbsxz7kaj4z8wz43wkwr6b65c2h0bf";
++  };
++
++  ldflags = [ "-X main.GitTag=${version}" "-X main.GitSha=${version}" "-s" "-w" ];
++
++  vendorSha256 = "0fnn455adw4bhz68dpqaii08wv7lifdd5kx95rpqxsi2sqrzr4br";
++
++  meta = with lib; {
++    description = "Simple, fun and transparent SSH (and telnet) bastion server";
++    homepage = "https://manfred.life/sshportal";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ zaninime ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb7328100864..413ef887ba1f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33571,6 +33571,8 @@ with pkgs;
+ 
+   vnote = libsForQt5.callPackage ../applications/office/vnote { };
+ 
++  sshportal = callPackage ../servers/sshportal { };
++
+   ssh-audit = callPackage ../tools/security/ssh-audit { };
+ 
+   ssh-tools = callPackage ../applications/misc/ssh-tools { };
