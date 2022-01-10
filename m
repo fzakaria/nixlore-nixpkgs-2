@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvacious: 0.14 -> 0.15
-Date: Tue, 04 Jan 2022 12:07:04 +0000
-Message-ID: <139795.merged.1641298024@nixpkgs.nixlore.dev>
-In-Reply-To: <139795@nixpkgs.nixlore.dev>
-References: <139795@nixpkgs.nixlore.dev>
+Subject: Re: The sources of `nmigen` packages are a fork of the original nmigen by m-labs
+Date: Mon, 10 Jan 2022 09:59:52 +0000
+Message-ID: <140015.c1008707929@nixpkgs.nixlore.dev>
+In-Reply-To: <140015@nixpkgs.nixlore.dev>
+References: <140015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139795
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140015#issuecomment-1008707929
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b4d5ebdade1bf910f7fa1f0253b7079da0d97ba.
+> At the point where nMigen was created, whitequark was not a formal employee of M-Labs; but instead was receiving a small amount of sponsorship for its development via them.
+> wq was not a paid employee and was under no contractual agreement, she remains the author of all nmigen code, including for purposes of copyright.
+
+Those are lies.
