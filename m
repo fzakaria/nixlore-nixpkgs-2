@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: Don't pass `--impure` to realization when building flake remotely and impurely
-Date: Mon, 10 Jan 2022 12:51:36 +0000
-Message-ID: <153583.c1008844806@nixpkgs.nixlore.dev>
-In-Reply-To: <153583@nixpkgs.nixlore.dev>
-References: <153583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cylp: init at 0.91.4
+Date: Mon, 10 Jan 2022 13:04:22 +0000
+Message-ID: <154026.r847791365@nixpkgs.nixlore.dev>
+In-Reply-To: <154026@nixpkgs.nixlore.dev>
+References: <154026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153583#issuecomment-1008844806
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154026#pullrequestreview-847791365
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/680
+* [x] Diff LGTM. Thanks for addressing comments
+* [x] Commits LGTM
+* [x] Built cvxpy on x86_64-linux, didn't build downstream of that.
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
