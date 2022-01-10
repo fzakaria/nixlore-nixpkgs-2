@@ -1,19 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clojure-lsp: 2021.11.02 -> 2022.01.03
-Date: Mon, 10 Jan 2022 17:34:40 +0000
-Message-ID: <153770.r848134737@nixpkgs.nixlore.dev>
-In-Reply-To: <153770@nixpkgs.nixlore.dev>
-References: <153770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8107: fix seperate bin outputs on aarch64-darwin
+Date: Mon, 10 Jan 2022 17:43:34 +0000
+Message-ID: <154046.c1009170390@nixpkgs.nixlore.dev>
+In-Reply-To: <154046@nixpkgs.nixlore.dev>
+References: <154046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153770#pullrequestreview-848134737
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154046#issuecomment-1009170390
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm ok with this for now
-
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+cc @NixOS/darwin-maintainers
