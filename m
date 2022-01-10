@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: 6.1.28 -> 6.1.30
-Date: Mon, 10 Jan 2022 03:56:27 +0000
-Message-ID: <154236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: 6.1.28 -> 6.1.30
+Date: Mon, 10 Jan 2022 03:56:28 +0000
+Message-ID: <154236.patch.dcabc9190495@nixpkgs.nixlore.dev>
+In-Reply-To: <154236@nixpkgs.nixlore.dev>
+References: <154236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154236/commits/dcabc91904953dcff2f32f1de2a6aef0188c2def
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,56 @@ Content-Transfer-Encoding: 8bit
 The guest additions currently don't build, either before or after this
 change, but upgrading is still good because it gets us Linux 5.16
 compatibility for the kernel module.
-
-However, as a result I haven't been able to test this, except for testing that this fixes the kernel module build for Linux 5.16.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154236
-base-commit: 52d4c01441efed937451c167d4dc14c6ceb7cae7
+ pkgs/applications/virtualization/virtualbox/default.nix       | 4 ++--
+ pkgs/applications/virtualization/virtualbox/extpack.nix       | 2 +-
+ .../virtualization/virtualbox/guest-additions/default.nix     | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 128753f26433..f60e203d7fb9 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -23,14 +23,14 @@ let
+   buildType = "release";
+   # Use maintainers/scripts/update.nix to update the version and all related hashes or
+   # change the hashes in extpack.nix and guest-additions/default.nix as well manually.
+-  version = "6.1.28";
++  version = "6.1.30";
+ in stdenv.mkDerivation {
+   pname = "virtualbox";
+   inherit version;
+ 
+   src = fetchurl {
+     url = "https://download.virtualbox.org/virtualbox/${version}/VirtualBox-${version}.tar.bz2";
+-    sha256 = "8d34993d8e9c0cf35e7bd44dd26c8c757f17a3b7d5a64052f945d00fd798ebfe";
++    sha256 = "3c60a29375549ffc148aaebe859be91b27c19d6fa2deefde1373c4f6da8f18ef";
+   };
+ 
+   outputs = [ "out" "modsrc" ];
+diff --git a/pkgs/applications/virtualization/virtualbox/extpack.nix b/pkgs/applications/virtualization/virtualbox/extpack.nix
+index 7842e0ce89ff..dd1adcd77294 100644
+--- a/pkgs/applications/virtualization/virtualbox/extpack.nix
++++ b/pkgs/applications/virtualization/virtualbox/extpack.nix
+@@ -12,7 +12,7 @@ fetchurl rec {
+     # Manually sha256sum the extensionPack file, must be hex!
+     # Thus do not use `nix-prefetch-url` but instead plain old `sha256sum`.
+     # Checksums can also be found at https://www.virtualbox.org/download/hashes/${version}/SHA256SUMS
+-    let value = "85d7858a95d802c41cb86e1b573dc501d782e5d040937e0d8505a37c29509774";
++    let value = "a5ee3e693a0470a77735556a77a09aa83bfc48181998b9b21b1af82ef1d11c2a";
+     in assert (builtins.stringLength value) == 64; value;
+ 
+   meta = {
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+index 83dd8f6e7939..ad22fc4cc9f5 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://download.virtualbox.org/virtualbox/${version}/VBoxGuestAdditions_${version}.iso";
+-    sha256 = "eab85206cfb9d7087982deb2635d19a4244a3c6783622a4817fb1a31e48e98e5";
++    sha256 = "d324d2d09d8dd00b1eb3ef3d80ab2e1726998421d13adc0d2a90e05d355aaa5c";
+   };
+ 
+   KERN_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
