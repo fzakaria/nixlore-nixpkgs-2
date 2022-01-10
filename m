@@ -1,39 +1,19 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "alsa-ucm-conf: 1.2.5.1 -> 1.2.6.3"
-Date: Mon, 10 Jan 2022 10:51:36 +0000
-Message-ID: <154271.patch.695e0e2cc634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "alsa-ucm-conf: 1.2.5.1 -> 1.2.6.3"
+Date: Mon, 10 Jan 2022 11:01:08 +0000
+Message-ID: <154271.r847663587@nixpkgs.nixlore.dev>
 In-Reply-To: <154271@nixpkgs.nixlore.dev>
 References: <154271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154271/commits/695e0e2cc63446f88a06c56a00c5d7fa0593151c
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154271#pullrequestreview-847663587
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/alsa-project/alsa-ucm-conf/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix
-index e1474e02ed5b..0666f3f47939 100644
---- a/pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  pname = "alsa-ucm-conf";
--  version = "1.2.6.3";
-+  name = "alsa-ucm-conf-${version}";
-+  version = "1.2.5.1";
- 
-   src = fetchurl {
--    url = "mirror://alsa/lib/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-uKA6o4emJKL2XtwgG/d3QhGQtgUpqSCHZGgjr72Wxc0=";
-+    url = "mirror://alsa/lib/${name}.tar.bz2";
-+    sha256 = "sha256-WEGkRBZty/R523UTA9vDVW9oUIWsfgDwyed1VnYZXZc=";
-   };
- 
-   dontBuild = true;
+LGTM, but https://hydra.nixos.org/build/163692545#tabs-summary says Firefox has already been rebuilt with the new alsa.
+
+Reviewed-by: L-as <L-as@users.noreply.github.com>
