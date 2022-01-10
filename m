@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.css-parser: 1.0.6 -> 1.0.7
-Date: Mon, 10 Jan 2022 07:00:28 +0000
-Message-ID: <154258.patch.7a5855272e64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.css-parser: add pythonImportsCheck
+Date: Mon, 10 Jan 2022 07:00:29 +0000
+Message-ID: <154258.patch.9fe7556f72c2@nixpkgs.nixlore.dev>
 In-Reply-To: <154258@nixpkgs.nixlore.dev>
 References: <154258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154258/commits/7a5855272e640578cd731592dd28a65c1a8a9192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154258/commits/9fe7556f72c23eeeb778ae28f674e00808c30bc0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/css-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/css-parser/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/css-parser/default.nix b/pkgs/development/python-modules/css-parser/default.nix
-index 7791c2b9a237..2c795a39c90f 100644
+index 2c795a39c90f..c4d3b101c87d 100644
 --- a/pkgs/development/python-modules/css-parser/default.nix
 +++ b/pkgs/development/python-modules/css-parser/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,8 +1,12 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
  
  buildPythonPackage rec {
    pname = "css-parser";
--  version = "1.0.6";
-+  version = "1.0.7";
+   version = "1.0.7";
++  format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4ed448a8a5622edb1d30d616bbc4bd3d30f11be922343d7a92d7e418e324af2e";
-+    sha256 = "25e096c63262dd249010ce36dab4cacd9595783ee09b5ed699ef12ab864ebbd1";
-   };
+@@ -13,6 +17,10 @@ buildPythonPackage rec {
+   # See https://github.com/ebook-utils/css-parser/pull/2
+   doCheck = false;
  
-   # Test suite not included in tarball yet
++  pythonImportsCheck = [
++    "css_parser"
++  ];
++
+   meta = with lib; {
+     description = "A CSS Cascading Style Sheets library for Python";
+     homepage = "https://github.com/ebook-utils/css-parser";
