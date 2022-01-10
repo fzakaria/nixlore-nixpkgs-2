@@ -1,39 +1,27 @@
-From: "NelsonJeppesen" <NelsonJeppesen@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Linux config: SoundWire generic machine driver
-Date: Mon, 10 Jan 2022 03:43:03 +0000
-Message-ID: <154233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avizo: unstable-2021-07-21 -> 1.1
+Date: Mon, 10 Jan 2022 03:45:59 +0000
+Message-ID: <154227.rc780879874@nixpkgs.nixlore.dev>
+In-Reply-To: <154227.patch.1c7b2186e23d@nixpkgs.nixlore.dev>
+References: <154227@nixpkgs.nixlore.dev> <154227.patch.1c7b2186e23d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154233
-X-GitHub-Login: NelsonJeppesen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154227#discussion_r780879874
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Linux config: enable SND_SOC_INTEL_SOUNDWIRE_SOF_MACH module**
-_Enable for SND_SOC_INTEL_SOUNDWIRE_SOF_MACH kernel module. This is used on some 10/11th gen Intel laptops such as the XPS 17 97[00|10]_
+> diff --git a/pkgs/applications/misc/avizo/default.nix b/pkgs/applications/misc/avizo/default.nix
+> @@ -7,19 +7,25 @@
+> [...]
+>    };
+>  
+>    nativeBuildInputs = [ meson ninja pkg-config vala gobject-introspection wrapGAppsHook ];
+>  
+>    buildInputs = [ dbus dbus-glib gdk-pixbuf glib gtk-layer-shell gtk3 librsvg ];
+>  
+> +  patches = [
+> +    # Remove on next update
 
-_Enable SND_SOC_INTEL_USER_FRIENDLY_LONG_NAMES as well - this is required dep_
-
-###### Motivation for this change
-The Dell XPS 9700 and 9710 laptops do not have sound without this module. Also, on my 9710, the kernel hung on shutdown without enabling. I'd expect other laptops use this driver as well
-
-Requested by nixos-hardware admin
-https://github.com/NixOS/nixos-hardware/pull/356#discussion_r780736351
-
-#### Arch
-enabled in 2020
-https://github.com/archlinux/svntogit-packages/commit/f3941c580a8df8b67a49da87e9ee786a3695a292
-
-#### Ubuntu
-I was unable to find to correct git repo for Ubuntu's configuration but booted a Ubuntu 21.10 and verified this module is enabled
-
-**Metadata**
-
-* homepage URL: https://www.kernel.org/
-* source URL: https://git.kernel.org/
-* license: gpl2-only
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/154233
+Maybe also add a link to `https://github.com/misterdanb/avizo/pull/30`?
