@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add minimal NixOS entrypoint
-Date: Mon, 10 Jan 2022 12:13:00 +0000
-Message-ID: <153211.rc781138939@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jan 2022 12:15:29 +0000
+Message-ID: <153211.rc781140386@nixpkgs.nixlore.dev>
 In-Reply-To: <153211.rc781084046@nixpkgs.nixlore.dev>
 References: <153211@nixpkgs.nixlore.dev> <153211.rc781084046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#discussion_r781138939
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#discussion_r781140386
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    (evalMinimalConfig ({ config, modulesPath, ... }: {
 > +      imports = [ (modulesPath + "/misc/nixpkgs.nix") ];
 
-I've fixed it in the `nixpkgs.nix` module.
+that's better! :+1:
