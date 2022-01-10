@@ -1,71 +1,61 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] nixos/networkd: add Netdev geneveConfig Option for systemd v249
-Date: Mon, 10 Jan 2022 00:05:12 +0000
-Message-ID: <154207.patch.5d7f31d5b752@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] nixos/networkd: add Netdev bareudpConfig Option for systemd v249
+Date: Mon, 10 Jan 2022 00:05:13 +0000
+Message-ID: <154207.patch.e171be55645d@nixpkgs.nixlore.dev>
 In-Reply-To: <154207@nixpkgs.nixlore.dev>
 References: <154207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154207/commits/5d7f31d5b752993820d17f311d1cc86a24733871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154207/commits/e171be55645dc2942e4184870a8a553d6c1a1087
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/networkd.nix | 44 ++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ nixos/modules/system/boot/networkd.nix | 27 ++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
 diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 3981f3661487..b80db50e6da8 100644
+index b80db50e6da8..cd941f970f07 100644
 --- a/nixos/modules/system/boot/networkd.nix
 +++ b/nixos/modules/system/boot/networkd.nix
-@@ -277,6 +277,35 @@ let
-         (assertValueOneOf "IPDoNotFragment" (boolValues + ["inherit"]))
+@@ -173,6 +173,7 @@ let
+           "fou"
+           "xfrm"
+           "ifb"
++          "bareudp"
+           "batadv"
+         ])
+         (assertByteFormat "MTUBytes")
+@@ -306,6 +307,17 @@ let
+         (assertValueOneOf "Independent" boolValues)
        ];
  
-+      sectionGENEVE = checkUnitConfig "GENEVE" [
++      sectionBareUDP = checkUnitConfig "BareUDP" [
 +        (assertOnlyFields [
-+          "Id"
-+          "Remote"
-+          "TOS"
-+          "TTL"
-+          "UDPChecksum"
-+          "UDP6ZeroChecksumTx"
-+          "UDP6ZeroChecksumRx"
 +          "DestinationPort"
-+          "FlowLabel"
-+          "IPDoNotFragment"
-+          "Independent"
++          "EtherType"
 +        ])
-+        (assertHasField "Id")
-+        (assertInt "Id")
-+        (assertRange "Id" 0 16777215)
-+        (assertInt "TOS")
-+        (assertRange "TOS" 1 25)
-+        (assertValueOneOf "UDPChecksum" boolValues)
-+        (assertValueOneOf "UDP6ZeroChecksumTx" boolValues)
-+        (assertValueOneOf "UDP6ZeroChecksumRx" boolValues)
++        (assertHasField "DestinationPort")
 +        (assertPort "DestinationPort")
-+        (assertInt "FlowLabel")
-+        (assertRange "FlowLabel" 0 1048575)
-+        (assertValueOneOf "IPDoNotFragment" (boolValues + ["inherit"]))
-+        (assertValueOneOf "Independent" boolValues)
++        (assertHasField "EtherType")
++        (assertValueOneOf "EtherType" ["ipv4" "ipv6" "mpls-uc" "mpls-mc"])
 +      ];
 +
        sectionTunnel = checkUnitConfig "Tunnel" [
          (assertOnlyFields [
            "Local"
-@@ -1072,6 +1101,17 @@ let
+@@ -1112,6 +1124,17 @@ let
        '';
      };
  
-+    geneveConfig = mkOption {
++    bareudpConfig = mkOption {
 +      default = {};
-+      type = types.addCheck (types.attrsOf unitOption) check.netdev.sectionGENEVE;
++      type = types.addCheck (types.attrsOf unitOption) check.netdev.sectionBareUDP;
 +      description = ''
 +        Each attribute in this set specifies an option in the
-+        <literal>[GENEVE]</literal> section of the unit.  See
++        <literal>[BareUDP]</literal> section of the unit.  See
 +        <citerefentry><refentrytitle>systemd.netdev</refentrytitle>
 +        <manvolnum>5</manvolnum></citerefentry> for details.
 +      '';
@@ -74,13 +64,13 @@ index 3981f3661487..b80db50e6da8 100644
      tunnelConfig = mkOption {
        default = {};
        example = { Remote = "192.168.1.1"; };
-@@ -1683,6 +1723,10 @@ let
-           [VXLAN]
-           ${attrsToSection def.vxlanConfig}
+@@ -1727,6 +1750,10 @@ let
+           [GENEVE]
+           ${attrsToSection def.geneveConfig}
          ''
-+        + optionalString (def.geneveConfig != { }) ''
-+          [GENEVE]
-+          ${attrsToSection def.geneveConfig}
++        + optionalString (def.bareudpConfig != { }) ''
++          [BareUDP]
++          ${attrsToSection def.bareudpConfig}
 +        ''
          + optionalString (def.tunnelConfig != { }) ''
            [Tunnel]
