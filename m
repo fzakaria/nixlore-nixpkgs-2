@@ -1,27 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] go, buildGoModule, buildGoPackage: default to 1.17
-Date: Mon, 10 Jan 2022 23:18:19 +0000
-Message-ID: <154059.r848454579@nixpkgs.nixlore.dev>
-In-Reply-To: <154059@nixpkgs.nixlore.dev>
-References: <154059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter: adding org grammar
+Date: Mon, 10 Jan 2022 23:19:17 +0000
+Message-ID: <154350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154059#pullrequestreview-848454579
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154350
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python310 failures you can disregard. That package set was just turned on
+###### Motivation for this change
 
-```
-https://github.com/NixOS/nixpkgs/pull/154059
+I am using https://github.com/nvim-orgmode/orgmode which uses this grammar.
 
-17 packages marked as broken and skipped:
-libsForQt512.bismuth libsForQt514.bismuth packetbeat packetbeat6 prometheus-openvpn-exporter python310Packages.dm-sonnet python310Packages.graph_nets python310Packages.optuna python310Packages.rl-coach python310Packages.tensorflow-probability python39Packages.arviz python39Packages.dm-sonnet python39Packages.graph_nets python39Packages.optuna python39Packages.pymc3 python39Packages.rl-coach python39Packages.tensorflow-probability
+###### Things done
 
-33 packages failed to build:
-aerc aws-lambda-rie gocode-gomod goofys ipfs-cluster mycorrhiza python310Packages.asyncio-nats-client python310Packages.baselines python310Packages.dm-haiku python310Packages.edward python310Packages.einops python310Packages.elegy python310Packages.flax python310Packages.ipfshttpclient python310Packages.jupyter-repo2docker python310Packages.mask-rcnn python310Packages.optax python310Packages.tensorflow python310Packages.tensorflowWithCuda python310Packages.tflearn python310Packages.treex python39Packages.scikit-tda python39Packages.umap-learn sourcehut.metasrht spruce textql tts utahfs victoriametrics vimPlugins.vim-go vouch-proxy wprecon yajsv
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-1237 packages built:
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154350
+base-commit: e004d0984144e8f2775275fce04187050933aa1c
