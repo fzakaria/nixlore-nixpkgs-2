@@ -1,42 +1,66 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v2ray, v2ray-domain-list-community: switch to go_1_17, update `vendorSha256`
-Date: Mon, 10 Jan 2022 00:14:44 +0000
-Message-ID: <154208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v2ray, v2ray-domain-list-community: switch to go_1_17, update `vendorSha256`
+Date: Mon, 10 Jan 2022 00:14:45 +0000
+Message-ID: <154208.patch.d24b8e5420e6@nixpkgs.nixlore.dev>
+In-Reply-To: <154208@nixpkgs.nixlore.dev>
+References: <154208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154208/commits/d24b8e5420e6778c00632004b4c25802fe06c640
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Minimizing diff and rebuilds for changing the default `go` in  #154059
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154208
-base-commit: cffd5d54d72a28cafd69fdaba8310ef0757c269e
+ pkgs/data/misc/v2ray-domain-list-community/default.nix | 2 +-
+ pkgs/tools/networking/v2ray/default.nix                | 2 +-
+ pkgs/top-level/all-packages.nix                        | 8 ++++++--
+ 3 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+index 270a110b62f3..218ae3d80df8 100644
+--- a/pkgs/data/misc/v2ray-domain-list-community/default.nix
++++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+@@ -10,7 +10,7 @@ let
+       rev = version;
+       sha256 = "sha256-wDz4msCaX6BPzxrg5GeZSrMuxsCx8uimhaHghWdDp8s=";
+     };
+-    vendorSha256 = "sha256-p0EPYOw3vuqHiVSrZR7SA7vE0DWA7xyupWM+JznjF+o=";
++    vendorSha256 = "sha256-QUbnUnxG1tsNbR49HTl55aiLkBM/ae9mCtzWeN4Ju78=";
+     meta = with lib; {
+       description = "community managed domain list";
+       homepage = "https://github.com/v2fly/domain-list-community";
+diff --git a/pkgs/tools/networking/v2ray/default.nix b/pkgs/tools/networking/v2ray/default.nix
+index d3ea5a071e10..ba1fcb6d0362 100644
+--- a/pkgs/tools/networking/v2ray/default.nix
++++ b/pkgs/tools/networking/v2ray/default.nix
+@@ -12,7 +12,7 @@ let
+     sha256 = "1yk02n2lllbcwqkz4f3l3d2df1w3m768zxvdawgmafjgmbqf0gjf";
+   };
+ 
+-  vendorSha256 = "sha256-7zSIAKcMwtaTvokKuLJ8orqJc2jGuaw5FglEJadeZ9I=";
++  vendorSha256 = "sha256-kTwISKPIFpb/OPh9rIzLH8a6mqpyDBJo2stSu5bc02Q=";
+ 
+   assetsDrv = symlinkJoin {
+     name = "v2ray-assets";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2e9eaac2ff5f..6bc5bdf60597 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10478,9 +10478,13 @@ with pkgs;
+ 
+   uwufetch = callPackage ../tools/misc/uwufetch { };
+ 
+-  v2ray = callPackage ../tools/networking/v2ray { };
++  v2ray = callPackage ../tools/networking/v2ray {
++    buildGoModule = buildGo117Module;
++  };
+ 
+-  v2ray-domain-list-community = callPackage ../data/misc/v2ray-domain-list-community { };
++  v2ray-domain-list-community = callPackage ../data/misc/v2ray-domain-list-community {
++    pkgsBuildBuild.buildGoModule = pkgsBuildBuild.buildGo117Module;
++  };
+ 
+   v2ray-geoip = callPackage ../data/misc/v2ray-geoip { };
+ 
