@@ -1,41 +1,104 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tela-circle-icon-theme: init at unstable-2021-12-24
-Date: Mon, 10 Jan 2022 16:11:40 +0000
-Message-ID: <154298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tela-circle-icon-theme: init at unstable-2021-12-24
+Date: Mon, 10 Jan 2022 16:11:41 +0000
+Message-ID: <154298.patch.cf95d659da56@nixpkgs.nixlore.dev>
+In-Reply-To: <154298@nixpkgs.nixlore.dev>
+References: <154298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154298/commits/cf95d659da56b096ae1c7e0a9d21a74ac6731b43
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add t[ela-circle-icon-theme](https://github.com/vinceliuice/Tela-circle-icon-theme), a flat and colorful personality icon theme.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154298
-base-commit: ed0a6c2827e370b29006e10c69f8f38e52bd7ac6
+ .../icons/tela-circle-icon-theme/default.nix  | 65 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/data/icons/tela-circle-icon-theme/default.nix
+
+diff --git a/pkgs/data/icons/tela-circle-icon-theme/default.nix b/pkgs/data/icons/tela-circle-icon-theme/default.nix
+new file mode 100644
+index 000000000000..3ed389569bdc
+--- /dev/null
++++ b/pkgs/data/icons/tela-circle-icon-theme/default.nix
+@@ -0,0 +1,65 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, gtk3
++, hicolor-icon-theme
++, jdupes
++, allColorVariants ? false
++, circularFolder ? false
++, colorVariants ? [] # default is standard
++}:
++
++let
++  pname = "tela-circle-icon-theme";
++in
++lib.checkListOfEnum "${pname}: color variants" [ "standard" "black" "blue" "brown" "green" "grey" "orange" "pink" "purple" "red" "yellow" "manjaro" "ubuntu" ] colorVariants
++
++stdenvNoCC.mkDerivation rec {
++  inherit pname;
++  version = "unstable-2021-12-24";
++
++  src = fetchFromGitHub {
++    owner = "vinceliuice";
++    repo = pname;
++    rev = "aa1f1446b6dbc6acfe3ee247e6841369c68e1495";
++    sha256 = "03f79h6kv5vbf92fhpi1wivzvcrfvvdvkhbmy805x4b4wl7qynki";
++  };
++
++  nativeBuildInputs = [
++    gtk3
++    jdupes
++  ];
++
++  propagatedBuildInputs = [
++    hicolor-icon-theme
++  ];
++
++  dontDropIconThemeCache = true;
++
++  # These fixup steps are slow and unnecessary for this package.
++  # Package may installs almost 400 000 small files.
++  dontPatchELF = true;
++  dontRewriteSymlinks = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    patchShebangs install.sh
++
++    ./install.sh -d $out/share/icons \
++      ${lib.optionalString circularFolder "-c"} \
++      ${if allColorVariants then "-a" else builtins.toString colorVariants}
++
++    jdupes -L -r $out/share/icons
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Flat and colorful personality icon theme";
++    homepage = "https://github.com/vinceliuice/Tela-circle-icon-theme";
++    license = licenses.gpl3Only;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0c942c308c0f..6b4ae33a5389 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23962,6 +23962,8 @@ with pkgs;
+ 
+   theano = callPackage ../data/fonts/theano { };
+ 
++  tela-circle-icon-theme = callPackage ../data/icons/tela-circle-icon-theme { };
++
+   tela-icon-theme = callPackage ../data/icons/tela-icon-theme { };
+ 
+   template-glib = callPackage ../development/libraries/template-glib { };
