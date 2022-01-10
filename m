@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elf2uf2-rs: Init at 2021-12-12
-Date: Mon, 10 Jan 2022 02:43:50 +0000
-Message-ID: <154081.merged.1641782630@nixpkgs.nixlore.dev>
-In-Reply-To: <154081@nixpkgs.nixlore.dev>
-References: <154081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray, v2ray-domain-list-community: switch to go_1_17, update `vendorSha256`
+Date: Mon, 10 Jan 2022 02:44:08 +0000
+Message-ID: <154208.merged.1641782648@nixpkgs.nixlore.dev>
+In-Reply-To: <154208@nixpkgs.nixlore.dev>
+References: <154208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154081
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154208
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 077f91ba25bef0a6ba9faa610af079e7717ae04c.
+Merged into master as 00d2701b971df1f73b87e0a391ccd93e54833a01.
