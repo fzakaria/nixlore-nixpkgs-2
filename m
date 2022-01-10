@@ -1,39 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] batman-adv: 2021.1 -> 2021.4
-Date: Mon, 10 Jan 2022 04:02:44 +0000
-Message-ID: <154237.patch.fccd2117f26e@nixpkgs.nixlore.dev>
-In-Reply-To: <154237@nixpkgs.nixlore.dev>
-References: <154237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: update 2022-01-10
+Date: Mon, 10 Jan 2022 04:05:27 +0000
+Message-ID: <154231.merged.1641787527@nixpkgs.nixlore.dev>
+In-Reply-To: <154231@nixpkgs.nixlore.dev>
+References: <154231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154237/commits/fccd2117f26e40d26311c70fe985814666ad925d
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154231
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.open-mesh.org/news/106
-https://www.open-mesh.org/news/105
-https://www.open-mesh.org/news/104
----
- pkgs/os-specific/linux/batman-adv/version.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
-index 71c7863cfa85..048318e3e33a 100644
---- a/pkgs/os-specific/linux/batman-adv/version.nix
-+++ b/pkgs/os-specific/linux/batman-adv/version.nix
-@@ -1,9 +1,9 @@
- {
--  version = "2021.1";
-+  version = "2021.4";
- 
-   sha256 = {
--    batman-adv = "1l1lk41h4chymrb41ihqrr3p80xdwhhp1kkksr157mzailyq8xxz";
--    alfred = "122y92vqrpp3g6dbjfv8hkhwjlfa3skr91lbzicr0pw8mm6wzqll";
--    batctl = "0xp1cqcw0g0irgw9yhkch01rbn39gzvfxv8b2yya32vbnkmqrcj4";
-+    batman-adv = "06zbyf8s7njn6wdm1fdq3kl8kx1vx4spxkgiy7dx0pq4c3qs5xyg";
-+    alfred = "15fbw80ix95zy8i4c6acm1631vxlz2hakjv4zv5wig74bp2bcyac";
-+    batctl = "1ryqz90av2p5pgmmpi1afmycd18zhpwz1i4f7r0s359jis86xndn";
-   };
- }
+Merged into master as af991701576bcfe83b8875b54127a9b726a5dede.
