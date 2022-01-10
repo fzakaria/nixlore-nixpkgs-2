@@ -1,35 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] htpdate 1.2.2 -> 1.3.1
-Date: Mon, 10 Jan 2022 12:22:23 +0000
-Message-ID: <153875.rc781144680@nixpkgs.nixlore.dev>
-In-Reply-To: <153875.rc781101529@nixpkgs.nixlore.dev>
-References: <153875@nixpkgs.nixlore.dev> <153875.rc781101529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cylp: init at 0.91.4
+Date: Mon, 10 Jan 2022 12:47:27 +0000
+Message-ID: <154026.rc781161873@nixpkgs.nixlore.dev>
+In-Reply-To: <154026.rc780708335@nixpkgs.nixlore.dev>
+References: <154026@nixpkgs.nixlore.dev> <154026.rc780708335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153875#discussion_r781144680
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154026#discussion_r781161873
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/htpdate/default.nix b/pkgs/tools/networking/htpdate/default.nix
-> @@ -1,26 +1,26 @@
+> diff --git a/pkgs/development/python-modules/cylp/default.nix b/pkgs/development/python-modules/cylp/default.nix
+> @@ -0,0 +1,73 @@
 > [...]
->  
-> -  src = fetchurl {
-> -    url = "http://www.vervest.org/htp/archive/c/${pname}-${version}.tar.xz";
-> -    sha256 = "0mgr350qwgzrdrwkb9kaj6z7l6hn6a2pwh7sacqvnal5fyc9a7sz";
-> +  src = fetchFromGitHub {
-> +    owner = "twekkel";
-> +    repo = pname;
-> +    rev = "v1.3.1";
+> +
+> +  checkInputs = [ pytestCheckHook ];
+> +  pythonImportsCheck = [ "cylp" ];
+> +  pytestFlagsArray = [ "-s" ];
+> +
+> +  preCheck = ''
+> +    cd cylp/tests
+> +    rm __init__.py
 
-> So this is the first time I contribute to a public community project
-
-Welcome!
-
-> how should I proceed ?
-
-There should always be exactly 2 commits in this PR `maintainers: add julienmalka` and `htpdate: 1.2.2 -> 1.3.1`, as the maintainer addition is required to be put in separate commit (but not separate PR) according to the manual so we cannot squash merge this.
-
-And sorry there are too many PRs here and we sometimes cannot give very detailed reviews in one time, just added some more nit suggestions.
+If the package does something funky with local imports, I've had luck with either moving the tests to a separate directory, or changing pytest's import more ``--import-mode=append``. For future reference: https://docs.pytest.org/en/6.2.x/pythonpath.html#import-modes
