@@ -1,84 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lexicon: 3.5.2 -> 3.9.0
-Date: Mon, 10 Jan 2022 08:38:58 +0000
-Message-ID: <154263.patch.7c96cb466825@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.transip: switch to pytestCheckHook
+Date: Mon, 10 Jan 2022 08:38:59 +0000
+Message-ID: <154263.patch.5a63df0c1186@nixpkgs.nixlore.dev>
 In-Reply-To: <154263@nixpkgs.nixlore.dev>
 References: <154263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154263/commits/7c96cb466825387c10aba3487cb82c1eb8de3ea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154263/commits/5a63df0c118656b9349ee60a944a2024b3efd6cd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/lexicon/default.nix | 25 +++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ .../python-modules/transip/default.nix        | 38 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/tools/admin/lexicon/default.nix b/pkgs/tools/admin/lexicon/default.nix
-index c183e3741429..4d48110e9674 100644
---- a/pkgs/tools/admin/lexicon/default.nix
-+++ b/pkgs/tools/admin/lexicon/default.nix
-@@ -31,18 +31,18 @@ in
+diff --git a/pkgs/development/python-modules/transip/default.nix b/pkgs/development/python-modules/transip/default.nix
+index 94d3cb85be40..ff37464a0f34 100644
+--- a/pkgs/development/python-modules/transip/default.nix
++++ b/pkgs/development/python-modules/transip/default.nix
+@@ -1,36 +1,46 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy27
+ , requests
+ , cryptography
+ , suds-jurko
+-, pytest
++, pytestCheckHook
++, pythonOlder
+ }:
  
- buildPythonApplication rec {
-   pname = "lexicon";
--  version = "3.5.2";
-+  version = "3.9.0";
-   format = "pyproject";
+ buildPythonPackage rec {
+-  pname = "transip-api";
++  pname = "transip";
+   version = "2.0.0";
+-  disabled = isPy27;
++  format = "setuptools";
++
++  disabled = pythonOlder "3.5";
  
    src = fetchFromGitHub {
-     owner = "AnalogJ";
-     repo = pname;
+     owner = "benkonrath";
+-    repo = pname;
++    repo = "transip-api";
      rev = "v${version}";
--    sha256 = "1jsc2ybbf3mbvgzkgliria494dpj23mgqnw2lh43cnd9rgsjvzn3";
-+    hash = "sha256-qJFHwFzFjZVdQv4YfrlR2cMQHsEtpQbvg/DMo6C5/z0=";
+-    sha256 = "153x8ph7cp432flaqiy2zgp060ddychcqcrssxkcmjvbm86xrz17";
++    hash = "sha256-J/zcDapry8pm1zozzCDzrQED7vvCR6yoE4NcduBFfZQ=";
    };
  
-   nativeBuildInputs = [
--    poetry
-+    poetry-core
-   ];
- 
-   propagatedBuildInputs = [
-@@ -52,6 +52,7 @@ buildPythonApplication rec {
-     dnspython
-     future
-     localzone
-+    oci
-     pynamecheap
-     pyyaml
-     requests
-@@ -64,20 +65,24 @@ buildPythonApplication rec {
- 
-   checkInputs = [
-     mock
--    pytest
--    pytest-cov
-+    pytestCheckHook
-     pytest-xdist
-     vcrpy
-   ];
- 
--  checkPhase = ''
--    pytest --ignore=lexicon/tests/providers/test_auto.py
--  '';
-+  disabledTestPaths = [
-+    # Tests require network access
-+    "lexicon/tests/providers/test_auto.py"
+-  checkInputs = [ pytest ];
++  propagatedBuildInputs = [
++    requests
++    cryptography
++    suds-jurko
 +  ];
-+
+ 
+-  # Constructor Tests require network access
+-  checkPhase = ''
+-    pytest --deselect=tests/service_tests/test_domain.py::TestDomainService::test_constructor \
+-           --deselect tests/service_tests/test_vps.py::TestVPSService::testConstructor \
+-           --deselect tests/service_tests/test_webhosting.py::TestWebhostingService::testConstructor
+-  '';
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
++  disabledTests = [
++    # Constructor tests require network access
++    "test_constructor"
++    "testConstructor"
++  ];
+ 
+-  propagatedBuildInputs = [ requests cryptography suds-jurko ];
 +  pythonImportsCheck = [
-+    "lexicon"
++    "transip"
 +  ];
  
    meta = with lib; {
--    description = "Manipulate DNS records on various DNS providers in a standardized way";
-+    description = "Manipulate DNS records of various DNS providers in a standardized way";
-     homepage = "https://github.com/AnalogJ/lexicon";
--    maintainers = with maintainers; [ flyfloh ];
-     license = licenses.mit;
-+    maintainers = with maintainers; [ flyfloh ];
-   };
- }
+     description = "TransIP API Connector";
