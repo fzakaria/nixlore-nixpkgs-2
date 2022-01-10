@@ -1,27 +1,19 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wg-netmanager: init at 0.2.8
-Date: Mon, 10 Jan 2022 22:30:20 +0000
-Message-ID: <154305.rc781623524@nixpkgs.nixlore.dev>
-In-Reply-To: <154305.patch.309c6cd33abb@nixpkgs.nixlore.dev>
-References: <154305@nixpkgs.nixlore.dev> <154305.patch.309c6cd33abb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rPackages: CRAN and BioC update
+Date: Mon, 10 Jan 2022 22:33:50 +0000
+Message-ID: <154339.r848426190@nixpkgs.nixlore.dev>
+In-Reply-To: <154339@nixpkgs.nixlore.dev>
+References: <154339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154305#discussion_r781623524
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154339#pullrequestreview-848426190
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4361,6 +4361,12 @@
-> [...]
->      name = "Tobias Pflug";
->    };
-> +  gin66 = {
-> +    email = "jochen@kiemes.de";
-> +    github = "gin66";
-> +    githubId = 5549373;
-> +    name = "Jochen Kiemes";
-> +  };
+Approved.
 
-Different commit: `maintainers: add gin66`
+Looks fine to me; 0 new build failures.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
