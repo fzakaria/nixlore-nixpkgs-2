@@ -1,27 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "spencerking" <spencerking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avizo: unstable-2021-07-21 -> 1.1
-Date: Mon, 10 Jan 2022 03:45:59 +0000
-Message-ID: <154227.rc780879874@nixpkgs.nixlore.dev>
-In-Reply-To: <154227.patch.1c7b2186e23d@nixpkgs.nixlore.dev>
-References: <154227@nixpkgs.nixlore.dev> <154227.patch.1c7b2186e23d@nixpkgs.nixlore.dev>
+Subject: [Package Request] MultiQC
+Date: Mon, 10 Jan 2022 03:46:11 +0000
+Message-ID: <154234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154227#discussion_r780879874
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154234
+X-GitHub-Login: spencerking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/avizo/default.nix b/pkgs/applications/misc/avizo/default.nix
-> @@ -7,19 +7,25 @@
-> [...]
->    };
->  
->    nativeBuildInputs = [ meson ninja pkg-config vala gobject-introspection wrapGAppsHook ];
->  
->    buildInputs = [ dbus dbus-glib gdk-pixbuf glib gtk-layer-shell gtk3 librsvg ];
->  
-> +  patches = [
-> +    # Remove on next update
+**Project description**
+Aggregate results from bioinformatics analyses across many samples into a single report
 
-Maybe also add a link to `https://github.com/misterdanb/avizo/pull/30`?
+**Metadata**
+
+* homepage URL: https://multiqc.info
+* source URL: https://github.com/ewels/MultiQC
+* license: GPL 3.0
+* platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/154234
