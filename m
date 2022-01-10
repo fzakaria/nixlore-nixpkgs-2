@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.checkListOfEnum: init
-Date: Mon, 10 Jan 2022 11:11:52 +0000
-Message-ID: <154196.merged.1641813112@nixpkgs.nixlore.dev>
-In-Reply-To: <154196@nixpkgs.nixlore.dev>
-References: <154196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "alsa-ucm-conf: 1.2.5.1 -> 1.2.6.3"
+Date: Mon, 10 Jan 2022 11:18:41 +0000
+Message-ID: <154271.c1008776007@nixpkgs.nixlore.dev>
+In-Reply-To: <154271@nixpkgs.nixlore.dev>
+References: <154271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154196
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154271#issuecomment-1008776007
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54bf8b2d700206a4da92e478eee515d1dfef2999.
+All packages have been rebuilt with it already (and are in cache.nixos.org), so I expect there's no motivation to revert anymore.  At least unless it causes some regressions, etc.
