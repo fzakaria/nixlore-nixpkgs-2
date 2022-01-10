@@ -1,12 +1,12 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] nixos/networkd: add/update Link/Netdev Options
-Date: Mon, 10 Jan 2022 06:09:36 +0000
-Message-ID: <154207.rc780910661@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jan 2022 06:10:10 +0000
+Message-ID: <154207.rc780910837@nixpkgs.nixlore.dev>
 In-Reply-To: <154207.patch.94bae00848d9@nixpkgs.nixlore.dev>
 References: <154207@nixpkgs.nixlore.dev> <154207.patch.94bae00848d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154207#discussion_r780910661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154207#discussion_r780910837
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -67,12 +83,37 @@ let
 > [...]
 >  
+>      netdev = let
+>  
 > +      macvlanChecks = [
 > +        (assertOnlyFields [
 > +          "Mode"
 > +          "SourceMACAddress"
 > +          "BroadcastMulticastQueueLength"
-> +        ])
-> +        (assertValueOneOf "Mode" ["private" "vepa" "bridge" "passthru"])
 
-```suggestion
-        (assertValueOneOf "Mode" ["private" "vepa" "bridge" "passthru" "source"])
-```
+these two are missing value type checks?
