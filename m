@@ -1,41 +1,49 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter: adding org grammar
-Date: Mon, 10 Jan 2022 23:19:17 +0000
-Message-ID: <154350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter: adding org grammar
+Date: Mon, 10 Jan 2022 23:19:18 +0000
+Message-ID: <154350.patch.e73c48e1cf23@nixpkgs.nixlore.dev>
+In-Reply-To: <154350@nixpkgs.nixlore.dev>
+References: <154350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154350/commits/e73c48e1cf23339eade937fcb7883d0338cb4bdd
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I am using https://github.com/nvim-orgmode/orgmode which uses this grammar.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154350
-base-commit: e004d0984144e8f2775275fce04187050933aa1c
+ .../tools/parsing/tree-sitter/grammars/default.nix    |  1 +
+ .../parsing/tree-sitter/grammars/tree-sitter-org.json | 11 +++++++++++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-org.json
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 6995c41cc911..e8039b1bd940 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -56,6 +56,7 @@
+   tree-sitter-norg = lib.importJSON ./tree-sitter-norg.json;
+   tree-sitter-ocaml = lib.importJSON ./tree-sitter-ocaml.json;
+   tree-sitter-perl = lib.importJSON ./tree-sitter-perl.json;
++  tree-sitter-org = lib.importJSON ./tree-sitter-org.json;
+   tree-sitter-php = lib.importJSON ./tree-sitter-php.json;
+   tree-sitter-pioasm = lib.importJSON ./tree-sitter-pioasm.json;
+   tree-sitter-prisma = lib.importJSON ./tree-sitter-prisma.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-org.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-org.json
+new file mode 100644
+index 000000000000..038a4f51eece
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-org.json
+@@ -0,0 +1,11 @@
++{
++  "url": "https://github.com/milisims/tree-sitter-org",
++  "rev": "39a377f5072ee9f79884e227dc49d42c2eba67d8",
++  "date": "2021-11-01T23:43:23-04:00",
++  "path": "/nix/store/cgsn53p4gp1ahq2zl38jz51xal60dckf-tree-sitter-org",
++  "sha256": "0vfnph4xxvkalzk3rgvzi6ckqkjg31ddzgh4mwbk7qwsacbq9rss",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
