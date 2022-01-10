@@ -1,27 +1,15 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc8107: fix seperate bin outputs on aarch64-darwin
-Date: Mon, 10 Jan 2022 22:04:16 +0000
-Message-ID: <154046.rc781599284@nixpkgs.nixlore.dev>
-In-Reply-To: <154046.rc781429119@nixpkgs.nixlore.dev>
-References: <154046@nixpkgs.nixlore.dev> <154046.rc781429119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] gitlab: 14.6.0 -> 14.6.1
+Date: Mon, 10 Jan 2022 22:39:35 +0000
+Message-ID: <153811.merged.1641854375@nixpkgs.nixlore.dev>
+In-Reply-To: <153811@nixpkgs.nixlore.dev>
+References: <153811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154046#discussion_r781599284
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153811
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/cabal-paths.patch b/pkgs/development/compilers/ghc/cabal-paths.patch
-> @@ -0,0 +1,40 @@
-> [...]
-> + import System.FilePath ( pathSeparator )
-> ++import Data.List ( isPrefixOf )
-> +
-> + -- ------------------------------------------------------------
-> + -- * Building Paths_<pkg>.hs
-> +@@ -82,8 +83,8 @@ generatePathsModule pkg_descr lbi clbi =
-> +         pragmas++
-> +         "module " ++ prettyShow paths_modulename ++ " (\n"++
-
-I've added a `WARNING` for each function that gets deleted by this patch.  If a function should be omitted, instead of deleting it completely, I'm just returning the empty string instead, that allows me to write out the `WARNING`s on a per-function basis.
+Merged into release-21.11 as 71df0bba7a9627bec67a4fc2c1e17955fc423222.
