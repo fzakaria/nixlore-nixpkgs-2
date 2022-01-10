@@ -1,27 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtrx: 7.1 -> 8.2.1 (resurrected)
-Date: Mon, 10 Jan 2022 07:58:02 +0000
-Message-ID: <153781.rc780956851@nixpkgs.nixlore.dev>
-In-Reply-To: <153781.rc780607163@nixpkgs.nixlore.dev>
-References: <153781@nixpkgs.nixlore.dev> <153781.rc780607163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguard-dnsproxy: init
+Date: Mon, 10 Jan 2022 08:21:42 +0000
+Message-ID: <153799.c1008632894@nixpkgs.nixlore.dev>
+In-Reply-To: <153799@nixpkgs.nixlore.dev>
+References: <153799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153781#discussion_r780956851
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153799#issuecomment-1008632894
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/dtrx/default.nix b/pkgs/tools/compression/dtrx/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +, unzipSupport ? false
-> +, unrarSupport ? false }:
-> +
-> +let
-> +  archivers = lib.makeBinPath ([ gnutar lhasa rpm binutils cpio gzip p7zip cabextract unshield ]
-> +  ++ lib.optional (unzipSupport) unzip
-> +  ++ lib.optional (unrarSupport) unrar
-> +  ++ [ bzip2 xz lzip ]);
-
-I reverted the commit which removed dtrx. I have no idea!
+But when you search "dnsproxy" on the website, the only result is AdGuard's `dnsproxy`. Even if you searched e.g. "dns proxy", which has more results including `dnscrypt-proxy2`, you can easily verify what package it is by checking the homepage link.
