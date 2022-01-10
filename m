@@ -1,15 +1,22 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] llama: init at 1.0.1
-Date: Mon, 10 Jan 2022 02:57:39 +0000
-Message-ID: <150472.c1008503004@nixpkgs.nixlore.dev>
-In-Reply-To: <150472@nixpkgs.nixlore.dev>
-References: <150472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] systemd v250
+Date: Mon, 10 Jan 2022 10:36:28 +0000
+Message-ID: <150491.c1008739700@nixpkgs.nixlore.dev>
+In-Reply-To: <150491@nixpkgs.nixlore.dev>
+References: <150491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150472#issuecomment-1008503004
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150491#issuecomment-1008739700
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is entirely my fault, I was trying to fix your mistakes... Could you open a new PR with your changes? If you don't have them anymore then apply this: http://0x0.st/oiez.txt
+> > An error is displayed during system startup:
+> > ```
+> > [   31.884744] systemd[2461]: /nix/store/iqms6zimc01336b0s0m0a30hg3nc48pp-systemd-250.1/lib/systemd/system-generators/systemd-gpt-auto-generator failed with exit status 1.
+> > ```
+> 
+> Reproduced locally, but it should not be executed in the first place, per #146497
+
+This feels orthogonal. Mind opening a PR for that?
