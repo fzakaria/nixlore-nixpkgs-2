@@ -1,24 +1,19 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "lammermann" <lammermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: optionally build the Python module
-Date: Mon, 10 Jan 2022 10:26:08 +0000
-Message-ID: <153476.rc781057530@nixpkgs.nixlore.dev>
-In-Reply-To: <153476.rc779924001@nixpkgs.nixlore.dev>
-References: <153476@nixpkgs.nixlore.dev> <153476.rc779924001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuhi: init at 0.5
+Date: Mon, 10 Jan 2022 11:53:55 +0000
+Message-ID: <153353.c1008802072@nixpkgs.nixlore.dev>
+In-Reply-To: <153353@nixpkgs.nixlore.dev>
+References: <153353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153476#discussion_r781057530
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153353#issuecomment-1008802072
+X-GitHub-Login: lammermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-> @@ -100,12 +107,21 @@ stdenv.mkDerivation rec {
->  
->    doCheck = true;
->  
-> +  postPatch = ''
-> +    substituteInPlace Makefile.in \
-> +      --replace "\$(DESTDIR)\$(PYTHON_SITE_PKG)" "$out/${python.sitePackages}"
+> 
 
-Nice catch
+That's great news. Thank you. 
+
+For me it is working. I can access my tablet with tuhi.
