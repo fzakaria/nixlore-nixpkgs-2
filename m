@@ -1,15 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] htpdate 1.2.2 -> 1.3.1
-Date: Mon, 10 Jan 2022 15:04:27 +0000
-Message-ID: <153875.merged.1641827067@nixpkgs.nixlore.dev>
-In-Reply-To: <153875@nixpkgs.nixlore.dev>
-References: <153875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add new assert function: assertSubListOf
+Date: Mon, 10 Jan 2022 15:05:54 +0000
+Message-ID: <153740.c1008961355@nixpkgs.nixlore.dev>
+In-Reply-To: <153740@nixpkgs.nixlore.dev>
+References: <153740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153875
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153740#issuecomment-1008961355
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87505d494d1b0590806ba717ec78c634db5bbc99.
+@roberth I feel like we are moving in two different directions here, and we should standardize on one of them.
+
+https://github.com/NixOS/nixpkgs/blob/92b09d4735639fa4ee7fb550aa9e48b64d3e0d88/pkgs/tools/networking/connman/connman.nix#L52-L53
+
+^ this was the way most packages wrote assertions so far, and `lib.asserts` was just a slight improvement over `assert`.
+
+The new approach is different and diverges from the previous best practice.
