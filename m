@@ -1,84 +1,86 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] nixos/networkd: add Netdev ipvlanConfig Option for systemd v249
-Date: Mon, 10 Jan 2022 00:05:09 +0000
-Message-ID: <154207.patch.b6f26223ac7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] nixos/networkd: add Netdev bridgeConfig Option for systemd v249
+Date: Mon, 10 Jan 2022 00:05:10 +0000
+Message-ID: <154207.patch.2dc045777a07@nixpkgs.nixlore.dev>
 In-Reply-To: <154207@nixpkgs.nixlore.dev>
 References: <154207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154207/commits/b6f26223ac7aad567feb0f6d79b3e9c15fe99a6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154207/commits/2dc045777a07da3533b8c50050666fb5a6fd2331
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/networkd.nix | 27 ++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ nixos/modules/system/boot/networkd.nix | 43 ++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
 
 diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index fa5f8c6cd8d2..7c95ca4edf2f 100644
+index 7c95ca4edf2f..508e5d01ac77 100644
 --- a/nixos/modules/system/boot/networkd.nix
 +++ b/nixos/modules/system/boot/networkd.nix
-@@ -105,6 +105,15 @@ let
-         (assertValueOneOf "Mode" ["private" "vepa" "bridge" "passthru"])
+@@ -179,6 +179,33 @@ let
+         (assertMacAddress "MACAddress")
        ];
  
-+      ipvlanChecks = [
++      sectionBridge = checkUnitConfig "Bridge" [
 +        (assertOnlyFields [
-+          "Mode"
-+          "Flags"
++          "HelloTimeSec"
++          "MaxAgeSec"
++          "ForwardDelaySec"
++          "AgeingTimeSec"
++          "Priority"
++          "GroupForwardMask"
++          "DefaultPVID"
++          "MulticastQuerier"
++          "MulticastSnooping"
++          "VLANFiltering"
++          "VLANProtocol"
++          "STP"
++          "MulticastIGMPVersion"
 +        ])
-+        (assertValueOneOf "Mode" ["L2" "L3" "L3S"])
-+        (assertValueOneOf "Flags" ["bridge" "private" "vepa"])
++        (assertInt "Priority")
++        (assertRange "Priority" 0 65535)
++        (assertValueOneOf "MulticastQuerier" boolValues)
++        (assertValueOneOf "MulticastSnooping" boolValues)
++        (assertValueOneOf "VLANFiltering" boolValues)
++        (assertValueOneOf "VLANProtocol" ["802.1q" "802.1ad"])
++        (assertValueOneOf "STP" boolValues)
++        (assertInt "MulticastIGMPVersion")
++        (assertValueOneOf "MulticastIGMPVersion" [2 3])
 +      ];
 +
-       tunChecks = [
+       sectionVLAN = checkUnitConfig "VLAN" [
          (assertOnlyFields [
-           "MultiQueue"
-@@ -117,6 +126,7 @@ let
-         (assertValueOneOf "PacketInfo" boolValues)
-         (assertValueOneOf "VNetHeader" boolValues)
-       ];
-+
-     in {
- 
-       sectionNetdev = checkUnitConfig "Netdev" [
-@@ -189,6 +199,7 @@ let
- 
-       sectionMACVTAP = checkUnitConfig "MACVTAP" macvlanChecks;
- 
-+      sectionIPVLAN = checkUnitConfig "IPVLAN" ipvlanChecks;
- 
-       sectionVXLAN = checkUnitConfig "VXLAN" [
-         (assertOnlyFields [
-@@ -985,6 +996,18 @@ let
+           "Id"
+@@ -960,6 +987,18 @@ let
        '';
      };
  
-+    ipvlanConfig = mkOption {
++    bridgeConfig = mkOption {
 +      default = {};
-+      example = { Mode = "L2"; };
-+      type = types.addCheck (types.attrsOf unitOption) check.netdev.sectionIPVLAN;
++      example = { VLANProtocol = "802.1ad"; };
++      type = types.addCheck (types.attrsOf unitOption) check.netdev.sectionBridge;
 +      description = ''
 +        Each attribute in this set specifies an option in the
-+        <literal>[IPVLAN]</literal> section of the unit.  See
++        <literal>[Bridge]</literal> section of the unit.  See
 +        <citerefentry><refentrytitle>systemd.netdev</refentrytitle>
 +        <manvolnum>5</manvolnum></citerefentry> for details.
 +      '';
 +    };
 +
-     vxlanConfig = mkOption {
+     vlanConfig = mkOption {
        default = {};
-       type = types.addCheck (types.attrsOf unitOption) check.netdev.sectionVXLAN;
-@@ -1591,6 +1614,10 @@ let
-           [MACVTAP]
-           ${attrsToSection def.macvtapConfig}
+       example = { Id = 4; };
+@@ -1602,6 +1641,10 @@ let
+           [NetDev]
+           ${attrsToSection def.netdevConfig}
          ''
-+        + optionalString (def.ipvlanConfig != { }) ''
-+          [IPVLAN]
-+          ${attrsToSection def.ipvlanConfig}
++        + optionalString (def.bridgeConfig != { }) ''
++          [Bridge]
++          ${attrsToSection def.bridgeConfig}
 +        ''
-         + optionalString (def.vxlanConfig != { }) ''
-           [VXLAN]
-           ${attrsToSection def.vxlanConfig}
+         + optionalString (def.vlanConfig != { }) ''
+           [VLAN]
+           ${attrsToSection def.vlanConfig}
