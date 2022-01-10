@@ -1,41 +1,47 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxKernel.kernels: mark {IO_,}STRICT_DEVMEM optional to unbreak hardened kernels
-Date: Mon, 10 Jan 2022 20:50:03 +0000
-Message-ID: <154332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxKernel.kernels: mark {IO_,}STRICT_DEVMEM optional to unbreak hardened kernels
+Date: Mon, 10 Jan 2022 20:50:04 +0000
+Message-ID: <154332.patch.5f36161ae19f@nixpkgs.nixlore.dev>
+In-Reply-To: <154332@nixpkgs.nixlore.dev>
+References: <154332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154332/commits/5f36161ae19fc226b7b2797cd3ba38794dc0bc37
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow-up to #154253 that unbreaks the hardened kernel builds
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154332
-base-commit: d36d401087a7e347c8b8ec539af1d32e130de564
+ pkgs/os-specific/linux/kernel/common-config.nix   | 4 ++--
+ pkgs/os-specific/linux/kernel/hardened/config.nix | 4 ++++
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 347f7b2802e7..14afc85aa7c0 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -457,8 +457,8 @@ let
+       # Detect writes to read-only module pages
+       DEBUG_SET_MODULE_RONX            = { optional = true; tristate = whenOlder "4.11" "y"; };
+       RANDOMIZE_BASE                   = option yes;
+-      STRICT_DEVMEM                    = yes; # Filter access to /dev/mem
+-      IO_STRICT_DEVMEM                 = whenAtLeast "4.5" yes;
++      STRICT_DEVMEM                    = mkDefault yes; # Filter access to /dev/mem
++      IO_STRICT_DEVMEM                 = whenAtLeast "4.5" (mkDefault yes);
+       SECURITY_SELINUX_BOOTPARAM_VALUE = whenOlder "5.1" (freeform "0"); # Disable SELinux by default
+       # Prevent processes from ptracing non-children processes
+       SECURITY_YAMA                    = option yes;
+diff --git a/pkgs/os-specific/linux/kernel/hardened/config.nix b/pkgs/os-specific/linux/kernel/hardened/config.nix
+index 973e6d50adfe..3e3cd149c4d9 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/config.nix
++++ b/pkgs/os-specific/linux/kernel/hardened/config.nix
+@@ -93,4 +93,8 @@ assert (versionAtLeast version "4.9");
+ 
+   # Detect out-of-bound reads/writes and use-after-free
+   KFENCE = whenAtLeast "5.12" yes;
++
++  # CONFIG_DEVMEM=n causes these to not exist anymore.
++  STRICT_DEVMEM    = option no;
++  IO_STRICT_DEVMEM = option no;
+ }
