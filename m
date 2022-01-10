@@ -1,31 +1,15 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] Update nixos/modules/system/boot/networkd.nix
-Date: Mon, 10 Jan 2022 00:05:22 +0000
-Message-ID: <154207.patch.94bae00848d9@nixpkgs.nixlore.dev>
-In-Reply-To: <154207@nixpkgs.nixlore.dev>
-References: <154207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.meross-iot: 0.4.4.1 -> 0.4.4.2
+Date: Mon, 10 Jan 2022 00:11:56 +0000
+Message-ID: <154198.merged.1641773516@nixpkgs.nixlore.dev>
+In-Reply-To: <154198@nixpkgs.nixlore.dev>
+References: <154198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154207/commits/94bae00848d96cd31bdf96e81cb60922f90da513
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154198
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/networkd.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index bc4f1cb64158..3b9e31c0bab7 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -104,6 +104,8 @@ let
-           "BroadcastMulticastQueueLength"
-         ])
-         (assertValueOneOf "Mode" ["private" "vepa" "bridge" "passthru" "source"])
-+        (assertInt "BroadcastMulticastQueueLength")
-+        (assertRange "BroadcastMulticastQueueLength" 0 4294967294)
-       ];
- 
-       ipvlanChecks = [
+Merged into master as 9da71b7bd5986462f798cf4a945e03d097575b58.
