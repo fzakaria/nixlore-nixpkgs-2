@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grype: 0.28.0 -> 0.30.0
-Date: Mon, 10 Jan 2022 19:50:45 +0000
-Message-ID: <154303.c1009286670@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jan 2022 19:51:23 +0000
+Message-ID: <154303.r848274010@nixpkgs.nixlore.dev>
 In-Reply-To: <154303@nixpkgs.nixlore.dev>
 References: <154303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154303#issuecomment-1009286670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154303#pullrequestreview-848274010
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154303` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- grype
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
