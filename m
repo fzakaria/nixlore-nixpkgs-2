@@ -1,42 +1,93 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lexicon: 3.5.2 -> 3.9.0
-Date: Mon, 10 Jan 2022 08:38:56 +0000
-Message-ID: <154263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.oci: 2.52.0 -> 2.53.1
+Date: Mon, 10 Jan 2022 08:38:57 +0000
+Message-ID: <154263.patch.11d0f20e2bea@nixpkgs.nixlore.dev>
+In-Reply-To: <154263@nixpkgs.nixlore.dev>
+References: <154263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154263/commits/11d0f20e2bea8b4ee24b0fc1305259ff764a8c51
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/AnalogJ/lexicon/releases
-
-Fix build (https://hydra.nixos.org/build/163500503)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154263
-base-commit: 2b914ee8e20c7082b18a550bd93e1e7b384adc0f
+ .../python-modules/oci/default.nix            | 37 +++++++++++++------
+ 1 file changed, 25 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
+index bdf86c55821c..2278133582c6 100644
+--- a/pkgs/development/python-modules/oci/default.nix
++++ b/pkgs/development/python-modules/oci/default.nix
+@@ -1,45 +1,58 @@
+ { lib
+-, fetchFromGitHub
+ , buildPythonPackage
+ , certifi
++, circuitbreaker
+ , configparser
+ , cryptography
++, fetchFromGitHub
+ , pyopenssl
+ , python-dateutil
++, pythonOlder
+ , pytz
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "oci";
+-  version = "2.52.0";
++  version = "2.53.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "oracle";
+     repo = "oci-python-sdk";
+     rev = "v${version}";
+-    hash = "sha256-4MlelzUPCJCZJQh8sNJHEL0WEcVWktV0TBEY0tdTHmk=";
++    hash = "sha256-TnLKT/F36jHEfT9K6DFM2GmPRccXz1GJWIF+EEQYRls=";
+   };
+ 
++  propagatedBuildInputs = [
++    certifi
++    circuitbreaker
++    configparser
++    cryptography
++    pyopenssl
++    python-dateutil
++    pytz
++  ];
++
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "configparser==4.0.2" "configparser" \
+-      --replace "cryptography<=3.4.7,>=3.2.1" "cryptography" \
++      --replace "configparser==4.0.2 ; python_version < '3'" "configparser" \
++      --replace "cryptography>=3.2.1,<=3.4.7" "cryptography" \
+       --replace "pyOpenSSL>=17.5.0,<=19.1.0" "pyOpenSSL"
+   '';
+ 
+-  propagatedBuildInputs = [
+-    certifi configparser cryptography pyopenssl python-dateutil pytz
+-  ];
+-
+   # Tests fail: https://github.com/oracle/oci-python-sdk/issues/164
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "oci" ];
++  pythonImportsCheck = [
++    "oci"
++  ];
+ 
+   meta = with lib; {
+     description = "Oracle Cloud Infrastructure Python SDK";
+-    homepage = "https://oracle-cloud-infrastructure-python-sdk.readthedocs.io/en/latest/index.html";
++    homepage = "https://oracle-cloud-infrastructure-python-sdk.readthedocs.io/";
++    license = with licenses; [ asl20 /* or */ upl ];
+     maintainers = with maintainers; [ ilian ];
+-    license = with licenses; [ asl20 upl ];
+   };
+ }
