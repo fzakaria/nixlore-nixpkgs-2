@@ -1,34 +1,54 @@
 From: "Alexander Nortung" <alex_nortung@live.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] vimPlugins.coc-svelte: etc
-Date: Mon, 10 Jan 2022 21:30:57 +0000
-Message-ID: <154341.patch.7c9f25275cde@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] vimPlugins.vim-svelte-plugin: init at 2021-11-29
+Date: Mon, 10 Jan 2022 21:30:58 +0000
+Message-ID: <154341.patch.1f1704585483@nixpkgs.nixlore.dev>
 In-Reply-To: <154341@nixpkgs.nixlore.dev>
 References: <154341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154341/commits/7c9f25275cde747b9d0b6116e92cde93d4b72509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154341/commits/1f1704585483e8e334d0975fb17ba918073985e8
 X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed sha256
-
-Co-authored-by: Jonathan Ringer <jonringer@users.noreply.github.com>
 ---
- pkgs/misc/vim-plugins/generated.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 22277eedcc6c..d9343b411db7 100644
+index d9343b411db7..a67b8a4bbb55 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -898,7 +898,7 @@ final: prev:
-       owner = "coc-extensions";
-       repo = "coc-svelte";
-       rev = "5743da35da727ce8bf8a8b9733ee7ff61d476b4e";
--      sha256 = "1467b0bfnn8scgni405xfsj3zk8vfgj44mnm1lvr9ir696r2gmp0";
-+      sha256 = "0p941kcqnv4wgcybmhnpzrvxm2y9d2fkd4n186zav7mwfzn736jq";
-     };
-     meta.homepage = "https://github.com/coc-extensions/coc-svelte/";
+@@ -10532,6 +10532,18 @@ final: prev:
+     meta.homepage = "https://github.com/evanleck/vim-svelte/";
    };
+ 
++  vim-svelte-plugin = buildVimPluginFrom2Nix {
++    name = "vim-svelte-plugin";
++    version = "2021-11-29";
++    src = fetchFromGitHub {
++      owner = "leafOfTree";
++      repo = "vim-svelte-plugin";
++      rev = "8b2325b51c7b62493484f0547ff55620af3276ab";
++      sha256 = "1nvqah0jz49wz8gpl9kqbzngn1wcmaks9ilxs69vma6sbjkwwzhh";
++    };
++    meta.homepage = "https://github.com/leafOfTree/vim-svelte-plugin/";
++  };
++
+   vim-swap = buildVimPluginFrom2Nix {
+     pname = "vim-swap";
+     version = "2021-08-08";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index d7db0a30d439..bd550e4af8b1 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -397,6 +397,7 @@ ldelossa/litee-filetree.nvim
+ ldelossa/litee-symboltree.nvim
+ ldelossa/litee.nvim
+ leafgarland/typescript-vim
++leafOfTree/vim-svelte-plugin
+ leanprover/lean.vim
+ ledger/vim-ledger
+ lepture/vim-jinja
