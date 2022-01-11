@@ -1,36 +1,46 @@
 From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] socat: remove unnecessary patch with 1.7.4.3
-Date: Tue, 11 Jan 2022 12:55:45 +0000
-Message-ID: <154548.patch.2484f15d8561@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Delete socat-fix-feature-check-tcpinfo.patch
+Date: Tue, 11 Jan 2022 12:55:46 +0000
+Message-ID: <154548.patch.45e8a238021f@nixpkgs.nixlore.dev>
 In-Reply-To: <154548@nixpkgs.nixlore.dev>
 References: <154548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154548/commits/2484f15d856129777ab10b746eefc1bda854e7ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154548/commits/45e8a238021fdb26fd5638d81ec57270e4113baa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/socat/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ .../socat-fix-feature-check-tcpinfo.patch     | 21 -------------------
+ 1 file changed, 21 deletions(-)
+ delete mode 100644 pkgs/tools/networking/socat/socat-fix-feature-check-tcpinfo.patch
 
-diff --git a/pkgs/tools/networking/socat/default.nix b/pkgs/tools/networking/socat/default.nix
-index e888b0fff2dd..c52bdb0802d1 100644
---- a/pkgs/tools/networking/socat/default.nix
-+++ b/pkgs/tools/networking/socat/default.nix
-@@ -16,13 +16,6 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-1HMYEEQVB3Y1EZ3+5EvPtB3jSXN0qaABsa/24vCFgAc=";
-   };
- 
--  patches = [
--    # This adds missing feature checks for TCP_INFO, a Linux feature
--    #
--    # Discussed in https://github.com/Homebrew/homebrew-core/pull/88595
--    ./socat-fix-feature-check-tcpinfo.patch
--  ];
--
-   postPatch = ''
-     patchShebangs test.sh
-     substituteInPlace test.sh \
+diff --git a/pkgs/tools/networking/socat/socat-fix-feature-check-tcpinfo.patch b/pkgs/tools/networking/socat/socat-fix-feature-check-tcpinfo.patch
+deleted file mode 100644
+index ec0ea88359c8..000000000000
+--- a/pkgs/tools/networking/socat/socat-fix-feature-check-tcpinfo.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/filan.c b/filan.c
+-index 3465f7c..77c22a4 100644
+---- a/filan.c
+-+++ b/filan.c
+-@@ -905,6 +905,7 @@ int tcpan(int fd, FILE *outfile) {
+- #if WITH_TCP
+- 
+- int tcpan2(int fd, FILE *outfile) {
+-+#ifdef TCP_INFO
+-    struct tcp_info tcpinfo;
+-    socklen_t tcpinfolen = sizeof(tcpinfo);
+-    int result;
+-@@ -930,6 +931,8 @@ int tcpan2(int fd, FILE *outfile) {
+-    // fprintf(outfile, "%s={%u}\t", "TCPI_", tcpinfo.tcpi_);
+- 
+-    return 0;
+-+#endif
+-+   return -1;
+- }
+- 
+- #endif /* WITH_TCP */
