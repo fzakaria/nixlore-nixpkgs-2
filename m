@@ -1,60 +1,40 @@
-From: "Flaviu Tamas" <me@flaviutamas.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmad: fix CMake configuration on armv7l
-Date: Sun, 13 Dec 2026 15:05:31 +0000
-Message-ID: <601886.patch.436db77320cf@nixpkgs.nixlore.dev>
-In-Reply-To: <601886@nixpkgs.nixlore.dev>
-References: <601886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.types-requests: 2.27.2 -> 2.27.5
+Date: Tue, 11 Jan 2022 13:31:29 +0000
+Message-ID: <154556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601886/commits/436db77320cfd616bec1931392f978886d7e9ab9
-X-GitHub-Login: flaviut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154556
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, it fails with
+###### Motivation for this change
+Update to latest upstream release 2.27.5
 
-    -- Optimizing for accuracy over speed.
-    -- Using ARM fixed point math
-    CMake Error at CMakeLists.txt:86 (if):
-      if given arguments:
+###### Things done
 
-        "ASO" "and" "FALSE"
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-      Unknown arguments specified
-
-    separate-debug-info: copying patched source files to /nix/store/yw2ls1gqwbz5w1a9mclvqik7lnbwrvpw-gstreamer-armv7l-unknown-linux-gnueabihf-1.28.9-debug/src/overlay...
-    -- Configuring incomplete, errors occurred!
-
-Test with `nix-build --no-out-link -A pkgsCross.armv7l-hf-multiplatform.libmad`
 ---
- pkgs/by-name/li/libmad/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/li/libmad/package.nix b/pkgs/by-name/li/libmad/package.nix
-index 98a437f470c0..0edf288f7540 100644
---- a/pkgs/by-name/li/libmad/package.nix
-+++ b/pkgs/by-name/li/libmad/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromCodeberg,
-+  fetchpatch,
-   cmake,
-   ninja,
-   testers,
-@@ -26,6 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-zfjfP5xiijRTVaYauVTY6Pwsq4XhjYMpHZ/aH0e5Tds=";
-   };
- 
-+  patches = [
-+    # Fix CMake configuration on 32-bit ARM.
-+    (fetchpatch {
-+      url = "https://codeberg.org/tenacityteam/libmad/commit/9dd96b40c5caf76fd1c6ef9dcc80ba330eb57a79.patch";
-+      hash = "sha256-j6x9ivcw/kdr5Y8jXg38noLL95QgZoD/zBnYUfJSuC8=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "dev"
+GitHub: https://github.com/NixOS/nixpkgs/pull/154556
+base-commit: 0eee9d1067cf5d7f0c49b5b16fe89b09e5f3f105
