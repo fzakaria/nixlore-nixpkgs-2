@@ -1,27 +1,17 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
-Date: Tue, 11 Jan 2022 21:32:44 +0000
-Message-ID: <152733.rc782541188@nixpkgs.nixlore.dev>
-In-Reply-To: <152733.rc782051045@nixpkgs.nixlore.dev>
-References: <152733@nixpkgs.nixlore.dev> <152733.rc782051045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Citra: Refactor & Update
+Date: Tue, 11 Jan 2022 21:33:31 +0000
+Message-ID: <152936.r849748311@nixpkgs.nixlore.dev>
+In-Reply-To: <152936@nixpkgs.nixlore.dev>
+References: <152936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r782541188
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152936#pullrequestreview-849748311
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    export XDG_DATA_DIRS=$XDG_DATA_DIRS:${xdgPaths [gtk3 gsettings-desktop-schemas self]}
-> +  '' + lib.optionalString (!faacSupport) ''
-> +    substituteInPlace tests/testcases/integration.py --replace \
-> +      "for encoder in ['fdkaacenc', 'faac', 'avenc_aac']:" \
-> +      "for encoder in ['fdkaacenc', 'avenc_aac']:"
-> +  '';
-> +
-> +  checkPhase = ''
+Changes requested.
 
-Actually that's incorrect, it's [`Gio.file_parse_name()`](https://gitlab.gnome.org/GNOME/glib/blob/2.66.2/gio/gfile.c#L6561-6578) that's causing this, not `filename_to_uri()`.
+Looks good except for this minor formatting issue and the submodule devendoring. I think we should use `fetchFromSubmodules` for now, so we can get these (great) changes in as soon as possible :)
