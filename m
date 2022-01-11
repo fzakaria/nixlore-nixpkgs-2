@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqrx: 2.15.1 -> 2.15.2
-Date: Tue, 11 Jan 2022 17:41:07 +0000
-Message-ID: <154534.merged.1641922867@nixpkgs.nixlore.dev>
-In-Reply-To: <154534@nixpkgs.nixlore.dev>
-References: <154534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umockdev: 0.17.1 -> 0.17.2
+Date: Tue, 11 Jan 2022 17:46:07 +0000
+Message-ID: <154453.merged.1641923167@nixpkgs.nixlore.dev>
+In-Reply-To: <154453@nixpkgs.nixlore.dev>
+References: <154453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154534
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154453
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a41b0b4b941752d27eab0d16fb3ea51c96f94ba0.
+Merged into master as 82b0e063aea0bc7bac70406f53b3e64a1d077bb2.
