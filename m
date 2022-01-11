@@ -1,17 +1,25 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python*Packages.unittest2: mark as disabled for python310 and onwards
-Date: Tue, 11 Jan 2022 20:29:42 +0000
-Message-ID: <154264.c1010335225@nixpkgs.nixlore.dev>
-In-Reply-To: <154264@nixpkgs.nixlore.dev>
-References: <154264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gptman: 0.8.2 -> 0.8.3
+Date: Tue, 11 Jan 2022 20:34:55 +0000
+Message-ID: <154532.r849699417@nixpkgs.nixlore.dev>
+In-Reply-To: <154532@nixpkgs.nixlore.dev>
+References: <154532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154264#issuecomment-1010335225
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154532#pullrequestreview-849699417
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think I would rather have `python310Packages.unittest2` return `null`, as addition of it is a hard failure.
+Approved.
 
-I don't know how to implement that, but I think that sounds like a great solution as well
+Result of `nixpkgs-review pr 154532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gptman
+
+Works ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
