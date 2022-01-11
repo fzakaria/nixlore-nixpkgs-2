@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpqxx: 7.6.0 -> 7.7.0
-Date: Tue, 11 Jan 2022 17:35:05 +0000
-Message-ID: <154615.patch.caf0ba41b31b@nixpkgs.nixlore.dev>
-In-Reply-To: <154615@nixpkgs.nixlore.dev>
-References: <154615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] JupyterHub module improvements
+Date: Tue, 11 Jan 2022 17:35:47 +0000
+Message-ID: <154598.rc782380929@nixpkgs.nixlore.dev>
+In-Reply-To: <154598.patch.31ca77b5dea5@nixpkgs.nixlore.dev>
+References: <154598@nixpkgs.nixlore.dev> <154598.patch.31ca77b5dea5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154615/commits/caf0ba41b31b76c8052cdc26bee5a13a07fda5a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154598#discussion_r782380929
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpqxx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/sudospawner/default.nix b/pkgs/development/python-modules/sudospawner/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +, jupyterhub
+> +, notebook
+> +, escapism
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "sudospawner";
+> +  version = "0.5.2";
 
-diff --git a/pkgs/development/libraries/libpqxx/default.nix b/pkgs/development/libraries/libpqxx/default.nix
-index e95adbd62942..d7eba4c87396 100644
---- a/pkgs/development/libraries/libpqxx/default.nix
-+++ b/pkgs/development/libraries/libpqxx/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libpqxx";
--  version = "7.6.0";
-+  version = "7.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "jtv";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-shcGJebjXJ3ORvcdINJFLiuW7ySqe6HyPUQioeUG/wM=";
-+    sha256 = "sha256-O30czHwEDXz5xY4o3MWhmEK06OKTKMQCy0M6qwSEpy8=";
-   };
- 
-   nativeBuildInputs = [ gnused python3 ];
+nixos modules usually take a while for them to get merged. I would recommend factoring this out to another PR.
