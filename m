@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/78] Merge staging-next-21.11 into staging-21.11
-Date: Tue, 11 Jan 2022 09:29:19 +0000
-Message-ID: <154489.patch.b55c978b7a93@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/78] python3Packages.django_2: 2.2.24 -> 2.2.26
+Date: Tue, 11 Jan 2022 09:29:20 +0000
+Message-ID: <154489.patch.ae7297cb3f78@nixpkgs.nixlore.dev>
 In-Reply-To: <154489@nixpkgs.nixlore.dev>
 References: <154489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154489/commits/b55c978b7a93905ebd4b336a391a33b9061317a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154489/commits/ae7297cb3f78e74e262540f70bb2296ddf5e2cab
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b55c978b7a93905ebd4b336a391a33b9061317a3 is a merge and has no patch of its own.]
+(cherry picked from commit ffcf2ec83359d4f222857849d12948b3bf73185b)
+---
+ pkgs/development/python-modules/django/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/2.nix b/pkgs/development/python-modules/django/2.nix
+index 9a0d98034c66..f20eb49c0233 100644
+--- a/pkgs/development/python-modules/django/2.nix
++++ b/pkgs/development/python-modules/django/2.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "Django";
+-  version = "2.2.25";
++  version = "2.2.26";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-seZerzcTR9SxPrfgYbCXhslzBh3pU5DDJ8hcHiqiNJw=";
++    sha256 = "sha256-36U3Jn1SxiQ6YrMoVadEyoPDfHBgCqz/v9mLxdbYUY8=";
+   };
+ 
+   patches = lib.optional withGdal
