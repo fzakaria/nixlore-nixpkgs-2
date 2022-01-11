@@ -1,19 +1,27 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcsclite ships a systemd service unit with an unreplaced ${prefix} variable
-Date: Tue, 11 Jan 2022 11:49:55 +0000
-Message-ID: <148538.c1009887524@nixpkgs.nixlore.dev>
-In-Reply-To: <148538@nixpkgs.nixlore.dev>
-References: <148538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg-portals: add portals to systemPackages
+Date: Tue, 11 Jan 2022 22:53:30 +0000
+Message-ID: <148344.rc782585665@nixpkgs.nixlore.dev>
+In-Reply-To: <148344.rc780834785@nixpkgs.nixlore.dev>
+References: <148344@nixpkgs.nixlore.dev> <148344.rc780834785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148538#issuecomment-1009887524
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#discussion_r782585665
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fixes PR is merged, but if a stable user (`nixos-21.11`, etc.) wants to solve these issues, he could be:
-1. Use nix overlays, let `pcsclite` = the package from newer channel, this will cause rebuild of all package that depends on it.
-2. Use `lib.mkForce` to override attribute of `systemd.service.pcscd`, which is tedious and error-prone.
+> diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
+> @@ -48,23 +48,29 @@ with lib;
+> [...]
+>  
+>        environment.sessionVariables = {
+>          GTK_USE_PORTAL = mkIf cfg.gtkUsePortal "1";
+>          XDG_DESKTOP_PORTAL_DIR = "${joinedPortals}/share/xdg-desktop-portal/portals";
+> +        # fixes screen sharing on plasmawayland on non-chromium apps by linking
+> +        # share/applications/*.desktop files
+> +        # see https://github.com/NixOS/nixpkgs/issues/145174
+> +        XDG_DATA_DIRS = [ "${joinedPortals}/share" ];
 
-So I suggest either we add an option to allow specific the package,or backport the changes to stable branch...?
+Isn't it clearer this way? Or is setting systemPackages preferred?
