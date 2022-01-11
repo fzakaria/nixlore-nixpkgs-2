@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.versionfinder: disable failing tests
-Date: Tue, 11 Jan 2022 15:01:40 +0000
-Message-ID: <154333.merged.1641913300@nixpkgs.nixlore.dev>
-In-Reply-To: <154333@nixpkgs.nixlore.dev>
-References: <154333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.11] firefox{,-bin}: 95.0.2 -> 96.0; firefox-91-esr: 91.4.1esr -> 91.5.0esr
+Date: Tue, 11 Jan 2022 15:02:47 +0000
+Message-ID: <154377.c1010050179@nixpkgs.nixlore.dev>
+In-Reply-To: <154377@nixpkgs.nixlore.dev>
+References: <154377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154333
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154377#issuecomment-1010050179
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c9bffff32922129cc8001d6b6c89858aff7bd13.
+> So far still no release notes and no security advisories. I'd probably wait with merge to stable until these appear.
+
+https://www.mozilla.org/en-US/firefox/96.0/releasenotes/
+
+Can we have this merged now :thinking: ?
