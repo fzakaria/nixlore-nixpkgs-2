@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "elatov" <elatov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
-Date: Tue, 11 Jan 2022 15:56:44 +0000
-Message-ID: <152733.rc782289164@nixpkgs.nixlore.dev>
-In-Reply-To: <152733.rc776838548@nixpkgs.nixlore.dev>
-References: <152733@nixpkgs.nixlore.dev> <152733.rc776838548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwbuilder: init at 6.0.0-rc1
+Date: Tue, 11 Jan 2022 17:19:07 +0000
+Message-ID: <152858.c1010186339@nixpkgs.nixlore.dev>
+In-Reply-To: <152858@nixpkgs.nixlore.dev>
+References: <152858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r782289164
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152858#issuecomment-1010186339
+X-GitHub-Login: elatov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +  nativeBuildInputs = with pkgs; [
-> +    intltool
-> +    gobject-introspection
-> +  ];
-> +
-> +  propagatedBuildInputs = with pkgs; [
-> +    gobject-introspection
-
-`gobject-introspection` is still a build tool (or rather a setup hook).
+@legendofmiracles thank you so much taking a look into this. I made the suggested changes. Please let me know if anything else needs to be done.
