@@ -1,42 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.limiter: 0.1.2 -> 0.2.0
-Date: Tue, 11 Jan 2022 15:11:09 +0000
-Message-ID: <154581.patch.7ac5ec3cad10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.spyse-python: relax limiter constraint
+Date: Tue, 11 Jan 2022 15:11:10 +0000
+Message-ID: <154581.patch.87152b3c488c@nixpkgs.nixlore.dev>
 In-Reply-To: <154581@nixpkgs.nixlore.dev>
 References: <154581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154581/commits/7ac5ec3cad101e811195385540fb6f6dc06ae114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154581/commits/87152b3c488c7fdeb28d3132b04aeef3dee85d0a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/limiter/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/spyse-python/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/limiter/default.nix b/pkgs/development/python-modules/limiter/default.nix
-index 21217f34673f..1d496c2cf08d 100644
---- a/pkgs/development/python-modules/limiter/default.nix
-+++ b/pkgs/development/python-modules/limiter/default.nix
-@@ -7,15 +7,16 @@
- 
+diff --git a/pkgs/development/python-modules/spyse-python/default.nix b/pkgs/development/python-modules/spyse-python/default.nix
+index 65e382ce30d1..71dbf63bda0f 100644
+--- a/pkgs/development/python-modules/spyse-python/default.nix
++++ b/pkgs/development/python-modules/spyse-python/default.nix
+@@ -11,6 +11,7 @@
  buildPythonPackage rec {
-   pname = "limiter";
--  version = "0.1.2";
-+  version = "0.2.0";
+   pname = "spyse-python";
+   version = "2.2.3";
 +  format = "setuptools";
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.10";
+   disabled = pythonOlder "3.8";
  
-   src = fetchFromGitHub {
-     owner = "alexdelorenzo";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0cdqw08qw3cid1yjknlh4hqfl46xh4madkjrl7sxk2c1pbwils8r";
-+    hash = "sha256-h3XiCR/8rcCBwdhO6ExrrUE9piba5mssad3+t41scSk=";
-   };
+@@ -34,7 +35,8 @@ buildPythonPackage rec {
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace "'dataclasses~=0.6'," "" \
+-      --replace "responses~=0.13.3" "responses>=0.13.3"
++      --replace "responses~=0.13.3" "responses>=0.13.3" \
++      --replace "limiter~=0.1.2" "limiter>=0.1.2"
+   '';
  
-   propagatedBuildInputs = [
+   pythonImportsCheck = [
