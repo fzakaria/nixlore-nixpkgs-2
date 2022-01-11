@@ -1,28 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.deprecations: fix tests
-Date: Tue, 11 Jan 2022 23:20:01 +0000
-Message-ID: <154666.c1010454758@nixpkgs.nixlore.dev>
-In-Reply-To: <154666@nixpkgs.nixlore.dev>
-References: <154666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kondo: 0.4 -> 0.5
+Date: Tue, 11 Jan 2022 23:21:51 +0000
+Message-ID: <154593.c1010455800@nixpkgs.nixlore.dev>
+In-Reply-To: <154593@nixpkgs.nixlore.dev>
+References: <154593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154666#issuecomment-1010454758
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154593#issuecomment-1010455800
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cool, all the downstream dpendencies still use unittest2... lol
+Result of `nixpkgs-review pr 154593` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-https://github.com/NixOS/nixpkgs/pull/154666
+  1 package built:
 
-1 package marked as broken and skipped:
-python310Packages.skein
-
-34 packages failed to build:
-python310Packages.ansible-kernel python310Packages.atomman python310Packages.cufflinks python310Packages.einops python310Packages.elegy python310Packages.ipydatawidgets python310Packages.ipympl python310Packages.ipyvue python310Packages.ipyvuetify python310Packages.ipywidgets python310Packages.jupyter python310Packages.jupyter-server-mathjax python310Packages.jupyter-sphinx python310Packages.jupyterlab python310Packages.jupyterlab-git python310Packages.jupyterlab-widgets python310Packages.jupytext python310Packages.kmapper python310Packages.lightparam python310Packages.nbclient python310Packages.nbdime python310Packages.papermill python310Packages.potentials python310Packages.pydeck python310Packages.qiskit-aer python310Packages.qiskit-aqua python310Packages.qiskit-finance python310Packages.qiskit-ibmq-provider python310Packages.qiskit-ignis python310Packages.qiskit-nature python310Packages.qiskit-optimization python310Packages.qiskit-terra python310Packages.treex python310Packages.vega
-
-4 packages built:
-python310Packages.deprecation python310Packages.eyeD3 python310Packages.jupyter-packaging python310Packages.pyhs100
-```
+- kondo
