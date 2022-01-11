@@ -1,26 +1,20 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Idris2: Split builtin packages into outputs
-Date: Tue, 11 Jan 2022 21:00:57 +0000
-Message-ID: <154649.rc782521880@nixpkgs.nixlore.dev>
-In-Reply-To: <154649.patch.3ca9ce2814f3@nixpkgs.nixlore.dev>
-References: <154649@nixpkgs.nixlore.dev> <154649.patch.3ca9ce2814f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] stdenv: move overriden stdenv in closure
+Date: Tue, 11 Jan 2022 21:03:50 +0000
+Message-ID: <154652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154649#discussion_r782521880
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154652
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/idris2-modules/with-packages.nix b/pkgs/development/idris2-modules/with-packages.nix
-> @@ -0,0 +1,18 @@
-> +{ lib, makeWrapper, symlinkJoin, callPackage, idris2, ... }: packages:
-> +
-> +let
-> +  name = idris2.name;
-> +  paths = lib.closePropagation packages;
-> +in symlinkJoin {
+Bot-based backport to `release-21.11`, triggered by a label in #147544.
 
-In  `idris.with-packages`, they use `lib.appendToName "with-packages"` here. Unfortunately, running `nix run .#idris2` will fail because it would expect a `idris2-with-packages` binary, which we don't have.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Idris has the same problem actually (`nix run .#idris` results in an error). Not sure if they know.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154652
+base-commit: 6d45ccee67c5cabdfd03a40dcf57425b82912293
