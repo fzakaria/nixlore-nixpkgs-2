@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gptman: 0.8.2 -> 0.8.3
-Date: Tue, 11 Jan 2022 20:35:02 +0000
-Message-ID: <154532.merged.1641933302@nixpkgs.nixlore.dev>
-In-Reply-To: <154532@nixpkgs.nixlore.dev>
-References: <154532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.21.1 -> 1.22.0
+Date: Tue, 11 Jan 2022 20:36:45 +0000
+Message-ID: <154511.merged.1641933405@nixpkgs.nixlore.dev>
+In-Reply-To: <154511@nixpkgs.nixlore.dev>
+References: <154511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154511
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab5ee58d9027050a3e34072941042f99f89e3001.
+Merged into master as 83b941d508bcc347c940d92f867f3c42d3464a6b.
