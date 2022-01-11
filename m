@@ -1,27 +1,21 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
-Date: Tue, 11 Jan 2022 21:41:01 +0000
-Message-ID: <152733.rc782546022@nixpkgs.nixlore.dev>
-In-Reply-To: <152733.rc782051045@nixpkgs.nixlore.dev>
-References: <152733@nixpkgs.nixlore.dev> <152733.rc782051045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Point the "mail" command to use the system-wide mail.rc
+Date: Tue, 11 Jan 2022 21:42:49 +0000
+Message-ID: <152629.c1010385322@nixpkgs.nixlore.dev>
+In-Reply-To: <152629@nixpkgs.nixlore.dev>
+References: <152629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r782546022
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152629#issuecomment-1010385322
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    export XDG_DATA_DIRS=$XDG_DATA_DIRS:${xdgPaths [gtk3 gsettings-desktop-schemas self]}
-> +  '' + lib.optionalString (!faacSupport) ''
-> +    substituteInPlace tests/testcases/integration.py --replace \
-> +      "for encoder in ['fdkaacenc', 'faac', 'avenc_aac']:" \
-> +      "for encoder in ['fdkaacenc', 'avenc_aac']:"
-> +  '';
-> +
-> +  checkPhase = ''
+Result of `nixpkgs-review pr 152629` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Added a comment.
+  3 packages built:
+
+- automysqlbackup
+- logrotate
+- mailutils
