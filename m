@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pantheon.elementary-videos: 2.8.1 -> 2.8.3
-Date: Tue, 11 Jan 2022 08:22:11 +0000
-Message-ID: <154475.patch.2df762e8efd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pantheon.switchboard-plug-bluetooth: add wingpanel-indicator-bluetooth to buildInputs
+Date: Tue, 11 Jan 2022 08:22:12 +0000
+Message-ID: <154475.patch.b4bff41830f3@nixpkgs.nixlore.dev>
 In-Reply-To: <154475@nixpkgs.nixlore.dev>
 References: <154475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154475/commits/2df762e8efd5702e2f83ba7be6fe760820405fde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154475/commits/b4bff41830f351d53e2c1ac1dc7125c8a4b6761d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d5300d2f2f20372ac9dafb53b75e48406005ea0)
----
- pkgs/desktops/pantheon/apps/elementary-videos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See https://github.com/elementary/switchboard-plug-bluetooth/blob/7904ac5764e0adc09fa17850bb59da4d79efc41c/src/Services/Manager.vala#L29
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-videos/default.nix b/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-index f7286c9108a6..494b50605e97 100644
---- a/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-@@ -21,13 +21,13 @@
+(cherry picked from commit a399af5bb2bdf52d1c4d8babe5eacf30d12defaa)
+---
+ .../pantheon/apps/switchboard-plugs/bluetooth/default.nix       | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
+index 8f4b9fe32b27..764845c02022 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
+@@ -12,6 +12,7 @@
+ , gtk3
+ , bluez
+ , switchboard
++, wingpanel-indicator-bluetooth
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "elementary-videos";
--  version = "2.8.1";
-+  version = "2.8.3";
+@@ -53,6 +54,7 @@ stdenv.mkDerivation rec {
+     gtk3
+     libgee
+     switchboard
++    wingpanel-indicator-bluetooth # settings schema
+   ];
  
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "videos";
-     rev = version;
--    sha256 = "sha256-Ki6i9u+oXOBTH+dVJ9RgBxszD7Wvdrfahd9abyjFYJY=";
-+    sha256 = "sha256-3V8iDy68ngdFTJxAGimuGi4vPru32pHYevThA0RwNpE=";
-   };
- 
-   nativeBuildInputs = [
+   meta = with lib; {
