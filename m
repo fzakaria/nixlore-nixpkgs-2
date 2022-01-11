@@ -1,22 +1,25 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodejs-{17,16,14,12}_x: security updates
-Date: Tue, 11 Jan 2022 18:36:36 +0000
-Message-ID: <154474.r849588815@nixpkgs.nixlore.dev>
-In-Reply-To: <154474@nixpkgs.nixlore.dev>
-References: <154474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlite-utils: 3.19 -> 3.22
+Date: Tue, 11 Jan 2022 18:36:43 +0000
+Message-ID: <154316.c1010250331@nixpkgs.nixlore.dev>
+In-Reply-To: <154316@nixpkgs.nixlore.dev>
+References: <154316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154474#pullrequestreview-849588815
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154316#issuecomment-1010250331
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`
-nix-build -A nixosTests.peertube -A nixosTests.matrix-appservice-irc -A nixosTests.gitlab -A nixosTests.firefox 
-`
-(just quickly chosen based on rebuilds)
+You could target master, it's only a few rebuilds
 
-Edit: I f*ed up - wrong branch
+```
+# finding the common merge base will avoid pinging all CODEOWNERs
+common=$(git merge-base origin/master origin/staging)
+git rebase --onto=$common HEAD~1 # or however many commits you want to pull
+git push .. ... --force
+```
+then change the base branch in the github PR from `staging` -> `master`
 
-Edit2: Also seems to work on this branch
+See https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch for more details on staging branch
