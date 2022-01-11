@@ -1,17 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: enable failglob
-Date: Sun, 09 Jan 2022 14:56:43 +0000
-Message-ID: <142860.c1008312927@nixpkgs.nixlore.dev>
-In-Reply-To: <142860@nixpkgs.nixlore.dev>
-References: <142860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Linux bump default LLVM to 11
+Date: Tue, 11 Jan 2022 12:37:53 +0000
+Message-ID: <142593.c1009924762@nixpkgs.nixlore.dev>
+In-Reply-To: <142593@nixpkgs.nixlore.dev>
+References: <142593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#issuecomment-1008312927
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142593#issuecomment-1009924762
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the latest eval, I see lots of timed out, or some unrelated failures, https://hydra.nixos.org/eval/1736327
-I was thinking about being available to go through the independent failures that I might have missed when this reaches staging-next. I'm not sure if that would create too much work for others or if it would be ok to merge. 
-I'm happy to wait for feedback here as I understand that this is a pretty intense PR.
+So, in [this staging-next comparison](https://hydra.nixos.org/eval/1734441?compare=1732587), from ~ two weeks ago, the main cause of failures seemed to be ispc. This has since been worked around in 981170a so I rebased the branch again.
+
+How do we move this forward? Last comparison we had 23 newly introduced failures as compared to staging-next. Is the goal/requirement to introduce 0 new failures?
