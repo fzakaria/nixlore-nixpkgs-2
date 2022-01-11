@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cherrypy: 18.6.0 -> 18.6.1
-Date: Tue, 11 Jan 2022 13:48:31 +0000
-Message-ID: <154540.merged.1641908911@nixpkgs.nixlore.dev>
-In-Reply-To: <154540@nixpkgs.nixlore.dev>
-References: <154540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: fix test with gnupg 2.3
+Date: Tue, 11 Jan 2022 13:49:44 +0000
+Message-ID: <154547.rc782159537@nixpkgs.nixlore.dev>
+In-Reply-To: <154547.rc782147272@nixpkgs.nixlore.dev>
+References: <154547@nixpkgs.nixlore.dev> <154547.rc782147272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154540
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154547#discussion_r782159537
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49a7847f6be5aa4355d04ec76100e7ffe8072fd4.
+> diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+> @@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "wfLO7kf2iXESItcgWvKj/npKnYwy5OCyStZviN9qR9M=";
+>    };
+>  
+> +  patches = [ ./test-fix-support-for-gpgsm-in-gnupg-2.3.patch ];
+
+added link to mailing list post
