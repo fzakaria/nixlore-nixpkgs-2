@@ -1,23 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "sgraf812" <sgraf812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] curl: update build configuration
-Date: Mon, 10 Jan 2022 18:28:49 +0000
-Message-ID: <145610.rc781446244@nixpkgs.nixlore.dev>
-In-Reply-To: <145610.rc781443374@nixpkgs.nixlore.dev>
-References: <145610@nixpkgs.nixlore.dev> <145610.rc781443374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-zsh-completions: Do not hack around collisions with nix 2.4
+Date: Tue, 11 Jan 2022 10:22:13 +0000
+Message-ID: <146030.c1009816720@nixpkgs.nixlore.dev>
+In-Reply-To: <146030@nixpkgs.nixlore.dev>
+References: <146030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145610#discussion_r781446244
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146030#issuecomment-1009816720
+X-GitHub-Login: sgraf812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-> @@ -89,23 +105,28 @@ stdenv.mkDerivation rec {
->    '';
->  
->    configureFlags = [
-> +      # Build without manual
-> +      "--disable-manual"
-
-Command `man curl` works.
+I think the patch hasn't been backported to 21.11, as I'm experiencing the same issues when trying to upgrade nix to 2.4 (with home-manager on Ubuntu).
