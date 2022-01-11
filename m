@@ -1,50 +1,125 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fsverity-utils: init at 1.5
-Date: Tue, 11 Jan 2022 14:40:51 +0000
-Message-ID: <154572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fsverity-utils: init at 1.5
+Date: Tue, 11 Jan 2022 14:40:52 +0000
+Message-ID: <154572.patch.1a170493e56b@nixpkgs.nixlore.dev>
+In-Reply-To: <154572@nixpkgs.nixlore.dev>
+References: <154572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572/commits/1a170493e56b5a322317d2d70798e5dbce213e20
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package fsverity-utils for nixos
-
-<https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/fsverity-utils.git/tree/README.md>
-
-<https://www.kernel.org/doc/html/latest/filesystems/fsverity.html#userspace-utility>
-
-<https://repology.org/project/fsverity-utils/versions>
-
-might help with: https://github.com/NixOS/nix/issues/4917
-*edit:* corrected the link, the issue is in nix not nixpkgs repo
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154572
-base-commit: c0fd7af59a465db0ac393c60969a0a1857b52ceb
+ .../linux/fsverity-utils/default.nix          | 51 +++++++++++++++++++
+ .../fsverity-utils/remove-dynamic-libs.patch  | 27 ++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 80 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/fsverity-utils/default.nix
+ create mode 100644 pkgs/os-specific/linux/fsverity-utils/remove-dynamic-libs.patch
+
+diff --git a/pkgs/os-specific/linux/fsverity-utils/default.nix b/pkgs/os-specific/linux/fsverity-utils/default.nix
+new file mode 100644
+index 000000000000..c5bed075338f
+--- /dev/null
++++ b/pkgs/os-specific/linux/fsverity-utils/default.nix
+@@ -0,0 +1,51 @@
++{ stdenv
++, lib
++, fetchgit
++, openssl
++, enableShared ? !stdenv.hostPlatform.isStatic
++, enableManpages ? false
++, pandoc
++}:
++
++stdenv.mkDerivation rec {
++  pname = "fsverity-utils";
++  version = "1.5";
++
++  outputs = [ "out" "lib" "dev" ] ++ lib.optional enableManpages "man";
++
++  src = fetchgit {
++    url = "https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/fsverity-utils.git";
++    rev = "v${version}";
++    sha256 = "sha256-ygBOkp2PBe8Z2ak6SXEJ6HHuT4NRKmIsbJDHcY+h8PQ=";
++  };
++
++  patches = lib.optionals (!enableShared) [
++    ./remove-dynamic-libs.patch
++  ];
++
++  enableParallelBuilding = true;
++  strictDeps = true;
++
++  nativeBuildInputs = lib.optional enableManpages pandoc;
++  buildInputs = [ openssl ];
++
++  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ] ++ lib.optional enableShared "USE_SHARED_LIB=1";
++
++  doCheck = true;
++
++  installTargets = [ "install" ] ++ lib.optional enableManpages "install-man";
++
++  postInstall = ''
++    mkdir -p $lib
++    mv $out/lib $lib/lib
++  '';
++
++  meta = with lib; {
++    homepage = "https://www.kernel.org/doc/html/latest/filesystems/fsverity.html#userspace-utility";
++    changelog = "https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/fsverity-utils.git/tree/NEWS.md";
++    description = "A set of userspace utilities for fs-verity";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jk ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/os-specific/linux/fsverity-utils/remove-dynamic-libs.patch b/pkgs/os-specific/linux/fsverity-utils/remove-dynamic-libs.patch
+new file mode 100644
+index 000000000000..95635cbccdb8
+--- /dev/null
++++ b/pkgs/os-specific/linux/fsverity-utils/remove-dynamic-libs.patch
+@@ -0,0 +1,27 @@
++diff --git a/Makefile b/Makefile
++index 2304a21..697ccd4 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -149,13 +149,11 @@ libfsverity.so.$(SOVERSION):$(SHARED_LIB_OBJ)
++ 	$(QUIET_CCLD) $(CC) -o $@ -Wl,-soname=$@ -shared $+ \
++ 		$(CFLAGS) $(LDFLAGS) $(LDLIBS)
++ 
++-DEFAULT_TARGETS += libfsverity.so.$(SOVERSION)
++ 
++ # Create the symlink libfsverity.so => libfsverity.so.$(SOVERSION)
++ libfsverity.so:libfsverity.so.$(SOVERSION)
++ 	$(QUIET_LN) ln -sf $+ $@
++ 
++-DEFAULT_TARGETS += libfsverity.so
++ 
++ ##############################################################################
++ 
++@@ -263,8 +261,6 @@ install:all
++ 	install -d $(DESTDIR)$(LIBDIR)/pkgconfig $(DESTDIR)$(INCDIR) $(DESTDIR)$(BINDIR)
++ 	install -m755 $(FSVERITY) $(DESTDIR)$(BINDIR)
++ 	install -m644 libfsverity.a $(DESTDIR)$(LIBDIR)
++-	install -m755 libfsverity.so.$(SOVERSION) $(DESTDIR)$(LIBDIR)
++-	ln -sf libfsverity.so.$(SOVERSION) $(DESTDIR)$(LIBDIR)/libfsverity.so
++ 	install -m644 include/libfsverity.h $(DESTDIR)$(INCDIR)
++ 	sed -e "s|@PREFIX@|$(PREFIX)|" \
++ 		-e "s|@LIBDIR@|$(LIBDIR)|" \
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0fdd0865d0e8..6e7c7cdc3bdb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22950,6 +22950,8 @@ with pkgs;
+   # unstable until the first 1.x release
+   fscrypt-experimental = callPackage ../os-specific/linux/fscrypt { };
+ 
++  fsverity-utils = callPackage ../os-specific/linux/fsverity-utils { };
++
+   fwanalyzer = callPackage ../tools/filesystems/fwanalyzer { };
+ 
+   fwupd = callPackage ../os-specific/linux/firmware/fwupd { };
