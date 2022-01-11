@@ -1,46 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/78] lapack: add patch for CVE-2021-4048
-Date: Tue, 11 Jan 2022 09:28:55 +0000
-Message-ID: <154489.patch.c7900c5e78bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/78] Merge release-21.11 into staging-next-21.11
+Date: Tue, 11 Jan 2022 09:28:56 +0000
+Message-ID: <154489.patch.aec9f05c6775@nixpkgs.nixlore.dev>
 In-Reply-To: <154489@nixpkgs.nixlore.dev>
 References: <154489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154489/commits/c7900c5e78bdd272afdb2ceef2828fd353f67d77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154489/commits/aec9f05c6775bed341b0cc8d05e737c64d20c78f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6d952e40483a6951d585b79070872e81909409a9)
----
- .../libraries/science/math/liblapack/default.nix         | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
-index f81a02303a60..f2a50cb2d3d4 100644
---- a/pkgs/development/libraries/science/math/liblapack/default.nix
-+++ b/pkgs/development/libraries/science/math/liblapack/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , gfortran
- , cmake
- , shared ? true
-@@ -17,6 +18,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-ewYUM+M7jDO5LLnB4joiKkqgXjEDmWbFZbgad8x98gc=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-4048.patch";
-+      url = "https://github.com/Reference-LAPACK/lapack/commit/0631b6beaed60ba118b0b027c0f8d35397bf5df0.patch";
-+      sha256 = "1bqjw3f6ak9iz97y7ckn0rrfcgrzbn9prgfasl489qpxgzp2kjh8";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ gfortran cmake ];
- 
-   # Configure stage fails on aarch64-darwin otherwise, due to either clang 11 or gfortran 10.
+[nixlore: commit aec9f05c6775bed341b0cc8d05e737c64d20c78f is a merge and has no patch of its own.]
