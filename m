@@ -1,42 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maubot: init at 0.4.1
-Date: Tue, 11 Jan 2022 13:42:34 +0000
-Message-ID: <154261.rc782153501@nixpkgs.nixlore.dev>
-In-Reply-To: <154261.patch.fc6648afed3a@nixpkgs.nixlore.dev>
-References: <154261@nixpkgs.nixlore.dev> <154261.patch.fc6648afed3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kodi.packages.arteplussept: init at 1.1.1
+Date: Tue, 11 Jan 2022 13:47:28 +0000
+Message-ID: <154523.rc782157542@nixpkgs.nixlore.dev>
+In-Reply-To: <154523.rc782126927@nixpkgs.nixlore.dev>
+References: <154523@nixpkgs.nixlore.dev> <154523.rc782126927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154261#discussion_r782153501
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154523#discussion_r782157542
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/maubot/default.nix b/pkgs/tools/networking/maubot/default.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix b/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +
-> +  passthru.tests = {
-> +    simple = runCommand "${pname}-tests" { } ''
-> +      ${maubot}/bin/mbc --help > /dev/null
-> +    '';
+> +  passthru = {
+> +    pythonPath = "lib";
 > +  };
 > +
-> +  pythonImportsCheck = [
+> +  meta = with lib; {
+> +    homepage = "https://github.com/XBMC-Addons/script.module.xbmcswift2";
+> +    description = "Framework to ease development of Kodi addons";
+> +    license = licenses.gpl3;
 
-```suggestion
-  # python -m maubot: error: unrecognized arguments: test
-  doCheck = false;
-
-  pythonImportsCheck = [
-```
-Tests are failing:
-```
-running build_ext
-usage: python -m maubot
-       [-h]
-       [-c <path>]
-       [-b <path>]
-       [-n]
-python -m maubot: error: unrecognized arguments: test
-```
+Seems like the safe bet.
