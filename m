@@ -1,23 +1,19 @@
-From: "waynevanson" <waynevanson@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: request: vscode-extensions.rust-lang.rust
-Date: Tue, 11 Jan 2022 06:50:16 +0000
-Message-ID: <154456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autosuspend: 4.0.1 -> 4.1.0
+Date: Tue, 11 Jan 2022 06:50:31 +0000
+Message-ID: <154360.r848669444@nixpkgs.nixlore.dev>
+In-Reply-To: <154360@nixpkgs.nixlore.dev>
+References: <154360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154456
-X-GitHub-Login: waynevanson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154360#pullrequestreview-848669444
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Rust extension for Visual Studio Code
+Approved.
 
-**Metadata**
-* homepage URL: https://marketplace.visualstudio.com/items?itemName=rust-lang.rust
-* source URL: https://github.com/rust-lang/vscode-rust
-* license:  mit
-* platforms: linux, darwin
+Built, tested! Running ok on my NAS server!
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/154456
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>
