@@ -1,25 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.18.2 -> 0.19.2
-Date: Tue, 11 Jan 2022 21:42:54 +0000
-Message-ID: <152909.r849758694@nixpkgs.nixlore.dev>
-In-Reply-To: <152909@nixpkgs.nixlore.dev>
-References: <152909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Point the "mail" command to use the system-wide mail.rc
+Date: Tue, 11 Jan 2022 21:45:57 +0000
+Message-ID: <152629.c1010387504@nixpkgs.nixlore.dev>
+In-Reply-To: <152629@nixpkgs.nixlore.dev>
+References: <152629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152909#pullrequestreview-849758694
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152629#issuecomment-1010387504
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 152909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- dprint
-
-Runs 👌
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+This does make sense and I hope it doesn't break anything (except if people relied on setting SYSCONFDIR in their environment?)
