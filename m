@@ -1,37 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: 5.15 -> 5.16
-Date: Tue, 11 Jan 2022 17:23:47 +0000
-Message-ID: <154609.patch.3106c1ac2f1f@nixpkgs.nixlore.dev>
-In-Reply-To: <154609@nixpkgs.nixlore.dev>
-References: <154609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/kresd: add RFC 42 style .settings [experimental]
+Date: Tue, 11 Jan 2022 17:23:55 +0000
+Message-ID: <154610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154609/commits/3106c1ac2f1f0db6a869fca63c174252a9a0e980
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154610
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bd26e374a53208eba35855297c7a06e0c53fdcfe)
----
- pkgs/development/tools/misc/strace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a WIP on integrating [Knot Resolver 6.x](https://www.knot-resolver.cz/documentation/latest/upgrading-to-6.html) into NixOS.  It brings huge changes, mainly to configuration.
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index 0b73355863c0..865784171786 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "strace";
--  version = "5.15";
-+  version = "5.16";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-68rCLylzNSlNxlRCXLw84BM0O+zm2iaZ467Iau6Nctw=";
-+    sha256 = "sha256-3H2yMP8+V8JJgwupSsqyuGLaH8qsVUF+m4UEGoM8ooU=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+_If you're interested, let me know here or in another way.  I can refresh this PR, etc._
+- Upstream Knot Resolver 6.x uses configuration model that is YAML/JSON-based.
+- In NixOS it's natural to supply nix-written `settings` attr-tree, as it naturally converts to JSON, which is a subset of YAML.
+- The (future) upstream tool is used to thoroughly type-check the config in advance (during `nixos-rebuild`).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154610
+base-commit: bee32b14612d6a73ccbb654ef4edf844124c7396
