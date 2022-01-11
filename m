@@ -1,62 +1,69 @@
 From: "Dominik Schrempf" <dominik.schrempf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kodi.packages.xbmcswift2: init at 19.0.7
-Date: Tue, 11 Jan 2022 11:27:38 +0000
-Message-ID: <154523.patch.be7888d72619@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kodi.packages.arteplussept: init at 1.1.1
+Date: Tue, 11 Jan 2022 11:27:39 +0000
+Message-ID: <154523.patch.4bae5a8dbff7@nixpkgs.nixlore.dev>
 In-Reply-To: <154523@nixpkgs.nixlore.dev>
 References: <154523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154523/commits/be7888d726197ebd1a86b32460194d93e26a8e01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154523/commits/4bae5a8dbff7b4f52e31e5b5b01592ca08e97efb
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/kodi/addons/xbmcswift2/default.nix  | 25 +++++++++++++++++++
+ .../kodi/addons/arteplussept/default.nix      | 30 +++++++++++++++++++
  pkgs/top-level/kodi-packages.nix              |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/xbmcswift2/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/arteplussept/default.nix
 
-diff --git a/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix b/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/arteplussept/default.nix b/pkgs/applications/video/kodi/addons/arteplussept/default.nix
 new file mode 100644
-index 000000000000..7d435521f06c
+index 000000000000..51fda8098fd0
 --- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildKodiAddon, fetchFromGitHub }:
++++ b/pkgs/applications/video/kodi/addons/arteplussept/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildKodiAddon, fetchzip, addonUpdateScript, requests, xbmcswift2 }:
 +
 +buildKodiAddon rec {
-+  pname = "xbmcswift2";
-+  namespace = "script.module.xbmcswift2";
-+  version = "19.0.7";
++  pname = "arteplussept";
++  namespace = "plugin.video.arteplussept";
++  version = "1.1.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "XBMC-Addons";
-+    repo = namespace;
-+    rev = version;
-+    sha256 = "sha256-Z+rHz3wncoNvV1pwhRzJFB/X0H6wdfwg88otVh27wg8=";
++  src = fetchzip {
++    url = "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
++    hash = "sha256-IYodi0Uz16Qg4MHCz/K06pEXblrsBxHD25fb6LrW8To=";
 +  };
 +
++  propagatedBuildInputs = [
++    requests
++    xbmcswift2
++  ];
++
 +  passthru = {
-+    pythonPath = "lib";
++    updateScript = addonUpdateScript {
++      attrPath = "kodi.packages.arteplussept";
++    };
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/XBMC-Addons/script.module.xbmcswift2";
-+    description = "Framework to ease development of Kodi addons";
-+    license = licenses.gpl3Only;
++    homepage = "https://github.com/known-as-bmf/plugin.video.arteplussept";
++    description = "Watch videos available on Arte+7";
++    license = licenses.mit;
 +    maintainers = teams.kodi.members;
 +  };
 +}
 diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index 7c9327f697f2..685461b3efec 100644
+index 685461b3efec..2c2c5d5fb7ec 100644
 --- a/pkgs/top-level/kodi-packages.nix
 +++ b/pkgs/top-level/kodi-packages.nix
-@@ -160,4 +160,6 @@ let self = rec {
+@@ -52,6 +52,8 @@ let self = rec {
  
-   websocket = callPackage ../applications/video/kodi/addons/websocket { };
+   a4ksubtitles = callPackage ../applications/video/kodi/addons/a4ksubtitles { };
  
-+  xbmcswift2 = callPackage ../applications/video/kodi/addons/xbmcswift2 { };
++  arteplussept = callPackage ../applications/video/kodi/addons/arteplussept { };
 +
- }; in self
+   controllers = {
+     default = callPackage ../applications/video/kodi/addons/controllers { controller = "default"; };
+ 
