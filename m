@@ -1,22 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "blanky0230" <blanky0230@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.annexremote: disable failing tests
-Date: Tue, 11 Jan 2022 10:08:50 +0000
-Message-ID: <154495.c1009792944@nixpkgs.nixlore.dev>
-In-Reply-To: <154495@nixpkgs.nixlore.dev>
-References: <154495@nixpkgs.nixlore.dev>
+Subject: Re: tuxedo-keyboard module isn't loaded after install
+Date: Tue, 11 Jan 2022 10:09:17 +0000
+Message-ID: <154483.c1009793724@nixpkgs.nixlore.dev>
+In-Reply-To: <154483@nixpkgs.nixlore.dev>
+References: <154483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154495#issuecomment-1009792944
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154483#issuecomment-1009793724
+X-GitHub-Login: blanky0230
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154495` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Hi there :) 
+There's a module for the tuxedo-keyboard as well. Did you try to enable that instead of adding the package?
+add  `hardware.tuxedo-keyboard.enable = true;`  to your configuration.nix.
 
-  4 packages built:
+That module should allow you to set modes and RGB colors via boot.kernelParams as well. There should be no need to add the Package directly since that would be handled by the module as soon as it's enabled.
 
-- git-annex-remote-dbx
-- git-annex-remote-googledrive
-- python310Packages.annexremote
-- python39Packages.annexremote
+see: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/hardware/tuxedo-keyboard.nix
