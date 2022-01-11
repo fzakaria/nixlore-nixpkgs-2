@@ -1,52 +1,130 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/bookstack: Improve configuration handling and fix issues
-Date: Tue, 11 Jan 2022 14:10:05 +0000
-Message-ID: <154564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/bookstack: Clear the cache more reliably
+Date: Tue, 11 Jan 2022 14:10:06 +0000
+Message-ID: <154564.patch.e7fa7fdffc8c@nixpkgs.nixlore.dev>
+In-Reply-To: <154564@nixpkgs.nixlore.dev>
+References: <154564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154564/commits/e7fa7fdffc8c37239fb98e1d902a932cad066ea5
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Improve the configuration handling in the BookStack module and solve a few issues which prevented me from deploying it:
-
-- #### Replace the `services.bookstack.extraConfig` option with `services.bookstack.config`
-  `services.bookstack.config` implements a [settings-style](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) configuration interface. It's able to handle arbitrary secrets and doesn't suffer from the unescaping issues that the old one did.
-
-- #### Clear the cache more reliably
-  When upgrading bookstack, if something in the cache conflicts with the new installation, the artisan commands might fail. To solve this, make the cache lifetime bound to the setup service. Also, remove the `cacheDir` option, since the path is now handled automatically by systemd.
-
-- #### Make the hostname configurable and set a reasonable default `appURL` based on it
-  This is pretty much required when configuring ACME, and useful in general.
-
-- #### Simplify the nginx setup
-  Use the recommended defaults and remove unnecessary configuration.
-
-###### Things done
-- Deployed manually to test systems
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When upgrading bookstack, if something in the cache conflicts with the
+new installation, the artisan commands might fail. To solve this, make
+the cache lifetime bound to the setup service. This also removes the
+`cacheDir` option, since the path is now handled automatically by
+systemd.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154564
-base-commit: 2c20f2181db89b54cc5bbecec37393ce77e35d54
+ .../from_md/release-notes/rl-2205.section.xml |  7 +++++
+ .../manual/release-notes/rl-2205.section.md   |  3 ++
+ nixos/modules/services/web-apps/bookstack.nix | 29 ++++++++-----------
+ 3 files changed, 22 insertions(+), 17 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 932d60d6b361..705d28aad5dc 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -391,6 +391,13 @@
+           <literal>reloadIfChanged</literal> of the units.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>services.bookstack.cacheDir</literal> option has
++          been removed, since the cache directory is now handled by
++          systemd.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.05-notable-changes">
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 7e97bd06676c..70691ccce877 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -122,6 +122,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - The interface that allows activation scripts to restart units has been reworked. Restarting and reloading is now done by a single file `/run/nixos/activation-restart-list` that honors `restartIfChanged` and `reloadIfChanged` of the units.
+ 
++- The `services.bookstack.cacheDir` option has been removed, since the
++  cache directory is now handled by systemd.
++
+ ## Other Notable Changes {#sec-release-22.05-notable-changes}
+ 
+ - The option [services.redis.servers](#opt-services.redis.servers) was added
+diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
+index b509e4fff458..1124568e8d35 100644
+--- a/nixos/modules/services/web-apps/bookstack.nix
++++ b/nixos/modules/services/web-apps/bookstack.nix
+@@ -26,6 +26,10 @@ let
+ 
+ 
+ in {
++  imports = [
++    (mkRemovedOptionModule [ "services" "bookstack" "cacheDir" ] "The cache directory is now handled automatically.")
++  ];
++
+   options.services.bookstack = {
+ 
+     enable = mkEnableOption "BookStack";
+@@ -60,12 +64,6 @@ in {
+       type = types.str;
+     };
+ 
+-    cacheDir = mkOption {
+-      description = "BookStack cache directory";
+-      default = "/var/cache/bookstack";
+-      type = types.path;
+-    };
+-
+     dataDir = mkOption {
+       description = "BookStack data directory";
+       default = "/var/lib/bookstack";
+@@ -290,8 +288,11 @@ in {
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+         Type = "oneshot";
++        RemainAfterExit = true;
+         User = user;
+         WorkingDirectory = "${bookstack}";
++        RuntimeDirectory = "bookstack/cache";
++        RuntimeDirectoryMode = 0700;
+       };
+       script = ''
+         # set permissions
+@@ -313,27 +314,21 @@ in {
+         ${optionalString (mail.encryption != null) "MAIL_ENCRYPTION=${mail.encryption};"}
+         ${optionalString (db.passwordFile != null) "DB_PASSWORD=$(head -n1 ${db.passwordFile})"}
+         ${optionalString (mail.passwordFile != null) "MAIL_PASSWORD=$(head -n1 ${mail.passwordFile})"}
+-        APP_SERVICES_CACHE=${cfg.cacheDir}/services.php
+-        APP_PACKAGES_CACHE=${cfg.cacheDir}/packages.php
+-        APP_CONFIG_CACHE=${cfg.cacheDir}/config.php
+-        APP_ROUTES_CACHE=${cfg.cacheDir}/routes-v7.php
+-        APP_EVENTS_CACHE=${cfg.cacheDir}/events.php
++        APP_SERVICES_CACHE=/run/bookstack/cache/services.php
++        APP_PACKAGES_CACHE=/run/bookstack/cache/packages.php
++        APP_CONFIG_CACHE=/run/bookstack/cache/config.php
++        APP_ROUTES_CACHE=/run/bookstack/cache/routes-v7.php
++        APP_EVENTS_CACHE=/run/bookstack/cache/events.php
+         ${optionalString (cfg.nginx.addSSL || cfg.nginx.forceSSL || cfg.nginx.onlySSL || cfg.nginx.enableACME) "SESSION_SECURE_COOKIE=true"}
+         ${toString cfg.extraConfig}
+         " > "${cfg.dataDir}/.env"
+ 
+         # migrate db
+         ${pkgs.php}/bin/php artisan migrate --force
+-
+-        # clear & create caches (needed in case of update)
+-        ${pkgs.php}/bin/php artisan cache:clear
+-        ${pkgs.php}/bin/php artisan config:clear
+-        ${pkgs.php}/bin/php artisan view:clear
+       '';
+     };
+ 
+     systemd.tmpfiles.rules = [
+-      "d ${cfg.cacheDir}                           0700 ${user} ${group} - -"
+       "d ${cfg.dataDir}                            0710 ${user} ${group} - -"
+       "d ${cfg.dataDir}/public                     0750 ${user} ${group} - -"
+       "d ${cfg.dataDir}/public/uploads             0750 ${user} ${group} - -"
