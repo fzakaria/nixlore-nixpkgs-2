@@ -1,50 +1,43 @@
-From: "Bailey Hayes" <ricochet@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add ricochet
-Date: Tue, 11 Jan 2022 00:23:39 +0000
-Message-ID: <154357.patch.6d3026184a4b@nixpkgs.nixlore.dev>
-In-Reply-To: <154357@nixpkgs.nixlore.dev>
-References: <154357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idasen: 0.8.1 -> 0.8.2
+Date: Tue, 11 Jan 2022 00:27:14 +0000
+Message-ID: <154358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154357/commits/6d3026184a4b718f5bd361526410f78fa396b747
-X-GitHub-Login: ricochet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154358
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                         | 7 +++++++
- pkgs/applications/networking/cluster/kube3d/default.nix | 2 +-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 843b03692bc9..0efd0c32cdc5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10051,6 +10051,13 @@
-     githubId = 16779;
-     name = "Rickard Nilsson";
-   };
-+  ricochet = {
-+    email = "behayes2@gmail.com";
-+    github = "ricochet";
-+    githubId = 974323;
-+    matrix = "@ricochetcode:matrix.org";
-+    name = "Bailey Hayes";
-+  };
-   riey = {
-     email = "creeper844@gmail.com";
-     github = "Riey";
-diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-index a63a10abdb54..fa2f218ffa0b 100644
---- a/pkgs/applications/networking/cluster/kube3d/default.nix
-+++ b/pkgs/applications/networking/cluster/kube3d/default.nix
-@@ -49,7 +49,7 @@ buildGoModule rec {
-       multi-node k3s cluster on a single machine using docker.
-     '';
-     license = licenses.mit;
--    maintainers = with maintainers; [ kuznero jlesquembre ngerstle jk ];
-+    maintainers = with maintainers; [ kuznero jlesquembre ngerstle jk ricochet ];
-     platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+Update idasen, a python API and CLI for the ikea sitting standing desk to the latest version.
+
+Changelog: https://github.com/newAM/idasen/blob/v0.8.2/CHANGELOG.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154358
+base-commit: 1278e9de0bec988b8d5d1c685604c01dd7b38ab8
