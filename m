@@ -1,17 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should I PR 100 typo fixes?
-Date: Tue, 11 Jan 2022 20:27:40 +0000
-Message-ID: <154300.c1010333859@nixpkgs.nixlore.dev>
-In-Reply-To: <154300@nixpkgs.nixlore.dev>
-References: <154300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svkbd: 0.4 -> 0.4.1
+Date: Tue, 11 Jan 2022 20:28:44 +0000
+Message-ID: <154521.r849693866@nixpkgs.nixlore.dev>
+In-Reply-To: <154521@nixpkgs.nixlore.dev>
+References: <154521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154300#issuecomment-1010333859
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154521#pullrequestreview-849693866
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my point of view could typos in `description` be fixed in one PR. Often multiple PRs are made for such changes to keep the commits grouped and made it possible to do the reviewing in smaller portions.
+Approved.
 
-Fixing typos in patch files is a different case. Patches are often downloaded from the upstream project or other distributions. If possible, should issues fixed upstream that all consumers can profit.
+Result of `nixpkgs-review pr 154521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- svkbd
+
+Works ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
