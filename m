@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Tue, 11 Jan 2022 08:31:17 +0000
-Message-ID: <119942.rc781878278@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jan 2022 09:03:29 +0000
+Message-ID: <119942.rc781918708@nixpkgs.nixlore.dev>
 In-Reply-To: <119942.rc781487060@nixpkgs.nixlore.dev>
 References: <119942@nixpkgs.nixlore.dev> <119942.rc781487060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r781878278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r781918708
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,20 +24,36 @@ Content-Transfer-Encoding: 8bit
 > +`finalAttrs` also contains the attribute `public`, which represents the final package,
 > +including the output paths, etc.
 
-Infinite recursion involving `builtins.derivation`. I feel like this is more unlikely and it prints a somewhat informative error message:
+A new way of self-bootstrapping. Wouldn't recommend because this doesn't have cross compilation splicing support, but it's interesting. Maybe cross compilation splicing could be done via a function similar to `overrideAttrs`, invoked by the cross compilation code. I've played around with the idea of moving the code that improves the output attrs into a postcomposed function that would defined in the fixpoint to be overridable. Perhaps that would allow it, but the interaction between the `overrideAttrs` and such a function isn't easy to get right.
 
+Anyway, for the curious:
 ```
-$ nix-instantiate --expr 'with import ./. {}; (stdenv.mkDerivation { name = "hi"; public = "hi"; }).overrideAttrs (finalAttrs: previousAttrs: { bar = finalAttrs.public; })' --show-trace
-error: infinite recursion encountered
-
-       at //builtin/derivation.nix:19:19:
-       … while evaluating the attribute 'bar' of the derivation 'hi'
-
-       at /home/user/h/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:270:7:
-
-          269|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
-          270|       name =
-             |       ^
-          271|         let
-
+stdenv.mkDerivation(finalAttrs: {
+  name = "bootstrapper";
+  nativeBuildInputs = [ finalAttrs.bootPkg ];
+  bootPkg = finalAttrs.public.overrideAttrs (_: { bootPkg = null; });
+  dontUnpack = true;
+  installPhase = ''
+    mkdir -p $out/bin
+    if test -n "''${bootPkg}"; then
+      $bootPkg/bin/boot "world" >$out/msg
+    fi
+    dollar='$'
+    cat >$out/bin/boot <<EOF
+    #!${runtimeShell}
+    echo "Hello ''${dollar}1!"
+    if test -e $out/msg; then
+      echo "also"
+      cat $out/msg
+    fi
+    EOF
+    chmod a+x $out/bin/boot
+  '';
+})
+```
+```
+$ ./result/bin/boot there
+Hello there!
+also
+Hello world!
 ```
