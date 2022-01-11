@@ -1,56 +1,41 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/78] llvmPackages_12.llvm: create fix-llvm-issue-49955.patch
-Date: Tue, 11 Jan 2022 09:29:39 +0000
-Message-ID: <154489.patch.0c6ffefff95a@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/78] cacert: 3.71 -> 3.74
+Date: Tue, 11 Jan 2022 09:29:40 +0000
+Message-ID: <154489.patch.9d554bb2f0c7@nixpkgs.nixlore.dev>
 In-Reply-To: <154489@nixpkgs.nixlore.dev>
 References: <154489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154489/commits/0c6ffefff95ad49507d3bdf2c5457acc3a388891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154489/commits/9d554bb2f0c76966adcde97f9b209fbc83d0eeb6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch addresses llvm/llvm-project#49955
-
-(cherry picked from commit afca44c064196df9f0271e680bd5fb0373a0becb)
+(cherry picked from commit eb9b64fc3290e4e8e, PR #153769)
 ---
- pkgs/development/compilers/llvm/12/llvm/default.nix |  3 +++
- .../llvm/12/llvm/fix-llvm-issue-49955.patch         | 13 +++++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/compilers/llvm/12/llvm/fix-llvm-issue-49955.patch
+ pkgs/data/misc/cacert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/12/llvm/default.nix b/pkgs/development/compilers/llvm/12/llvm/default.nix
-index c1307816d253..7c90bf444335 100644
---- a/pkgs/development/compilers/llvm/12/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/12/llvm/default.nix
-@@ -63,6 +63,9 @@ in stdenv.mkDerivation (rec {
-     # a native libLLVM.so (which would fail) we force llvm-config to be linked
-     # statically against the necessary LLVM components always.
-     ../../llvm-config-link-static.patch
-+    # Fix llvm being miscompiled by some gccs. See llvm/llvm-project#49955
-+    # Fix llvm being miscompiled by some gccs. See https://github.com/llvm/llvm-project/issues/49955
-+    ./fix-llvm-issue-49955.patch
+diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+index 49645ee80083..4e9925147a35 100644
+--- a/pkgs/data/misc/cacert/default.nix
++++ b/pkgs/data/misc/cacert/default.nix
+@@ -20,7 +20,7 @@ let
+   blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
+   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
  
-     ./gnu-install-dirs.patch
-     # On older CPUs (e.g. Hydra/wendy) we'd be getting an error in this test.
-diff --git a/pkgs/development/compilers/llvm/12/llvm/fix-llvm-issue-49955.patch b/pkgs/development/compilers/llvm/12/llvm/fix-llvm-issue-49955.patch
-new file mode 100644
-index 000000000000..b515583a0c42
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/12/llvm/fix-llvm-issue-49955.patch
-@@ -0,0 +1,13 @@
-+diff --git a/lib/CodeGen/AsmPrinter/CMakeLists.txt b/lib/CodeGen/AsmPrinter/CMakeLists.txt
-+index eb924282..c77c140b 100644
-+--- a/lib/CodeGen/AsmPrinter/CMakeLists.txt
-++++ b/lib/CodeGen/AsmPrinter/CMakeLists.txt
-+@@ -44,3 +44,8 @@ add_llvm_component_library(LLVMAsmPrinter
-+   Support
-+   Target
-+   )
-++
-++if (CMAKE_COMPILER_IS_GNUCXX)
-++  set_source_files_properties(DwarfCompileUnit.cpp PROPERTIES
-++                              COMPILE_FLAGS -fno-strict-aliasing)
-++endif()
+-  srcVersion = "3.71";
++  srcVersion = "3.74";
+   version = if nssOverride != null then nssOverride.version else srcVersion;
+   meta = with lib; {
+     homepage = "https://curl.haxx.se/docs/caextract.html";
+@@ -35,7 +35,7 @@ let
+ 
+     src = if nssOverride != null then nssOverride.src else fetchurl {
+       url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings ["."] ["_"] version}_RTM/src/nss-${version}.tar.gz";
+-      sha256 = "0ly2l3dv6z5hlxs72h5x6796ni3x1bq60saavaf42ddgv4ax7b4r";
++      sha256 = "0mnhdkm4galhpvfz4rv0918jwmjlwkvcvb1f5va8f3zlz48qi4l8";
+     };
+ 
+     dontBuild = true;
