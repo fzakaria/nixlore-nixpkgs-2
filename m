@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/vmware-guest: add mptspi kernel module to initrd
-Date: Tue, 11 Jan 2022 21:24:13 +0000
-Message-ID: <154307.merged.1641936253@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jan 2022 21:28:29 +0000
+Message-ID: <154307.c1010374912@nixpkgs.nixlore.dev>
 In-Reply-To: <154307@nixpkgs.nixlore.dev>
 References: <154307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154307
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154307#issuecomment-1010374912
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 578d4984fe58109a56e2f4e8bc25fb85ca23f7fc.
+Successfully created backport PR #154657 for `release-21.11`.
