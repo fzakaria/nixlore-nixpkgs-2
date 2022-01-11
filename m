@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Point the "mail" command to use the system-wide mail.rc
-Date: Tue, 11 Jan 2022 21:46:09 +0000
-Message-ID: <152629.merged.1641937569@nixpkgs.nixlore.dev>
-In-Reply-To: <152629@nixpkgs.nixlore.dev>
-References: <152629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.18.2 -> 0.19.2
+Date: Tue, 11 Jan 2022 21:48:18 +0000
+Message-ID: <152909.merged.1641937698@nixpkgs.nixlore.dev>
+In-Reply-To: <152909@nixpkgs.nixlore.dev>
+References: <152909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152629
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152909
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61d633ffa9727d8926df37328a87e06a2a4b6bf8.
+Merged into master as df2852b9116676560230329670847dd605d8da0e.
