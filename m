@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elvish: 0.16.3 -> 0.17.0
-Date: Tue, 11 Jan 2022 01:46:03 +0000
-Message-ID: <151529.c1009524942@nixpkgs.nixlore.dev>
-In-Reply-To: <151529@nixpkgs.nixlore.dev>
-References: <151529@nixpkgs.nixlore.dev>
+Subject: Re: Android MTP issue in KDE: org.kde.kmtpd5: No such file or directory
+Date: Tue, 11 Jan 2022 05:35:18 +0000
+Message-ID: <151397.c1009615189@nixpkgs.nixlore.dev>
+In-Reply-To: <151397@nixpkgs.nixlore.dev>
+References: <151397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151529#issuecomment-1009524942
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151397#issuecomment-1009615189
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #154375 for `release-21.11`.
+Adding my $0.02 - KDE MTP support on NixOS has always been extremely flaky for me. Sometimes it works great, sometimes transfers terminate and yet again, sometimes MTP is is just completely broken (unable to connect to device). I understand that there are some changes in plasma 5.25 for this, but that's only happening mid 2022.
