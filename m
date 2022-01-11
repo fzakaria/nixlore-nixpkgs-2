@@ -1,15 +1,15 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
-Date: Sun, 09 Jan 2022 17:11:47 +0000
-Message-ID: <136166.c1008337892@nixpkgs.nixlore.dev>
-In-Reply-To: <136166@nixpkgs.nixlore.dev>
-References: <136166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calls: 0.3.1 -> 41.1
+Date: Tue, 11 Jan 2022 12:09:12 +0000
+Message-ID: <136537.c1009903194@nixpkgs.nixlore.dev>
+In-Reply-To: <136537@nixpkgs.nixlore.dev>
+References: <136537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#issuecomment-1008337892
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136537#issuecomment-1009903194
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might bump this to 2.0.18, will take a look at it asap.
+`programs.calls.enable` should probably enable `programs.dconf.enable` by default, or error or at least warn if it isn't set.
