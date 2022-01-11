@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Tue, 11 Jan 2022 09:03:29 +0000
-Message-ID: <119942.rc781918708@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jan 2022 19:11:30 +0000
+Message-ID: <119942.rc782451220@nixpkgs.nixlore.dev>
 In-Reply-To: <119942.rc781487060@nixpkgs.nixlore.dev>
 References: <119942@nixpkgs.nixlore.dev> <119942.rc781487060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r781918708
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r782451220
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,36 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +`finalAttrs` also contains the attribute `public`, which represents the final package,
 > +including the output paths, etc.
 
-A new way of self-bootstrapping. Wouldn't recommend because this doesn't have cross compilation splicing support, but it's interesting. Maybe cross compilation splicing could be done via a function similar to `overrideAttrs`, invoked by the cross compilation code. I've played around with the idea of moving the code that improves the output attrs into a postcomposed function that would defined in the fixpoint to be overridable. Perhaps that would allow it, but the interaction between the `overrideAttrs` and such a function isn't easy to get right.
+Sorry yes I did mean `drv.overrideAttrs (old: old)`. I wasn't reading carefully enough though to realize where the `public` attr went.
 
-Anyway, for the curious:
-```
-stdenv.mkDerivation(finalAttrs: {
-  name = "bootstrapper";
-  nativeBuildInputs = [ finalAttrs.bootPkg ];
-  bootPkg = finalAttrs.public.overrideAttrs (_: { bootPkg = null; });
-  dontUnpack = true;
-  installPhase = ''
-    mkdir -p $out/bin
-    if test -n "''${bootPkg}"; then
-      $bootPkg/bin/boot "world" >$out/msg
-    fi
-    dollar='$'
-    cat >$out/bin/boot <<EOF
-    #!${runtimeShell}
-    echo "Hello ''${dollar}1!"
-    if test -e $out/msg; then
-      echo "also"
-      cat $out/msg
-    fi
-    EOF
-    chmod a+x $out/bin/boot
-  '';
-})
-```
-```
-$ ./result/bin/boot there
-Hello there!
-also
-Hello world!
-```
+In any case, what happens if a derivation already has a `public` attr? Does `finalAttrs.public` just hide that original `public` attr? Can you say `finalAttrs.public.public` to get at it?
