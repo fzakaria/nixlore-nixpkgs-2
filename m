@@ -1,43 +1,32 @@
-From: "Roosembert Palacios" <roosemberth@posteo.ch>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-bind-exporter: 0.4.0 -> 0.5.0
-Date: Tue, 11 Jan 2022 06:53:37 +0000
-Message-ID: <154457.patch.8efd3bacc29e@nixpkgs.nixlore.dev>
-In-Reply-To: <154457@nixpkgs.nixlore.dev>
-References: <154457@nixpkgs.nixlore.dev>
+Subject: Re: neovim setup broken on unstable
+Date: Tue, 11 Jan 2022 06:53:38 +0000
+Message-ID: <154299.c1009648638@nixpkgs.nixlore.dev>
+In-Reply-To: <154299@nixpkgs.nixlore.dev>
+References: <154299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154457/commits/8efd3bacc29e726d1dd5c409ffb1bf9716b6710b
-X-GitHub-Login: roosemberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154299#issuecomment-1009648638
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Roosembert Palacios <roosemberth@posteo.ch>
----
- pkgs/servers/monitoring/prometheus/bind-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Okay, so the `customRc`/`customRC` messup was my bad.
 
-diff --git a/pkgs/servers/monitoring/prometheus/bind-exporter.nix b/pkgs/servers/monitoring/prometheus/bind-exporter.nix
-index 74b7c2112f99..4e0ef709496e 100644
---- a/pkgs/servers/monitoring/prometheus/bind-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/bind-exporter.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "bind_exporter";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "prometheus-community";
-     repo = "bind_exporter";
--    sha256 = "152xi6kf1wzb7663ixv27hsdbf1x6s51fdp85zhghg1y700ln63v";
-+    sha256 = "sha256-ta+uy0FUEMcL4SW1K3v2j2bfDRmdAIz42MKPsNj4FbA=";
-   };
- 
--  vendorSha256 = "172aqrckkhlyhpkanrcs66m13p5qp4fd2w8xv02j2kqq13klwm1a";
-+  vendorSha256 = "sha256-L0jZM83u423tiLf7kcqnXsQi7QBvNEXhuU+IwXXAhE0=";
- 
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) bind; };
- 
+Now I get
+
+```
+builder for '/nix/store/7z3618bijsy3x3920i52yrl6h20m80xx-neovim-0.6.1.drv' failed with exit code 1; last 10 log lines:
+  line    8:
+  E117: Unknown function: funcref#Function
+  line    9:
+  E117: Unknown function: funcref#Function
+  line   15:
+  E117: Unknown function: funcref#Function
+  E116: Invalid arguments for function actions#AddAction
+  remote/host: python3 host registered plugins []
+  remote/host: generated rplugin manifest: /nix/store/dc05iz4q3qzlhaj32zs4w26gd6mxsizn-neovim-0.6.1/rplugin.vim
+  Generating rplugin.vim failed!
+cannot build derivation '/nix/store/d6x4nicvwx8jq9zy2fl2d6c6hs98541g-nvim.drv': 1 dependencies couldn't be built
+```
