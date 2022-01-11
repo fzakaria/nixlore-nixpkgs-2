@@ -1,38 +1,62 @@
 From: "Dominik Schrempf" <dominik.schrempf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kodi.packages.orftvthek: 0.12.3-1 -> 0.12.3+matrix.1
-Date: Tue, 11 Jan 2022 11:27:37 +0000
-Message-ID: <154523.patch.b2fce43a6170@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kodi.packages.xbmcswift2: init at 19.0.7
+Date: Tue, 11 Jan 2022 11:27:38 +0000
+Message-ID: <154523.patch.be7888d72619@nixpkgs.nixlore.dev>
 In-Reply-To: <154523@nixpkgs.nixlore.dev>
 References: <154523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154523/commits/b2fce43a6170b2f7cbedf7d9c03362a3d8112148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154523/commits/be7888d726197ebd1a86b32460194d93e26a8e01
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/addons/orftvthek/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../video/kodi/addons/xbmcswift2/default.nix  | 25 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/xbmcswift2/default.nix
 
-diff --git a/pkgs/applications/video/kodi/addons/orftvthek/default.nix b/pkgs/applications/video/kodi/addons/orftvthek/default.nix
-index 56f25ddc9d12..c1abb00d0a30 100644
---- a/pkgs/applications/video/kodi/addons/orftvthek/default.nix
-+++ b/pkgs/applications/video/kodi/addons/orftvthek/default.nix
-@@ -3,13 +3,13 @@
- buildKodiAddon rec {
-   pname = "orftvthek";
-   namespace = "plugin.video.orftvthek";
--  version = "0.12.3-1";
-+  version = "0.12.3+matrix.1";
+diff --git a/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix b/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix
+new file mode 100644
+index 000000000000..7d435521f06c
+--- /dev/null
++++ b/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildKodiAddon, fetchFromGitHub }:
++
++buildKodiAddon rec {
++  pname = "xbmcswift2";
++  namespace = "script.module.xbmcswift2";
++  version = "19.0.7";
++
++  src = fetchFromGitHub {
++    owner = "XBMC-Addons";
++    repo = namespace;
++    rev = version;
++    sha256 = "sha256-Z+rHz3wncoNvV1pwhRzJFB/X0H6wdfwg88otVh27wg8=";
++  };
++
++  passthru = {
++    pythonPath = "lib";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/XBMC-Addons/script.module.xbmcswift2";
++    description = "Framework to ease development of Kodi addons";
++    license = licenses.gpl3Only;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index 7c9327f697f2..685461b3efec 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -160,4 +160,6 @@ let self = rec {
  
-   src = fetchFromGitHub {
-     owner = "s0faking";
-     repo = namespace;
-     rev = version;
--    sha256 = "sha256-+J1NtmjbDWtS8d4nO9P/lR5GNmvtc1YjTW+bulGaU2Q=";
-+    sha256 = "sha256-GB9VkC9Vbi7TJXl/vF3ViF/tAcHGH0KxYQ0zkfMLZCY=";
-   };
+   websocket = callPackage ../applications/video/kodi/addons/websocket { };
  
-   propagatedBuildInputs = [
++  xbmcswift2 = callPackage ../applications/video/kodi/addons/xbmcswift2 { };
++
+ }; in self
