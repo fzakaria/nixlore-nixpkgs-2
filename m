@@ -1,13 +1,13 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefox: fix cross compilation
-Date: Mon, 10 Jan 2022 16:03:51 +0000
-Message-ID: <147986.rc781325797@nixpkgs.nixlore.dev>
-In-Reply-To: <147986.patch.f6c57619358d@nixpkgs.nixlore.dev>
-References: <147986@nixpkgs.nixlore.dev> <147986.patch.f6c57619358d@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jan 2022 00:19:49 +0000
+Message-ID: <147986.rc781670976@nixpkgs.nixlore.dev>
+In-Reply-To: <147986.rc781325797@nixpkgs.nixlore.dev>
+References: <147986@nixpkgs.nixlore.dev> <147986.rc781325797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147986#discussion_r781325797
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147986#discussion_r781670976
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  configurePlatforms = [ ];
 
-Why is this needed?
+https://github.com/NixOS/nixpkgs/blob/640239d7d6414d98c0ab286d76d6bd8962df938b/pkgs/applications/networking/browsers/firefox/common.nix#L285
