@@ -1,15 +1,15 @@
-From: "tomcur" <tomcur@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: fix test with gnupg 2.3
-Date: Tue, 11 Jan 2022 13:24:06 +0000
-Message-ID: <154547.c1009961203@nixpkgs.nixlore.dev>
-In-Reply-To: <154547@nixpkgs.nixlore.dev>
-References: <154547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: remove superfluous darwin postInstall make
+Date: Tue, 11 Jan 2022 13:24:11 +0000
+Message-ID: <154403.merged.1641907451@nixpkgs.nixlore.dev>
+In-Reply-To: <154403@nixpkgs.nixlore.dev>
+References: <154403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154547#issuecomment-1009961203
-X-GitHub-Login: tomcur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154403
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, works for me. :+1:
+Merged into master as 0eee9d1067cf5d7f0c49b5b16fe89b09e5f3f105.
