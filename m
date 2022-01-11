@@ -1,22 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: fix test with gnupg 2.3
-Date: Tue, 11 Jan 2022 13:49:44 +0000
-Message-ID: <154547.rc782159537@nixpkgs.nixlore.dev>
-In-Reply-To: <154547.rc782147272@nixpkgs.nixlore.dev>
-References: <154547@nixpkgs.nixlore.dev> <154547.rc782147272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-minimap: 0.6.2 -> 0.6.4
+Date: Tue, 11 Jan 2022 13:56:33 +0000
+Message-ID: <154424.merged.1641909393@nixpkgs.nixlore.dev>
+In-Reply-To: <154424@nixpkgs.nixlore.dev>
+References: <154424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154547#discussion_r782159537
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154424
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-> @@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
->      sha256 = "wfLO7kf2iXESItcgWvKj/npKnYwy5OCyStZviN9qR9M=";
->    };
->  
-> +  patches = [ ./test-fix-support-for-gpgsm-in-gnupg-2.3.patch ];
-
-added link to mailing list post
+Merged into master as c37140b4536f7e6cc8471e966c9046a3ae12efcb.
