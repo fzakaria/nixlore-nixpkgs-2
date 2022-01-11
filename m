@@ -1,73 +1,40 @@
-From: "1000teslas" <47207223+1000teslas@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] isabelle: patch jni libs for nitpick
-Date: Tue, 11 Jan 2022 10:59:41 +0000
-Message-ID: <154513.patch.a4b6785de97e@nixpkgs.nixlore.dev>
-In-Reply-To: <154513@nixpkgs.nixlore.dev>
-References: <154513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: expose -L flag
+Date: Tue, 11 Jan 2022 11:01:24 +0000
+Message-ID: <154514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154513/commits/a4b6785de97e0f0524281647671cee7ce23a911c
-X-GitHub-Login: sledgehammervampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154514
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/isabelle/default.nix        | 31 ++++++++++++-------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+###### Motivation for this change
+By default, `nix build` only displays the full build logs when building from a flake when the `-L` option is specified. This PR exposes the `-L` flag for nixos-rebuild.
 
-diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
-index 419293c9bbbb..5427f42a7588 100644
---- a/pkgs/applications/science/logic/isabelle/default.nix
-+++ b/pkgs/applications/science/logic/isabelle/default.nix
-@@ -7,18 +7,22 @@ stdenv.mkDerivation rec {
- 
-   dirname = "Isabelle${version}";
- 
--  src = if stdenv.isDarwin
--    then fetchurl {
--      url = "https://isabelle.in.tum.de/website-${dirname}/dist/${dirname}_macos.tar.gz";
--      sha256 = "0n1ls9vwf0ps1x8zpb7c1xz1wkasgvc34h5bz280hy2z6iqwmwbc";
--    }
--    else fetchurl {
--      url = "https://isabelle.in.tum.de/website-${dirname}/dist/${dirname}_linux.tar.gz";
--      sha256 = "0jfaqckhg388jh9b4msrpkv6wrd6xzlw18m0bngbby8k8ywalp9i";
--    };
-+  src =
-+    if stdenv.isDarwin
-+    then
-+      fetchurl
-+        {
-+          url = "https://isabelle.in.tum.de/website-${dirname}/dist/${dirname}_macos.tar.gz";
-+          sha256 = "0n1ls9vwf0ps1x8zpb7c1xz1wkasgvc34h5bz280hy2z6iqwmwbc";
-+        }
-+    else
-+      fetchurl {
-+        url = "https://isabelle.in.tum.de/website-${dirname}/dist/${dirname}_linux.tar.gz";
-+        sha256 = "0jfaqckhg388jh9b4msrpkv6wrd6xzlw18m0bngbby8k8ywalp9i";
-+      };
- 
-   buildInputs = [ polyml z3 veriT vampire eprover-ho ]
--             ++ lib.optionals (!stdenv.isDarwin) [ nettools java ];
-+    ++ lib.optionals (!stdenv.isDarwin) [ nettools java ];
- 
-   sourceRoot = dirname;
- 
-@@ -69,12 +73,15 @@ stdenv.mkDerivation rec {
-     for comp in contrib/jdk* contrib/polyml-* contrib/z3-* contrib/verit-* contrib/vampire-* contrib/e-*; do
-       rm -rf $comp/x86*
-     done
--    '' + (if ! stdenv.isLinux then "" else ''
-+  '' + (if ! stdenv.isLinux then "" else ''
-     arch=${if stdenv.hostPlatform.system == "x86_64-linux" then "x86_64-linux" else "x86-linux"}
-     for f in contrib/*/$arch/{bash_process,epclextract,nunchaku,SPASS,zipperposition}; do
-       patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) "$f"
-     done
--    '');
-+    for d in contrib/kodkodi-*/jni/$arch; do
-+      patchelf --set-rpath "${lib.concatStringsSep ":" [ "${java}/lib/openjdk/lib/server" "${stdenv.cc.cc.lib}/lib" ]}" $d/*.so
-+    done
-+  '');
- 
-   installPhase = ''
-     mkdir -p $out/bin
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154514
+base-commit: 678079b3bf57c40ded66d53a70abf41c392563d3
