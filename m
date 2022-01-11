@@ -1,19 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixops: fix
-Date: Tue, 11 Jan 2022 23:57:32 +0000
-Message-ID: <154653.c1010484678@nixpkgs.nixlore.dev>
-In-Reply-To: <154653@nixpkgs.nixlore.dev>
-References: <154653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python3Packages.funcsigs: disable tests, avoid unittest2
+Date: Tue, 11 Jan 2022 23:58:45 +0000
+Message-ID: <154658.rc782612436@nixpkgs.nixlore.dev>
+In-Reply-To: <154658.rc782606029@nixpkgs.nixlore.dev>
+References: <154658@nixpkgs.nixlore.dev> <154658.rc782606029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154653#issuecomment-1010484678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154658#discussion_r782612436
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > nixops already has a few dependencies vendored. can we just move these packages into the nixops directory.?
-> 
-> Why would we? These are the last versions supporting Python 2 and I'm pretty sure nixops will be removed from Nixpkgs at the same time as python2.
+> diff --git a/pkgs/development/python-modules/funcsigs/default.nix b/pkgs/development/python-modules/funcsigs/default.nix
+> @@ -11,11 +11,14 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  buildInputs = [ unittest2 ];
+> -
+>    # https://github.com/testing-cabal/funcsigs/issues/10
+>    patches = lib.optional (isPyPy && isPy3k) [ ./fix-pypy3-tests.patch ];
+>  
+> +  # requires, unittest2 and package hasn't been maintained since 2013
+> +  doCheck = false;
 
-We've been "close to releasing nixops v2" for 18+ months... I don't think there's a huge desire to get nixops2 out the door, when most of the active contributors just use nixopsUnstable anyway.
+I didn't make a PR for funcsigs, just `deprecation`
