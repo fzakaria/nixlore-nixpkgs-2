@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] noto-fonts-cjk: add missing serif font
-Date: Tue, 11 Jan 2022 16:51:19 +0000
-Message-ID: <145767.rc782344225@nixpkgs.nixlore.dev>
-In-Reply-To: <145767.patch.bd8132ac625d@nixpkgs.nixlore.dev>
-References: <145767@nixpkgs.nixlore.dev> <145767.patch.bd8132ac625d@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jan 2022 17:04:16 +0000
+Message-ID: <145767.rc782355487@nixpkgs.nixlore.dev>
+In-Reply-To: <145767.rc782344225@nixpkgs.nixlore.dev>
+References: <145767@nixpkgs.nixlore.dev> <145767.rc782344225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145767#discussion_r782344225
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145767#discussion_r782355487
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    typeface = "Sans";
 > +    version = "2.004";
 
-Where is this 2.004 version listed?
+In the [commit messages](https://github.com/googlefonts/noto-cjk/commits/main), the [README](https://github.com/googlefonts/noto-cjk/blob/main/Sans/NEWS.md), and probably also in the font file itself.
