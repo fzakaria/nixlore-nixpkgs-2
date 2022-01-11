@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylaunches: 1.2.0 -> 1.2.1
-Date: Tue, 11 Jan 2022 23:54:36 +0000
-Message-ID: <154681.c1010483320@nixpkgs.nixlore.dev>
-In-Reply-To: <154681@nixpkgs.nixlore.dev>
-References: <154681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixops: fix
+Date: Tue, 11 Jan 2022 23:55:40 +0000
+Message-ID: <154653.c1010483769@nixpkgs.nixlore.dev>
+In-Reply-To: <154653@nixpkgs.nixlore.dev>
+References: <154653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154681#issuecomment-1010483320
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154653#issuecomment-1010483769
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154681` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > nixops already has a few dependencies vendored. can we just move these packages into the nixops directory.?
+> 
+> Why would we? These are the last versions supporting Python 2 and I'm pretty sure nixops will be removed from Nixpkgs at the same time as python2.
 
-  2 packages built:
-
-- python310Packages.pylaunches
-- python39Packages.pylaunches
+I prioritize getting rid of python2 over getting rid of nixops. I really want to see python2Packages go away.
