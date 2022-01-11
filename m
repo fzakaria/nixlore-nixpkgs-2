@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nscd service: fix ordering and start automatically
-Date: Tue, 11 Jan 2022 17:47:41 +0000
-Message-ID: <154320.merged.1641923261@nixpkgs.nixlore.dev>
-In-Reply-To: <154320@nixpkgs.nixlore.dev>
-References: <154320@nixpkgs.nixlore.dev>
+Subject: Re: nscd not starting on boot
+Date: Tue, 11 Jan 2022 17:50:49 +0000
+Message-ID: <154306.c1010213442@nixpkgs.nixlore.dev>
+In-Reply-To: <154306@nixpkgs.nixlore.dev>
+References: <154306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154320
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154306#issuecomment-1010213442
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d9eea6d7686476f666d45d4da088a3dfa846952.
+Fixed by https://github.com/NixOS/nixpkgs/pull/154320.
