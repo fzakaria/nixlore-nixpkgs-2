@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] COPYING: 2021 -> 2022
-Date: Tue, 11 Jan 2022 22:51:24 +0000
-Message-ID: <154662.merged.1641941484@nixpkgs.nixlore.dev>
-In-Reply-To: <154662@nixpkgs.nixlore.dev>
-References: <154662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixops: fix
+Date: Tue, 11 Jan 2022 22:58:44 +0000
+Message-ID: <154653.c1010442026@nixpkgs.nixlore.dev>
+In-Reply-To: <154653@nixpkgs.nixlore.dev>
+References: <154653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154662
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154653#issuecomment-1010442026
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 801c111fb7ec3383187442b9c5edd62560464880.
+nixops already has a few dependencies vendored. can we just move these packages into the nixops directory.?
