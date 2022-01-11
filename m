@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] linux_latest: 5.15.12 -> 5.16
-Date: Tue, 11 Jan 2022 20:06:08 +0000
-Message-ID: <154301.c1010318670@nixpkgs.nixlore.dev>
-In-Reply-To: <154301@nixpkgs.nixlore.dev>
-References: <154301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: 2021.20210408 -> 2021.20211227
+Date: Tue, 11 Jan 2022 20:06:24 +0000
+Message-ID: <154105.r849662646@nixpkgs.nixlore.dev>
+In-Reply-To: <154105@nixpkgs.nixlore.dev>
+References: <154105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154301#issuecomment-1010318670
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154105#pullrequestreview-849662646
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt do you think the batman update should be backported?
+Changes requested.
+
+Thanks! This looks good to me. Unfortunately I can't test it properly right now, but I don't see why this should be held back, it is quite harmless.
+
+(It may cause a regression in LaTeXML, though.)
