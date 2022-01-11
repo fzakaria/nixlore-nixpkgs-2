@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victor-mono: 1.5.1 -> 1.5.2
-Date: Tue, 11 Jan 2022 05:03:11 +0000
-Message-ID: <154428.patch.8cc125972e56@nixpkgs.nixlore.dev>
-In-Reply-To: <154428@nixpkgs.nixlore.dev>
-References: <154428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] csv-diff: init at 1.1
+Date: Tue, 11 Jan 2022 05:05:08 +0000
+Message-ID: <154099.rc781760663@nixpkgs.nixlore.dev>
+In-Reply-To: <154099.patch.c8e1167333e2@nixpkgs.nixlore.dev>
+References: <154099@nixpkgs.nixlore.dev> <154099.patch.c8e1167333e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154428/commits/8cc125972e56d0c730554e5f312622d75e106d28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154099#discussion_r781760663
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/victor-mono/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/dictdiffer/default.nix b/pkgs/development/python-modules/dictdiffer/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    pytest-isort
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/inveniosoftware/dictdiffer";
+> +    description = "A helper module that helps you to diff and patch dictionaries";
+> +    license = licenses.mit;
+> +    maintainers = [ ];
 
-diff --git a/pkgs/data/fonts/victor-mono/default.nix b/pkgs/data/fonts/victor-mono/default.nix
-index 68f437a8fc8d..45873e1b7f96 100644
---- a/pkgs/data/fonts/victor-mono/default.nix
-+++ b/pkgs/data/fonts/victor-mono/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- 
- let
--  version = "1.5.1";
-+  version = "1.5.2";
- in
- fetchzip {
-   name = "victor-mono-${version}";
-@@ -21,7 +21,7 @@ fetchzip {
-     unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
-   '';
- 
--  sha256 = "sha256-FHahUp/Ghjv6fwsjj1giVPlAIXRMSZCSLcVMiMHvV3A=";
-+  sha256 = "sha256-cNDZh0P/enmoKL/6eHzkgl5ghtai2K9cTgWMVmm8GIA=";
- 
-   meta = with lib; {
-     description = "Free programming font with cursive italics and ligatures";
+Please add yourself as a maintainer when adding a new package.
+
+https://nixos.org/manual/nixpkgs/stable/#reviewing-contributions-new-packages
