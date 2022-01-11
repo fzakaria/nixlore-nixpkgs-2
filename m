@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.datadog: 0.42.0 -> 0.43.0
-Date: Tue, 11 Jan 2022 09:17:46 +0000
-Message-ID: <154487.patch.889b4e140477@nixpkgs.nixlore.dev>
-In-Reply-To: <154487@nixpkgs.nixlore.dev>
-References: <154487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma-applet-commandoutput: init at 2022-01-11
+Date: Tue, 11 Jan 2022 09:19:04 +0000
+Message-ID: <154485.rc781937376@nixpkgs.nixlore.dev>
+In-Reply-To: <154485.rc781934379@nixpkgs.nixlore.dev>
+References: <154485@nixpkgs.nixlore.dev> <154485.rc781934379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154487/commits/889b4e140477c92074f1d50941362f46b7fe65bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154485#discussion_r781937376
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datadog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/plasma-applet-commandoutput/default.nix b/pkgs/applications/misc/plasma-applet-commandoutput/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    sha256 = "0hg5i8yq159263yz7jyhpi893c5c2kl59w03p9nnpw656xr6102b";
+> +  };
+> +
+> +  # Adds the CMakeLists.txt not provided by upstream
+> +  patches = [ ./cmake.patch ];
+> +  postPatch = "rm build";
+> +  nativeBuildInputs = [ cmake extra-cmake-modules ];
+> +  buildInputs = [ plasma-framework kwindowsystem plasma-pa ];
 
-diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
-index a24f726e346d..c15e673fa3ed 100644
---- a/pkgs/development/python-modules/datadog/default.nix
-+++ b/pkgs/development/python-modules/datadog/default.nix
-@@ -17,11 +17,11 @@
- 
- buildPythonPackage rec {
-   pname = "datadog";
--  version = "0.42.0";
-+  version = "0.43.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-em+sF6fQnxiDq5pFzk/3oWqhpes8xMbN2sf4xT59Hps=";
-+    sha256 = "1f2123083d9e1add6f238c62714b76ac2fc134d7d1c435cd82b976487b191b96";
-   };
- 
-   postPatch = ''
+Ah, sure :laughing:
