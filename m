@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Taskserver not available after reboot
-Date: Sun, 09 Jan 2022 12:38:30 +0000
-Message-ID: <108662.closed.1641731910@nixpkgs.nixlore.dev>
-In-Reply-To: <108662@nixpkgs.nixlore.dev>
-References: <108662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/redshift: use config file instead of passing parameters, using RFC42
+Date: Tue, 11 Jan 2022 19:08:03 +0000
+Message-ID: <108739.c1010275103@nixpkgs.nixlore.dev>
+In-Reply-To: <108739@nixpkgs.nixlore.dev>
+References: <108739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108662
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108739#issuecomment-1010275103
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing some old PRs of mine.
