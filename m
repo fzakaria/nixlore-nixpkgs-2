@@ -1,39 +1,35 @@
 From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/connman: remove syslog.target
-Date: Tue, 11 Jan 2022 18:51:09 +0000
-Message-ID: <154633.patch.963f17c95885@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/aesmd: remove syslog.target
+Date: Tue, 11 Jan 2022 18:51:10 +0000
+Message-ID: <154633.patch.c74e40fb3e1e@nixpkgs.nixlore.dev>
 In-Reply-To: <154633@nixpkgs.nixlore.dev>
 References: <154633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154633/commits/963f17c958855a2454bfaee7b600938373799012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154633/commits/c74e40fb3e1efca3932bd4cbe6ea472764b6e1f2
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/connman.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/services/security/aesmd.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/networking/connman.nix b/nixos/modules/services/networking/connman.nix
-index c626945ccd0c..4d012e525693 100644
---- a/nixos/modules/services/networking/connman.nix
-+++ b/nixos/modules/services/networking/connman.nix
-@@ -100,7 +100,7 @@ in {
-     systemd.services.connman = {
-       description = "Connection service";
-       wantedBy = [ "multi-user.target" ];
--      after = [ "syslog.target" ] ++ lib.optional enableIwd "iwd.service";
-+      after = lib.optional enableIwd "iwd.service";
-       requires = lib.optional enableIwd "iwd.service";
-       serviceConfig = {
-         Type = "dbus";
-@@ -119,7 +119,6 @@ in {
-     systemd.services.connman-vpn = lib.mkIf cfg.enableVPN {
-       description = "ConnMan VPN service";
-       wantedBy = [ "multi-user.target" ];
--      after = [ "syslog.target" ];
-       before = [ "connman.service" ];
-       serviceConfig = {
-         Type = "dbus";
+diff --git a/nixos/modules/services/security/aesmd.nix b/nixos/modules/services/security/aesmd.nix
+index 8b3f010d7c4d..8c474a3fcb1f 100644
+--- a/nixos/modules/services/security/aesmd.nix
++++ b/nixos/modules/services/security/aesmd.nix
+@@ -104,11 +104,7 @@ in
+         description = "Intel Architectural Enclave Service Manager";
+         wantedBy = [ "multi-user.target" ];
+ 
+-        after = [
+-          "auditd.service"
+-          "network.target"
+-          "syslog.target"
+-        ];
++        after = [ "auditd.service" "network.target" ];
+ 
+         environment = {
+           NAME = "aesm_service";
