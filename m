@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpx: 1.1.4 -> 1.1.5
-Date: Tue, 11 Jan 2022 10:12:59 +0000
-Message-ID: <154496.c1009800177@nixpkgs.nixlore.dev>
-In-Reply-To: <154496@nixpkgs.nixlore.dev>
-References: <154496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assh: 2.12.1 -> 2.12.2
+Date: Tue, 11 Jan 2022 10:13:15 +0000
+Message-ID: <154371.r848947232@nixpkgs.nixlore.dev>
+In-Reply-To: <154371@nixpkgs.nixlore.dev>
+References: <154371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154496#issuecomment-1009800177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154371#pullrequestreview-848947232
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- httpx
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
