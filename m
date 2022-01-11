@@ -1,278 +1,59 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/78] binutils: add patch for CVE-2021-45078
-Date: Tue, 11 Jan 2022 09:28:47 +0000
-Message-ID: <154489.patch.b04e5f4d1b21@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/78] gmp: add patch for CVE-2021-43618
+Date: Tue, 11 Jan 2022 09:28:48 +0000
+Message-ID: <154489.patch.44856a6551de@nixpkgs.nixlore.dev>
 In-Reply-To: <154489@nixpkgs.nixlore.dev>
 References: <154489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154489/commits/b04e5f4d1b21fca14227d5edc2fa0bdf4a7907a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154489/commits/44856a6551de310ab5fc729405a132caa1f94514
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bcf076104ac84a190fe11f6a1c3a66aa8e6ebede)
+(cherry picked from commit d35c79a419f49277fd4b7e55e69c16607b7a8a65)
 ---
- .../tools/misc/binutils/CVE-2021-45078.patch  | 239 ++++++++++++++++++
- .../tools/misc/binutils/default.nix           |   1 +
- 2 files changed, 240 insertions(+)
- create mode 100644 pkgs/development/tools/misc/binutils/CVE-2021-45078.patch
+ .../libraries/gmp/6.2.1-CVE-2021-43618.patch  | 19 +++++++++++++++++++
+ pkgs/development/libraries/gmp/6.x.nix        |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch
 
-diff --git a/pkgs/development/tools/misc/binutils/CVE-2021-45078.patch b/pkgs/development/tools/misc/binutils/CVE-2021-45078.patch
+diff --git a/pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch b/pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch
 new file mode 100644
-index 000000000000..af1c95fac806
+index 000000000000..eec8206dba05
 --- /dev/null
-+++ b/pkgs/development/tools/misc/binutils/CVE-2021-45078.patch
-@@ -0,0 +1,239 @@
-+based on upstream https://sourceware.org/git/?p=binutils-gdb.git;a=patch;h=161e87d12167b1e36193385485c1f6ce92f74f02;hp=d5c94731766bf4f276146fd29c1df8eebc2aaf69
++++ b/pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch
+@@ -0,0 +1,19 @@
++https://gmplib.org/repo/gmp-6.2/raw-rev/561a9c25298e
 +
-+adapted by ris to apply to 2.35.2 (simply capitalizing booleans)
-+
-+diff --git a/binutils/stabs.c b/binutils/stabs.c
-+index 274bfb0e7fa..83ee3ea5fa4 100644
-+--- a/binutils/stabs.c
-++++ b/binutils/stabs.c
-+@@ -202,7 +202,7 @@ static debug_type stab_find_type (void *, struct stab_handle *, const int *);
-+ static bool stab_record_type
-+   (void *, struct stab_handle *, const int *, debug_type);
-+ static debug_type stab_xcoff_builtin_type
-+-  (void *, struct stab_handle *, int);
-++  (void *, struct stab_handle *, unsigned int);
-+ static debug_type stab_find_tagged_type
-+   (void *, struct stab_handle *, const char *, int, enum debug_type_kind);
-+ static debug_type *stab_demangle_argtypes
-+@@ -3496,166 +3496,167 @@ stab_record_type (void *dhandle ATTRIBUTE_UNUSED, struct stab_handle *info,
++diff -r e1fd9db13b47 -r 561a9c25298e mpz/inp_raw.c
++--- a/mpz/inp_raw.c	Tue Dec 22 23:49:51 2020 +0100
+++++ b/mpz/inp_raw.c	Thu Oct 21 19:06:49 2021 +0200
++@@ -88,8 +88,11 @@
 + 
-+ static debug_type
-+ stab_xcoff_builtin_type (void *dhandle, struct stab_handle *info,
-+-			 int typenum)
-++			 unsigned int typenum)
-+ {
-+   debug_type rettype;
-+   const char *name;
++   abs_csize = ABS (csize);
 + 
-+-  if (typenum >= 0 || typenum < -XCOFF_TYPE_COUNT)
-++  typenum = -typenum - 1;
-++  if (typenum >= XCOFF_TYPE_COUNT)
+++  if (UNLIKELY (abs_csize > ~(mp_bitcnt_t) 0 / 8))
+++    return 0; /* Bit size overflows */
+++
++   /* round up to a multiple of limbs */
++-  abs_xsize = BITS_TO_LIMBS (abs_csize*8);
+++  abs_xsize = BITS_TO_LIMBS ((mp_bitcnt_t) abs_csize * 8);
++ 
++   if (abs_xsize != 0)
 +     {
-+-      fprintf (stderr, _("Unrecognized XCOFF type %d\n"), typenum);
-++      fprintf (stderr, _("Unrecognized XCOFF type %d\n"), -typenum - 1);
-+       return DEBUG_TYPE_NULL;
-+     }
-+-  if (info->xcoff_types[-typenum] != NULL)
-+-    return info->xcoff_types[-typenum];
-++  if (info->xcoff_types[typenum] != NULL)
-++    return info->xcoff_types[typenum];
-+ 
-+-  switch (-typenum)
-++  switch (typenum)
-+     {
-+-    case 1:
-++    case 0:
-+       /* The size of this and all the other types are fixed, defined
-+ 	 by the debugging format.  */
-+       name = "int";
-+       rettype = debug_make_int_type (dhandle, 4, FALSE);
-+       break;
-+-    case 2:
-++    case 1:
-+       name = "char";
-+       rettype = debug_make_int_type (dhandle, 1, FALSE);
-+       break;
-+-    case 3:
-++    case 2:
-+       name = "short";
-+       rettype = debug_make_int_type (dhandle, 2, FALSE);
-+       break;
-+-    case 4:
-++    case 3:
-+       name = "long";
-+       rettype = debug_make_int_type (dhandle, 4, FALSE);
-+       break;
-+-    case 5:
-++    case 4:
-+       name = "unsigned char";
-+       rettype = debug_make_int_type (dhandle, 1, TRUE);
-+       break;
-+-    case 6:
-++    case 5:
-+       name = "signed char";
-+       rettype = debug_make_int_type (dhandle, 1, FALSE);
-+       break;
-+-    case 7:
-++    case 6:
-+       name = "unsigned short";
-+       rettype = debug_make_int_type (dhandle, 2, TRUE);
-+       break;
-+-    case 8:
-++    case 7:
-+       name = "unsigned int";
-+       rettype = debug_make_int_type (dhandle, 4, TRUE);
-+       break;
-+-    case 9:
-++    case 8:
-+       name = "unsigned";
-+       rettype = debug_make_int_type (dhandle, 4, TRUE);
-+       break;
-+-    case 10:
-++    case 9:
-+       name = "unsigned long";
-+       rettype = debug_make_int_type (dhandle, 4, TRUE);
-+       break;
-+-    case 11:
-++    case 10:
-+       name = "void";
-+       rettype = debug_make_void_type (dhandle);
-+       break;
-+-    case 12:
-++    case 11:
-+       /* IEEE single precision (32 bit).  */
-+       name = "float";
-+       rettype = debug_make_float_type (dhandle, 4);
-+       break;
-+-    case 13:
-++    case 12:
-+       /* IEEE double precision (64 bit).  */
-+       name = "double";
-+       rettype = debug_make_float_type (dhandle, 8);
-+       break;
-+-    case 14:
-++    case 13:
-+       /* This is an IEEE double on the RS/6000, and different machines
-+ 	 with different sizes for "long double" should use different
-+ 	 negative type numbers.  See stabs.texinfo.  */
-+       name = "long double";
-+       rettype = debug_make_float_type (dhandle, 8);
-+       break;
-+-    case 15:
-++    case 14:
-+       name = "integer";
-+       rettype = debug_make_int_type (dhandle, 4, FALSE);
-+       break;
-+-    case 16:
-++    case 15:
-+       name = "boolean";
-+       rettype = debug_make_bool_type (dhandle, 4);
-+       break;
-+-    case 17:
-++    case 16:
-+       name = "short real";
-+       rettype = debug_make_float_type (dhandle, 4);
-+       break;
-+-    case 18:
-++    case 17:
-+       name = "real";
-+       rettype = debug_make_float_type (dhandle, 8);
-+       break;
-+-    case 19:
-++    case 18:
-+       /* FIXME */
-+       name = "stringptr";
-+       rettype = NULL;
-+       break;
-+-    case 20:
-++    case 19:
-+       /* FIXME */
-+       name = "character";
-+       rettype = debug_make_int_type (dhandle, 1, TRUE);
-+       break;
-+-    case 21:
-++    case 20:
-+       name = "logical*1";
-+       rettype = debug_make_bool_type (dhandle, 1);
-+       break;
-+-    case 22:
-++    case 21:
-+       name = "logical*2";
-+       rettype = debug_make_bool_type (dhandle, 2);
-+       break;
-+-    case 23:
-++    case 22:
-+       name = "logical*4";
-+       rettype = debug_make_bool_type (dhandle, 4);
-+       break;
-+-    case 24:
-++    case 23:
-+       name = "logical";
-+       rettype = debug_make_bool_type (dhandle, 4);
-+       break;
-+-    case 25:
-++    case 24:
-+       /* Complex type consisting of two IEEE single precision values.  */
-+       name = "complex";
-+       rettype = debug_make_complex_type (dhandle, 8);
-+       break;
-+-    case 26:
-++    case 25:
-+       /* Complex type consisting of two IEEE double precision values.  */
-+       name = "double complex";
-+       rettype = debug_make_complex_type (dhandle, 16);
-+       break;
-+-    case 27:
-++    case 26:
-+       name = "integer*1";
-+       rettype = debug_make_int_type (dhandle, 1, FALSE);
-+       break;
-+-    case 28:
-++    case 27:
-+       name = "integer*2";
-+       rettype = debug_make_int_type (dhandle, 2, FALSE);
-+       break;
-+-    case 29:
-++    case 28:
-+       name = "integer*4";
-+       rettype = debug_make_int_type (dhandle, 4, FALSE);
-+       break;
-+-    case 30:
-++    case 29:
-+       /* FIXME */
-+       name = "wchar";
-+       rettype = debug_make_int_type (dhandle, 2, FALSE);
-+       break;
-+-    case 31:
-++    case 30:
-+       name = "long long";
-+       rettype = debug_make_int_type (dhandle, 8, FALSE);
-+       break;
-+-    case 32:
-++    case 31:
-+       name = "unsigned long long";
-+       rettype = debug_make_int_type (dhandle, 8, TRUE);
-+       break;
-+-    case 33:
-++    case 32:
-+       name = "logical*8";
-+       rettype = debug_make_bool_type (dhandle, 8);
-+       break;
-+-    case 34:
-++    case 33:
-+       name = "integer*8";
-+       rettype = debug_make_int_type (dhandle, 8, FALSE);
-+       break;
-+@@ -3664,9 +3665,7 @@ stab_xcoff_builtin_type (void *dhandle, struct stab_handle *info,
-+     }
-+ 
-+   rettype = debug_name_type (dhandle, name, rettype);
-+-
-+-  info->xcoff_types[-typenum] = rettype;
-+-
-++  info->xcoff_types[typenum] = rettype;
-+   return rettype;
-+ }
-+ 
-+-- 
-+2.27.0
 +
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index a8c20bbd128f..0d7ff5a54656 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -85,6 +85,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
+index 6228b6aaab9e..f8f3e4f54086 100644
+--- a/pkgs/development/libraries/gmp/6.x.nix
++++ b/pkgs/development/libraries/gmp/6.x.nix
+@@ -19,6 +19,8 @@ let self = stdenv.mkDerivation rec {
+     sha256 = "0z2ddfiwgi0xbf65z4fg4hqqzlhv0cc6hdcswf3c6n21xdmk5sga";
+   };
  
-     ./CVE-2020-35448.patch
-     ./CVE-2021-3487.patch
-+    ./CVE-2021-45078.patch
-   ] ++ lib.optional stdenv.targetPlatform.isiOS ./support-ios.patch
-     ++ # This patch was suggested by Nick Clifton to fix
-        # https://sourceware.org/bugzilla/show_bug.cgi?id=16177
++  patches = [ ./6.2.1-CVE-2021-43618.patch ];
++
+   #outputs TODO: split $cxx due to libstdc++ dependency
+   # maybe let ghc use a version with *.so shared with rest of nixpkgs and *.a added
+   # - see #5855 for related discussion
