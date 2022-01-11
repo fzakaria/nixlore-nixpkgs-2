@@ -1,91 +1,41 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ftjam: init at 2.5.2
-Date: Tue, 11 Jan 2022 03:21:45 +0000
-Message-ID: <154402.patch.2ebe9dede8c4@nixpkgs.nixlore.dev>
-In-Reply-To: <154402@nixpkgs.nixlore.dev>
-References: <154402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh: remove superfluous darwin postInstall make
+Date: Tue, 11 Jan 2022 03:23:02 +0000
+Message-ID: <154403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154402/commits/2ebe9dede8c4da6dd61dc7c7b5500888923f2380
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154403
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/jam/ftjam.nix        | 52 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/tools/build-managers/jam/ftjam.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/jam/ftjam.nix b/pkgs/development/tools/build-managers/jam/ftjam.nix
-new file mode 100644
-index 000000000000..6007b67f148b
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/jam/ftjam.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, bison
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ftjam";
-+  version = "2.5.2";
-+
-+  src = fetchurl {
-+    url = "https://downloads.sourceforge.net/project/freetype/${pname}/${version}/${pname}-${version}.tar.bz2";
-+    hash = "sha256-6JdzUAqSkS3pGOn+v/q+S2vOedaa8ZRDX04DK4ptZqM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    bison
-+  ];
-+
-+  preConfigure = ''
-+    unset AR
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    make jam0
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    ./jam0 -j$NIX_BUILD_CORES -sBINDIR=$out/bin install
-+    mkdir -p $out/doc/jam
-+    cp *.html $out/doc/jam
-+
-+    runHook postInstall
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    homepage = "https://freetype.org/jam/";
-+    description = "Freetype's enhanced, backwards-compatible Jam clone";
-+    license = licenses.free;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.unix;
-+  };
-+}
-+# TODO: setup hook for Jam
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2189ee4ac55b..ec4ba647bc50 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14879,6 +14879,8 @@ with pkgs;
- 
-   jam = callPackage ../development/tools/build-managers/jam { };
- 
-+  ftjam = callPackage ../development/tools/build-managers/jam/ftjam.nix { };
-+
-   javacc = callPackage ../development/tools/parsing/javacc {
-     jdk = jdk8;
-   };
+Per https://github.com/NixOS/nixpkgs/pull/154302#discussion_r781676040, removing duplicative `make install` commands.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154403
+base-commit: 857f9d61b32d0fcd8d9b81ce0ad29d809faa0bc6
