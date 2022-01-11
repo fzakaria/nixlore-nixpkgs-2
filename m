@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.bleak: 0.13.0 -> 0.14.0
-Date: Tue, 11 Jan 2022 12:18:36 +0000
-Message-ID: <154535.patch.f11854122e95@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.idasen: 0.8.1 -> 0.8.2
+Date: Tue, 11 Jan 2022 12:18:37 +0000
+Message-ID: <154535.patch.c5d918a0dd3a@nixpkgs.nixlore.dev>
 In-Reply-To: <154535@nixpkgs.nixlore.dev>
 References: <154535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154535/commits/f11854122e95d3a442ed7d9fbc8140877ed46dbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154535/commits/c5d918a0dd3ab84e1f1014cf924b46584137db9f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bleak/default.nix | 4 ++--
+ pkgs/development/python-modules/idasen/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
-index d159811efbcc..431edac75dfa 100644
---- a/pkgs/development/python-modules/bleak/default.nix
-+++ b/pkgs/development/python-modules/bleak/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/python-modules/idasen/default.nix b/pkgs/development/python-modules/idasen/default.nix
+index 9031b7022d8e..b0e9b7d57065 100644
+--- a/pkgs/development/python-modules/idasen/default.nix
++++ b/pkgs/development/python-modules/idasen/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "bleak";
--  version = "0.13.0";
-+  version = "0.14.0";
+   pname = "idasen";
+-  version = "0.8.1";
++  version = "0.8.2";
+   format = "pyproject";
  
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1vnwk36qfws9amqrdaynf63dcj2gzxm0ns1l75hrczmd5j2ic1zb";
-+    sha256 = "b449cc63f769c2d219c67e23ffb9f3a5b5f23eb2d68d05878743dbed83a14360";
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "newAM";
+     repo = "idasen";
+     rev = "v${version}";
+-    sha256 = "122bhbc3zqqm4x1x7a7mydvxxjrdssnqyxyqg0lbgxgn5rm8wbdd";
++    sha256 = "sha256-s8CnYMUVl2VbGbVxICSaKH5DxTA+NP/zPX1z7vfMqi4=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
