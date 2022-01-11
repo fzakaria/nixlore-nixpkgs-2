@@ -1,16 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_latest: 5.15.12 -> 5.16
-Date: Tue, 11 Jan 2022 18:21:58 +0000
-Message-ID: <154237.c1010239005@nixpkgs.nixlore.dev>
-In-Reply-To: <154237@nixpkgs.nixlore.dev>
-References: <154237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parity-ui: drop broken package
+Date: Tue, 11 Jan 2022 18:23:31 +0000
+Message-ID: <154293.merged.1641925411@nixpkgs.nixlore.dev>
+In-Reply-To: <154293@nixpkgs.nixlore.dev>
+References: <154293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154237#issuecomment-1010239005
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154293
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be a little while for 5.16 support
-https://github.com/openzfs/zfs/issues/12926
+Merged into master as 26a427db4f0e71be03c578f6181e1d807b2fcef6.
