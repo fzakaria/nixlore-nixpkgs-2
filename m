@@ -1,27 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.irc: 19.0.1 -> 20.0.0
-Date: Tue, 11 Jan 2022 17:10:01 +0000
-Message-ID: <154462.r849494022@nixpkgs.nixlore.dev>
-In-Reply-To: <154462@nixpkgs.nixlore.dev>
-References: <154462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.smart-meter-texas: 0.4.7 -> 0.5.0
+Date: Tue, 11 Jan 2022 17:11:03 +0000
+Message-ID: <154454.r849495234@nixpkgs.nixlore.dev>
+In-Reply-To: <154454@nixpkgs.nixlore.dev>
+References: <154454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154462#pullrequestreview-849494022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154454#pullrequestreview-849495234
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-regression in downstream:
+LGTM
 
-```
-https://github.com/NixOS/nixpkgs/pull/154462
+Result of nixpkgs-review pr 154454 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-1 package failed to build:
-heisenbridge
+- python310Packages.smart-meter-texas
+- python39Packages.smart-meter-texas
 
-3 packages built:
-errbot python310Packages.irc python39Packages.irc
-```
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
