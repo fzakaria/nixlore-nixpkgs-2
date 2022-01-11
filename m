@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-software: 41.2 -> 41.3
-Date: Tue, 11 Jan 2022 15:50:43 +0000
-Message-ID: <154413.merged.1641916243@nixpkgs.nixlore.dev>
-In-Reply-To: <154413@nixpkgs.nixlore.dev>
-References: <154413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] isabelle: Prebuild HOL session
+Date: Tue, 11 Jan 2022 15:54:12 +0000
+Message-ID: <154272.c1010100224@nixpkgs.nixlore.dev>
+In-Reply-To: <154272@nixpkgs.nixlore.dev>
+References: <154272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154413
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154272#issuecomment-1010100224
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83455370854bcd3144fdad76afdc7a5cb3effdc0.
+But now, the build failure is back
