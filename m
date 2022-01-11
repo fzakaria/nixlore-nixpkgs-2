@@ -1,15 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meshtastic: 1.2.52 -> 1.2.53
-Date: Tue, 11 Jan 2022 23:41:29 +0000
-Message-ID: <154665.merged.1641944489@nixpkgs.nixlore.dev>
-In-Reply-To: <154665@nixpkgs.nixlore.dev>
-References: <154665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python3Packages.funcsigs: disable tests, avoid unittest2
+Date: Tue, 11 Jan 2022 23:42:00 +0000
+Message-ID: <154658.rc782606029@nixpkgs.nixlore.dev>
+In-Reply-To: <154658.patch.a259bff5da8f@nixpkgs.nixlore.dev>
+References: <154658@nixpkgs.nixlore.dev> <154658.patch.a259bff5da8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154665
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154658#discussion_r782606029
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4f501da158bbd3a761e355304cfd7d45e887100.
+> diff --git a/pkgs/development/python-modules/funcsigs/default.nix b/pkgs/development/python-modules/funcsigs/default.nix
+> @@ -11,11 +11,14 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  buildInputs = [ unittest2 ];
+> -
+>    # https://github.com/testing-cabal/funcsigs/issues/10
+>    patches = lib.optional (isPyPy && isPy3k) [ ./fix-pypy3-tests.patch ];
+>  
+> +  # requires, unittest2 and package hasn't been maintained since 2013
+> +  doCheck = false;
+
+```suggestion
+  # requires unittest2 and package hasn't been maintained since 2013
+  doCheck = false;
+```
+but why not apply your upstream PR using fetchpatch?
