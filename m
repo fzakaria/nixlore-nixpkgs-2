@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qodem: init at 1.0.1
-Date: Tue, 11 Jan 2022 17:19:41 +0000
-Message-ID: <154553.merged.1641921581@nixpkgs.nixlore.dev>
-In-Reply-To: <154553@nixpkgs.nixlore.dev>
-References: <154553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python*Packages.unittest2: mark as disabled for python310 and onwards
+Date: Tue, 11 Jan 2022 17:20:08 +0000
+Message-ID: <154264.c1010187234@nixpkgs.nixlore.dev>
+In-Reply-To: <154264@nixpkgs.nixlore.dev>
+References: <154264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154553
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154264#issuecomment-1010187234
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49c8bee3168a3266461203519933a018031d4ab9.
+I think I would rather have `python310Packages.unittest2` return `null`, as addition of it is a hard failure.
