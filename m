@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] b3sum: 1.2.0 -> 1.3.0
-Date: Tue, 11 Jan 2022 01:49:24 +0000
-Message-ID: <154376.patch.0081189a9c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <154376@nixpkgs.nixlore.dev>
-References: <154376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-21.11] firefox{,-bin}: 95.0.2 -> 96.0; firefox-91-esr: 91.4.1esr -> 91.5.0esr
+Date: Tue, 11 Jan 2022 01:52:10 +0000
+Message-ID: <154377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154376/commits/0081189a9c5abb057ceda8766ffbc2931ddf61d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154377
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/b3sum/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #154354.
 
-diff --git a/pkgs/tools/security/b3sum/default.nix b/pkgs/tools/security/b3sum/default.nix
-index b6792763c231..0445739fd8dd 100644
---- a/pkgs/tools/security/b3sum/default.nix
-+++ b/pkgs/tools/security/b3sum/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "b3sum";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchCrate {
-     inherit version pname;
--    sha256 = "sha256-v6OCUXes8jaBh+sKqj1yCNOTb1NQY/ENGzKf5XWGZ3w=";
-+    sha256 = "sha256-mnX5ZetwOo0VMBIOqJEBpqnSX6EqBEO7qwfgtGclReQ=";
-   };
- 
--  cargoSha256 = "sha256-y5QVgu716p8TFoEeWIzX9aJWeT3FKwlh5vUQkKR6pdE=";
-+  cargoSha256 = "sha256-SUoreAuWLxtBWmFdLDviDz16oVDB2ubTY3a3m+t8xx0=";
- 
-   meta = {
-     description = "BLAKE3 cryptographic hash function";
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154377
+base-commit: b2168f22fd68bb01345dcd374dae266da51d479b
