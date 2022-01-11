@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mani: 0.10.0 -> 0.11.1
-Date: Tue, 11 Jan 2022 18:32:01 +0000
-Message-ID: <154630.patch.c85f70c4b1d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mani: set proper version
+Date: Tue, 11 Jan 2022 18:32:02 +0000
+Message-ID: <154630.patch.e9108b86b7c5@nixpkgs.nixlore.dev>
 In-Reply-To: <154630@nixpkgs.nixlore.dev>
 References: <154630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154630/commits/c85f70c4b1d23be2935729eb19f02c09a362250a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154630/commits/e9108b86b7c57913c8c6183ed6e5841f3437ac68
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/mani/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/mani/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/tools/mani/default.nix b/pkgs/development/tools/mani/default.nix
-index 8cfebb34861e..0f50ea25f157 100644
+index 0f50ea25f157..1615c798286c 100644
 --- a/pkgs/development/tools/mani/default.nix
 +++ b/pkgs/development/tools/mani/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "mani";
--  version = "0.10.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "alajmo";
-     repo = "mani";
-     rev = "v${version}";
--    sha256 = "sha256-9rcgPeYFHdIN73K0zGPEHqFFLFkVYkNYRXJ+0/Zo4zI=";
-+    sha256 = "sha256-9SvjgXQADDNyv8O9KKE3gKXu67Nz5LepayUXSbWwEoY=";
-   };
- 
--  vendorSha256 = "sha256-ZivzDfjx2djzS0Xm3GISK3zpB5fUUMgy2o4Ti1Z9wMM=";
-+  vendorSha256 = "sha256-cuAZN08A2nND9d4c9w+kTqiMB9yaJ49Q0aT/V0J9FRw=";
+@@ -15,6 +15,8 @@ buildGoModule rec {
  
    nativeBuildInputs = [ installShellFiles makeWrapper ];
  
++  ldflags = [ "-s" "-w" "-X github.com/alajmo/mani/cmd.version=${version}" ];
++
+   postInstall = ''
+     installShellCompletion --cmd mani \
+       --bash <($out/bin/mani completion bash) \
