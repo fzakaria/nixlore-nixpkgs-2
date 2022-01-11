@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3d: remove
-Date: Tue, 11 Jan 2022 18:24:00 +0000
-Message-ID: <153448.merged.1641925440@nixpkgs.nixlore.dev>
-In-Reply-To: <153448@nixpkgs.nixlore.dev>
-References: <153448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glew: switch to use cmake
+Date: Tue, 11 Jan 2022 19:13:57 +0000
+Message-ID: <153548.merged.1641928437@nixpkgs.nixlore.dev>
+In-Reply-To: <153548@nixpkgs.nixlore.dev>
+References: <153548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153448
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153548
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d49c9728041c88e644795a9bd70f0a11dbf4fd73.
+Merged into master as e7ae60adea586dbdb812f990fe773a510607e495.
