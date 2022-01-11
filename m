@@ -1,52 +1,50 @@
-From: "legendofmiracles" <legendofmiracles@protonmail.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chart-testing: install shell completion
-Date: Tue, 11 Jan 2022 03:41:16 +0000
-Message-ID: <154410.patch.128359aeca4a@nixpkgs.nixlore.dev>
-In-Reply-To: <154410@nixpkgs.nixlore.dev>
-References: <154410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] verible: init at 0.0-1789-g43d1b6fe
+Date: Tue, 11 Jan 2022 03:46:28 +0000
+Message-ID: <154411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154410/commits/128359aeca4ae0b07efa4912ef051a3d0e054431
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154411
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/helm/chart-testing/default.nix  | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Initial addition of verible, a suite of SystemVerilog development
+tools such as linting, formatting and a language server.
 
-diff --git a/pkgs/applications/networking/cluster/helm/chart-testing/default.nix b/pkgs/applications/networking/cluster/helm/chart-testing/default.nix
-index 484f873a91ea..2f6dcbe01446 100644
---- a/pkgs/applications/networking/cluster/helm/chart-testing/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/chart-testing/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
- 
- buildGoModule rec {
-   pname = "chart-testing";
-@@ -26,9 +26,16 @@ buildGoModule rec {
-     "-X github.com/helm/chart-testing/v3/ct/cmd.BuildDate=19700101-00:00:00"
-   ];
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   postInstall = ''
-     install -Dm644 -t $out/etc/ct etc/chart_schema.yaml
-     install -Dm644 -t $out/etc/ct etc/lintconf.yaml
-+
-+    installShellCompletion --cmd ct \
-+      --bash <($out/bin/ct completion bash) \
-+      --zsh <($out/bin/ct completion zsh) \
-+      --fish <($out/bin/ct completion fish) \
-   '';
- 
-   meta = with lib; {
-@@ -36,5 +43,6 @@ buildGoModule rec {
-     homepage = "https://github.com/helm/chart-testing";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ atkinschang ];
-+    mainProgram = "ct";
-   };
- }
+https://github.com/chipsalliance/verible
+
+(I am also one of the maintainers of the Verible project)
+
+Signed-off-by: Henner Zeller <h.zeller@acm.org>
+
+###### Motivation for this change
+
+Doing hardware development on nix, these SystemVerilog development tools are very useful.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154411
+base-commit: 37b0c5d39a87a231886effbde814257182b5be0c
