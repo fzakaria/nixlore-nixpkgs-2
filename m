@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Move GCE config to google-guest-agent
-Date: Mon, 10 Jan 2022 20:57:44 +0000
-Message-ID: <150837.c1009335571@nixpkgs.nixlore.dev>
-In-Reply-To: <150837@nixpkgs.nixlore.dev>
-References: <150837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint.python.pkgs.costestimate: 3.3.0 -> 3.4.0
+Date: Tue, 11 Jan 2022 16:57:12 +0000
+Message-ID: <150662.merged.1641920232@nixpkgs.nixlore.dev>
+In-Reply-To: <150662@nixpkgs.nixlore.dev>
+References: <150662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150837#issuecomment-1009335571
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150662
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/GoogleCloudPlatform/guest-agent/pull/152.
+Merged into master as f977c72b7f634d2660dcddd6c71f8a849c16271b.
