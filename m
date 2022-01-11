@@ -1,34 +1,306 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] novnc: init at 1.3.0
-Date: Tue, 11 Jan 2022 14:11:48 +0000
-Message-ID: <153540.rc782182649@nixpkgs.nixlore.dev>
-In-Reply-To: <153540.r849233090@nixpkgs.nixlore.dev>
-References: <153540@nixpkgs.nixlore.dev> <153540.r849233090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glew: switch to use cmake
+Date: Tue, 11 Jan 2022 14:48:39 +0000
+Message-ID: <153548.c1010036426@nixpkgs.nixlore.dev>
+In-Reply-To: <153548@nixpkgs.nixlore.dev>
+References: <153548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153540#discussion_r782182649
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153548#issuecomment-1010036426
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/novnc/default.nix b/pkgs/data/misc/novnc/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "novnc";
-> +    repo = "noVNC";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Z+bks7kcwj+Z3uf/t0u25DnGOM60QhSH6uuoIi59jqU=";
-> +  };
-> +
+Result of `nixpkgs-review pr 153548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This package comes with no configure or build scripts; so, include the lines below.
+  11 packages marked as broken and skipped:
 
-```suggestion
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.osmosdr
+- hyper-haskell
+- octave-jit
+- octavePackages.fem-fenics
+- octavePackages.vibes
+- octavePackages.vrml
+- openspace
+- opentoonz
 
-  dontConfigure = true;
-  dontBuild = true;
+  10 packages failed to build:
 
-```
+- bumblebee
+- frogatto
+- kicad-small
+- kicad-unstable-small
+- lutris
+- lutris-free
+- opendungeons
+- python38Packages.kicad
+- python39Packages.kicad
+- virtualgl
+
+  261 packages built:
+
+- EmptyEpsilon
+- afterstep
+- alsa-tools
+- antsimulator
+- attract-mode
+- avogadro2
+- avogadrolibs
+- blender
+- bzflag
+- capture
+- chipmunk
+- chromium-bsu
+- clementine
+- clementineUnfree
+- colmap
+- colmapWithCuda
+- colobot
+- crowbar
+- csfml
+- csound
+- csound-qt
+- cubicsdr
+- digikam
+- dillo
+- dolphin-emu
+- dolphin-emu-beta
+- dolphin-emu-primehack
+- dump1090
+- dwarf-fortress (dwarf-fortress-packages.dwarf-fortress ,dwarf-fortress-packages.dwarf-fortress_0_47_05)
+- dwarf-fortress-packages.dwarf-fortress-full
+- dwarf-fortress-packages.dwarf-fortress-original
+- dwarf-fortress-packages.dwarf-fortress_0_43_05
+- dwarf-fortress-packages.dwarf-fortress_0_44_05
+- dwarf-fortress-packages.dwarf-fortress_0_44_09
+- dwarf-fortress-packages.dwarf-fortress_0_44_10
+- dwarf-fortress-packages.dwarf-fortress_0_44_11
+- dwarf-fortress-packages.dwarf-fortress_0_44_12
+- dwarf-fortress-packages.dwarf-fortress_0_47_01
+- dwarf-fortress-packages.dwarf-fortress_0_47_02
+- dwarf-fortress-packages.dwarf-fortress_0_47_04
+- dwarf-therapist (dwarf-fortress-packages.dwarf-therapist)
+- enblend-enfuse
+- endless-sky
+- ensemble-chorus
+- eureka-editor
+- exrdisplay
+- extremetuxracer
+- faust2csound
+- fileshelter
+- fldigi
+- fllog
+- flmsg
+- flpsed
+- flrig
+- fltk (fltk13)
+- fltk14
+- fluxus
+- flwrap
+- freeorion
+- gama
+- gem
+- giac-with-xcas
+- giada
+- giph
+- gl-gsync-demo
+- glew
+- glew-egl
+- gmsh
+- gnss-sdr
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.limesdr
+- gnuradio3_8Packages.osmosdr
+- gource
+- gplates
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- guvcview
+- haskellPackages.dear-imgui
+- haskellPackages.monomer
+- haskellPackages.nanovg
+- hepmc3
+- hugin
+- hyperrogue
+- ja2-stracciatella
+- jwm-settings-manager
+- k3d
+- liblinphone
+- libretro.dolphin
+- librsb
+- lightspark
+- limesuite
+- linphone
+- liquidwar
+- lmms
+- logstalgia
+- maim
+- mars
+- mediastreamer
+- mediastreamer-openh264
+- megaglest
+- mesa-demos
+- meshlab
+- methane
+- minc_widgets
+- mindustry
+- mindustry-wayland
+- monado
+- msilbc
+- mup
+- new-session-manager
+- octave
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.geometry
+- octavePackages.gsl
+- octavePackages.image
+- octavePackages.image-acquisition
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.level-set
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.mapping
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.ocl
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.parallel
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.sparsersb
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tisean
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- openbrf
+- openclonk
+- opencolorio
+- opencsg
+- openems
+- openhmd
+- openmsx
+- openrw
+- openscad
+- openspades
+- opensubdiv
+- openwebrx
+- openxray
+- pangolin
+- patchmatrix
+- paulstretch
+- pb_cli
+- performous
+- pioneer
+- pixelnuke
+- posterazor
+- pothos
+- ppsspp
+- prusa-slicer
+- pymol
+- python38Packages.fipy
+- python38Packages.hepmc3
+- python38Packages.python-csxcad
+- python38Packages.python-openems
+- python38Packages.soapysdr-with-plugins
+- python39Packages.fipy
+- python39Packages.hepmc3
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- python39Packages.soapysdr-with-plugins
+- qradiolink
+- qstopmotion
+- quesoglc
+- rakarrack
+- recapp
+- renpy
+- retroarchFull
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- root
+- rpcs3
+- rtl_433
+- scorched3d
+- sdrangel
+- sdrpp
+- seaview
+- sfml
+- shadered
+- simplenes
+- slade
+- sladeUnstable
+- slop
+- soapysdr-with-plugins
+- solfege
+- solvespace
+- sony-headphones-client
+- spring
+- springLobby
+- stepmania
+- super-slicer (super-slicer-latest)
+- superTux
+- superTuxKart
+- tigervnc
+- trigger
+- tulip
+- unvanquished
+- urh
+- vbam
+- vcv-rack
+- virtualglLib
+- welle-io
+- wt (wt4)
+- wt3
+- xautoclick
+- yaxg
+- yoda-with-root
+- yoshimi
+- zandronum
+- zynaddsubfx-fltk
