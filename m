@@ -1,27 +1,22 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodi.packages.arteplussept: init at 1.1.1
-Date: Tue, 11 Jan 2022 13:32:41 +0000
-Message-ID: <154523.rc782145787@nixpkgs.nixlore.dev>
-In-Reply-To: <154523.rc782126927@nixpkgs.nixlore.dev>
-References: <154523@nixpkgs.nixlore.dev> <154523.rc782126927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: fix test with gnupg 2.3
+Date: Tue, 11 Jan 2022 13:34:42 +0000
+Message-ID: <154547.rc782147272@nixpkgs.nixlore.dev>
+In-Reply-To: <154547.patch.b0770408976e@nixpkgs.nixlore.dev>
+References: <154547@nixpkgs.nixlore.dev> <154547.patch.b0770408976e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154523#discussion_r782145787
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154547#discussion_r782147272
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix b/pkgs/applications/video/kodi/addons/xbmcswift2/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  passthru = {
-> +    pythonPath = "lib";
-> +  };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/XBMC-Addons/script.module.xbmcswift2";
-> +    description = "Framework to ease development of Kodi addons";
-> +    license = licenses.gpl3;
+> diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+> @@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "wfLO7kf2iXESItcgWvKj/npKnYwy5OCyStZviN9qR9M=";
+>    };
+>  
+> +  patches = [ ./test-fix-support-for-gpgsm-in-gnupg-2.3.patch ];
 
-Hm, it doesn't state anything. So I guess it is gpl3Only?
+Can you add a link to the upstream PR/ML, so we can track when it has landed upstream?
