@@ -1,43 +1,42 @@
-From: "piegames" <git@piegames.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! nixos/heisenbridge: Improve hardening
-Date: Tue, 11 Jan 2022 21:36:53 +0000
-Message-ID: <154659.patch.d9172e7a1ad7@nixpkgs.nixlore.dev>
-In-Reply-To: <154659@nixpkgs.nixlore.dev>
-References: <154659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidia_x11_beta: 495.29.05 -> 510.39.01
+Date: Tue, 11 Jan 2022 21:52:13 +0000
+Message-ID: <154660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154659/commits/d9172e7a1ad77f08d05e82a2298e7615dd826653
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154660
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/heisenbridge.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Got released earlier today:
 
-diff --git a/nixos/modules/services/misc/heisenbridge.nix b/nixos/modules/services/misc/heisenbridge.nix
-index 79af5f42766c..7ce8a23d9af1 100644
---- a/nixos/modules/services/misc/heisenbridge.nix
-+++ b/nixos/modules/services/misc/heisenbridge.nix
-@@ -177,9 +177,9 @@ in
-         User = "heisenbridge";
-         Group = "heisenbridge";
-         RuntimeDirectory = "heisenbridge";
--        RuntimeDirectoryMode = "0755";
-+        RuntimeDirectoryMode = "0700";
-         StateDirectory = "heisenbridge";
--        StateDirectoryMode = "755";
-+        StateDirectoryMode = "0755";
- 
-         ProtectSystem = "strict";
-         ProtectHome = true;
-@@ -204,7 +204,7 @@ in
-         NoNewPrivileges = true;
-         LockPersonality = true;
-         RestrictRealtime = true;
--        SystemCallFilter = "@system-service";
-+        SystemCallFilter = ["@system-service" "~@priviledged" "@chown"];
-         SystemCallArchitectures = "native";
-         RestrictAddressFamilies = "AF_INET AF_INET6";
-       };
+https://www.nvidia.com/Download/driverResults.aspx/184911/en-us
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154660
+base-commit: bceba2b4220dab149a9dfe2409568399621f5767
