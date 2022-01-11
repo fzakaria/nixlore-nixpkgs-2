@@ -1,15 +1,20 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] haskellPackages: update stackage and hackage
-Date: Tue, 11 Jan 2022 07:13:59 +0000
-Message-ID: <153536.merged.1641885239@nixpkgs.nixlore.dev>
-In-Reply-To: <153536@nixpkgs.nixlore.dev>
-References: <153536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] novnc: init at 1.3.0
+Date: Tue, 11 Jan 2022 09:26:16 +0000
+Message-ID: <153540.c1009754549@nixpkgs.nixlore.dev>
+In-Reply-To: <153540@nixpkgs.nixlore.dev>
+References: <153540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153536
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153540#issuecomment-1009754549
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14921f050ab1342f3215537898d21085b7ee1111.
+> * it suggests the following install script. Can you follow this recipe?
+>       > install -Dm755 utils/novnc_proxy "$out/bin/novnc"
+>       > install -dm755 "$out/share/webapps/novnc/"
+>       > cp -a app core po vendor vnc.html karma.conf.js package.json vnc_lite.html "$out/share/webapps/novnc/"
+
+I do agree with this. It makes sense to install the static content to a sub-directory so there is room to easily add other types of stuff (e.g., the helper scripts) in the future.
