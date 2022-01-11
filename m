@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meshtastic: 1.2.52 -> 1.2.53
-Date: Tue, 11 Jan 2022 22:32:41 +0000
-Message-ID: <154665.c1010418194@nixpkgs.nixlore.dev>
-In-Reply-To: <154665@nixpkgs.nixlore.dev>
-References: <154665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Displaylink 55beta evdi v1100
+Date: Tue, 11 Jan 2022 22:34:29 +0000
+Message-ID: <154647.c1010419364@nixpkgs.nixlore.dev>
+In-Reply-To: <154647@nixpkgs.nixlore.dev>
+References: <154647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154665#issuecomment-1010418194
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154647#issuecomment-1010419364
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154665` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We have already bumped android-udev-rules in 9fd9e5e56e1aee370af97731c191c8f7572dcb2a.
 
-  2 packages built:
-
-- python310Packages.meshtastic
-- python39Packages.meshtastic
+Can you split your `notmuch` patch into a separate PR? It would be nice to test DisplayLink update on a real piece of hardware first given it's a beta.
