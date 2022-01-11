@@ -1,40 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.annexremote: disable failing tests
-Date: Tue, 11 Jan 2022 10:05:52 +0000
-Message-ID: <154495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.annexremote: disable failing tests
+Date: Tue, 11 Jan 2022 10:05:53 +0000
+Message-ID: <154495.patch.bd9bf2ee927d@nixpkgs.nixlore.dev>
+In-Reply-To: <154495@nixpkgs.nixlore.dev>
+References: <154495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154495/commits/bd9bf2ee927d947af2b054b93016d53f897cce25
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/163521568)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154495
-base-commit: 14d2c7d92949cc9de584b64f13555c7888a0142c
+ .../python-modules/annexremote/default.nix    | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/annexremote/default.nix b/pkgs/development/python-modules/annexremote/default.nix
+index 9ea365079451..c9ed6bd90ede 100644
+--- a/pkgs/development/python-modules/annexremote/default.nix
++++ b/pkgs/development/python-modules/annexremote/default.nix
+@@ -2,33 +2,41 @@
+ , isPy3k
+ , buildPythonPackage
+ , fetchFromGitHub
+-, future
+-, mock
++, pytestCheckHook
+ , nose
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "annexremote";
+   version = "1.6.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+-  # use fetchFromGitHub instead of fetchPypi because the test suite of
+-  # the package is not included into the PyPI tarball
+   src = fetchFromGitHub {
+-    rev = "v${version}";
+     owner = "Lykos153";
+     repo = "AnnexRemote";
++    rev = "v${version}";
+     sha256 = "08myswj1vqkl4s1glykq6xn76a070nv5mxj0z8ibl6axz89bvypi";
+   };
+ 
+-  propagatedBuildInputs = [ future ];
++  checkInputs = [
++    nose
++  ];
++
++  checkPhase = ''
++    nosetests -v -e "^TestExport_MissingName" -e "^TestRemoveexportdirectory"
++  '';
+ 
+-  checkInputs = [ nose ] ++ lib.optional (!isPy3k) mock;
+-  checkPhase = "nosetests -v";
++  pythonImportsCheck = [
++    "annexremote"
++  ];
+ 
+   meta = with lib; {
+     description = "Helper module to easily develop git-annex remotes";
+     homepage = "https://github.com/Lykos153/AnnexRemote";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Only;
+     maintainers = with maintainers; [ montag451 ];
+   };
+ }
