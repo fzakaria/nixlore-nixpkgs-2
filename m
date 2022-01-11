@@ -1,25 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.chiavdf: 1.0.3 -> 1.0.4
-Date: Tue, 11 Jan 2022 14:55:35 +0000
-Message-ID: <154525.r849293601@nixpkgs.nixlore.dev>
-In-Reply-To: <154525@nixpkgs.nixlore.dev>
-References: <154525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.loguru: disable failing tests
+Date: Tue, 11 Jan 2022 15:01:00 +0000
+Message-ID: <154549.merged.1641913260@nixpkgs.nixlore.dev>
+In-Reply-To: <154549@nixpkgs.nixlore.dev>
+References: <154549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154525#pullrequestreview-849293601
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154549
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 154525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- chia
-- python310Packages.chiavdf
-- python39Packages.chiavdf
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+Merged into master as c91d81b9d817cf6fcc8bd496d0e54bb334b5d761.
