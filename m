@@ -1,33 +1,23 @@
-From: "Alexander Krimm" <A.Krimm@gsi.de>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conan: remove PyYAML version restriction
-Date: Tue, 11 Jan 2022 18:55:29 +0000
-Message-ID: <154635.patch.cafdc8d1cd2f@nixpkgs.nixlore.dev>
-In-Reply-To: <154635@nixpkgs.nixlore.dev>
-References: <154635@nixpkgs.nixlore.dev>
+Subject: Re: cdemu: missing Dbus service (regression)
+Date: Tue, 11 Jan 2022 18:59:33 +0000
+Message-ID: <154613.c1010268097@nixpkgs.nixlore.dev>
+In-Reply-To: <154613@nixpkgs.nixlore.dev>
+References: <154613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154635/commits/cafdc8d1cd2f2e8605766ce68c3bd12310c510ba
-X-GitHub-Login: wirew0rm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154613#issuecomment-1010268097
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/conan/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Thanks for the report, I've also already wondered what broke ...
 
-diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
-index 95994e0924db..41ea5a0e377a 100644
---- a/pkgs/development/tools/build-managers/conan/default.nix
-+++ b/pkgs/development/tools/build-managers/conan/default.nix
-@@ -99,6 +99,10 @@ in newPython.pkgs.buildPythonApplication rec {
-   # Not enabled right now due to time constraints/failing tests that I didn't have time to track down
-   doCheck = false;
- 
-+  postPatch = ''
-+    substituteInPlace conans/requirements.txt --replace 'PyYAML>=3.11, <6.0' 'PyYAML>=3.11'
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://conan.io";
-     description = "Decentralized and portable C/C++ package manager";
+I think what may have changed is that cdemu has stopped installing a service file. See Section 14 in [its README](https://github.com/cdemu/cdemu/tree/master/cdemu-daemon)
+
+Fortunately, it still provides [examples](https://github.com/cdemu/cdemu/tree/master/cdemu-daemon/service-example), so it shouldn't be too hard to generate a service file on our own.
+
+From a quick glance, I see two ways:
+1) rely on the nixos module, to have dbus activate a systemd service, as in the example
+2) come up with a dbus - only solution, similar as before
