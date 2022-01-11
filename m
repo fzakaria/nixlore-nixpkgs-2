@@ -1,23 +1,25 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: split2flac: broken (but not developed anymore, remove?)
-Date: Tue, 11 Jan 2022 13:29:07 +0000
-Message-ID: <154555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qodem: init at 1.0.1
+Date: Tue, 11 Jan 2022 13:29:10 +0000
+Message-ID: <154553.rc782142908@nixpkgs.nixlore.dev>
+In-Reply-To: <154553.patch.7a981b212678@nixpkgs.nixlore.dev>
+References: <154553@nixpkgs.nixlore.dev> <154553.patch.7a981b212678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154555
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154553#discussion_r782142908
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`split2flac` fails to compile on `nixos-unstable` because of a broken Python 2 dependency (`pytest-forked`).
+> diff --git a/pkgs/tools/networking/qodem/default.nix b/pkgs/tools/networking/qodem/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, stdenv, fetchFromGitHub, autoconf, automake, ncurses, SDL, gpm, miniupnpc }:
+> +stdenv.mkDerivation rec {
 
-### Additional context
-According to the github home page, `split2flac` is not anymore developed and replaced by `unflac`, see https://git.sr.ht/~ft/unflac,
+[nit] by convention there's usually a newline after the arguments list
 
-### Notify maintainers
-@jfrankenau
+```suggestion
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/154555
+stdenv.mkDerivation rec {
+```
