@@ -1,27 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] JupyterHub module improvements
-Date: Tue, 11 Jan 2022 17:42:19 +0000
-Message-ID: <154598.rc782388668@nixpkgs.nixlore.dev>
-In-Reply-To: <154598.rc782380929@nixpkgs.nixlore.dev>
-References: <154598@nixpkgs.nixlore.dev> <154598.rc782380929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfs: 1.3.1 -> 1.4.0
+Date: Tue, 11 Jan 2022 17:46:37 +0000
+Message-ID: <154605.c1010209952@nixpkgs.nixlore.dev>
+In-Reply-To: <154605@nixpkgs.nixlore.dev>
+References: <154605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154598#discussion_r782388668
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154605#issuecomment-1010209952
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sudospawner/default.nix b/pkgs/development/python-modules/sudospawner/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +, jupyterhub
-> +, notebook
-> +, escapism
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "sudospawner";
-> +  version = "0.5.2";
+Result of `nixpkgs-review pr 154605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/pull/154617 and https://github.com/NixOS/nixpkgs/pull/154618.
+  1 package built:
+
+- lfs
