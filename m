@@ -1,31 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python3Packages.funcsigs: disable tests, avoid unittest2
-Date: Tue, 11 Jan 2022 23:42:00 +0000
-Message-ID: <154658.rc782606029@nixpkgs.nixlore.dev>
-In-Reply-To: <154658.patch.a259bff5da8f@nixpkgs.nixlore.dev>
-References: <154658@nixpkgs.nixlore.dev> <154658.patch.a259bff5da8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.708 -> 2.0.710
+Date: Tue, 11 Jan 2022 23:42:05 +0000
+Message-ID: <154671.merged.1641944525@nixpkgs.nixlore.dev>
+In-Reply-To: <154671@nixpkgs.nixlore.dev>
+References: <154671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154658#discussion_r782606029
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154671
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/funcsigs/default.nix b/pkgs/development/python-modules/funcsigs/default.nix
-> @@ -11,11 +11,14 @@ buildPythonPackage rec {
-> [...]
->  
-> -  buildInputs = [ unittest2 ];
-> -
->    # https://github.com/testing-cabal/funcsigs/issues/10
->    patches = lib.optional (isPyPy && isPy3k) [ ./fix-pypy3-tests.patch ];
->  
-> +  # requires, unittest2 and package hasn't been maintained since 2013
-> +  doCheck = false;
-
-```suggestion
-  # requires unittest2 and package hasn't been maintained since 2013
-  doCheck = false;
-```
-but why not apply your upstream PR using fetchpatch?
+Merged into master as b31ddd801644de2d1ee95b6200c91c226f282cf1.
