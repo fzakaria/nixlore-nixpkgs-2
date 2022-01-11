@@ -1,27 +1,15 @@
-From: "coolshaurya" <coolshaurya@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SwayNotificationCenter: init at 0.3
-Date: Tue, 11 Jan 2022 11:07:05 +0000
-Message-ID: <154259.rc782040932@nixpkgs.nixlore.dev>
-In-Reply-To: <154259.patch.ec3c2071785f@nixpkgs.nixlore.dev>
-References: <154259@nixpkgs.nixlore.dev> <154259.patch.ec3c2071785f@nixpkgs.nixlore.dev>
+Subject: Re: neovim setup broken on unstable
+Date: Tue, 11 Jan 2022 11:10:16 +0000
+Message-ID: <154299.c1009857011@nixpkgs.nixlore.dev>
+In-Reply-To: <154299@nixpkgs.nixlore.dev>
+References: <154299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154259#discussion_r782040932
-X-GitHub-Login: coolshaurya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154299#issuecomment-1009857011
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/swaynotificationcenter/default.nix b/pkgs/applications/misc/swaynotificationcenter/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ gobject-introspection meson ninja pkg-config vala wrapGAppsHook ];
-> +
-> +  buildInputs = [ dbus dbus-glib gdk-pixbuf glib gtk-layer-shell gtk3 json-glib libhandy librsvg ];
-> +
-> +  meta = with lib; {
-> +    description = "A simple notification daemon with a gui built for Sway";
-
-nitpick 😄: gui should be uppercase "GUI"
+I'd love to, but I don't even know where the bug comes from and dumping my multi-hundret vim setup in there sounds like a bad idea... or do you have an idea how to approach this in a way so that I don't have to just "dump and pray"? :laughing:
