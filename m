@@ -1,19 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] amaranth{,-soc,-boards}: update and rename from nmigen, glasgow: unstable-2021-03-02 -> unstable-2021-12-12
-Date: Tue, 11 Jan 2022 10:47:02 +0000
-Message-ID: <153163.c1009838691@nixpkgs.nixlore.dev>
-In-Reply-To: <153163@nixpkgs.nixlore.dev>
-References: <153163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi-ffmpeg-codecs: 94.0.4606.50 -> 97.0.4692.56
+Date: Tue, 11 Jan 2022 11:07:45 +0000
+Message-ID: <153247.r849012027@nixpkgs.nixlore.dev>
+In-Reply-To: <153247@nixpkgs.nixlore.dev>
+References: <153247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153163#issuecomment-1009838691
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153247#pullrequestreview-849012027
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LibreSOC will likely continue to use M-Labs's nmigen, as it contains changes not in amaranth AFAIK. It would be nice for me if you instead of removing nmigen, leave it as-is (with me as maintainer possibly, maintainers.l-as). I don't feel strongly against using amaranth as a dependency for glasgow etc.
+Approved.
 
-we dont have M-Labs nmigen packaged. 
+It also LGTM for the moment. Let's merge this PR to fix the current issue.
 
-this pr does not remove any packages.
+Reviewed-by: romildo <romildo@users.noreply.github.com>
