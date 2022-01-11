@@ -1,40 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-powerlevel10k: 1.15.0 -> 1.16.0
-Date: Tue, 11 Jan 2022 23:44:48 +0000
-Message-ID: <154679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-powerlevel10k: 1.15.0 -> 1.16.0
+Date: Tue, 11 Jan 2022 23:44:49 +0000
+Message-ID: <154679.patch.159af50269a0@nixpkgs.nixlore.dev>
+In-Reply-To: <154679@nixpkgs.nixlore.dev>
+References: <154679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154679/commits/159af50269a077d3bbd61d050d083761baee2f0e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/romkatv/powerlevel10k/releases/tag/v1.16.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154679
-base-commit: ae9cb35195d3882d601c06d659002025b3d67132
+ pkgs/shells/zsh/zsh-powerlevel10k/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+index 419863044b5d..18315d879c96 100644
+--- a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
++++ b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+@@ -19,13 +19,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "powerlevel10k";
+-  version = "1.15.0";
++  version = "1.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "romkatv";
+     repo = "powerlevel10k";
+     rev = "v${version}";
+-    sha256 = "1b3j2riainx3zz4irww72z0pb8l8ymnh1903zpsy5wmjgb0wkcwq";
++    sha256 = "sha256-gSPCNLK733+9NWdalqUJ8nzkhoQxurXAYX9t4859j2s=";
+   };
+ 
+   patches = [
