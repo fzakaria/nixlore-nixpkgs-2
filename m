@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmixware: unstable-2019-02-19 -> unstable-2021-06-18
-Date: Tue, 11 Jan 2022 10:12:42 +0000
-Message-ID: <154493.merged.1641895962@nixpkgs.nixlore.dev>
-In-Reply-To: <154493@nixpkgs.nixlore.dev>
-References: <154493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.1.4 -> 1.1.5
+Date: Tue, 11 Jan 2022 10:12:59 +0000
+Message-ID: <154496.c1009800177@nixpkgs.nixlore.dev>
+In-Reply-To: <154496@nixpkgs.nixlore.dev>
+References: <154496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154493
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154496#issuecomment-1009800177
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cadafb359aa4239fad50a48675736a9cee2879a3.
+Result of `nixpkgs-review pr 154496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- httpx
