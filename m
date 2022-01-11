@@ -1,13 +1,13 @@
-From: "auth0-apopelane" <auth0-apopelane@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.onedark-nvim: init at 2021-11-30
-Date: Mon, 10 Jan 2022 23:06:47 +0000
-Message-ID: <153045.rc781641557@nixpkgs.nixlore.dev>
-In-Reply-To: <153045.patch.4b05200210ad@nixpkgs.nixlore.dev>
-References: <153045@nixpkgs.nixlore.dev> <153045.patch.4b05200210ad@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jan 2022 02:17:40 +0000
+Message-ID: <153045.rc781711322@nixpkgs.nixlore.dev>
+In-Reply-To: <153045.rc781641557@nixpkgs.nixlore.dev>
+References: <153045@nixpkgs.nixlore.dev> <153045.rc781641557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153045#discussion_r781641557
-X-GitHub-Login: auth0-apopelane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153045#discussion_r781711322
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  onedark-nvim = buildVimPluginFrom2Nix {
 
-@sei40kr @Mic92 this is a problem; there's an existing alias `onedark-nvim = onedarkpro-nvim`.
+@auth0-apopelane 
+Sorry, I'm going to send a PR to fix this as soon as I finish work. It will be a breaking change.
