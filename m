@@ -1,17 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: strawberry complains about missing gstreamer plugins
-Date: Tue, 11 Jan 2022 15:46:15 +0000
-Message-ID: <153595.c1010092471@nixpkgs.nixlore.dev>
-In-Reply-To: <153595@nixpkgs.nixlore.dev>
-References: <153595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dura: init at 0.1.0
+Date: Tue, 11 Jan 2022 16:16:56 +0000
+Message-ID: <153803.c1010124899@nixpkgs.nixlore.dev>
+In-Reply-To: <153803@nixpkgs.nixlore.dev>
+References: <153803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153595#issuecomment-1010092471
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153803#issuecomment-1010124899
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Alternatively, does it work when you switch the backend in the application to VLC (no rebuilding needed)?
-
-Yes that works.
+The code is miserably failing in all instances of ofBorg.
