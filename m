@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] gitlab: 14.6.0 -> 14.6.1
-Date: Mon, 10 Jan 2022 22:39:35 +0000
-Message-ID: <153811.merged.1641854375@nixpkgs.nixlore.dev>
-In-Reply-To: <153811@nixpkgs.nixlore.dev>
-References: <153811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polymc: init at 1.0.4
+Date: Tue, 11 Jan 2022 01:36:39 +0000
+Message-ID: <154051.c1009521450@nixpkgs.nixlore.dev>
+In-Reply-To: <154051@nixpkgs.nixlore.dev>
+References: <154051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153811
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154051#issuecomment-1009521450
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 71df0bba7a9627bec67a4fc2c1e17955fc423222.
+I rebased and split the commit as requested.
