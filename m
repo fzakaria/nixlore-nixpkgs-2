@@ -1,37 +1,42 @@
 From: "Ellie Hermaszewska" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/27] haskell.packages.ghc921.ghc-exactprint: 1.3.0 -> 1.4.1
-Date: Tue, 11 Jan 2022 07:15:31 +0000
-Message-ID: <154461.patch.770e39981bb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/27] haskell.packages.ghc921.ghc-lib-parser: 9.2.1.20211101 -> 9.2.1.20220109
+Date: Tue, 11 Jan 2022 07:15:32 +0000
+Message-ID: <154461.patch.93fd2b2a7d6b@nixpkgs.nixlore.dev>
 In-Reply-To: <154461@nixpkgs.nixlore.dev>
 References: <154461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154461/commits/770e39981bb472d3e2229fcdfe4884855944e729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154461/commits/93fd2b2a7d6b1de5ba228444ad7a9b44581266bd
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/haskell-modules/configuration-ghc-9.2.x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 24f6201e4564..9ce2b6b192a6 100644
+index 9ce2b6b192a6..1d163a099484 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -102,12 +102,12 @@ self: super: {
-   genvalidity-hspec = self.genvalidity-hspec_1_0_0_0;
-   ghc-byteorder = doJailbreak super.ghc-byteorder;
-   ghc-exactprint = overrideCabal (drv: {
--    # HACK: ghc-exactprint 1.3.0 is not buildable for GHC < 9.2,
-+    # HACK: ghc-exactprint 1.4.1 is not buildable for GHC < 9.2,
-     # but hackage2nix evaluates the cabal file with GHC 8.10.*,
-     # causing the build-depends to be skipped. Since the dependency
-     # list hasn't changed much since 0.6.4, we can just reuse the
-     # normal expression.
--    inherit (self.ghc-exactprint_1_3_0) src version;
-+    inherit (self.ghc-exactprint_1_4_1) src version;
-     revision = null; editedCabalFile = null;
-     libraryHaskellDepends = [
-       self.fail
+@@ -114,8 +114,8 @@ self: super: {
+       self.ordered-containers
+     ] ++ drv.libraryHaskellDepends or [];
+   }) super.ghc-exactprint;
+-  ghc-lib = self.ghc-lib_9_2_1_20211101;
+-  ghc-lib-parser = self.ghc-lib-parser_9_2_1_20211101;
++  ghc-lib = self.ghc-lib_9_2_1_20220109;
++  ghc-lib-parser = self.ghc-lib-parser_9_2_1_20220109;
+   ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_2_0_1;
+   hackage-security = doJailbreak super.hackage-security;
+   hashable = super.hashable_1_4_0_2;
+@@ -234,7 +234,7 @@ self: super: {
+         sha256 = "0hpp3iw7m7w2abr8vb86gdz3x6c8lj119zxln933k90ia7bmk8jc";
+       };
+     } (super.hlint_3_3_6.overrideScope (self: super: {
+-      ghc-lib-parser = self.ghc-lib-parser_9_2_1_20211101;
++      ghc-lib-parser = self.ghc-lib-parser_9_2_1_20220109;
+       ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_2_0_1;
+     }))
+   );
