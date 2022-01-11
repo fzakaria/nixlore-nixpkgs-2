@@ -1,29 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] csv-diff: init at 1.1
-Date: Tue, 11 Jan 2022 05:05:08 +0000
-Message-ID: <154099.rc781760663@nixpkgs.nixlore.dev>
-In-Reply-To: <154099.patch.c8e1167333e2@nixpkgs.nixlore.dev>
-References: <154099@nixpkgs.nixlore.dev> <154099.patch.c8e1167333e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.confluent-kafka: 1.7.0 -> 1.8.2
+Date: Tue, 11 Jan 2022 05:08:40 +0000
+Message-ID: <154406.r848605940@nixpkgs.nixlore.dev>
+In-Reply-To: <154406@nixpkgs.nixlore.dev>
+References: <154406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154099#discussion_r781760663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154406#pullrequestreview-848605940
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dictdiffer/default.nix b/pkgs/development/python-modules/dictdiffer/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    pytest-isort
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/inveniosoftware/dictdiffer";
-> +    description = "A helper module that helps you to diff and patch dictionaries";
-> +    license = licenses.mit;
-> +    maintainers = [ ];
+Approved.
 
-Please add yourself as a maintainer when adding a new package.
+LGTM
 
-https://nixos.org/manual/nixpkgs/stable/#reviewing-contributions-new-packages
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/154406
+
+1 package failed to build:
+python310Packages.streamz
+
+3 packages built:
+python310Packages.confluent-kafka python39Packages.confluent-kafka python39Packages.streamz
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
