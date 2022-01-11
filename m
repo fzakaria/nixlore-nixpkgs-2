@@ -1,15 +1,23 @@
 From: "waynevanson" <waynevanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.pkief.material-product-icons: init at 1.1.1
-Date: Tue, 11 Jan 2022 06:48:29 +0000
-Message-ID: <154430.c1009646337@nixpkgs.nixlore.dev>
-In-Reply-To: <154430@nixpkgs.nixlore.dev>
-References: <154430@nixpkgs.nixlore.dev>
+Subject: request: vscode-extensions.rust-lang.rust
+Date: Tue, 11 Jan 2022 06:50:16 +0000
+Message-ID: <154456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154430#issuecomment-1009646337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154456
 X-GitHub-Login: waynevanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #154423
+**Project description**
+Rust extension for Visual Studio Code
+
+**Metadata**
+* homepage URL: https://marketplace.visualstudio.com/items?itemName=rust-lang.rust
+* source URL: https://github.com/rust-lang/vscode-rust
+* license:  mit
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/154456
