@@ -1,27 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python3Packages.funcsigs: disable tests, avoid unittest2
-Date: Tue, 11 Jan 2022 23:58:45 +0000
-Message-ID: <154658.rc782612436@nixpkgs.nixlore.dev>
-In-Reply-To: <154658.rc782606029@nixpkgs.nixlore.dev>
-References: <154658@nixpkgs.nixlore.dev> <154658.rc782606029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mill: 0.9.11 -> 0.9.12
+Date: Tue, 11 Jan 2022 23:58:59 +0000
+Message-ID: <154634.r849847896@nixpkgs.nixlore.dev>
+In-Reply-To: <154634@nixpkgs.nixlore.dev>
+References: <154634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154658#discussion_r782612436
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154634#pullrequestreview-849847896
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/funcsigs/default.nix b/pkgs/development/python-modules/funcsigs/default.nix
-> @@ -11,11 +11,14 @@ buildPythonPackage rec {
-> [...]
->  
-> -  buildInputs = [ unittest2 ];
-> -
->    # https://github.com/testing-cabal/funcsigs/issues/10
->    patches = lib.optional (isPyPy && isPy3k) [ ./fix-pypy3-tests.patch ];
->  
-> +  # requires, unittest2 and package hasn't been maintained since 2013
-> +  doCheck = false;
+Approved.
 
-I didn't make a PR for funcsigs, just `deprecation`
+Result of `nixpkgs-review pr 154634` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mill
+
+Runs ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
