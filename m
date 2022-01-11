@@ -1,23 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bookstack: Improve configuration handling and fix issues
-Date: Tue, 11 Jan 2022 19:03:51 +0000
-Message-ID: <154564.rc782446267@nixpkgs.nixlore.dev>
-In-Reply-To: <154564.rc782229453@nixpkgs.nixlore.dev>
-References: <154564@nixpkgs.nixlore.dev> <154564.rc782229453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: exclude util-linux on darwin
+Date: Tue, 11 Jan 2022 19:09:32 +0000
+Message-ID: <154636.c1010276527@nixpkgs.nixlore.dev>
+In-Reply-To: <154636@nixpkgs.nixlore.dev>
+References: <154636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154564#discussion_r782446267
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154636#issuecomment-1010276527
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
-> @@ -228,6 +276,30 @@ in {
->        }
->      ];
->  
-> +    services.bookstack.config = lib.mapAttrs (_: lib.mkDefault) {
-> +      APP_KEY._secret = cfg.appKeyFile;
-
-yup, looks good :)
+@ofborg build zsh
