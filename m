@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android MTP issue in KDE: org.kde.kmtpd5: No such file or directory
-Date: Tue, 11 Jan 2022 05:35:18 +0000
-Message-ID: <151397.c1009615189@nixpkgs.nixlore.dev>
-In-Reply-To: <151397@nixpkgs.nixlore.dev>
-References: <151397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pkgs/pantheon: small cleanup
+Date: Tue, 11 Jan 2022 08:48:14 +0000
+Message-ID: <151501.c1009721506@nixpkgs.nixlore.dev>
+In-Reply-To: <151501@nixpkgs.nixlore.dev>
+References: <151501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151397#issuecomment-1009615189
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151501#issuecomment-1009721506
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding my $0.02 - KDE MTP support on NixOS has always been extremely flaky for me. Sometimes it works great, sometimes transfers terminate and yet again, sometimes MTP is is just completely broken (unable to connect to device). I understand that there are some changes in plasma 5.25 for this, but that's only happening mid 2022.
+Backported a399af5bb2bdf52d1c4d8babe5eacf30d12defaa to 21.11 in #154475
+
+Edit: fix wrong PR number
