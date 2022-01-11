@@ -1,41 +1,86 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/thelounge: add test
-Date: Tue, 11 Jan 2022 02:29:47 +0000
-Message-ID: <154388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/thelounge: add test
+Date: Tue, 11 Jan 2022 02:29:48 +0000
+Message-ID: <154388.patch.cf12e0e7ed02@nixpkgs.nixlore.dev>
+In-Reply-To: <154388@nixpkgs.nixlore.dev>
+References: <154388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154388/commits/cf12e0e7ed02b91b202e68d15f045b6982f22d71
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The Lounge didn't have a test.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154388
-base-commit: 74168b1feaf84b6ed4573e5adce7472b13791d8e
+ nixos/tests/all-tests.nix                  |  1 +
+ nixos/tests/thelounge.nix                  | 29 ++++++++++++++++++++++
+ pkgs/development/node-packages/default.nix |  3 ++-
+ 3 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/thelounge.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5ebe07ad3cb7..014542486f4f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -472,6 +472,7 @@ in
+   taskserver = handleTest ./taskserver.nix {};
+   telegraf = handleTest ./telegraf.nix {};
+   teleport = handleTest ./teleport.nix {};
++  thelounge = handleTest ./thelounge.nix {};
+   tiddlywiki = handleTest ./tiddlywiki.nix {};
+   tigervnc = handleTest ./tigervnc.nix {};
+   timezone = handleTest ./timezone.nix {};
+diff --git a/nixos/tests/thelounge.nix b/nixos/tests/thelounge.nix
+new file mode 100644
+index 000000000000..e9b85685bf2d
+--- /dev/null
++++ b/nixos/tests/thelounge.nix
+@@ -0,0 +1,29 @@
++import ./make-test-python.nix {
++  nodes = {
++    private = { config, pkgs, ... }: {
++      services.thelounge = {
++        enable = true;
++        plugins = [ pkgs.theLoungePlugins.themes.solarized ];
++      };
++    };
++
++    public = { config, pkgs, ... }: {
++      services.thelounge = {
++        enable = true;
++        public = true;
++      };
++    };
++  };
++
++  testScript = ''
++    start_all()
++
++    for machine in machines:
++      machine.wait_for_unit("thelounge.service")
++      machine.wait_for_open_port(9000)
++
++    private.wait_until_succeeds("journalctl -u thelounge.service | grep thelounge-theme-solarized")
++    private.wait_until_succeeds("journalctl -u thelounge.service | grep 'in private mode'")
++    public.wait_until_succeeds("journalctl -u thelounge.service | grep 'in public mode'")
++  '';
++}
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 2e7c6fc38cc3..82ad390ff609 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, nodejs, stdenv, applyPatches, fetchFromGitHub, fetchpatch, fetchurl }:
++{ pkgs, nodejs, stdenv, applyPatches, fetchFromGitHub, fetchpatch, fetchurl, nixosTests }:
+ 
+ let
+   inherit (pkgs) lib;
+@@ -442,6 +442,7 @@ let
+         echo /var/lib/thelounge > $out/lib/node_modules/thelounge/.thelounge_home
+         patch -d $out/lib/node_modules/thelounge -p1 < ${./thelounge-packages-path.patch}
+       '';
++      passthru.tests = { inherit (nixosTests) thelounge; };
+     };
+ 
+     yaml-language-server = super.yaml-language-server.override {
