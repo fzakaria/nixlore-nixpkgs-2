@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wsjtx: 2.5.3 -> 2.5.4
-Date: Tue, 11 Jan 2022 03:23:18 +0000
-Message-ID: <154404.patch.91d9a31e67e5@nixpkgs.nixlore.dev>
-In-Reply-To: <154404@nixpkgs.nixlore.dev>
-References: <154404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: fix build on darwin
+Date: Tue, 11 Jan 2022 03:24:38 +0000
+Message-ID: <154302.rc781731411@nixpkgs.nixlore.dev>
+In-Reply-To: <154302.rc781676040@nixpkgs.nixlore.dev>
+References: <154302@nixpkgs.nixlore.dev> <154302.rc781676040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154404/commits/91d9a31e67e5a18783a9b5c9da1edb9f6e09ab9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154302#discussion_r781731411
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/wsjtx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+> @@ -55,9 +55,11 @@ stdenv.mkDerivation {
+>    checkFlags = map (T: "TESTNUM=${T}") (lib.stringToCharacters "ABCDEVW");
+>  
+>    # XXX: think/discuss about this, also with respect to nixos vs nix-on-X
+> -  postInstall = ''
+> +  postInstall = lib.optionalString stdenv.isDarwin ''
+> +    make install.bin install.modules install.fns
 
-diff --git a/pkgs/applications/radio/wsjtx/default.nix b/pkgs/applications/radio/wsjtx/default.nix
-index 165ddfe8b372..c3e591aec07b 100644
---- a/pkgs/applications/radio/wsjtx/default.nix
-+++ b/pkgs/applications/radio/wsjtx/default.nix
-@@ -4,12 +4,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wsjtx";
--  version = "2.5.3";
-+  version = "2.5.4";
- 
-   # This is a "superbuild" tarball containing both wsjtx and a hamlib fork
-   src = fetchurl {
-     url = "http://physics.princeton.edu/pulsar/k1jt/wsjtx-${version}.tgz";
--    sha256 = "sha256-Dd99JBPn1TgPF8Yvqk+AZX8ZUuQjYS0Tx3y5A3VZsHw=";
-+    sha256 = "sha256-Gz84Rq0sCl9BAXi2YSdl1Z7mPbJJ62z8MyrOF/CjCJg=";
-   };
- 
-   # Hamlib builds with autotools, wsjtx builds with cmake
+Yes - I was so busy trying to fix the build I didn't even think about it. See #154403.
