@@ -1,17 +1,24 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry: remove qt for x86_64-darwin due to build issues with qt
-Date: Tue, 11 Jan 2022 23:18:07 +0000
-Message-ID: <153113.c1010453662@nixpkgs.nixlore.dev>
-In-Reply-To: <153113@nixpkgs.nixlore.dev>
-References: <153113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.nbsphinx: 0.8.7 -> 0.8.8
+Date: Tue, 11 Jan 2022 23:23:54 +0000
+Message-ID: <153061.r849830126@nixpkgs.nixlore.dev>
+In-Reply-To: <153061@nixpkgs.nixlore.dev>
+References: <153061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153113#issuecomment-1010453662
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153061#pullrequestreview-849830126
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No no, I'm saying the current directory indeed has precedence and therefore the stdlib tries to include a file containing just a version number.
+Approved.
 
-That might be a good temporary workaround. Does mean the core of these issues will have one less motivating factor to get fixed but I guess that's upstream's responsibility.
+Result of `nixpkgs-review pr 153061` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.nbsphinx
+- python39Packages.nbsphinx
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
