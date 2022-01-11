@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prosody-filer: init at unstable-2021-05-24
-Date: Tue, 11 Jan 2022 17:10:44 +0000
-Message-ID: <153986.c1010178794@nixpkgs.nixlore.dev>
-In-Reply-To: <153986@nixpkgs.nixlore.dev>
-References: <153986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dura: init at 0.1.0
+Date: Tue, 11 Jan 2022 17:12:28 +0000
+Message-ID: <153803.c1010180353@nixpkgs.nixlore.dev>
+In-Reply-To: <153803@nixpkgs.nixlore.dev>
+References: <153803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153986#issuecomment-1010178794
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153803#issuecomment-1010180353
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse Thank you for the review! Do you have any additional comments? If not, I'll merge this tomorrow to give time for other reviewers to comment if they desire.
+Here is the error log of ofBorg:
+
+https://logs.nix.ci/?key=nixos/nixpkgs.153803&attempt_id=5cacbd47-2c13-4e38-b03b-75f4fce10eed
