@@ -1,28 +1,18 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liburing: fix build on armv6l
-Date: Tue, 11 Jan 2022 06:26:53 +0000
-Message-ID: <154393.rc781788899@nixpkgs.nixlore.dev>
-In-Reply-To: <154393.patch.ece19566e550@nixpkgs.nixlore.dev>
-References: <154393@nixpkgs.nixlore.dev> <154393.patch.ece19566e550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verible: init at 0.0-1789-g43d1b6fe
+Date: Tue, 11 Jan 2022 06:27:05 +0000
+Message-ID: <154411.c1009637320@nixpkgs.nixlore.dev>
+In-Reply-To: <154411@nixpkgs.nixlore.dev>
+References: <154411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154393#discussion_r781788899
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154411#issuecomment-1009637320
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/liburing/default.nix b/pkgs/development/libraries/liburing/default.nix
-> @@ -43,6 +43,15 @@ stdenv.mkDerivation rec {
->      cp ./examples/ucontext-cp $bin/bin/io_uring-ucontext-cp
->    '';
->  
-> +  # fix for compilation on 32-bit ARM, merged by upstream but not released; remove when
-> +  # upstream releases an update
-> +  patches = lib.optional stdenv.isAarch32 [
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/axboe/liburing/pull/433.patch";
+I might need some guidance here: the build fails, but I am not entirely sure why.
 
-```suggestion
-      url = "https://github.com/axboe/liburing/commit/e75a6cfa085fc9b5dbf5140fc1efb5a07b6b829e.diff";
-```
+The bazel toolchain actually pulls additional dependencies for a hermetic build, looks like it can't reach github.com - I suppose this might be intentional (to enforce hermetic build within nixos), but in that case - how can I make bazel succeed here ?
+Or was it just a glitch and the build needs to be restarted ?
