@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "shanesveller" <shanesveller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: ensure web servers using certs can access them
-Date: Tue, 11 Jan 2022 14:03:43 +0000
-Message-ID: <153942.merged.1641909823@nixpkgs.nixlore.dev>
-In-Reply-To: <153942@nixpkgs.nixlore.dev>
-References: <153942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gfold: init at 3.0.0
+Date: Tue, 11 Jan 2022 15:05:28 +0000
+Message-ID: <153893.c1010052737@nixpkgs.nixlore.dev>
+In-Reply-To: <153893@nixpkgs.nixlore.dev>
+References: <153893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153942
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153893#issuecomment-1010052737
+X-GitHub-Login: shanesveller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0f67400bc49c44f305d6fe17698a2f1ce1c29a0.
+I've squashed the two commits as requested, and I'm happy to address any further feedback as it arises.
