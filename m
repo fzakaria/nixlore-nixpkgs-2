@@ -1,19 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gforth: 0.7.3 -> 0.7.9_20211111
-Date: Sun, 09 Jan 2022 05:06:19 +0000
-Message-ID: <146234.c1008231440@nixpkgs.nixlore.dev>
-In-Reply-To: <146234@nixpkgs.nixlore.dev>
-References: <146234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu: 6.1.0 -> 6.2.0
+Date: Tue, 11 Jan 2022 14:46:13 +0000
+Message-ID: <146526.c1010034135@nixpkgs.nixlore.dev>
+In-Reply-To: <146526@nixpkgs.nixlore.dev>
+References: <146526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146234#issuecomment-1008231440
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146526#issuecomment-1010034135
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146234` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gforth
+The Meson issues should be resolved now, so once OfBorg is happy I'll undraft.
