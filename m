@@ -1,35 +1,19 @@
-From: "Infinidoge" <infinidoge@doge-inc.net>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-canary: 0.0.131 -> 0.0.132
-Date: Wed, 12 Jan 2022 02:42:56 +0000
-Message-ID: <154698.patch.6bc0a0443ad8@nixpkgs.nixlore.dev>
-In-Reply-To: <154698@nixpkgs.nixlore.dev>
-References: <154698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordchatexporter-cli: 2.30.1 -> 2.31.1
+Date: Wed, 12 Jan 2022 03:24:53 +0000
+Message-ID: <154686.r849937412@nixpkgs.nixlore.dev>
+In-Reply-To: <154686@nixpkgs.nixlore.dev>
+References: <154686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154698/commits/6bc0a0443ad803fbe1bc3020423d6f791ff869df
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154686#pullrequestreview-849937412
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index b499f01d88fd..6154ce668cdb 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -26,10 +26,10 @@ in {
-     pname = "discord-canary";
-     binaryName = "DiscordCanary";
-     desktopName = "Discord Canary";
--    version = "0.0.131";
-+    version = "0.0.132";
-     src = fetchurl {
-       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--      sha256 = "087rzyivk0grhc73v7ldxxghks0n16ifrvpmk95vzaw99l9xv0v5";
-+      sha256 = "1jjbd9qllgcdpnfxg5alxpwl050vzg13rh17n638wha0vv4mjhyv";
-     };
-   };
- }.${branch}
+Builds and runs for me LGTM
+
+Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
