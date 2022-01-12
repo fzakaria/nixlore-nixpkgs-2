@@ -1,39 +1,58 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: add prompt to shell_interact()
-Date: Wed, 12 Jan 2022 20:34:55 +0000
-Message-ID: <154804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests: add prompt to shell_interact()
+Date: Wed, 12 Jan 2022 20:34:56 +0000
+Message-ID: <154804.patch.f472e52aa6a7@nixpkgs.nixlore.dev>
+In-Reply-To: <154804@nixpkgs.nixlore.dev>
+References: <154804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154804/commits/f472e52aa6a718090f433f60b2f6c6748b981d6e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Example session:
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+>>> start_all()
+>>> machines[0].shell_interact()
+client: waiting for the VM to finish booting
+client: connected to guest root shell
+client: (connecting took 0.00 seconds)
+(finished: waiting for the VM to finish booting, in 0.05 seconds)
+client: Terminal is ready (there is no initial prompt):
+$ ls -la
+total 39
+drwxrwxrwt 11 root root 4096 Jan 15 06:06 .
+drwxr-xr-x 17 root root 4096 Jan 15 06:06 ..
+drwxrwxrwt  2 root root 4096 Jan 15 06:06 .font-unix
+drwxrwxrwt  2 root root 4096 Jan 15 06:06 .ICE-unix
+drwx------  2 root root    2 Jan 12 20:19 shared
+drwx------  3 root root 4096 Jan 15 06:06 systemd-private-b8f21699ea684491926859758de41975-nscd.service-txgYVZ
+drwx------  3 root root 4096 Jan 15 06:06 systemd-private-b8f21699ea684491926859758de41975-systemd-logind.service-U3GmlL
+drwxrwxrwt  2 root root 4096 Jan 15 06:06 .Test-unix
+drwxrwxrwt  2 root root 4096 Jan 15 06:06 .X11-unix
+drwxr-xr-x  2 root root    2 Jan 15 06:06 xchg
+drwxrwxrwt  2 root root 4096 Jan 15 06:06 .XIM-unix
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154804
-base-commit: 5804b12b894429c9812004135c93fc84ee741d11
+ nixos/lib/test-driver/test_driver/machine.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+index e050cbd7d990..09d95f7a1ae7 100644
+--- a/nixos/lib/test-driver/test_driver/machine.py
++++ b/nixos/lib/test-driver/test_driver/machine.py
+@@ -540,11 +540,11 @@ class Machine:
+ 
+         Should only be used during test development, not in the production test."""
+         self.connect()
+-        self.log("Terminal is ready (there is no prompt):")
++        self.log("Terminal is ready (there is no initial prompt):")
+ 
+         assert self.shell
+         subprocess.run(
+-            ["socat", "READLINE", f"FD:{self.shell.fileno()}"],
++            ["socat", "READLINE,prompt=$ ", f"FD:{self.shell.fileno()}"],
+             pass_fds=[self.shell.fileno()],
+         )
+ 
