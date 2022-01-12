@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] discord-canary: 0.0.131 -> 0.0.132
-Date: Wed, 12 Jan 2022 14:30:10 +0000
-Message-ID: <154719.merged.1641997810@nixpkgs.nixlore.dev>
-In-Reply-To: <154719@nixpkgs.nixlore.dev>
-References: <154719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Remove applications that depend on python2Packages (Part 2)
+Date: Wed, 12 Jan 2022 14:31:13 +0000
+Message-ID: <154697.c1011104012@nixpkgs.nixlore.dev>
+In-Reply-To: <154697@nixpkgs.nixlore.dev>
+References: <154697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154719
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697#issuecomment-1011104012
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as ef47d9e6f894cf59324de5c7da08526026c1a4f1.
+Upstream promises to be drop-in replacement, so I guess alias could be fine. (I have not tried using getmail6 as I ended up consolidating on fdm instead for unrelated reasons)
