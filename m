@@ -1,53 +1,59 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] python3Packages.qiskit-aer: 0.9.1 -> 0.10.2
-Date: Wed, 12 Jan 2022 22:04:37 +0000
-Message-ID: <154811.patch.efaf6d851a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] python3Packages.qiskit-ignis: 0.6.0 -> 0.7.0
+Date: Wed, 12 Jan 2022 22:04:38 +0000
+Message-ID: <154811.patch.22832a319993@nixpkgs.nixlore.dev>
 In-Reply-To: <154811@nixpkgs.nixlore.dev>
 References: <154811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154811/commits/efaf6d851a8739ed93778704a7b50929cbe683ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154811/commits/22832a319993a7a9baaa9efae3e5dad917573a11
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This package is deprecated as of this release.
 ---
- pkgs/development/python-modules/qiskit-aer/default.nix | 8 +++++---
+ pkgs/development/python-modules/qiskit-ignis/default.nix | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-index b2e708d586f7..b4bdf077ae50 100644
---- a/pkgs/development/python-modules/qiskit-aer/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aer/default.nix
-@@ -30,7 +30,7 @@
+diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
+index f7ebbee39f80..45e5a0ce69dc 100644
+--- a/pkgs/development/python-modules/qiskit-ignis/default.nix
++++ b/pkgs/development/python-modules/qiskit-ignis/default.nix
+@@ -23,7 +23,7 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-aer";
--  version = "0.9.1";
-+  version = "0.10.2";
-   format = "pyproject";
+   pname = "qiskit-ignis";
+-  version = "0.6.0";
++  version = "0.7.0";
  
    disabled = pythonOlder "3.6";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
+ 
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
      owner = "Qiskit";
-     repo = "qiskit-aer";
+     repo = "qiskit-ignis";
      rev = version;
--    sha256 = "sha256-SAJjU2zYz6UabOPV1KI2JB7CbJfUJcjbPKbo6iiCk/g=";
-+    sha256 = "sha256-T/bU7uAE68ndtpLNi+hpOEj7LhemRJLeVJHLfXnUjUU=";
+-    hash = "sha256-L5fwCMsN03ojiDvKIyqsGfUnwej1P7bpyHlL6mu7nh0=";
++    sha256 = "sha256-5dsRKsz/nruWKuox/WJBghp2CWSDuYvax+G5ZxjZG4s=";
    };
  
-   postPatch = ''
-@@ -88,9 +88,11 @@ buildPythonPackage rec {
-   ];
-   # Slow tests
-   disabledTests = [
--    "test_clifford" # fails on cvxpy >= 1.1.15. https://github.com/Qiskit/qiskit-aer/pull/1318. Remove in future.
-     "test_snapshot" # TODO: these ~30 tests fail on setup due to pytest fixture issues?
-     "test_initialize_2" # TODO: simulations appear incorrect, off by >10%.
-+    # These tests fail on cvxpy >= 1.1.15
-+    "test_clifford"
-+    "test_approx_random"
+   propagatedBuildInputs = [
+@@ -46,7 +46,6 @@ buildPythonPackage rec {
  
-     # these fail for some builds. Haven't been able to reproduce error locally.
-     "test_kraus_gate_noise"
+   # Tests
+   pythonImportsCheck = [ "qiskit.ignis" ];
+-  dontUseSetuptoolsCheck = true;
+   preCheck = ''
+     export HOME=$TMPDIR
+   '';
+@@ -58,6 +57,9 @@ buildPythonPackage rec {
+   ];
+   disabledTests = [
+     "test_tensored_meas_cal_on_circuit" # Flaky test, occasionally returns result outside bounds
++    # Slow tests
++    "test_graph_construction"
++    "test_rb"
+   ] ++ lib.optionals stdenv.isAarch64 [
+     "test_fitters" # Fails check that arrays are close. Might be due to aarch64 math issues.
+   ];
