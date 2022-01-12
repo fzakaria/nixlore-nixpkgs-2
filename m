@@ -1,17 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dovecot: make ssl_dh optional
-Date: Wed, 12 Jan 2022 20:44:05 +0000
-Message-ID: <152367.c1011436195@nixpkgs.nixlore.dev>
-In-Reply-To: <152367@nixpkgs.nixlore.dev>
-References: <152367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] funkwhale: init at 1.2.1
+Date: Wed, 12 Jan 2022 23:34:13 +0000
+Message-ID: <152160.rc783521842@nixpkgs.nixlore.dev>
+In-Reply-To: <152160@nixpkgs.nixlore.dev>
+References: <152160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152367#issuecomment-1011436195
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152160#discussion_r783521842
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably, especially if we merge it like this. Maybe it's easier to just go the new option (e.g. `enableDH`) route, tbh.
+> diff --git a/pkgs/servers/web-apps/funkwhale/update.sh b/pkgs/servers/web-apps/funkwhale/update.sh
+> @@ -0,0 +1,40 @@
+> [...]
+> +      .\"sha256\" = \"$repo_hash\" | \
+> +      .\"uiYarnDepsSha256\" = \"0000000000000000000000000000000000000000000000000000000000000000\"" $directory/pin.json | sponge $directory/pin.json
+> +
+> +  # position of line with hash is nix version dependant :(
+> +  const new_offline_cache_sha256 = $(nix-build -A funkwhale 2>&1 | \
+> +    tail -n 16 | \
+> +    head -n 1 | \
+> +    sd '\s+got:\s+' '')
 
-On one hand, DHE is old and shouldn't be used, on the other hand, just merging this, assuming people ignore the (yet to be written) release notes entry and don't adapt their config, will lead to them having worse security.
+Use a `prefetch-yarn-deps` invocation instead of this unholy mess.
