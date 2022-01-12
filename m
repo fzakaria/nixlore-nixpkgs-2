@@ -1,19 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support pluggable ethernet devices (avoid "Timed out while waiting for device")
-Date: Wed, 12 Jan 2022 15:26:52 +0000
-Message-ID: <154737.c1011160667@nixpkgs.nixlore.dev>
-In-Reply-To: <154737@nixpkgs.nixlore.dev>
-References: <154737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pijuice: init at 1.7
+Date: Wed, 12 Jan 2022 15:30:34 +0000
+Message-ID: <154773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154737#issuecomment-1011160667
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154773
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, thank you. Yes, I think we could define an option `interfaces.<name>.neededForBoot`, like the one for disks, and
-do something like:
-```
-bindsTo = optional i.neededForBoot (deviceDependency i.name);
-```
+###### Motivation for this change
+
+Add Pijuce package at 1.7 version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154773
+base-commit: 1bf884461ab6ef5f3c0ee9d4f1b1852fa7ba43d6
