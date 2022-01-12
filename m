@@ -1,20 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-ls: 0.25.0 -> 0.25.2
-Date: Wed, 12 Jan 2022 10:07:43 +0000
-Message-ID: <154733.c1010872913@nixpkgs.nixlore.dev>
-In-Reply-To: <154733@nixpkgs.nixlore.dev>
-References: <154733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] pleroma: 2.4.1 -> 2.4.2
+Date: Wed, 12 Jan 2022 10:08:01 +0000
+Message-ID: <154735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154733#issuecomment-1010872913
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154735
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #154729.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- terraform-ls
-- vscode-extensions.hashicorp.terraform
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154735
+base-commit: bd11019686adcec876af13ab8c1902575eb383ba
