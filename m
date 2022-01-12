@@ -1,39 +1,75 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] higan: mark as broken on Darwin
-Date: Wed, 12 Jan 2022 04:27:15 +0000
-Message-ID: <154702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] higan: mark as broken on Darwin
+Date: Wed, 12 Jan 2022 04:27:16 +0000
+Message-ID: <154702.patch.5d5d787fb634@nixpkgs.nixlore.dev>
+In-Reply-To: <154702@nixpkgs.nixlore.dev>
+References: <154702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154702/commits/5d5d787fb634cad0298246162c0a9fd6c17b38a5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Ofborg couldn't compile it properly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154702
-base-commit: 5c8ddfd0b54205504181475f4e7498356a8c505e
+ pkgs/misc/emulators/higan/default.nix | 11 +++++------
+ pkgs/top-level/all-packages.nix       |  4 +---
+ 2 files changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/misc/emulators/higan/default.nix b/pkgs/misc/emulators/higan/default.nix
+index 558cb53c3d5d..c5f38a040c1f 100644
+--- a/pkgs/misc/emulators/higan/default.nix
++++ b/pkgs/misc/emulators/higan/default.nix
+@@ -17,10 +17,7 @@
+ , udev
+ # Darwin dependencies
+ , libicns
+-, Carbon
+-, Cocoa
+-, OpenAL
+-, OpenGL
++, darwin
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -54,12 +51,13 @@ stdenv.mkDerivation rec {
+     libpulseaudio
+     openal
+     udev
+-  ] ++ lib.optionals stdenv.isDarwin [
++  ]
++  ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+     Carbon
+     Cocoa
+     OpenAL
+     OpenGL
+-  ];
++  ]);
+ 
+   patches = [
+     # Includes cmath header
+@@ -151,6 +149,7 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
++    broken = stdenv.isDarwin;
+   };
+ }
+ # TODO: select between Qt, GTK2 and GTK3
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fe1c97840eb7..98d6ba6b48dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33932,9 +33932,7 @@ with pkgs;
+     python = python3;
+   };
+ 
+-  higan = callPackage ../misc/emulators/higan {
+-    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa OpenGL OpenAL;
+-  };
++  higan = callPackage ../misc/emulators/higan { };
+ 
+   bsnes-hd = callPackage ../misc/emulators/bsnes-hd {
+     inherit (gnome2) gtksourceview;
