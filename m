@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyrogram: 1.3.0 -> 1.3.1
-Date: Wed, 12 Jan 2022 19:54:10 +0000
-Message-ID: <154141.merged.1642017250@nixpkgs.nixlore.dev>
-In-Reply-To: <154141@nixpkgs.nixlore.dev>
-References: <154141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferdi: 5.6.5 -> 5.6.10
+Date: Wed, 12 Jan 2022 20:04:59 +0000
+Message-ID: <154467.r850951890@nixpkgs.nixlore.dev>
+In-Reply-To: <154467@nixpkgs.nixlore.dev>
+References: <154467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154141
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154467#pullrequestreview-850951890
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ba5d82e36edb977f3f9846dc3b683436ca6b6cf.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
