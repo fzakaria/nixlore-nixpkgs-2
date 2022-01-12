@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Remove applications that depend on python2Packages (Part 2)
-Date: Wed, 12 Jan 2022 14:09:52 +0000
-Message-ID: <154697.c1011083244@nixpkgs.nixlore.dev>
-In-Reply-To: <154697@nixpkgs.nixlore.dev>
-References: <154697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1: update udev.log_level name in docs
+Date: Wed, 12 Jan 2022 14:10:07 +0000
+Message-ID: <154760.c1011083495@nixpkgs.nixlore.dev>
+In-Reply-To: <154760@nixpkgs.nixlore.dev>
+References: <154760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697#issuecomment-1011083244
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154760#issuecomment-1011083495
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not aware of any benefit of getmail over getmail6 now that I look at this pair in Nixpkgs…
-
-Should we turn getmail into an alias for getmail6 or suggest using getmail6 in the appropriate throw?
+The process '/usr/bin/git' failed with exit code 1
