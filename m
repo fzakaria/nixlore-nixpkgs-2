@@ -1,58 +1,50 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] shelf: init at 2.1.1
-Date: Wed, 12 Jan 2022 11:21:09 +0000
-Message-ID: <154748.patch.bdef2d2479d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libsForQt5.mauikit-texteditor: init at 2.1.1
+Date: Wed, 12 Jan 2022 11:21:10 +0000
+Message-ID: <154748.patch.21c5145c19c4@nixpkgs.nixlore.dev>
 In-Reply-To: <154748@nixpkgs.nixlore.dev>
 References: <154748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154748/commits/bdef2d2479d5ff6a426dfe3f267dcf3ff4d5a8cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154748/commits/21c5145c19c414a44884f5f4d53980270f8299ec
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/shelf/default.nix | 58 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/applications/office/shelf/default.nix
+ .../libraries/mauikit-texteditor/default.nix  | 43 +++++++++++++++++++
+ pkgs/top-level/qt5-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/libraries/mauikit-texteditor/default.nix
 
-diff --git a/pkgs/applications/office/shelf/default.nix b/pkgs/applications/office/shelf/default.nix
+diff --git a/pkgs/development/libraries/mauikit-texteditor/default.nix b/pkgs/development/libraries/mauikit-texteditor/default.nix
 new file mode 100644
-index 000000000000..7ad3b915188c
+index 000000000000..fd7dc4731a88
 --- /dev/null
-+++ b/pkgs/applications/office/shelf/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/libraries/mauikit-texteditor/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, mkDerivation
 +, fetchFromGitLab
 +, cmake
 +, extra-cmake-modules
-+, applet-window-buttons
-+, karchive
-+, kcoreaddons
-+, ki18n
++, kconfig
 +, kio
-+, kirigami2
 +, mauikit
-+, mauikit-filebrowsing
-+, mauikit-texteditor
-+, qtmultimedia
-+, qtquickcontrols2
-+, poppler
++, syntax-highlighting
 +}:
 +
 +mkDerivation rec {
-+  pname = "shelf";
++  pname = "mauikit-texteditor";
 +  version = "2.1.1";
 +
 +  src = fetchFromGitLab {
 +    domain = "invent.kde.org";
 +    owner = "maui";
-+    repo = "shelf";
++    repo = "mauikit-texteditor";
 +    rev = "v${version}";
-+    sha256 = "sha256-0a5UHrYrkLR35cezjin+K9cTk3+aLeUAkvBbmKMK61w=";
++    sha256 = "sha256-C0EOc0CE6Ef7vnmOKRqTzeJUamGXsvREpHRPGTcAaIc=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -61,37 +53,30 @@ index 000000000000..7ad3b915188c
 +  ];
 +
 +  buildInputs = [
-+    applet-window-buttons
-+    karchive
-+    kcoreaddons
-+    ki18n
++    kconfig
 +    kio
-+    kirigami2
 +    mauikit
-+    mauikit-filebrowsing
-+    mauikit-texteditor
-+    qtmultimedia
-+    qtquickcontrols2
-+    poppler
++    syntax-highlighting
 +  ];
 +
 +  meta = with lib; {
-+    description = "Document and EBook collection manager";
-+    homepage = "https://invent.kde.org/maui/shelf";
-+    license = licenses.gpl3Plus;
++    homepage = "https://invent.kde.org/maui/mauikit-texteditor";
++    description = "MauiKit Text Editor components";
++    license = licenses.lgpl2Plus;
 +    maintainers = with maintainers; [ onny ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ae0c1c4f8033..29bea096cc6b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27075,6 +27075,8 @@ with pkgs;
- 
-   pmbootstrap = python3Packages.callPackage ../tools/misc/pmbootstrap { };
- 
-+  shelf = libsForQt5.callPackage ../applications/office/shelf { };
 +
-   shepherd = nodePackages."@nerdwallet/shepherd";
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 0b1324b86727..30d0a7e8f3e1 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -148,6 +148,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
  
-   skate = callPackage ../applications/misc/skate { };
+   mauikit-filebrowsing = callPackage ../development/libraries/mauikit-filebrowsing { };
+ 
++  mauikit-texteditor = callPackage ../development/libraries/mauikit-texteditor { };
++
+   mlt = callPackage ../development/libraries/mlt/qt-5.nix { };
+ 
+   openbr = callPackage ../development/libraries/openbr { };
