@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calls: 0.3.1 -> 41.1
-Date: Tue, 11 Jan 2022 19:11:40 +0000
-Message-ID: <136537.c1010278164@nixpkgs.nixlore.dev>
-In-Reply-To: <136537@nixpkgs.nixlore.dev>
-References: <136537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
+Date: Wed, 12 Jan 2022 08:56:44 +0000
+Message-ID: <136166.c1010798099@nixpkgs.nixlore.dev>
+In-Reply-To: <136166@nixpkgs.nixlore.dev>
+References: <136166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136537#issuecomment-1010278164
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#issuecomment-1010798099
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah no, I was probably not using that. So that may have been the issue.
+Sdl 2.0.20 has been [released](https://discourse.libsdl.org/t/sdl-2-0-20-released/34407).
