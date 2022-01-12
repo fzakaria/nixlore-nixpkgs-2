@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofumpt: add tests
-Date: Wed, 12 Jan 2022 05:27:24 +0000
-Message-ID: <154583.rc782717994@nixpkgs.nixlore.dev>
-In-Reply-To: <154583.rc782695304@nixpkgs.nixlore.dev>
-References: <154583@nixpkgs.nixlore.dev> <154583.rc782695304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] JupyterHub module improvements
+Date: Wed, 12 Jan 2022 06:51:57 +0000
+Message-ID: <154598.c1010696503@nixpkgs.nixlore.dev>
+In-Reply-To: <154598@nixpkgs.nixlore.dev>
+References: <154598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154583#discussion_r782717994
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154598#issuecomment-1010696503
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gofumpt/hello.go b/pkgs/development/tools/gofumpt/hello.go
-> @@ -0,0 +1,7 @@
-> +package main
-
-I also think running tests from the upstream repo as part of our build should be enough.
+@dotlambda Done and done. I faintly remember our style guide has been to use `jupyterhub service: ...` before, but I see that has changed.
