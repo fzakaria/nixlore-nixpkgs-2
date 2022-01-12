@@ -1,58 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python3Packages.html-sanitizer: 1.9.1 -> 1.9.2
-Date: Wed, 12 Jan 2022 06:35:34 +0000
-Message-ID: <154708.patch.0ed184fb68d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] Merge pull request #153790 from sternenseemann/cross-bootstrap-logic
+Date: Wed, 12 Jan 2022 06:35:35 +0000
+Message-ID: <154708.patch.baf290023c22@nixpkgs.nixlore.dev>
 In-Reply-To: <154708@nixpkgs.nixlore.dev>
 References: <154708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708/commits/0ed184fb68d646408be936af83d52a1d7f23b296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708/commits/baf290023c22a6f32dd34deb6f22d5b2f75fdc01
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/html-sanitizer/default.nix    | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/html-sanitizer/default.nix b/pkgs/development/python-modules/html-sanitizer/default.nix
-index 546f1acad094..ef029586bebf 100644
---- a/pkgs/development/python-modules/html-sanitizer/default.nix
-+++ b/pkgs/development/python-modules/html-sanitizer/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "html-sanitizer";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "matthiask";
-     repo = pname;
-     rev = version;
--    sha256 = "0nnv34924r0yn01rwlk749j5ijy7yxyj302s1i57yjrkqr3zlvas";
-+    sha256 = "sha256-ZPyGF7N+EZHfgqZfRQx4x1r83BMur+Zg2kdtVISn3I8=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -26,9 +26,17 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pytestFlagsArray = [ "html_sanitizer/tests.py" ];
-+  pytestFlagsArray = [
-+    "html_sanitizer/tests.py"
-+  ];
-+
-+  disabledTests = [
-+    "test_billion_laughs"
-+  ];
- 
--  pythonImportsCheck = [ "html_sanitizer" ];
-+  pythonImportsCheck = [
-+    "html_sanitizer"
-+  ];
- 
-   meta = with lib; {
-     description = "Allowlist-based and very opinionated HTML sanitizer";
+[nixlore: commit baf290023c22a6f32dd34deb6f22d5b2f75fdc01 is a merge and has no patch of its own.]
