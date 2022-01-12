@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Remove applications that depend on python2Packages (Part 2)
-Date: Wed, 12 Jan 2022 20:11:35 +0000
-Message-ID: <154697.c1011411604@nixpkgs.nixlore.dev>
-In-Reply-To: <154697@nixpkgs.nixlore.dev>
-References: <154697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] ferdi: 5.6.5 -> 5.6.10
+Date: Wed, 12 Jan 2022 20:11:46 +0000
+Message-ID: <154801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697#issuecomment-1011411604
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154801
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Opae doesn't build. How did you test that it works with Python 3?
+Bot-based backport to `release-21.11`, triggered by a label in #154467.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154801
+base-commit: 285bb1eb134d06334c306fd2b3f4121488a34566
