@@ -1,37 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] quickder: use python3
-Date: Wed, 12 Jan 2022 02:30:24 +0000
-Message-ID: <154697.patch.88b69dbcbc5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] systemtap: use python3
+Date: Wed, 12 Jan 2022 02:30:25 +0000
+Message-ID: <154697.patch.9cdd711a66b7@nixpkgs.nixlore.dev>
 In-Reply-To: <154697@nixpkgs.nixlore.dev>
 References: <154697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697/commits/88b69dbcbc5ae086ea93d8ba9eba059c0cde5ec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697/commits/9cdd711a66b7d383ed61adfa7c37b570ee46a5b3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/quickder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/profiling/systemtap/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/quickder/default.nix b/pkgs/development/libraries/quickder/default.nix
-index 28933f96fa1c..80eb64a577c1 100644
---- a/pkgs/development/libraries/quickder/default.nix
-+++ b/pkgs/development/libraries/quickder/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, python2Packages, hexio
-+{ lib, stdenv, fetchFromGitHub, python3Packages, hexio
- , cmake, bash, arpa2cm, git, asn2quickder }:
+diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
+index b828dbfc7156..31eafb1086b8 100644
+--- a/pkgs/development/tools/profiling/systemtap/default.nix
++++ b/pkgs/development/tools/profiling/systemtap/default.nix
+@@ -1,5 +1,5 @@
+ { lib, fetchgit, pkg-config, gettext, runCommand, makeWrapper
+-, elfutils, kernel, gnumake, python2, python2Packages
++, cpio, elfutils, kernel, gnumake, python3
+ }:
  
- stdenv.mkDerivation rec {
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+ let
+@@ -16,8 +16,8 @@ let
+     pname = "systemtap";
+     inherit version;
+     src = fetchgit { inherit url rev sha256; };
+-    nativeBuildInputs = [ pkg-config ];
+-    buildInputs = [ elfutils gettext python2 python2Packages.setuptools ];
++    nativeBuildInputs = [ pkg-config cpio ];
++    buildInputs = [ elfutils gettext python3 python3.pkgs.setuptools ];
+     enableParallelBuilding = true;
+   };
  
-   nativeBuildInputs = [ cmake ];
+@@ -33,7 +33,7 @@ let
+     done
+   '';
  
--  buildInputs = with python2Packages; [
-+  buildInputs = with python3Packages; [
-     arpa2cm
-     asn1ate
-     hexio
+-  pypkgs = with python2Packages; makePythonPath [ pyparsing ];
++  pypkgs = with python3.pkgs; makePythonPath [ pyparsing ];
+ 
+ in runCommand "systemtap-${kernel.version}-${version}" {
+   inherit stapBuild kernelBuildDir;
