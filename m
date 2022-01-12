@@ -1,15 +1,21 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] md-tangle: init at 1.9.1
-Date: Wed, 12 Jan 2022 17:26:29 +0000
-Message-ID: <154771.merged.1642008389@nixpkgs.nixlore.dev>
-In-Reply-To: <154771@nixpkgs.nixlore.dev>
-References: <154771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijuice: init at 1.7
+Date: Wed, 12 Jan 2022 17:30:08 +0000
+Message-ID: <154773.rc783294433@nixpkgs.nixlore.dev>
+In-Reply-To: <154773.patch.5d888bff2777@nixpkgs.nixlore.dev>
+References: <154773@nixpkgs.nixlore.dev> <154773.patch.5d888bff2777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154773#discussion_r783294433
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f0b53702b8fdeea4c68fe34bdf9ce90817910fb.
+> diff --git a/pkgs/development/python-modules/pijuice/default.nix b/pkgs/development/python-modules/pijuice/default.nix
+> @@ -0,0 +1,41 @@
+> +{ lib, fetchFromGitHub, buildPythonPackage, pythonOlder,
+
+A formatting advice: put each parameter in one line.
+
+And another, more mandatory: the lines should not end with `,`.
