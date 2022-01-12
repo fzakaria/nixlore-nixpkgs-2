@@ -1,42 +1,98 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] logiops: init at 0.2.3
-Date: Wed, 12 Jan 2022 22:28:04 +0000
-Message-ID: <154813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] logiops: init at 0.2.3
+Date: Wed, 12 Jan 2022 22:28:05 +0000
+Message-ID: <154813.patch.b87232b823e5@nixpkgs.nixlore.dev>
+In-Reply-To: <154813@nixpkgs.nixlore.dev>
+References: <154813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154813/commits/b87232b823e579215fece36246c1698717ab0095
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.reddit.com/r/NixOS/comments/s2h9gg/cannot_install_logiops/
-
-related pr: https://github.com/PixlOne/logiops/pull/290
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154813
-base-commit: 5321a6b82afca8980c2faf923c2713d3dc1ca25c
+ pkgs/tools/system/logiops/default.nix | 59 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/tools/system/logiops/default.nix
+
+diff --git a/pkgs/tools/system/logiops/default.nix b/pkgs/tools/system/logiops/default.nix
+new file mode 100644
+index 000000000000..acbc1a8c2889
+--- /dev/null
++++ b/pkgs/tools/system/logiops/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, fetchpatch
++, libconfig
++, libevdev
++, pkg-config
++, systemd
++
++# runtime dependency
++, util-linux
++}:
++
++stdenv.mkDerivation rec {
++  pname = "logiops";
++  version = "0.2.3";
++
++  src = fetchFromGitHub {
++    owner = "PixlOne";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1wgv6m1kkxl0hppy8vmcj1237mr26ckfkaqznj1n6cy82vrgdznn";
++  };
++
++  patches = [
++    # Allow for systemd service to be installed at a specified path
++    (fetchpatch {
++      url = "https://github.com/PixlOne/logiops/pull/290/commits/926dfbbcfbfb153e87e0b93cdd90a0c33f1b9ff0.patch";
++      sha256 = "sha256-F1wzK/ha3f3Ssj2HTZbH1s3uB1LeTasBt1Dghk250GY=";
++    })
++  ];
++
++  cmakeFlags = [
++    "-DSYSTEMD_SERVICES_INSTALL_DIR=${placeholder "out"}/share/systemd/system"
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    libconfig
++    libevdev
++    systemd # libudev
++  ];
++
++  postFixup = ''
++    sed -i -e 's|/bin/kill|${util-linux}/bin/kill|g' $out/share/systemd/system/*.service
++  '';
++
++  meta = with lib; {
++    description = "An unofficial userspace driver for HID++ Logitech devices";
++    homepage = "https://github.com/PixlOne/logiops";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index de8a3228ea57..6585bd6d6409 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23604,6 +23604,8 @@ with pkgs;
+ 
+   lmodern = callPackage ../data/fonts/lmodern { };
+ 
++  logiops = callPackage ../tools/system/logiops { };
++
+   logitech-udev-rules = callPackage ../os-specific/linux/logitech-udev-rules {};
+ 
+   # lohit-fonts.assamese lohit-fonts.bengali lohit-fonts.devanagari lohit-fonts.gujarati lohit-fonts.gurmukhi
