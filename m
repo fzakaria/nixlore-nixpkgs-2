@@ -1,39 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.319.1 -> 2.319.2
-Date: Wed, 12 Jan 2022 21:20:12 +0000
-Message-ID: <154807.patch.bb0e9dec9907@nixpkgs.nixlore.dev>
-In-Reply-To: <154807@nixpkgs.nixlore.dev>
-References: <154807@nixpkgs.nixlore.dev>
+Subject: Cinnamon module conflicts with the KDE theme manager
+Date: Wed, 12 Jan 2022 21:27:56 +0000
+Message-ID: <154808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154807/commits/bb0e9dec9907871ccdc9532af8590524bf2e9c38
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154808
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.jenkins.io/security/advisory/2022-01-12/
+### Describe the bug
+If `services.xserver.cinnamon.enable` is set, then https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/desktop-managers/cinnamon.nix#L181 sets `qt5.enable`, along with some settings I presume are usable in a Cinnamon configuration. This ends up setting `QT_STYLE_OVERRIDE=adwaita`.
 
-Fixes: CVE-2022-20612
+If KDE is also enabled then this overrides only part of the application theme. If the user then also selects a 'dark' style such as adwaita-dark, then the result is light grey text on a light grey background. For foreground windows this renders their text entirely invisible.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable cinnamon & plasma5.
+2. Launch plasma5, and select Breeze Dark.
+3. Run any of a number of applications, for instance Spectacle.
+
+### Expected behavior
+Themes should be consistent, or at least text should be readable. Alternately, there should be an assert to prevent this scenario.
+
+### Screenshots
+https://usercontent.irccloud-cdn.com/file/aqvj3AcZ/image.png
+
+### Notify maintainers
+
+@mkg20001
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.11-zen1, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.6.0pre20211217_6e6e998`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nixpkgs`
+```
+
 ---
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index 65132b72391e..5823b5dac054 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jenkins";
--  version = "2.319.1";
-+  version = "2.319.2";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
--    sha256 = "0qm562v7jwc9mjpbn1f808kg97axy1mraq3s5h679niffn588jvy";
-+    sha256 = "0lx5fng98l9qci5jqwav8dmcnp7k7glfg0ccwqi0xqk90jqqs302";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/154808
