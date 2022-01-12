@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] python,pythonPackages: make aliases
-Date: Wed, 12 Jan 2022 19:49:11 +0000
-Message-ID: <154687.c1011395383@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jan 2022 19:51:00 +0000
+Message-ID: <154687.c1011396627@nixpkgs.nixlore.dev>
 In-Reply-To: <154687@nixpkgs.nixlore.dev>
 References: <154687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154687#issuecomment-1011395383
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154687#issuecomment-1011396627
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be good to get some more experienced opinions though
-
-I mostly requested your review because I made some package that you maintain use Python 3 instead of Python 2.
+Oh, interesting. You are talking about openbabel? I looked for that in the diff but couldn't see it. I use openbabel with python3 anyway. Wasn't aware that it was defaulting to python2
