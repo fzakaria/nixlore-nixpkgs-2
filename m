@@ -1,59 +1,49 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python3Packages.qiskit-ignis: 0.6.0 -> 0.7.0
-Date: Wed, 12 Jan 2022 22:04:38 +0000
-Message-ID: <154811.patch.22832a319993@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python3Packages.qiskit-ibmq-provider: 0.18.1 -> 0.18.3
+Date: Wed, 12 Jan 2022 22:04:39 +0000
+Message-ID: <154811.patch.b7858a63137a@nixpkgs.nixlore.dev>
 In-Reply-To: <154811@nixpkgs.nixlore.dev>
 References: <154811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154811/commits/22832a319993a7a9baaa9efae3e5dad917573a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154811/commits/b7858a63137ab7d7dd3b8c8ad38dd5ed95b140cb
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is deprecated as of this release.
 ---
- pkgs/development/python-modules/qiskit-ignis/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/qiskit-ibmq-provider/default.nix         | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
-index f7ebbee39f80..45e5a0ce69dc 100644
---- a/pkgs/development/python-modules/qiskit-ignis/default.nix
-+++ b/pkgs/development/python-modules/qiskit-ignis/default.nix
-@@ -23,7 +23,7 @@
- 
+diff --git a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
+index 5b304bf38984..3d86813e7689 100644
+--- a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
++++ b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
+@@ -40,7 +40,7 @@ let
+ in
  buildPythonPackage rec {
-   pname = "qiskit-ignis";
--  version = "0.6.0";
-+  version = "0.7.0";
+   pname = "qiskit-ibmq-provider";
+-  version = "0.18.1";
++  version = "0.18.3";
  
    disabled = pythonOlder "3.6";
  
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
      owner = "Qiskit";
-     repo = "qiskit-ignis";
+     repo = pname;
      rev = version;
--    hash = "sha256-L5fwCMsN03ojiDvKIyqsGfUnwej1P7bpyHlL6mu7nh0=";
-+    sha256 = "sha256-5dsRKsz/nruWKuox/WJBghp2CWSDuYvax+G5ZxjZG4s=";
+-    sha256 = "sha256-rySSCyI+62G7kL1ZRtjX1WeWj3LPXECvrlXAcIDINF4=";
++    sha256 = "sha256-J0T78NDhrv7CeBbVy7srs1PcEN9tGgshJIl3gS0NPNg=";
    };
  
    propagatedBuildInputs = [
-@@ -46,7 +46,6 @@ buildPythonPackage rec {
+@@ -86,6 +86,8 @@ buildPythonPackage rec {
+     # slow tests
+     "test_websocket_retry_failure"
+     "test_invalid_url"
++    "test_result_decoder"
++    "test_invalid_response"
+   ];
  
-   # Tests
-   pythonImportsCheck = [ "qiskit.ignis" ];
--  dontUseSetuptoolsCheck = true;
-   preCheck = ''
-     export HOME=$TMPDIR
-   '';
-@@ -58,6 +57,9 @@ buildPythonPackage rec {
-   ];
-   disabledTests = [
-     "test_tensored_meas_cal_on_circuit" # Flaky test, occasionally returns result outside bounds
-+    # Slow tests
-+    "test_graph_construction"
-+    "test_rb"
-   ] ++ lib.optionals stdenv.isAarch64 [
-     "test_fitters" # Fails check that arrays are close. Might be due to aarch64 math issues.
-   ];
+   # Skip tests that rely on internet access (mostly to IBM Quantum Experience cloud).
