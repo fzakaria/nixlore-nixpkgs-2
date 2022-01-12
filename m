@@ -1,41 +1,96 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.volume-mixer: add override to fix extension
-Date: Wed, 12 Jan 2022 01:17:05 +0000
-Message-ID: <154692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.volume-mixer: add override to fix extension
+Date: Wed, 12 Jan 2022 01:17:06 +0000
+Message-ID: <154692.patch.ca1cddd15b36@nixpkgs.nixlore.dev>
+In-Reply-To: <154692@nixpkgs.nixlore.dev>
+References: <154692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154692/commits/ca1cddd15b366dc0cac086016e3e4533b89b88aa
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This extension assumes python is under `/usr/bin/env`. Also, there's no easy way to add `pulseaudio` to `LD_LIBRARY_PATH` without wrapping python.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154692
-base-commit: 5bd5e98a86b0879843341672f4dff7861fef2658
+ .../gnome/extensions/extensionOverrides.nix   | 17 +++++++++-
+ ...shell-volume-mixer_at_derhofbauer.at.patch | 32 +++++++++++++++++++
+ 2 files changed, 48 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/desktops/gnome/extensions/extensionOverridesPatches/shell-volume-mixer_at_derhofbauer.at.patch
+
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+index b431e7da4427..da95f3244095 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
++++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+@@ -3,10 +3,13 @@
+ , gjs
+ , gnome
+ , gobject-introspection
+-, xprop
++, pulseaudio
++, python3
++, substituteAll
+ , touchegg
+ , vte
+ , wrapGAppsHook
++, xprop
+ }:
+ let
+   # Helper method to reduce redundancy
+@@ -62,6 +65,18 @@ super: lib.trivial.pipe super [
+     '';
+   }))
+ 
++  (patchExtension "shell-volume-mixer@derhofbauer.at" (old: {
++    patches = [
++      (substituteAll {
++        src = ./extensionOverridesPatches/shell-volume-mixer_at_derhofbauer.at.patch;
++        inherit pulseaudio;
++        inherit python3;
++      })
++    ];
++
++    meta.maintainers = with lib.maintainers; [ rhoriguchi ];
++  }))
++
+   (patchExtension "unite@hardpixel.eu" (old: {
+     buildInputs = [ xprop ];
+ 
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/shell-volume-mixer_at_derhofbauer.at.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/shell-volume-mixer_at_derhofbauer.at.patch
+new file mode 100644
+index 000000000000..f1064feb54b8
+--- /dev/null
++++ b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/shell-volume-mixer_at_derhofbauer.at.patch
+@@ -0,0 +1,32 @@
++diff --git a/lib/utils/paHelper.js b/lib/utils/paHelper.js
++index be28d21..a410a63 100755
++--- a/lib/utils/paHelper.js
+++++ b/lib/utils/paHelper.js
++@@ -57,13 +57,7 @@ async function execHelper(type, index = undefined) {
++         return null;
++     }
++
++-    const python = await findPython();
++-
++-    if (!python) {
++-        return null;
++-    }
++-
++-    const args = ['/usr/bin/env', python, paUtilPath, type];
+++    const args = ['@python3@/bin/python', paUtilPath, type];
++
++     if (!isNaN(index)) {
++         args.push(index);
++diff --git a/pautils/lib/libpulse.py b/pautils/lib/libpulse.py
++index a32c272..8225f2f 100755
++--- a/pautils/lib/libpulse.py
+++++ b/pautils/lib/libpulse.py
++@@ -16,7 +16,7 @@
++ from ctypes import *
++
++ try:
++-    lib = CDLL('libpulse.so.0')
+++    lib = CDLL('@pulseaudio@/lib/libpulse.so.0')
++ except:
++     lib = CDLL('libpulse.so')
++
