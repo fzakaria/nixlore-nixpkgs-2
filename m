@@ -1,12 +1,12 @@
 From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mpvScripts.sponsorblock: unstable-2020-07-05 -> unstable-2021-12-23
-Date: Wed, 12 Jan 2022 02:11:32 +0000
-Message-ID: <154563.rc782659731@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jan 2022 02:12:34 +0000
+Message-ID: <154563.rc782660035@nixpkgs.nixlore.dev>
 In-Reply-To: <154563.patch.7b5db5f50b97@nixpkgs.nixlore.dev>
 References: <154563@nixpkgs.nixlore.dev> <154563.patch.7b5db5f50b97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154563#discussion_r782659731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154563#discussion_r782660035
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,10 +18,11 @@ Content-Transfer-Encoding: 8bit
 >  
 >    passthru.scriptName = "sponsorblock.lua";
 > +  passthru.updateScript = ./update-sponsorblock.sh;
+>  
+>    meta = with lib; {
+>      description = "mpv script to skip sponsored segments of YouTube videos";
 
 ```suggestion
-  passthru = {
-    scriptName = "sponsorblock.lua";
-    updateScript = ./update-sponsorblock.sh;
-  };
+    description = "Script for mpv to skip sponsored segments of YouTube videos";
 ```
+I know you aren't touching this, but I can't let this blatant ignorance of CONTRIBUTING.md go unnoticed :)
