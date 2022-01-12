@@ -1,24 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Remove applications that depend on python2Packages (Part 2)
-Date: Wed, 12 Jan 2022 05:15:49 +0000
-Message-ID: <154697.c1010644338@nixpkgs.nixlore.dev>
-In-Reply-To: <154697@nixpkgs.nixlore.dev>
-References: <154697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yubikey-manager: replace myself as maintainer with other known users
+Date: Wed, 12 Jan 2022 05:17:53 +0000
+Message-ID: <154705.rc782714997@nixpkgs.nixlore.dev>
+In-Reply-To: <154705.patch.770e32fa8970@nixpkgs.nixlore.dev>
+References: <154705@nixpkgs.nixlore.dev> <154705.patch.770e32fa8970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697#issuecomment-1010644338
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154705#discussion_r782714997
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- blink: @pSub 
-- curaByDagoma: @tiramiseb 
-- neap: @romildo 
-- metamorphose2: @RamKromberg 
-- lumpy: @jbedo 
-- cvs2svn: @makefu 
-- gitinspector: @bjornfor 
-- ino: @antono 
-- getmail: @7c6f434c 
-- displaycal: @MarcWeber
+> diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
+> @@ -61,6 +61,6 @@ python3Packages.buildPythonPackage rec {
+>  
+>      license = licenses.bsd2;
+>      platforms = platforms.unix;
+> -    maintainers = with maintainers; [ benley mic92 ];
+> +    maintainers = with maintainers; [ benley lassulus hexa ];
+
+```suggestion
+    maintainers = with maintainers; [ benley lassulus ];
+```
