@@ -1,95 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Remove applications that depend on python2Packages (Part 2)
-Date: Wed, 12 Jan 2022 17:12:35 +0000
-Message-ID: <154697.c1011270651@nixpkgs.nixlore.dev>
-In-Reply-To: <154697@nixpkgs.nixlore.dev>
-References: <154697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.jedi-language-server: 0.34.12 -> 0.35.1
+Date: Wed, 12 Jan 2022 17:15:16 +0000
+Message-ID: <154782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697#issuecomment-1011270651
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154782
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154697` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  13 packages marked as broken and skipped:
 
-- linuxKernel.packages.hardkernel_4_14.perf
-- linuxKernel.packages.hardkernel_4_14.systemtap
-- linuxKernel.packages.linux_4_14.perf
-- linuxKernel.packages.linux_4_14_hardened.perf
-- linuxKernel.packages.linux_4_19.perf
-- linuxKernel.packages.linux_4_19_hardened.perf
-- linuxKernel.packages.linux_4_4.perf
-- linuxKernel.packages.linux_4_9.perf
-- linuxPackages_4_14_hardened.perf
-- linuxPackages_4_19_hardened.perf
-- linuxPackages_hardkernel_latest.perf
-- linuxPackages_hardkernel_latest.systemtap
-- tlspool
+###### Things done
 
-  2 packages blacklisted:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  5 packages failed to build:
-
-- opae
-- python310Packages.cartopy
-- python310Packages.fiona
-- python310Packages.geopandas
-- python310Packages.osmnx
-
-  48 packages built:
-
-- cargo-flamegraph
-- digikam
-- enblend-enfuse
-- gdal_2
-- git-crecord
-- hugin
-- linuxKernel.packages.linux_4_14.systemtap
-- linuxPackages_4_14_hardened.systemtap (linuxKernel.packages.linux_4_14_hardened.systemtap)
-- linuxKernel.packages.linux_4_19.systemtap
-- linuxPackages_4_19_hardened.systemtap (linuxKernel.packages.linux_4_19_hardened.systemtap)
-- linuxKernel.packages.linux_4_4.systemtap
-- linuxKernel.packages.linux_4_9.systemtap
-- linuxPackages.perf (linuxKernel.packages.linux_5_10.perf)
-- linuxPackages.systemtap (linuxKernel.packages.linux_5_10.systemtap)
-- linuxPackages_hardened.perf (linuxPackages_5_10_hardened.perf)
-- linuxPackages_hardened.systemtap (linuxPackages_5_10_hardened.systemtap)
-- linuxKernel.packages.linux_5_15.perf
-- linuxKernel.packages.linux_5_15.systemtap
-- linuxPackages_5_15_hardened.perf (linuxKernel.packages.linux_5_15_hardened.perf)
-- linuxPackages_5_15_hardened.systemtap (linuxKernel.packages.linux_5_15_hardened.systemtap)
-- linuxPackages_latest.perf (linuxKernel.packages.linux_5_16.perf)
-- linuxPackages_latest.systemtap (linuxKernel.packages.linux_5_16.systemtap)
-- linuxKernel.packages.linux_5_4.perf
-- linuxKernel.packages.linux_5_4.systemtap
-- linuxPackages_5_4_hardened.perf (linuxKernel.packages.linux_5_4_hardened.perf)
-- linuxPackages_5_4_hardened.systemtap (linuxKernel.packages.linux_5_4_hardened.systemtap)
-- linuxPackages_latest-libre.perf (linuxKernel.packages.linux_latest_libre.perf)
-- linuxPackages_latest-libre.systemtap (linuxKernel.packages.linux_latest_libre.systemtap)
-- linuxPackages-libre.perf (linuxKernel.packages.linux_libre.perf)
-- linuxPackages-libre.systemtap (linuxKernel.packages.linux_libre.systemtap)
-- linuxPackages_lqx.perf (linuxKernel.packages.linux_lqx.perf)
-- linuxPackages_lqx.systemtap (linuxKernel.packages.linux_lqx.systemtap)
-- linuxPackages_testing_bcachefs.perf (linuxKernel.packages.linux_testing_bcachefs.perf)
-- linuxPackages_testing_bcachefs.systemtap (linuxKernel.packages.linux_testing_bcachefs.systemtap)
-- linuxPackages_xanmod.perf (linuxKernel.packages.linux_xanmod.perf)
-- linuxPackages_xanmod.systemtap (linuxKernel.packages.linux_xanmod.systemtap)
-- linuxPackages_zen.perf (linuxKernel.packages.linux_zen.perf)
-- linuxPackages_zen.systemtap (linuxKernel.packages.linux_zen.systemtap)
-- python310Packages.rasterio
-- python39Packages.cartopy
-- python39Packages.fiona
-- python39Packages.geopandas
-- python39Packages.osmnx
-- python39Packages.rasterio
-- qtcreator
-- quickder
-- saga
-- vigra
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154782
+base-commit: f18dce2fe8bd3ec562af59889f5d0d2ad7bd84eb
