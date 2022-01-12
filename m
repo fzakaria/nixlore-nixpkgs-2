@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.6.0 -> 2.6.3
-Date: Tue, 11 Jan 2022 03:03:06 +0000
-Message-ID: <144478.merged.1641870186@nixpkgs.nixlore.dev>
-In-Reply-To: <144478@nixpkgs.nixlore.dev>
-References: <144478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add support for cross compiling to ESP MCUs
+Date: Wed, 12 Jan 2022 03:05:37 +0000
+Message-ID: <144452.c1010584844@nixpkgs.nixlore.dev>
+In-Reply-To: <144452@nixpkgs.nixlore.dev>
+References: <144452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144478
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144452#issuecomment-1010584844
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 857f9d61b32d0fcd8d9b81ce0ad29d809faa0bc6.
+Any updates on this?
