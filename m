@@ -1,83 +1,41 @@
-From: "Dominic Shelton" <frogamic@protonmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pynitrokey: init at 0.4.9
-Date: Wed, 12 Jan 2022 09:59:11 +0000
-Message-ID: <154732.patch.b80ea23c7b38@nixpkgs.nixlore.dev>
-In-Reply-To: <154732@nixpkgs.nixlore.dev>
-References: <154732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-ls: 0.25.0 -> 0.25.2
+Date: Wed, 12 Jan 2022 10:01:41 +0000
+Message-ID: <154733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154732/commits/b80ea23c7b3848d98a99a2fdb958cc351d8e6c4d
-X-GitHub-Login: frogamic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154733
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pynitrokey/default.nix | 44 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/tools/security/pynitrokey/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/pynitrokey/default.nix b/pkgs/tools/security/pynitrokey/default.nix
-new file mode 100644
-index 000000000000..b50550e74368
---- /dev/null
-+++ b/pkgs/tools/security/pynitrokey/default.nix
-@@ -0,0 +1,44 @@
-+{ python3Packages, lib }:
-+
-+with python3Packages;
-+
-+buildPythonApplication rec {
-+  pname = "pynitrokey";
-+  version = "0.4.9";
-+  format = "flit";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-mhH6mVgLRX87PSGTFkj1TE75jU1lwcaRZWbC67T+vWo=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    click
-+    cryptography
-+    ecdsa
-+    fido2
-+    intelhex
-+    pyserial
-+    pyusb
-+    requests
-+    pygments
-+    python-dateutil
-+    urllib3
-+    cffi
-+    cbor
-+    nkdfu
-+  ];
-+
-+  # no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pynitrokey" ];
-+
-+  meta = with lib; {
-+    description = "Python client for Nitrokey devices";
-+    homepage = "https://github.com/Nitrokey/pynitrokey";
-+    license = with licenses; [ asl20 mit ];
-+    maintainers = with maintainers; [ frogamic ];
-+    mainProgram = "nitropy";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a5b526c6d33..451c05043c38 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34032,6 +34032,8 @@ with pkgs;
- 
-   xrq = callPackage ../applications/misc/xrq { };
- 
-+  pynitrokey = callPackage ../tools/security/pynitrokey { };
-+
-   nitrokey-app = libsForQt5.callPackage ../tools/security/nitrokey-app { };
-   nitrokey-udev-rules = callPackage ../tools/security/nitrokey-app/udev-rules.nix { };
- 
+Bump terraform-ls to `0.25.2`
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154733
+base-commit: 734af7329892b7636fa4167b1003b1cf424f3920
