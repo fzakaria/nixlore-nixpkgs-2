@@ -1,86 +1,41 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] craftos-pc
-Date: Wed, 12 Jan 2022 01:10:52 +0000
-Message-ID: <154691.patch.cce56433a3b4@nixpkgs.nixlore.dev>
-In-Reply-To: <154691@nixpkgs.nixlore.dev>
-References: <154691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.volume-mixer: add override to fix extension
+Date: Wed, 12 Jan 2022 01:17:05 +0000
+Message-ID: <154692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154691/commits/cce56433a3b4122a9086915419bc3a58cf56e2f5
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154692
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/craftos-pc/default.nix | 31 +++++++++++-----------
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 17 insertions(+), 16 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/craftos-pc/default.nix b/pkgs/misc/emulators/craftos-pc/default.nix
-index ec8e5d07226a..e65f63cd2bbe 100644
---- a/pkgs/misc/emulators/craftos-pc/default.nix
-+++ b/pkgs/misc/emulators/craftos-pc/default.nix
-@@ -1,33 +1,34 @@
- { lib, stdenv, fetchFromGitHub, poco, openssl, SDL2, SDL2_mixer, ncurses, libpng
--, libharu, ApplicationServices, pngpp, libX11, Cocoa, xlibsWrapper }:
-+, libharu, ApplicationServices, pngpp, libX11, Cocoa, xlibsWrapper, Carbon }:
- 
--let
--  craftos2-lua = fetchFromGitHub {
--    owner = "MCJack123";
--    repo = "craftos2-lua";
--    rev = "v2.6";
--    sha256 = "sha256-82PAxwt50zGLul/HJ9Z1KUFd83F7hPVO8J70tdzYHy4=";
--  };
--in
-+# let
-+
-+#   craftos2-lua = fetchFromGitHub {
-+#     owner = "MCJack123";
-+#     repo = "craftos2-lua";
-+#     rev = "v${version}";
-+#     sha256 = "sha256-82PAxwt00zGLul/HJ9Z1KUFd83F7hPVO8J70tdzYHy4=";
-+#   };
-+# in
- 
- stdenv.mkDerivation rec {
-   pname = "craftos-pc";
--  version = "2.6";
-+  version = "2.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "MCJack123";
-     repo = "craftos2";
-     rev = "v${version}";
--    sha256 = "sha256-x3SBZwpgcTUOCJBck+dkPmN94T3xoRPIo3c5EYIZ8iQ=";
-+    sha256 = "sha256-VICaTvDcZ29OwfHq+ubt4yASo3aj6QSE4XSzJAQlDuc=";
-+    fetchSubmodules = true;
-   };
- 
-+  
-   buildInputs = [ poco openssl SDL2 SDL2_mixer ncurses libpng libharu pngpp libX11 xlibsWrapper ]
--     ++ lib.optionals stdenv.isDarwin [ ApplicationServices Cocoa ];
-+     ++ lib.optionals stdenv.isDarwin [ ApplicationServices Cocoa Carbon ];
- 
-   preBuild = ''
--    cp -R ${craftos2-lua}/* ./craftos2-lua/
--    chmod -R u+w ./craftos2-lua
--    make -C craftos2-lua ${if stdenv.isLinux then "linux" else "macosx"}
-+    make -j $NIX_BUILD_CORES -C craftos2-lua ${if stdenv.isLinux then "linux" else "macosx${lib.optionalString stdenv.isAarch64 "-arm"}"}
-   '';
- 
-   installPhase = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ac7aae12fcae..7b099d15fe09 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2464,7 +2464,7 @@ with pkgs;
-   };
- 
-   craftos-pc = callPackage ../misc/emulators/craftos-pc {
--    inherit (darwin.apple_sdk.frameworks) ApplicationServices Cocoa;
-+    inherit (darwin.apple_sdk.frameworks) ApplicationServices Cocoa Carbon;
-   };
- 
-   gcdemu = callPackage ../misc/emulators/cdemu/gui.nix { };
+This extension assumes python is under `/usr/bin/env`. Also, there's no easy way to add `pulseaudio` to `LD_LIBRARY_PATH` without wrapping python.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154692
+base-commit: 5bd5e98a86b0879843341672f4dff7861fef2658
