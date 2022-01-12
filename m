@@ -1,72 +1,53 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pix: init at 2.1.1
-Date: Wed, 12 Jan 2022 11:50:13 +0000
-Message-ID: <154750.patch.b2c6a19c1e8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libsForQt5.mauikit-imagetools: init at 2.1.1
+Date: Wed, 12 Jan 2022 11:50:14 +0000
+Message-ID: <154750.patch.75d6116cc9bf@nixpkgs.nixlore.dev>
 In-Reply-To: <154750@nixpkgs.nixlore.dev>
 References: <154750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154750/commits/b2c6a19c1e8ff231ca5dcaad543685649384450c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154750/commits/75d6116cc9bfa2b77a6c4fe908e77a61107f53e8
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/pix/default.nix | 73 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/applications/graphics/pix/default.nix
+ .../libraries/mauikit-imagetools/default.nix  | 46 +++++++++++++++++++
+ pkgs/top-level/qt5-packages.nix               |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/libraries/mauikit-imagetools/default.nix
 
-diff --git a/pkgs/applications/graphics/pix/default.nix b/pkgs/applications/graphics/pix/default.nix
+diff --git a/pkgs/development/libraries/mauikit-imagetools/default.nix b/pkgs/development/libraries/mauikit-imagetools/default.nix
 new file mode 100644
-index 000000000000..8892c881221d
+index 000000000000..243007b8d677
 --- /dev/null
-+++ b/pkgs/applications/graphics/pix/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/libraries/mauikit-imagetools/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, mkDerivation
 +, fetchFromGitLab
 +, cmake
 +, extra-cmake-modules
-+, applet-window-buttons
-+, karchive
-+, kcoreaddons
-+, ki18n
++, kconfig
 +, kio
-+, kirigami2
 +, mauikit
-+, mauikit-filebrowsing
-+, mauikit-imagetools
-+, qtmultimedia
-+, qtquickcontrols2
 +, qtlocation
 +, exiv2
 +, kquickimageedit
-+, fetchpatch
 +}:
 +
 +mkDerivation rec {
-+  pname = "pix";
++  pname = "mauikit-imagetools";
 +  version = "2.1.1";
 +
 +  src = fetchFromGitLab {
 +    domain = "invent.kde.org";
 +    owner = "maui";
-+    repo = "pix";
-+    rev = "b33423213703a1e899f8a4b088737778b715a36a";
-+    sha256 = "sha256-RR32q2LMr9YWylUaY+c9zFLm97eMPP9OFj15EpWmtXo=";
++    repo = "mauikit-imagetools";
++    rev = "v${version}";
++    hash = "sha256-oSa3Zem0s5+Q2gTmTAUlGzbVheqDZd8idO4GFCycxDg=";
 +  };
-+
-+  patches = [
-+    # Fix build error. Commit which fixes this issue appeared afer
-+    # version 2.1.1 but should be fixed in later versions
-+    # https://invent.kde.org/maui/pix/-/commit/4c77aba5fc02e085d88e4182f353140cd57acef2
-+    (fetchpatch {
-+      url = "https://invent.kde.org/maui/pix/-/commit/4c77aba5fc02e085d88e4182f353140cd57acef2.patch";
-+      sha256 = "sha256-pNRnvjUiJ2cRhKk1wLl+keK48k2pIW5kl4dNFu0ngQg=";
-+    })
-+  ];
 +
 +  nativeBuildInputs = [
 +    cmake
@@ -74,39 +55,31 @@ index 000000000000..8892c881221d
 +  ];
 +
 +  buildInputs = [
-+    applet-window-buttons
-+    karchive
-+    kcoreaddons
-+    ki18n
++    kconfig
 +    kio
-+    kirigami2
 +    mauikit
-+    mauikit-filebrowsing
-+    mauikit-imagetools
-+    qtmultimedia
-+    qtquickcontrols2
 +    qtlocation
 +    exiv2
 +    kquickimageedit
 +  ];
 +
 +  meta = with lib; {
-+    description = "Image gallery application";
-+    homepage = "https://invent.kde.org/maui/pix";
-+    license = licenses.gpl3Plus;
++    homepage = "https://invent.kde.org/maui/mauikit-imagetools";
++    description = "MauiKit Image Tools Components";
++    license = licenses.lgpl2Plus;
 +    maintainers = with maintainers; [ onny ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9331260436c4..5084191b2450 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27033,6 +27033,8 @@ with pkgs;
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 7629790d50d4..90ce1ccd4745 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -150,6 +150,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
  
-   pinboard-notes-backup = haskell.lib.compose.justStaticExecutables haskellPackages.pinboard-notes-backup;
+   mauikit-filebrowsing = callPackage ../development/libraries/mauikit-filebrowsing { };
  
-+  pix = libsForQt5.callPackage ../applications/graphics/pix { };
++  mauikit-imagetools = callPackage ../development/libraries/mauikit-imagetools { };
 +
-   pixel2svg = python310Packages.callPackage ../tools/graphics/pixel2svg { };
+   mauikit-texteditor = callPackage ../development/libraries/mauikit-texteditor { };
  
-   pixelnuke = callPackage ../applications/graphics/pixelnuke { };
+   mlt = callPackage ../development/libraries/mlt/qt-5.nix { };
