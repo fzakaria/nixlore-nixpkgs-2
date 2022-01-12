@@ -1,17 +1,17 @@
-From: "exzombie" <exzombie@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Update rtl88x2bu driver repository
-Date: Wed, 12 Jan 2022 15:36:17 +0000
-Message-ID: <147053.c1011170142@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jan 2022 17:03:32 +0000
+Message-ID: <147053.c1011262011@nixpkgs.nixlore.dev>
 In-Reply-To: <147053@nixpkgs.nixlore.dev>
 References: <147053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147053#issuecomment-1011170142
-X-GitHub-Login: exzombie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147053#issuecomment-1011262011
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the "pleasure" of having to deal with an adapter that needs this driver (Edimax EW-7822UAD). It is supported by neither the original repo nor the updated repo (despite the fact that the README claims support). I guess it's just a matter of adding USB IDs, and I can open the issue on the updated repo.
+@exzombie tbh, I created this request based on someone who needed help in configuring their device, and found that notice on the repo the current package references.
 
-But here's the thing. I see that there are a number of different repos with this driver in different states of maintenance. What made you pick morrownr's repo over others? I am currently using [RinCat's repo](https://github.com/RinCat/RTL88x2BU-Linux-Driver) which claims to support more hardware, and it seems to work well, though I have only tested AP mode and haven't run a benchmark for an extended period of time. Would it make sense to switch repos entirely, or would you prefer to stick to morrownr?
+Another option might be having both (not sure how this would be handled though), but I wouldn't switch repos so drastically to avoid issues for people that currently use this driver (they might not, but rather avoid future complaints).
