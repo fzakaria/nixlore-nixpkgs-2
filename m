@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: introduce withCFlags
-Date: Wed, 12 Jan 2022 08:35:28 +0000
-Message-ID: <135533.rc782815303@nixpkgs.nixlore.dev>
-In-Reply-To: <135533.patch.ef335865917f@nixpkgs.nixlore.dev>
-References: <135533@nixpkgs.nixlore.dev> <135533.patch.ef335865917f@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jan 2022 12:47:40 +0000
+Message-ID: <135533.rc783042794@nixpkgs.nixlore.dev>
+In-Reply-To: <135533.rc782815303@nixpkgs.nixlore.dev>
+References: <135533@nixpkgs.nixlore.dev> <135533.rc782815303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135533#discussion_r782815303
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135533#discussion_r783042794
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       nixpkgs.overlays = [
 > +         (self: super: { stdenv = super.withCFlags { stdenv = super.stdenv; compilerFlags = [ "-funroll-loops" "-O3" ]; }; })
 
-Docs are outdated.
+Forgot to do it in the code, but did it in the issue hah. Thanks.
