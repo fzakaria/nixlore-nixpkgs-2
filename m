@@ -1,57 +1,52 @@
 From: "Jean-Francois Chevrette" <jfchevrette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] add support for aarch64-darwin and x86_64-darwin
-Date: Wed, 12 Jan 2022 18:55:53 +0000
-Message-ID: <154793.patch.23b88f85c879@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] add jfchevrette as maintainers
+Date: Wed, 12 Jan 2022 18:55:54 +0000
+Message-ID: <154793.patch.8102b3efe0da@nixpkgs.nixlore.dev>
 In-Reply-To: <154793@nixpkgs.nixlore.dev>
 References: <154793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154793/commits/23b88f85c8797337038f090895973d211968d64a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154793/commits/8102b3efe0da8a7527597f8ec43e05f801413dde
 X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/python/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix                | 10 ++++++++++
+ pkgs/misc/vscode-extensions/python/default.nix |  2 +-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1cf7513d65e8..d309c661e15c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5571,6 +5571,16 @@
+     githubId = 143075;
+     name = "James Felix Black";
+   };
++  jfchevrette = {
++    email = "jfchevrette@gmail.com";
++    github = "jfchevrette";
++    githubId = 3001;
++    name = "Jean-Francois Chevrette";
++    keys = [{
++      longkeyid = "rsa4096/0x67A0585801290DC6";
++      fingerprint = "B612 96A9 498E EECD D5E9  C0F0 67A0 5858 0129 0DC6";
++    }];
++  };
+   jflanglois = {
+     email = "yourstruly@julienlanglois.me";
+     github = "jflanglois";
 diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-index beaa8d557a75..a0e64b9197bc 100644
+index a0e64b9197bc..09c5c02aee93 100644
 --- a/pkgs/misc/vscode-extensions/python/default.nix
 +++ b/pkgs/misc/vscode-extensions/python/default.nix
-@@ -72,13 +72,15 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
-     icu
-     curl
-     openssl
-+  ] ++ lib.optionals stdenv.isLinux [
-     lttng-ust-2-10
-     musl
-   ];
- 
-   nativeBuildInputs = [
--    autoPatchelfHook
-     python3.pkgs.wrapPython
-+  ] ++ lib.optionals stdenv.isLinux [
-+    autoPatchelfHook
-   ];
- 
-   pythonPath = with python3.pkgs; [
-@@ -101,6 +103,8 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
-       cd pythonFiles/lib/python/debugpy/_vendored/pydevd/pydevd_attach_to_process
-       declare kept_aside="${{
-         "x86_64-linux" = "attach_linux_amd64.so";
-+        "aarch64-darwin" = "attach_x86_64.dylib";
-+        "x86_64-darwin" = "attach_x86_64.dylib";
-       }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}")}"
-       mv "$kept_aside" "$kept_aside.hidden"
-       rm *.so *.dylib *.dll *.exe *.pdb
-@@ -118,7 +122,7 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
- 
+@@ -123,6 +123,6 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
    meta = with lib; {
      license = licenses.mit;
--    platforms = [ "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" "aarch64-darwin" "x86_64-darwin" ];
-     maintainers = [ maintainers.jraygauthier ];
+     platforms = [ "x86_64-linux" "aarch64-darwin" "x86_64-darwin" ];
+-    maintainers = [ maintainers.jraygauthier ];
++    maintainers = with maintainers; [ jraygauthier jfchevrette ];
    };
  }
