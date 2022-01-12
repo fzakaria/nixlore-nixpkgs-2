@@ -1,98 +1,296 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.flit: 3.2.0 -> 3.6.0
-Date: Wed, 12 Jan 2022 06:34:37 +0000
-Message-ID: <154708.patch.f4d0af8cac92@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] llvmPackages_*.libllvm: only build tests if doCheck
+Date: Wed, 12 Jan 2022 06:34:38 +0000
+Message-ID: <154708.patch.e5ccc412d27a@nixpkgs.nixlore.dev>
 In-Reply-To: <154708@nixpkgs.nixlore.dev>
 References: <154708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708/commits/f4d0af8cac928aef6fff19eb60f39c7c3828dbed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708/commits/e5ccc412d27aafef9b5707a96e16b60d8e7c1d8f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+To make the value of doCheck in the argument attribute set accurate we
+also need to include the condition for cross compilation which normally
+is added by stdenv.mkDerivation.
 ---
- .../python-modules/flit-core/default.nix           |  7 +------
- pkgs/development/python-modules/flit/default.nix   | 14 ++++++--------
- 2 files changed, 7 insertions(+), 14 deletions(-)
+ pkgs/development/compilers/llvm/10/llvm/default.nix  | 5 +++--
+ pkgs/development/compilers/llvm/11/llvm/default.nix  | 5 +++--
+ pkgs/development/compilers/llvm/12/llvm/default.nix  | 5 +++--
+ pkgs/development/compilers/llvm/13/llvm/default.nix  | 5 +++--
+ pkgs/development/compilers/llvm/5/llvm/default.nix   | 7 ++++---
+ pkgs/development/compilers/llvm/6/llvm/default.nix   | 7 ++++---
+ pkgs/development/compilers/llvm/7/llvm/default.nix   | 7 ++++---
+ pkgs/development/compilers/llvm/8/llvm/default.nix   | 7 ++++---
+ pkgs/development/compilers/llvm/9/llvm/default.nix   | 5 +++--
+ pkgs/development/compilers/llvm/git/llvm/default.nix | 5 +++--
+ 10 files changed, 34 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flit-core/default.nix b/pkgs/development/python-modules/flit-core/default.nix
-index 7cb9ed2c6c45..35bba06f1f36 100644
---- a/pkgs/development/python-modules/flit-core/default.nix
-+++ b/pkgs/development/python-modules/flit-core/default.nix
-@@ -2,12 +2,11 @@
- , buildPythonPackage
- , callPackage
- , flit
--, toml
- }:
- 
- buildPythonPackage rec {
-   pname = "flit-core";
--  version = "3.2.0";
-+  version = "3.6.0";
-   format = "pyproject";
- 
-   outputs = [
-@@ -21,10 +20,6 @@ buildPythonPackage rec {
-     cd flit_core
+diff --git a/pkgs/development/compilers/llvm/10/llvm/default.nix b/pkgs/development/compilers/llvm/10/llvm/default.nix
+index 0fd8e173942d..bb1b90b36a92 100644
+--- a/pkgs/development/compilers/llvm/10/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/10/llvm/default.nix
+@@ -174,7 +174,7 @@ in stdenv.mkDerivation (rec {
+   in flagsForLlvmConfig ++ [
+     "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
+     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
+-    "-DLLVM_BUILD_TESTS=ON"
++    "-DLLVM_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+@@ -248,7 +248,8 @@ in stdenv.mkDerivation (rec {
+     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
    '';
  
--  propagatedBuildInputs = [
--    toml
--  ];
--
-   postInstall = ''
-     mkdir $testsout
-     cp -R ../tests $testsout/tests
-diff --git a/pkgs/development/python-modules/flit/default.nix b/pkgs/development/python-modules/flit/default.nix
-index 0a6d1ba3158a..830ed2702b89 100644
---- a/pkgs/development/python-modules/flit/default.nix
-+++ b/pkgs/development/python-modules/flit/default.nix
-@@ -3,13 +3,12 @@
- , fetchFromGitHub
- , docutils
- , requests
--, requests_download
--, zipfile36
--, pythonOlder
- , pytest
- , testpath
- , responses
- , flit-core
-+, tomli
-+, tomli-w
- }:
+-  doCheck = stdenv.isLinux && (!stdenv.isx86_32);
++  doCheck = stdenv.isLinux && (!stdenv.isx86_32)
++    && (stdenv.hostPlatform == stdenv.buildPlatform);
  
- # Flit is actually an application to build universal wheels.
-@@ -19,14 +18,14 @@
+   checkTarget = "check-all";
  
- buildPythonPackage rec {
-   pname = "flit";
--  version = "3.2.0";
-+  version = "3.6.0";
-   format = "pyproject";
+diff --git a/pkgs/development/compilers/llvm/11/llvm/default.nix b/pkgs/development/compilers/llvm/11/llvm/default.nix
+index 87642877cbc9..f1771ef3003a 100644
+--- a/pkgs/development/compilers/llvm/11/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/11/llvm/default.nix
+@@ -175,7 +175,7 @@ in stdenv.mkDerivation (rec {
+   in flagsForLlvmConfig ++ [
+     "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
+     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
+-    "-DLLVM_BUILD_TESTS=ON"
++    "-DLLVM_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+@@ -249,7 +249,8 @@ in stdenv.mkDerivation (rec {
+     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
+   '';
  
-   src = fetchFromGitHub {
-     owner = "takluyver";
-     repo = "flit";
-     rev = version;
--    sha256 = "sha256-zN+/oAyXBo6Ho7n/xhOQ2mjtPGKA1anCvl3sVf7t+Do=";
-+    sha256 = "sha256-D3q/1g6njrrmizooGmzNd9g2nKs00dMGj9jrrv3Y6HQ=";
-   };
+-  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl) && (!stdenv.hostPlatform.isRiscV);
++  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl) && (!stdenv.hostPlatform.isRiscV)
++    && (stdenv.hostPlatform == stdenv.buildPlatform);
  
-   nativeBuildInputs = [
-@@ -36,10 +35,9 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     docutils
-     requests
--    requests_download
-     flit-core
--  ] ++ lib.optionals (pythonOlder "3.6") [
--    zipfile36
-+    tomli
-+    tomli-w
-   ];
+   checkTarget = "check-all";
  
-   checkInputs = [ pytest testpath responses ];
+diff --git a/pkgs/development/compilers/llvm/12/llvm/default.nix b/pkgs/development/compilers/llvm/12/llvm/default.nix
+index 60f248547303..80d1a6d9995a 100644
+--- a/pkgs/development/compilers/llvm/12/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/12/llvm/default.nix
+@@ -161,7 +161,7 @@ in stdenv.mkDerivation (rec {
+   in flagsForLlvmConfig ++ [
+     "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
+     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
+-    "-DLLVM_BUILD_TESTS=ON"
++    "-DLLVM_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+@@ -235,7 +235,8 @@ in stdenv.mkDerivation (rec {
+     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
+   '';
+ 
+-  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl);
++  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
++    && (stdenv.hostPlatform == stdenv.buildPlatform);
+ 
+   checkTarget = "check-all";
+ 
+diff --git a/pkgs/development/compilers/llvm/13/llvm/default.nix b/pkgs/development/compilers/llvm/13/llvm/default.nix
+index e5b05004901e..917240b03168 100644
+--- a/pkgs/development/compilers/llvm/13/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/13/llvm/default.nix
+@@ -127,7 +127,7 @@ in stdenv.mkDerivation (rec {
+   in flagsForLlvmConfig ++ [
+     "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
+     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
+-    "-DLLVM_BUILD_TESTS=ON"
++    "-DLLVM_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+@@ -201,7 +201,8 @@ in stdenv.mkDerivation (rec {
+     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
+   '';
+ 
+-  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl);
++  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
++    && (stdenv.hostPlatform == stdenv.buildPlatform);
+ 
+   checkTarget = "check-all";
+ 
+diff --git a/pkgs/development/compilers/llvm/5/llvm/default.nix b/pkgs/development/compilers/llvm/5/llvm/default.nix
+index 761e22228685..cf668cd566a6 100644
+--- a/pkgs/development/compilers/llvm/5/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/5/llvm/default.nix
+@@ -27,7 +27,7 @@ let
+     imap (i: _: concatStringsSep "." (take i parts)) parts;
+ in
+ 
+-stdenv.mkDerivation ({
++stdenv.mkDerivation (rec {
+   pname = "llvm";
+   inherit version;
+ 
+@@ -148,7 +148,7 @@ stdenv.mkDerivation ({
+   in flagsForLlvmConfig ++ [
+     "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
+     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
+-    "-DLLVM_BUILD_TESTS=ON"
++    "-DLLVM_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+     "-DLLVM_ENABLE_FFI=ON"
+ 
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+@@ -226,7 +226,8 @@ stdenv.mkDerivation ({
+     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
+   '';
+ 
+-  doCheck = stdenv.isLinux && (!stdenv.isi686);
++  doCheck = stdenv.isLinux && (!stdenv.isi686)
++    && (stdenv.hostPlatform == stdenv.buildPlatform);
+ 
+   checkTarget = "check-all";
+ 
+diff --git a/pkgs/development/compilers/llvm/6/llvm/default.nix b/pkgs/development/compilers/llvm/6/llvm/default.nix
+index 0515410b804b..61f9234274d3 100644
+--- a/pkgs/development/compilers/llvm/6/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/6/llvm/default.nix
+@@ -27,7 +27,7 @@ let
+     imap (i: _: concatStringsSep "." (take i parts)) parts;
+ in
+ 
+-stdenv.mkDerivation ({
++stdenv.mkDerivation (rec {
+   pname = "llvm";
+   inherit version;
+ 
+@@ -143,7 +143,7 @@ stdenv.mkDerivation ({
+   in flagsForLlvmConfig ++ [
+     "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
+     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
+-    "-DLLVM_BUILD_TESTS=ON"
++    "-DLLVM_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+@@ -219,7 +219,8 @@ stdenv.mkDerivation ({
+     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
+   '';
+ 
+-  doCheck = stdenv.isLinux && (!stdenv.isi686);
++  doCheck = stdenv.isLinux && (!stdenv.isi686)
++    && (stdenv.hostPlatform == stdenv.buildPlatform);
+ 
+   checkTarget = "check-all";
+ 
+diff --git a/pkgs/development/compilers/llvm/7/llvm/default.nix b/pkgs/development/compilers/llvm/7/llvm/default.nix
+index 6136f6d3ac59..b324e1a0e4d6 100644
+--- a/pkgs/development/compilers/llvm/7/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/7/llvm/default.nix
+@@ -31,7 +31,7 @@ let
+     let parts = splitVersion release_version; in
+     imap (i: _: concatStringsSep "." (take i parts)) parts;
+ 
+-in stdenv.mkDerivation ({
++in stdenv.mkDerivation (rec {
+   pname = "llvm";
+   inherit version;
+ 
+@@ -162,7 +162,7 @@ in stdenv.mkDerivation ({
+   in flagsForLlvmConfig ++ [
+     "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
+     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
+-    "-DLLVM_BUILD_TESTS=ON"
++    "-DLLVM_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+@@ -238,7 +238,8 @@ in stdenv.mkDerivation ({
+     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
+   '';
+ 
+-  doCheck = stdenv.isLinux && (!stdenv.isx86_32);
++  doCheck = stdenv.isLinux && (!stdenv.isx86_32)
++    && (stdenv.hostPlatform == stdenv.buildPlatform);
+ 
+   checkTarget = "check-all";
+ 
+diff --git a/pkgs/development/compilers/llvm/8/llvm/default.nix b/pkgs/development/compilers/llvm/8/llvm/default.nix
+index a3ca001b3ac5..efd1707eb337 100644
+--- a/pkgs/development/compilers/llvm/8/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/8/llvm/default.nix
+@@ -30,7 +30,7 @@ let
+   shortVersion = with lib;
+     concatStringsSep "." (take 1 (splitVersion release_version));
+ 
+-in stdenv.mkDerivation ({
++in stdenv.mkDerivation (rec {
+   pname = "llvm";
+   inherit version;
+ 
+@@ -156,7 +156,7 @@ in stdenv.mkDerivation ({
+   in flagsForLlvmConfig ++ [
+     "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
+     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
+-    "-DLLVM_BUILD_TESTS=ON"
++    "-DLLVM_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+@@ -230,7 +230,8 @@ in stdenv.mkDerivation ({
+     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
+   '';
+ 
+-  doCheck = stdenv.isLinux && (!stdenv.isx86_32);
++  doCheck = stdenv.isLinux && (!stdenv.isx86_32)
++    && (stdenv.hostPlatform == stdenv.buildPlatform);
+ 
+   checkTarget = "check-all";
+ 
+diff --git a/pkgs/development/compilers/llvm/9/llvm/default.nix b/pkgs/development/compilers/llvm/9/llvm/default.nix
+index e5a4d766d9a3..1dd1455ed6d6 100644
+--- a/pkgs/development/compilers/llvm/9/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/9/llvm/default.nix
+@@ -171,7 +171,7 @@ in stdenv.mkDerivation (rec {
+   in flagsForLlvmConfig ++ [
+     "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
+     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
+-    "-DLLVM_BUILD_TESTS=ON"
++    "-DLLVM_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+@@ -245,7 +245,8 @@ in stdenv.mkDerivation (rec {
+     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
+   '';
+ 
+-  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isRiscV);
++  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isRiscV)
++    && (stdenv.hostPlatform == stdenv.buildPlatform);
+ 
+   checkTarget = "check-all";
+ 
+diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+index 60be62980e91..956919d3af01 100644
+--- a/pkgs/development/compilers/llvm/git/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/git/llvm/default.nix
+@@ -119,7 +119,7 @@ in stdenv.mkDerivation (rec {
+   in flagsForLlvmConfig ++ [
+     "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
+     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
+-    "-DLLVM_BUILD_TESTS=ON"
++    "-DLLVM_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+@@ -193,7 +193,8 @@ in stdenv.mkDerivation (rec {
+     cp NATIVE/bin/llvm-config $dev/bin/llvm-config-native
+   '';
+ 
+-  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl);
++  doCheck = stdenv.isLinux && (!stdenv.isx86_32) && (!stdenv.hostPlatform.isMusl)
++    && (stdenv.hostPlatform == stdenv.buildPlatform);
+ 
+   checkTarget = "check-all";
+ 
