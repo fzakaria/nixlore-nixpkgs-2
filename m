@@ -1,28 +1,35 @@
-From: "coolshaurya" <coolshaurya@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: wldash
-Date: Wed, 12 Jan 2022 15:21:41 +0000
-Message-ID: <154772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.volume-mixer: add override to fix extension
+Date: Wed, 12 Jan 2022 15:24:09 +0000
+Message-ID: <154692.c1011157699@nixpkgs.nixlore.dev>
+In-Reply-To: <154692@nixpkgs.nixlore.dev>
+References: <154692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154772
-X-GitHub-Login: coolshaurya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154692#issuecomment-1011157699
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> Not tested yet, but the changes look sane to me. I wonder though, whether this is crossing the line where a patch would be preferable over substitution. This would be a first, and I haven't thought about where to put the patches yet. Maybe put it at the top level with the extension ID as file name?
 
-A dashboard/launcher/control-panel thing for Wayland.
+Sure I'll create a patch instead of the substitutes.
 
-![a screenshot of wldash](https://user-images.githubusercontent.com/32027323/149168478-97f4dd75-0c9c-4bf5-87ca-e5413ba509c5.png)
+In case you want to test it, here is the overlay I'm currently using:
+```nix
+gnomeExtensions = super.gnomeExtensions // {
+  volume-mixer = super.gnomeExtensions.volume-mixer.overrideAttrs (_: {
+    postPatch = ''
+      substituteInPlace "lib/utils/paHelper.js" \
+        --replace "let PYTHON;" "let PYTHON = '${super.python3}/bin/python';" \
+        --replace "const args = ['/usr/bin/env', python, paUtilPath, type];" "const args = [python, paUtilPath, type];"
+      substituteInPlace "pautils/lib/libpulse.py" --replace "lib = CDLL('libpulse.so.0')" "lib = CDLL('${super.pulseaudio}/lib/libpulse.so.0');"
+    '';
+  });
+};
+```
 
+----
 
-**Metadata**
-
-* homepage URL: https://github.com/kennylevinsen/wldash
-* source URL: https://github.com/kennylevinsen/wldash
-* license: GPL 3.0
-* platforms: linux, only wayland, only wlroots compositors
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/154772
+Edit: Since I've switched to a patch, I also removed some unneeded logic to find the python path.
