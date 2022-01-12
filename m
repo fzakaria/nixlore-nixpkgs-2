@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] treewide: switch to fetchFromGitHub
-Date: Wed, 12 Jan 2022 23:24:44 +0000
-Message-ID: <153862.merged.1642029884@nixpkgs.nixlore.dev>
-In-Reply-To: <153862@nixpkgs.nixlore.dev>
-References: <153862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add several CLI tools for sending data to honeycomb.io
+Date: Wed, 12 Jan 2022 23:27:10 +0000
+Message-ID: <153864.merged.1642030030@nixpkgs.nixlore.dev>
+In-Reply-To: <153864@nixpkgs.nixlore.dev>
+References: <153864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153862
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153864
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0616a2045cee7f7609909084857a3ebee1a163c.
+Merged into master as bf41a77ce8caf2553111fb32096f08b3b39af3b8.
