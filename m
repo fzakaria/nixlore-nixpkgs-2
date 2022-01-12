@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gofumpt: add tests
-Date: Wed, 12 Jan 2022 04:09:40 +0000
-Message-ID: <154583.rc782695304@nixpkgs.nixlore.dev>
-In-Reply-To: <154583.patch.c3a449f46e3e@nixpkgs.nixlore.dev>
-References: <154583@nixpkgs.nixlore.dev> <154583.patch.c3a449f46e3e@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jan 2022 04:15:26 +0000
+Message-ID: <154583.rc782696802@nixpkgs.nixlore.dev>
+In-Reply-To: <154583.rc782695304@nixpkgs.nixlore.dev>
+References: <154583@nixpkgs.nixlore.dev> <154583.rc782695304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154583#discussion_r782695304
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154583#discussion_r782696802
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,6 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,7 @@
 > +package main
 
-Does this need to be checked in? Can it be inlined in the test?
+I have a strong hatred against multiline strings in shell, and to be honest I struggled a lot with the first, unformatted, heredoc... 
+
+Now do the same but in a `test(1)` invocation? - didn't feel like it. I've also never seen multiple line `test` code, it doesn't feel right :>
