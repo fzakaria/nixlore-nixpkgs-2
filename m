@@ -1,18 +1,47 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pygls: unpin pydantic
-Date: Wed, 12 Jan 2022 17:15:30 +0000
-Message-ID: <154311.c1011273344@nixpkgs.nixlore.dev>
-In-Reply-To: <154311@nixpkgs.nixlore.dev>
-References: <154311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluemail: init at 1.131.4-1795
+Date: Wed, 12 Jan 2022 17:18:20 +0000
+Message-ID: <154284.c1011275958@nixpkgs.nixlore.dev>
+In-Reply-To: <154284@nixpkgs.nixlore.dev>
+References: <154284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154311#issuecomment-1011273344
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154284#issuecomment-1011275958
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 2 packages failed to build:
-> python310Packages.jedi-language-server python39Packages.jedi-language-server
+Try this:
 
-Thanks for the notice, see also: https://github.com/NixOS/nixpkgs/pull/154782
+```
+  nativeBuildInputs = [
+    autoPatchelfHook
+    dpkg
+  ];
+
+  buildInputs = [
+    pango
+    gtk3
+    alsa-lib
+    nss
+    libXdamage
+    libdrm
+    mesa
+    libxshmfence
+  ];
+
+  unpackCmd = "${dpkg}/bin/dpkg-deb -x $src debcontents";
+
+  dontBuild = true;
+  dontStrip = true;
+
+  installPhase = ''
+    mkdir -p $out
+    mkdir $out/bin
+    mv opt/BlueMail/* $out
+    ln -s $out/bluemail $out/bin/bluemail
+  '';
+```
+
+It builds fine, but I can't launch the app..
