@@ -1,43 +1,31 @@
 From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cvs2svn: switch to pypy2
-Date: Wed, 12 Jan 2022 12:14:12 +0000
-Message-ID: <154752.patch.e0a15f263dbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tailor: switch to pypy2
+Date: Wed, 12 Jan 2022 12:14:13 +0000
+Message-ID: <154752.patch.78e1aa4c963a@nixpkgs.nixlore.dev>
 In-Reply-To: <154752@nixpkgs.nixlore.dev>
 References: <154752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154752/commits/e0a15f263dbf954c350a7f91526a4d8e93bb2847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154752/commits/78e1aa4c963a902106d3c404d0f6aaf88fcd9a2c
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/cvs2svn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/version-management/tailor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/cvs2svn/default.nix b/pkgs/applications/version-management/cvs2svn/default.nix
-index af2b5cdc9a3d..c36d9c738cfa 100644
---- a/pkgs/applications/version-management/cvs2svn/default.nix
-+++ b/pkgs/applications/version-management/cvs2svn/default.nix
-@@ -1,9 +1,9 @@
- { lib, fetchurl, makeWrapper
--, python2Packages
-+, pypy2Packages
- , cvs, subversion, git, breezy
- }:
+diff --git a/pkgs/applications/version-management/tailor/default.nix b/pkgs/applications/version-management/tailor/default.nix
+index c769ec0a66d6..e3b5891720fb 100644
+--- a/pkgs/applications/version-management/tailor/default.nix
++++ b/pkgs/applications/version-management/tailor/default.nix
+@@ -1,6 +1,6 @@
+-{ fetchurl, python2Packages }:
++{ fetchurl, pypy2Packages }:
  
--python2Packages.buildPythonApplication  rec {
-+pypy2Packages.buildPythonApplication  rec {
-   pname = "cvs2svn";
-   version = "2.5.0";
- 
-@@ -16,7 +16,7 @@ python2Packages.buildPythonApplication  rec {
- 
-   checkInputs = [ subversion git breezy ];
- 
--  checkPhase = "python run-tests.py";
-+  checkPhase = "pypy2 run-tests.py";
- 
-   doCheck = false; # Couldn't find node 'transaction...' in expected output tree
+-python2Packages.buildPythonApplication rec {
++pypy2Packages.buildPythonApplication rec {
+   pname = "tailor";
+   version = "0.9.35";
  
