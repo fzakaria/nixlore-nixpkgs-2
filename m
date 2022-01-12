@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvs2svn: use more universal reference to interpreter
-Date: Wed, 12 Jan 2022 19:43:05 +0000
-Message-ID: <154768.merged.1642016585@nixpkgs.nixlore.dev>
-In-Reply-To: <154768@nixpkgs.nixlore.dev>
-References: <154768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python,pythonPackages: make aliases
+Date: Wed, 12 Jan 2022 19:44:58 +0000
+Message-ID: <154687.r850933451@nixpkgs.nixlore.dev>
+In-Reply-To: <154687@nixpkgs.nixlore.dev>
+References: <154687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154768
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154687#pullrequestreview-850933451
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cd29223cad2508f3febf2d41cb8cf24180b6fde.
+Approved.
+
+cool, looks fine to me. Would be good to get some more experienced opinions though
+
+Reviewed-by: danielbarter <danielbarter@users.noreply.github.com>
