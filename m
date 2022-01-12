@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.bpycv: init at 0.2.43
-Date: Wed, 12 Jan 2022 10:21:53 +0000
-Message-ID: <153896.rc782923710@nixpkgs.nixlore.dev>
-In-Reply-To: <153896.rc781789216@nixpkgs.nixlore.dev>
-References: <153896@nixpkgs.nixlore.dev> <153896.rc781789216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buho: init at 2.1.1
+Date: Wed, 12 Jan 2022 12:13:57 +0000
+Message-ID: <153838.c1010983989@nixpkgs.nixlore.dev>
+In-Reply-To: <153838@nixpkgs.nixlore.dev>
+References: <153838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153896#discussion_r782923710
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153838#issuecomment-1010983989
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyquaternion/default.nix b/pkgs/development/python-modules/pyquaternion/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-sfYa8hnLL+lmtft5oZISTy5jo/end6w8rfKVexqBvqg=";
-> +  };
-> +
-> +  postPatch = ''
-> +    echo "${version}" > VERSION.txt
+> Hm I'm able to run the application but somehow the icons are missing :(
+> 
+> ![image](https://user-images.githubusercontent.com/757752/148547866-73c9c751-fd0a-4fee-9152-490358015dc5.png)
 
-https://github.com/KieranWynn/pyquaternion/blob/master/setup.py#L14-L15
+@dotlambda Does the Mauikit app `index-fm` is working for you including styling? For me icons etc is missing :(
