@@ -1,114 +1,40 @@
-From: "CRTified" <carl.schneider+github@ruhr-uni-bochum.de>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/adguardhome: add test
-Date: Wed, 12 Jan 2022 18:50:45 +0000
-Message-ID: <154791.patch.f9bc03e3c772@nixpkgs.nixlore.dev>
-In-Reply-To: <154791@nixpkgs.nixlore.dev>
-References: <154791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mycli: 1.24.1 -> 1.24.2
+Date: Wed, 12 Jan 2022 18:51:12 +0000
+Message-ID: <154792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154791/commits/f9bc03e3c7726af2d397eb697ffe878aae503860
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154792
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/adguardhome.nix          | 57 ++++++++++++++++++++++++++++
- nixos/tests/all-tests.nix            |  1 +
- pkgs/servers/adguardhome/default.nix |  3 +-
- 3 files changed, 60 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/adguardhome.nix
+###### Motivation for this change
+Update to latest release https://github.com/dbcli/mycli/releases/tag/v1.24.2 ([changes](https://github.com/dbcli/mycli/compare/v1.24.1...v1.24.2))
 
-diff --git a/nixos/tests/adguardhome.nix b/nixos/tests/adguardhome.nix
-new file mode 100644
-index 000000000000..ddbe8ff9c117
---- /dev/null
-+++ b/nixos/tests/adguardhome.nix
-@@ -0,0 +1,57 @@
-+import ./make-test-python.nix {
-+  name = "adguardhome";
-+
-+  nodes = {
-+    minimalConf = { ... }: {
-+      services.adguardhome = { enable = true; };
-+    };
-+
-+    declarativeConf = { ... }: {
-+      services.adguardhome = {
-+        enable = true;
-+
-+        mutableSettings = false;
-+        settings = {
-+          dns = {
-+            bind_host = "0.0.0.0";
-+            bootstrap_dns = "127.0.0.1";
-+          };
-+        };
-+      };
-+    };
-+
-+    mixedConf = { ... }: {
-+      services.adguardhome = {
-+        enable = true;
-+
-+        mutableSettings = true;
-+        settings = {
-+          dns = {
-+            bind_host = "0.0.0.0";
-+            bootstrap_dns = "127.0.0.1";
-+          };
-+        };
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    with subtest("Minimal config test"):
-+        minimalConf.wait_for_unit("adguardhome.service")
-+        minimalConf.wait_for_open_port(3000)
-+
-+    with subtest("Declarative config test, DNS will be reachable"):
-+        declarativeConf.wait_for_unit("adguardhome.service")
-+        declarativeConf.wait_for_open_port(53)
-+        declarativeConf.wait_for_open_port(3000)
-+
-+    with subtest("Mixed config test, check whether merging works"):
-+        mixedConf.wait_for_unit("adguardhome.service")
-+        mixedConf.wait_for_open_port(53)
-+        mixedConf.wait_for_open_port(3000)
-+        # Test whether merging works properly, even if nothing is changed
-+        mixedConf.systemctl("restart adguardhome.service")
-+        mixedConf.wait_for_unit("adguardhome.service")
-+        mixedConf.wait_for_open_port(3000)
-+  '';
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5ebe07ad3cb7..a403a2fce491 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -23,6 +23,7 @@ in
- {
-   _3proxy = handleTest ./3proxy.nix {};
-   acme = handleTest ./acme.nix {};
-+  adguardhome = handleTest ./adguardhome.nix {};
-   aesmd = handleTest ./aesmd.nix {};
-   agda = handleTest ./agda.nix {};
-   airsonic = handleTest ./airsonic.nix {};
-diff --git a/pkgs/servers/adguardhome/default.nix b/pkgs/servers/adguardhome/default.nix
-index 9940decc0bc9..dcf397ed4b24 100644
---- a/pkgs/servers/adguardhome/default.nix
-+++ b/pkgs/servers/adguardhome/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchzip }:
-+{ lib, stdenv, fetchurl, fetchzip, nixosTests }:
- 
- stdenv.mkDerivation rec {
-   pname = "adguardhome";
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     updateScript = ./update.sh;
-+    tests.adguardhome = nixosTests.adguardhome;
-   };
- 
-   meta = with lib; {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154792
+base-commit: 37cebc739a16a9e0fa763ecc307745cd98b87fcb
