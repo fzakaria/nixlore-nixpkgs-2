@@ -1,40 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.opt-einsum: switch to pytestCheckHook
-Date: Wed, 12 Jan 2022 13:51:05 +0000
-Message-ID: <154763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.opt-einsum: switch to pytestCheckHook
+Date: Wed, 12 Jan 2022 13:51:06 +0000
+Message-ID: <154763.patch.b7c632d7fd8e@nixpkgs.nixlore.dev>
+In-Reply-To: <154763@nixpkgs.nixlore.dev>
+References: <154763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154763/commits/b7c632d7fd8efe50c3ecb80b90a8d5e83606c4ee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Moving forward to remove `pytest_4`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154763
-base-commit: 5b105fed9470d4db7837ed3ac142658c259351dd
+ .../python-modules/opt-einsum/default.nix     | 34 +++++++++++++------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opt-einsum/default.nix b/pkgs/development/python-modules/opt-einsum/default.nix
+index 2ded1dfc1961..6e4eabeb68ab 100644
+--- a/pkgs/development/python-modules/opt-einsum/default.nix
++++ b/pkgs/development/python-modules/opt-einsum/default.nix
+@@ -1,24 +1,38 @@
+-{ buildPythonPackage, fetchPypi, lib, numpy, pytest_4 }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, numpy
++, pytestCheckHook
++, pythonOlder
++}:
+ 
+ buildPythonPackage rec {
+   version = "3.3.0";
+-  pname = "opt_einsum";
++  pname = "opt-einsum";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+-    inherit version pname;
+-    sha256 = "0jb5lia0q742d1713jk33vlj41y61sf52j6pgk7pvhxvfxglgxjr";
++    pname = "opt_einsum";
++    inherit version;
++    hash = "sha256-WfZHX3e7w33PfNdIUZwOxgci6R5jyhFOaIIcDFSkZUk=";
+   };
+ 
+-  propagatedBuildInputs = [ numpy ];
++  propagatedBuildInputs = [
++    numpy
++  ];
+ 
+-  checkInputs = [ pytest_4 ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  checkPhase = ''
+-    pytest
+-  '';
++  pythonImportsCheck = [
++    "opt_einsum"
++  ];
+ 
+   meta = with lib; {
+-    description = "Optimizing NumPy's einsum function with order optimization and GPU support.";
++    description = "Optimizing NumPy's einsum function with order optimization and GPU support";
+     homepage = "https://github.com/dgasmith/opt_einsum";
+     license = licenses.mit;
+     maintainers = with maintainers; [ teh ];
