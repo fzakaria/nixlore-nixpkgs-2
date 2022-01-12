@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openalSoft: support cross-compilation
-Date: Tue, 11 Jan 2022 19:09:50 +0000
-Message-ID: <151815.c1010276800@nixpkgs.nixlore.dev>
-In-Reply-To: <151815@nixpkgs.nixlore.dev>
-References: <151815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Vscode extensions updates & additions
+Date: Wed, 12 Jan 2022 07:28:34 +0000
+Message-ID: <151853.c1010723026@nixpkgs.nixlore.dev>
+In-Reply-To: <151853@nixpkgs.nixlore.dev>
+References: <151853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151815#issuecomment-1010276800
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151853#issuecomment-1010723026
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebuilding now on staging, not expecting any issues.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/686
