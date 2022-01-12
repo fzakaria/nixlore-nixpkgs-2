@@ -1,27 +1,25 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-drawio-filter: init at 1.0
-Date: Wed, 12 Jan 2022 17:37:06 +0000
-Message-ID: <154785.rc783299832@nixpkgs.nixlore.dev>
-In-Reply-To: <154785.patch.768523dd4327@nixpkgs.nixlore.dev>
-References: <154785@nixpkgs.nixlore.dev> <154785.patch.768523dd4327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijuice: init at 1.7
+Date: Wed, 12 Jan 2022 17:37:11 +0000
+Message-ID: <154773.rc783299893@nixpkgs.nixlore.dev>
+In-Reply-To: <154773.rc783189081@nixpkgs.nixlore.dev>
+References: <154773@nixpkgs.nixlore.dev> <154773.rc783189081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154785#discussion_r783299832
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154773#discussion_r783299893
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pandoc-drawio-filter/default.nix b/pkgs/tools/misc/pandoc-drawio-filter/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +buildPythonApplication rec {
-> +  name = "pandoc-drawio-filter";
-> +  version = "1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "tfc";
-> +    repo = "pandoc-drawio-filter";
-> +    rev = "55192da626c639874153e643c1e003425083c4a1";
+> diff --git a/pkgs/development/python-modules/pijuice/patch-shebang.diff b/pkgs/development/python-modules/pijuice/patch-shebang.diff
+> @@ -0,0 +1,9 @@
+> +diff --git a/Software/Source/src/pijuice_cli.py b/Software/Source/src/pijuice_cli.py
+> +index c366fee..37af383 100644
+> +--- a/src/pijuice_cli.py
+> ++++ b/src/pijuice_cli.py
+> +@@ -1,3 +1,4 @@
+> ++#!/usr/bin/python3
 
-Why are we not using the tag?
+Nice hack!
+Don't forget to explain it as a comment on `default.nix`.
