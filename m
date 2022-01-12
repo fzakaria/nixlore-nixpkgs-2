@@ -1,21 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rstudio-server: Initial commit for rstudio-server and associated wrapper
-Date: Wed, 12 Jan 2022 02:25:10 +0000
-Message-ID: <95831.c1010566847@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jan 2022 06:04:18 +0000
+Message-ID: <95831.c1010668148@nixpkgs.nixlore.dev>
 In-Reply-To: <95831@nixpkgs.nixlore.dev>
 References: <95831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#issuecomment-1010566847
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#issuecomment-1010668148
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The example value for `services.rstudio-server.package` (currently `pkgs.rstudioServerWrapper.override { packages = [ pkgs.rPackages.ggplot2 ]; }`) does not build due to a dangling symlink issue with the wrapper:
-
-```
-error: not a directory: `/nix/store/svhiws2l6jn7ygl4zx0yjg10i7i9yr43-RStudio-1.4.1717-wrapper/share'
-```
-
-However, I don't have time to look into it this week.
+Resolved. Added a crappy test for it too.
