@@ -1,45 +1,57 @@
-From: "jfchevrette" <jfchevrette@users.noreply.github.com>
+From: "Jean-Francois Chevrette" <jfchevrette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.ms-python.python: add support for darwin platforms
-Date: Wed, 12 Jan 2022 18:55:52 +0000
-Message-ID: <154793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add support for aarch64-darwin and x86_64-darwin
+Date: Wed, 12 Jan 2022 18:55:53 +0000
+Message-ID: <154793.patch.23b88f85c879@nixpkgs.nixlore.dev>
+In-Reply-To: <154793@nixpkgs.nixlore.dev>
+References: <154793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154793/commits/23b88f85c8797337038f090895973d211968d64a
 X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add darwin platform support for VSCode extension ms-python.python
-
-LTTng is not available on darwin and the extension does not support it on darwin
-
-I tested that my changes did not impact the existing x86_64-linux platform support
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154793
-base-commit: 685309fdc71405ce88560db0136917c815d98108
+ pkgs/misc/vscode-extensions/python/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
+index beaa8d557a75..a0e64b9197bc 100644
+--- a/pkgs/misc/vscode-extensions/python/default.nix
++++ b/pkgs/misc/vscode-extensions/python/default.nix
+@@ -72,13 +72,15 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
+     icu
+     curl
+     openssl
++  ] ++ lib.optionals stdenv.isLinux [
+     lttng-ust-2-10
+     musl
+   ];
+ 
+   nativeBuildInputs = [
+-    autoPatchelfHook
+     python3.pkgs.wrapPython
++  ] ++ lib.optionals stdenv.isLinux [
++    autoPatchelfHook
+   ];
+ 
+   pythonPath = with python3.pkgs; [
+@@ -101,6 +103,8 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
+       cd pythonFiles/lib/python/debugpy/_vendored/pydevd/pydevd_attach_to_process
+       declare kept_aside="${{
+         "x86_64-linux" = "attach_linux_amd64.so";
++        "aarch64-darwin" = "attach_x86_64.dylib";
++        "x86_64-darwin" = "attach_x86_64.dylib";
+       }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}")}"
+       mv "$kept_aside" "$kept_aside.hidden"
+       rm *.so *.dylib *.dll *.exe *.pdb
+@@ -118,7 +122,7 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
+ 
+   meta = with lib; {
+     license = licenses.mit;
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "aarch64-darwin" "x86_64-darwin" ];
+     maintainers = [ maintainers.jraygauthier ];
+   };
+ }
