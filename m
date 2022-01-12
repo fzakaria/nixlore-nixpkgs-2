@@ -1,35 +1,26 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] s2n-tls: 1.3.0 -> 1.3.4
-Date: Wed, 12 Jan 2022 18:19:49 +0000
-Message-ID: <151273.r850845430@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jan 2022 18:22:59 +0000
+Message-ID: <151273.c1011329787@nixpkgs.nixlore.dev>
 In-Reply-To: <151273@nixpkgs.nixlore.dev>
 References: <151273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151273#pullrequestreview-850845430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151273#issuecomment-1011329787
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Can someone from @NixOS/darwin-maintainers build this (the s2n lib) locally?
 
-I can build every derivations directly depending on `s2n-tls` :
+ofBorg's errors seem unrelated:
+
 ```session
-$ nixpkgs-review pr 151273 -p s2n-tls -p aws-c-auth -p aws-c-event-stream -p aws-c-http -p aws-c-io -p aws-c-mqtt -p aws-c-s3 -p aws-crt-cpp -p aws-sdk-cpp
+output '/nix/store/kknyif7z0py8h6gybp47fdzp5dgib90h-bootstrap-stage2-stdenv-darwin' is not allowed to refer to the following paths:
+  /nix/store/5p5pncjap0kax6jzsh5jxq2nz5h75b7y-zstd-1.5.1
+  /nix/store/m4vzwxx1qvvbpslisljzz35xx0n5ay3w-libunistring-0.9.10
+  /nix/store/x7x5s166m6dn6vanr0zcwm9pkrprvsbg-libidn2-2.3.2
 ```
-Result of `nixpkgs-review pr 151273` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  9 packages built:
-
-- aws-c-auth
-- aws-c-event-stream
-- aws-c-http
-- aws-c-io
-- aws-c-mqtt
-- aws-c-s3
-- aws-crt-cpp
-- aws-sdk-cpp
-- s2n-tls
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+But I'd like to be sure it's not a regression from [v1.3.0 currently building on Hydra](https://hydra.nixos.org/job/nixpkgs/trunk/s2n-tls.x86_64-darwin).
