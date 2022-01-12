@@ -1,80 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.typing-extensions: 3.10.0.2 -> 4.0.1
-Date: Wed, 12 Jan 2022 06:34:19 +0000
-Message-ID: <154708.patch.580d3db631fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.tzdata: 2021.1 -> 2021.5
+Date: Wed, 12 Jan 2022 06:34:20 +0000
+Message-ID: <154708.patch.ee298b36f0fb@nixpkgs.nixlore.dev>
 In-Reply-To: <154708@nixpkgs.nixlore.dev>
 References: <154708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708/commits/580d3db631fe0772ff4db82458153962232ee801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708/commits/ee298b36f0fbe4af1bc221ac6b3bf3a291448f2b
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../typing-extensions/default.nix             | 46 ++++++++++++-------
- 1 file changed, 30 insertions(+), 16 deletions(-)
+ .../python-modules/tzdata/default.nix          | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
-index 939ca25eb1a3..1e29bc9a6160 100644
---- a/pkgs/development/python-modules/typing-extensions/default.nix
-+++ b/pkgs/development/python-modules/typing-extensions/default.nix
-@@ -1,27 +1,41 @@
--{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy3k, python, typing }:
--let
--  testDir = if isPy3k then "src_py3" else "src_py2";
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, flit-core
-+, python
+diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
+index 7f1803d12c62..cfc46a658d34 100644
+--- a/pkgs/development/python-modules/tzdata/default.nix
++++ b/pkgs/development/python-modules/tzdata/default.nix
+@@ -1,28 +1,32 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pythonOlder
+-, pytestCheckHook
+-, pytest-subtests
+ , importlib-resources
++, pytest-subtests
++, pytestCheckHook
 +, pythonOlder
-+}:
+ }:
  
--in buildPythonPackage rec {
--  pname = "typing_extensions";
--  version = "3.10.0.2";
-+buildPythonPackage rec {
-+  pname = "typing-extensions";
-+  version = "4.0.1";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.6";
+ buildPythonPackage rec {
+   pname = "tzdata";
+-  version = "2021.1";
++  version = "2021.5";
+   format = "pyproject";
  
    src = fetchPypi {
--    inherit pname version;
--    sha256 = "49f75d16ff11f1cd258e1b988ccff82a3ca5570217d7ad8c5f48205dd99a677e";
-+    pname = "typing_extensions";
-+    inherit version;
-+    hash = "sha256-TKCR3qFJ+UXsVq+0ja5xTyHoaS7yKjlSI7zTKJYbag4=";
+     inherit pname version;
+-    sha256 = "sha256-4ZxzUfiHUioaxznSEEHlkt3ebdG3ZP3vqPeys1UdPTg=";
++    hash = "sha256-aNvkGv0BuGeJS739VPoD9GjPpPAIa/tK3NjejyTz7iE=";
    };
  
--  checkInputs = lib.optional (pythonOlder "3.5") typing;
--
--  # Error for Python3.6: ImportError: cannot import name 'ann_module'
--  # See https://github.com/python/typing/pull/280
--  doCheck = pythonOlder "3.6";
-+  nativeBuildInputs = [
-+    flit-core
+   checkInputs = [
+     pytestCheckHook
+     pytest-subtests
+-  ] ++ lib.optional (pythonOlder "3.7") importlib-resources;
++  ] ++ lib.optional (pythonOlder "3.7") [
++    importlib-resources
 +  ];
  
--  checkPhase = ''
--    cd ${testDir}
--    ${python.interpreter} -m unittest discover
-+  postPatch = ''
-+    # Remove metadata for README which are outdated
-+    sed -i -e '11,24d' pyproject.toml
-   '';
- 
-+  # Tests are not part of PyPI releases. GitHub source can't be used
-+  # as it ends with an infinite recursion
-+  doCheck = false;
-+
+-  pythonImportsCheck = [ "tzdata" ];
 +  pythonImportsCheck = [
-+    "typing_extensions"
++    "tzdata"
 +  ];
-+
+ 
    meta = with lib; {
-     description = "Backported and Experimental Type Hints for Python 3.5+";
-     homepage = "https://github.com/python/typing";
+     description = "Provider of IANA time zone data";
