@@ -1,38 +1,28 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "Shou" <Shou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-drawio-filter: init at 1.0
-Date: Wed, 12 Jan 2022 18:13:37 +0000
-Message-ID: <154785.rc783326056@nixpkgs.nixlore.dev>
-In-Reply-To: <154785.patch.768523dd4327@nixpkgs.nixlore.dev>
-References: <154785@nixpkgs.nixlore.dev> <154785.patch.768523dd4327@nixpkgs.nixlore.dev>
+Subject: Packaging request: armorpaint
+Date: Wed, 12 Jan 2022 18:24:41 +0000
+Message-ID: <154789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154785#discussion_r783326056
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154789
+X-GitHub-Login: Shou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pandoc-drawio-filter/default.nix b/pkgs/tools/misc/pandoc-drawio-filter/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +buildPythonApplication {
-> +  name = "pandoc-drawio-filter";
-> +  version = tag;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "tfc";
-> +    repo = "pandoc-drawio-filter";
-> +    rev = tag;
+**Project description**
+3D PBR Texture Painting Software
 
-```suggestion
-buildPythonApplication rec {
-  pname = "pandoc-drawio-filter";
-  version = "1.0";
+I've already written a Nixpkg derivation[1] that seems to work okay, but it needs a maintainer and some cleaning up.
 
-  src = fetchFromGitHub {
-    owner = "tfc";
-    repo = "pandoc-drawio-filter";
-    rev = version;
-```
+[1] https://github.com/Shou/nixos-configuration/blob/7ef312ba6886f8ce11ef3f114ebe9416251074d8/pkgs/armorpaint/default.nix
 
-Thanks for adding a tag, I was going to say that it's preferred, yes.
+**Metadata**
+
+* homepage URL: https://armorpaint.org/
+* source URL: https://github.com/armory3d/armorpaint
+* license: zlib/libpng
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/154789
