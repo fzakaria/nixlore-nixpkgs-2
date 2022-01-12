@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keyring: 23.4.0 -> 23.5.0
-Date: Wed, 12 Jan 2022 11:51:02 +0000
-Message-ID: <153187.merged.1641988262@nixpkgs.nixlore.dev>
-In-Reply-To: <153187@nixpkgs.nixlore.dev>
-References: <153187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvidia: Fix AMD APU for Prime Sync
+Date: Wed, 12 Jan 2022 13:30:36 +0000
+Message-ID: <153091.c1011048594@nixpkgs.nixlore.dev>
+In-Reply-To: <153091@nixpkgs.nixlore.dev>
+References: <153091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153187
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153091#issuecomment-1011048594
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cd295314f8cb1305bb37453333f6d4c25f1167b.
+> Should I create a separate PR for Reverse Prime support or just add that to this one?
+
+Maybe this PR has a better chance of landing if it doesn't grow any more?  OTOH I'm not sure what chance this one has of landing anyway, there doesn't seem to be much interest from committers.
