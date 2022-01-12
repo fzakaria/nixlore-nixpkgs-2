@@ -1,31 +1,22 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] curl: update build configuration
-Date: Tue, 11 Jan 2022 17:06:07 +0000
-Message-ID: <145610.rc782357035@nixpkgs.nixlore.dev>
-In-Reply-To: <145610.rc781443374@nixpkgs.nixlore.dev>
-References: <145610@nixpkgs.nixlore.dev> <145610.rc781443374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyyaml: 5.4.1.1 -> 6.0
+Date: Wed, 12 Jan 2022 11:57:11 +0000
+Message-ID: <145807.c1010970692@nixpkgs.nixlore.dev>
+In-Reply-To: <145807@nixpkgs.nixlore.dev>
+References: <145807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145610#discussion_r782357035
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145807#issuecomment-1010970692
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-> @@ -89,23 +105,28 @@ stdenv.mkDerivation rec {
->    '';
->  
->    configureFlags = [
-> +      # Build without manual
-> +      "--disable-manual"
-
-`ls -lah ./result-man/share/man/man1`
+This PR breaks 3.x and 4.0 of mongodb because it uses a older version of `scons` that is not compatible with python 3+ to build
 ```
-того 56K
-dr-xr-xr-x 2 root root    4 янв  1  1970 .
-dr-xr-xr-x 3 root root    3 янв  1  1970 ..
--r--r--r-- 9 root root  52K янв  1  1970 curl.1.gz
--r--r--r-- 9 root root 1,8K янв  1  1970 curl-config.1.gz
-
+nix-build -A mongodb-3_6              
+error: PyYAML-6.0 not supported for interpreter python2.7
+(use '--show-trace' to show detailed location information)
 ```
+
+Can confirm that https://github.com/NixOS/nixpkgs/pull/154653/commits/c3823fb0d88d2ec6a4e0e81d27a8cbb23b498432 unbreaks mongodb-4_0 and mongodb-3_6
