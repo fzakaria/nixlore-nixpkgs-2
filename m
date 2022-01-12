@@ -1,25 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] spire: init at 1.1.2
-Date: Wed, 12 Jan 2022 20:35:32 +0000
-Message-ID: <154803.r850978269@nixpkgs.nixlore.dev>
-In-Reply-To: <154803@nixpkgs.nixlore.dev>
-References: <154803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xiphos: 4.1.0 -> 4.2.1
+Date: Wed, 12 Jan 2022 20:40:57 +0000
+Message-ID: <154796.c1011433958@nixpkgs.nixlore.dev>
+In-Reply-To: <154796@nixpkgs.nixlore.dev>
+References: <154796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154803#pullrequestreview-850978269
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154796#issuecomment-1011433958
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please, also reword the commit. 
+- The first line functions like a short title, and so it should be `xiphos: 4.1.0 -> 4.2.1`
+- If there is anything worth of mention to be written, leave a blank line above the title and start writing
+- This does not merely removes enchant1 dependency, rather effectively upgrades the dependency.
 
-LGTM
+So, the commit message should be something like
 
-Result of nixpkgs-review pr 154803 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+```
+xiphos: 4.1.0 -> 4.2.1
 
-- spire
-- spire-agent
-- spire-server
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- Changes build system from waf to cmake
+- Upgrades to enchant-2
+- New dependency: libsoup
+```
