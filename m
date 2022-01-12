@@ -1,27 +1,25 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "mainrs" <mainrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.pyyaml: init at 5.4.1.1
-Date: Wed, 12 Jan 2022 13:38:26 +0000
-Message-ID: <154755.rc783081659@nixpkgs.nixlore.dev>
-In-Reply-To: <154755.rc783037111@nixpkgs.nixlore.dev>
-References: <154755@nixpkgs.nixlore.dev> <154755.rc783037111@nixpkgs.nixlore.dev>
+Subject: dhall-toml
+Date: Wed, 12 Jan 2022 13:39:29 +0000
+Message-ID: <154762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154755#discussion_r783081659
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154762
+X-GitHub-Login: mainrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyyaml/5.nix b/pkgs/development/python-modules/pyyaml/5.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  pythonImportsCheck = [ "yaml" ];
-> +
-> +  meta = with lib; {
-> +    description = "The next generation YAML parser and emitter for Python";
-> +    homepage = "https://github.com/yaml/pyyaml";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ dotlambda ];
+**Project description**
+A CLI that converts dhall expressions to toml.
 
-I picked the commit from his PR without any changes
+**Metadata**
+
+* homepage URL: https://github.com/dhall-lang/dhall-haskell
+* source URL: https://github.com/dhall-lang/dhall-haskell/tree/master/dhall-toml
+* license: bsd
+* platforms: unix, linux, darwin
+* maintainers: @Gabriel439
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/154762
