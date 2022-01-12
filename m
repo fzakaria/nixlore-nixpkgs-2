@@ -1,15 +1,16 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] md-tangle: init at 1.9.1
-Date: Wed, 12 Jan 2022 04:26:05 +0000
-Message-ID: <129785.closed.1641961565@nixpkgs.nixlore.dev>
-In-Reply-To: <129785@nixpkgs.nixlore.dev>
-References: <129785@nixpkgs.nixlore.dev>
+Subject: Re: patchShebangs docs
+Date: Wed, 12 Jan 2022 15:30:31 +0000
+Message-ID: <129741.c1011164519@nixpkgs.nixlore.dev>
+In-Reply-To: <129741@nixpkgs.nixlore.dev>
+References: <129741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129741#issuecomment-1011164519
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@roberth ping!
+Is this still an issue?
