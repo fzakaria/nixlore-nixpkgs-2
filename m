@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bump: 0.2.2 -> 0.2.3
-Date: Wed, 12 Jan 2022 17:19:40 +0000
-Message-ID: <154392.merged.1642007980@nixpkgs.nixlore.dev>
-In-Reply-To: <154392@nixpkgs.nixlore.dev>
-References: <154392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kup: init at 0.9.1
+Date: Wed, 12 Jan 2022 17:24:38 +0000
+Message-ID: <154112.c1011281570@nixpkgs.nixlore.dev>
+In-Reply-To: <154112@nixpkgs.nixlore.dev>
+References: <154112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154392
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154112#issuecomment-1011281570
+X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7c65f2c7ecdb9beb2f62979170000f4b74e70b3.
+@bachp  thanks for reviewing this. Is there anything else I need to do so that it gets merged? (Sorry, I'm new to this process.)
