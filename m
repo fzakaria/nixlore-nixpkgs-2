@@ -1,18 +1,27 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "evanrelf" <evanrelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd-confinement: Fix with services using restrictive UMasks
-Date: Tue, 11 Jan 2022 22:22:20 +0000
-Message-ID: <147639.c1010411247@nixpkgs.nixlore.dev>
-In-Reply-To: <147639@nixpkgs.nixlore.dev>
-References: <147639@nixpkgs.nixlore.dev>
+Subject: Re: VMware guest additions support for aarch64
+Date: Wed, 12 Jan 2022 07:21:28 +0000
+Message-ID: <147650.c1010717816@nixpkgs.nixlore.dev>
+In-Reply-To: <147650@nixpkgs.nixlore.dev>
+References: <147650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147639#issuecomment-1010411247
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147650#issuecomment-1010717816
+X-GitHub-Login: evanrelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aaand the backport PR has just been merged...! systemd-stable v249.8 has been released with it.
-(Note there also is 250.2 since then, which also has the fix, not sure which version we want? but nixpkgs master is still at 249.7)
+It looks like `xorg.xf86inputvmmouse` is only pulled in when `virtualisation.vmware.guest.headless = false`:
 
-@aszlig since you added a test I'll let you bump systemd version?
+https://github.com/NixOS/nixpkgs/blob/386234e2a61e1e8acf94dfa3a3d3ca19a6776efb/nixos/modules/virtualisation/vmware-guest.nix#L65-L81
+
+Maybe the assertion could be relaxed a bit?
+
+```diff
+     assertions = [ {
+-      assertion = pkgs.stdenv.hostPlatform.isx86;
++      assertion = pkgs.stdenv.hostPlatform.isx86 && !cfg.headless;
+       message = "VMWare guest is not currently supported on ${pkgs.stdenv.hostPlatform.system}";
+    } ];
+```
