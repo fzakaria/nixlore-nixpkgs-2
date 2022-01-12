@@ -1,27 +1,19 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijuice: init at 1.7
-Date: Wed, 12 Jan 2022 15:36:02 +0000
-Message-ID: <154773.rc783191055@nixpkgs.nixlore.dev>
-In-Reply-To: <154773.rc783187095@nixpkgs.nixlore.dev>
-References: <154773@nixpkgs.nixlore.dev> <154773.rc783187095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] prometheus-bind-exporter: 0.4.0 -> 0.5.0
+Date: Wed, 12 Jan 2022 15:36:13 +0000
+Message-ID: <154688.c1011170078@nixpkgs.nixlore.dev>
+In-Reply-To: <154688@nixpkgs.nixlore.dev>
+References: <154688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154773#discussion_r783191055
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154688#issuecomment-1011170078
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pijuice/default.nix b/pkgs/development/python-modules/pijuice/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  pname = "pijuice";
-> +  version = "1.7";
-> +  disabled = pythonOlder "3.6";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "PiSupply";
-> +    repo = "PiJuice";
-> +    rev = "3ba6719ab614a3dc7495d5d9c900dd4ea977c7e3";
+Result of `nixpkgs-review pr 154688` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Unfortunately, this project doesn't tag their releases.  I had to look at which commit altered the `__version__` field in `pijuice.py`.
+  1 package built:
+
+- prometheus-bind-exporter
