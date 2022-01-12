@@ -1,26 +1,40 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] PHP should be compiled with ZTS or not ?
-Date: Wed, 12 Jan 2022 16:59:23 +0000
-Message-ID: <154774.c1011257912@nixpkgs.nixlore.dev>
-In-Reply-To: <154774@nixpkgs.nixlore.dev>
-References: <154774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libagent: 0.14.1 -> 0.14.4
+Date: Wed, 12 Jan 2022 17:01:44 +0000
+Message-ID: <154780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154774#issuecomment-1011257912
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154780
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if we change this line to false:
+###### Motivation for this change
+This bump ensures `libagent` (`trezor_agent`) remains compatible with `gnupg 2.3` (#145434) (https://github.com/romanz/trezor-agent/issues/365)
 
-https://github.com/NixOS/nixpkgs/blob/b2737d4980a17cc2b7d600d7d0b32fd7333aca88/pkgs/development/interpreters/php/generic.nix#L53
+###### Things done
 
-PHP will still be built with ZTS due to
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-https://github.com/php/php-src/blob/5b01c4863fe9e4bc2702b2bbf66d292d23001a18/sapi/apache2handler/config.m4#L119
-
-```
-$ nix shell -f . apacheHttpd.dev -c sh -c '$(apxs -q SBINDIR)/$(apxs -q TARGET) -V' | grep threaded
-  threaded:     yes (fixed thread count)
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154780
+base-commit: de568b1772d4e5bea499c74cdc8bd2c52207b574
