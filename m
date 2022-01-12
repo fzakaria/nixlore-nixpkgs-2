@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assimp: 5.0.1 -> 5.1.3, split outputs
-Date: Mon, 10 Jan 2022 00:29:38 +0000
-Message-ID: <148596.c1008457286@nixpkgs.nixlore.dev>
-In-Reply-To: <148596@nixpkgs.nixlore.dev>
-References: <148596@nixpkgs.nixlore.dev>
+Subject: Re: A list of packages that grep for "python2"
+Date: Wed, 12 Jan 2022 02:39:20 +0000
+Message-ID: <148779.c1010573038@nixpkgs.nixlore.dev>
+In-Reply-To: <148779@nixpkgs.nixlore.dev>
+References: <148779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148596#issuecomment-1008457286
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148779#issuecomment-1010573038
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm testing this patch: https://github.com/assimp/assimp/commit/d0bdc03427b46a284e73c6bb237efd891106ad51
+@puffnfresh Natron needs to upgrade to a newer version and use python3 or I'm going to remove it before the 22.05 release.
