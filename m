@@ -1,50 +1,46 @@
-From: "Winter" <winter@winter.cafe>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: fix mention of reading test logs
-Date: Wed, 12 Jan 2022 01:44:36 +0000
-Message-ID: <154694.patch.c772c572cfab@nixpkgs.nixlore.dev>
-In-Reply-To: <154694@nixpkgs.nixlore.dev>
-References: <154694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] update.py: support remotes other than github
+Date: Wed, 12 Jan 2022 02:02:40 +0000
+Message-ID: <154695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154694/commits/c772c572cfabba6a1c6b0f5a9a71bb59cd9b9916
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154695
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/development/running-nixos-tests.section.md   | 4 ++--
- .../from_md/development/running-nixos-tests.section.xml       | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/doc/manual/development/running-nixos-tests.section.md b/nixos/doc/manual/development/running-nixos-tests.section.md
-index d6a456f01883..1bec023b613a 100644
---- a/nixos/doc/manual/development/running-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/running-nixos-tests.section.md
-@@ -24,8 +24,8 @@ After building/downloading all required dependencies, this will perform
- a build that starts a QEMU/KVM virtual machine containing a NixOS
- system. The virtual machine mounts the Nix store of the host; this makes
- VM creation very fast, as no disk image needs to be created. Afterwards,
--you can view a pretty-printed log of the test:
-+you can view a log of the test:
- 
- ```ShellSession
--$ firefox result/log.html
-+$ nix-store --read-log result
- ```
-diff --git a/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
-index 7159b95b22b0..da2e5076c956 100644
---- a/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
-+++ b/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
-@@ -26,9 +26,9 @@ machine: QEMU running (pid 8841)
-     perform a build that starts a QEMU/KVM virtual machine containing a
-     NixOS system. The virtual machine mounts the Nix store of the host;
-     this makes VM creation very fast, as no disk image needs to be
--    created. Afterwards, you can view a pretty-printed log of the test:
-+    created. Afterwards, you can view a log of the test:
-   </para>
-   <programlisting>
--$ firefox result/log.html
-+$ nix-store --read-log result
- </programlisting>
- </section>
+###### Motivation for this change
+
+i wanted to install a plugin on sr.ht and also github recently blocked a github
+user from accessing his GPL repos so I would like to have a fallback ready.
+
+It was more invloving then I had anticipated.
+I still need to update the kakoune/lua updaters probably and do some cleanup.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154695
+base-commit: b02c25a39381eb55cab7479daf189e9ba7ac8e08
