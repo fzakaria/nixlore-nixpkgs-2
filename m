@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-requests: 2.27.5 -> 2.27.6
-Date: Wed, 12 Jan 2022 13:51:48 +0000
-Message-ID: <154758.merged.1641995508@nixpkgs.nixlore.dev>
-In-Reply-To: <154758@nixpkgs.nixlore.dev>
-References: <154758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.volume-mixer: add override to fix extension
+Date: Wed, 12 Jan 2022 13:53:02 +0000
+Message-ID: <154692.r850508463@nixpkgs.nixlore.dev>
+In-Reply-To: <154692@nixpkgs.nixlore.dev>
+References: <154692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154758
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154692#pullrequestreview-850508463
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f0bfb063fc8e2e83298099297479908ac459e32.
+Not tested yet, but the changes look sane to me. I wonder though, whether this is crossing the line where a patch would be preferable over substitution. This would be a first, and I haven't thought about where to put the patches yet. Maybe put it at the top level with the extension ID as file name?
