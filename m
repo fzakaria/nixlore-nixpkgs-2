@@ -1,42 +1,51 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgcli: 3.2.0 -> 3.3.0
-Date: Wed, 12 Jan 2022 19:00:10 +0000
-Message-ID: <154794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgcli: 3.2.0 -> 3.3.0
+Date: Wed, 12 Jan 2022 19:00:11 +0000
+Message-ID: <154794.patch.7c27b825fc9b@nixpkgs.nixlore.dev>
+In-Reply-To: <154794@nixpkgs.nixlore.dev>
+References: <154794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154794/commits/7c27b825fc9b36e10f40bdf72467ec85d121063a
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest release https://github.com/dbcli/pgcli/releases/tag/v3.3.0 ([changes](https://github.com/dbcli/pgcli/compare/v3.2.0...v3.3.0)).
-
-Also enable the disabled tests from https://github.com/NixOS/nixpkgs/pull/144922, since the upstream fix is included in the new release.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154794
-base-commit: f708058fe3780a802181cf5acfd6b8a623ee3267
+ pkgs/development/tools/database/pgcli/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/database/pgcli/default.nix b/pkgs/development/tools/database/pgcli/default.nix
+index 9fa8685734e8..d4e2f4d049e5 100644
+--- a/pkgs/development/tools/database/pgcli/default.nix
++++ b/pkgs/development/tools/database/pgcli/default.nix
+@@ -20,13 +20,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "pgcli";
+-  version = "3.2.0";
++  version = "3.3.0";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6cde97e71996bf910a40b579e5285483c10ea04962a08def01c12433d5f7c6b7";
++    sha256 = "sha256-PQ7UDfaR1gJUzLTVZUpSwcY3P3fSs89qkK6m7pn+pDk=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -46,11 +46,7 @@ buildPythonApplication rec {
+ 
+   checkInputs = [ pytestCheckHook mock ];
+ 
+-  disabledTests = [
+-    # tests that expect output from an older version of cli-helpers
+-    "test_format_output"
+-    "test_format_output_auto_expand"
+-  ] ++ lib.optionals stdenv.isDarwin [ "test_application_name_db_uri" ];
++  disabledTests = lib.optionals stdenv.isDarwin [ "test_application_name_db_uri" ];
+ 
+   meta = with lib; {
+     description = "Command-line interface for PostgreSQL";
