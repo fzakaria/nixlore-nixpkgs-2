@@ -1,15 +1,15 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python,pythonPackages: make aliases
-Date: Wed, 12 Jan 2022 19:52:53 +0000
-Message-ID: <154687.c1011397909@nixpkgs.nixlore.dev>
-In-Reply-To: <154687@nixpkgs.nixlore.dev>
-References: <154687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Remove applications that depend on python2Packages (Part 2)
+Date: Wed, 12 Jan 2022 19:55:33 +0000
+Message-ID: <154697.c1011399786@nixpkgs.nixlore.dev>
+In-Reply-To: <154697@nixpkgs.nixlore.dev>
+References: <154697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154687#issuecomment-1011397909
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697#issuecomment-1011399786
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ahh, i see. That python2 version was depended on by something else, which is why we spun it out. I never actually use it
+@dotlambda Done.
