@@ -1,122 +1,53 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3Packages.qiskit-terra: 0.18.3 -> 0.19.1
-Date: Wed, 12 Jan 2022 22:04:36 +0000
-Message-ID: <154811.patch.3ebd6cd249cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.qiskit-aer: 0.9.1 -> 0.10.2
+Date: Wed, 12 Jan 2022 22:04:37 +0000
+Message-ID: <154811.patch.efaf6d851a87@nixpkgs.nixlore.dev>
 In-Reply-To: <154811@nixpkgs.nixlore.dev>
 References: <154811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154811/commits/3ebd6cd249cd073184819be6de8015ad2c8752a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154811/commits/efaf6d851a8739ed93778704a7b50929cbe683ec
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-terra/default.nix   | 32 ++++++++++++-------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/qiskit-aer/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
-index da31f86500fb..dd203bfd2ba1 100644
---- a/pkgs/development/python-modules/qiskit-terra/default.nix
-+++ b/pkgs/development/python-modules/qiskit-terra/default.nix
-@@ -1,13 +1,10 @@
- { lib
--, stdenv
- , pythonOlder
- , buildPythonPackage
- , fetchFromGitHub
-   # Python requirements
- , cython
- , dill
--, fastjsonschema
--, jsonschema
- , numpy
- , networkx
- , ply
-@@ -17,11 +14,12 @@
- , retworkx
- , scipy
- , scikit-quant ? null
-+, stevedore
- , symengine
- , sympy
- , tweedledum
--, withVisualization ? false
--  # Python visualization requirements, optional
-+, withVisualization ? true
-+  # Python visualization requirements, semi-optional
- , ipywidgets
- , matplotlib
- , pillow
-@@ -56,23 +54,21 @@ in
+diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
+index b2e708d586f7..b4bdf077ae50 100644
+--- a/pkgs/development/python-modules/qiskit-aer/default.nix
++++ b/pkgs/development/python-modules/qiskit-aer/default.nix
+@@ -30,7 +30,7 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-terra";
--  version = "0.18.3";
-+  version = "0.19.1";
+   pname = "qiskit-aer";
+-  version = "0.9.1";
++  version = "0.10.2";
+   format = "pyproject";
  
    disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
--    owner = "Qiskit";
-+    owner = "qiskit";
-     repo = pname;
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     owner = "Qiskit";
+     repo = "qiskit-aer";
      rev = version;
--    sha256 = "sha256-w/EnkdlC1hvmLqm4I8ajEYADxqMYGdHKrySLcb/yWGs=";
-+    sha256 = "sha256-2EfkSU9RXG5l3DgdwWYWXjNB2ZB3kec6NDsgK+FrqJk=";
+-    sha256 = "sha256-SAJjU2zYz6UabOPV1KI2JB7CbJfUJcjbPKbo6iiCk/g=";
++    sha256 = "sha256-T/bU7uAE68ndtpLNi+hpOEj7LhemRJLeVJHLfXnUjUU=";
    };
  
-   nativeBuildInputs = [ cython ];
- 
-   propagatedBuildInputs = [
-     dill
--    fastjsonschema
--    jsonschema
-     numpy
-     networkx
-     ply
-@@ -82,6 +78,7 @@ buildPythonPackage rec {
-     retworkx
-     scipy
-     scikit-quant
-+    stevedore
-     symengine
-     sympy
-     tweedledum
-@@ -112,6 +109,9 @@ buildPythonPackage rec {
+   postPatch = ''
+@@ -88,9 +88,11 @@ buildPythonPackage rec {
    ];
-   pytestFlagsArray = [ "--durations=10" ];
+   # Slow tests
    disabledTests = [
-+    "TestUnitarySynthesisPlugin" # uses unittest mocks for transpiler.run(), seems incompatible somehow w/ pytest infrastructure
-+    "test_copy" # assertNotIn doesn't seem to work as expected w/ pytest vs unittest
-+
-     # Flaky tests
-     "test_pulse_limits" # Fails on GitHub Actions, probably due to minor floating point arithmetic error.
-     "test_cx_equivalence"  # Fails due to flaky test
-@@ -154,6 +154,17 @@ buildPythonPackage rec {
-     "test_sample_counts_memory_superposition"
-     "test_piecewise_polynomial_function"
-     "test_vqe_qasm"
-+    "test_piecewise_chebyshev_mutability"
-+    "test_bit_conditional_no_cregbundle"
-+    "test_gradient_wrapper2"
-+    "test_two_qubit_weyl_decomposition_abmb"
-+    "test_two_qubit_weyl_decomposition_abb"
-+    "test_two_qubit_weyl_decomposition_aac"
-+    "test_aqc"
-+    "test_gradient"
-+    "test_piecewise_polynomial_rotations_mutability"
-+    "test_confidence_intervals_1"
-+    "test_trotter_from_bound"
-   ];
+-    "test_clifford" # fails on cvxpy >= 1.1.15. https://github.com/Qiskit/qiskit-aer/pull/1318. Remove in future.
+     "test_snapshot" # TODO: these ~30 tests fail on setup due to pytest fixture issues?
+     "test_initialize_2" # TODO: simulations appear incorrect, off by >10%.
++    # These tests fail on cvxpy >= 1.1.15
++    "test_clifford"
++    "test_approx_random"
  
-   # Moves tests to $PACKAGEDIR/test. They can't be run from /build because of finding
-@@ -163,7 +174,6 @@ buildPythonPackage rec {
-     echo "Moving Qiskit test files to package directory"
-     cp -r $TMP/$sourceRoot/test $PACKAGEDIR
-     cp -r $TMP/$sourceRoot/examples $PACKAGEDIR
--    cp -r $TMP/$sourceRoot/qiskit/schemas/examples $PACKAGEDIR/qiskit/schemas/
- 
-     # run pytest from Nix's $out path
-     pushd $PACKAGEDIR
+     # these fail for some builds. Haven't been able to reproduce error locally.
+     "test_kraus_gate_noise"
