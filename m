@@ -1,21 +1,19 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] sage: 9.4 -> 9.5
-Date: Mon, 10 Jan 2022 19:15:43 +0000
-Message-ID: <140889.rc781479286@nixpkgs.nixlore.dev>
-In-Reply-To: <140889.rc724547108@nixpkgs.nixlore.dev>
-References: <140889@nixpkgs.nixlore.dev> <140889.rc724547108@nixpkgs.nixlore.dev>
+Subject: Re: haskell packages with separate bin outputs fail due to a reference cycle on aarch64-darwin
+Date: Wed, 12 Jan 2022 11:30:15 +0000
+Message-ID: <140774.c1010945841@nixpkgs.nixlore.dev>
+In-Reply-To: <140774@nixpkgs.nixlore.dev>
+References: <140774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140889#discussion_r781479286
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-1010945841
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/sage/python-modules/sage-setup.nix b/pkgs/applications/science/math/sage/python-modules/sage-setup.nix
-> @@ -0,0 +1,20 @@
-> +{ buildPythonPackage
-> +, sage-src
-> +, pkgconfig # the python module, not the pkg-config alias
+> * there should be a library that tries to locate that library relative to the executable on platforms that support this (e.g. in the build tree structure that cabal produces)
 
-This is technically true, but the similar name is confusing to most people; it was added to `sagelib.nix` post-#116594, which landed after pkgconfig was already an alias. I understand the concern, but I personally don't think this pollutes the file and it may prevent future breakage. I'll make sure to remove the comment if/when this file gets moved outside the sage directory.
+I don’t think this is an actually viable solution to be honest. Bazel does something similar with their `runfiles` libraries, which means they have to implement the same library for every single language  (just [search the bazel repo for `runfiles`](https://github.com/bazelbuild/bazel/find/master).
+
+*And* they don’t have the problem of having different file setups (which would break Haskell’s neck since every distro can make arbitrary choices and heuristics suck!
