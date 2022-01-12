@@ -1,106 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.pecan: 1.4.0 -> 1.4.1
-Date: Wed, 12 Jan 2022 18:09:22 +0000
-Message-ID: <154788.patch.6f3b69810301@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.Pyro4: 4.81 -> 4.82
+Date: Wed, 12 Jan 2022 18:09:23 +0000
+Message-ID: <154788.patch.8b8328c5d727@nixpkgs.nixlore.dev>
 In-Reply-To: <154788@nixpkgs.nixlore.dev>
 References: <154788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154788/commits/6f3b698103018f7c358653b050e92a4e5260be6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154788/commits/8b8328c5d727d2b8ee5881c949cd9a969023c71d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pecan/default.nix          | 40 ++++++++-----------
- 1 file changed, 17 insertions(+), 23 deletions(-)
+ .../python-modules/pyro4/default.nix          | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pecan/default.nix b/pkgs/development/python-modules/pecan/default.nix
-index a488f15fbed8..0931cc2b28d8 100644
---- a/pkgs/development/python-modules/pecan/default.nix
-+++ b/pkgs/development/python-modules/pecan/default.nix
-@@ -1,46 +1,36 @@
- { lib
- , fetchPypi
--, fetchpatch
- , buildPythonPackage
--, isPy27
--# Python deps
- , logutils
- , Mako
--, six
- , webtest
--# Test Inputs
-+, pythonOlder
- , pytestCheckHook
- , genshi
- , gunicorn
- , jinja2
--, Kajiki
--, mock
-+, six
- , sqlalchemy
- , virtualenv
+diff --git a/pkgs/development/python-modules/pyro4/default.nix b/pkgs/development/python-modules/pyro4/default.nix
+index 867e42485975..96b0e08a56d9 100644
+--- a/pkgs/development/python-modules/pyro4/default.nix
++++ b/pkgs/development/python-modules/pyro4/default.nix
+@@ -10,14 +10,16 @@
  }:
  
  buildPythonPackage rec {
-   pname = "pecan";
--  version = "1.4.0";
-+  version = "1.4.1";
+-  pname = "Pyro4";
+-  version = "4.81";
++  pname = "pyro4";
++  version = "4.82";
 +  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
+ 
+   disabled = isPy27;
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "4b2acd6802a04b59e306d0a6ccf37701d24376f4dc044bbbafba3afdf9d3389a";
-+    sha256 = "sha256-LL0O7btXR8BM3xjEquTxxunZUPOvcK8lRLB09+16BIA=";
+-    inherit pname version;
+-    sha256 = "e130da06478b813173b959f7013d134865e07fbf58cc5f1a2598f99479cdac5f";
++    pname = "Pyro4";
++    inherit version;
++    hash = "sha256-UR9bCATpLdd9wzrfnJR3h+P56cWpaxIWLwVXp8TOIfs=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "Support-SQLAlchemy-1.4x.patch";
--      url = "https://github.com/pecan/pecan/commit/a520bd544c0b02a02dbf692b8d6e2f7a503ee6d4.patch";
--      sha256 = "sha256-QCHRjwnpy8ndCvcuyE5Y65BybKYthJXDySUtmpJD8gY=";
--    })
--  ];
--
    propagatedBuildInputs = [
-     logutils
-     Mako
--    six
-     webtest
-+    six
+@@ -30,13 +32,18 @@ buildPythonPackage rec {
+     msgpack
    ];
  
-   checkInputs = [
-@@ -48,19 +38,23 @@ buildPythonPackage rec {
-     genshi
-     gunicorn
-     jinja2
--    mock
-     sqlalchemy
-     virtualenv
--  ] ++ lib.optionals isPy27 [ Kajiki ];
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
 +  ];
  
-   pytestFlagsArray = [
--    "--pyargs pecan "
-+    "--pyargs pecan"
+   # add testsupport.py to PATH
+   preCheck = "PYTHONPATH=tests/PyroTests:$PYTHONPATH";
+ 
+-  # ignore network related tests, which fail in sandbox
+-  pytestFlagsArray = [ "--ignore=tests/PyroTests/test_naming.py" ];
++
++  pytestFlagsArray = [
++    # ignore network related tests, which fail in sandbox
++    "--ignore=tests/PyroTests/test_naming.py"
++  ];
+ 
+   disabledTests = [
+     "StartNSfunc"
+@@ -47,6 +54,10 @@ buildPythonPackage rec {
+   # otherwise the tests hang the build
+   __darwinAllowLocalNetworking = true;
+ 
++  pythonImportsCheck = [
++    "Pyro4"
 +  ];
 +
-+  pythonImportsCheck = [
-+    "pecan"
-   ];
- 
    meta = with lib; {
--    description = "WSGI object-dispatching web framework, designed to be lean and fast";
--    homepage = "https://www.pecanpy.org/";
-     changelog = "https://pecan.readthedocs.io/en/latest/changes.html";
-+    description = "WSGI object-dispatching web framework";
-+    homepage = "https://www.pecanpy.org/";
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ applePrincess ];
-   };
- }
+     description = "Distributed object middleware for Python (RPC)";
+     homepage = "https://github.com/irmen/Pyro4";
