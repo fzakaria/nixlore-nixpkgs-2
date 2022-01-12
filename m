@@ -1,15 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
-Date: Tue, 11 Jan 2022 00:26:55 +0000
-Message-ID: <133431.c1009481915@nixpkgs.nixlore.dev>
-In-Reply-To: <133431@nixpkgs.nixlore.dev>
-References: <133431@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jan 2022 12:25:56 +0000
+Message-ID: <133431.rc783027402@nixpkgs.nixlore.dev>
+In-Reply-To: <133431.patch.69af73d4b05f@nixpkgs.nixlore.dev>
+References: <133431@nixpkgs.nixlore.dev> <133431.patch.69af73d4b05f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-1009481915
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#discussion_r783027402
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed a few more packages and changed a few older fixes: it bothered me that `catch{,2}` is now in the build-closure of a few packages that don't even run tests (previously it was already an issue that tests were compiled, but never executed). I solved that by either setting `doCheck = true;` - if possible - or by disabling the tests altogether.
+> diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+> @@ -26,7 +26,7 @@ stdenv.mkDerivation {
+>      inherit sha256;
+>    };
+>  
+> -  patches = optional crossBuildTools ./cross-tools-flags.patch;
+> +  patches = patches ++ (optional crossBuildTools ./cross-tools-flags.patch);
+
+```suggestion
+  patches = patches ++ optional crossBuildTools ./cross-tools-flags.patch;
+```
