@@ -1,40 +1,71 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] md-tangle: init at 1.9.1
-Date: Wed, 12 Jan 2022 15:18:22 +0000
-Message-ID: <154771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] reorder all-packages.nix
+Date: Wed, 12 Jan 2022 15:18:23 +0000
+Message-ID: <154771.patch.cfa23c7bbb96@nixpkgs.nixlore.dev>
+In-Reply-To: <154771@nixpkgs.nixlore.dev>
+References: <154771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154771/commits/cfa23c7bbb9628e16f2526bbf6632eea2d7f7171
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
- #129785
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A little bit.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154771
-base-commit: d7c65f2c7ecdb9beb2f62979170000f4b74e70b3
+ pkgs/top-level/all-packages.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6acdb733894a..5d36aacab6da 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14664,6 +14664,17 @@ with pkgs;
+ 
+   eweb = callPackage ../development/tools/literate-programming/eweb { };
+ 
++  funnelweb = callPackage ../development/tools/literate-programming/funnelweb { };
++
++  Literate = callPackage ../development/tools/literate-programming/Literate { };
++
++  # NOTE: Override and set useIcon = false to use Awk instead of Icon.
++  noweb = callPackage ../development/tools/literate-programming/noweb { };
++
++  nuweb = callPackage ../development/tools/literate-programming/nuweb {
++    tex = texlive.combined.scheme-medium;
++  };
++
+   eztrace = callPackage ../development/tools/profiling/EZTrace { };
+ 
+   faas-cli = callPackage ../development/tools/faas-cli { };
+@@ -14712,8 +14723,6 @@ with pkgs;
+ 
+   fundoc = callPackage ../development/tools/fundoc { };
+ 
+-  funnelweb = callPackage ../development/tools/literate-programming/funnelweb { };
+-
+   gede = libsForQt5.callPackage ../development/tools/misc/gede { };
+ 
+   gdbgui = python3Packages.callPackage ../development/tools/misc/gdbgui { };
+@@ -14985,8 +14994,6 @@ with pkgs;
+ 
+   laminar = callPackage ../development/tools/continuous-integration/laminar { };
+ 
+-  Literate = callPackage ../development/tools/literate-programming/Literate {};
+-
+   lcov = callPackage ../development/tools/analysis/lcov { };
+ 
+   leiningen = callPackage ../development/tools/build-managers/leiningen { };
+@@ -15119,11 +15126,6 @@ with pkgs;
+     gconf = gnome2.GConf;
+   };
+ 
+-  # NOTE: Override and set useIcon = false to use Awk instead of Icon.
+-  noweb = callPackage ../development/tools/literate-programming/noweb { };
+-
+-  nuweb = callPackage ../development/tools/literate-programming/nuweb { tex = texlive.combined.scheme-medium; };
+-
+   nrfutil = callPackage ../development/tools/misc/nrfutil { };
+ 
+   obelisk = callPackage ../development/tools/ocaml/obelisk { };
