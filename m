@@ -1,23 +1,25 @@
-From: "samhug" <samhug@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins-job-builder: fix build, relax pyyaml version constraint
-Date: Wed, 12 Jan 2022 00:33:37 +0000
-Message-ID: <154621.c1010508293@nixpkgs.nixlore.dev>
-In-Reply-To: <154621@nixpkgs.nixlore.dev>
-References: <154621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildDotnetModule: wrap executables in preFixup
+Date: Wed, 12 Jan 2022 00:37:45 +0000
+Message-ID: <154677.c1010510209@nixpkgs.nixlore.dev>
+In-Reply-To: <154677@nixpkgs.nixlore.dev>
+References: <154677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154621#issuecomment-1010508293
-X-GitHub-Login: samhug
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154677#issuecomment-1010510209
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @fabaff
-> Would help to add the upstream issue. The issue tracker of OpenStack's subprojects is "multiple clicks away".
+Please fix commit message:
 
-I added the reference to the upstream issue in the comment, thanks 
+```
+nbxplorer: use preFixup instead of preInstall
+```
 
-> @jonringer 
-> we should probably upstream this as well
+to:
 
-You're right - I'm not sure how to submit changes to upstream's Gerrit at the moment though. I'll try and look at it tonight/tomorrow
+```
+nbxplorer: use postFixup instead of preInstall
+```
