@@ -1,27 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jsonschema: 3.2.0 -> 4.3.3
-Date: Wed, 12 Jan 2022 16:20:09 +0000
-Message-ID: <154672.rc783233393@nixpkgs.nixlore.dev>
-In-Reply-To: <154672.rc782966610@nixpkgs.nixlore.dev>
-References: <154672@nixpkgs.nixlore.dev> <154672.rc782966610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gofumpt: add tests
+Date: Wed, 12 Jan 2022 16:22:56 +0000
+Message-ID: <154583.rc783236047@nixpkgs.nixlore.dev>
+In-Reply-To: <154583.rc782695304@nixpkgs.nixlore.dev>
+References: <154583@nixpkgs.nixlore.dev> <154583.rc782695304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154672#discussion_r783233393
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154583#discussion_r783236047
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
-> @@ -1,38 +1,59 @@
-> [...]
-> +  format = "pyproject";
-> +
-> +  disabled = pythonOlder "3.7";
->  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "c8a85b28d377cc7737e46e2d9f2b4f44ee3c0e1deac6bf46ddefc7187d30797a";
-> +    hash = "sha256-yKhbKNN3zHc35G4tnytPRO48Dh3qxr9G3e/HGH0weXo=";
+> diff --git a/pkgs/development/tools/gofumpt/hello.go b/pkgs/development/tools/gofumpt/hello.go
+> @@ -0,0 +1,7 @@
+> +package main
 
-Or not, got again hash mismatch.
+I figured it'd be less of a test but more of making the life of the reviewer easier. When I reviewed the update, I had to find some go repo (of course I couldn't think of one immediately, as it goes :)), clone it and then run it.
+
+I don't think that the go formatting standards will be changing any time soon, especially with such simple code.
