@@ -1,15 +1,15 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] poetry2nix: 1.24.1 -> 1.26.0
-Date: Wed, 12 Jan 2022 08:19:40 +0000
-Message-ID: <154711.merged.1641975580@nixpkgs.nixlore.dev>
-In-Reply-To: <154711@nixpkgs.nixlore.dev>
-References: <154711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon: 2.0.31 -> 2.0.32
+Date: Wed, 12 Jan 2022 08:20:06 +0000
+Message-ID: <154706.merged.1641975606@nixpkgs.nixlore.dev>
+In-Reply-To: <154706@nixpkgs.nixlore.dev>
+References: <154706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154706
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as ac8af779f986675b98943f37162879350ca256b7.
+Merged into master as 1dfbcf431db6dbbe1eb0f61cf90de2659b4a336e.
