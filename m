@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] tor-browser-bundle-bin: 11.0.3 -> 11.0.4
-Date: Wed, 12 Jan 2022 22:06:38 +0000
-Message-ID: <154812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.3 -> 11.0.4
+Date: Wed, 12 Jan 2022 22:06:39 +0000
+Message-ID: <154779.c1011494268@nixpkgs.nixlore.dev>
+In-Reply-To: <154779@nixpkgs.nixlore.dev>
+References: <154779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154779#issuecomment-1011494268
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #154779.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/154812
-base-commit: 9be35647651ac07eefd98c194409ac056fa317d1
+Successfully created backport PR #154812 for `release-21.11`.
