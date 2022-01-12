@@ -1,15 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-autoar: 0.4.1 -> 0.4.2
-Date: Wed, 12 Jan 2022 14:43:45 +0000
-Message-ID: <154408.merged.1641998625@nixpkgs.nixlore.dev>
-In-Reply-To: <154408@nixpkgs.nixlore.dev>
-References: <154408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.rygel: 0.40.2 -> 0.40.3
+Date: Wed, 12 Jan 2022 14:44:30 +0000
+Message-ID: <154417.r850576525@nixpkgs.nixlore.dev>
+In-Reply-To: <154417@nixpkgs.nixlore.dev>
+References: <154417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154417#pullrequestreview-850576525
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84e626c60c693f851b77710b74f6c4d6431c1a6d.
+Approved.
+
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/rygel/0.40/rygel-0.40.3.news) look okay:
+
+> 0.40.3
+> ======
+> 
+> Tracker3:
+>   - Fix deadlock on start-up
+>   - Use the correct graph name for Videos
+>
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
