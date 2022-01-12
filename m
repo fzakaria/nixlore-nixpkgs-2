@@ -1,28 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "TilCreator" <TilCreator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpvScripts.sponsorblock: unstable-2020-07-05 -> unstable-2021-12-23
-Date: Wed, 12 Jan 2022 02:12:34 +0000
-Message-ID: <154563.rc782660035@nixpkgs.nixlore.dev>
-In-Reply-To: <154563.patch.7b5db5f50b97@nixpkgs.nixlore.dev>
-References: <154563@nixpkgs.nixlore.dev> <154563.patch.7b5db5f50b97@nixpkgs.nixlore.dev>
+Subject: Re: yubikey-manager dependency is broken and won't build
+Date: Wed, 12 Jan 2022 02:20:03 +0000
+Message-ID: <154676.c1010564443@nixpkgs.nixlore.dev>
+In-Reply-To: <154676@nixpkgs.nixlore.dev>
+References: <154676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154563#discussion_r782660035
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154676#issuecomment-1010564443
+X-GitHub-Login: TilCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/sponsorblock.nix b/pkgs/applications/video/mpv/scripts/sponsorblock.nix
-> @@ -40,6 +40,7 @@ stdenvNoCC.mkDerivation {
->    '';
->  
->    passthru.scriptName = "sponsorblock.lua";
-> +  passthru.updateScript = ./update-sponsorblock.sh;
->  
->    meta = with lib; {
->      description = "mpv script to skip sponsored segments of YouTube videos";
-
-```suggestion
-    description = "Script for mpv to skip sponsored segments of YouTube videos";
-```
-I know you aren't touching this, but I can't let this blatant ignorance of CONTRIBUTING.md go unnoticed :)
+Duplicate of #154673?
