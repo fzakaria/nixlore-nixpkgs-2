@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] yubikey-manager: replace myself as maintainer with other known users
-Date: Wed, 12 Jan 2022 05:19:30 +0000
-Message-ID: <154705.rc782715453@nixpkgs.nixlore.dev>
-In-Reply-To: <154705.patch.770e32fa8970@nixpkgs.nixlore.dev>
-References: <154705@nixpkgs.nixlore.dev> <154705.patch.770e32fa8970@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jan 2022 05:19:55 +0000
+Message-ID: <154705.rc782715602@nixpkgs.nixlore.dev>
+In-Reply-To: <154705.rc782715453@nixpkgs.nixlore.dev>
+References: <154705@nixpkgs.nixlore.dev> <154705.rc782715453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154705#discussion_r782715453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154705#discussion_r782715602
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = with maintainers; [ benley mic92 ];
 > +    maintainers = with maintainers; [ benley lassulus ];
 
-```suggestion
-    maintainers = with maintainers; [ benley lassulus  pinpox  ];
-```
+cc @pinpox
