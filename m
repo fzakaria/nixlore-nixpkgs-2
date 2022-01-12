@@ -1,60 +1,43 @@
-From: =?utf-8?q?=E2=99=AA_hiljusti_=F0=9F=8E=AE?= <hiljusti@pm.me>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigi: 2.1.1 -> 3.0.0
-Date: Wed, 12 Jan 2022 10:54:23 +0000
-Message-ID: <154743.patch.022fc3ab02c6@nixpkgs.nixlore.dev>
-In-Reply-To: <154743@nixpkgs.nixlore.dev>
-References: <154743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anystyle-cli: fix PATH in wrapper
+Date: Wed, 12 Jan 2022 11:01:54 +0000
+Message-ID: <154744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154743/commits/022fc3ab02c636703a4e14d55fa9da62fab176ab
-X-GitHub-Login: booniepepper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154744
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sigi/default.nix | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+Bugfix.
 
-diff --git a/pkgs/applications/misc/sigi/default.nix b/pkgs/applications/misc/sigi/default.nix
-index 2d64883d0083..731608db7da1 100644
---- a/pkgs/applications/misc/sigi/default.nix
-+++ b/pkgs/applications/misc/sigi/default.nix
-@@ -1,24 +1,28 @@
--{ lib, rustPlatform, fetchFromGitHub, testVersion, sigi }:
-+{ lib, rustPlatform, fetchCrate, installShellFiles, testVersion, sigi }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sigi";
--  version = "2.1.1";
-+  version = "3.0.0";
- 
--  src = fetchFromGitHub {
--    owner = "hiljusti";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-y0m1AQE5qoUfPZjJfo7w5h+zZ1pbz8FkLFDM13MTWvQ=";
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "sha256-1xZMj6NjwA9pVOEL4CDv4XHC3usu3WdjsLJuW3vgxc8=";
-   };
- 
--  cargoSha256 = "sha256-NTjL57Y1Uzk5F34BW3lB3xUpD60Opt0fGWuXHQU5L3g=";
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installManPage sigi.1
-+  '';
-+
-+  cargoSha256 = "sha256-NUWm2GkK7bASo6bAOgQgHate45iDG5l3G/KhtLrjzQ8=";
- 
-   passthru.tests.version = testVersion { package = sigi; };
- 
-   meta = with lib; {
-     description = "CLI tool for organization and planning";
-     homepage = "https://github.com/hiljusti/sigi";
--    license = licenses.gpl3;
-+    license = licenses.gpl2;
-     maintainers = with maintainers; [ hiljusti ];
-   };
- }
+###### Motivation for this change
+
+The executable wasn’t picking up the PATH change in `preFixup` because of a syntax error, so `anystyle` was unable to find either `pdftotext` or `pdfinfo`, from `poppler_utils`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154744
+base-commit: e0e1c7155d293c4c36682600c55b60fbcbd76e3b
