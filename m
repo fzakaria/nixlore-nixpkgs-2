@@ -1,42 +1,41 @@
-From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krfb: add missing pipewire dependency
-Date: Wed, 12 Jan 2022 09:21:41 +0000
-Message-ID: <154723.patch.2c45428d8345@nixpkgs.nixlore.dev>
-In-Reply-To: <154723@nixpkgs.nixlore.dev>
-References: <154723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pleroma: add kloenk as maintainer
+Date: Wed, 12 Jan 2022 09:33:51 +0000
+Message-ID: <154724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154723/commits/2c45428d83459d3a52f547529230465dc8a57688
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154724
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes desktop sharing on wayland.
----
- pkgs/applications/kde/krfb.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Working on both nix and pleroma
 
-diff --git a/pkgs/applications/kde/krfb.nix b/pkgs/applications/kde/krfb.nix
-index 8262febad7af..65213fa15afb 100644
---- a/pkgs/applications/kde/krfb.nix
-+++ b/pkgs/applications/kde/krfb.nix
-@@ -3,7 +3,7 @@
- , kconfig, kcoreaddons, kcrash, kdbusaddons, kdnssd, knotifications, kwallet
- , kwidgetsaddons, kwindowsystem, kxmlgui, kwayland
- , libvncserver, libXtst, libXdamage
--, qtx11extras
-+, qtx11extras, pipewire, plasma-wayland-protocols, wayland
- }:
- 
- mkDerivation {
-@@ -20,6 +20,9 @@ mkDerivation {
-     kconfig kcoreaddons kcrash kdbusaddons knotifications kwallet kwidgetsaddons
-     kwindowsystem kxmlgui kwayland
-     qtx11extras
-+    pipewire
-+    plasma-wayland-protocols
-+    wayland
-   ];
-   propagatedBuildInputs = [ kdnssd ];
- }
+###### Things done
+
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154724
+base-commit: de6f103a4554cd7c1f0a9b2cc011f8906c1ff413
