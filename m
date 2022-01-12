@@ -1,33 +1,40 @@
-From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nodejs-12_x: 12.22.7 -> 12.22.9
-Date: Wed, 12 Jan 2022 16:42:19 +0000
-Message-ID: <154777.patch.884ac2016e17@nixpkgs.nixlore.dev>
-In-Reply-To: <154777@nixpkgs.nixlore.dev>
-References: <154777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gprojector: init at 3.0.2
+Date: Wed, 12 Jan 2022 16:43:20 +0000
+Message-ID: <154778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154777/commits/884ac2016e17776ffed7139b432cdcb53cbd333e
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154778
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1de6589a4d5e373f9194d956554f951166366d9)
----
- pkgs/development/web/nodejs/v12.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+G.Projector is a program by the NASA GISS to apply various map projections to a given map image. Marked as a draft because I still need to figure out the license and the platforms.
 
-diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
-index 54f077e71821..4eaf37d2bf40 100644
---- a/pkgs/development/web/nodejs/v12.nix
-+++ b/pkgs/development/web/nodejs/v12.nix
-@@ -8,7 +8,7 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "12.22.7";
--    sha256 = "0sszg3k5jd26hymqhs5328kvnxsb3x78sg4gpna9lrvh92s26snc";
-+    version = "12.22.9";
-+    sha256 = "0jp2fdl73zj5lqjvw98i8pcf7m05cvjcab231zjvdhl4wl1jr66s";
-     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
-   }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154778
+base-commit: 5a91f482ff31a229b532158fa0061c9d29eb808b
