@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Move GCE config to google-guest-agent
-Date: Tue, 11 Jan 2022 17:20:23 +0000
-Message-ID: <150837.c1010187454@nixpkgs.nixlore.dev>
-In-Reply-To: <150837@nixpkgs.nixlore.dev>
-References: <150837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lapce: init at 0.0.2
+Date: Wed, 12 Jan 2022 18:48:21 +0000
+Message-ID: <150766.closed.1642013301@nixpkgs.nixlore.dev>
+In-Reply-To: <150766@nixpkgs.nixlore.dev>
+References: <150766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150837#issuecomment-1010187454
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150766
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have replaced `nixos.patch` with links to patches submitted upstream, so no pending tasks remain for this PR before another round of reviews.
+Closed without merging.
