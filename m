@@ -1,17 +1,15 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell packages with separate bin outputs fail due to a reference cycle on aarch64-darwin
-Date: Wed, 12 Jan 2022 11:52:39 +0000
-Message-ID: <140774.c1010966910@nixpkgs.nixlore.dev>
-In-Reply-To: <140774@nixpkgs.nixlore.dev>
-References: <140774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] sage: 9.4 -> 9.5
+Date: Wed, 12 Jan 2022 14:47:42 +0000
+Message-ID: <140889.c1011120490@nixpkgs.nixlore.dev>
+In-Reply-To: <140889@nixpkgs.nixlore.dev>
+References: <140889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-1010966910
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140889#issuecomment-1011120490
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch ghc has relative lookup code in its codebase. You can use ghc without the retarded wrapper files on most architectures as long as you keep bin and lib sibling directories. If you don't, you need the wrapper.
-
-I did not intent a general library for relative lookup. I meant a haskell library, to prevent people from implementing the same functionality in broken ways over and over again and to enforce some coherence.
+Sage 9.5 now has a release candidate, so probably things won't change much from now on. I think this PR is ready for review, but we should wait for the final version before merging.
