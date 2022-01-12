@@ -1,50 +1,41 @@
-From: "CRTified" <carl.schneider+github@ruhr-uni-bochum.de>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cisco-packet-tracer: 8.0.1 -> 8.1.0
-Date: Wed, 12 Jan 2022 19:26:09 +0000
-Message-ID: <154797.patch.f6d7ee186183@nixpkgs.nixlore.dev>
-In-Reply-To: <154797@nixpkgs.nixlore.dev>
-References: <154797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lean: 3.37.0 -> 3.38.0
+Date: Wed, 12 Jan 2022 19:26:22 +0000
+Message-ID: <154798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154797/commits/f6d7ee1861833332597a6e53a6aab607e1fa101b
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154798
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cisco-packet-tracer/8.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cisco-packet-tracer/8.nix b/pkgs/applications/networking/cisco-packet-tracer/8.nix
-index c823dcbb1d35..793fc0ddc885 100644
---- a/pkgs/applications/networking/cisco-packet-tracer/8.nix
-+++ b/pkgs/applications/networking/cisco-packet-tracer/8.nix
-@@ -27,7 +27,7 @@
- }:
- 
- let
--  version = "8.0.1";
-+  version = "8.1.0";
- 
-   ptFiles = stdenv.mkDerivation {
-     name = "PacketTracer8Drv";
-@@ -35,8 +35,8 @@ let
- 
-     dontUnpack = true;
-     src = requireFile {
--      name = "CiscoPacketTracer_${builtins.replaceStrings ["."] [""] version}_Ubuntu_64bit.deb";
--      sha256 = "77a25351b016faed7c78959819c16c7013caa89c6b1872cb888cd96edd259140";
-+      name = "Cisco_Packet_Tracer_${builtins.replaceStrings ["."] [""] version}_Ubuntu_64bit.deb";
-+      sha256 = "1y5wqbr94mj76prjf3d1j7wrpycgk8wxv66ij4qw63ikgms11j3x";
-       url = "https://www.netacad.com";
-     };
- 
-@@ -72,6 +72,7 @@ let
-       libXrandr
-       libXrender
-       libXScrnSaver
-+      libXtst
-       xcbutilimage
-       xcbutilkeysyms
-       xcbutilrenderutil
+https://github.com/leanprover-community/lean/releases/tag/v3.38.0
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154798
+base-commit: 1fe644a83fde8a9712fc30a7ee07aadc1db68de9
