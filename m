@@ -1,49 +1,26 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 11.0.3 -> 11.0.4
-Date: Wed, 12 Jan 2022 16:47:07 +0000
-Message-ID: <154779.patch.1b8861e0d445@nixpkgs.nixlore.dev>
-In-Reply-To: <154779@nixpkgs.nixlore.dev>
-References: <154779@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] PHP should be compiled with ZTS or not ?
+Date: Wed, 12 Jan 2022 16:59:23 +0000
+Message-ID: <154774.c1011257912@nixpkgs.nixlore.dev>
+In-Reply-To: <154774@nixpkgs.nixlore.dev>
+References: <154774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154779/commits/1b8861e0d445ca095c466175e6074de478cc3a47
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154774#issuecomment-1011257912
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Even if we change this line to false:
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index e1c93fe97726..f35ae98f71c4 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -87,7 +87,7 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "11.0.3";
-+  version = "11.0.4";
- 
-   lang = "en-US";
- 
-@@ -97,7 +97,7 @@ let
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "1a2nxxmjg1gk8p0bxxjqx2g9bwv4ivz8hndabg31nglzv83r7p35";
-+      sha256 = "0pz1v5ig031wgnq3191ja08a4brdrbzziqnkpcrlra1wcdnzv985";
-     };
- 
-     i686-linux = fetchurl {
-@@ -105,7 +105,7 @@ let
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "0fjq6bj2b6rd66ky9i4p7asda0ghdcm6q0fnr92yan5x77pji73m";
-+      sha256 = "0ykdgbm8f5lcv7p54f3ffxsaw2cdzbhk6sv7d2hm7d81fcnhmjq4";
-     };
-   };
- in
+https://github.com/NixOS/nixpkgs/blob/b2737d4980a17cc2b7d600d7d0b32fd7333aca88/pkgs/development/interpreters/php/generic.nix#L53
+
+PHP will still be built with ZTS due to
+
+https://github.com/php/php-src/blob/5b01c4863fe9e4bc2702b2bbf66d292d23001a18/sapi/apache2handler/config.m4#L119
+
+```
+$ nix shell -f . apacheHttpd.dev -c sh -c '$(apxs -q SBINDIR)/$(apxs -q TARGET) -V' | grep threaded
+  threaded:     yes (fixed thread count)
+```
