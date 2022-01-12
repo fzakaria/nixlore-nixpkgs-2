@@ -1,48 +1,33 @@
 From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nodejs-16_x: 16.13.0 -> 16.13.2
-Date: Wed, 12 Jan 2022 16:42:17 +0000
-Message-ID: <154777.patch.dcbb43858871@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nodejs-14_x: 14.18.1 -> 14.18.3
+Date: Wed, 12 Jan 2022 16:42:18 +0000
+Message-ID: <154777.patch.706407ff75f1@nixpkgs.nixlore.dev>
 In-Reply-To: <154777@nixpkgs.nixlore.dev>
 References: <154777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154777/commits/dcbb43858871cb9b9fa09889f7e22876d10ebc85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154777/commits/706407ff75f14980ff49beb805651a1bdb062265
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2ac55cedc9dfbbbecfcfe2afea86f76fc80aefb0)
+(cherry picked from commit 2cfe7ecbc9388e3a9c045519e0311e6986c13cd7)
 ---
- pkgs/development/web/nodejs/v16.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/development/web/nodejs/v14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index a1b0f1ea8c42..dd1410625db1 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -1,4 +1,4 @@
--{ callPackage, openssl, python3, enableNpm ? true }:
-+{ callPackage, fetchpatch, openssl, python3, enableNpm ? true }:
- 
- let
-   buildNodejs = callPackage ./nodejs.nix {
-@@ -8,7 +8,15 @@ let
+diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
+index 0e0bde32b2f8..d6d94297f373 100644
+--- a/pkgs/development/web/nodejs/v14.nix
++++ b/pkgs/development/web/nodejs/v14.nix
+@@ -7,7 +7,7 @@ let
  in
    buildNodejs {
      inherit enableNpm;
--    version = "16.13.0";
--    sha256 = "1k6bgs83s5iaawi63dcc826g23lfqr13phwbbzwx0pllqcyln49j";
--    patches = [ ./disable-darwin-v8-system-instrumentation.patch ];
-+    version = "16.13.2";
-+    sha256 = "185lm13q0kwz0qimc38c7mxn8ml6m713pjdjsa9jna9az4gxxccq";
-+    patches = [
-+      ./disable-darwin-v8-system-instrumentation.patch
-+      # Fixes node incorrectly building vendored OpenSSL when we want system OpenSSL.
-+      # https://github.com/nodejs/node/pull/40965
-+      (fetchpatch {
-+        url = "https://github.com/nodejs/node/commit/65119a89586b94b0dd46b45f6d315c9d9f4c9261.patch";
-+        sha256 = "sha256-dihKYEdK68sQIsnfTRambJ2oZr0htROVbNZlFzSAL+I=";
-+      })
-+    ];
+-    version = "14.18.1";
+-    sha256 = "1vc9rypkgr5i5y946jnyr9jjpydxvm74p1s17rg2zayzvlddg89z";
++    version = "14.18.3";
++    sha256 = "026nd6vihjdqz4jn0slg89m8m5vvkvjzgg1aip3dcg9lrm1w8fkq";
+     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
    }
