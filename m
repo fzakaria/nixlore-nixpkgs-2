@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] nixos/netdata: add configDir option
-Date: Wed, 12 Jan 2022 16:15:14 +0000
-Message-ID: <154712.merged.1642004114@nixpkgs.nixlore.dev>
-In-Reply-To: <154712@nixpkgs.nixlore.dev>
-References: <154712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: relax lxml constraint
+Date: Wed, 12 Jan 2022 16:21:12 +0000
+Message-ID: <154770.c1011220931@nixpkgs.nixlore.dev>
+In-Reply-To: <154770@nixpkgs.nixlore.dev>
+References: <154770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154712
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154770#issuecomment-1011220931
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 4f33d3ce4f8eb4b356c281a9f5ba29409597236e.
+@ofborg build calibre-web
