@@ -1,98 +1,135 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] mididings: drop
-Date: Wed, 12 Jan 2022 02:30:29 +0000
-Message-ID: <154697.patch.03ddc5b29511@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] displaycal: drop
+Date: Wed, 12 Jan 2022 02:30:30 +0000
+Message-ID: <154697.patch.3c0752dbe0b6@nixpkgs.nixlore.dev>
 In-Reply-To: <154697@nixpkgs.nixlore.dev>
 References: <154697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697/commits/03ddc5b29511cbedeff6fe49951ad6ed80b36c65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697/commits/3c0752dbe0b6bf8b700725bcd4ef1bb66538bd38
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't support recent python3 versions that use `async` as a keyword.
+Last release from 2019, hasn't migrated to python3.
 
 ```
-  File "/build/source/mididings/units/call.py", line 36
-    def __init__(self, function, async, cont):
-                                 ^
-SyntaxError: invalid syntax
+Traceback (most recent call last):
+  File "/build/DisplayCAL-3.8.9.3/nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "setup.py", line 258
+    print "Bumping version number %s ->" % \
+          ^
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print("Bumping version number %s ->" % \)?
 ```
 ---
- pkgs/tools/audio/mididings/default.nix | 38 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- pkgs/top-level/all-packages.nix        |  2 --
- 3 files changed, 1 insertion(+), 40 deletions(-)
- delete mode 100644 pkgs/tools/audio/mididings/default.nix
+ .../graphics/displaycal/default.nix           | 72 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 74 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/displaycal/default.nix
 
-diff --git a/pkgs/tools/audio/mididings/default.nix b/pkgs/tools/audio/mididings/default.nix
+diff --git a/pkgs/applications/graphics/displaycal/default.nix b/pkgs/applications/graphics/displaycal/default.nix
 deleted file mode 100644
-index 9913ea911ebb..000000000000
---- a/pkgs/tools/audio/mididings/default.nix
+index 3b6bb01bb150..000000000000
+--- a/pkgs/applications/graphics/displaycal/default.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
--{ lib, python2Packages, fetchFromGitHub, pkg-config, glib, alsa-lib, libjack2  }:
+@@ -1,72 +0,0 @@
+-{ python2
+-, lib
+-, fetchurl
+-, pkg-config
+-, libXext
+-, libXxf86vm
+-, libX11
+-, libXrandr
+-, libXinerama
+-, libXScrnSaver
+-, argyllcms
+- }:
 -
--python2Packages.buildPythonApplication {
--  version = "2015-11-17";
--  pname = "mididings";
+-let
+-  inherit (python2.pkgs) buildPythonApplication wxPython numpy dbus-python;
+-in buildPythonApplication rec {
+-  pname = "displaycal";
+-  version = "3.8.9.3";
 -
--  src = fetchFromGitHub {
--    owner = "dsacre";
--    repo = "mididings";
--    rev = "bbec99a8c878a2a7029e78e84fc736e4a68ed5a0";
--    sha256 = "1pdf5mib87zy7yjh9vpasja419h28wvgq6x5hw2hkm7bg9ds4p2m";
+-  enableParallelBuilding = true;
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/project/dispcalgui/release/${version}/DisplayCAL-${version}.tar.gz";
+-    sha256 = "1sivi4q7sqsrc95qg5gh37bsm2761md4mpl89hflzwk6kyyxyd3w";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ glib alsa-lib libjack2 python2Packages.boost ];
--  propagatedBuildInputs = with python2Packages; [ decorator ]
--    # for livedings
--    ++ [ tkinter pyliblo ]
--    # for mididings.extra
--    ++ [ dbus-python pyinotify ]
--    # to read/write standard MIDI files
--    ++ [ pysmf ]
--    # so mididings knows where to look for config files
--    ++ [ pyxdg ];
+-  propagatedBuildInputs = [
+-    libXext
+-    libXxf86vm
+-    libX11
+-    libXrandr
+-    libXinerama
+-    libXScrnSaver
+-    argyllcms
+-    wxPython
+-    numpy
+-    dbus-python
+-  ];
 -
--  preBuild = with lib.versions; ''
--    substituteInPlace setup.py \
--      --replace boost_python "boost_python${major python2Packages.python.version}${minor python2Packages.python.version}"
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  preConfigure = ''
+-    mkdir dist
+-    cp {misc,dist}/net.displaycal.DisplayCAL.appdata.xml
+-    touch dist/copyright
+-    mkdir -p $out
+-    ln -s $out/share/DisplayCAL $out/Resources
 -  '';
 -
--  meta = with lib; {
--    description = "A MIDI router and processor based on Python, supporting ALSA and JACK MIDI";
--    homepage = "http://das.nasophon.de/mididings";
--    license = licenses.gpl2;
--    maintainers = [ ];
--    platforms = platforms.linux;
+-  # no idea why it looks there - symlink .json lang (everything)
+-  postInstall = ''
+-    for x in $out/share/DisplayCAL/*; do
+-      ln -s $x $out/lib/python2.7/site-packages/DisplayCAL
+-    done
+-
+-    for prog in "$out/bin/"*; do
+-      wrapProgram "$prog" \
+-        --prefix PYTHONPATH : "$PYTHONPATH" \
+-        --prefix PATH : ${argyllcms}/bin
+-    done
+-  '';
+-
+-  meta = {
+-    description = "Display Calibration and Characterization powered by Argyll CMS";
+-    homepage = "https://displaycal.net/";
+-    license = lib.licenses.gpl3;
+-    maintainers = [lib.maintainers.marcweber];
+-    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 3ae675999787..ac4c419607a0 100644
+index ac4c419607a0..672f2c46af71 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -591,6 +591,7 @@ mapAliases ({
-   metamorphose2 = throw "metamorphose2 has been removed from nixpkgs, as it was stuck on python2."; # added 2022-01-12
-   mcgrid = throw "mcgrid has been removed from nixpkgs, as it's not compatible with rivet 3"; # added 2020-05-23
-   mcomix = throw "mcomix has been removed from nixpkgs, as it's unmaintained; try mcomix3 a Python 3 fork"; # added 2019-12-10, modified 2020-11-25
-+  mididings = throw "mididings has been removed from nixpkgs as it doesn't support recent python3 versions and its upstream stopped maintaining it."; # added 2022-01-12
-   mimms = throw "mimms has been removed from nixpkgs as the upstream project is stuck on python2."; # added 2022-01-01
-   mirage = throw "mirage has been removed from nixpkgs, as it's unmaintained"; # added 2019-12-10
-   minergate = throw "minergate has been removed from nixpkgs, because the package is unmaintained and the site has a bad reputation"; # added 2021-08-13
+@@ -217,6 +217,7 @@ mapAliases ({
+   desktop_file_utils = desktop-file-utils; # added 2018-02-25
+   devicemapper = lvm2; # added 2018-04-25
+   digikam5 = digikam; # added 2017-02-18
++  displaycal = throw "displaycal has been removed from nixpkgs, as it hasn't migrated to python3."; # added 2022-01-12
+   dmtx = dmtx-utils; # added 2018-04-25
+   dnnl = oneDNN; # added 2020-04-22
+   docbook5_xsl = docbook_xsl_ns; # added 2018-04-25
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c5c261d56e48..3ebefabc4fd2 100644
+index 3ebefabc4fd2..e4249f8fdbdd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3398,8 +3398,6 @@ with pkgs;
+@@ -30229,8 +30229,6 @@ with pkgs;
  
-   midicsv = callPackage ../tools/audio/midicsv { };
+   digikam = libsForQt5.callPackage ../applications/graphics/digikam {};
  
--  mididings = callPackage ../tools/audio/mididings { };
+-  displaycal = callPackage ../applications/graphics/displaycal {};
 -
-   miniscript = callPackage ../applications/blockchains/miniscript { };
+   drumkv1 = libsForQt5.callPackage ../applications/audio/drumkv1 { };
  
-   miniserve = callPackage ../tools/misc/miniserve {
+   ### GAMES
