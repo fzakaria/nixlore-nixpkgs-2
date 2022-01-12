@@ -1,65 +1,40 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kubernetes: improvements to default node taints
-Date: Wed, 12 Jan 2022 09:05:47 +0000
-Message-ID: <154721.patch.81d1277a9829@nixpkgs.nixlore.dev>
-In-Reply-To: <154721@nixpkgs.nixlore.dev>
-References: <154721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.adb-shell: disable failing tests
+Date: Wed, 12 Jan 2022 09:05:56 +0000
+Message-ID: <154722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154721/commits/81d1277a982996dd5d89eb82e00f76635af3e483
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154722
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Make the taint "value" optional:
+###### Motivation for this change
+Fix build (https://hydra.nixos.org/build/163498599)
 
-Not all taints take the form of key=value:effect.
-The "kubectl cordon" taint for example has no "value":
-node.kubernetes.io/unschedulable:NoSchedule
+###### Things done
 
-- Fix unschedulable mkDefault for role == ["master"]:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-When not using the "roles"-feature of the module (cfg.roles being empty) the
-predicate "all (r: r == "master") cfg.roles" will always yield true.
 ---
- nixos/modules/services/cluster/kubernetes/default.nix | 2 +-
- nixos/modules/services/cluster/kubernetes/kubelet.nix | 5 +++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-index 35ec99d83c84..2612fdabddc6 100644
---- a/nixos/modules/services/cluster/kubernetes/default.nix
-+++ b/nixos/modules/services/cluster/kubernetes/default.nix
-@@ -231,7 +231,7 @@ in {
-     })
- 
- 
--    (mkIf (all (el: el == "master") cfg.roles) {
-+    (mkIf (cfg.roles == ["master"]) {
-       # if this node is only a master make it unschedulable by default
-       services.kubernetes.kubelet.unschedulable = mkDefault true;
-     })
-diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-index af3a5062febc..47f8ac818607 100644
---- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
-+++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-@@ -41,7 +41,8 @@ let
-       };
-       value = mkOption {
-         description = "Value of taint.";
--        type = str;
-+        default = null;
-+        type = nullOr str;
-       };
-       effect = mkOption {
-         description = "Effect of taint.";
-@@ -51,7 +52,7 @@ let
-     };
-   };
- 
--  taints = concatMapStringsSep "," (v: "${v.key}=${v.value}:${v.effect}") (mapAttrsToList (n: v: v) cfg.taints);
-+  taints = concatMapStringsSep "," (v: "${v.key}${lib.optionalString (v.value != null) "=${v.value}"}:${v.effect}") (mapAttrsToList (n: v: v) cfg.taints);
- in
- {
-   imports = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/154722
+base-commit: 77786dab73ef3cebb67e52993e6366f6f7f158d1
