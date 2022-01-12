@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sbellem" <sbellem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elvish: fix building unusable executable
-Date: Wed, 12 Jan 2022 00:15:46 +0000
-Message-ID: <153110.c1010500029@nixpkgs.nixlore.dev>
-In-Reply-To: <153110@nixpkgs.nixlore.dev>
-References: <153110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgx-sdk, sgx-psw: improve samples
+Date: Wed, 12 Jan 2022 06:20:16 +0000
+Message-ID: <153237.c1010678322@nixpkgs.nixlore.dev>
+In-Reply-To: <153237@nixpkgs.nixlore.dev>
+References: <153237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153110#issuecomment-1010500029
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153237#issuecomment-1010678322
+X-GitHub-Login: sbellem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #154684 for `release-21.11`.
+@veehaitch I'll try to test this out before the end of this week.
