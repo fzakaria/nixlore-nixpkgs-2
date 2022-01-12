@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodejs-{17,16,14,12}_x: security updates
-Date: Wed, 12 Jan 2022 16:35:20 +0000
-Message-ID: <154474.c1011234767@nixpkgs.nixlore.dev>
-In-Reply-To: <154474@nixpkgs.nixlore.dev>
-References: <154474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-extensions: 3.1.3 -> 3.1.5
+Date: Wed, 12 Jan 2022 16:40:57 +0000
+Message-ID: <154153.c1011240232@nixpkgs.nixlore.dev>
+In-Reply-To: <154153@nixpkgs.nixlore.dev>
+References: <154153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154474#issuecomment-1011234767
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154153#issuecomment-1011240232
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we bump the release branch to latest nodejs versions as there are not published version bumps for previous minor versions? Or should be patch?
+I guess that this will fix: https://hydra.nixos.org/build/163468069
