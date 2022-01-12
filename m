@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.28.3 -> 0.30.0
-Date: Wed, 12 Jan 2022 11:40:41 +0000
-Message-ID: <154426.r850370989@nixpkgs.nixlore.dev>
-In-Reply-To: <154426@nixpkgs.nixlore.dev>
-References: <154426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluemail: init at 1.131.4-1795
+Date: Wed, 12 Jan 2022 12:01:10 +0000
+Message-ID: <154284.c1010973861@nixpkgs.nixlore.dev>
+In-Reply-To: <154284@nixpkgs.nixlore.dev>
+References: <154284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154426#pullrequestreview-850370989
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154284#issuecomment-1010973861
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It seems you forgot to upload `pkgs/applications/networking/mailreaders/bluemail/default.nix` ?
 
-LGTM
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Added the missing file :)
