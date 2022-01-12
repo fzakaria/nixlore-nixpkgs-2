@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.json-schema-for-humans: relax pyyaml constraint
-Date: Wed, 12 Jan 2022 11:04:15 +0000
-Message-ID: <154736.merged.1641985455@nixpkgs.nixlore.dev>
-In-Reply-To: <154736@nixpkgs.nixlore.dev>
-References: <154736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixops: Remove unused expressions in subdirectories
+Date: Wed, 12 Jan 2022 11:04:29 +0000
+Message-ID: <154734.merged.1641985469@nixpkgs.nixlore.dev>
+In-Reply-To: <154734@nixpkgs.nixlore.dev>
+References: <154734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154734
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02065818203e3b6b152c4bcdf1a21ebede5e7498.
+Merged into master as b54b12e945e327ebb8b18c9e83293c384494d07e.
