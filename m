@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Vscode extensions updates & additions
-Date: Wed, 12 Jan 2022 08:44:27 +0000
-Message-ID: <151853.merged.1641977067@nixpkgs.nixlore.dev>
-In-Reply-To: <151853@nixpkgs.nixlore.dev>
-References: <151853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless-ng: use own redis instance
+Date: Wed, 12 Jan 2022 19:21:53 +0000
+Message-ID: <151812.r850912619@nixpkgs.nixlore.dev>
+In-Reply-To: <151812@nixpkgs.nixlore.dev>
+References: <151812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151853
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151812#pullrequestreview-850912619
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1026b13bce3941e29a5b9fe55c680814fe4b4841.
+Approved.
+
+Things done:
+- Reviewed the code
+- Run the NixOS test
+
+cc @andir
+
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
