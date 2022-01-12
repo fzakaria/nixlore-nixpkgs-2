@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docbookrx: drop
-Date: Wed, 12 Jan 2022 12:05:16 +0000
-Message-ID: <154742.c1010977193@nixpkgs.nixlore.dev>
-In-Reply-To: <154742@nixpkgs.nixlore.dev>
-References: <154742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Remove applications that depend on python2Packages (Part 2)
+Date: Wed, 12 Jan 2022 12:05:41 +0000
+Message-ID: <154697.c1010977540@nixpkgs.nixlore.dev>
+In-Reply-To: <154697@nixpkgs.nixlore.dev>
+References: <154697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154742#issuecomment-1010977193
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697#issuecomment-1010977540
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, fixed
+Not aware of any benefit of getmail over getmail6 now that I look at this pair in Nixpkgs…
