@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitlbee: python2 -> python3
-Date: Wed, 12 Jan 2022 20:06:56 +0000
-Message-ID: <154795.merged.1642018016@nixpkgs.nixlore.dev>
-In-Reply-To: <154795@nixpkgs.nixlore.dev>
-References: <154795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Remove applications that depend on python2Packages (Part 2)
+Date: Wed, 12 Jan 2022 20:11:35 +0000
+Message-ID: <154697.c1011411604@nixpkgs.nixlore.dev>
+In-Reply-To: <154697@nixpkgs.nixlore.dev>
+References: <154697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154795
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154697#issuecomment-1011411604
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 637239b18d71bf0d237eb47563244ac2896a70ba.
+@mweinelt Opae doesn't build. How did you test that it works with Python 3?
