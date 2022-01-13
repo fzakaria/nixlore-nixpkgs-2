@@ -1,17 +1,15 @@
-From: "guserav" <guserav@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] horizon-eda: 2.1.0 -> 2.2.0
-Date: Thu, 13 Jan 2022 15:17:07 +0000
-Message-ID: <154557.r851853111@nixpkgs.nixlore.dev>
-In-Reply-To: <154557@nixpkgs.nixlore.dev>
-References: <154557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixops: fix
+Date: Thu, 13 Jan 2022 15:59:34 +0000
+Message-ID: <154653.closed.1642089574@nixpkgs.nixlore.dev>
+In-Reply-To: <154653@nixpkgs.nixlore.dev>
+References: <154653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154557#pullrequestreview-851853111
-X-GitHub-Login: guserav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154653
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: guserav <guserav@users.noreply.github.com>
+Closed without merging.
