@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victor-mono: 1.5.1 -> 1.5.2
-Date: Thu, 13 Jan 2022 07:00:04 +0000
-Message-ID: <154428.merged.1642057204@nixpkgs.nixlore.dev>
-In-Reply-To: <154428@nixpkgs.nixlore.dev>
-References: <154428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verible: init at 0.0-1789-g43d1b6fe
+Date: Thu, 13 Jan 2022 07:05:41 +0000
+Message-ID: <154411.c1011854418@nixpkgs.nixlore.dev>
+In-Reply-To: <154411@nixpkgs.nixlore.dev>
+References: <154411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154428
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154411#issuecomment-1011854418
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 717e6b1a4add200a33d6a1179064727eb402f161.
+(will explore offline why this is not working yet)
