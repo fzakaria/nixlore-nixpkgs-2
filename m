@@ -1,22 +1,210 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nscd: start in early boot
-Date: Thu, 13 Jan 2022 20:38:44 +0000
-Message-ID: <154928.rc784306854@nixpkgs.nixlore.dev>
-In-Reply-To: <154928.patch.6ea1fff01def@nixpkgs.nixlore.dev>
-References: <154928@nixpkgs.nixlore.dev> <154928.patch.6ea1fff01def@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.websocket-client: 1.2.2 -> 1.2.3
+Date: Thu, 13 Jan 2022 20:39:06 +0000
+Message-ID: <154720.c1012497911@nixpkgs.nixlore.dev>
+In-Reply-To: <154720@nixpkgs.nixlore.dev>
+References: <154720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154928#discussion_r784306854
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154720#issuecomment-1012497911
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-> @@ -474,6 +476,13 @@ sub filterUnits {
->  print STDERR "setting up tmpfiles\n";
->  system("@systemd@/bin/systemd-tmpfiles", "--create", "--remove", "--exclude-prefix=/dev") == 0 or $res = 3;
->  
-> +# We need to start nscd before any other service, since they might need
+Result of `nixpkgs-review pr 154720` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not a fan of yet another special case
+  6 packages marked as broken and skipped:
+
+- awsebcli
+- mlflow-server
+- python310Packages.mlflow
+- python310Packages.rl-coach
+- python39Packages.mlflow
+- python39Packages.rl-coach
+
+  28 packages failed to build:
+
+- home-assistant
+- python310Packages.buildbot
+- python310Packages.buildbot-full
+- python310Packages.buildbot-ui
+- python310Packages.django-rq
+- python310Packages.dockerspawner
+- python310Packages.elegy
+- python310Packages.homematicip
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab_server
+- python310Packages.jupytext
+- python310Packages.praw
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.runway-python
+- python310Packages.sentry-sdk
+- python310Packages.sopel
+- python310Packages.spacy
+- python310Packages.spacy-transformers
+- python310Packages.tensorboardx
+- python310Packages.tern
+- python310Packages.textacy
+- python310Packages.wandb
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- sourcehut.metasrht
+- toil
+
+  152 packages built:
+
+- alerta-server
+- appdaemon
+- arion
+- aws-sam-cli
+- buildbot (python39Packages.buildbot)
+- buildbot-full (python39Packages.buildbot-full)
+- buildbot-ui (python39Packages.buildbot-ui)
+- checkov
+- cura
+- docker-compose
+- errbot
+- giara
+- gns3-gui
+- gns3-server
+- jellyfin-mpv-shim
+- kube-hunter
+- ledger_agent (python39Packages.ledger_agent)
+- moodle-dl
+- mopidy-jellyfin
+- moz-phab
+- mpfshell
+- ntfy
+- onionshare
+- onionshare-gui
+- opsdroid
+- parquet-tools
+- plex-mpv-shim
+- python310Packages.aioambient
+- python310Packages.aria2p
+- python310Packages.celery
+- python310Packages.chalice
+- python310Packages.devolo-home-control-api
+- python310Packages.django-raster
+- python310Packages.djmail
+- python310Packages.docker
+- python310Packages.docker-py
+- python310Packages.flask-socketio
+- python310Packages.flower
+- python310Packages.gensim
+- python310Packages.gradient
+- python310Packages.ibm-watson
+- python310Packages.jellyfin-apiclient-python
+- python310Packages.jupyter-repo2docker
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyter_server
+- python310Packages.kubernetes
+- python310Packages.ledger_agent
+- python310Packages.ledgerblue
+- python310Packages.libsoundtouch
+- python310Packages.moto
+- python310Packages.nbclassic
+- python310Packages.nbdime
+- python310Packages.openshift
+- python310Packages.pathy
+- python310Packages.plexapi
+- python310Packages.pushbullet
+- python310Packages.pyfireservicerota
+- python310Packages.pyskyqremote
+- python310Packages.python-engineio
+- python310Packages.python-mpv-jsonipc
+- python310Packages.python-socketio
+- python310Packages.roonapi
+- python310Packages.samsungctl
+- python310Packages.samsungtvws
+- python310Packages.sense-energy
+- python310Packages.slack-sdk
+- python310Packages.slackclient
+- python310Packages.smart-open
+- python310Packages.tago
+- python310Packages.tuya-iot-py-sdk
+- python310Packages.waterfurnace
+- python310Packages.websocket-client
+- python39Packages.aioambient
+- python39Packages.aria2p
+- python39Packages.celery
+- python39Packages.chalice
+- python39Packages.devolo-home-control-api
+- python39Packages.django-raster
+- python39Packages.django-rq
+- python39Packages.djmail
+- python39Packages.docker
+- python39Packages.docker-py
+- python39Packages.dockerspawner
+- python39Packages.elegy
+- python39Packages.flask-socketio
+- python39Packages.flower
+- python39Packages.gensim
+- python39Packages.gradient
+- python39Packages.homematicip
+- python39Packages.ibm-watson
+- python39Packages.jellyfin-apiclient-python
+- python39Packages.jupyter-repo2docker
+- python39Packages.jupyter-server-mathjax
+- python39Packages.jupyter_server
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab-git
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.kubernetes
+- python39Packages.ledgerblue
+- python39Packages.libsoundtouch
+- python39Packages.moto
+- python39Packages.nbclassic
+- python39Packages.nbdime
+- python39Packages.openshift
+- python39Packages.pathy
+- python39Packages.plexapi
+- python39Packages.praw
+- python39Packages.pushbullet
+- python39Packages.pyfireservicerota
+- python39Packages.pyskyqremote
+- python39Packages.python-engineio
+- python39Packages.python-mpv-jsonipc
+- python39Packages.python-socketio
+- python39Packages.qiskit
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.roonapi
+- python39Packages.runway-python
+- python39Packages.samsungctl
+- python39Packages.samsungtvws
+- python39Packages.sense-energy
+- python39Packages.sentry-sdk
+- python39Packages.slack-sdk
+- python39Packages.slackclient
+- python39Packages.smart-open
+- python39Packages.sopel
+- python39Packages.tago
+- python39Packages.tensorboardx
+- python39Packages.tern
+- python39Packages.tuya-iot-py-sdk
+- python39Packages.wandb
+- python39Packages.waterfurnace
+- python39Packages.websocket-client
+- snakemake
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- streamlink
+- streamlink-twitch-gui-bin
+- tribler
+- tts
+- ulauncher
+- urlwatch
+- weechatScripts.wee-slack
+- zeronet
