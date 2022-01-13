@@ -1,47 +1,116 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] pulumi: use gh for versions and parallelize pulumi API downloads
-Date: Thu, 13 Jan 2022 12:18:53 +0000
-Message-ID: <154880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] refactor(pulumi): use gh for increased rate limit and parallelize pulumi downloads
+Date: Thu, 13 Jan 2022 12:18:54 +0000
+Message-ID: <154880.patch.576ad64ecf35@nixpkgs.nixlore.dev>
+In-Reply-To: <154880@nixpkgs.nixlore.dev>
+References: <154880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154880/commits/576ad64ecf35c0b722b2c2890c6949d068484e11
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- refactor(pulumi): use gh for increased rate limit and parallelize pulumi downloads
-- pulumi: update plugins with new script
-- style(pulumi): format update.sh
-
-###### Motivation for this change
-
-To speed up the updating of pulumi plugins.
-
-Also updates the plugins using the new script.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154880
-base-commit: d0a7fc845df6ae2fc58dc0539361ca6082dbe138
+ pkgs/tools/admin/pulumi/update.sh | 54 ++++++++++++++++++++++---------
+ 1 file changed, 39 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/admin/pulumi/update.sh b/pkgs/tools/admin/pulumi/update.sh
+index 9a185646a7c8..9f2b3aba877a 100755
+--- a/pkgs/tools/admin/pulumi/update.sh
++++ b/pkgs/tools/admin/pulumi/update.sh
+@@ -1,9 +1,6 @@
+ #!/usr/bin/env bash
+ # Bash 3 compatible for Darwin
+ 
+-# For getting the latest version of plugins automatically
+-API_URL="https://api.github.com/repos/pulumi"
+-
+ # Version of Pulumi from
+ # https://www.pulumi.com/docs/get-started/install/versions/
+ VERSION="3.21.0"
+@@ -11,6 +8,7 @@ VERSION="3.21.0"
+ # An array of plugin names. The respective repository inside Pulumi's
+ # Github organization is called pulumi-$name by convention.
+ 
++declare -a pulumi_repos
+ pulumi_repos=(
+     "auth0"
+     "aws"
+@@ -42,12 +40,16 @@ pulumi_repos=(
+ 
+ # Dynamically builds the plugin array, using the API for getting the
+ # latest version.
++plugin_num=0
+ plugins=()
+ for key in "${pulumi_repos[@]}"; do
+-    repo="pulumi-${key}"
+-    plugins+=("${key}=$(curl -s ${API_URL}/${repo}/releases/latest | jq -M -r .tag_name | sed 's/v//g')")
++    plugin="${key}=$(gh api "repos/pulumi/pulumi-${key}/releases/latest" --jq '.tag_name | sub("^v"; "")')"
++    printf "%20s: %s of %s\r" "${plugin}" "${plugin_num}" "${#pulumi_repos[@]}"
++    plugins+=("${plugin}")
+     sleep 1
++    ((++plugin_num))
+ done
++printf "\n"
+ 
+ function genMainSrc() {
+     local url="https://get.pulumi.com/releases/sdk/pulumi-v${VERSION}-${1}-${2}.tar.gz"
+@@ -59,24 +61,46 @@ function genMainSrc() {
+     echo "      }"
+ }
+ 
++function genSrc() {
++    local url="${1}"
++    local plug="${2}"
++    local tmpdir="${3}"
++
++    local sha256
++    sha256=$(nix-prefetch-url "$url")
++
++    {
++      if [ -n "$sha256" ]; then  # file exists
++          echo "      {"
++          echo "        url = \"${url}\";"
++          echo "        sha256 = \"$sha256\";"
++          echo "      }"
++      else
++          echo "      # pulumi-resource-${plug} skipped (does not exist on remote)"
++      fi
++    } > "${tmpdir}/${plug}.nix"
++}
++
+ function genSrcs() {
++    local tmpdir
++    tmpdir="$(mktemp -d)"
++
++    local i=0
++
+     for plugVers in "${plugins[@]}"; do
+         local plug=${plugVers%=*}
+         local version=${plugVers#*=}
+         # url as defined here
+         # https://github.com/pulumi/pulumi/blob/06d4dde8898b2a0de2c3c7ff8e45f97495b89d82/pkg/workspace/plugins.go#L197
+         local url="https://api.pulumi.com/releases/plugins/pulumi-resource-${plug}-v${version}-${1}-${2}.tar.gz"
+-        local sha256
+-        sha256=$(nix-prefetch-url "$url")
+-        if [ "$sha256" ]; then  # file exists
+-            echo "      {"
+-            echo "        url = \"${url}\";"
+-            echo "        sha256 = \"$sha256\";"
+-            echo "      }"
+-        else
+-            echo "      # pulumi-resource-${plug} skipped (does not exist on remote)"
+-        fi
++        genSrc "${url}" "${plug}" "${tmpdir}" &
++        ((++i))
+     done
++
++    wait
++
++    find "${tmpdir}" -name '*.nix' -print0 | sort -z | xargs -r0 cat
++    rm -r "${tmpdir}"
+ }
+ 
+ {
