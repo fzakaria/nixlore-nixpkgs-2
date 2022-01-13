@@ -1,39 +1,30 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] fixup! ocamlPackages.ocaml-recovery-parser: init at 0.2.2
-Date: Thu, 13 Jan 2022 15:45:34 +0000
-Message-ID: <154901.patch.d44ba14495f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] fixup! ligo: 0.27.0 -> 0.34.0
+Date: Thu, 13 Jan 2022 15:45:35 +0000
+Message-ID: <154901.patch.c4f647e57542@nixpkgs.nixlore.dev>
 In-Reply-To: <154901@nixpkgs.nixlore.dev>
 References: <154901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901/commits/d44ba14495f3e8771a71408b05851a56921994d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901/commits/c4f647e5754266b100605200f6f07f61652cc8b0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/ligo/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix b/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix
-index 338c2d0f8892..619d0ded7b32 100644
---- a/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix
-+++ b/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix
-@@ -10,6 +10,7 @@ buildDunePackage rec {
-   pname = "ocaml-recovery-parser";
-   version = "0.2.2";
+diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
+index e6f2ca5147cb..33a0ad49bd3d 100644
+--- a/pkgs/development/compilers/ligo/default.nix
++++ b/pkgs/development/compilers/ligo/default.nix
+@@ -45,7 +45,6 @@ coq.ocamlPackages.buildDunePackage rec {
+     cmdliner
+     core
+     ocaml-recovery-parser
+-    menhirSdk
+   ];
  
-+  minimalOCamlVersion = "4.08";
-   useDune2 = true;
- 
-   src = fetchFromGitHub {
-@@ -19,7 +20,7 @@ buildDunePackage rec {
-     sha256 = "qQHvAPNQBbsvlQRh19sz9BtfhhMOp3uPthVozc1fpw8=";
-   };
- 
--  buildInputs = [
-+  propagatedBuildInputs = [
-     fix
-     menhirLib
-     menhirSdk
+   checkInputs = [
