@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.4.2 -> 2.4.3
-Date: Thu, 13 Jan 2022 20:06:33 +0000
-Message-ID: <154911.merged.1642104393@nixpkgs.nixlore.dev>
-In-Reply-To: <154911@nixpkgs.nixlore.dev>
-References: <154911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gprojector: init at 3.0.2
+Date: Thu, 13 Jan 2022 20:08:42 +0000
+Message-ID: <154778.closed.1642104522@nixpkgs.nixlore.dev>
+In-Reply-To: <154778@nixpkgs.nixlore.dev>
+References: <154778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154911
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154778
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5aaed40d22f0d9376330b6fa413223435ad6fee5.
+Closed without merging.
