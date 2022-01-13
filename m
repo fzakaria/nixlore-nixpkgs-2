@@ -1,17 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CockroachDB: 20.1.8 -> {20.2.18, 21.1.13, 21.2.4}
-Date: Thu, 13 Jan 2022 11:11:41 +0000
-Message-ID: <152626.c1012036865@nixpkgs.nixlore.dev>
-In-Reply-To: <152626@nixpkgs.nixlore.dev>
-References: <152626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python3Packages.tappy: 3.0 -> 3.1
+Date: Thu, 13 Jan 2022 14:07:17 +0000
+Message-ID: <152942.c1012168661@nixpkgs.nixlore.dev>
+In-Reply-To: <152942@nixpkgs.nixlore.dev>
+References: <152942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152626#issuecomment-1012036865
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152942#issuecomment-1012168661
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can I reproduce the issue?
-
-@ofborg test cockroachdb
+This will probably be a lot easier to test/merge when #154096 is merged since it removes this package as a dependency from a low-level package.
