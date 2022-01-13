@@ -1,33 +1,19 @@
-From: "queezle42" <queezle42@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bison: Test failures while building with qemu-binfmt (e.g. armv7l-linux)
-Date: Thu, 13 Jan 2022 03:32:50 +0000
-Message-ID: <154308.c1011754684@nixpkgs.nixlore.dev>
-In-Reply-To: <154308@nixpkgs.nixlore.dev>
-References: <154308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsjtx: 2.5.3 -> 2.5.4
+Date: Thu, 13 Jan 2022 04:14:57 +0000
+Message-ID: <154404.c1011780511@nixpkgs.nixlore.dev>
+In-Reply-To: <154404@nixpkgs.nixlore.dev>
+References: <154404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154308#issuecomment-1011754684
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154404#issuecomment-1011780511
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's it!
+Result of `nixpkgs-review pr 154404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-x86_64:
-```
-$ nix shell nixpkgs#bison
-$ bison
-bison: missing operand
-Try 'bison --help' for more information.
-```
+  1 package built:
 
-qemu-binfmt aarch64:
-```
-$ nix shell nixpkgs#legacyPackages.aarch64-linux.bison
-$ bison
-/nix/store/mk6jf2n2bysmgvyl3g3krx1ml8r2b74z-bison-3.8.2/bin/bison: missing operand
-Try '/nix/store/mk6jf2n2bysmgvyl3g3krx1ml8r2b74z-bison-3.8.2/bin/bison --help' for more information.
-```
-
-Since hydra builds on native hardware, the problem wasn't visible on aarch64.
+- wsjtx
