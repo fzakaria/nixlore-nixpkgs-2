@@ -1,15 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_wireplumber:_0.4.6_=E2=86=92_0.4.7?=
-Date: Thu, 13 Jan 2022 14:53:43 +0000
-Message-ID: <154881.c1012209894@nixpkgs.nixlore.dev>
-In-Reply-To: <154881@nixpkgs.nixlore.dev>
-References: <154881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mepo: init at 0.2
+Date: Thu, 13 Jan 2022 14:54:46 +0000
+Message-ID: <154857.rc784033917@nixpkgs.nixlore.dev>
+In-Reply-To: <154857.rc783986354@nixpkgs.nixlore.dev>
+References: <154857@nixpkgs.nixlore.dev> <154857.rc783986354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154881#issuecomment-1012209894
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154857#discussion_r784033917
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah nah, for me it does not seem to honour the default device selection at all and insists on playing all audio via the front panel jack... which has nothing plugged into it, so any attempts at playing something just fail.
+> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config zig ];
+> +
+> +  buildInputs = [ curl SDL2 SDL2_image SDL2_ttf ];
+> +
+> +  buildPhase = ''
+> +    export HOME=$TMPDIR
+> +    zig build -Drelease-safe=true -Dcpu=baseline
+
+So that overlays for the package run all phases as expected
