@@ -1,50 +1,57 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/21] ocamlPackages.httpaf: 0.6.6 -> 0.7.1
-Date: Thu, 13 Jan 2022 15:45:26 +0000
-Message-ID: <154901.patch.2db2f1064247@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] ocamlPackages.mirage-nat: 2.2.3 -> 2.2.5
+Date: Thu, 13 Jan 2022 15:45:27 +0000
+Message-ID: <154901.patch.d537346e5e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <154901@nixpkgs.nixlore.dev>
 References: <154901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901/commits/2db2f1064247e084495dfabf05e09dd957ab41e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901/commits/d537346e5e5cf772bada81306c5120f3982cea8c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/httpaf/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/development/ocaml-modules/mirage-nat/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/httpaf/default.nix b/pkgs/development/ocaml-modules/httpaf/default.nix
-index fbc21108bd02..94cee795b93c 100644
---- a/pkgs/development/ocaml-modules/httpaf/default.nix
-+++ b/pkgs/development/ocaml-modules/httpaf/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/ocaml-modules/mirage-nat/default.nix b/pkgs/development/ocaml-modules/mirage-nat/default.nix
+index b04c0bb4a7c9..9d4bbc88c2c5 100644
+--- a/pkgs/development/ocaml-modules/mirage-nat/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-nat/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildDunePackage, fetchurl
+-, ipaddr, cstruct, lwt, rresult, logs, lru
++, ipaddr, cstruct, lwt, logs, lru
+ , tcpip, ethernet, stdlib-shims
+ , alcotest, mirage-clock-unix
+ , ppxlib, ppx_deriving
+@@ -7,16 +7,16 @@
  
  buildDunePackage rec {
-   pname = "httpaf";
--  version = "0.6.6";
-+  version = "0.7.1";
+   pname = "mirage-nat";
+-  version = "2.2.3";
++  version = "2.2.5";
  
+-  minimumOCamlVersion = "4.06";
++  minimumOCamlVersion = "4.08";
+ 
+   # due to cstruct
    useDune2 = true;
  
-@@ -12,17 +12,9 @@ buildDunePackage rec {
-     owner = "inhabitedtype";
-     repo = pname;
-     rev = version;
--    sha256 = "065ikryv8zw9cbk6ddcjcind88ckk0inz9m3sqj9nwyfw4v4scm6";
-+    sha256 = "0zk78af3qyvf6w66mg8sxygr6ndayzqw5s3zfxibvn121xwni26z";
+   src = fetchurl {
+     url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
+-    sha256 = "0cy95j184hi8fm1h6z6x1brjfrmbq3zjy2mqz99m8ys9vwkb63ma";
++    sha256 = "01xp0z4mywhawz7rxizi9ph342mqqwyfa5hqgvs8lhqzcym5d104";
    };
  
--  patches = [
--    # Fix tests with angstrom ≥ 0.14
--    (fetchpatch {
--      url = "https://github.com/inhabitedtype/httpaf/commit/fc0de5f2f1bd8df953ae4d4c9a61032392436c84.patch";
--      sha256 = "1a8ca76ifbgyaq1bqfyq18mmxinjjparzkrr7ljbj0y1z1rl748z";
--    })
--  ];
--
-   checkInputs = [ alcotest ];
-   propagatedBuildInputs = [ angstrom faraday ];
-   doCheck = true;
+   buildInputs = [
+@@ -27,7 +27,6 @@ buildDunePackage rec {
+     ipaddr
+     cstruct
+     lwt
+-    rresult
+     logs
+     lru
+     tcpip
