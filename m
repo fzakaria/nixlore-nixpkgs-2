@@ -1,34 +1,40 @@
-From: "Prillan" <Prillan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cozy: remove
-Date: Thu, 13 Jan 2022 21:17:43 +0000
-Message-ID: <154903.c1012522768@nixpkgs.nixlore.dev>
-In-Reply-To: <154903@nixpkgs.nixlore.dev>
-References: <154903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.testfixtures: disable failing tests
+Date: Thu, 13 Jan 2022 21:21:40 +0000
+Message-ID: <154937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154903#issuecomment-1012522768
-X-GitHub-Login: Prillan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154937
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think removing it makes sense. Perhaps moving it and updating python-aliases.nix to mentioned that it was moved instead? (If it being in `python*Packages` is the issue here)
+###### Motivation for this change
+Fix build (https://hydra.nixos.org/build/164070798)
 
-This works today, and breaking it without a way to fix it for end users is not good:
-```
-$ nix shell nixpkgs#python3Packages.cozy -c cozy -h
-usage: cozy [-h] [-S FILE] [-R] [-t N] [-s] [-p P] [--java FILE.java] [--unboxed] [--c++ FILE.h] [--use-qhash]
-            [--enforce-well-formed-state-var-boundaries] [--verbose] [--save-solver-testcases PATH]
-            [--collection-depth N] [--quantified-encoding] [--skip-stateless-synthesis]
-            [--update-numbers-with-deltas] [--no-invariant-preservation-check] [--checked-simplification]
-            [--no-deduplicate-subqueries] [--profile] [--no-acceleration-rules] [--eliminate-vars] [--incremental]
-            [--no-allow-conditional-state] [--allow-peels] [--allow-big-sets] [--allow-big-maps]
-            [--no-allow-int-arith-state] [--nice-children] [--log-dir LOG_DIR] [--save-failed-codegen-inputs PATH]
-            [--checkpoint-prefix CHECKPOINT_PREFIX] [--cse]
-            [file]
+###### Things done
 
-Data structure synthesizer.
-[..]
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Also, why is it bad that it's not on PyPI? I don't understand that argument
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154937
+base-commit: b4ac5539ea325cadce07b99c837d6cccbdddda3b
