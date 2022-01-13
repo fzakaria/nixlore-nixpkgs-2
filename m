@@ -1,38 +1,20 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pt2-clone: 1.38 -> 1.39
-Date: Thu, 13 Jan 2022 08:04:26 +0000
-Message-ID: <154846.patch.1148571e05d6@nixpkgs.nixlore.dev>
-In-Reply-To: <154846@nixpkgs.nixlore.dev>
-References: <154846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] tig: 2.5.4 -> 2.5.5
+Date: Thu, 13 Jan 2022 08:04:40 +0000
+Message-ID: <154847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154846/commits/1148571e05d62517b5831b2f28433807776d8dec
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154847
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pt2-clone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #154844.
 
-diff --git a/pkgs/applications/audio/pt2-clone/default.nix b/pkgs/applications/audio/pt2-clone/default.nix
-index cebf20ae78b8..0eaea39f2413 100644
---- a/pkgs/applications/audio/pt2-clone/default.nix
-+++ b/pkgs/applications/audio/pt2-clone/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pt2-clone";
--  version = "1.38";
-+  version = "1.39";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "pt2-clone";
-     rev = "v${version}";
--    sha256 = "sha256-fnPYlZvCZYiKkQmp5bNtrqgZAkVtKLmLMcfkbbysMyU=";
-+    sha256 = "sha256-ZmgsNp2fRebbLxSzzCsLdM6/7kBKo+YFUCdWLSYfI5A=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154847
+base-commit: b991bbd41e6d528fe0903d615a95301944b6e15b
