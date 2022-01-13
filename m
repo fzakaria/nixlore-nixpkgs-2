@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aspell-python: disable failing tests
-Date: Thu, 13 Jan 2022 13:08:08 +0000
-Message-ID: <154882.c1012120647@nixpkgs.nixlore.dev>
-In-Reply-To: <154882@nixpkgs.nixlore.dev>
-References: <154882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xiphos: 4.1.0 -> 4.2.1
+Date: Thu, 13 Jan 2022 13:09:28 +0000
+Message-ID: <154796.r851684078@nixpkgs.nixlore.dev>
+In-Reply-To: <154796@nixpkgs.nixlore.dev>
+References: <154796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154882#issuecomment-1012120647
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154796#pullrequestreview-851684078
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  4 packages built:
-
-- codespell (python39Packages.codespell)
-- python310Packages.aspell-python
-- python310Packages.codespell
-- python39Packages.aspell-python
+Mostly cosmetical change suggested.
