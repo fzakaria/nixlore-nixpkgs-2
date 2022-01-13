@@ -1,21 +1,31 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpvScripts.sponsorblock: unstable-2020-07-05 -> unstable-2021-12-23
-Date: Thu, 13 Jan 2022 00:14:52 +0000
-Message-ID: <154563.rc783536893@nixpkgs.nixlore.dev>
-In-Reply-To: <154563.rc782658523@nixpkgs.nixlore.dev>
-References: <154563@nixpkgs.nixlore.dev> <154563.rc782658523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.osqp: 0.6.2.post0 -> 0.6.2.post5
+Date: Thu, 13 Jan 2022 01:04:25 +0000
+Message-ID: <154646.r851153557@nixpkgs.nixlore.dev>
+In-Reply-To: <154646@nixpkgs.nixlore.dev>
+References: <154646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154563#discussion_r783536893
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154646#pullrequestreview-851153557
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/update-sponsorblock.sh b/pkgs/applications/video/mpv/scripts/update-sponsorblock.sh
-> @@ -0,0 +1,49 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p git gnused jq nix-prefetch-git
-> +mpv_sponsorblock_git='/var/tmp/mpv_sponsorblock.git'
+Approved.
 
-Ah, I was thinking that it wouldn't update the code - which it doesn't. But that doesn't matter here. My bad.
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` on x86_64-linux:
+
+```
+8 packages failed to build:
+python310Packages.qiskit-aer python310Packages.qiskit-aqua python310Packages.qiskit-finance python310Packages.qiskit-ibmq-provider python310Packages.qiskit-ignis python310Packages.qiskit-optimization python39Packages.qiskit python39Packages.qiskit-ibmq-provider
+
+11 packages built:
+python310Packages.cvxpy python310Packages.osqp python310Packages.scikit-survival python39Packages.cvxpy python39Packages.osqp python39Packages.qiskit-aer python39Packages.qiskit-aqua python39Packages.qiskit-finance python39Packages.qiskit-ignis python39Packages.qiskit-optimization python39Packages.scikit-survival
+```
+
+The downstream packages that are broken are ones that I maintain, some are broken on ``master``, should be fixed as much as possible when #154811 and #154720 are merged.
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
