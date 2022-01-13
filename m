@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.cyclonedx-python-lib: 0.12.3 -> 1.0.0
-Date: Thu, 13 Jan 2022 13:23:19 +0000
-Message-ID: <154876.merged.1642080199@nixpkgs.nixlore.dev>
-In-Reply-To: <154876@nixpkgs.nixlore.dev>
-References: <154876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ammonite: 2.5.0 -> 2.5.1
+Date: Thu, 13 Jan 2022 13:24:02 +0000
+Message-ID: <154851.r851704721@nixpkgs.nixlore.dev>
+In-Reply-To: <154851@nixpkgs.nixlore.dev>
+References: <154851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154876
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154851#pullrequestreview-851704721
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40b78f154b8e6df05b4643708a703c5fda4f952b.
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
