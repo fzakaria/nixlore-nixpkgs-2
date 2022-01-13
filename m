@@ -1,39 +1,61 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_st:_0.8.4_=E2=86=92_0.8.5?=
-Date: Thu, 13 Jan 2022 09:53:23 +0000
-Message-ID: <154867@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_st:_0.8.4_=E2=86=92_0.8.5?=
+Date: Thu, 13 Jan 2022 09:53:24 +0000
+Message-ID: <154867.patch.07151cbba5c9@nixpkgs.nixlore.dev>
+In-Reply-To: <154867@nixpkgs.nixlore.dev>
+References: <154867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154867/commits/07151cbba5c93c433db261e9a291d3312a56166a
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://git.suckless.org/st/log.html)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154867
-base-commit: 8bd7ef3e88fe07817b85b8385568d2029bbfe357
+ .../terminal-emulators/st/default.nix            | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/st/default.nix b/pkgs/applications/terminal-emulators/st/default.nix
+index 3a2180ce8d82..35baec9d0e44 100644
+--- a/pkgs/applications/terminal-emulators/st/default.nix
++++ b/pkgs/applications/terminal-emulators/st/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "st";
+-  version = "0.8.4";
++  version = "0.8.5";
+ 
+   src = fetchurl {
+     url = "https://dl.suckless.org/st/${pname}-${version}.tar.gz";
+-    hash = "sha256-1C087OtNamXjLpClM249RG22EsP72evBeAvGyaAzRqY=";
++    hash = "sha256-6mgyID7QL/dBgry4raqexFTI+YnnkjLLhZZl4vVEqzc=";
+   };
+ 
+   inherit patches;
+@@ -49,19 +49,17 @@ stdenv.mkDerivation rec {
+     libXft
+   ] ++ extraLibs;
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    TERMINFO=$out/share/terminfo make install PREFIX=$out
+-
+-    runHook postInstall
++  preInstall = ''
++    export TERMINFO=$out/share/terminfo
+   '';
+ 
++  installFlags = [ "PREFIX=$(out)" ];
++
+   meta = with lib; {
+     homepage = "https://st.suckless.org/";
+     description = "Simple Terminal for X from Suckless.org Community";
+     license = licenses.mit;
+     maintainers = with maintainers; [ andsild ];
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = platforms.unix;
+   };
+ }
