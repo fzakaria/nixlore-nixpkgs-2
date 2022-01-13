@@ -1,40 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.restfly: 1.4.4 -> 1.4.5
-Date: Thu, 13 Jan 2022 00:29:08 +0000
-Message-ID: <154826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.restfly: 1.4.4 -> 1.4.5
+Date: Thu, 13 Jan 2022 00:29:09 +0000
+Message-ID: <154826.patch.33589934a52a@nixpkgs.nixlore.dev>
+In-Reply-To: <154826@nixpkgs.nixlore.dev>
+References: <154826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154826/commits/33589934a52ae7536185ed3e6b03aa3f2cadd775
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/SteveMcGrath/restfly/blob/master/CHANGELOG.md#145
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154826
-base-commit: 715bbe8485f27e7d3e576f67ea26794849a32703
+ pkgs/development/python-modules/restfly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/restfly/default.nix b/pkgs/development/python-modules/restfly/default.nix
+index 8b47183dcfd3..83d50cf1346c 100644
+--- a/pkgs/development/python-modules/restfly/default.nix
++++ b/pkgs/development/python-modules/restfly/default.nix
+@@ -11,13 +11,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "restfly";
+-  version = "1.4.4";
++  version = "1.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "stevemcgrath";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-T5NfG+Vuguh6xZ/Rdx3a1vMDgXPcl/OYhOkxb76yEXg=";
++    sha256 = "sha256-wWFf8LFZkwzbHX545tA5w2sB3ClL7eFuF+jGX0fSiSc=";
+   };
+ 
+   propagatedBuildInputs = [
