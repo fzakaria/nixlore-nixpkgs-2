@@ -1,22 +1,25 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ddclient: make nsupdate protocol usuable
-Date: Thu, 13 Jan 2022 19:01:30 +0000
-Message-ID: <154124.c1012422133@nixpkgs.nixlore.dev>
-In-Reply-To: <154124@nixpkgs.nixlore.dev>
-References: <154124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] synth: 0.6.2 -> 0.6.4
+Date: Thu, 13 Jan 2022 19:05:38 +0000
+Message-ID: <154353.r852131863@nixpkgs.nixlore.dev>
+In-Reply-To: <154353@nixpkgs.nixlore.dev>
+References: <154353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154124#issuecomment-1012422133
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154353#pullrequestreview-852131863
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can everyone please stop breaking this module without testing it? This is the exact same problem as [last time](https://github.com/NixOS/nixpkgs/pull/149306).
+Approved.
 
-```
-Jan 13 10:51:47 shanghai 3jifr0sab601i8l2ka07c2c2cak5csg2-ddclient-prestart[948280]: install: invalid user ‘ddclient’
-│ Jan 13 10:51:47 shanghai 3jifr0sab601i8l2ka07c2c2cak5csg2-ddclient-prestart[948284]: sed: can't read /run/ddclient/ddclient.conf: No such file or directory
-```
+Result of `nixpkgs-review pr 154353` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's a `DynamicUser` service, you can't just chown it like that AFAIK
+  1 package built:
+
+- synth
+
+Builds and runs
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
