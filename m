@@ -1,62 +1,41 @@
-From: "be7a" <git@be7a.de>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.treex: relax constraints
-Date: Thu, 13 Jan 2022 09:14:24 +0000
-Message-ID: <154858.patch.40f390988f07@nixpkgs.nixlore.dev>
-In-Reply-To: <154858@nixpkgs.nixlore.dev>
-References: <154858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvScripts.sponsorblock: update script: do not use shallow fetch
+Date: Thu, 13 Jan 2022 09:16:14 +0000
+Message-ID: <154859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154858/commits/40f390988f076ee5341b5ea324d08ba3c9bc63f6
-X-GitHub-Login: 0xbe7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154859
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/treex/default.nix |  9 ++++++---
- .../python-modules/treex/relax-deps.patch        | 16 ----------------
- 2 files changed, 6 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/development/python-modules/treex/relax-deps.patch
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/treex/default.nix b/pkgs/development/python-modules/treex/default.nix
-index bdea03896cb5..4e8c1431cc18 100644
---- a/pkgs/development/python-modules/treex/default.nix
-+++ b/pkgs/development/python-modules/treex/default.nix
-@@ -27,9 +27,12 @@ buildPythonPackage rec {
-     sha256 = "1hl3wj71c7cp7jzkhyjy7xgs2vc8c89icq0bgfr49y4pwv69n43m";
-   };
- 
--  patches = [
--    ./relax-deps.patch
--  ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'rich = "^10.7.0"' 'rich = ">=10.7.0"' \
-+      --replace 'PyYAML = "^5.4.1"' 'PyYAML = ">=5.4.1"' \
-+      --replace 'optax = "^0.0.9"' 'optax = ">=0.0.9"'
-+  '';
- 
-   nativeBuildInputs = [
-     poetry-core
-diff --git a/pkgs/development/python-modules/treex/relax-deps.patch b/pkgs/development/python-modules/treex/relax-deps.patch
-deleted file mode 100644
-index 347098a4a6d1..000000000000
---- a/pkgs/development/python-modules/treex/relax-deps.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/pyproject.toml b/pyproject.toml
--index f0ff8a0..56787ca 100644
----- a/pyproject.toml
--+++ b/pyproject.toml
--@@ -16,9 +16,9 @@ secondary = true
-- [tool.poetry.dependencies]
-- python = "^3.7"
-- flax = "^0.3.4"
---PyYAML = "^5.4.1"
--+PyYAML = ">=5.4.1"
-- rich = "^10.7.0"
---optax = "^0.0.9"
--+optax = ">=0.0.9"
-- einops = "^0.3.2"
-- treeo = "^0.0.9"
-- # treeo = { path = "../treeo", develop = true }
+Fix an error in the update script from <https://github.com/NixOS/nixpkgs/pull/154563>. Shallow fetch should not be used because the script needs to look at past commits too to pick the latest commit before today.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154859
+base-commit: e31f08d1a698e7a66dad9f30ca8b32a9c43da57d
