@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xiphos: 4.1.0 -> 4.2.1
-Date: Thu, 13 Jan 2022 13:09:28 +0000
-Message-ID: <154796.r851684078@nixpkgs.nixlore.dev>
-In-Reply-To: <154796@nixpkgs.nixlore.dev>
-References: <154796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pulumi: use gh for versions and parallelize pulumi API downloads
+Date: Thu, 13 Jan 2022 13:12:01 +0000
+Message-ID: <154880.c1012123654@nixpkgs.nixlore.dev>
+In-Reply-To: <154880@nixpkgs.nixlore.dev>
+References: <154880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154796#pullrequestreview-851684078
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154880#issuecomment-1012123654
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Mostly cosmetical change suggested.
+I suppose, though it's easy enough to `nix-shell -p gh`.
