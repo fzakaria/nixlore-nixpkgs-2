@@ -1,41 +1,140 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] variety: use runtimeShell instead of stdenv.shell
-Date: Thu, 13 Jan 2022 14:41:52 +0000
-Message-ID: <154891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] variety: use runtimeShell instead of stdenv.shell
+Date: Thu, 13 Jan 2022 14:41:53 +0000
+Message-ID: <154891.patch.8d0e70bb58ee@nixpkgs.nixlore.dev>
+In-Reply-To: <154891@nixpkgs.nixlore.dev>
+References: <154891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154891/commits/8d0e70bb58ee8b7916d7e3a1be47e891ba7615c6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Old code pulling my leg. Fixes https://github.com/NixOS/nixpkgs/issues/154840
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154891
-base-commit: e90f6c1ac2fe4299e73df278ff422a0754b65811
+ pkgs/applications/misc/variety/default.nix | 81 ++++++++++++----------
+ 1 file changed, 43 insertions(+), 38 deletions(-)
+
+diff --git a/pkgs/applications/misc/variety/default.nix b/pkgs/applications/misc/variety/default.nix
+index 948719aae762..3d5b99eb1713 100644
+--- a/pkgs/applications/misc/variety/default.nix
++++ b/pkgs/applications/misc/variety/default.nix
+@@ -1,21 +1,21 @@
+-{ stdenv, lib, fetchFromGitHub
+-, python3Packages
+-, fehSupport ? false, feh
+-, imagemagickSupport ? true, imagemagick
+-, intltool
+-, gtk3
++{ lib
++, stdenv
++, fetchFromGitHub
+ , gexiv2
+-, libnotify
+ , gobject-introspection
++, gtk3
+ , hicolor-icon-theme
++, intltool
++, libnotify
+ , librsvg
++, python3
++, runtimeShell
+ , wrapGAppsHook
+-, makeWrapper
++, fehSupport ? false, feh
++, imagemagickSupport ? true, imagemagick
+ }:
+ 
+-with python3Packages;
+-
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "variety";
+   version = "0.8.5";
+ 
+@@ -26,9 +26,34 @@ buildPythonApplication rec {
+     sha256 = "sha256-6dLz4KXavXwnk5GizBH46d2EHMHPjRo0WnnUuVMtI1M=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper intltool wrapGAppsHook ];
++  nativeBuildInputs = [
++    intltool
++    wrapGAppsHook
++  ];
+ 
+-  buildInputs = [ distutils_extra ];
++  propagatedBuildInputs = [
++   gexiv2
++   gobject-introspection
++   gtk3
++   hicolor-icon-theme
++   libnotify
++   librsvg
++  ]
++  ++ (with python3.pkgs; [
++    beautifulsoup4
++    configobj
++    dbus-python
++    distutils_extra
++    httplib2
++    lxml
++    pillow
++    pycairo
++    pygobject3
++    requests
++    setuptools
++  ])
++  ++ lib.optional fehSupport feh
++  ++ lib.optional imagemagickSupport imagemagick;
+ 
+   doCheck = false;
+ 
+@@ -38,33 +63,14 @@ buildPythonApplication rec {
+ 
+   prePatch = ''
+     substituteInPlace variety_lib/varietyconfig.py \
+-      --replace "__variety_data_directory__ = \"../data\"" "__variety_data_directory__ = \"$out/share/variety\""
++      --replace "__variety_data_directory__ = \"../data\"" \
++                "__variety_data_directory__ = \"$out/share/variety\""
+     substituteInPlace data/scripts/set_wallpaper \
+-      --replace /bin/bash ${stdenv.shell}
++      --replace /bin/bash ${runtimeShell}
+     substituteInPlace data/scripts/get_wallpaper \
+-      --replace /bin/bash ${stdenv.shell}
++      --replace /bin/bash ${runtimeShell}
+   '';
+ 
+-  propagatedBuildInputs = [
+-    beautifulsoup4
+-    configobj
+-    dbus-python
+-    gexiv2
+-    gobject-introspection
+-    gtk3
+-    hicolor-icon-theme
+-    httplib2
+-    libnotify
+-    librsvg
+-    lxml
+-    pillow
+-    pycairo
+-    pygobject3
+-    requests
+-    setuptools
+-  ] ++ lib.optional fehSupport feh
+-    ++ lib.optional imagemagickSupport imagemagick;
+-
+   meta = with lib; {
+     homepage = "https://github.com/varietywalls/variety";
+     description = "A wallpaper manager for Linux systems";
+@@ -80,8 +86,7 @@ buildPythonApplication rec {
+       Variety also includes a range of image effects, such as oil painting and
+       blur, as well as options to layer quotes and a clock onto the background.
+     '';
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ p3psi AndersonTorres zfnmxt ];
+-    platforms = with platforms; linux;
+   };
+ }
