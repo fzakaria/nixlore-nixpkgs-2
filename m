@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.restfly: 1.4.4 -> 1.4.5
-Date: Thu, 13 Jan 2022 08:37:41 +0000
-Message-ID: <154826.c1011913980@nixpkgs.nixlore.dev>
-In-Reply-To: <154826@nixpkgs.nixlore.dev>
-References: <154826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/starship: use expect for testing
+Date: Thu, 13 Jan 2022 08:41:42 +0000
+Message-ID: <154845.merged.1642063302@nixpkgs.nixlore.dev>
+In-Reply-To: <154845@nixpkgs.nixlore.dev>
+References: <154845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154826#issuecomment-1011913980
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154845
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154826` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.pytenable
-- python310Packages.restfly
-- python39Packages.pytenable
-- python39Packages.restfly
+Merged into master as e31f08d1a698e7a66dad9f30ca8b32a9c43da57d.
