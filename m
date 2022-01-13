@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] rustc: 1.57.0 -> 1.58.0
-Date: Thu, 13 Jan 2022 23:11:15 +0000
-Message-ID: <154935.c1012602694@nixpkgs.nixlore.dev>
-In-Reply-To: <154935@nixpkgs.nixlore.dev>
-References: <154935@nixpkgs.nixlore.dev>
+Subject: Re: Darwin stdenv is broken on staging
+Date: Thu, 13 Jan 2022 23:15:55 +0000
+Message-ID: <154810.c1012605192@nixpkgs.nixlore.dev>
+In-Reply-To: <154810@nixpkgs.nixlore.dev>
+References: <154810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154935#issuecomment-1012602694
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154810#issuecomment-1012605192
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build firefox fd thunderbird
+I did a `git bisect`. It reported 29526bc2eb9463515d0568c05e28b8a3bec09c91 as the first bad commit.
