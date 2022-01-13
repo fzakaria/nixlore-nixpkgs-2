@@ -1,41 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_fftw:_convert_to_pname+version,_use_https_for_fetch?= =?utf-8?q?ing,_expose_withDo=E2=80=A6?=
-Date: Thu, 13 Jan 2022 16:19:16 +0000
-Message-ID: <154906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fftw: convert to pname+version, use https for fetching, expose withDoc, remove ? null from inputs
+Date: Thu, 13 Jan 2022 16:19:17 +0000
+Message-ID: <154906.patch.e4a63a3a4435@nixpkgs.nixlore.dev>
+In-Reply-To: <154906@nixpkgs.nixlore.dev>
+References: <154906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154906/commits/e4a63a3a443589f2074410981e4f8d1ad2499aa3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…c, remove ? null from inputs
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154906
-base-commit: d6374a376b78fc0fecdcacb5ee8616981d503a0c
+ pkgs/development/libraries/fftw/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
+index f4b30129e610..4f3d685c1fa4 100644
+--- a/pkgs/development/libraries/fftw/default.nix
++++ b/pkgs/development/libraries/fftw/default.nix
+@@ -3,7 +3,7 @@
+ , lib
+ , gfortran
+ , perl
+-, llvmPackages ? null
++, llvmPackages
+ , precision ? "double"
+ , enableAvx ? stdenv.hostPlatform.avxSupport
+ , enableAvx2 ? stdenv.hostPlatform.avx2Support
+@@ -11,24 +11,20 @@
+ , enableFma ? stdenv.hostPlatform.fmaSupport
+ , enableMpi ? false
+ , mpi
++, withDoc ? stdenv.cc.isGNU
+ }:
+ 
+ with lib;
+ 
+-assert stdenv.cc.isClang -> llvmPackages != null;
+ assert elem precision [ "single" "double" "long-double" "quad-precision" ];
+ 
+-let
++stdenv.mkDerivation rec {
++  pname = "fftw-${precision}";
+   version = "3.3.10";
+-  withDoc = stdenv.cc.isGNU;
+-in
+-
+-stdenv.mkDerivation {
+-  name = "fftw-${precision}-${version}";
+ 
+   src = fetchurl {
+     urls = [
+-      "http://fftw.org/fftw-${version}.tar.gz"
++      "https://fftw.org/fftw-${version}.tar.gz"
+       "ftp://ftp.fftw.org/pub/fftw/fftw-${version}.tar.gz"
+     ];
+     sha256 = "sha256-VskyVJhSzdz6/as4ILAgDHdCZ1vpIXnlnmIVs0DiZGc=";
