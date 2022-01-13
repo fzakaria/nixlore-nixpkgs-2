@@ -1,31 +1,32 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/heisenbridge: Add to modules-list.nix
-Date: Thu, 13 Jan 2022 01:31:34 +0000
-Message-ID: <154831.patch.191ba295e6da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] services.heisenbridge: Don't use lt/gt signs in mkEnableOption
+Date: Thu, 13 Jan 2022 01:31:35 +0000
+Message-ID: <154831.patch.72908cb5a8d1@nixpkgs.nixlore.dev>
 In-Reply-To: <154831@nixpkgs.nixlore.dev>
 References: <154831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154831/commits/191ba295e6daee9b7f2e70a1c07ccb025735124a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154831/commits/72908cb5a8d1dfc54a127a0b1f9fa3fd7f808b4b
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to have been forgotten in #142758.
+It breaks the XML manual generation.
 ---
- nixos/modules/module-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/misc/heisenbridge.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index e710d4282dd6..db3646b28497 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -544,6 +544,7 @@
-   ./services/misc/gollum.nix
-   ./services/misc/gpsd.nix
-   ./services/misc/headphones.nix
-+  ./services/misc/heisenbridge.nix
-   ./services/misc/greenclip.nix
-   ./services/misc/home-assistant.nix
-   ./services/misc/ihaskell.nix
+diff --git a/nixos/modules/services/misc/heisenbridge.nix b/nixos/modules/services/misc/heisenbridge.nix
+index c008c4b3999e..353a2781d28b 100644
+--- a/nixos/modules/services/misc/heisenbridge.nix
++++ b/nixos/modules/services/misc/heisenbridge.nix
+@@ -23,7 +23,7 @@ let
+ in
+ {
+   options.services.heisenbridge = {
+-    enable = mkEnableOption "the Matrix<->IRC bridge";
++    enable = mkEnableOption "A bouncer-style Matrix IRC bridge";
+ 
+     package = mkOption {
+       type = types.package;
