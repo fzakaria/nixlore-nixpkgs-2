@@ -1,27 +1,35 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ergochat: init at 2.9.1 (+ module/test)
-Date: Thu, 13 Jan 2022 10:04:29 +0000
-Message-ID: <154805.rc783807360@nixpkgs.nixlore.dev>
-In-Reply-To: <154805.rc783564611@nixpkgs.nixlore.dev>
-References: <154805@nixpkgs.nixlore.dev> <154805.rc783564611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.apptools: adjust inputs
+Date: Thu, 13 Jan 2022 10:07:29 +0000
+Message-ID: <154856.c1011983677@nixpkgs.nixlore.dev>
+In-Reply-To: <154856@nixpkgs.nixlore.dev>
+References: <154856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154805#discussion_r783807360
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154856#issuecomment-1011983677
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ergochat.nix b/nixos/modules/services/networking/ergochat.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +
-> +    environment.etc."ergo.yaml".source = configFile;
-> +    services.ergochat.settings =
-> +      lib.mapAttrsRecursive (_: lib.mkDefault) options.services.ergochat.settings.default;
-> +    systemd.services.ergochat = {
-> +      description = "Ergo IRC daemon";
-> +      wantedBy = [ "multi-user.target" ];
-> +      # reload currently not working as expected
+Result of `nixpkgs-review pr 154856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-better now?
+  2 packages marked as broken and skipped:
+
+- python310Packages.nipype
+- python39Packages.nipype
+
+  12 packages built:
+
+- python310Packages.apptools
+- python310Packages.envisage
+- python310Packages.mayavi
+- python310Packages.pyface
+- python310Packages.traits
+- python310Packages.traitsui
+- python39Packages.apptools
+- python39Packages.envisage
+- python39Packages.mayavi
+- python39Packages.pyface
+- python39Packages.traits
+- python39Packages.traitsui
