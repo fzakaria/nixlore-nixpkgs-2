@@ -1,123 +1,40 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nscd: start in early boot
-Date: Thu, 13 Jan 2022 20:00:21 +0000
-Message-ID: <154928.patch.6ea1fff01def@nixpkgs.nixlore.dev>
-In-Reply-To: <154928@nixpkgs.nixlore.dev>
-References: <154928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.hahomematic: 0.21.0 -> 0.21.2
+Date: Thu, 13 Jan 2022 20:01:12 +0000
+Message-ID: <154929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154928/commits/6ea1fff01def38b9bb8d6aa41595e338c9b023c9
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154929
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Services that have dynamic users require nscd to resolve users
-via pam_systemd. Those services might not even create
-their own dynamic users itself i.e. iptables.
-To make sure nscd is always started when this is happening we move
-nscd to sysinit.target and make sure that it is always started before
-starting/reloading/restarting any other service.
----
- nixos/modules/services/system/nscd.nix        | 43 +++++++++++--------
- .../activation/switch-to-configuration.pl     | 10 ++++-
- 2 files changed, 34 insertions(+), 19 deletions(-)
+###### Motivation for this change
+https://github.com/danielperna84/hahomematic/releases
 
-diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
-index 00a87e788dc4..43b05c5b14d1 100644
---- a/nixos/modules/services/system/nscd.nix
-+++ b/nixos/modules/services/system/nscd.nix
-@@ -50,12 +50,20 @@ in
-     systemd.services.nscd =
-       { description = "Name Service Cache Daemon";
- 
--        before = [ "nss-lookup.target" "nss-user-lookup.target" ];
--        wants = [ "nss-lookup.target" "nss-user-lookup.target" ];
--        wantedBy = [ "multi-user.target" ];
--
-         environment = { LD_LIBRARY_PATH = nssModulesPath; };
- 
-+        # We need system users to be resolveable in late-boot.  nscd is the proxy between
-+        # nss-modules in NixOS and thus if you have nss-modules providing system users
-+        # (e.g. when using DynamicUser) then nscd needs to be available before late-boot is ready
-+        # We add a dependency of sysinit.target to nscd to ensure
-+        # these units are started after nscd is fully started.
-+        unitConfig.DefaultDependencies = false;
-+        wantedBy = [ "sysinit.target" ];
-+        before = [ "sysinit.target" "shutdown.target" ];
-+        conflicts = [ "shutdown.target" ];
-+        wants = [ "local-fs.target" ];
-+        after = [ "local-fs.target" ];
-+
-         restartTriggers = [
-           config.environment.etc.hosts.source
-           config.environment.etc."nsswitch.conf".source
-@@ -68,20 +76,19 @@ in
-         # privileges after all the NSS modules have read their configuration
-         # files. So prefix the ExecStart command with "!" to prevent systemd
-         # from dropping privileges early. See ExecStart in systemd.service(5).
--        serviceConfig =
--          { ExecStart = "!@${nscd}/sbin/nscd nscd";
--            Type = "forking";
--            DynamicUser = true;
--            RuntimeDirectory = "nscd";
--            PIDFile = "/run/nscd/nscd.pid";
--            Restart = "always";
--            ExecReload =
--              [ "${nscd}/sbin/nscd --invalidate passwd"
--                "${nscd}/sbin/nscd --invalidate group"
--                "${nscd}/sbin/nscd --invalidate hosts"
--              ];
--          };
-+        serviceConfig = {
-+          ExecStart = "!@${nscd}/sbin/nscd nscd";
-+          Type = "forking";
-+          DynamicUser = true;
-+          RuntimeDirectory = "nscd";
-+          PIDFile = "/run/nscd/nscd.pid";
-+          Restart = "always";
-+          ExecReload = [
-+            "${nscd}/sbin/nscd --invalidate passwd"
-+            "${nscd}/sbin/nscd --invalidate group"
-+            "${nscd}/sbin/nscd --invalidate hosts"
-+          ];
-+        };
-       };
--
-   };
- }
-diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-index 9e5b760434a0..1cfe29f7200a 100755
---- a/nixos/modules/system/activation/switch-to-configuration.pl
-+++ b/nixos/modules/system/activation/switch-to-configuration.pl
-@@ -663,7 +663,7 @@ sub filter_units {
- }
- 
- my @units_to_stop_filtered = filter_units(\%units_to_stop);
--
-+my $start_nscd = delete $unitsToStart{"nscd.service"};
- 
- # Show dry-run actions.
- if ($action eq "dry-activate") {
-@@ -722,6 +722,7 @@ if ($action eq "dry-activate") {
-         print STDERR "would restart the following units: ", join(", ", sort(keys(%units_to_restart))), "\n";
-     }
-     my @units_to_start_filtered = filter_units(\%units_to_start);
-+    print STDERR "would start nscd\n" if $start_nscd;
-     if (scalar(@units_to_start_filtered)) {
-         print STDERR "would start the following units: ", join(", ", @units_to_start_filtered), "\n";
-     }
-@@ -822,6 +823,13 @@ close($list_active_users) || die("Unable to close the file handle to loginctl");
- print STDERR "setting up tmpfiles\n";
- system("$new_systemd/bin/systemd-tmpfiles", "--create", "--remove", "--exclude-prefix=/dev") == 0 or $res = 3;
- 
-+# We need to start nscd before any other service, since they might need
-+# to resolve users/groups only exposed by nss modules (i.e. DynamicUser via nss_systemd)
-+if ($start_nscd) {
-+    print STDERR "starting nscd\n";
-+    system("@systemd@/bin/systemctl", "start", "nscd.service") == 0 or $res = 4;
-+}
-+
- # Before reloading we need to ensure that the units are still active. They may have been
- # deactivated because one of their requirements got stopped. If they are inactive
- # but should have been reloaded, the user probably expects them to be started.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154929
+base-commit: 1bf884461ab6ef5f3c0ee9d4f1b1852fa7ba43d6
