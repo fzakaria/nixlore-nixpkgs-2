@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_wireplumber:_0.4.6_=E2=86=92_0.4.7?=
-Date: Thu, 13 Jan 2022 14:06:39 +0000
-Message-ID: <154881.c1012168069@nixpkgs.nixlore.dev>
-In-Reply-To: <154881@nixpkgs.nixlore.dev>
-References: <154881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mycli: 1.24.1 -> 1.24.2
+Date: Thu, 13 Jan 2022 14:12:14 +0000
+Message-ID: <154792.merged.1642083134@nixpkgs.nixlore.dev>
+In-Reply-To: <154792@nixpkgs.nixlore.dev>
+References: <154792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154881#issuecomment-1012168069
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154792
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh. It's been the opposite for me?
+Merged into master as df298d2ff76d10286a0ce56f9ac12942fd9b72e3.
