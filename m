@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spire: init at 1.1.2
-Date: Wed, 12 Jan 2022 20:30:15 +0000
-Message-ID: <151814.c1011425942@nixpkgs.nixlore.dev>
-In-Reply-To: <151814@nixpkgs.nixlore.dev>
-References: <151814@nixpkgs.nixlore.dev>
+Subject: Re: wpa_supplicant not able to associate with home wifi using default authProtocols list
+Date: Thu, 13 Jan 2022 09:43:24 +0000
+Message-ID: <151729.c1011964480@nixpkgs.nixlore.dev>
+In-Reply-To: <151729@nixpkgs.nixlore.dev>
+References: <151729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151814#issuecomment-1011425942
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151729#issuecomment-1011964480
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #154803 for `release-21.11`.
+@tfc It would great if you could help with testing https://github.com/NixOS/nixpkgs/pull/154130 out.
