@@ -1,57 +1,69 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] ocamlPackages.mirage-nat: 2.2.3 -> 2.2.5
-Date: Thu, 13 Jan 2022 15:45:27 +0000
-Message-ID: <154901.patch.d537346e5e5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] ocamlPackages.tcpip: 6.2.0 -> 7.0.1
+Date: Thu, 13 Jan 2022 15:45:28 +0000
+Message-ID: <154901.patch.23242ec9902e@nixpkgs.nixlore.dev>
 In-Reply-To: <154901@nixpkgs.nixlore.dev>
 References: <154901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901/commits/d537346e5e5cf772bada81306c5120f3982cea8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901/commits/23242ec9902eaddd3a4970f641e59147d9c21de1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mirage-nat/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/ocaml-modules/tcpip/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mirage-nat/default.nix b/pkgs/development/ocaml-modules/mirage-nat/default.nix
-index b04c0bb4a7c9..9d4bbc88c2c5 100644
---- a/pkgs/development/ocaml-modules/mirage-nat/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-nat/default.nix
-@@ -1,5 +1,5 @@
- { lib, buildDunePackage, fetchurl
--, ipaddr, cstruct, lwt, rresult, logs, lru
-+, ipaddr, cstruct, lwt, logs, lru
- , tcpip, ethernet, stdlib-shims
- , alcotest, mirage-clock-unix
- , ppxlib, ppx_deriving
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/ocaml-modules/tcpip/default.nix b/pkgs/development/ocaml-modules/tcpip/default.nix
+index 635e9aea1171..ad12cb42d5e9 100644
+--- a/pkgs/development/ocaml-modules/tcpip/default.nix
++++ b/pkgs/development/ocaml-modules/tcpip/default.nix
+@@ -6,20 +6,20 @@
+ , lwt, lwt-dllist, logs, duration, randomconv, ethernet
+ , alcotest, mirage-flow, mirage-vnetif, pcap-format
+ , mirage-clock-unix, arp, ipaddr-cstruct, mirage-random-test
+-, lru
++, lru, metrics
+ , withFreestanding ? false
+ , ocaml-freestanding
+ }:
  
  buildDunePackage rec {
-   pname = "mirage-nat";
--  version = "2.2.3";
-+  version = "2.2.5";
+   pname = "tcpip";
+-  version = "6.2.0";
++  version = "7.0.1";
  
--  minimumOCamlVersion = "4.06";
-+  minimumOCamlVersion = "4.08";
- 
-   # due to cstruct
    useDune2 = true;
  
    src = fetchurl {
-     url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
--    sha256 = "0cy95j184hi8fm1h6z6x1brjfrmbq3zjy2mqz99m8ys9vwkb63ma";
-+    sha256 = "01xp0z4mywhawz7rxizi9ph342mqqwyfa5hqgvs8lhqzcym5d104";
+-    url = "https://github.com/mirage/mirage-${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
+-    sha256 = "d0f6e643ce04da808d5f977c5ab2422cdb4f67e7abdc46dd6776ceada7151e1b";
++    url = "https://github.com/mirage/mirage-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
++    sha256 = "0gqj2s9sk3a7f4yavx423a569fvxsrgm0wg58biiv16v37xjaymp";
    };
  
-   buildInputs = [
-@@ -27,7 +27,6 @@ buildDunePackage rec {
-     ipaddr
-     cstruct
-     lwt
--    rresult
-     logs
+   nativeBuildInputs = [
+@@ -51,18 +51,19 @@ buildDunePackage rec {
+     randomconv
+     ethernet
      lru
-     tcpip
++    metrics
++    arp
+   ] ++ lib.optionals withFreestanding [
+     ocaml-freestanding
+   ];
+ 
+-  doCheck = true;
++  doCheck = false;
+   checkInputs = [
+     alcotest
+     mirage-flow
+     mirage-vnetif
+     pcap-format
+     mirage-clock-unix
+-    arp
+     ipaddr-cstruct
+   ];
+ 
