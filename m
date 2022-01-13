@@ -1,81 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.celery: 5.2.1 -> 5.2.3
-Date: Thu, 13 Jan 2022 14:01:49 +0000
-Message-ID: <154889.patch.cdd46ad46348@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] octoprint: update celery override
+Date: Thu, 13 Jan 2022 14:01:50 +0000
+Message-ID: <154889.patch.3bbec485b194@nixpkgs.nixlore.dev>
 In-Reply-To: <154889@nixpkgs.nixlore.dev>
 References: <154889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154889/commits/cdd46ad46348b377b5d6f1459f9a11eb83ea3093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154889/commits/3bbec485b194e37b96e6f9e2244d8930d873f2b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/celery/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/octoprint/default.nix       | 6 ++++--
+ pkgs/development/python-modules/celery/default.nix | 2 ++
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index 716b750948b5..a38421b31789 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -129,9 +129,11 @@ let
+               version = "5.0.0";
+               src = oldAttrs.src.override {
+                 inherit version;
+-                sha256 = "sha256-MTkw/d3nA9jjcCmjBL+RQpzRGu72PFfebayp2Vjh8lU=";
++                hash = "sha256-MTkw/d3nA9jjcCmjBL+RQpzRGu72PFfebayp2Vjh8lU=";
+               };
+-              doCheck = false;
++              disabledTestPaths = [
++                "t/unit/backends/test_mongodb.py"
++              ];
+             });
+           }
+         )
 diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-index cdd646fed147..877c740d9976 100644
+index 877c740d9976..eabb3521416e 100644
 --- a/pkgs/development/python-modules/celery/default.nix
 +++ b/pkgs/development/python-modules/celery/default.nix
-@@ -2,11 +2,11 @@
+@@ -2,6 +2,7 @@
  , billiard
  , boto3
  , buildPythonPackage
--, case
++, case
  , click
  , click-didyoumean
  , click-plugins
- , click-repl
-+, dnspython
- , fetchPypi
- , kombu
- , moto
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "celery";
--  version = "5.2.1";
-+  version = "5.2.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b41a590b49caf8e6498a57db628e580d5f8dc6febda0f42de5d783aed5b7f808";
-+    hash = "sha256-4s1BZnrZfU9qL0Zy0cam662hlMYZJTBYtfI3BKqtqoI=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
+@@ -45,6 +46,7 @@ buildPythonPackage rec {
  
    checkInputs = [
      boto3
--    case
-+    dnspython
++    case
+     dnspython
      moto
      pymongo
-     pytest-celery
-@@ -54,6 +54,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace requirements/default.txt \
-+      --replace "setuptools>=59.1.1,<59.7.0" "setuptools"
-+  '';
-+
-   disabledTestPaths = [
-     # test_eventlet touches network
-     "t/unit/concurrency/test_eventlet.py"
-@@ -75,6 +80,6 @@ buildPythonPackage rec {
-     description = "Distributed task queue";
-     homepage = "https://github.com/celery/celery/";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ fab ];
-   };
- }
