@@ -1,20 +1,48 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.4.2 -> 2.4.3
-Date: Thu, 13 Jan 2022 18:49:38 +0000
-Message-ID: <154911.c1012413488@nixpkgs.nixlore.dev>
-In-Reply-To: <154911@nixpkgs.nixlore.dev>
-References: <154911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijuice: init at 1.7
+Date: Thu, 13 Jan 2022 18:50:21 +0000
+Message-ID: <154773.rc784237875@nixpkgs.nixlore.dev>
+In-Reply-To: <154773.rc783296621@nixpkgs.nixlore.dev>
+References: <154773@nixpkgs.nixlore.dev> <154773.rc783296621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154911#issuecomment-1012413488
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154773#discussion_r784237875
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing
-- [x] `nixosTests.systemd-cryptenroll`
-- [x] `nixosTests.systemd` and
-- [x] `nixosTests.installer`
+> diff --git a/pkgs/development/python-modules/pijuice/default.nix b/pkgs/development/python-modules/pijuice/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  patches = [
+> +    ./patch-shebang.diff
+> +  ];
+> +
+> +  PIJUICE_BUILD_BASE = 1;
+> +
+> +  sourceRoot = "source/Software/Source";
 
-on x86_64-linux, all of which were mentioning cryptsetup.
+My personal reason is a subtle under-documented feature.
+
+Usually, `fetchFromGitHub` sets the unpacked source file as `source` - more generally, whatever was set as `name` parameter for `fetchFromGitHub`. E.g. in the example below:
+
+```nix
+src = fetchFromGitHub {
+   name = "foobar-sourceCode-xyz";
+   owner = . . .;
+   repo = . . .;
+   . . .
+};
+```
+
+the unpacked directory will be `foobar-sourceCode-xyz`.
+
+This way, `sourceRoot` will be set to `foobar-sourceCode-xyz` in the example above.
+
+Resetting `sourceRoot`, therefore, depends on the `name` attribute. If, by any reason, the fetcher changes this, then codes like `sourceRoot = "source/...";` will break.
+
+--------------------------------
+
+However, this is a "corner case". Do whatever you like.
