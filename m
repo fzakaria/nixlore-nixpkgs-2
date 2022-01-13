@@ -1,41 +1,78 @@
-From: "liclac" <liclac@users.noreply.github.com>
+From: "embr" <git@liclac.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncterm: init at 1.1
-Date: Thu, 13 Jan 2022 00:53:45 +0000
-Message-ID: <154828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncterm: init at 1.1
+Date: Thu, 13 Jan 2022 00:53:46 +0000
+Message-ID: <154828.patch.6948bb31e9d5@nixpkgs.nixlore.dev>
+In-Reply-To: <154828@nixpkgs.nixlore.dev>
+References: <154828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154828/commits/6948bb31e9d5980a24b8c4232075a8b7661a5ebd
 X-GitHub-Login: liclac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to dial into some BBS'es - this time with XBin Image support :D
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154828
-base-commit: 58948dcc4e2f631f5507ca3d48f9d60345853db0
+ .../terminal-emulators/syncterm/default.nix   | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/terminal-emulators/syncterm/default.nix
+
+diff --git a/pkgs/applications/terminal-emulators/syncterm/default.nix b/pkgs/applications/terminal-emulators/syncterm/default.nix
+new file mode 100644
+index 000000000000..d1f0ab5e8cf1
+--- /dev/null
++++ b/pkgs/applications/terminal-emulators/syncterm/default.nix
+@@ -0,0 +1,39 @@
++{ lib, stdenv, fetchurl, pkg-config, perl, unzip, autoPatchelfHook, ncurses, SDL2, alsa-lib }:
++
++stdenv.mkDerivation rec {
++  pname = "syncterm";
++  version = "1.1";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/${pname}/${pname}-${version}-src.tgz";
++    sha256 = "19m76bisipp1h3bc8mbq83b851rx3lbysxb0azpbr5nbqr2f8xyi";
++  };
++  sourceRoot = "${pname}-${version}/src/syncterm";
++
++  CFLAGS = [
++    "-DHAS_INTTYPES_H"
++    "-DXPDEV_DONT_DEFINE_INTTYPES"
++
++    "-Wno-unused-result"
++    "-Wformat-overflow=0"
++  ] ++ (lib.optionals stdenv.isLinux [
++    "-DUSE_ALSA_SOUND" # Don't use OSS for beeps.
++  ]);
++  makeFlags = [
++    "PREFIX=$(out)"
++    "RELEASE=1"
++    "USE_SDL_AUDIO=1"
++  ];
++
++  nativeBuildInputs = [ autoPatchelfHook pkg-config SDL2 perl unzip ]; # SDL2 for `sdl2-config`.
++  buildInputs = [ ncurses SDL2 ]
++    ++ (lib.optional stdenv.isLinux alsa-lib);
++  runtimeDependencies = [ ncurses SDL2 ]; # Both of these are dlopen()'ed at runtime.
++
++  meta = with lib; {
++    homepage = "https://syncterm.bbsdev.net/";
++    description = "BBS terminal emulator";
++    maintainers = with maintainers; [ embr ];
++    license = licenses.gpl2Plus;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 82bd5f88666f..f31c90128514 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28761,6 +28761,8 @@ with pkgs;
+ 
+   syncplay = python3.pkgs.callPackage ../applications/networking/syncplay { };
+ 
++  syncterm = callPackage ../applications/terminal-emulators/syncterm { };
++
+   inherit (callPackages ../applications/networking/syncthing { })
+     syncthing
+     syncthing-discovery
