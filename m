@@ -1,19 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-cpp: use the default boost version
-Date: Thu, 13 Jan 2022 01:22:34 +0000
-Message-ID: <154784.r851161566@nixpkgs.nixlore.dev>
-In-Reply-To: <154784@nixpkgs.nixlore.dev>
-References: <154784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ergochat: init at 2.9.1 (+ module/test)
+Date: Thu, 13 Jan 2022 01:29:43 +0000
+Message-ID: <154805.rc783563505@nixpkgs.nixlore.dev>
+In-Reply-To: <154805.patch.eaf8890a6c66@nixpkgs.nixlore.dev>
+References: <154805@nixpkgs.nixlore.dev> <154805.patch.eaf8890a6c66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154784#pullrequestreview-851161566
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154805#discussion_r783563505
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/ergochat.nix b/nixos/modules/services/networking/ergochat.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +        ExecReload = "${pkgs.util-linux}/bin/kill -HUP $MAINPID";
+> +        DynamicUser = true;
+> +        StateDirectory = "ergo";
+> +        LimitNOFILE = "${toString cfg.openFilesLimit}";
+> +      };
+> +    };
+> +
+> +  });
 
-`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Why the parentheses?
