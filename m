@@ -1,47 +1,64 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] checkov: 2.0.710 -> 2.0.712
-Date: Thu, 13 Jan 2022 11:18:44 +0000
-Message-ID: <154876.patch.4f45adf0e438@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.contextlib2: update check section
+Date: Thu, 13 Jan 2022 11:18:45 +0000
+Message-ID: <154876.patch.b014866de556@nixpkgs.nixlore.dev>
 In-Reply-To: <154876@nixpkgs.nixlore.dev>
 References: <154876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154876/commits/4f45adf0e438590788573fb0e8a6be543ec89ec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154876/commits/b014866de5561e6b4df4a047ddc4ec1c862fadee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/checkov/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/contextlib2/default.nix    | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index b785dd50900d..3ddde0c282f9 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -22,13 +22,13 @@ with py.pkgs;
+diff --git a/pkgs/development/python-modules/contextlib2/default.nix b/pkgs/development/python-modules/contextlib2/default.nix
+index 1387e786e7b7..6aea2570cb87 100644
+--- a/pkgs/development/python-modules/contextlib2/default.nix
++++ b/pkgs/development/python-modules/contextlib2/default.nix
+@@ -1,23 +1,36 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, unittest2
++, python
++, pythonOlder
+ }:
  
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.710";
-+  version = "2.0.712";
+ buildPythonPackage rec {
+   pname = "contextlib2";
+   version = "21.6.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    hash = "sha256-8cvnCGqfS4ToDhjMsCpMf+d6V8gSmSJeGsoL4Q5hgFM=";
-+    hash = "sha256-iUplSd4/OcJtfby2bn7b6GwCbXnBMqUSuLjkkh+7W9Y=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ab1e2bfe1d01d968e1b7e8d9023bc51ef3509bba217bb730cee3827e1ee82869";
++    hash = "sha256-qx4r/h0B2Wjht+jZAjvFHvNQm7ohe7cwzuOCfh7oKGk=";
    };
  
-   nativeBuildInputs = with py.pkgs; [
-@@ -89,6 +89,8 @@ buildPythonApplication rec {
-     "api_key"
-     # Requires network access
-     "TestSarifReport"
-+    # Will probably be fixed in one of the next releases
-+    "test_valid_cyclonedx_bom"
-   ];
+-  checkInputs = [ unittest2 ];
++  checkPhase = ''
++    runHook preCheck
++    ${python.interpreter} -m unittest discover
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [
++    "contextlib2"
++  ];
  
-   disabledTestPaths = [
+-  meta = {
++  meta = with lib; {
+     description = "Backports and enhancements for the contextlib module";
+     homepage = "https://contextlib2.readthedocs.org/";
+-    license = lib.licenses.psfl;
++    license = licenses.psfl;
++    maintainers = with maintainers; [ ];
+   };
+ }
