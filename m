@@ -1,12 +1,12 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] pantheon.elementary-terminal: pull upstream fix for meson 0.61
-Date: Thu, 13 Jan 2022 04:19:17 +0000
-Message-ID: <154837.patch.bb56f4b4e88f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] pantheon.elementary-shortcut-overlay: pull upstream fix for meson 0.61
+Date: Thu, 13 Jan 2022 04:19:18 +0000
+Message-ID: <154837.patch.e941b7465bba@nixpkgs.nixlore.dev>
 In-Reply-To: <154837@nixpkgs.nixlore.dev>
 References: <154837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154837/commits/bb56f4b4e88ff115f4b1eb8140e1d96aaaefee77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154837/commits/e941b7465bba921d663879713d8da995f82fa3e8
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,13 @@ Content-Transfer-Encoding: 8bit
 
 i18n.merge_file has been ignoring positional arguments for a time and explicitly rejects with error since meson 0.61
 ---
- .../pantheon/apps/elementary-terminal/default.nix      | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../elementary-shortcut-overlay/default.nix        | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
-index 4840f69e7cb4..f3402299ff78 100644
---- a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix b/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix
+index fbde187ce6dc..1d4a1cb74146 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix
 @@ -1,6 +1,7 @@
  { lib
  , stdenv
@@ -29,19 +29,29 @@ index 4840f69e7cb4..f3402299ff78 100644
  , nix-update-script
  , pkg-config
  , meson
-@@ -32,6 +33,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-4q7YQ4LxuiM/TRae1cc3ncmw7QwE1soC2Sh+GZ+Gpq0=";
+@@ -21,15 +22,22 @@ stdenv.mkDerivation rec {
+   pname = "elementary-shortcut-overlay";
+   version = "1.2.1";
+ 
+-  repoName = "shortcut-overlay";
+-
+   src = fetchFromGitHub {
+     owner = "elementary";
+-    repo = repoName;
++    repo = "shortcut-overlay";
+     rev = version;
+     sha256 = "sha256-qmqzGCM3cVM6y80pzjm5CCyG6BO6XlKZiODAAEnwVrM=";
    };
  
 +  patches = [
 +    # Fix build with meson 0.61
-+    # https://github.com/elementary/terminal/pull/649
++    # https://github.com/elementary/shortcut-overlay/pull/113
 +    (fetchpatch {
-+      url = "https://github.com/elementary/terminal/commit/15e3ace08cb25e53941249fa1ee680a1e2f871b4.patch";
-+      sha256 = "sha256-XVs+kq5qbX5KlxtkqxwJnatNYNeJiVLBec7sLjQsUxg=";
++      url = "https://github.com/elementary/shortcut-overlay/commit/130f78eb4b7770586ea98ba0a5fdbbf5bb116f3f.patch";
++      sha256 = "sha256-XXWq9CEv3Z2B8ogcFQAJZCfy19XxNHs3c8NToE2m/aA=";
 +    })
 +  ];
 +
    nativeBuildInputs = [
-     appstream
      desktop-file-utils
+     libxml2
