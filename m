@@ -1,19 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "thornycrackers" <thornycrackers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
-Date: Wed, 12 Jan 2022 20:36:08 +0000
-Message-ID: <147786.r847150280@nixpkgs.nixlore.dev>
-In-Reply-To: <147786@nixpkgs.nixlore.dev>
-References: <147786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: add libstdc++.so.6 dep for tree-sitter
+Date: Thu, 13 Jan 2022 22:55:53 +0000
+Message-ID: <147658.c1012591414@nixpkgs.nixlore.dev>
+In-Reply-To: <147658@nixpkgs.nixlore.dev>
+References: <147658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#pullrequestreview-847150280
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147658#issuecomment-1012591414
+X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Madouura <Madouura@users.noreply.github.com>
+Can this be merged? I still get this error with treesitter and would love to have this merged.
