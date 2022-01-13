@@ -1,88 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aspell-python: disable failing tests
-Date: Thu, 13 Jan 2022 12:53:39 +0000
-Message-ID: <154882.patch.095f4170642b@nixpkgs.nixlore.dev>
-In-Reply-To: <154882@nixpkgs.nixlore.dev>
-References: <154882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgadmin4: init at 6.3
+Date: Thu, 13 Jan 2022 12:54:00 +0000
+Message-ID: <154764.rc783930265@nixpkgs.nixlore.dev>
+In-Reply-To: <154764.r851662817@nixpkgs.nixlore.dev>
+References: <154764@nixpkgs.nixlore.dev> <154764.r851662817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154882/commits/095f4170642b2c5977dce23c296503f25243bc0e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154764#discussion_r783930265
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aspell-python/default.nix  | 44 +++++++++++++++----
- 1 file changed, 36 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/python-modules/httpagentparser/default.nix b/pkgs/development/python-modules/httpagentparser/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "73Y9MZk912GCWs7myLNL4yuVzxZ10cc8PNNfnlKDGyY=";
+> +  };
+> +
+> +  checkInputs = [
+> +    tox
 
-diff --git a/pkgs/development/python-modules/aspell-python/default.nix b/pkgs/development/python-modules/aspell-python/default.nix
-index 1d6c7b45d15b..7c5c113dbd80 100644
---- a/pkgs/development/python-modules/aspell-python/default.nix
-+++ b/pkgs/development/python-modules/aspell-python/default.nix
-@@ -1,29 +1,57 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27, aspell, aspellDicts, python }:
-+{ lib
-+, aspell
-+, aspellDicts
-+, buildPythonPackage
-+, fetchPypi
-+, isPy27
-+, pytestCheckHook
-+, pythonAtLeast
-+}:
- 
- buildPythonPackage rec {
-   pname = "aspell-python";
-   version = "1.15";
-+  format = "setuptools";
-+
-   disabled = isPy27;
- 
-   src = fetchPypi {
--    inherit version;
-     pname = "aspell-python-py3";
-+    inherit version;
-     extension = "tar.bz2";
--    sha256 = "13dk3jrvqmfvf2w9b8afj37d8bh32kcx295lyn3z7r8qch792hi0";
-+    hash = "sha256-IEKRDmQY5fOH9bQk0dkUAy7UzpBOoZW4cNtVvLMcs40=";
-   };
- 
--  buildInputs = [ aspell ];
-+  buildInputs = [
-+    aspell
-+  ];
- 
--  checkPhase = ''
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-     export ASPELL_CONF="dict-dir ${aspellDicts.en}/lib/aspell"
-     export HOME=$(mktemp -d)
--    ${python.interpreter} test/unittests.py
-   '';
- 
--  pythonImportsCheck = [ "aspell" ];
-+  pytestFlagsArray = [
-+    "test/unittests.py"
-+  ];
-+
-+  disabledTests = lib.optionals (pythonAtLeast "3.10") [
-+    # https://github.com/WojciechMula/aspell-python/issues/22
-+    "test_add"
-+    "test_get"
-+    "test_saveall"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "aspell"
-+  ];
- 
-   meta = with lib; {
--    description = "Python wrapper for aspell (C extension and python version)";
-+    description = "Python wrapper for aspell (C extension and Python version)";
-     homepage = "https://github.com/WojciechMula/aspell-python";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ SuperSandro2000 ];
+We do not want to run the tests through tox because it can cause issues and is harder to debug. Please run pytest via pytestCheckHook.
