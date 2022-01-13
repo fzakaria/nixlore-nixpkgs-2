@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.scalameta.metals: 1.10.15 -> 1.11.0
-Date: Thu, 13 Jan 2022 14:29:56 +0000
-Message-ID: <154887.merged.1642084196@nixpkgs.nixlore.dev>
-In-Reply-To: <154887@nixpkgs.nixlore.dev>
-References: <154887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mepo: init at 0.2
+Date: Thu, 13 Jan 2022 14:32:37 +0000
+Message-ID: <154857.rc784012525@nixpkgs.nixlore.dev>
+In-Reply-To: <154857.rc783986354@nixpkgs.nixlore.dev>
+References: <154857@nixpkgs.nixlore.dev> <154857.rc783986354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154887
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154857#discussion_r784012525
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aab81122b6c73342b18d3b81c7e7eeeaa30e4914.
+> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config zig ];
+> +
+> +  buildInputs = [ curl SDL2 SDL2_image SDL2_ttf ];
+> +
+> +  buildPhase = ''
+> +    export HOME=$TMPDIR
+> +    zig build -Drelease-safe=true -Dcpu=baseline
+
+I'm curious, what's the purpose of this?
