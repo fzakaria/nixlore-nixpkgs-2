@@ -1,24 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twinkly-client: 0.0.2 -> 0.0.3
-Date: Thu, 13 Jan 2022 09:00:04 +0000
-Message-ID: <154854.c1011929930@nixpkgs.nixlore.dev>
-In-Reply-To: <154854@nixpkgs.nixlore.dev>
-References: <154854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandoc-drawio-filter: init at 1.0
+Date: Thu, 13 Jan 2022 09:00:59 +0000
+Message-ID: <154785.rc783755515@nixpkgs.nixlore.dev>
+In-Reply-To: <154785.rc783367884@nixpkgs.nixlore.dev>
+References: <154785@nixpkgs.nixlore.dev> <154785.rc783367884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154854#issuecomment-1011929930
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154785#discussion_r783755515
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/pandoc-drawio-filter/default.nix b/pkgs/tools/misc/pandoc-drawio-filter/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    rev = tag;
+> +    sha256 = "sha256-sVjE8fCV7XLrnSVYu1RYU+QflcCNrhLPulE0AQQQWt4=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    drawio
+> +    pandocfilters
+> +    xvfb-run
 
-  1 package failed to build:
-
-- home-assistant
-
-  2 packages built:
-
-- python310Packages.twinkly-client
-- python39Packages.twinkly-client
+I see. It seems that this would be effective with invocations from within another derivation, but not outside of one, e.g. when installed, as the stdenv setup script doesn't run there.
+With a wrapper, you could make it a "proper" runtime dependency.
