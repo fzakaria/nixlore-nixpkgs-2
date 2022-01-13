@@ -1,16 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] peertube: 3.4.1 -> 4.1.0
-Date: Thu, 13 Jan 2022 13:43:27 +0000
-Message-ID: <154109.c1012148745@nixpkgs.nixlore.dev>
-In-Reply-To: <154109@nixpkgs.nixlore.dev>
-References: <154109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texstudio: 4.1.2 -> 4.2.0
+Date: Thu, 13 Jan 2022 14:19:12 +0000
+Message-ID: <154533.r851772779@nixpkgs.nixlore.dev>
+In-Reply-To: <154533@nixpkgs.nixlore.dev>
+References: <154533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154109#issuecomment-1012148745
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154533#pullrequestreview-851772779
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plugin youtube-dl fixed.
-cc @immae @matthiasbeyer @mohe2015 @stevenroose
+Approved.
+
+builds and runs on x86_64 linux
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
