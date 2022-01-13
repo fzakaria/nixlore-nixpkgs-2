@@ -1,38 +1,27 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dablin: 1.13.0 -> 1.14.0
-Date: Thu, 13 Jan 2022 22:40:34 +0000
-Message-ID: <154948.patch.c812713c102d@nixpkgs.nixlore.dev>
-In-Reply-To: <154948@nixpkgs.nixlore.dev>
-References: <154948@nixpkgs.nixlore.dev>
+Subject: specialisations - consistent bootloader support
+Date: Thu, 13 Jan 2022 22:40:45 +0000
+Message-ID: <154949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154948/commits/c812713c102dd1645c421fc434b944b9a5a76e6d
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154949
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/dablin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+From a quick skim of the bootloader generators and the real world systems I have around me, it appears that our 3 primary bootloader configuration generators act differently with respect to specialisations:
 
-diff --git a/pkgs/applications/radio/dablin/default.nix b/pkgs/applications/radio/dablin/default.nix
-index a9f5fc991fff..46b0714bd445 100644
---- a/pkgs/applications/radio/dablin/default.nix
-+++ b/pkgs/applications/radio/dablin/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dablin";
--  version = "1.13.0";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "Opendigitalradio";
-     repo = "dablin";
-     rev = version;
--    sha256 = "0143jnhwwh4din6mlrkbm8m2wm8vnrlk0yk9r5qcvj70r2314bgq";
-+    sha256 = "02mhxaqpj0094sbb3c28r5xznw9z8ayvlkczknizlk75ag895zz2";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+1. Grub will output entries for specialisations, for only the most recent generation.
+2. Systemd-Boot will output entries for specialisations for every generation
+3. Extlinux does not do anything with specialisations whatsoever.
+
+I plan to hack in quick specialisation support for the extlinux generator, and I plan to add entries for specialisations for all generations.
+
+But I wanted to open this to track, we might want to be more consistent.
+
+(Note to self, see if this work should just be moved to and done in bootspec?)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/154949
