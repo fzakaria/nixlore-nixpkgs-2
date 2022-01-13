@@ -1,84 +1,66 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] ocamlPackages.paf: 0.0.6 -> 0.0.8
-Date: Thu, 13 Jan 2022 15:45:29 +0000
-Message-ID: <154901.patch.8b36262845ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] ocamlPackages.ppx_irmin: 2.7.2 -> 2.9.1
+Date: Thu, 13 Jan 2022 15:45:30 +0000
+Message-ID: <154901.patch.db967f1e618e@nixpkgs.nixlore.dev>
 In-Reply-To: <154901@nixpkgs.nixlore.dev>
 References: <154901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901/commits/8b36262845ba613a5c93cc7d6a538efad29abec3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901/commits/db967f1e618e1b71258011992245c509348c1d45
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/paf/cohttp.nix  | 4 +++-
- pkgs/development/ocaml-modules/paf/default.nix | 8 ++++----
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/ocaml-modules/irmin/default.nix | 5 +++--
+ pkgs/development/ocaml-modules/irmin/ppx.nix     | 4 ++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/paf/cohttp.nix b/pkgs/development/ocaml-modules/paf/cohttp.nix
-index 3ea55b8e71bb..b1a6321032cc 100644
---- a/pkgs/development/ocaml-modules/paf/cohttp.nix
-+++ b/pkgs/development/ocaml-modules/paf/cohttp.nix
-@@ -13,6 +13,7 @@
- , tcpip
- , uri
- , lwt
-+, astring
+diff --git a/pkgs/development/ocaml-modules/irmin/default.nix b/pkgs/development/ocaml-modules/irmin/default.nix
+index fe13377b3c2b..447024f6e120 100644
+--- a/pkgs/development/ocaml-modules/irmin/default.nix
++++ b/pkgs/development/ocaml-modules/irmin/default.nix
+@@ -1,6 +1,6 @@
+ { lib, buildDunePackage
+ , astring, digestif, fmt, jsonm, logs, ocaml_lwt, ocamlgraph, uri
+-, repr, ppx_irmin, bheap
++, repr, ppx_irmin, bheap, uutf
  }:
  
  buildDunePackage {
-@@ -33,7 +34,7 @@ buildDunePackage {
-     ipaddr
-   ];
- 
--  doCheck = true;
-+  doCheck = false;  # tests fail
-   checkInputs = [
-     alcotest-lwt
-     fmt
-@@ -43,6 +44,7 @@ buildDunePackage {
-     tcpip
-     uri
-     lwt
-+    astring
-   ];
- 
-   meta = paf.meta // {
-diff --git a/pkgs/development/ocaml-modules/paf/default.nix b/pkgs/development/ocaml-modules/paf/default.nix
-index 30277de4e512..05d0edcebd49 100644
---- a/pkgs/development/ocaml-modules/paf/default.nix
-+++ b/pkgs/development/ocaml-modules/paf/default.nix
-@@ -25,11 +25,11 @@
- 
- buildDunePackage rec {
-   pname = "paf";
--  version = "0.0.6";
-+  version = "0.0.8";
- 
-   src = fetchurl {
-     url = "https://github.com/dinosaure/paf-le-chien/releases/download/${version}/paf-${version}.tbz";
--    sha256 = "21adbe0f7f9c0242354fa996468d01bf21d5cbcbdd978c911df8e2e299e8f9ae";
-+    sha256 = "CyIIV11G7oUPPHuhov52LP4Ih4pY6bcUApD23/9q39k=";
-   };
+@@ -9,7 +9,7 @@ buildDunePackage {
+   inherit (ppx_irmin) src version;
  
    useDune2 = true;
-@@ -46,15 +46,15 @@ buildDunePackage rec {
-     faraday
-     tls
-     cstruct
-+    tcpip
+-  minimumOCamlVersion = "4.07";
++  minimumOCamlVersion = "4.08";
+ 
+   propagatedBuildInputs = [
+     astring
+@@ -23,6 +23,7 @@ buildDunePackage {
+     repr
+     bheap
+     ppx_irmin
++    uutf
    ];
  
--  doCheck = true;
-+  doCheck = false;
-   checkInputs = [
-     lwt
-     logs
-     fmt
-     mirage-crypto-rng
--    tcpip
-     mirage-time-unix
-     ptime
-     uri
+   # circular dependency on irmin-mem
+diff --git a/pkgs/development/ocaml-modules/irmin/ppx.nix b/pkgs/development/ocaml-modules/irmin/ppx.nix
+index 8d57e18dc814..2eecc3a1e5e6 100644
+--- a/pkgs/development/ocaml-modules/irmin/ppx.nix
++++ b/pkgs/development/ocaml-modules/irmin/ppx.nix
+@@ -2,11 +2,11 @@
+ 
+ buildDunePackage rec {
+   pname = "ppx_irmin";
+-  version = "2.7.2";
++  version = "2.9.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/irmin/releases/download/${version}/irmin-${version}.tbz";
+-    sha256 = "29c68c5001a727aaa7a6842d6204ffa3e24b3544fa4f6af2234cdbfa032f7fdf";
++    sha256 = "10r7j4z4gx3dp48lavjhpb1cam27n6ch751amslb0drphy53l00n";
+   };
+ 
+   minimumOCamlVersion = "4.08";
