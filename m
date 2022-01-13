@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Staging cleanup
-Date: Thu, 13 Jan 2022 16:22:46 +0000
-Message-ID: <145405.closed.1642090966@nixpkgs.nixlore.dev>
-In-Reply-To: <145405@nixpkgs.nixlore.dev>
-References: <145405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdat2img: init at unstable-2021-11-9
+Date: Thu, 13 Jan 2022 16:50:56 +0000
+Message-ID: <145206.rc784142755@nixpkgs.nixlore.dev>
+In-Reply-To: <145206.patch.857d2878552a@nixpkgs.nixlore.dev>
+References: <145206@nixpkgs.nixlore.dev> <145206.patch.857d2878552a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145206#discussion_r784142755
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/filesystems/sdat2img/default.nix b/pkgs/tools/filesystems/sdat2img/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv, lib, fetchFromGitHub, python3, makeWrapper }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "sdat2img";
+> +
+> +  version = "unstable-2021-11-9";
+
+```suggestion
+  version = "unstable-2021-11-09";
+```
