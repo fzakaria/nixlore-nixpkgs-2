@@ -1,40 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.faraday-plugins: 1.5.9 -> 1.5.10
-Date: Thu, 13 Jan 2022 19:17:01 +0000
-Message-ID: <154921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.faraday-plugins: 1.5.9 -> 1.5.10
+Date: Thu, 13 Jan 2022 19:17:02 +0000
+Message-ID: <154921.patch.a26feceb1a4d@nixpkgs.nixlore.dev>
+In-Reply-To: <154921@nixpkgs.nixlore.dev>
+References: <154921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154921/commits/a26feceb1a4d63779a861717d01d2d57772b6788
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.5.10
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154921
-base-commit: b9aa18f4640df7523bf2c2fa4d07af63a7f263a7
+ pkgs/development/python-modules/faraday-plugins/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/faraday-plugins/default.nix b/pkgs/development/python-modules/faraday-plugins/default.nix
+index ebef907f91f5..ca0969b95178 100644
+--- a/pkgs/development/python-modules/faraday-plugins/default.nix
++++ b/pkgs/development/python-modules/faraday-plugins/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "faraday-plugins";
+-  version = "1.5.9";
++  version = "1.5.10";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "infobyte";
+     repo = "faraday_plugins";
+     rev = "v${version}";
+-    sha256 = "sha256-rU7BF1lXLgJYLed5FVKXroivxKpmmNE5woGCpAcKAwg=";
++    sha256 = "sha256-Xj1Ibl+xDN3uCww54StUBCc+w/iPMdbWucRqdb+GHVI=";
+   };
+ 
+   propagatedBuildInputs = [
