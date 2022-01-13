@@ -1,32 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mepo: init at 0.2
-Date: Thu, 13 Jan 2022 14:14:17 +0000
-Message-ID: <154857.rc783995228@nixpkgs.nixlore.dev>
-In-Reply-To: <154857.patch.b1c6a1d42bfd@nixpkgs.nixlore.dev>
-References: <154857@nixpkgs.nixlore.dev> <154857.patch.b1c6a1d42bfd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anystyle-cli: fix PATH in wrapper
+Date: Thu, 13 Jan 2022 14:18:46 +0000
+Message-ID: <154744.merged.1642083526@nixpkgs.nixlore.dev>
+In-Reply-To: <154744@nixpkgs.nixlore.dev>
+References: <154744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154857#discussion_r783995228
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154744
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
-> @@ -0,0 +1,43 @@
-> +{ lib, stdenv, fetchFromSourcehut, pkg-config, zig
-> +, curl, SDL2, SDL2_image, SDL2_ttf
-> +}:
-
-```suggestion
-{ lib
-, stdenv
-, fetchFromSourcehut
-, pkg-config
-, zig
-, curl
-, SDL2
-, SDL2_image
-, SDL2_ttf
-}:
-```
+Merged into master as 67f92814700d1c966eba0c3e08d3ae7c9fd2c3c2.
