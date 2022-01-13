@@ -1,41 +1,50 @@
 From: "alyaeanyx" <alexandra.hollmeier@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] gprojector: change fetchTarball to fetchzip
-Date: Thu, 13 Jan 2022 20:13:40 +0000
-Message-ID: <154932.patch.f957524ea88e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gprojector: style, phases
+Date: Thu, 13 Jan 2022 20:13:41 +0000
+Message-ID: <154932.patch.47ad223b24d7@nixpkgs.nixlore.dev>
 In-Reply-To: <154932@nixpkgs.nixlore.dev>
 References: <154932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154932/commits/f957524ea88e45c1c8bc4109fe88c3eb6dbfaf18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154932/commits/47ad223b24d7de764a4956c74e54266bab4a3824
 X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/astronomy/gprojector/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/science/astronomy/gprojector/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/science/astronomy/gprojector/default.nix b/pkgs/applications/science/astronomy/gprojector/default.nix
-index 891f82343ecf..446e4d6d3c1b 100644
+index 446e4d6d3c1b..43b92d72bdf8 100644
 --- a/pkgs/applications/science/astronomy/gprojector/default.nix
 +++ b/pkgs/applications/science/astronomy/gprojector/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , lib
-+, fetchzip
+@@ -4,7 +4,6 @@
  , jre
  , makeDesktopItem
  , makeWrapper
-@@ -10,9 +11,9 @@ stdenv.mkDerivation rec {
-   pname = "gprojector";
-   version = "3.0.2";
+-, ...
+ }:
  
--  src = builtins.fetchTarball {
-+  src = fetchzip {
-     url = "https://www.giss.nasa.gov/tools/gprojector/download/G.ProjectorJ-${version}.tgz";
--    sha256 = "sha256:01bp1pyhy7jk1s24j7cl2qx8wjn2dcsjf2ahnsbccxvnicwrkw92";
-+    sha256 = "sha256-IvGZOYt2d8aWtlAJJzVrwkqOOhaUHUmEDlMeD/0NdwU=";
-   };
+ stdenv.mkDerivation rec {
+@@ -28,7 +27,9 @@ stdenv.mkDerivation rec {
+   buildInputs = [ jre ];
+   nativeBuildInputs = [ makeWrapper desktopItem ];
  
-   desktopItem = makeDesktopItem {
+-  phases = [ "installPhase" ];
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -40,7 +41,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    description = "G.Projector transforms an input map image into any of about 200 global and regional map projections.";
++    description = "G.Projector transforms an input map image into any of about 200 global and regional map projections";
+     homepage = "https://www.giss.nasa.gov/tools/gprojector/";
+     maintainers = with lib.maintainers; [ alyaeanyx ];
+     license = lib.licenses.unfree;
