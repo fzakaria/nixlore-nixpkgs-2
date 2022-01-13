@@ -1,37 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] python3Packages.azure-eventhub: 5.6.1 -> 5.7.0
-Date: Thu, 13 Jan 2022 22:38:39 +0000
-Message-ID: <154947.patch.f4234f712606@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] python3Packages.azure-mgmt-apimanagement: 2.1.0 -> 3.0.0
+Date: Thu, 13 Jan 2022 22:38:40 +0000
+Message-ID: <154947.patch.8a174876188c@nixpkgs.nixlore.dev>
 In-Reply-To: <154947@nixpkgs.nixlore.dev>
 References: <154947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154947/commits/f4234f7126062ef5c408be3a1da65dcf2a198818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154947/commits/8a174876188cc4d0dede84952395a3c3a69a54d9
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-eventhub/default.nix | 4 ++--
+ .../python-modules/azure-mgmt-apimanagement/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-eventhub/default.nix b/pkgs/development/python-modules/azure-eventhub/default.nix
-index 95910a66e82e..de3ddb803aa5 100644
---- a/pkgs/development/python-modules/azure-eventhub/default.nix
-+++ b/pkgs/development/python-modules/azure-eventhub/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix b/pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix
+index 2b2327d9f0ec..7b088728b275 100644
+--- a/pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix
+@@ -6,13 +6,13 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "azure-eventhub";
--  version = "5.6.1";
-+  version = "5.7.0";
+-  version = "2.1.0";
++  version = "3.0.0";
+   pname = "azure-mgmt-apimanagement";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
+-    sha256 = "58296bd45e876df33f93f3a41c866c36476f5f3bd46818e8891308794f041c94";
++    sha256 = "9262f54ed387eb083d8dae66d32a8df35647319b902bd498cdc376f50a12d154";
      extension = "zip";
--    sha256 = "sha256-ssjTesjPFITaB5Uy061podqL14ojeCIVm3LWsF3kY40=";
-+    sha256 = "6ac364e5f1c5b376604c3b5a25ad0be5e3a5f96368f590e05b47e6745f1006ee";
    };
  
-   propagatedBuildInputs = [
