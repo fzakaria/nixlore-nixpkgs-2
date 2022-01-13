@@ -1,40 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.serverlessrepo: relax dependency constraints
-Date: Thu, 13 Jan 2022 09:27:55 +0000
-Message-ID: <154861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.serverlessrepo: relax dependency constraints
+Date: Thu, 13 Jan 2022 09:27:56 +0000
+Message-ID: <154861.patch.c2798838e768@nixpkgs.nixlore.dev>
+In-Reply-To: <154861@nixpkgs.nixlore.dev>
+References: <154861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154861/commits/c2798838e7687e8ada3b096ca69f7685d3ed8de8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/163901884)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Switch to pytestCheckHook
+- Add pythonImportsCheck
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154861
-base-commit: e31f08d1a698e7a66dad9f30ca8b32a9c43da57d
+ .../python-modules/serverlessrepo/default.nix | 27 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/serverlessrepo/default.nix b/pkgs/development/python-modules/serverlessrepo/default.nix
+index 2a8267710a09..d3cc7e9c633b 100644
+--- a/pkgs/development/python-modules/serverlessrepo/default.nix
++++ b/pkgs/development/python-modules/serverlessrepo/default.nix
+@@ -1,16 +1,20 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytest
++, pytestCheckHook
+ , boto3
+ , six
+ , pyyaml
+ , mock
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "serverlessrepo";
+   version = "0.1.10";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -23,12 +27,25 @@ buildPythonPackage rec {
+     pyyaml
+   ];
+ 
+-  checkInputs = [ pytest mock ];
++  checkInputs = [
++    pytestCheckHook
++    mock
++  ];
+ 
+-  checkPhase = ''
+-    pytest tests/unit
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "pyyaml~=5.1" "pyyaml" \
++      --replace "boto3~=1.9, >=1.9.56" "boto3"
+   '';
+ 
++  pytestFlagsArray = [
++    "tests/unit"
++  ];
++
++  pythonImportsCheck = [
++    "serverlessrepo"
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/awslabs/aws-serverlessrepo-python";
+     description = "Helpers for working with the AWS Serverless Application Repository";
+@@ -36,7 +53,7 @@ buildPythonPackage rec {
+       A Python library with convenience helpers for working with the
+       AWS Serverless Application Repository.
+     '';
+-    license = lib.licenses.asl20;
++    license = licenses.asl20;
+     maintainers = with maintainers; [ dhkl ];
+   };
+ }
