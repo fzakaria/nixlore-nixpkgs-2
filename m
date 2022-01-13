@@ -1,86 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.envisage: disable failing tests
-Date: Thu, 13 Jan 2022 08:59:50 +0000
-Message-ID: <154856.patch.509be35c30df@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.mayavi: add pythonImportsCheck
+Date: Thu, 13 Jan 2022 08:59:51 +0000
+Message-ID: <154856.patch.0bb8de5df132@nixpkgs.nixlore.dev>
 In-Reply-To: <154856@nixpkgs.nixlore.dev>
 References: <154856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154856/commits/509be35c30df4c80e12ac5273d81ec4a2f166d8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154856/commits/0bb8de5df1327cb1b70addf48b803a9710ea85ec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/envisage/default.nix       | 34 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 9 deletions(-)
+ .../python-modules/mayavi/default.nix         | 40 +++++++++++++++----
+ 1 file changed, 32 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/envisage/default.nix b/pkgs/development/python-modules/envisage/default.nix
-index b8513fd1d9ae..f40ab66baabd 100644
---- a/pkgs/development/python-modules/envisage/default.nix
-+++ b/pkgs/development/python-modules/envisage/default.nix
-@@ -1,19 +1,21 @@
- { lib
--, fetchPypi
--, isPy27
--, buildPythonPackage
--, traits
- , apptools
--, pytestCheckHook
+diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
+index 6f13e63b9341..7ffbbf888f34 100644
+--- a/pkgs/development/python-modules/mayavi/default.nix
++++ b/pkgs/development/python-modules/mayavi/default.nix
+@@ -1,16 +1,27 @@
+-{ lib, buildPythonPackage, pythonOlder, fetchPypi, wrapQtAppsHook
+-, pyface, pygments, numpy, vtk, traitsui, envisage, apptools, pyqt5
++{ lib
++, apptools
 +, buildPythonPackage
++, envisage
 +, fetchPypi
- , ipython
-+, pytestCheckHook
-+, pythonAtLeast
++, numpy
++, pyface
++, pygments
++, pyqt5
 +, pythonOlder
- , setuptools
-+, traits
++, traitsui
++, vtk
++, wrapQtAppsHook
  }:
  
  buildPythonPackage rec {
-   pname = "envisage";
-   version = "6.0.1";
+   pname = "mayavi";
+   version = "4.7.4";
 +  format = "setuptools";
  
--  disabled = isPy27;
-+  disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
-@@ -22,7 +24,11 @@ buildPythonPackage rec {
+-    extension = "tar.gz";
+     sha256 = "ec50e7ec6afb0f9224ad1863d104a0d1ded6c8deb13e720652007aaca2303332";
+   };
  
-   # for the optional dependency ipykernel, only versions < 6 are
-   # supported, so it's not included in the tests, and not propagated
--  propagatedBuildInputs = [ traits apptools setuptools ];
-+  propagatedBuildInputs = [
-+    traits
-+    apptools
-+    setuptools
+@@ -24,14 +35,27 @@ buildPythonPackage rec {
+       --replace "build.build.run(self)" "build.build.run(self); return"
+   '';
+ 
+-  nativeBuildInputs = [ wrapQtAppsHook ];
++  nativeBuildInputs = [
++    wrapQtAppsHook
 +  ];
  
-   preCheck = ''
-     export HOME=$PWD/HOME
-@@ -33,10 +39,20 @@ buildPythonPackage rec {
-     pytestCheckHook
+   propagatedBuildInputs = [
+-    pyface pygments numpy vtk traitsui envisage apptools pyqt5
++    apptools
++    envisage
++    numpy
++    pyface
++    pygments
++    pyqt5
++    traitsui
++    vtk
    ];
  
-+  disabledTestPaths = lib.optionals (pythonAtLeast "3.10") [
-+    # https://github.com/enthought/envisage/issues/455
-+    "envisage/tests/test_egg_basket_plugin_manager.py"
-+    "envisage/tests/test_egg_plugin_manager.py"
-+  ];
+-  doCheck = false; # Needs X server
+-  pythonImportsCheck = [ "mayavi" ];
++  # Needs X server
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "envisage"
++    "mayavi"
 +  ];
-+
+ 
+   preFixup = ''
+     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+@@ -40,7 +64,7 @@ buildPythonPackage rec {
    meta = with lib; {
--    description = "Framework for building applications whose functionalities can be extended by adding 'plug-ins'";
-+    description = "Framework for building applications whose functionalities can be extended by adding plug-ins";
-     homepage = "https://github.com/enthought/envisage";
--    maintainers = with lib.maintainers; [ knedlsepp ];
+     description = "3D visualization of scientific data in Python";
+     homepage = "https://github.com/enthought/mayavi";
+-    maintainers = with maintainers; [ knedlsepp ];
      license = licenses.bsdOriginal;
-+    maintainers = with lib.maintainers; [ knedlsepp ];
++    maintainers = with maintainers; [ knedlsepp ];
    };
  }
