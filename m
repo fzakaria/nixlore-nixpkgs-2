@@ -1,85 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.apptools: adjust inputs and disable tests
-Date: Thu, 13 Jan 2022 08:59:48 +0000
-Message-ID: <154856.patch.a42847acf1fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.traits: cleanup
+Date: Thu, 13 Jan 2022 08:59:49 +0000
+Message-ID: <154856.patch.6828eb8e559d@nixpkgs.nixlore.dev>
 In-Reply-To: <154856@nixpkgs.nixlore.dev>
 References: <154856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154856/commits/a42847acf1fe30d9c4088474d58cf14b137cdeb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154856/commits/6828eb8e559d5bdc149bea22e4c2a34ad367c425
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/apptools/default.nix       | 38 +++++++++++++++----
- 1 file changed, 31 insertions(+), 7 deletions(-)
+ .../python-modules/traits/default.nix         | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/apptools/default.nix b/pkgs/development/python-modules/apptools/default.nix
-index 4ee3add12b13..1b67f4921e26 100644
---- a/pkgs/development/python-modules/apptools/default.nix
-+++ b/pkgs/development/python-modules/apptools/default.nix
-@@ -1,12 +1,24 @@
--{ lib, fetchPypi, buildPythonPackage
--, fetchpatch, configobj, six, traitsui
--, pytestCheckHook, tables, pandas
--, pythonOlder, importlib-resources
-+{ lib
-+, buildPythonPackage
-+, configobj
-+, fetchpatch
-+, fetchPypi
-+, importlib-resources
-+, pandas
-+, pytestCheckHook
-+, pythonAtLeast
+diff --git a/pkgs/development/python-modules/traits/default.nix b/pkgs/development/python-modules/traits/default.nix
+index 4e93f1369dd3..9e6b1a5056da 100644
+--- a/pkgs/development/python-modules/traits/default.nix
++++ b/pkgs/development/python-modules/traits/default.nix
+@@ -1,29 +1,30 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, isPy27
+-, python
 +, pythonOlder
-+, tables
-+, traits
-+, traitsui
+ , numpy
++, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "apptools";
-   version = "5.1.0";
+   pname = "traits";
+   version = "6.3.2";
+-  disabled = isPy27;
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
-@@ -24,7 +36,7 @@ buildPythonPackage rec {
+     sha256 = "4520ef4a675181f38be4a5bab1b1d5472691597fe2cfe4faf91023e89407e2c6";
+   };
  
-   propagatedBuildInputs = [
-     configobj
--    six
-+    traits
-     traitsui
-   ] ++ lib.optionals (pythonOlder "3.9") [
-     importlib-resources
-@@ -40,10 +52,22 @@ buildPythonPackage rec {
-     export HOME=$TMP
-   '';
+-  propagatedBuildInputs = [ numpy ];
+-
+-  # Test suite is broken for 3.x on latest release
+-  # https://github.com/enthought/traits/issues/187
+-  # https://github.com/enthought/traits/pull/188
+-  # Furthermore, some tests fail due to being in a chroot
++  # Circular dependency
+   doCheck = false;
  
-+  disabledTestPaths = lib.optionals (pythonAtLeast "3.10") [
-+    # https://github.com/enthought/apptools/issues/303
-+    "apptools/io/h5/tests/test_dict_node.py"
-+    "apptools/io/h5/tests/test_file.py"
-+    "apptools/io/h5/tests/test_table_node.py"
-+  ];
-+
-+
 +  pythonImportsCheck = [
-+    "apptools"
++    "traits"
 +  ];
 +
    meta = with lib; {
--    description = "Set of packages that Enthought has found useful in creating a number of applications.";
-+    description = "Set of packages that Enthought has found useful in creating a number of applications";
-     homepage = "https://github.com/enthought/apptools";
--    maintainers = with maintainers; [ knedlsepp ];
-     license = licenses.bsdOriginal;
-+    maintainers = with maintainers; [ knedlsepp ];
-   };
- }
+     description = "Explicitly typed attributes for Python";
+     homepage = "https://pypi.python.org/pypi/traits";
