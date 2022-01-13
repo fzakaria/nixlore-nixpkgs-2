@@ -1,19 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.4.2 -> 2.4.3
-Date: Thu, 13 Jan 2022 17:50:42 +0000
-Message-ID: <154911.r852057543@nixpkgs.nixlore.dev>
-In-Reply-To: <154911@nixpkgs.nixlore.dev>
-References: <154911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.celery: 5.2.1 -> 5.2.3
+Date: Thu, 13 Jan 2022 17:52:18 +0000
+Message-ID: <154889.merged.1642096338@nixpkgs.nixlore.dev>
+In-Reply-To: <154889@nixpkgs.nixlore.dev>
+References: <154889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154911#pullrequestreview-852057543
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154889
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, direct to master is appropriate.
-
-Reviewed-by: grahamc <grahamc@users.noreply.github.com>
+Merged into master as 229298c6debb8a6532c571ec493fa137be0a85e8.
