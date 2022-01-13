@@ -1,39 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igraph: 0.9.5 -> 0.9.6
-Date: Thu, 13 Jan 2022 02:08:26 +0000
-Message-ID: <154565.c1011674692@nixpkgs.nixlore.dev>
-In-Reply-To: <154565@nixpkgs.nixlore.dev>
-References: <154565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpvScripts.sponsorblock: unstable-2020-07-05 -> unstable-2021-12-23
+Date: Thu, 13 Jan 2022 02:53:00 +0000
+Message-ID: <154563.r851202433@nixpkgs.nixlore.dev>
+In-Reply-To: <154563@nixpkgs.nixlore.dev>
+References: <154563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154565#issuecomment-1011674692
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154563#pullrequestreview-851202433
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154565` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
+LGTM, Works as part as nix is concerned.. 
 
-- python310Packages.cozy
-- python310Packages.kmapper
+Fails with `[sponsorblock] database update failed`, but that seems to be an upstream bug
 
-  16 packages built:
-
-- hal-hardware-analyzer
-- igraph
-- python310Packages.explorerscript
-- python310Packages.igraph
-- python310Packages.skytemple-dtef
-- python310Packages.skytemple-files
-- python310Packages.skytemple-ssb-debugger
-- python39Packages.cozy
-- python39Packages.explorerscript
-- python39Packages.igraph
-- python39Packages.kmapper
-- python39Packages.scikit-tda
-- python39Packages.skytemple-dtef
-- python39Packages.skytemple-files
-- python39Packages.skytemple-ssb-debugger
-- skytemple
+Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
