@@ -1,47 +1,44 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] pantheon.elementary-screenshot: pull upstream fix for meson 0.61
-Date: Thu, 13 Jan 2022 04:19:24 +0000
-Message-ID: <154837.patch.d277f1354abf@nixpkgs.nixlore.dev>
-In-Reply-To: <154837@nixpkgs.nixlore.dev>
-References: <154837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] losslesscut-bin: 3.46.2 -> 3.48.2, refactor expression, and add aarch64-darwin support
+Date: Thu, 13 Jan 2022 04:37:15 +0000
+Message-ID: <154838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154837/commits/d277f1354abf9d4d86c54f1c4caa61c78e0720a5
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154838
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i18n.merge_file has been ignoring positional arguments for a time and explicitly rejects with error since meson 0.61
----
- .../pantheon/apps/elementary-screenshot/default.nix    | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Motivation for this change
+This PR contains refactoring of the build expression into the pattern of #108400, hoping to make it cleaner and more overridable.
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-index 176c2919be04..9e65a562875a 100644
---- a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , nix-update-script
- , pkg-config
- , meson
-@@ -28,6 +29,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-n+L08C/W5YnHZ5P3F1NGUYE2SH94sc4+kr1x+wXZ+cw=";
-   };
- 
-+  patches = [
-+    # Fix build with meson 0.61
-+    # https://github.com/elementary/screenshot/pull/241
-+    (fetchpatch {
-+      url = "https://github.com/elementary/screenshot/commit/80a5d942e813dd098e1ef0f6629b81d2ccef05ae.patch";
-+      sha256 = "sha256-jOQuzUJvsjqytplLcW9BeIxzi9+/k2GFa4hHVZ3+wts=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     desktop-file-utils
-     meson
+The file `losslesscut-bin/appimage.nix` is renamed to `losslesscut-bin/build-from-appimage.nix` to avoid confusion (see #154479).
+
+Closes #176962
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154838
+base-commit: 8ae8a3769e0703c991c4cbbad753e8bac0a6a5f1
