@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.urllib3: 1.26.7 -> 1.26.8
-Date: Thu, 13 Jan 2022 08:30:07 +0000
-Message-ID: <154205.merged.1642062607@nixpkgs.nixlore.dev>
-In-Reply-To: <154205@nixpkgs.nixlore.dev>
-References: <154205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vyper: 0.3.0 -> 0.3.1
+Date: Thu, 13 Jan 2022 08:53:57 +0000
+Message-ID: <154444.c1011925607@nixpkgs.nixlore.dev>
+In-Reply-To: <154444@nixpkgs.nixlore.dev>
+References: <154444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154205
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154444#issuecomment-1011925607
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as adc3ba775c72217fdc4e3370d1e593ff7b299330.
+Now it won't build on x86_64-linux: https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.vyper.x86_64-linux
