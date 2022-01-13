@@ -1,27 +1,15 @@
 From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-drawio-filter: init at 1.0
-Date: Thu, 13 Jan 2022 08:28:25 +0000
-Message-ID: <154785.rc783731195@nixpkgs.nixlore.dev>
-In-Reply-To: <154785.rc783326056@nixpkgs.nixlore.dev>
-References: <154785@nixpkgs.nixlore.dev> <154785.rc783326056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: add prompt to shell_interact()
+Date: Thu, 13 Jan 2022 08:30:41 +0000
+Message-ID: <154804.c1011909070@nixpkgs.nixlore.dev>
+In-Reply-To: <154804@nixpkgs.nixlore.dev>
+References: <154804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154785#discussion_r783731195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154804#issuecomment-1011909070
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pandoc-drawio-filter/default.nix b/pkgs/tools/misc/pandoc-drawio-filter/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +buildPythonApplication {
-> +  name = "pandoc-drawio-filter";
-> +  version = tag;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "tfc";
-> +    repo = "pandoc-drawio-filter";
-> +    rev = tag;
-
-i prefer to avoid `rec` attrsets.
+can you plz elaborate what behavior this patch is expected to fix and launch some of the tests that are most likely depending on this code?
