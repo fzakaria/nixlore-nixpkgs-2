@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_wireplumber:_0.4.6_=E2=86=92_0.4.7?=
-Date: Thu, 13 Jan 2022 14:05:39 +0000
-Message-ID: <154881.c1012167181@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jan 2022 14:06:39 +0000
+Message-ID: <154881.c1012168069@nixpkgs.nixlore.dev>
 In-Reply-To: <154881@nixpkgs.nixlore.dev>
 References: <154881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154881#issuecomment-1012167181
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154881#issuecomment-1012168069
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff and changelog lgtm, but selecting the default device seems to be broken in this version?
+Huh. It's been the opposite for me?
