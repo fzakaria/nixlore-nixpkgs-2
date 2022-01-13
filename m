@@ -1,45 +1,27 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv/darwin: fix for curl with zstd and idn2
-Date: Thu, 13 Jan 2022 10:01:46 +0000
-Message-ID: <154868.patch.7673650020d6@nixpkgs.nixlore.dev>
-In-Reply-To: <154868@nixpkgs.nixlore.dev>
-References: <154868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ergochat: init at 2.9.1 (+ module/test)
+Date: Thu, 13 Jan 2022 10:04:29 +0000
+Message-ID: <154805.rc783807360@nixpkgs.nixlore.dev>
+In-Reply-To: <154805.rc783564611@nixpkgs.nixlore.dev>
+References: <154805@nixpkgs.nixlore.dev> <154805.rc783564611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154868/commits/7673650020d6b35cc1ad8bd76c2caac590133134
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154805#discussion_r783807360
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `curlMinimal` is to be used throughout the early bootstrap
-stages. The final stage will allow the new references of the `curl`.
+> diff --git a/nixos/modules/services/networking/ergochat.nix b/nixos/modules/services/networking/ergochat.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +
+> +    environment.etc."ergo.yaml".source = configFile;
+> +    services.ergochat.settings =
+> +      lib.mapAttrsRecursive (_: lib.mkDefault) options.services.ergochat.settings.default;
+> +    systemd.services.ergochat = {
+> +      description = "Ergo IRC daemon";
+> +      wantedBy = [ "multi-user.target" ];
+> +      # reload currently not working as expected
 
-Fixes: 29526bc2 ('curl: IDN support requires libidn2 package')
----
- pkgs/stdenv/darwin/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 24ad0cb6959f..a6f927c287da 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -399,6 +399,8 @@ rec {
-       persistent = self: super: with prevStage; {
-         cmake = super.cmakeMinimal;
- 
-+        curl = super.curlMinimal;
-+
-         inherit pbzx cpio;
- 
-         python3 = super.python3Minimal;
-@@ -755,6 +757,9 @@ rec {
-         darwin.binutils
-         darwin.binutils.bintools
-         curl.out
-+        zstd.out
-+        libidn2.out
-+        libunistring.out
-         openssl.out
-         libssh2.out
-         nghttp2.lib
+better now?
