@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2022-01-11 -> 2022-01-14
-Date: Fri, 14 Jan 2022 22:12:18 +0000
-Message-ID: <155047.c1013508139@nixpkgs.nixlore.dev>
-In-Reply-To: <155047@nixpkgs.nixlore.dev>
-References: <155047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.15.9 -> 1.15.10
+Date: Fri, 14 Jan 2022 22:18:11 +0000
+Message-ID: <155031.c1013510911@nixpkgs.nixlore.dev>
+In-Reply-To: <155031@nixpkgs.nixlore.dev>
+References: <155031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155047#issuecomment-1013508139
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155031#issuecomment-1013510911
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155047` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- exploitdb
+@mohe2015  not fetching directly from the git repo, because that lacks several vendor files for the web UI
