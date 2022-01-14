@@ -1,84 +1,52 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos/tasks/lvm: add vdo support
-Date: Fri, 14 Jan 2022 04:26:55 +0000
-Message-ID: <154981.patch.397f065cb4cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] (k)vdo: 8.1.1.287 -> 8.1.1.360
+Date: Fri, 14 Jan 2022 04:26:56 +0000
+Message-ID: <154981.patch.29350716d490@nixpkgs.nixlore.dev>
 In-Reply-To: <154981@nixpkgs.nixlore.dev>
 References: <154981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981/commits/397f065cb4cb8eba426d5719d75c45c24f5e05dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981/commits/29350716d490d390c04ba31a8967211f0f82455f
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/lvm.nix | 32 ++++++++++++++++++++++++++++++--
- 1 file changed, 30 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kvdo/default.nix | 2 +-
+ pkgs/os-specific/linux/vdo/default.nix  | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
-index 35316603c38f..3d48ba492c47 100644
---- a/nixos/modules/tasks/lvm.nix
-+++ b/nixos/modules/tasks/lvm.nix
-@@ -7,17 +7,18 @@ in {
-   options.services.lvm = {
-     package = mkOption {
-       type = types.package;
--      default = if cfg.dmeventd.enable then pkgs.lvm2_dmeventd else pkgs.lvm2;
-+      default = pkgs.lvm2;
-       internal = true;
-       defaultText = literalExpression "pkgs.lvm2";
-       description = ''
-         This option allows you to override the LVM package that's used on the system
-         (udev rules, tmpfiles, systemd services).
--        Defaults to pkgs.lvm2, or pkgs.lvm2_dmeventd if dmeventd is enabled.
-+        Defaults to pkgs.lvm2, pkgs.lvm2_dmeventd if dmeventd or pkgs.lvm2_vdo if vdo is enabled.
-       '';
-     };
-     dmeventd.enable = mkEnableOption "the LVM dmevent daemon";
-     boot.thin.enable = mkEnableOption "support for booting from ThinLVs";
-+    boot.vdo.enable = mkEnableOption "support for booting from VDOLVs";
+diff --git a/pkgs/os-specific/linux/kvdo/default.nix b/pkgs/os-specific/linux/kvdo/default.nix
+index 88343e1c8b09..74895e11bd5a 100644
+--- a/pkgs/os-specific/linux/kvdo/default.nix
++++ b/pkgs/os-specific/linux/kvdo/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     owner = "dm-vdo";
+     repo = "kvdo";
+     rev = version;
+-    sha256 = "1plzvw68x16q8a65cyy0pbycajrl03siyh3yh7qr8kmd2i1p1mxc";
++    sha256 = "1xl7dwcqx00w1gbpb6vlkn8nchyfj1fsc8c06vgda0sgxp7qs5gn";
    };
  
-   config = mkMerge [
-@@ -40,6 +41,7 @@ in {
-       environment.etc."lvm/lvm.conf".text = ''
-         dmeventd/executable = "${cfg.package}/bin/dmeventd"
-       '';
-+      services.lvm.package = mkDefault pkgs.lvm2_dmeventd;
-     })
-     (mkIf cfg.boot.thin.enable {
-       boot.initrd = {
-@@ -61,6 +63,32 @@ in {
-       environment.etc."lvm/lvm.conf".text = concatMapStringsSep "\n"
-         (bin: "global/${bin}_executable = ${pkgs.thin-provisioning-tools}/bin/${bin}")
-         [ "thin_check" "thin_dump" "thin_repair" "cache_check" "cache_dump" "cache_repair" ];
-+
-+      environment.systemPackages = [ pkgs.thin-provisioning-tools ];
-+    })
-+    (mkIf cfg.boot.vdo.enable {
-+      boot = {
-+        initrd = {
-+          kernelModules = [ "kvdo" ];
-+
-+          extraUtilsCommands = ''
-+            for BIN in ${pkgs.vdo}/bin/*; do
-+              copy_bin_and_libs $BIN
-+            done
-+          '';
-+
-+          extraUtilsCommandsTest = ''
-+            ls ${pkgs.vdo}/bin/ | while read BIN; do
-+              $out/bin/$(basename $BIN) --help > /dev/null
-+            done
-+          '';
-+        };
-+        extraModulePackages = [ config.boot.kernelPackages.kvdo ];
-+      };
-+
-+      services.lvm.package = mkOverride 999 pkgs.lvm2_vdo;  # this overrides mkDefault
-+
-+      environment.systemPackages = [ pkgs.vdo ];
-     })
-     (mkIf (cfg.dmeventd.enable || cfg.boot.thin.enable) {
-       boot.initrd.preLVMCommands = ''
+   dontConfigure = true;
+diff --git a/pkgs/os-specific/linux/vdo/default.nix b/pkgs/os-specific/linux/vdo/default.nix
+index 522468c57e2f..1904445d4c2c 100644
+--- a/pkgs/os-specific/linux/vdo/default.nix
++++ b/pkgs/os-specific/linux/vdo/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vdo";
+-  version = "8.1.1.287";  # kvdo uses this!
++  version = "8.1.1.360";  # kvdo uses this!
+ 
+   src = fetchFromGitHub {
+     owner = "dm-vdo";
+     repo = pname;
+     rev = version;
+-    sha256 = "1dmfz1rfc7hzqbqmhlk0x4vsp7jivww19gmj5z1gg4fsl9g26wn8";
++    sha256 = "1zp8aaw0diramnlx5z96jcpbm6x0r204xf1vwq6k21rzcazczkwv";
+   };
+ 
+   nativeBuildInputs = [
