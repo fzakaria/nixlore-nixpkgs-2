@@ -1,36 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.quantities: 0.12.5 -> 0.13.0
-Date: Fri, 14 Jan 2022 01:06:33 +0000
-Message-ID: <154969.patch.3883eac93975@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.rdflib: 6.0.2 -> 6.1.1
+Date: Fri, 14 Jan 2022 01:06:34 +0000
+Message-ID: <154969.patch.d0306185536c@nixpkgs.nixlore.dev>
 In-Reply-To: <154969@nixpkgs.nixlore.dev>
 References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/3883eac939756f053ac9251a7224bfa75671f4e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/d0306185536c1753216c4830287e0d6c4bcd6d47
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/quantities/default.nix | 4 ++--
+ pkgs/development/python-modules/rdflib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/quantities/default.nix b/pkgs/development/python-modules/quantities/default.nix
-index 28e08eade43d..48cc70d5f2af 100644
---- a/pkgs/development/python-modules/quantities/default.nix
-+++ b/pkgs/development/python-modules/quantities/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/rdflib/default.nix b/pkgs/development/python-modules/rdflib/default.nix
+index 2ffe190a4720..f107435a78bd 100644
+--- a/pkgs/development/python-modules/rdflib/default.nix
++++ b/pkgs/development/python-modules/rdflib/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "quantities";
--  version = "0.12.5";
-+  version = "0.13.0";
+   pname = "rdflib";
+-  version = "6.0.2";
++  version = "6.1.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "67546963cb2a519b1a4aa43d132ef754360268e5d551b43dd1716903d99812f0";
-+    sha256 = "0fde20115410de21cefa786f3aeae69c1b51bb19ee492190324c1da705e61a81";
+-    sha256 = "sha256-YTauBWABR07ir/X8W5VuYqEcOpxmuw89nAqqX7tWhU4=";
++    sha256 = "8dbfa0af2990b98471dacbc936d6494c997ede92fd8ed693fb84ee700ef6f754";
    };
  
    propagatedBuildInputs = [
