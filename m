@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elgato: 2.2.0 -> 3.0.0
-Date: Fri, 14 Jan 2022 21:19:17 +0000
-Message-ID: <154922.c1013480384@nixpkgs.nixlore.dev>
-In-Reply-To: <154922@nixpkgs.nixlore.dev>
-References: <154922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: 0.103.3 -> 0.103.5
+Date: Fri, 14 Jan 2022 21:26:54 +0000
+Message-ID: <155019.r853395759@nixpkgs.nixlore.dev>
+In-Reply-To: <155019@nixpkgs.nixlore.dev>
+References: <155019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154922#issuecomment-1013480384
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155019#pullrequestreview-853395759
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build home-assistant
+Approved.
+
+Result of `nixpkgs-review pr 155019` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- clamav
+
+Builds and basic `clamscan` usage is ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
