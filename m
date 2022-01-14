@@ -1,31 +1,19 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-boot: fix error output
-Date: Fri, 14 Jan 2022 22:53:50 +0000
-Message-ID: <155054.patch.87502df43b24@nixpkgs.nixlore.dev>
-In-Reply-To: <155054@nixpkgs.nixlore.dev>
-References: <155054@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop crashes when using command-line switches to enable wayland
+Date: Fri, 14 Jan 2022 22:55:12 +0000
+Message-ID: <155050.c1013527930@nixpkgs.nixlore.dev>
+In-Reply-To: <155050@nixpkgs.nixlore.dev>
+References: <155050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155054/commits/87502df43b246c020ff47e99e1d06c4fbb36022f
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155050#issuecomment-1013527930
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../system/boot/loader/systemd-boot/systemd-boot-builder.py     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Oh, interesting, I only noticed this issue starting with 2.27.1 (occasionally) and with 2.28.0 it crashes persistently on my system. I therefore blocked the updates for now but apparently that was already too late then: https://github.com/NixOS/nixpkgs/pull/154003
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 2980b4ba6857..adc893063098 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -271,7 +271,7 @@ def main() -> None:
-             if os.readlink(system_dir(*gen)) == args.default_config:
-                 write_loader_conf(*gen)
-         except OSError as e:
--            print("ignoring profile '{}' in the list of boot entries because of the following error:\n{}".format(profile, e), file=sys.stderr)
-+            print("ignoring generation '{}' in the list of boot entries because of the following error:\n{}".format(*gen, e), file=sys.stderr)
- 
-     for root, _, files in os.walk('@efiSysMountPoint@/efi/nixos/.extra-files', topdown=False):
-         relative_root = root.removeprefix("@efiSysMountPoint@/efi/nixos/.extra-files").removeprefix("/")
+2.27.0 was running on my system without XWayland but it might need multiple attempts (it's possible that it might've crashed once during startup but then it worked three times in a row or so - I'm not sure anymore) or it depends on some other factors.
+
+Unfortunately it might be a bigger issue coming from Chromium's Ozone/Wayland. It doesn't sound promising that it also affects other distros. I should have time tomorrow to take a closer look. Thanks for your report and the link.
