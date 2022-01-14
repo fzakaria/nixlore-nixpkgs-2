@@ -1,53 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.hahomematic: 0.21.2 -> 0.27.0
-Date: Fri, 14 Jan 2022 00:04:08 +0000
-Message-ID: <154959.patch.cf710999c638@nixpkgs.nixlore.dev>
-In-Reply-To: <154959@nixpkgs.nixlore.dev>
-References: <154959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.rich: 10.16.2 -> 11.0.0
+Date: Fri, 14 Jan 2022 00:06:31 +0000
+Message-ID: <154858.c1012629268@nixpkgs.nixlore.dev>
+In-Reply-To: <154858@nixpkgs.nixlore.dev>
+References: <154858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154959/commits/cf710999c63893957b1d1e01f1062af9a2c6b181
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154858#issuecomment-1012629268
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hahomematic/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index c20ff49b5cb0..58f3224e70a2 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -5,6 +5,7 @@
- , pydevccu
- , pytest-aiohttp
- , pytestCheckHook
-+, python-slugify
- , pythonOlder
- , voluptuous
- , websocket-client
-@@ -13,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "0.21.2";
-+  version = "0.27.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -22,11 +23,12 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-oD4HXdzlQJZ/+ceF9zfmGs6S8DEVoxzLv5h/IURJnOY=";
-+    sha256 = "sha256-RPUj0We1nsKgAl1DTpa3pCD7gMm590N00+xwOVFIOaw=";
-   };
- 
-   propagatedBuildInputs = [
-     aiohttp
-+    python-slugify
-     voluptuous
-   ];
- 
+On macos 10.15:
+```
+builder for '/nix/store/mdifm752nq49rayx2ba2dnv4s2cywbwb-python3.9-surepy-0.7.2.drv' failed with exit code 1; last 10 log lines:
+  Finished creating a wheel...
+  Finished executing pipBuildPhase
+  installing
+  Executing pipInstallPhase
+  /private/tmp/nix-build-python3.9-surepy-0.7.2.drv-0/source/dist /private/tmp/nix-build-python3.9-surepy-0.7.2.drv-0/source
+  Processing ./surepy-0.7.2-py3-none-any.whl
+  Requirement already satisfied: requests<3.0.0,>=2.24.0 in /nix/store/9fyqqkr23q0n7hw4l2imrsjmx3dh86yz-python3.9-requests-2.26.0/lib/python3.9/site-packages (from surepy==0.7.2) (2.26.0)
+  Requirement already satisfied: aiohttp[speedups]>=3.7.4 in /nix/store/bd1gvg6mihhh1zcbf77czf2yafgw150v-python3.9-aiohttp-3.8.1/lib/python3.9/site-packages (from surepy==0.7.2) (3.8.1)
+  ERROR: Could not find a version that satisfies the requirement rich<11.0.0,>=10.1.0 (from surepy) (from versions: none)
+  ERROR: No matching distribution found for rich<11.0.0,>=10.1.0
+```
