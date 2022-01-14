@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] more terraform cleanup
-Date: Fri, 14 Jan 2022 20:06:35 +0000
-Message-ID: <154936.c1013439629@nixpkgs.nixlore.dev>
-In-Reply-To: <154936@nixpkgs.nixlore.dev>
-References: <154936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ergochat: init at 2.9.1 (+ module/test)
+Date: Fri, 14 Jan 2022 20:07:15 +0000
+Message-ID: <154805.r853339966@nixpkgs.nixlore.dev>
+In-Reply-To: <154805@nixpkgs.nixlore.dev>
+References: <154805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154936#issuecomment-1013439629
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154805#pullrequestreview-853339966
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: 4z3 <4z3@users.noreply.github.com>
