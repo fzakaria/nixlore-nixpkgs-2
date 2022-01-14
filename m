@@ -1,39 +1,30 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux/hardened/patches/5.4: 5.4.170-hardened1 -> 5.4.171-hardened1
-Date: Fri, 14 Jan 2022 02:28:46 +0000
-Message-ID: <154976.patch.e19681509b81@nixpkgs.nixlore.dev>
-In-Reply-To: <154976@nixpkgs.nixlore.dev>
-References: <154976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] extlinux-conf-builder: specialisations entries
+Date: Fri, 14 Jan 2022 02:30:25 +0000
+Message-ID: <154952.rc784466929@nixpkgs.nixlore.dev>
+In-Reply-To: <154952.rc784464143@nixpkgs.nixlore.dev>
+References: <154952@nixpkgs.nixlore.dev> <154952.rc784464143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154976/commits/e19681509b81005eff58ea063c8d2669642aaf36
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154952#discussion_r784466929
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+> @@ -141,7 +141,13 @@ if [ "$numGenerations" -gt 0 ]; then
+>              | sort -n -r \
+>              | head -n $numGenerations); do
+>          link=/nix/var/nix/profiles/system-$generation-link
+> -        addEntry $link $generation
+> +        addEntry $link "${generation}-default"
+> +        for specialisation in $(
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 6d85e4c6baca..cf2af670ce32 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -42,11 +42,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.170-hardened1.patch",
--            "sha256": "0sy1114vw8lrbf4a1p3skg67am1f9bvl15d81mplx2bd98cpx0y8",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.170-hardened1/linux-hardened-5.4.170-hardened1.patch"
-+            "name": "linux-hardened-5.4.171-hardened1.patch",
-+            "sha256": "1wq9r5bs42zyc06zac59rfl1987lwrwm4vi7wnmgvd4ygmvibc8k",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.171-hardened1/linux-hardened-5.4.171-hardened1.patch"
-         },
--        "sha256": "0b1qdmp2q0lpngfvvnwb248cnqn9akk2z4xawrfwziszrzh797xh",
--        "version": "5.4.170"
-+        "sha256": "0n29bd1kv4rk3ji05vkvxkrzyzq50dxk0zsnk7r5lj45gpnwig5g",
-+        "version": "5.4.171"
-     }
- }
+I think just quoting the `link` value would be sufficient.
+
+line 148: `link="/nix/...$specialisation"`
+
+would guard against that, regardless, I think. LMK, if you think that's sufficient and I'll make the change.
+
+(I don't know if nix attr names can have spaces or not.)
