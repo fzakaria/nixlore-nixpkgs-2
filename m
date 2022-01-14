@@ -1,30 +1,35 @@
-From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] root: Explicit specify -Dtmva=ON
-Date: Fri, 14 Jan 2022 14:31:33 +0000
-Message-ID: <155013.patch.cc5ffb3de43f@nixpkgs.nixlore.dev>
-In-Reply-To: <155013@nixpkgs.nixlore.dev>
-References: <155013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.amqtt: 0.10.0 -> unstable-2022-01-11
+Date: Fri, 14 Jan 2022 14:45:46 +0000
+Message-ID: <155008.c1013188787@nixpkgs.nixlore.dev>
+In-Reply-To: <155008@nixpkgs.nixlore.dev>
+References: <155008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155013/commits/cc5ffb3de43f93be6e065963a93a34f294c01022
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155008#issuecomment-1013188787
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/root/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 155008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-index 2f75b7dfd982..9962b1ce60f5 100644
---- a/pkgs/applications/science/misc/root/default.nix
-+++ b/pkgs/applications/science/misc/root/default.nix
-@@ -157,6 +157,7 @@ stdenv.mkDerivation rec {
-     "-Droot7=OFF"
-     "-Dsqlite=OFF"
-     "-Dssl=OFF"
-+    "-Dtmva=ON"
-     "-Dvdt=OFF"
-     "-Dwebgui=OFF"
-     "-Dxml=ON"
+  17 packages built:
+
+- home-assistant
+- python310Packages.amqtt
+- python310Packages.consonance
+- python310Packages.dissononce
+- python310Packages.junos-eznc
+- python310Packages.pytest-logdog
+- python310Packages.roombapy
+- python310Packages.transitions
+- python310Packages.yowsup
+- python39Packages.amqtt
+- python39Packages.consonance
+- python39Packages.dissononce
+- python39Packages.junos-eznc
+- python39Packages.pytest-logdog
+- python39Packages.roombapy
+- python39Packages.transitions
+- python39Packages.yowsup
