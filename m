@@ -1,37 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.types-requests: 2.27.6 -> 2.27.7
-Date: Fri, 14 Jan 2022 01:07:18 +0000
-Message-ID: <154969.patch.f4df88d1c9e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.types-typed-ast: 1.5.1 -> 1.5.2
+Date: Fri, 14 Jan 2022 01:07:19 +0000
+Message-ID: <154969.patch.e8213b3ad205@nixpkgs.nixlore.dev>
 In-Reply-To: <154969@nixpkgs.nixlore.dev>
 References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/f4df88d1c9e44a686fb5da81352ab1da769a3de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/e8213b3ad205fa1777ecb794e3f358fc45d1a43d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-requests/default.nix | 4 ++--
+ pkgs/development/python-modules/types-typed-ast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
-index 21498135916d..aa7513ca7e91 100644
---- a/pkgs/development/python-modules/types-requests/default.nix
-+++ b/pkgs/development/python-modules/types-requests/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/development/python-modules/types-typed-ast/default.nix b/pkgs/development/python-modules/types-typed-ast/default.nix
+index 4962f2d02e3a..e08450c6a3e7 100644
+--- a/pkgs/development/python-modules/types-typed-ast/default.nix
++++ b/pkgs/development/python-modules/types-typed-ast/default.nix
+@@ -5,12 +5,12 @@
  
  buildPythonPackage rec {
-   pname = "types-requests";
--  version = "2.27.6";
-+  version = "2.27.7";
+   pname = "types-typed-ast";
+-  version = "1.5.1";
++  version = "1.5.2";
    format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-Xg3Ggem/rbXB0X9j0p9tE9Ke8ol9MMuceShbNKFlX9c=";
-+    sha256 = "f38bd488528cdcbce5b01dc953972f3cead0d060cfd9ee35b363066c25bab13c";
+-    hash = "sha256-UQ876qlUkrNUTWfoFYGvopA8dktwiJ/82yhubGJn0pc=";
++    hash = "sha256-bY/S6pCDbLQxEayKrnzYZOCYWTyT7M66kP5G1rewxz4=";
    };
  
-   propagatedBuildInputs = [
+   # Module doesn't have tests
