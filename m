@@ -1,34 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update TLP to 1.5.0
-Date: Fri, 14 Jan 2022 20:06:34 +0000
-Message-ID: <155032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] more terraform cleanup
+Date: Fri, 14 Jan 2022 20:06:35 +0000
+Message-ID: <154936.c1013439629@nixpkgs.nixlore.dev>
+In-Reply-To: <154936@nixpkgs.nixlore.dev>
+References: <154936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155032
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154936#issuecomment-1013439629
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: tlp
-
-current version: 1.4.0
-desired version: 1.5.0
-
-###### Notify maintainers
-
-maintainers: @abbradar @lovesegfault
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/155032
+Result of `nixpkgs-review pr 154936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
