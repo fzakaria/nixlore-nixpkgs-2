@@ -1,25 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: 0.103.3 -> 0.103.5
-Date: Fri, 14 Jan 2022 21:26:54 +0000
-Message-ID: <155019.r853395759@nixpkgs.nixlore.dev>
-In-Reply-To: <155019@nixpkgs.nixlore.dev>
-References: <155019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: cleanup
+Date: Fri, 14 Jan 2022 21:27:17 +0000
+Message-ID: <154839.r853396012@nixpkgs.nixlore.dev>
+In-Reply-To: <154839@nixpkgs.nixlore.dev>
+References: <154839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155019#pullrequestreview-853395759
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154839#pullrequestreview-853396012
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 155019` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- clamav
-
-Builds and basic `clamscan` usage is ok
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
