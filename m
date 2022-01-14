@@ -1,29 +1,25 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphia: mark as broken on darwin
-Date: Fri, 14 Jan 2022 08:39:27 +0000
-Message-ID: <154989.patch.2b9f8eb0a27d@nixpkgs.nixlore.dev>
-In-Reply-To: <154989@nixpkgs.nixlore.dev>
-References: <154989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] ocamlPackages.ppxlib: 0.23.0 -> 0.24.0
+Date: Fri, 14 Jan 2022 08:46:01 +0000
+Message-ID: <154901.rc784658830@nixpkgs.nixlore.dev>
+In-Reply-To: <154901.rc784114661@nixpkgs.nixlore.dev>
+References: <154901@nixpkgs.nixlore.dev> <154901.rc784114661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154989/commits/2b9f8eb0a27df820dc2ab77231e9c816cc95ad41
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901#discussion_r784658830
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/graphia/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
+> @@ -2,7 +2,7 @@
+>  , version ?
+>    if lib.versionAtLeast ocaml.version "4.07"
+>    then if lib.versionAtLeast ocaml.version "4.08"
+> -  then "0.23.0" else "0.15.0" else "0.13.0"
+> +  then "0.24.0" else "0.15.0" else "0.13.0"
 
-diff --git a/pkgs/applications/science/misc/graphia/default.nix b/pkgs/applications/science/misc/graphia/default.nix
-index 4b45a3c06fe1..4f452c96b8e7 100644
---- a/pkgs/applications/science/misc/graphia/default.nix
-+++ b/pkgs/applications/science/misc/graphia/default.nix
-@@ -29,5 +29,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Only;
-     maintainers = [ maintainers.bgamari ];
-     platforms = platforms.all;
-+    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/graphia.x86_64-darwin
-   };
- }
+You can try by yourself and see what fails.
+
+Something that comes to mind is the version of `sexplib0` that is packaged in `nixpkgs` for OCaml < 4.07
