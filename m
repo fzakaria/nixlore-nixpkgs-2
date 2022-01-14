@@ -1,29 +1,43 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "elizagamedev" <elizagamedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgadmin4: init at 6.3
-Date: Fri, 14 Jan 2022 08:52:28 +0000
-Message-ID: <154764.rc784663166@nixpkgs.nixlore.dev>
-In-Reply-To: <154764.rc783936151@nixpkgs.nixlore.dev>
-References: <154764@nixpkgs.nixlore.dev> <154764.rc783936151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] inklecate: switch to source release
+Date: Fri, 14 Jan 2022 08:57:05 +0000
+Message-ID: <154991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154764#discussion_r784663166
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154991
+X-GitHub-Login: elizagamedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
-> @@ -33,17 +33,17 @@ buildPythonPackage rec {
-> [...]
->      # test_fork-after_monkey_patch fails on aarch64 on hydra only
->      #   AssertionError: Expected single line "pass" in stdout
-> -    nosetests --exclude test_getaddrinfo --exclude test_hosts_no_network --exclude test_fork_after_monkey_patch
-> -
-> +    # test_dns_methods_are_green fails on x86_64
-> +    #   AssertionError: Expected single line "pass" in stdout
-> +    nosetests --exclude test_getaddrinfo --exclude test_hosts_no_network --exclude test_fork_after_monkey_patch \
-> +    --exclude test_dns_methods_are_green
+###### Motivation for this change
+Previously, inklecate was downloading an all-in-one release binary
+directly from Github without patching it, resulting in it not being able
+to execute on NixOS. Switching to a source-based derivation fixes this
+problem.
 
-It didn't build on my two x86_64 systems w/o excluding this test. 
-I started working on the old PR, which was based on an old revision of the master branch of nixpkgs. Something must have changed, because now it isn't necessary anymore. 
-I reverted the change.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154991
+base-commit: d4cc90aea59dfc7738532cd10266f607e3f76e05
