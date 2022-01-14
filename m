@@ -1,25 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.2.2 -> 0.3.1
-Date: Fri, 14 Jan 2022 08:58:50 +0000
-Message-ID: <154815.rc784667543@nixpkgs.nixlore.dev>
-In-Reply-To: <154815.patch.1a8e642df519@nixpkgs.nixlore.dev>
-References: <154815@nixpkgs.nixlore.dev> <154815.patch.1a8e642df519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-21.11] Update Electron
+Date: Fri, 14 Jan 2022 09:00:05 +0000
+Message-ID: <154990.c1012930400@nixpkgs.nixlore.dev>
+In-Reply-To: <154990@nixpkgs.nixlore.dev>
+References: <154990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154815#discussion_r784667543
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154990#issuecomment-1012930400
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-> @@ -35,7 +35,7 @@ buildGoModule rec {
->      description = "Container runtimes on MacOS with minimal setup";
->      homepage = "https://github.com/abiosoft/colima";
->      license = licenses.mit;
-> -    platforms = platforms.darwin;
-> +    platforms = with platforms; darwin ++ linux;
-
-It can be removed, it is the default for `buildGoModule`.
-```suggestion
-```
+@GrahamcOfBorg build electron_13 electron_14 electron_15 electron_16
