@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable BPF_UNPRIV_DEFAULT_OFF on 5.10 and later
-Date: Fri, 14 Jan 2022 15:06:51 +0000
-Message-ID: <154994.c1013206917@nixpkgs.nixlore.dev>
-In-Reply-To: <154994@nixpkgs.nixlore.dev>
-References: <154994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: add cachix-agent service
+Date: Fri, 14 Jan 2022 15:08:07 +0000
+Message-ID: <155009.r853016413@nixpkgs.nixlore.dev>
+In-Reply-To: <155009@nixpkgs.nixlore.dev>
+References: <155009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154994#issuecomment-1013206917
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155009#pullrequestreview-853016413
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To clarify what upstream thinks about this: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=8a03e56b253e9691c90bc52ca199323d71b96204
+did you intentionally not add this to `module-list.nix`? :)
