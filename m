@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zxing-cpp: 1.1.1 -> 1.2.0
-Date: Fri, 14 Jan 2022 03:20:21 +0000
-Message-ID: <154975.r852453143@nixpkgs.nixlore.dev>
-In-Reply-To: <154975@nixpkgs.nixlore.dev>
-References: <154975@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jan 2022 03:23:48 +0000
+Message-ID: <154975.rc784483022@nixpkgs.nixlore.dev>
+In-Reply-To: <154975.rc784482078@nixpkgs.nixlore.dev>
+References: <154975@nixpkgs.nixlore.dev> <154975.rc784482078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154975#pullrequestreview-852453143
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154975#discussion_r784483022
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/zxing-cpp/default.nix b/pkgs/development/libraries/zxing-cpp/default.nix
+> @@ -3,25 +3,36 @@
+> [...]
+>      repo = pname;
+>      rev = "v${version}";
+> -    hash = "sha256-N2FTzsjxm3EE5Wqz7xt+FS4zQ60Ow4WbdX6Eo08ktek=";
+> +    hash = "sha256-M565VNKhSmYFmCMEI9UFuHWNZWeHrf9qzZkMAw9LUr4=";
+>    };
+>  
+> +  patches = [
+> +    # adapted from https://github.com/nu-book/zxing-cpp/commit/8db14eeead45e0f1961532f55061d5e4dd0f78be
+
+Since dependencies are updated after the release of 1.2.0, the original commit introduces conflicts and cannot be applied as is.
