@@ -1,40 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.reolink: 0.56 -> 0053
-Date: Fri, 14 Jan 2022 01:06:36 +0000
-Message-ID: <154969.patch.678baa978eb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.reportlab: 3.6.3 -> 3.6.5
+Date: Fri, 14 Jan 2022 01:06:37 +0000
+Message-ID: <154969.patch.e1f7b3ac529b@nixpkgs.nixlore.dev>
 In-Reply-To: <154969@nixpkgs.nixlore.dev>
 References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/678baa978eb67dd79aa335323ca6fe24a6aea6ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/e1f7b3ac529b106ffd1967c5f2bcc45eee6591dc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/reolink/default.nix | 4 ++--
+ pkgs/development/python-modules/reportlab/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reolink/default.nix b/pkgs/development/python-modules/reolink/default.nix
-index 71f94d489aa1..69a1b11fea4c 100644
---- a/pkgs/development/python-modules/reolink/default.nix
-+++ b/pkgs/development/python-modules/reolink/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/reportlab/default.nix b/pkgs/development/python-modules/reportlab/default.nix
+index 9fac4f0c2410..82d84dc26a97 100644
+--- a/pkgs/development/python-modules/reportlab/default.nix
++++ b/pkgs/development/python-modules/reportlab/default.nix
+@@ -11,11 +11,11 @@ let
+   ft = freetype.overrideAttrs (oldArgs: { dontDisableStatic = true; });
+ in buildPythonPackage rec {
+   pname = "reportlab";
+-  version = "3.6.3";
++  version = "3.6.5";
  
- buildPythonPackage rec {
-   pname = "reolink";
--  version = "0.56";
-+  version = "0053";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "fwestenberg";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ld1KDWweaG7y7EPN6Y19PzQRGCIFAPEb6AmlXXbjgCU=";
-+    sha256 = "0qjp7n2qa9n9fdhfcgfgw89hy19z5144cxhkhmhv1xnfdiz175qd";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "be4f05230eb17b9c9c61a180ab0c89c30112da2823c77807a2a5ddba19365865";
++    sha256 = "d8fe27ad312671c9347cf5997f7c1017833fac17233f33296281ba9fa0de189a";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ glibcLocales ];
