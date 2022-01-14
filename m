@@ -1,19 +1,20 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_telescope:_0.6.1_=E2=86=92_0.7?=
-Date: Fri, 14 Jan 2022 08:51:37 +0000
-Message-ID: <154985.c1012925063@nixpkgs.nixlore.dev>
-In-Reply-To: <154985@nixpkgs.nixlore.dev>
-References: <154985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-21.11] Update Electron
+Date: Fri, 14 Jan 2022 08:51:59 +0000
+Message-ID: <154990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154985#issuecomment-1012925063
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154990
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Run on x86_64-darwin
+Bot-based backport to `release-21.11`, triggered by a label in #154978.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- telescope
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154990
+base-commit: f8be2bd9284f18df7df352f9c5540fbcbed1bfda
