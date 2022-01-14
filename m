@@ -1,15 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-21.11] Update Electron
-Date: Fri, 14 Jan 2022 09:47:25 +0000
-Message-ID: <154990.merged.1642153645@nixpkgs.nixlore.dev>
-In-Reply-To: <154990@nixpkgs.nixlore.dev>
-References: <154990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cart: adjust inputs
+Date: Fri, 14 Jan 2022 09:51:02 +0000
+Message-ID: <154993.c1012966891@nixpkgs.nixlore.dev>
+In-Reply-To: <154993@nixpkgs.nixlore.dev>
+References: <154993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154990
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154993#issuecomment-1012966891
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as fe6f208d68ac254873b659db9676d44dea9b0555.
+Result of `nixpkgs-review pr 154993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.cart
+- python39Packages.cart
