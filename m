@@ -1,15 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord fails to launch under firejail
-Date: Fri, 14 Jan 2022 17:56:14 +0000
-Message-ID: <153430.c1013336159@nixpkgs.nixlore.dev>
-In-Reply-To: <153430@nixpkgs.nixlore.dev>
-References: <153430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchinfo: init at 1.6.2
+Date: Fri, 14 Jan 2022 20:22:29 +0000
+Message-ID: <153318.c1013448682@nixpkgs.nixlore.dev>
+In-Reply-To: <153318@nixpkgs.nixlore.dev>
+References: <153318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153430#issuecomment-1013336159
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153318#issuecomment-1013448682
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems I was a bit too quick to celebrate.  The applications now launch, but they are missing fonts.
+@ofborg build python3Packages.torchinfo
