@@ -1,42 +1,52 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] root: add dependencies for TMVA
-Date: Fri, 14 Jan 2022 14:31:31 +0000
-Message-ID: <155013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] root: add openblas and lapack into buildInputs for TMVA
+Date: Fri, 14 Jan 2022 14:31:32 +0000
+Message-ID: <155013.patch.336cc50b1ffd@nixpkgs.nixlore.dev>
+In-Reply-To: <155013@nixpkgs.nixlore.dev>
+References: <155013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155013/commits/336cc50b1ffd8b6be32d2f85496686944cc66ab7
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This patch adds two dependencies of ROOT TMVA to `buildInputs`: OpenBLAS and LAPACK. The former is more performant than GSL CBLAS, the fallback when OpenBLAS is not available at build time. The latter is known as `sgemm_` at ROOT configure phase, and is required by TMVA SOFIE.
-
-This patch also enable the build of TMVA explicitly by adding `-Dtmva=ON` to `cmakeFlags`.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155013
-base-commit: 031b2960552543ca617429fe2623f727f6142503
+ pkgs/applications/science/misc/root/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index 225a81f1f66a..2f75b7dfd982 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -9,6 +9,7 @@
+ , gl2ps
+ , glew
+ , gsl
++, lapack
+ , libX11
+ , libXpm
+ , libXft
+@@ -19,6 +20,7 @@
+ , llvm_9
+ , lz4
+ , xz
++, openblas
+ , pcre
+ , nlohmann_json
+ , pkg-config
+@@ -55,11 +57,13 @@ stdenv.mkDerivation rec {
+     pcre
+     zlib
+     zstd
++    lapack
+     libxml2
+     llvm_9
+     lz4
+     xz
+     gsl
++    openblas
+     xxHash
+     libAfterImage
+     giflib
