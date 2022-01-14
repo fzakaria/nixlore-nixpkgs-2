@@ -1,31 +1,47 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.nbclient: fix interpreter compatibility
-Date: Fri, 14 Jan 2022 01:07:40 +0000
-Message-ID: <154969.patch.4b4e1ca57350@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.pyparsing: fix tests
+Date: Fri, 14 Jan 2022 01:07:41 +0000
+Message-ID: <154969.patch.e6989959140c@nixpkgs.nixlore.dev>
 In-Reply-To: <154969@nixpkgs.nixlore.dev>
 References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/4b4e1ca5735040a14c589fc2880c370f8c186d42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/e6989959140cd5f185bbd3a3cfc33d531beb68b6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nbclient/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pyparsing/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
-index 62bb1848a3ce..c5e3facc0622 100644
---- a/pkgs/development/python-modules/nbclient/default.nix
-+++ b/pkgs/development/python-modules/nbclient/default.nix
-@@ -7,7 +7,7 @@
- buildPythonPackage rec {
-   pname = "nbclient";
-   version = "0.5.10";
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
+diff --git a/pkgs/development/python-modules/pyparsing/default.nix b/pkgs/development/python-modules/pyparsing/default.nix
+index 1d3ec43bc78b..5e9326483fbe 100644
+--- a/pkgs/development/python-modules/pyparsing/default.nix
++++ b/pkgs/development/python-modules/pyparsing/default.nix
+@@ -1,9 +1,6 @@
+ { buildPythonPackage
+ , fetchFromGitHub
+ , lib
+-
+-# pythonPackages
+-, coverage
+ }:
  
-   src = fetchPypi {
-     inherit pname version;
+ buildPythonPackage rec {
+@@ -17,11 +14,10 @@ buildPythonPackage rec {
+     sha256 = "0n89ky7rx5yg09ssji8liahnyxip08hz7syc2k4pmlgs4978181a";
+   };
+ 
+-  # https://github.com/pyparsing/pyparsing/blob/847af590154743bae61a32c3dc1a6c2a19009f42/tox.ini#L6
+-  checkInputs = [ coverage ];
++  # only do unit tests, as diagram tests require railroad, which has
++  # been unmaintained since 2015
+   checkPhase = ''
+-    coverage run --branch simple_unit_tests.py
+-    coverage run --branch unitTests.py
++    python -m unittest -k 'not testEmptyExpressionsAreHandledProperly' tests/test_unit.py
+   '';
+ 
+   meta = with lib; {
