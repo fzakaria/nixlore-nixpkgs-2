@@ -1,40 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.python-socks: 2.0.0 -> 2.0.2
-Date: Fri, 14 Jan 2022 01:06:13 +0000
-Message-ID: <154969.patch.e1558324f336@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.python-utils: 2.7.0 -> 3.0.0
+Date: Fri, 14 Jan 2022 01:06:14 +0000
+Message-ID: <154969.patch.801a9c475cb8@nixpkgs.nixlore.dev>
 In-Reply-To: <154969@nixpkgs.nixlore.dev>
 References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/e1558324f336fe26bfdc2097e70db98da85a71d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/801a9c475cb86171c7ca5d7dafd46ff97da2b0a1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-socks/default.nix | 4 ++--
+ pkgs/development/python-modules/python-utils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
-index e6c2d016bb09..e11f5ff1eb53 100644
---- a/pkgs/development/python-modules/python-socks/default.nix
-+++ b/pkgs/development/python-modules/python-socks/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
+index d79f357e50e1..ee8861056860 100644
+--- a/pkgs/development/python-modules/python-utils/default.nix
++++ b/pkgs/development/python-modules/python-utils/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "python-socks";
--  version = "2.0.0";
-+  version = "2.0.2";
-   format = "setuptools";
+   pname = "python-utils";
+-  version = "2.7.0";
++  version = "3.0.0";
  
-   disabled = pythonOlder "3.6.1";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "romis2012";
+   src = fetchFromGitHub {
+     owner = "WoLpH";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-iTwlUyfTD2ZhOvBX3IDqjkeW4Z2tfKxvQjIV7GGBVJA=";
-+    sha256 = "1ixhi23x28bg45146p23z26y38rlz445xr0inwgx7avh0rs7vwfx";
+-    sha256 = "0gns9v5144cj03p7qbb3822scb6pwrlgr6niixpkynwqkcwjfg4c";
++    sha256 = "003radi605xjjxfa6fc9jih8j2l3yjkvanql20w9ppxs0v5vzm9w";
    };
  
-   propagatedBuildInputs = [
+   # disable coverage and linting
