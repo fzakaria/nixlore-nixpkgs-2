@@ -1,40 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.roonapi: 0.0.38 -> 0.0.39
-Date: Fri, 14 Jan 2022 01:06:44 +0000
-Message-ID: <154969.patch.eb72011a7486@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.s3fs: 2021.11.1 -> 2022.1.0
+Date: Fri, 14 Jan 2022 01:06:45 +0000
+Message-ID: <154969.patch.513c091ec042@nixpkgs.nixlore.dev>
 In-Reply-To: <154969@nixpkgs.nixlore.dev>
 References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/eb72011a748678506f8d4865c016f4450e996ca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/513c091ec0420771fab70164d7f133e1846f89c8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/roonapi/default.nix | 4 ++--
+ pkgs/development/python-modules/s3fs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/roonapi/default.nix b/pkgs/development/python-modules/roonapi/default.nix
-index ccc5749387b1..c9c4c9af5ba5 100644
---- a/pkgs/development/python-modules/roonapi/default.nix
-+++ b/pkgs/development/python-modules/roonapi/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
+index 22d7eb1a09f6..d90d1052282d 100644
+--- a/pkgs/development/python-modules/s3fs/default.nix
++++ b/pkgs/development/python-modules/s3fs/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "roonapi";
--  version = "0.0.38";
-+  version = "0.0.39";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+   pname = "s3fs";
+-  version = "2021.11.1";
++  version = "2022.1.0";
  
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "pavoni";
-     repo = "pyroon";
-     rev = version;
--    sha256 = "sha256-vXx7MgoGjBPdx7uKUtAVqlXphPJYt5SyuTo2JlKia60=";
-+    sha256 = "03m00qbdkm0vdflc48ds186kh9qjxqr6z602yn3l6fzj5f93zgh5";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1a9ea7596663cda3a5dc6802f11eb468b397de35a8793750e9a98c65abd1a114";
++    sha256 = "6bafc1f6b4e935ea59512c0f38d5cb9c299dbbfe738e40c3d1de8f67b4ee1fd4";
    };
  
-   nativeBuildInputs = [
+   buildInputs = [
