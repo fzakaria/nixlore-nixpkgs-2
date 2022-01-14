@@ -1,27 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.progress:_0.1.1_=E2=86=92_0.2.1?=
-Date: Fri, 14 Jan 2022 16:16:21 +0000
-Message-ID: <155014.rc784974471@nixpkgs.nixlore.dev>
-In-Reply-To: <155014.rc784929725@nixpkgs.nixlore.dev>
-References: <155014@nixpkgs.nixlore.dev> <155014.rc784929725@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_wireplumber:_0.4.6_=E2=86=92_0.4.7?=
+Date: Fri, 14 Jan 2022 16:18:17 +0000
+Message-ID: <154881.c1013264181@nixpkgs.nixlore.dev>
+In-Reply-To: <154881@nixpkgs.nixlore.dev>
+References: <154881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155014#discussion_r784974471
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154881#issuecomment-1013264181
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/terminal/default.nix b/pkgs/development/ocaml-modules/terminal/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    url = "https://github.com/CraigFe/progress/releases/download/${version}/terminal-${version}.tbz";
-> +    sha256 = "sha256:0vjqkvmpyi8kvmb4vrx3f0994rph8i9pvlrz1dyi126vlb2zbrvs";
-> +  };
-> +
-> +  propagatedBuildInputs = [ stdlib-shims uutf uucp ];
-> +
-> +  doCheck = lib.versionAtLeast ocaml.version "4.05";
-> +  checkInputs = [ alcotest fmt ];
+Sounds like a plan.
 
-Checks out.
+A slightly slower option is to watch https://src.fedoraproject.org/rpms/wireplumber/tree/rawhide and see what patches they add on top of the release. The fedora packages are AFAIK maintained by upstream themselves so they should be a safe reference for patch backporting.
