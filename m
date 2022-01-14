@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchinfo: init at 1.6.2
-Date: Fri, 14 Jan 2022 20:40:55 +0000
-Message-ID: <153318.merged.1642192855@nixpkgs.nixlore.dev>
-In-Reply-To: <153318@nixpkgs.nixlore.dev>
-References: <153318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fake-background-webcam: init at unstable-2023-05-15
+Date: Fri, 14 Jan 2022 23:00:00 +0000
+Message-ID: <153255.c1013529748@nixpkgs.nixlore.dev>
+In-Reply-To: <153255@nixpkgs.nixlore.dev>
+References: <153255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153318
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153255#issuecomment-1013529748
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b17f868724f1a6b9d11c515ac122222852979eba.
+@jonringer the build for cmapy still fails,it needs the opencv-python package, not opencv4
+
+https://pypi.org/project/opencv-python/
