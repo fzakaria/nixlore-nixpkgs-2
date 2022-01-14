@@ -1,41 +1,85 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eternal-terminal: 6.1.9 -> 6.1.11
-Date: Fri, 14 Jan 2022 22:00:11 +0000
-Message-ID: <155045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eternal-terminal: 6.1.9 -> 6.1.11
+Date: Fri, 14 Jan 2022 22:00:12 +0000
+Message-ID: <155045.patch.48b494e35f38@nixpkgs.nixlore.dev>
+In-Reply-To: <155045@nixpkgs.nixlore.dev>
+References: <155045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155045/commits/48b494e35f387397ae938d6938f7785b9a246302
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/MisterTea/EternalTerminal/releases/tag/et-v6.1.11
-https://github.com/MisterTea/EternalTerminal/releases/tag/et-v6.1.10
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155045
-base-commit: fd7e851613488b079af50cbb4217d9ad6d7cd580
+ .../networking/eternal-terminal/default.nix   | 35 +++++++++++++------
+ 1 file changed, 25 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
+index 7724d2d89fdc..96a999e27790 100644
+--- a/pkgs/tools/networking/eternal-terminal/default.nix
++++ b/pkgs/tools/networking/eternal-terminal/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , cmake
+ , gflags
+@@ -10,32 +11,46 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "eternal-terminal";
+-  version = "6.1.9";
++  version = "6.1.11";
+ 
+   src = fetchFromGitHub {
+     owner = "MisterTea";
+     repo = "EternalTerminal";
+     rev = "et-v${version}";
+-    sha256 = "0kpabxpy779ppkaqaigq0x34ymz1jcwpsa78rm6nr55mdap2xxv6";
++    hash = "sha256-cCZbG0CD5V/FTj1BuVr083EJ+BCgIcKHomNtpJb3lOo=";
+   };
+ 
+-  cmakeFlags= [
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    gflags
++    libsodium
++    openssl
++    protobuf
++    zlib
++  ];
++
++  cmakeFlags = [
+     "-DDISABLE_VCPKG=TRUE"
+     "-DDISABLE_SENTRY=TRUE"
+     "-DDISABLE_CRASH_LOG=TRUE"
+   ];
+ 
+-  CXXFLAGS = lib.optional stdenv.cc.isClang "-std=c++17";
+-  LDFLAGS = lib.optional stdenv.cc.isClang "-lc++fs";
++  CXXFLAGS = lib.optional stdenv.cc.isClang [
++    "-std=c++17"
++  ];
+ 
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ gflags openssl zlib libsodium protobuf ];
++  LDFLAGS = lib.optional stdenv.cc.isClang [
++    "-lc++fs"
++  ];
+ 
+   meta = with lib; {
+     description = "Remote shell that automatically reconnects without interrupting the session";
+-    license = licenses.asl20;
+     homepage = "https://eternalterminal.dev/";
+-    platforms = platforms.linux ++ platforms.darwin;
++    license = licenses.asl20;
+     maintainers = with maintainers; [ dezgeg pingiun ];
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
