@@ -1,27 +1,44 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgadmin4: init at 6.3
-Date: Fri, 14 Jan 2022 21:43:42 +0000
-Message-ID: <154764.rc785187548@nixpkgs.nixlore.dev>
-In-Reply-To: <154764.rc783933436@nixpkgs.nixlore.dev>
-References: <154764@nixpkgs.nixlore.dev> <154764.rc783933436@nixpkgs.nixlore.dev>
+Subject: wrong and not configurable fontpath in `xwayland` used by `gdm`
+Date: Fri, 14 Jan 2022 21:44:56 +0000
+Message-ID: <155044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154764#discussion_r785187548
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155044
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
-> @@ -0,0 +1,152 @@
-> [...]
-> +    pillow
-> +    pyotp
-> +  ];
-> +
-> +  # pgadmin offers a wide range of tests in web/regression
-> +  # unfortunately most of them require a PostgresServer in the
-> +  # test environment. Also, the data and log directories need
-> +  # to exist in the test environment.
+### Describe the bug
+The size and type of fonts displayed by xfig is not correct. At startup it gives the error "Can't load font: 8x13bold, using 6x13" and on the console
 
-How would you go about it?
+```console
+Warning: Cannot convert string "-*-times-medium-r-normal--16-*-*-*-*-*-*-*,-*-*-medium-r-normal--16-*-*-*-*-*-*-*,*--16-*" to type FontSet
+Warning: Missing charsets in String to FontSet conversion
+Warning: Cannot convert string "7x13bold" to type FontStruct
+Warning: Missing charsets in String to FontSet conversion
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install and launch xfig
+2. insert some text
+
+### Notify maintainers
+@AndersonTorres 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.4, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155044
