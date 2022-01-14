@@ -1,17 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] dpdk: add ARMv8 sandboxed build support
-Date: Fri, 14 Jan 2022 09:39:38 +0000
-Message-ID: <154977.r852711350@nixpkgs.nixlore.dev>
-In-Reply-To: <154977@nixpkgs.nixlore.dev>
-References: <154977@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_telescope:_0.6.1_=E2=86=92_0.7?=
+Date: Fri, 14 Jan 2022 09:40:55 +0000
+Message-ID: <154985.r852712640@nixpkgs.nixlore.dev>
+In-Reply-To: <154985@nixpkgs.nixlore.dev>
+References: <154985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154977#pullrequestreview-852711350
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154985#pullrequestreview-852712640
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+Reviewed-by: heph2 <heph2@users.noreply.github.com>
