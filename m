@@ -1,38 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.python-utils: 2.7.0 -> 3.0.0
-Date: Fri, 14 Jan 2022 01:06:14 +0000
-Message-ID: <154969.patch.801a9c475cb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.pytibber: 0.21.6 -> 0.22.0
+Date: Fri, 14 Jan 2022 01:06:15 +0000
+Message-ID: <154969.patch.90f30383913d@nixpkgs.nixlore.dev>
 In-Reply-To: <154969@nixpkgs.nixlore.dev>
 References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/801a9c475cb86171c7ca5d7dafd46ff97da2b0a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/90f30383913d5f401e8657b02121baf1e24a3a94
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-utils/default.nix | 4 ++--
+ pkgs/development/python-modules/pytibber/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
-index d79f357e50e1..ee8861056860 100644
---- a/pkgs/development/python-modules/python-utils/default.nix
-+++ b/pkgs/development/python-modules/python-utils/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
+index fbfd0ba030cf..784f73f71811 100644
+--- a/pkgs/development/python-modules/pytibber/default.nix
++++ b/pkgs/development/python-modules/pytibber/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "python-utils";
--  version = "2.7.0";
-+  version = "3.0.0";
+   pname = "pytibber";
+-  version = "0.21.6";
++  version = "0.22.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "WoLpH";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0gns9v5144cj03p7qbb3822scb6pwrlgr6niixpkynwqkcwjfg4c";
-+    sha256 = "003radi605xjjxfa6fc9jih8j2l3yjkvanql20w9ppxs0v5vzm9w";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pyTibber";
+     rev = version;
+-    hash = "sha256-zgiUXGso3bQ3pCD7r+VYHGBIihPwSfHibS2OZvPUb3Q=";
++    hash = "sha256-4eARNxVXtJtUC0oxym1kv5z+WkxgCHJZtN3MrIMA8+s=";
    };
  
-   # disable coverage and linting
+   propagatedBuildInputs = [
