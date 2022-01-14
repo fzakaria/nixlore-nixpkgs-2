@@ -1,40 +1,64 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deadnix: init at 0.1.3
-Date: Fri, 14 Jan 2022 19:28:08 +0000
-Message-ID: <155029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deadnix: init at 0.1.3
+Date: Fri, 14 Jan 2022 19:28:09 +0000
+Message-ID: <155029.patch.b24a2be269d0@nixpkgs.nixlore.dev>
+In-Reply-To: <155029@nixpkgs.nixlore.dev>
+References: <155029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155029/commits/b24a2be269d0780a4627e955b4abf9fd254dadbc
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add tool
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155029
-base-commit: bc9fd41f23da8edbcfc1c39bfb38198ceac5bd5b
+ pkgs/development/tools/deadnix/default.nix | 25 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/tools/deadnix/default.nix
+
+diff --git a/pkgs/development/tools/deadnix/default.nix b/pkgs/development/tools/deadnix/default.nix
+new file mode 100644
+index 000000000000..34fb92973bc6
+--- /dev/null
++++ b/pkgs/development/tools/deadnix/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, fetchFromGitHub
++, rustPlatform
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "deadnix";
++  version = "0.1.3";
++
++  src = fetchFromGitHub {
++    owner = "astro";
++    repo = "deadnix";
++    rev = "v${version}";
++    sha256 = "0ddnxmcr9fncgrqg1vvqcbx49c3lccdpb40h9rvzyldzy9xynzi7";
++  };
++
++  cargoSha256 = "19vgjv70vxgxssrxvdjwfl16bwdbdrpb2wzb3fg9vlz4fhbj2lv9";
++
++  meta = with lib; {
++    description = "Find and remove unused code in .nix source files";
++    homepage = "https://github.com/astro/deadnix";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ astro ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afa76760cd45..9d88bf53bfa0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -315,6 +315,8 @@ with pkgs;
+ 
+   deadcode = callPackage ../development/tools/deadcode { };
+ 
++  deadnix = callPackage ../development/tools/deadnix { };
++
+   each = callPackage ../tools/text/each { };
+ 
+   eclipse-mat = callPackage ../development/tools/eclipse-mat { };
