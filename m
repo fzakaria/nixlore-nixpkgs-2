@@ -1,23 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable BPF_UNPRIV_DEFAULT_OFF on 5.10 and later
-Date: Fri, 14 Jan 2022 17:44:19 +0000
-Message-ID: <154994.r853193246@nixpkgs.nixlore.dev>
-In-Reply-To: <154994@nixpkgs.nixlore.dev>
-References: <154994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cozy: remove
+Date: Fri, 14 Jan 2022 17:44:41 +0000
+Message-ID: <154903.c1013328445@nixpkgs.nixlore.dev>
+In-Reply-To: <154903@nixpkgs.nixlore.dev>
+References: <154903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154994#pullrequestreview-853193246
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154903#issuecomment-1013328445
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> is that something that is documented somewhere?
 
-I trust the kernel team more so than myself.
+From https://nixos.org/manual/nixpkgs/unstable/#python:
 
-I say we should merge it. Only really advanced users, which use BPF will notice. ( I guess downstream tools will probably be the most affected.)
-
-Maybe add a release note?
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+> Module names usually match their names on pypi.org
