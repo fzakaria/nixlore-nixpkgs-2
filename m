@@ -1,31 +1,27 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/build-vm.nix: Fix docs eval
-Date: Fri, 14 Jan 2022 18:18:47 +0000
-Message-ID: <155022.patch.8a552994d8e9@nixpkgs.nixlore.dev>
-In-Reply-To: <155022@nixpkgs.nixlore.dev>
-References: <155022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord{,-ptb,-canary}: add derivations for {x86_64,aarch64}-darwin
+Date: Fri, 14 Jan 2022 18:20:45 +0000
+Message-ID: <155020.rc785060350@nixpkgs.nixlore.dev>
+In-Reply-To: <155020.patch.8a6cde914308@nixpkgs.nixlore.dev>
+References: <155020@nixpkgs.nixlore.dev> <155020.patch.8a6cde914308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155022/commits/8a552994d8e91b206b7d807917d1bbca54ce1145
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155020#discussion_r785060350
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick fix. Might be possible to provide `extendModules`?
----
- nixos/modules/virtualisation/build-vm.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/base.nix b/pkgs/applications/networking/instant-messengers/discord/base.nix
+> @@ -1,93 +1,132 @@
+> [...]
+> -    platforms = [ "x86_64-linux" ];
+> +    installPhase = ''
+> +      mkdir -p $out/Applications
+> +      cp -r *.app $out/Applications
+> +    '';
+>    };
+> -}
+> +in if stdenv.isLinux then linux else darwin
 
-diff --git a/nixos/modules/virtualisation/build-vm.nix b/nixos/modules/virtualisation/build-vm.nix
-index 3baa84cce018..4a4694950f98 100644
---- a/nixos/modules/virtualisation/build-vm.nix
-+++ b/nixos/modules/virtualisation/build-vm.nix
-@@ -52,4 +52,7 @@ in
-     };
- 
-   };
-+
-+  # uses extendModules
-+  meta.buildDocsInSandbox = false;
- }
+I would rather move the "if linux, else darwin" logic into the default.nix and have this base.nix renamed `linux.nix`, and move the darwin builder into a `darwin.nix`
