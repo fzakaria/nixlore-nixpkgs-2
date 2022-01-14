@@ -1,31 +1,20 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/adguardhome: Fix #154775, add test
-Date: Fri, 14 Jan 2022 00:41:16 +0000
-Message-ID: <154791.c1012646822@nixpkgs.nixlore.dev>
-In-Reply-To: <154791@nixpkgs.nixlore.dev>
-References: <154791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meshtastic: 1.2.53 -> 1.2.54
+Date: Fri, 14 Jan 2022 00:44:01 +0000
+Message-ID: <154968.c1012647963@nixpkgs.nixlore.dev>
+In-Reply-To: <154968@nixpkgs.nixlore.dev>
+References: <154968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154791#issuecomment-1012646822
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154968#issuecomment-1012647963
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `adguardhome -w /tmp`, going through the setup process and just configuring it to listen on `lo` yields [this config](https://gist.github.com/CRTified/1da87d659fe3f82592f38cb1dd559591).
+Result of `nixpkgs-review pr 154968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It defaults to these values with `schema_version` 12:
-```yaml
-  bind_hosts:
-  - 127.0.0.1
-  bootstrap_dns:
-  - 9.9.9.10
-  - 149.112.112.10
-  - 2620:fe::10
-  - 2620:fe::fe:10
-schema_version: 12
-```
+  2 packages built:
 
-If they're the default one way or another, it would be fine for me to use them as default. Nonetheless, it might make the merging-step way harder if we keep them as separate option with a default, as we don't want to override the configured value in all cases.
-
-I'd assume adding the mentioned assertion solves all this, as it prevents an invalid config as in your issue, while also keeping the module definition as simple as possible.
+- python310Packages.meshtastic
+- python39Packages.meshtastic
