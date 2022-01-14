@@ -1,41 +1,83 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytorch-bin: enable on darwin (cpu build)
-Date: Fri, 14 Jan 2022 18:24:11 +0000
-Message-ID: <155024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytorch-bin: enable on darwin (cpu build)
+Date: Fri, 14 Jan 2022 18:24:12 +0000
+Message-ID: <155024.patch.ffde221dcb83@nixpkgs.nixlore.dev>
+In-Reply-To: <155024@nixpkgs.nixlore.dev>
+References: <155024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155024/commits/ffde221dcb839fc4febdf8106ae5e896383ebaf4
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- this PR enables pytorch-bin on darwin
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155024
-base-commit: 43d5b318d80322bd460edee2e054f3d5f5db027e
+ .../python-modules/pytorch/bin.nix            |  4 ++-
+ .../python-modules/pytorch/binary-hashes.nix  | 25 +++++++++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pytorch/bin.nix b/pkgs/development/python-modules/pytorch/bin.nix
+index f570a0a5c95a..df3e5da4c5ab 100644
+--- a/pkgs/development/python-modules/pytorch/bin.nix
++++ b/pkgs/development/python-modules/pytorch/bin.nix
+@@ -11,6 +11,7 @@
+ , patchelf
+ , pyyaml
+ , requests
++, setuptools
+ , typing-extensions
+ }:
+ 
+@@ -41,6 +42,7 @@ in buildPythonPackage {
+     numpy
+     pyyaml
+     requests
++    setuptools
+     typing-extensions
+   ];
+ 
+@@ -72,7 +74,7 @@ in buildPythonPackage {
+     # https://docs.nvidia.com/cuda/eula/index.html
+     # https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html
+     license = licenses.bsd3;
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ junjihashimoto ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/pytorch/binary-hashes.nix b/pkgs/development/python-modules/pytorch/binary-hashes.nix
+index dd3e5dc1ae3e..61f1e59d09e8 100644
+--- a/pkgs/development/python-modules/pytorch/binary-hashes.nix
++++ b/pkgs/development/python-modules/pytorch/binary-hashes.nix
+@@ -22,5 +22,30 @@ version : builtins.getAttr version {
+       url = "https://download.pytorch.org/whl/cu113/torch-1.10.0%2Bcu113-cp39-cp39-linux_x86_64.whl";
+       hash = "sha256-w8UJDh4b5cgDu7ZSvDoKzNH4hiXEyRfvpycNOg+wJOg=";
+     };
++    x86_64-darwin-37 = {
++      name = "torch-1.10.0-cp37-none-macosx_10_9_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-1.10.0-cp37-none-macosx_10_9_x86_64.whl";
++      hash = "sha256-RJkFVUcIfX736KdU8JwsTxRwKXrj5UkDY9umbHVQGyE=";
++    };
++    x86_64-darwin-38 = {
++      name = "torch-1.10.0-cp38-none-macosx_10_9_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-1.10.0-cp38-none-macosx_10_9_x86_64.whl";
++      hash = "sha256-rvevti6bF0tODl4eSkLjurO4SQpmjWZvYvfUUXVZ+/I=";
++    };
++    x86_64-darwin-39 = {
++      name = "torch-1.10.0-cp39-none-macosx_10_9_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-1.10.0-cp39-none-macosx_10_9_x86_64.whl";
++      hash = "sha256-1u+HRwtE35lw6EVCVH1bp3ILuJYWYCRB31VaObEk4rw=";
++    };
++    aarch64-darwin-38 = {
++      name = "torch-1.10.0-cp38-none-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-1.10.0-cp38-none-macosx_11_0_arm64.whl";
++      hash = "sha256-1hhYJ7KFeAZTzdgdd6Cf3KdqWxkNWYbVUr4qXEQs+qQ=";
++    };
++    aarch64-darwin-39 = {
++      name = "torch-1.10.0-cp39-none-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-1.10.0-cp39-none-macosx_11_0_arm64.whl";
++      hash = "sha256-7qZ17AHsS0oGVf0phPFmpco7kz2uatTrTlLrpwJtwXY=";
++    };
+   };
+ }
