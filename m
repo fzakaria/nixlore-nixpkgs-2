@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: remove electron_{3,4,5}
-Date: Fri, 14 Jan 2022 08:46:34 +0000
-Message-ID: <153695.merged.1642149994@nixpkgs.nixlore.dev>
-In-Reply-To: <153695@nixpkgs.nixlore.dev>
-References: <153695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.generics: Init at 1.0.1
+Date: Fri, 14 Jan 2022 09:54:11 +0000
+Message-ID: <153757.rc784707130@nixpkgs.nixlore.dev>
+In-Reply-To: <153757.rc779774256@nixpkgs.nixlore.dev>
+References: <153757@nixpkgs.nixlore.dev> <153757.rc779774256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153695
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153757#discussion_r784707130
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a696f65db33c3966189f8d7d077e8338422d2598.
+> diff --git a/pkgs/development/libraries/agda/generics/default.nix b/pkgs/development/libraries/agda/generics/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  everythingFile = "./README.agda";
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "Library for datatype-generic programming in Agda";
+> +    homepage = src.meta.homepage;
+> +    license = licenses.publicDomain; # FIXME this isn't clear yet
+
+It's MIT.
