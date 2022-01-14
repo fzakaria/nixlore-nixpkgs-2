@@ -1,15 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadnix: init at 0.1.3
-Date: Fri, 14 Jan 2022 19:57:53 +0000
-Message-ID: <155029.merged.1642190273@nixpkgs.nixlore.dev>
-In-Reply-To: <155029@nixpkgs.nixlore.dev>
-References: <155029@nixpkgs.nixlore.dev>
+Subject: Update TLP to 1.5.0
+Date: Fri, 14 Jan 2022 20:06:34 +0000
+Message-ID: <155032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155029
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155032
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5b0c4e1cb4c75c3f9ab38f8f9b30eea6aa7fb86.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: tlp
+
+current version: 1.4.0
+desired version: 1.5.0
+
+###### Notify maintainers
+
+maintainers: @abbradar @lovesegfault
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155032
