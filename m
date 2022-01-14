@@ -1,17 +1,23 @@
-From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima: 0.8.0 -> 0.8.1
-Date: Fri, 14 Jan 2022 02:46:53 +0000
-Message-ID: <154942.r852440156@nixpkgs.nixlore.dev>
-In-Reply-To: <154942@nixpkgs.nixlore.dev>
-References: <154942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kicad: 6.0.0 -> 6.0.1
+Date: Fri, 14 Jan 2022 02:54:45 +0000
+Message-ID: <154973.c1012703426@nixpkgs.nixlore.dev>
+In-Reply-To: <154973@nixpkgs.nixlore.dev>
+References: <154973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154942#pullrequestreview-852440156
-X-GitHub-Login: voanhduy1512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154973#issuecomment-1012703426
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+nixpkgs-review
+```
+1 package failed to build:
+python310Packages.kicad
 
-Reviewed-by: voanhduy1512 <voanhduy1512@users.noreply.github.com>
+5 packages built:
+kicad kicad-small kicad-unstable kicad-unstable-small python39Packages.kicad
+```
+failure is due to `python310.pkgs.wxPython_4_1` failing to build
