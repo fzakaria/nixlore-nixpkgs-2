@@ -1,38 +1,18 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cart: adjust inputs
-Date: Fri, 14 Jan 2022 09:19:27 +0000
-Message-ID: <154993.patch.3a8627dcf796@nixpkgs.nixlore.dev>
-In-Reply-To: <154993@nixpkgs.nixlore.dev>
-References: <154993@nixpkgs.nixlore.dev>
+Subject: Re: Setting p10k theme for zsh not works
+Date: Fri, 14 Jan 2022 09:30:55 +0000
+Message-ID: <154696.c1012952736@nixpkgs.nixlore.dev>
+In-Reply-To: <154696@nixpkgs.nixlore.dev>
+References: <154696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154993/commits/3a8627dcf796b8dfd41d3e4886dff7683fc9f21f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154696#issuecomment-1012952736
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cart/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Yeah I did all my changes via the config script
 
-diff --git a/pkgs/development/python-modules/cart/default.nix b/pkgs/development/python-modules/cart/default.nix
-index ecba8f9cc394..c4d4e8892018 100644
---- a/pkgs/development/python-modules/cart/default.nix
-+++ b/pkgs/development/python-modules/cart/default.nix
-@@ -4,7 +4,6 @@
- , fetchFromGitHub
- , pythonOlder
- , pytestCheckHook
--, unittest2
- }:
- 
- buildPythonPackage rec {
-@@ -27,7 +26,6 @@ buildPythonPackage rec {
- 
-   checkInputs = [
-     pytestCheckHook
--    unittest2
-   ];
- 
-   pytestFlagsArray = [
+Looking at the compatibility I'd guess they should work but maybe need fixing in powerlevel10k? :shrug: 
+https://github.com/romkatv/powerlevel10k#for-powerlevel9k-users
