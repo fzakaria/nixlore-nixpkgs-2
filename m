@@ -1,39 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.ttp: 0.7.2 -> 0.8.3
-Date: Fri, 14 Jan 2022 01:07:13 +0000
-Message-ID: <154969.patch.c35c0c19653c@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.tumpa: 0.1.1 -> 0.1.2
+Date: Fri, 14 Jan 2022 01:07:14 +0000
+Message-ID: <154969.patch.d5c86a996815@nixpkgs.nixlore.dev>
 In-Reply-To: <154969@nixpkgs.nixlore.dev>
 References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/c35c0c19653c4e73bd1cf85d5d909d505f796c54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/d5c86a996815709b9b4399b3f18ca9bcec42110f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ttp/default.nix | 4 ++--
+ pkgs/development/python-modules/tumpa/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ttp/default.nix b/pkgs/development/python-modules/ttp/default.nix
-index 38faa10a9282..7620ee305c89 100644
---- a/pkgs/development/python-modules/ttp/default.nix
-+++ b/pkgs/development/python-modules/ttp/default.nix
-@@ -19,14 +19,14 @@ let
- in
+diff --git a/pkgs/development/python-modules/tumpa/default.nix b/pkgs/development/python-modules/tumpa/default.nix
+index 236cfbb7ba0c..6309e8937a36 100644
+--- a/pkgs/development/python-modules/tumpa/default.nix
++++ b/pkgs/development/python-modules/tumpa/default.nix
+@@ -10,14 +10,14 @@
+ 
  buildPythonPackage rec {
-   pname = "ttp";
--  version = "0.7.2";
-+  version = "0.8.3";
-   format = "setuptools";
+   pname = "tumpa";
+-  version = "0.1.1";
++  version = "0.1.2";
+   disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "dmulyalin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-dYjE+EMfCVHLRAqT1KM7o8VEopJ/TwAEMphYXuj38Wk=";
-+    sha256 = "0rnixz01dnxl1hmzh34v4w4c117ncldr33ws0m2hqhjf5n4kgrg3";
+     owner = "kushaldas";
+     repo = "tumpa";
+     rev = "v${version}";
+-    sha256 = "1wvs64s0jxn4p8zr643d2hcczw3a175r6ib3481gdhjx38kgxjbq";
++    sha256 = "17nhdildapgic5l05f3q1wf5jvz3qqdjv543c8gij1x9rdm8hgxi";
    };
  
    propagatedBuildInputs = [
