@@ -1,63 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.testfixtures: disable failing tests
-Date: Fri, 14 Jan 2022 19:26:45 +0000
-Message-ID: <154937.c1013396607@nixpkgs.nixlore.dev>
-In-Reply-To: <154937@nixpkgs.nixlore.dev>
-References: <154937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deadnix: init at 0.1.3
+Date: Fri, 14 Jan 2022 19:28:08 +0000
+Message-ID: <155029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154937#issuecomment-1013396607
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155029
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Add tool
 
-  8 packages failed to build:
+###### Things done
 
-- python310Packages.b2sdk
-- python310Packages.logfury
-- python310Packages.pywbem
-- python310Packages.scrapy
-- python310Packages.scrapy-deltafetch
-- python310Packages.scrapy-fake-useragent
-- python310Packages.scrapy-splash
-- python310Packages.sopel
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  34 packages built:
-
-- awslimitchecker
-- backblaze-b2
-- bump2version
-- check-esxi-hardware
-- deja-dup
-- duplicity
-- duply
-- giara
-- home-assistant
-- privacyidea
-- python310Packages.connexion
-- python310Packages.django-simple-captcha
-- python310Packages.openerz-api
-- python310Packages.praw
-- python310Packages.prawcore
-- python310Packages.pykwalify
-- python310Packages.testfixtures
-- python310Packages.west
-- python39Packages.b2sdk
-- python39Packages.connexion
-- python39Packages.django-simple-captcha
-- python39Packages.logfury
-- python39Packages.openerz-api
-- python39Packages.praw
-- python39Packages.prawcore
-- python39Packages.pykwalify
-- python39Packages.pywbem
-- python39Packages.scrapy
-- python39Packages.scrapy-deltafetch
-- python39Packages.scrapy-fake-useragent
-- python39Packages.scrapy-splash
-- python39Packages.sopel
-- python39Packages.testfixtures
-- python39Packages.west
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155029
+base-commit: bc9fd41f23da8edbcfc1c39bfb38198ceac5bd5b
