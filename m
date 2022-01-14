@@ -1,15 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin stdenv is broken on staging
-Date: Fri, 14 Jan 2022 02:10:39 +0000
-Message-ID: <154810.c1012684716@nixpkgs.nixlore.dev>
-In-Reply-To: <154810@nixpkgs.nixlore.dev>
-References: <154810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/adguardhome: Fix #154775, add test
+Date: Fri, 14 Jan 2022 02:12:59 +0000
+Message-ID: <154791.c1012685720@nixpkgs.nixlore.dev>
+In-Reply-To: <154791@nixpkgs.nixlore.dev>
+References: <154791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154810#issuecomment-1012684716
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154791#issuecomment-1012685720
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what is the deal with the aarch64-darwin failure. Can somebody reproduce? We had some file corruption occurring on Hydra, I wonder if that's it again.
+The assertions seem to work correctly, but once I set the values (nixos test code) the service fails to start with:
+```
+systemd[1]: Starting AdGuard Home: Network-level blocker...
+adguardhome-pre-start[2234]: Traceback (most recent call last):
+adguardhome-pre-start[2234]:   File "/nix/store/4d263m2v4clf88dpkig7d5nygp1pixsn-yaml-merge-unstable-2016-02-16/bin/.yaml-merge-wrapped", line 28, in <module>
+adguardhome-pre-start[2234]:     file1 = yaml.load(f)
+adguardhome-pre-start[2234]: TypeError: load() missing 1 required positional argument: 'Loader'
+systemd[1]: adguardhome.service: Control process exited, code=exited, status=1/FAILURE
+```
+The config file already exists, since the service has ran before, without any settings
