@@ -1,38 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python3Packages.whois: 0.9.13 -> 0.9.14
-Date: Fri, 14 Jan 2022 01:07:32 +0000
-Message-ID: <154969.patch.6bccdff93134@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.xdis: 6.0.2 -> 6.0.3
+Date: Fri, 14 Jan 2022 01:07:33 +0000
+Message-ID: <154969.patch.3e4ac7d23d10@nixpkgs.nixlore.dev>
 In-Reply-To: <154969@nixpkgs.nixlore.dev>
 References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/6bccdff931348dbdacc59e5106c1b11beb44f9da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/3e4ac7d23d10553c0f97a9c4eab795d2ca3d848a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/whois/default.nix | 4 ++--
+ pkgs/development/python-modules/xdis/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/whois/default.nix b/pkgs/development/python-modules/whois/default.nix
-index ef69283e6dbf..5dd638bbebff 100644
---- a/pkgs/development/python-modules/whois/default.nix
-+++ b/pkgs/development/python-modules/whois/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+index c916f8d7ec2a..ca339b7a4438 100644
+--- a/pkgs/development/python-modules/xdis/default.nix
++++ b/pkgs/development/python-modules/xdis/default.nix
+@@ -6,14 +6,14 @@
  
  buildPythonPackage rec {
-   pname = "whois";
--  version = "0.9.13";
-+  version = "0.9.14";
+   pname = "xdis";
+-  version = "6.0.2";
++  version = "6.0.3";
+   disabled = isPy27;
  
    src = fetchFromGitHub {
-     owner = "DannyCork";
-     repo = "python-whois";
+     owner = "rocky";
+     repo = "python-xdis";
      rev = version;
--    sha256 = "0y2sfs6nkr2j2crrn81wkfdzn9aphb3iaddya5zd2midlgdqq7bw";
-+    sha256 = "1df4r2pr356y1c2ys6pzdl93fmx9ci4y75xphc95xn27zvqbpvix";
+-    sha256 = "sha256-P8mUkAO3usFCE+E9cna2x1iA2uyHVPX9FHDpX+kTFWQ=";
++    sha256 = "1qvg3bwqzqxlzlixz2di3si7siy0ismq93wd57r8cqmxl54gva6h";
    };
  
-   # whois is needed
+   checkInputs = [ pytest ];
