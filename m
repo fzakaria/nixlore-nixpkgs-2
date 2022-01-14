@@ -1,39 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.readchar: 2.0.0 -> 3.0.5
-Date: Fri, 14 Jan 2022 01:06:35 +0000
-Message-ID: <154969.patch.f4a8da04ff63@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.reolink: 0.56 -> 0053
+Date: Fri, 14 Jan 2022 01:06:36 +0000
+Message-ID: <154969.patch.678baa978eb6@nixpkgs.nixlore.dev>
 In-Reply-To: <154969@nixpkgs.nixlore.dev>
 References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/f4a8da04ff63fc84c1e1dd91360b0b50352d7dce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/678baa978eb67dd79aa335323ca6fe24a6aea6ce
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/readchar/default.nix | 4 ++--
+ pkgs/development/python-modules/reolink/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/readchar/default.nix b/pkgs/development/python-modules/readchar/default.nix
-index c83a2bba1cd6..817bebc71b2e 100644
---- a/pkgs/development/python-modules/readchar/default.nix
-+++ b/pkgs/development/python-modules/readchar/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/python-modules/reolink/default.nix b/pkgs/development/python-modules/reolink/default.nix
+index 71f94d489aa1..69a1b11fea4c 100644
+--- a/pkgs/development/python-modules/reolink/default.nix
++++ b/pkgs/development/python-modules/reolink/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "readchar";
--  version = "2.0.0";
-+  version = "3.0.5";
+   pname = "reolink";
+-  version = "0.56";
++  version = "0053";
+   format = "setuptools";
  
-   # Don't use wheels on PyPI
-   src = fetchFromGitHub {
-     owner = "magmax";
-     repo = "python-${pname}";
-     rev = version;
--    sha256 = "0j1vj4f2j8x5f40rs6h8qplklcxcdbvkkvjpkpmr1xagw05i12bm";
-+    sha256 = "01bjw3ipdzxq1ijn9354nlya625i26ri7jac1dnlj1d1gdd8m5lx";
+   disabled = pythonOlder "3.8";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "fwestenberg";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ld1KDWweaG7y7EPN6Y19PzQRGCIFAPEb6AmlXXbjgCU=";
++    sha256 = "0qjp7n2qa9n9fdhfcgfgw89hy19z5144cxhkhmhv1xnfdiz175qd";
    };
  
-   nativeBuildInputs = [ flake8 ];
+   propagatedBuildInputs = [
