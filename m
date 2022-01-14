@@ -1,62 +1,77 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.vector: init at 1.0.0
-Date: Fri, 14 Jan 2022 14:46:09 +0000
-Message-ID: <155014.patch.94aeee3af185@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.progress:_0.1.1_=E2=86=92_0.2.1?=
+Date: Fri, 14 Jan 2022 14:46:10 +0000
+Message-ID: <155014.patch.70126f0e4ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <155014@nixpkgs.nixlore.dev>
 References: <155014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155014/commits/94aeee3af18511fed2712ba64b065bd554a8d0a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155014/commits/70126f0e4ac7b4df2becc34696e35a8e38837b55
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ocamlPackages.index: 1.4.0 → 1.4.1
 ---
- .../ocaml-modules/vector/default.nix          | 23 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/vector/default.nix
+ .../development/ocaml-modules/index/default.nix |  6 +++---
+ .../ocaml-modules/progress/default.nix          | 17 +++++++----------
+ 2 files changed, 10 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/vector/default.nix b/pkgs/development/ocaml-modules/vector/default.nix
-new file mode 100644
-index 000000000000..c5f4336bb833
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/vector/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildDunePackage, fetchurl }:
-+
-+buildDunePackage rec {
-+  pname = "vector";
-+  version = "1.0.0";
-+
-+  useDune2 = true;
-+
-+  src = fetchurl {
-+    url = "https://github.com/backtracking/vector/releases/download/${version}/vector-${version}.tbz";
-+    sha256 = "sha256:0hb6prpada4c5z07sxf5ayj5xbahsnwall15vaqdwdyfjgbd24pj";
-+  };
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "Resizable arrays for OCaml";
-+    license = lib.licenses.lgpl2Only;
-+    homepage = "https://github.com/backtracking/vector";
-+    maintainers = [ lib.maintainers.vbgl ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 1364bfe723c6..feb412e320a3 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1374,6 +1374,8 @@ let
+diff --git a/pkgs/development/ocaml-modules/index/default.nix b/pkgs/development/ocaml-modules/index/default.nix
+index 8e503f5ddd25..3649ee284eca 100644
+--- a/pkgs/development/ocaml-modules/index/default.nix
++++ b/pkgs/development/ocaml-modules/index/default.nix
+@@ -6,14 +6,14 @@
  
-     vchan = callPackage ../development/ocaml-modules/vchan { };
+ buildDunePackage rec {
+   pname = "index";
+-  version = "1.4.0";
++  version = "1.4.1";
  
-+    vector = callPackage ../development/ocaml-modules/vector { };
-+
-     vg = callPackage ../development/ocaml-modules/vg { };
+   src = fetchurl {
+     url = "https://github.com/mirage/index/releases/download/${version}/index-${version}.tbz";
+-    sha256 = "13xd858c50fs651p1y8x70323ff0gzbf6zgc0a25f6xh3rsmkn4c";
++    sha256 = "sha256:01i24m1xh7vn44sq7gsxg1z0jxa6rg80bpjcp3cvg6zfjpsl7sfx";
+   };
  
-     vlq = callPackage ../development/ocaml-modules/vlq { };
+-  minimumOCamlVersion = "4.08";
++  minimalOCamlVersion = "4.08";
+   useDune2 = true;
+ 
+   buildInputs = [
+diff --git a/pkgs/development/ocaml-modules/progress/default.nix b/pkgs/development/ocaml-modules/progress/default.nix
+index a3c0a5add3d2..4c00ff98465a 100644
+--- a/pkgs/development/ocaml-modules/progress/default.nix
++++ b/pkgs/development/ocaml-modules/progress/default.nix
+@@ -1,23 +1,20 @@
+-{ lib, buildDunePackage, fetchurl
+-, mtime, terminal_size, alcotest, astring, fmt
++{ lib, buildDunePackage
++, fmt, logs, mtime, optint, terminal, vector
++, alcotest, astring
+ }:
+ 
+ buildDunePackage rec {
+   pname = "progress";
+-  version = "0.1.1";
+ 
+-  minimumOCamlVersion = "4.08";
++  minimalOCamlVersion = "4.08";
+   useDune2 = true;
+ 
+-  src = fetchurl {
+-    url = "https://github.com/CraigFe/progress/releases/download/${version}/progress-${version}.tbz";
+-    sha256 = "90c6bec19d014a4c6b0b67006f08bdfcf36981d2176769bebe0ccd75d6785a32";
+-  };
++  inherit (terminal) version src;
+ 
+-  propagatedBuildInputs = [ mtime terminal_size ];
++  propagatedBuildInputs = [ fmt logs mtime optint terminal vector ];
+ 
+   doCheck = true;
+-  checkInputs = [ alcotest astring fmt ];
++  checkInputs = [ alcotest astring ];
+ 
+   meta = with lib; {
+     description = "Progress bar library for OCaml";
