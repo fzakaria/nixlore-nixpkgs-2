@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/tinywl: init
-Date: Fri, 14 Jan 2022 22:45:55 +0000
-Message-ID: <153741.merged.1642200355@nixpkgs.nixlore.dev>
-In-Reply-To: <153741@nixpkgs.nixlore.dev>
-References: <153741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: Add official tailwindcss plugins
+Date: Fri, 14 Jan 2022 23:29:11 +0000
+Message-ID: <153677.c1013540617@nixpkgs.nixlore.dev>
+In-Reply-To: <153677@nixpkgs.nixlore.dev>
+References: <153677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153741
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153677#issuecomment-1013540617
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 297cb6514fbc8a547438319d2eaa4ce6b98c856a.
+To test I checked out latest master branch, ran the Node generate script, then ran `./result/bin/tailwindcss --help`. I end up with `tailwindcss` 3.0.14 and indeed it fails with the same error from above. So it seems `nodePackages.tailwindcss` is set to break with the next update of Node packages.
