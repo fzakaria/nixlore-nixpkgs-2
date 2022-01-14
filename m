@@ -1,17 +1,15 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/adguardhome: Fix #154775, add test
-Date: Fri, 14 Jan 2022 11:58:53 +0000
-Message-ID: <154791.c1013058059@nixpkgs.nixlore.dev>
-In-Reply-To: <154791@nixpkgs.nixlore.dev>
-References: <154791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxing-cpp: 1.1.1 -> 1.2.0
+Date: Fri, 14 Jan 2022 12:01:01 +0000
+Message-ID: <154975.merged.1642161661@nixpkgs.nixlore.dev>
+In-Reply-To: <154975@nixpkgs.nixlore.dev>
+References: <154975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154791#issuecomment-1013058059
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154975
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What if the defaults change in future? The schema version almost certainly will.
-
-That's also a problem, but the schema version would be the smallest problem, as that will get upgraded by AdGuard on launch.
+Merged into master as 94e3af424a64e8d21c3b814872453cceb6783023.
