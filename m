@@ -1,27 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.progress:_0.1.1_=E2=86=92_0.2.1?=
-Date: Fri, 14 Jan 2022 15:37:31 +0000
-Message-ID: <155014.rc784942269@nixpkgs.nixlore.dev>
-In-Reply-To: <155014.rc784929725@nixpkgs.nixlore.dev>
-References: <155014@nixpkgs.nixlore.dev> <155014.rc784929725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: Use `fetchFromGitHub` instead of `fetchurl`.
+Date: Fri, 14 Jan 2022 15:38:14 +0000
+Message-ID: <155012.c1013231953@nixpkgs.nixlore.dev>
+In-Reply-To: <155012@nixpkgs.nixlore.dev>
+References: <155012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155014#discussion_r784942269
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155012#issuecomment-1013231953
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/terminal/default.nix b/pkgs/development/ocaml-modules/terminal/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    url = "https://github.com/CraigFe/progress/releases/download/${version}/terminal-${version}.tbz";
-> +    sha256 = "sha256:0vjqkvmpyi8kvmb4vrx3f0994rph8i9pvlrz1dyi126vlb2zbrvs";
-> +  };
-> +
-> +  propagatedBuildInputs = [ stdlib-shims uutf uucp ];
-> +
-> +  doCheck = lib.versionAtLeast ocaml.version "4.05";
-> +  checkInputs = [ alcotest fmt ];
+Thanks for all your comments, it's clearer.
 
-The `opam` file is probably out of date: https://github.com/CraigFe/progress/blob/0.2.1/src/terminal/tests/dune
+Sorry for the PR title, next time I'll prefix it correctly.
+
+I will close this PR now.
