@@ -1,36 +1,35 @@
 From: "Thomas Boerger" <thomas@webhippie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add tboerger
-Date: Fri, 14 Jan 2022 22:47:04 +0000
-Message-ID: <155053.patch.e07eb5d4b3cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mysides: execute pre and post install hooks
+Date: Fri, 14 Jan 2022 22:47:05 +0000
+Message-ID: <155053.patch.243eab4832a8@nixpkgs.nixlore.dev>
 In-Reply-To: <155053@nixpkgs.nixlore.dev>
 References: <155053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155053/commits/e07eb5d4b3cda6b55a120bbda97ac80ebef14028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155053/commits/243eab4832a8c0333505c575b523720695eb32e1
 X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/darwin/mysides/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1a950838ab0c..f3a90b2c8c84 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11617,6 +11617,13 @@
-     githubId = 863327;
-     name = "Tyler Benster";
-   };
-+  tboerger = {
-+    email = "thomas@webhippie.de";
-+    matrix = "@tboerger:matrix.org";
-+    github = "tboerger";
-+    githubId = 156964;
-+    name = "Thomas Boerger";
-+  };
-   tcbravo = {
-     email = "tomas.bravo@protonmail.ch";
-     github = "tcbravo";
+diff --git a/pkgs/os-specific/darwin/mysides/default.nix b/pkgs/os-specific/darwin/mysides/default.nix
+index 25b789640eba..cdbfee5046a2 100644
+--- a/pkgs/os-specific/darwin/mysides/default.nix
++++ b/pkgs/os-specific/darwin/mysides/default.nix
+@@ -18,8 +18,12 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin
+     install -Dm755 usr/local/bin/mysides -t $out/bin
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
