@@ -1,42 +1,48 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python/update-python-libraries: support more src formats and structure
-Date: Fri, 14 Jan 2022 00:01:24 +0000
-Message-ID: <154957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] update-python-libraries: support pyproject and flit formats
+Date: Fri, 14 Jan 2022 00:01:25 +0000
+Message-ID: <154957.patch.e18424f569d1@nixpkgs.nixlore.dev>
+In-Reply-To: <154957@nixpkgs.nixlore.dev>
+References: <154957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154957/commits/e18424f569d1cb1bd7534ea3d9a75cd312716cbb
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Support more update use cases
-
-cherry-picked from: #154947
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Generally, this is determined by the fetcher. The
+notable exception would be the "wheel" format.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154957
-base-commit: d15755f34f282dbe77fd9e14531379401bed8a2d
+ .../update-python-libraries/update-python-libraries.py    | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+index 3a6a14133ea3..59336cfae4a0 100755
+--- a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
++++ b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+@@ -242,7 +242,9 @@ DEFAULT_SETUPTOOLS_EXTENSION = 'tar.gz'
+ 
+ FORMATS = {
+     'setuptools'        :   DEFAULT_SETUPTOOLS_EXTENSION,
+-    'wheel'             :   'whl'
++    'wheel'             :   'whl',
++    'pyproject'         :   'tar.gz',
++    'flit'              :   'tar.gz'
+ }
+ 
+ def _determine_fetcher(text):
+@@ -281,12 +283,8 @@ def _determine_extension(text, fetcher):
+         if extension is None:
+             if src_format is None:
+                 src_format = 'setuptools'
+-            elif src_format == 'flit':
+-                raise ValueError("Don't know how to update a Flit package.")
+             elif src_format == 'other':
+                 raise ValueError("Don't know how to update a format='other' package.")
+-            elif src_format == 'pyproject':
+-                raise ValueError("Don't know how to update a pyproject package.")
+             extension = FORMATS[src_format]
+ 
+     elif fetcher == 'fetchurl':
