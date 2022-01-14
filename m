@@ -1,21 +1,20 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome: Remove old aliases
-Date: Fri, 14 Jan 2022 21:31:42 +0000
-Message-ID: <154834.r853398925@nixpkgs.nixlore.dev>
-In-Reply-To: <154834@nixpkgs.nixlore.dev>
-References: <154834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] clamav: 0.103.3 -> 0.103.5
+Date: Fri, 14 Jan 2022 21:31:55 +0000
+Message-ID: <155040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154834#pullrequestreview-853398925
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155040
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #155019.
 
-Nice job! Requires patience.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-would be nice if we had a script to check the whole codebase if these aliases are still in use
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155040
+base-commit: 3ddd960a3b575bf3230d0e59f42614b71f9e0db9
