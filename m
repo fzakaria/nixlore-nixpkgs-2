@@ -1,18 +1,48 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Kernels 2022-01-14
-Date: Fri, 14 Jan 2022 02:28:40 +0000
-Message-ID: <154976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] linux-rt_5_4: 5.4.161-rt67 -> 5.4.170-rt68
+Date: Fri, 14 Jan 2022 02:28:41 +0000
+Message-ID: <154976.patch.c5f9bb4d2185@nixpkgs.nixlore.dev>
+In-Reply-To: <154976@nixpkgs.nixlore.dev>
+References: <154976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154976/commits/c5f9bb4d2185d04ac9f3f00feced506ff0170ffc
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154976
-base-commit: 78b047c640ff8ab96d3893c2d5705b5b2ea95c8a
+ pkgs/os-specific/linux/kernel/linux-rt-5.4.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
+index 0d827ad653e4..ce99b70ce68d 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
+@@ -6,7 +6,7 @@
+ , ... } @ args:
+ 
+ let
+-  version = "5.4.161-rt67"; # updated by ./update-rt.sh
++  version = "5.4.170-rt68"; # updated by ./update-rt.sh
+   branch = lib.versions.majorMinor version;
+   kversion = builtins.elemAt (lib.splitString "-" version) 0;
+ in buildLinux (args // {
+@@ -14,14 +14,14 @@ in buildLinux (args // {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
+-    sha256 = "19rrz7fzka506bpgy229v1sbaxc2s609ldmxc2522y9h5aswcj9i";
++    sha256 = "0b1qdmp2q0lpngfvvnwb248cnqn9akk2z4xawrfwziszrzh797xh";
+   };
+ 
+   kernelPatches = let rt-patch = {
+     name = "rt";
+     patch = fetchurl {
+       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-      sha256 = "1xn3i1m0n4zcsnw5k52iyrd994zxmrla4rkjmdr71ra7csbrvkbx";
++      sha256 = "0wzvyybrawn9y3ccgafj6jcmh31vwwq2n5rrlidn80736466a3ba";
+     };
+   }; in [ rt-patch ] ++ kernelPatches;
+ 
