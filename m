@@ -1,40 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.sanic: 21.9.3 -> 21.12.1
-Date: Fri, 14 Jan 2022 00:03:48 +0000
-Message-ID: <154958.patch.065c7933fa0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.sanic-routing: 0.7.2 -> 21.12.0
+Date: Fri, 14 Jan 2022 00:03:49 +0000
+Message-ID: <154958.patch.236dc1d3c8bc@nixpkgs.nixlore.dev>
 In-Reply-To: <154958@nixpkgs.nixlore.dev>
 References: <154958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154958/commits/065c7933fa0b089b7424cfadc59e2b36d9038970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154958/commits/236dc1d3c8bcbe07d100400ada84d3097ffcef35
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sanic/default.nix | 4 ++--
+ pkgs/development/python-modules/sanic-routing/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-index 2fab2a3df889..1ec5ab87d83c 100644
---- a/pkgs/development/python-modules/sanic/default.nix
-+++ b/pkgs/development/python-modules/sanic/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/sanic-routing/default.nix b/pkgs/development/python-modules/sanic-routing/default.nix
+index b0ecc5ed122c..90859c40fa02 100644
+--- a/pkgs/development/python-modules/sanic-routing/default.nix
++++ b/pkgs/development/python-modules/sanic-routing/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "sanic";
--  version = "21.9.3";
-+  version = "21.12.1";
-   format = "setuptools";
+   pname = "sanic-routing";
+-  version = "0.7.2";
++  version = "21.12.0";
  
-   disabled = pythonOlder "3.7";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "sanic-org";
-     repo = pname;
+     repo = "sanic-routing";
      rev = "v${version}";
--    sha256 = "0m18jdw1mvf7jhpnrxhm96p24pxvv0h9m71a8c7sqqkwnnpa3p5i";
-+    sha256 = "0jyl23q7b7fyqzan97qflkqcvmfpzbxbzv0qgygxasrzh80zx67g";
+-    hash = "sha256-MN6A8CtDVxj34eehr3UIwCT09VOfcruVX+/iImr1MgY=";
++    hash = "sha256-IN+keJ5OI++p33/FgW5Xo+Pk09VuR7EASDF7G6eWvM4=";
    };
  
-   postPatch = ''
+   checkInputs = [ pytestCheckHook pytest-asyncio ];
