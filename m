@@ -1,24 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/invoiceplane: Init module and package for InvoicePlane at 1.5.11
-Date: Thu, 13 Jan 2022 18:26:37 +0000
-Message-ID: <146909.rc784221340@nixpkgs.nixlore.dev>
-In-Reply-To: <146909.rc780829376@nixpkgs.nixlore.dev>
-References: <146909@nixpkgs.nixlore.dev> <146909.rc780829376@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable: broken adwaita-dark for Qt apps
+Date: Fri, 14 Jan 2022 16:32:18 +0000
+Message-ID: <146837.c1013275362@nixpkgs.nixlore.dev>
+In-Reply-To: <146837@nixpkgs.nixlore.dev>
+References: <146837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146909#discussion_r784221340
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146837#issuecomment-1013275362
+X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/invoiceplane.nix b/nixos/modules/services/web-apps/invoiceplane.nix
-> @@ -0,0 +1,307 @@
-> +{ config, pkgs, lib, ... }:
-> +
-> +let
-> +  inherit (lib) mkDefault mkEnableOption mkIf mkMerge mkOption types;
-> +  inherit (lib) any attrValues flatten literalExpression nameValuePair;
-> +  inherit (lib) mapAttrs' mapAttrsToList concatStrings concatMapStringsSep;
+Hi, I am getting a similar issue, I am seeing elements flashing in and out on Nheko on both light and dark themes. I am seeing the issue on what appears to be Breeze, and my attempts at QT themeing have been unsuccessful. I am using SwayWM, which I converted from a KDE install, so that could be a part of the issue. 
 
-`with lib;` is definitely better. Thanks for the hint!
+EDIT: 
+
+I am on NixOS Unstable 22.05
