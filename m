@@ -1,37 +1,48 @@
-From: "astsmtl" <astsmtl@users.noreply.github.com>
+From: "Alexander Tsamutali" <astsmtl@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] picard: 2.6.4 -> 2.7.3
-Date: Fri, 14 Jan 2022 02:19:07 +0000
-Message-ID: <154974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picard: 2.6.4 -> 2.7.3
+Date: Fri, 14 Jan 2022 02:19:08 +0000
+Message-ID: <154974.patch.a96ab38c279c@nixpkgs.nixlore.dev>
+In-Reply-To: <154974@nixpkgs.nixlore.dev>
+References: <154974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154974/commits/a96ab38c279cd827c81100e5ce7064ed08967ae8
 X-GitHub-Login: astsmtl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154974
-base-commit: a5d4af4024750c773cb50f3f7289834d8ed128f1
+ pkgs/applications/audio/picard/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
+index 0a7c28f3a637..340ba32a53d5 100644
+--- a/pkgs/applications/audio/picard/default.nix
++++ b/pkgs/applications/audio/picard/default.nix
+@@ -18,13 +18,13 @@ let
+ in
+ pythonPackages.buildPythonApplication rec {
+   pname = "picard";
+-  version = "2.6.4";
++  version = "2.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "metabrainz";
+     repo = pname;
+     rev = "release-${version}";
+-    sha256 = "0lm7s9jy7z4an3xxj3gnxxf2xx045i157qaxysbdhcq5lwlmznc7";
++    sha256 = "1f589nc2zxl9cjw0qh164z9sfq4xl052ihf2gn2dgr35g3ny16kh";
+   };
+ 
+   nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ]
+@@ -45,6 +45,9 @@ pythonPackages.buildPythonApplication rec {
+     fasteners
+     mutagen
+     pyqt5
++    markdown
++    pyjwt
++    pyyaml
+   ];
+ 
+   # In order to spare double wrapping, we use:
