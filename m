@@ -1,42 +1,107 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.bibtexparser: 1.1.0 -> 1.2.0
-Date: Fri, 14 Jan 2022 19:37:55 +0000
-Message-ID: <155030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.tifffile: refactor
+Date: Fri, 14 Jan 2022 19:37:56 +0000
+Message-ID: <155030.patch.e956c766327c@nixpkgs.nixlore.dev>
+In-Reply-To: <155030@nixpkgs.nixlore.dev>
+References: <155030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155030/commits/e956c766327c95bf39a5a09f8c9c62d10d595ead
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/163504135, https://hydra.nixos.org/build/163523665, https://hydra.nixos.org/build/164496223)
-
-Preparation to fix `papis`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155030
-base-commit: 73757db5fbf4e970e6b75256424d3060a0f71ba7
+ .../python-modules/tifffile/default.nix       | 60 ++++++++++---------
+ 1 file changed, 31 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
+index 2e4676267215..fdd4c2bf0b2f 100644
+--- a/pkgs/development/python-modules/tifffile/default.nix
++++ b/pkgs/development/python-modules/tifffile/default.nix
+@@ -1,53 +1,55 @@
+ { lib
+-, fetchPypi
+ , buildPythonPackage
+-, isPy27
+-, isPy3k
++, dask
++, fetchPypi
++, fsspec
++, lxml
+ , numpy
+-, imagecodecs-lite
+-, enum34 ? null
+-, futures ? null
+-, pathlib ? null
+-, pytest
++, pytestCheckHook
++, pythonOlder
++, zarr
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tifffile";
+   version = "2021.11.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "153e31fa1d892f482fabb2ae9f2561fa429ee42d01a6f67e58cee13637d9285b";
++    hash = "sha256-FT4x+h2JL0gvq7KunyVh+kKe5C0BpvZ+WM7hNjfZKFs=";
+   };
+ 
+-  patches = lib.optional isPy27 ./python2-regex-compat.patch;
+-
+-  # Missing dependencies: imagecodecs, czifile, cmapfile, oiffile, lfdfiles
+-  # and test data missing from PyPI tarball
+-  doCheck = false;
++  propagatedBuildInputs = [
++    numpy
++  ];
+ 
+   checkInputs = [
+-    pytest
++    dask
++    fsspec
++    lxml
++    pytestCheckHook
++    zarr
+   ];
+ 
+-  checkPhase = ''
+-    pytest
+-  '';
++  disabledTests = [
++    # Test require network access
++    "test_class_omexml"
++    "test_write_ome"
++    # Test file is missing
++    "test_write_predictor"
++  ];
+ 
+-  propagatedBuildInputs = [
+-    numpy
+-  ] ++ lib.optionals isPy3k [
+-    imagecodecs-lite
+-  ] ++ lib.optionals isPy27 [
+-    futures
+-    enum34
+-    pathlib
++  pythonImportsCheck = [
++    "tifffile"
+   ];
+ 
+   meta = with lib; {
+-    description = "Read and write image data from and to TIFF files.";
+-    homepage = "https://www.lfd.uci.edu/~gohlke/";
+-    maintainers = [ maintainers.lebastr ];
++    description = "Read and write image data from and to TIFF files";
++    homepage = "https://github.com/cgohlke/tifffile/";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ lebastr ];
+   };
+ }
