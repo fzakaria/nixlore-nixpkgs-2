@@ -1,27 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] funkwhale: init at 1.2.1
-Date: Thu, 13 Jan 2022 22:33:56 +0000
-Message-ID: <152160.rc784375792@nixpkgs.nixlore.dev>
-In-Reply-To: <152160.patch.4016f19ce643@nixpkgs.nixlore.dev>
-References: <152160@nixpkgs.nixlore.dev> <152160.patch.4016f19ce643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GnuCash: refactor in support of enabling GSettings
+Date: Fri, 14 Jan 2022 04:35:29 +0000
+Message-ID: <152518.rc784501466@nixpkgs.nixlore.dev>
+In-Reply-To: <152518.rc781142959@nixpkgs.nixlore.dev>
+References: <152518@nixpkgs.nixlore.dev> <152518.rc781142959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152160#discussion_r784375792
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152518#discussion_r784501466
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/funkwhale.nix b/nixos/modules/services/web-apps/funkwhale.nix
-> @@ -0,0 +1,378 @@
+> diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+> @@ -1,106 +1,210 @@
 > [...]
-> +    ${setupEnv}
-> +    export PYTHONPATH="${cfg.package.pythonPath}"
-> +    test -e /var/lib/funkwhale/secret_key && {
-> +      export $(cat /var/lib/funkwhale/secret_key | xargs)
-> +    }
-> +    ${optionalString (cfg.secretSettingsFile != null) "source ${cfg.secretSettingsFile}"}
-> +      exec ${cfg.package}/bin/funkwhale "$@"
-> +  '';
+> +      export LD_LIBRARY_PATH="$PWD/lib:$PWD/lib/gnucash:$PWD/lib/gnucash/test:$PWD/lib/gnucash/test/future"
+>    '';
+> -  doCheck = true;
+>  
+> -  meta = {
+> -    description = "Personal and small-business financial-accounting application";
+> +  postInstall = ''
+> +    rm $out/bin/gnc-fq-update     # remove GnuCash update utility
 
-This currently gets installed into `/var/lib/funkwhale/bin/funkwhale`. It is required to import media as far as I can tell, so I wonder if we can somehow get it into PATH from inside this module.
+Thank you for the pointer. Fixed in dccda595ca631314b988a300e5a8058d444c8e38 .
+
+I did the same for valgrind.
