@@ -1,79 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.wavedrom: minor adjustments
-Date: Fri, 14 Jan 2022 10:45:52 +0000
-Message-ID: <154999.patch.7ce72f00e69c@nixpkgs.nixlore.dev>
-In-Reply-To: <154999@nixpkgs.nixlore.dev>
-References: <154999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/adguardhome: Fix #154775, add test
+Date: Fri, 14 Jan 2022 10:47:07 +0000
+Message-ID: <154791.c1013010666@nixpkgs.nixlore.dev>
+In-Reply-To: <154791@nixpkgs.nixlore.dev>
+References: <154791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154999/commits/7ce72f00e69cfb4a0727889f6775c2c78bb9ef4b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154791#issuecomment-1013010666
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/wavedrom/default.nix       | 25 +++++++++++--------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+> Running `adguardhome -w /tmp`, going through the setup process and just configuring it to listen on `lo` yields [this config](https://gist.github.com/CRTified/1da87d659fe3f82592f38cb1dd559591).
+> 
+> It defaults to these values with `schema_version` 12:
+> 
+> ```yaml
+>   bind_hosts:
+>   - 127.0.0.1
+>   bootstrap_dns:
+>   - 9.9.9.10
+>   - 149.112.112.10
+>   - 2620:fe::10
+>   - 2620:fe::fe:10
+> schema_version: 12
+> ```
+> 
+> If they're the default one way or another, it would be fine for me to use them as default. Nonetheless, it might make the merging-step way harder if we keep them as separate option with a default, as we don't want to override the configured value in all cases.
+> 
+> I'd assume adding the mentioned assertion solves all this, as it prevents an invalid config as in your issue, while also keeping the module definition as simple as possible.
 
-diff --git a/pkgs/development/python-modules/wavedrom/default.nix b/pkgs/development/python-modules/wavedrom/default.nix
-index 906829363108..d8db35fbdaeb 100644
---- a/pkgs/development/python-modules/wavedrom/default.nix
-+++ b/pkgs/development/python-modules/wavedrom/default.nix
-@@ -1,8 +1,8 @@
- { lib
--, buildPythonPackage
--, fetchPypi
- , attrdict
-+, buildPythonPackage
- , cairosvg
-+, fetchPypi
- , pillow
- , pytestCheckHook
- , setuptools-scm
-@@ -14,9 +14,11 @@
- buildPythonPackage rec {
-   pname = "wavedrom";
-   version = "2.0.3.post2";
-+  format = "setuptools";
-+
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "239b3435ff116b09007d5517eed755fc8591891b7271a1cd40db9e400c02448d";
-+    hash = "sha256-I5s0Nf8RawkAfVUX7tdV/IWRiRtycaHNQNueQAwCRI0=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
-@@ -32,22 +34,25 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
-+    cairosvg
-+    pillow
-     pytestCheckHook
-     xmldiff
--    pillow
--    cairosvg
-   ];
- 
-   disabledTests = [
--    "test_upstream"  # requires to clone a full git repository
-+    # Requires to clone a full git repository
-+    "test_upstream"
-   ];
- 
--  pythonImportsCheck = [ "wavedrom" ];
-+  pythonImportsCheck = [
-+    "wavedrom"
-+  ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "WaveDrom compatible Python command line";
-     homepage = "https://github.com/wallento/wavedrompy";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ airwoodix ];
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ airwoodix ];
-   };
- }
+Why not just set that as default and merge whatever gets set, that way those settings will always be set and make `settings` default `{}`. Doesn't that solve all issues of validation, since it will be set if the user does not change it and removing is also not possible without explicitly setting a default value to `null` or `{}` in the `cfg.settings`?
+
+So something like this:
+
+```nix
+defaultSettings = {
+    bind_hosts = [ "127.0.0.1" ];
+    bootstrap_dns = [ "9.9.9.10" "149.112.112.10" "2620:fe::10" "2620:fe::fe:10" ];
+    schema_version = 12;
+};
+
+configFile = pkgs.writeTextFile {
+    name = "AdGuardHome.yaml";
+    text = builtins.toJSON (defaultSettings // cfg.settings // baseConfig);
+    checkPhase = "${pkgs.adguardhome}/bin/adguardhome -c $out --check-config";
+};
+  ```
