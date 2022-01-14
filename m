@@ -1,107 +1,99 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.tifffile: refactor
-Date: Fri, 14 Jan 2022 19:37:56 +0000
-Message-ID: <155030.patch.e956c766327c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.batchgenerators: remove unittest2
+Date: Fri, 14 Jan 2022 19:37:57 +0000
+Message-ID: <155030.patch.379ab505d0b4@nixpkgs.nixlore.dev>
 In-Reply-To: <155030@nixpkgs.nixlore.dev>
 References: <155030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155030/commits/e956c766327c95bf39a5a09f8c9c62d10d595ead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155030/commits/379ab505d0b42238208fa87ae32d630b88bef98e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tifffile/default.nix       | 60 ++++++++++---------
- 1 file changed, 31 insertions(+), 29 deletions(-)
+ .../batchgenerators/default.nix               | 46 +++++++++++++++----
+ 1 file changed, 36 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
-index 2e4676267215..fdd4c2bf0b2f 100644
---- a/pkgs/development/python-modules/tifffile/default.nix
-+++ b/pkgs/development/python-modules/tifffile/default.nix
-@@ -1,53 +1,55 @@
+diff --git a/pkgs/development/python-modules/batchgenerators/default.nix b/pkgs/development/python-modules/batchgenerators/default.nix
+index 336c6b2e5134..a20d0c696cd6 100644
+--- a/pkgs/development/python-modules/batchgenerators/default.nix
++++ b/pkgs/development/python-modules/batchgenerators/default.nix
+@@ -1,12 +1,12 @@
  { lib
--, fetchPypi
  , buildPythonPackage
 -, isPy27
--, isPy3k
-+, dask
-+, fetchPypi
-+, fsspec
-+, lxml
- , numpy
--, imagecodecs-lite
--, enum34 ? null
--, futures ? null
--, pathlib ? null
--, pytest
-+, pytestCheckHook
 +, pythonOlder
-+, zarr
- }:
- 
+ , fetchFromGitHub
+ , pytestCheckHook
+-, unittest2
+ , future
+ , numpy
+ , pillow
++, fetchpatch
+ , scipy
+ , scikit-learn
+ , scikitimage
+@@ -16,27 +16,53 @@
  buildPythonPackage rec {
-   pname = "tifffile";
-   version = "2021.11.2";
+   pname = "batchgenerators";
+   version = "0.21";
 +  format = "setuptools";
-+
+ 
+-  disabled = isPy27;
 +  disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "153e31fa1d892f482fabb2ae9f2561fa429ee42d01a6f67e58cee13637d9285b";
-+    hash = "sha256-FT4x+h2JL0gvq7KunyVh+kKe5C0BpvZ+WM7hNjfZKFs=";
+   src = fetchFromGitHub {
+     owner = "MIC-DKFZ";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "16bk4r0q3m2c9fawpmj4l7kz0x3fyv1spb92grf44gmyricq3jdb";
+-
++    hash = "sha256-q8mBWcy+PkJcfiKtq8P2bnTw56FE1suVS0zUgUEmc5k=";
    };
  
--  patches = lib.optional isPy27 ./python2-regex-compat.patch;
--
--  # Missing dependencies: imagecodecs, czifile, cmapfile, oiffile, lfdfiles
--  # and test data missing from PyPI tarball
--  doCheck = false;
-+  propagatedBuildInputs = [
+   propagatedBuildInputs = [
+-    future numpy pillow scipy scikit-learn scikitimage threadpoolctl
++    future
 +    numpy
++    pillow
++    scipy
++    scikit-learn
++    scikitimage
++    threadpoolctl
 +  ];
- 
-   checkInputs = [
--    pytest
-+    dask
-+    fsspec
-+    lxml
++
++  checkInputs = [
 +    pytestCheckHook
-+    zarr
    ];
  
--  checkPhase = ''
--    pytest
--  '';
-+  disabledTests = [
-+    # Test require network access
-+    "test_class_omexml"
-+    "test_write_ome"
-+    # Test file is missing
-+    "test_write_predictor"
+-  checkInputs = [ pytestCheckHook unittest2 ];
++  patches = [
++    # Remove deprecated unittest2, https://github.com/MIC-DKFZ/batchgenerators/pull/78
++    (fetchpatch {
++      name = "remove-unittest2.patch";
++      url = "https://github.com/MIC-DKFZ/batchgenerators/commit/87a9437057df8a7550aa3b3eaf840871cc0d5cef.patch";
++      sha256 = "sha256-vozBK7g2dLxx9din/R2vU28Mm+LoGAO/BmQlt/ShmEo=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace '"unittest2",' ""
++  '';
++
++  pythonImportsCheck = [
++    "batchgenerators"
 +  ];
  
--  propagatedBuildInputs = [
--    numpy
--  ] ++ lib.optionals isPy3k [
--    imagecodecs-lite
--  ] ++ lib.optionals isPy27 [
--    futures
--    enum34
--    pathlib
-+  pythonImportsCheck = [
-+    "tifffile"
-   ];
- 
-   meta = with lib; {
--    description = "Read and write image data from and to TIFF files.";
--    homepage = "https://www.lfd.uci.edu/~gohlke/";
--    maintainers = [ maintainers.lebastr ];
-+    description = "Read and write image data from and to TIFF files";
-+    homepage = "https://github.com/cgohlke/tifffile/";
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ lebastr ];
+-  meta = {
++  meta = with lib; {
+     description = "2D and 3D image data augmentation for deep learning";
+     homepage = "https://github.com/MIC-DKFZ/batchgenerators";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ bcdarwin ];
++    license = licenses.asl20;
++    maintainers = with maintainers; [ bcdarwin ];
    };
  }
