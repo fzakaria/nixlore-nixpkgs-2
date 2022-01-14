@@ -1,39 +1,103 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] (k)vdo: init
-Date: Fri, 14 Jan 2022 04:26:51 +0000
-Message-ID: <154981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] vdo: init at 8.1.1.287
+Date: Fri, 14 Jan 2022 04:26:52 +0000
+Message-ID: <154981.patch.88d2a7cbb59a@nixpkgs.nixlore.dev>
+In-Reply-To: <154981@nixpkgs.nixlore.dev>
+References: <154981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981/commits/88d2a7cbb59a26bb32e0a22e4ff27b4be8d6a81e
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I'm thinking about using this (cc @mr-pi)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/154981
-base-commit: 33a73886c4eaccbe407112e26d378383ba0f0171
+ pkgs/os-specific/linux/vdo/default.nix | 64 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/vdo/default.nix
+
+diff --git a/pkgs/os-specific/linux/vdo/default.nix b/pkgs/os-specific/linux/vdo/default.nix
+new file mode 100644
+index 000000000000..522468c57e2f
+--- /dev/null
++++ b/pkgs/os-specific/linux/vdo/default.nix
+@@ -0,0 +1,64 @@
++{ lib, stdenv
++, fetchFromGitHub
++, installShellFiles
++, libuuid
++, lvm2_dmeventd  # <libdevmapper-event.h>
++, zlib
++, python3
++}:
++
++stdenv.mkDerivation rec {
++  pname = "vdo";
++  version = "8.1.1.287";  # kvdo uses this!
++
++  src = fetchFromGitHub {
++    owner = "dm-vdo";
++    repo = pname;
++    rev = version;
++    sha256 = "1dmfz1rfc7hzqbqmhlk0x4vsp7jivww19gmj5z1gg4fsl9g26wn8";
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  buildInputs = [
++    libuuid
++    lvm2_dmeventd
++    zlib
++    python3.pkgs.wrapPython
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pyyaml
++  ];
++
++  pythonPath = propagatedBuildInputs;
++
++  makeFlags = [
++    "DESTDIR=${placeholder "out"}"
++    "INSTALLOWNER="
++    # all of these paths are relative to DESTDIR and have defaults that don't work for us
++    "bindir=/bin"
++    "defaultdocdir=/share/doc"
++    "mandir=/share/man"
++    "python3_sitelib=${python3.sitePackages}"
++  ];
++
++  enableParallelBuilding = true;
++
++  postInstall = ''
++    installShellCompletion --bash $out/bash_completion.d/*
++    rm -r $out/bash_completion.d
++
++    wrapPythonPrograms
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/dm-vdo/vdo";
++    description = "A set of userspace tools for managing pools of deduplicated and/or compressed block storage";
++    platforms = platforms.linux;
++    license = with licenses; [ gpl2Plus ];
++    maintainers = with maintainers; [ ajs124 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 65c5b9e133f0..d549f884e27b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23554,6 +23554,8 @@ with pkgs;
+ 
+   vndr = callPackage ../development/tools/vndr { };
+ 
++  vdo = callPackage ../os-specific/linux/vdo { };
++
+   windows = callPackages ../os-specific/windows {};
+ 
+   wirelesstools = callPackage ../os-specific/linux/wireless-tools { };
