@@ -1,40 +1,52 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waypoint: 0.4.1 -> 0.7.1
-Date: Fri, 14 Jan 2022 19:16:25 +0000
-Message-ID: <155027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waypoint: 0.4.1 -> 0.7.1
+Date: Fri, 14 Jan 2022 19:16:26 +0000
+Message-ID: <155027.patch.369764ce1bb2@nixpkgs.nixlore.dev>
+In-Reply-To: <155027@nixpkgs.nixlore.dev>
+References: <155027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155027/commits/369764ce1bb219b429c544871abf1c929ae28bf9
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update waypoint to latest version
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155027
-base-commit: 09ca0f5a50ed9d91e2612a1ad467bf6f10d3cd63
+ .../networking/cluster/waypoint/default.nix            | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/waypoint/default.nix b/pkgs/applications/networking/cluster/waypoint/default.nix
+index b0d0d6193e27..96a53e21551f 100644
+--- a/pkgs/applications/networking/cluster/waypoint/default.nix
++++ b/pkgs/applications/networking/cluster/waypoint/default.nix
+@@ -2,17 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "waypoint";
+-  version = "0.4.1";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-JB/0nU/05Agh4fWFeSfrUHFtR8cQjxdXW0QHAoH0dDc=";
++    sha256 = "1vcwzksixc9n016gf8zavkdk7ba33zkmymclvjwb32pwsanvzdz7";
+   };
+ 
+-  deleteVendor = true;
+-  vendorSha256 = "sha256-2YrCRdpRk+gPHN8flahgWb2sbK5dYL5ivVqeJSsiy8Y=";
++  vendorSha256 = "1yl9lmqvw70a6z0c85vkzvdzyzqjizfa1rahfw8gb175fax1f0sz";
+ 
+   nativeBuildInputs = [ go-bindata installShellFiles ];
+ 
+@@ -77,7 +76,6 @@ buildGoModule rec {
+       through a consistent and repeatable workflow.
+     '';
+     license = licenses.mpl20;
+-    maintainers = with maintainers; [ winpat jk ];
+-    platforms = platforms.linux;
++    maintainers = with maintainers; [ winpat jk techknowlogick ];
+   };
+ }
