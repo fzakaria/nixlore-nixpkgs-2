@@ -1,84 +1,35 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "Prillan" <Prillan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbgpd: 6.8p0 -> 7.2
-Date: Fri, 14 Jan 2022 08:15:30 +0000
-Message-ID: <154986.patch.c2198930a6cd@nixpkgs.nixlore.dev>
-In-Reply-To: <154986@nixpkgs.nixlore.dev>
-References: <154986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cozy: remove
+Date: Fri, 14 Jan 2022 08:16:00 +0000
+Message-ID: <154903.c1012902845@nixpkgs.nixlore.dev>
+In-Reply-To: <154903@nixpkgs.nixlore.dev>
+References: <154903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154986/commits/c2198930a6cd6f5b204b11e86e4cacf4e58634ca
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154903#issuecomment-1012902845
+X-GitHub-Login: Prillan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix typo in pname.
+> > Perhaps moving it and updating python-aliases.nix to mentioned that it was moved instead? (If it being in `python*Packages` is the issue here)
+> 
+> Go ahead and do that.
+> 
+> > Also, why is it bad that it's not on PyPI? I don't understand that argument
+> 
+> Because `python3Packages.cozy` is supposed to be https://pypi.org/project/Cozy/
 
-- OPENBSD_BRANCH is gone, and I couldn't find an obvious replacement
-  ("VERSION" is now .gitignore'd) so we can't rely on this to check
-  consistency. Instead, derive the fetched version from a single
-  variable.
+I'm fairly new to nixpkgs packaging and the process, so please excuse my ignorance if this doesn't make sense.
 
-- We make that variable the "version" of the derivation so that bots can
-  figure out what to bump when a new release is out.
----
- pkgs/servers/openbgpd/default.nix | 36 +++++++++++++------------------
- 1 file changed, 15 insertions(+), 21 deletions(-)
+Your argument seems to be that it doesn't match what's on PyPI and that means that it's better to remove it completely than to keep it in the wrong place. I disagree with that. If you don't want to move it yourself, then not touching it is better than removing it, imo.
 
-diff --git a/pkgs/servers/openbgpd/default.nix b/pkgs/servers/openbgpd/default.nix
-index 20b8699aef54..e417a3de665d 100644
---- a/pkgs/servers/openbgpd/default.nix
-+++ b/pkgs/servers/openbgpd/default.nix
-@@ -1,37 +1,31 @@
- { lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, m4, bison }:
- 
--let
--  openbsd_version =
--    "OPENBSD_6_8"; # This has to be equal to ${src}/OPENBSD_BRANCH
--  openbsd = fetchFromGitHub {
--    name = "portable";
--    owner = "openbgpd-portable";
--    repo = "openbgpd-openbsd";
--    rev = openbsd_version;
--    sha256 = "sha256-vCVK5k4g6aW2z2fg7Kv0uvkX7f34aRc8K2myb3jjl6w=";
--  };
--in stdenv.mkDerivation rec {
--  pname = "opengpd";
--  version = "6.8p0";
-+stdenv.mkDerivation rec {
-+  pname = "openbgpd";
-+  version = "7.2";
- 
-   src = fetchFromGitHub {
-     owner = "openbgpd-portable";
-     repo = "openbgpd-portable";
-     rev = version;
--    sha256 = "sha256-TKs6tt/SCWes6kYAGIrSShZgOLf7xKh26xG3Zk7wCCw=";
-+    sha256 = "sha256-Q0hnDeGcCOhXAe1j3VRKt7q6hRcjgt8dqa3EoxTuHiI=";
-   };
- 
-   nativeBuildInputs = [ autoconf automake libtool m4 bison ];
- 
--  preConfigure = ''
-+  # Merge the OpenBSD and portable trees and apply portablity patches.
-+  preConfigure = let
-+    openbsd-src = fetchFromGitHub {
-+      name = "portable";
-+      owner = "openbgpd-portable";
-+      repo = "openbgpd-openbsd";
-+      rev = "openbgpd-${version}";
-+      sha256 = "sha256-kflTy6+2TrkP/hn4xjyeSeTbDLGvCKoJ8n5toRkAYFw=";
-+    };
-+  in ''
-     mkdir ./openbsd
--    cp -r ${openbsd}/* ./openbsd/
-+    cp -r ${openbsd-src}/* ./openbsd/
-     chmod -R +w ./openbsd
--    openbsd_version=$(cat ./OPENBSD_BRANCH)
--    if [ "$openbsd_version" != "${openbsd_version}" ]; then
--      echo "OPENBSD VERSION does not match"
--      exit 1
--    fi
-     ./autogen.sh
-   '';
- 
+Also, I still don't understand why it's "supposed to be" whatever's on PyPI, is that something that is documented somewhere? I'm guessing that there are multiple python packages not on PyPI, but packaged in nixpkgs. Is the problem that a package with the same name exists in PyPI? Then perhaps, there's a slight risk of confusion if the package on PyPI was an actual library someone wanted to install. This one contains a single file, with a single function, so I don't think we need to bother.
+
+```
+def checkPalindrome(v):
+    if not isinstance(v,int) and not isinstance(v,str):
+        raise  TypeError("传入的参数只能是整数或字符串")
+    v1 = str(v)
+    return v1 == v1[::-1]
+```
