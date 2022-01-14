@@ -1,15 +1,24 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maigret: 0.3.1 -> 0.4.0
-Date: Thu, 13 Jan 2022 21:29:37 +0000
-Message-ID: <153320.merged.1642109377@nixpkgs.nixlore.dev>
-In-Reply-To: <153320@nixpkgs.nixlore.dev>
-References: <153320@nixpkgs.nixlore.dev>
+Subject: Re: Discord fails to launch under firejail
+Date: Fri, 14 Jan 2022 08:09:38 +0000
+Message-ID: <153430.c1012899121@nixpkgs.nixlore.dev>
+In-Reply-To: <153430@nixpkgs.nixlore.dev>
+References: <153430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153320
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153430#issuecomment-1012899121
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40c7f692a461d79ed177d8d2dd22c463a326526c.
+This is happening because `/etc/fonts` is a symlink. firejail's `private-etc` directive puts it at `/etc/fonts/fonts`.
+A hacky workaround:
+```nix
+  environment.etc."firejail/discord-common.local" = {
+    text = ''
+      env FONTCONFIG_PATH=/etc/fonts/fonts
+    '';
+    mode = "0644";
+  };
+```
