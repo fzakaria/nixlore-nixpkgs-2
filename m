@@ -1,48 +1,24 @@
-From: "Alexander Tsamutali" <astsmtl@yandex.ru>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picard: 2.6.4 -> 2.7.3
-Date: Fri, 14 Jan 2022 02:19:08 +0000
-Message-ID: <154974.patch.a96ab38c279c@nixpkgs.nixlore.dev>
-In-Reply-To: <154974@nixpkgs.nixlore.dev>
-References: <154974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] extlinux-conf-builder: specialisations entries
+Date: Fri, 14 Jan 2022 02:21:48 +0000
+Message-ID: <154952.rc784464143@nixpkgs.nixlore.dev>
+In-Reply-To: <154952.patch.904ecf0b4e05@nixpkgs.nixlore.dev>
+References: <154952@nixpkgs.nixlore.dev> <154952.patch.904ecf0b4e05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154974/commits/a96ab38c279cd827c81100e5ce7064ed08967ae8
-X-GitHub-Login: astsmtl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154952#discussion_r784464143
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/picard/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+> @@ -141,7 +141,13 @@ if [ "$numGenerations" -gt 0 ]; then
+>              | sort -n -r \
+>              | head -n $numGenerations); do
+>          link=/nix/var/nix/profiles/system-$generation-link
+> -        addEntry $link $generation
+> +        addEntry $link "${generation}-default"
+> +        for specialisation in $(
 
-diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
-index 0a7c28f3a637..340ba32a53d5 100644
---- a/pkgs/applications/audio/picard/default.nix
-+++ b/pkgs/applications/audio/picard/default.nix
-@@ -18,13 +18,13 @@ let
- in
- pythonPackages.buildPythonApplication rec {
-   pname = "picard";
--  version = "2.6.4";
-+  version = "2.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "metabrainz";
-     repo = pname;
-     rev = "release-${version}";
--    sha256 = "0lm7s9jy7z4an3xxj3gnxxf2xx045i157qaxysbdhcq5lwlmznc7";
-+    sha256 = "1f589nc2zxl9cjw0qh164z9sfq4xl052ihf2gn2dgr35g3ny16kh";
-   };
- 
-   nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ]
-@@ -45,6 +45,9 @@ pythonPackages.buildPythonApplication rec {
-     fasteners
-     mutagen
-     pyqt5
-+    markdown
-+    pyjwt
-+    pyyaml
-   ];
- 
-   # In order to spare double wrapping, we use:
+Would `specialisation` need to be escaped or are the `<name>` for specialisations safe here? Can I make a `my specialisation` entry and break the boot configuration?
