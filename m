@@ -1,49 +1,41 @@
-From: "X9VoiD" <X9VoiD@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pipewire: filter-chain: hang when specifying any filter link
-Date: Fri, 14 Jan 2022 22:46:18 +0000
-Message-ID: <155051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dockutil: new package for darwin
+Date: Fri, 14 Jan 2022 22:46:56 +0000
+Message-ID: <155052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155051
-X-GitHub-Login: X9VoiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155052
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Pipewire server hangs when any amount of link is specified in filter-chain.
+###### Motivation for this change
 
-This bug is also reported [upstream](https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/1950) just in case.
+I would like to contribute a module to nix-darwin to configure the macOS applications displayed within the Dock, the tool dockutil helps to script the Dock items.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Import this [pipewire.nix](https://github.com/NixOS/nixpkgs/files/7873640/pipewire.zip) (uploaded as zip since Github doesn't allow nix) to `configuration.nix`
-2. `sudo nixos-rebuild switch`
-3. Reboot, relogin, or `systemctl --user restart pipewire`
+###### Things done
 
-The bug doesn't happen when doing something like this: [pipewire.nix](https://github.com/NixOS/nixpkgs/files/7873651/pipewire.zip)
-
-### Expected behavior
-Pipewire should lower the output volume by around -16db when using "Filter Sink" as output device. (for this minimal `pipewire.nix`. My nix where I found the bug specifies a lot more links to describe a chain of parametric EQs)
-
-### Additional context
-As long as any amount of `"links"` is defined, pipewire will hang and consume 100% CPU time.
-
-### Notify maintainers
-@jtojnar 
-@Kranzes 
-@jansol 
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.12, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.335037.e67c94a1adb"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/155051
+GitHub: https://github.com/NixOS/nixpkgs/pull/155052
+base-commit: 0c5696f9daee082243a13b6d165f6099c3a60c05
