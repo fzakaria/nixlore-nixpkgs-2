@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 1.4 -> 1.4.1
-Date: Fri, 14 Jan 2022 11:40:57 +0000
-Message-ID: <155000.merged.1642160457@nixpkgs.nixlore.dev>
-In-Reply-To: <155000@nixpkgs.nixlore.dev>
-References: <155000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] gitlab: 14.6.1 -> 14.6.2
+Date: Fri, 14 Jan 2022 11:41:13 +0000
+Message-ID: <155002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155000
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155002
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 573091938b584a99927e413dced7f48a369774b0.
+Bot-based backport to `release-21.11`, triggered by a label in #154997.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155002
+base-commit: fe6f208d68ac254873b659db9676d44dea9b0555
