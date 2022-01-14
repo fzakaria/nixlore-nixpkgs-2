@@ -1,12 +1,12 @@
 From: "andreoss" <andreoss@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] adoptopenjdk-bin: 11.0.11 -> 11.0.13, 16.0.1 -> 16.0.2, 8.0.292 -> 8.0.312, init at 17.0.1
-Date: Fri, 14 Jan 2022 20:49:31 +0000
-Message-ID: <155036.patch.c3b78e981425@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] adoptopenjdk-bin: 11.0.11 -> 11.0.13, 16.0.1 -> 16.0.2, 8.0.292 -> 8.0.312, init at 17.0.1
+Date: Fri, 14 Jan 2022 20:49:32 +0000
+Message-ID: <155036.patch.7316da3ea337@nixpkgs.nixlore.dev>
 In-Reply-To: <155036@nixpkgs.nixlore.dev>
 References: <155036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155036/commits/c3b78e98142511163ee7ae0df070001e1fcbbeb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155036/commits/7316da3ea3378886321624e511d864cf00f907ca
 X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
