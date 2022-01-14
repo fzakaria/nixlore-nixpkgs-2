@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlive: 2021.20210408 -> 2021.20211227
-Date: Fri, 14 Jan 2022 16:09:17 +0000
-Message-ID: <154105.merged.1642176557@nixpkgs.nixlore.dev>
-In-Reply-To: <154105@nixpkgs.nixlore.dev>
-References: <154105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betaflight-configurator: 10.7.1 -> 10.7.2
+Date: Fri, 14 Jan 2022 17:59:32 +0000
+Message-ID: <154383.c1013338309@nixpkgs.nixlore.dev>
+In-Reply-To: <154383@nixpkgs.nixlore.dev>
+References: <154383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154105
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154383#issuecomment-1013338309
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fe555956b39fb5741d25c493fdb0f1d4cf42b8c.
+LGTM
