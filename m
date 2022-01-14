@@ -1,53 +1,59 @@
 From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] openssh: Rename option, old option is deprecated upstream
-Date: Fri, 14 Jan 2022 21:35:27 +0000
-Message-ID: <155041.patch.6d985ef1744b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openssh: Update tests to use new option name
+Date: Fri, 14 Jan 2022 21:35:28 +0000
+Message-ID: <155041.patch.11b2191b74c0@nixpkgs.nixlore.dev>
 In-Reply-To: <155041@nixpkgs.nixlore.dev>
 References: <155041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155041/commits/6d985ef1744ba2d2c3eacf269af52bd3eaf58f93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155041/commits/11b2191b74c0a8b6bf30fc1136033321a2ea1b96
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ssh/sshd.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ nixos/tests/borgbackup.nix            | 2 +-
+ nixos/tests/btrbk.nix                 | 2 +-
+ nixos/tests/google-oslogin/server.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index f19624aba022..7bfc70050992 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -81,6 +81,7 @@ in
-   imports = [
-     (mkAliasOptionModule [ "services" "sshd" "enable" ] [ "services" "openssh" "enable" ])
-     (mkAliasOptionModule [ "services" "openssh" "knownHosts" ] [ "programs" "ssh" "knownHosts" ])
-+    (mkRenamedOptionModule [ "services" "openssh" "challengeResponseAuthentication" ] [ "services" "openssh" "kbdInteractiveAuthentication" ])
-   ];
- 
-   ###### interface
-@@ -218,11 +219,11 @@ in
-         '';
+diff --git a/nixos/tests/borgbackup.nix b/nixos/tests/borgbackup.nix
+index cbb28689209b..d3cd6c66bfeb 100644
+--- a/nixos/tests/borgbackup.nix
++++ b/nixos/tests/borgbackup.nix
+@@ -106,7 +106,7 @@ in {
+       services.openssh = {
+         enable = true;
+         passwordAuthentication = false;
+-        challengeResponseAuthentication = false;
++        kbdInteractiveAuthentication = false;
        };
  
--      challengeResponseAuthentication = mkOption {
-+      kbdInteractiveAuthentication = mkOption {
-         type = types.bool;
-         default = true;
-         description = ''
--          Specifies whether challenge/response authentication is allowed.
-+          Specifies whether keyboard-interactive authentication is allowed.
-         '';
-       };
+       services.borgbackup.repos.repo1 = {
+diff --git a/nixos/tests/btrbk.nix b/nixos/tests/btrbk.nix
+index 2689bb66c63a..9f34f7dfbe38 100644
+--- a/nixos/tests/btrbk.nix
++++ b/nixos/tests/btrbk.nix
+@@ -53,7 +53,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         services.openssh = {
+           enable = true;
+           passwordAuthentication = false;
+-          challengeResponseAuthentication = false;
++          kbdInteractiveAuthentication = false;
+         };
+         services.btrbk = {
+           extraPackages = [ pkgs.lz4 ];
+diff --git a/nixos/tests/google-oslogin/server.nix b/nixos/tests/google-oslogin/server.nix
+index fdb7141da317..a0a3144ae69f 100644
+--- a/nixos/tests/google-oslogin/server.nix
++++ b/nixos/tests/google-oslogin/server.nix
+@@ -17,7 +17,7 @@ in {
+   };
  
-@@ -534,7 +535,7 @@ in
-         PermitRootLogin ${cfg.permitRootLogin}
-         GatewayPorts ${cfg.gatewayPorts}
-         PasswordAuthentication ${if cfg.passwordAuthentication then "yes" else "no"}
--        ChallengeResponseAuthentication ${if cfg.challengeResponseAuthentication then "yes" else "no"}
-+        KbdInteractiveAuthentication ${if cfg.kbdInteractiveAuthentication then "yes" else "no"}
+   services.openssh.enable = true;
+-  services.openssh.challengeResponseAuthentication = false;
++  services.openssh.kbdInteractiveAuthentication = false;
+   services.openssh.passwordAuthentication = false;
  
-         PrintMotd no # handled by pam_motd
- 
+   security.googleOsLogin.enable = true;
