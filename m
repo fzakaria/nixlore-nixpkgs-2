@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cart: adjust inputs
-Date: Fri, 14 Jan 2022 13:33:19 +0000
-Message-ID: <154993.merged.1642167199@nixpkgs.nixlore.dev>
-In-Reply-To: <154993@nixpkgs.nixlore.dev>
-References: <154993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable BPF_UNPRIV_DEFAULT_OFF on 5.10 and later
+Date: Fri, 14 Jan 2022 13:40:04 +0000
+Message-ID: <154994.r852925307@nixpkgs.nixlore.dev>
+In-Reply-To: <154994@nixpkgs.nixlore.dev>
+References: <154994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154993
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154994#pullrequestreview-852925307
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 790b76e23d6ec303916e190b5400b27e7ca82620.
+Approved.
+
+Might want to check with an RM about backporting — this is the classic breaking change vs security tradeoff.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
