@@ -1,37 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.qiling: 1.4.0 -> 1.4.1
-Date: Fri, 14 Jan 2022 01:06:22 +0000
-Message-ID: <154969.patch.3514082c552e@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.qiskit-aer: 0.9.1 -> 0.10.2
+Date: Fri, 14 Jan 2022 01:06:23 +0000
+Message-ID: <154969.patch.44052affb6ba@nixpkgs.nixlore.dev>
 In-Reply-To: <154969@nixpkgs.nixlore.dev>
 References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/3514082c552e84c0ce1a16ae1e3c021e4b5b04c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969/commits/44052affb6ba3005530b59062bfed76fc6140bca
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qiling/default.nix | 4 ++--
+ pkgs/development/python-modules/qiskit-aer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiling/default.nix b/pkgs/development/python-modules/qiling/default.nix
-index 3576f5b73660..51c762c81075 100644
---- a/pkgs/development/python-modules/qiling/default.nix
-+++ b/pkgs/development/python-modules/qiling/default.nix
-@@ -14,12 +14,12 @@
+diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
+index b2e708d586f7..13ffac0c2f72 100644
+--- a/pkgs/development/python-modules/qiskit-aer/default.nix
++++ b/pkgs/development/python-modules/qiskit-aer/default.nix
+@@ -30,7 +30,7 @@
  
  buildPythonPackage rec {
-   pname = "qiling";
--  version = "1.4.0";
-+  version = "1.4.1";
-   format = "setuptools";
+   pname = "qiskit-aer";
+-  version = "0.9.1";
++  version = "0.10.2";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-xUoNHMyGN0G2itVcKLsk+7QKxZdguzyh6OZCqCHNB4Y=";
-+    sha256 = "e72dc5856cbda975f962ddf063063a32bd6c3b825f75e0795e94ba6840a7d45f";
+   disabled = pythonOlder "3.6";
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     owner = "Qiskit";
+     repo = "qiskit-aer";
+     rev = version;
+-    sha256 = "sha256-SAJjU2zYz6UabOPV1KI2JB7CbJfUJcjbPKbo6iiCk/g=";
++    sha256 = "0icdsiwpvjwiakg94i562wpgnj1qd7l8pkcjnvfwksq4w3pd9xjg";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
