@@ -1,23 +1,19 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wine-wayland: added derivation for building the experimental Wayland driver for Wine
-Date: Fri, 14 Jan 2022 14:56:11 +0000
-Message-ID: <153932.rc784907975@nixpkgs.nixlore.dev>
-In-Reply-To: <153932.patch.c4367451b3d6@nixpkgs.nixlore.dev>
-References: <153932@nixpkgs.nixlore.dev> <153932.patch.c4367451b3d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.26 -> 0.0.27
+Date: Fri, 14 Jan 2022 15:03:26 +0000
+Message-ID: <153835.c1013204125@nixpkgs.nixlore.dev>
+In-Reply-To: <153835@nixpkgs.nixlore.dev>
+References: <153835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153932#discussion_r784907975
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153835#issuecomment-1013204125
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/wine/builder-wow.sh b/pkgs/misc/emulators/wine/builder-wow.sh
-> @@ -11,14 +12,14 @@ mkdir -p $TMP/wine-wow $TMP/wine64
->  
->  cd $TMP/wine64
->  sourceRoot=`pwd`
-> -configureFlags="--enable-win64"
-> +configureFlags="${preFlags} --enable-win64"
+Result of `nixpkgs-review pr 153835` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-AFAIK, bashisms are allowed in nix builders, so you could just use `+=` here instead. Same below.
+  1 package built:
+
+- discord-ptb
