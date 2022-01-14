@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sslh depends on nscd
-Date: Thu, 13 Jan 2022 20:27:35 +0000
-Message-ID: <105353.c1012490487@nixpkgs.nixlore.dev>
-In-Reply-To: <105353@nixpkgs.nixlore.dev>
-References: <105353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Fri, 14 Jan 2022 00:01:37 +0000
+Message-ID: <105153.c1012626721@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105353#issuecomment-1012490487
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-1012626721
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw your message but I don't have time to dedicate this right now (and I think I don't keep logs long enough to get stats from my existing system to compare with). I intend to answer later.
+Periodic merge from `master` into `staging-next` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/1695420780).
