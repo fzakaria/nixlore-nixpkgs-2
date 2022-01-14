@@ -1,15 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-21.11] Update Electron
-Date: Fri, 14 Jan 2022 09:00:05 +0000
-Message-ID: <154990.c1012930400@nixpkgs.nixlore.dev>
-In-Reply-To: <154990@nixpkgs.nixlore.dev>
-References: <154990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.flux-led: 0.28.1 -> 0.28.3
+Date: Fri, 14 Jan 2022 09:01:15 +0000
+Message-ID: <154992.c1012931248@nixpkgs.nixlore.dev>
+In-Reply-To: <154992@nixpkgs.nixlore.dev>
+References: <154992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154990#issuecomment-1012930400
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154992#issuecomment-1012931248
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build electron_13 electron_14 electron_15 electron_16
+Result of `nixpkgs-review pr 154992` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.flux-led
+- python39Packages.flux-led
