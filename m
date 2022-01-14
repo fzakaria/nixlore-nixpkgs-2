@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logrotate: 3.18.1 -> 3.19.0
-Date: Fri, 14 Jan 2022 18:54:08 +0000
-Message-ID: <154625.merged.1642186448@nixpkgs.nixlore.dev>
-In-Reply-To: <154625@nixpkgs.nixlore.dev>
-References: <154625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.unittest2: only return null
+Date: Fri, 14 Jan 2022 20:08:17 +0000
+Message-ID: <154650.c1013440619@nixpkgs.nixlore.dev>
+In-Reply-To: <154650@nixpkgs.nixlore.dev>
+References: <154650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154625
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154650#issuecomment-1013440619
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc9fd41f23da8edbcfc1c39bfb38198ceac5bd5b.
+This only rebuilds 128 packages. I think we can manage to fully remove it from those packages.
