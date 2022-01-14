@@ -1,15 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.pyyaml: init at 5.4.1.1
-Date: Fri, 14 Jan 2022 07:48:58 +0000
-Message-ID: <154755.c1012871667@nixpkgs.nixlore.dev>
-In-Reply-To: <154755@nixpkgs.nixlore.dev>
-References: <154755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: add new overrides
+Date: Fri, 14 Jan 2022 07:52:08 +0000
+Message-ID: <154966.c1012877524@nixpkgs.nixlore.dev>
+In-Reply-To: <154966@nixpkgs.nixlore.dev>
+References: <154966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154755#issuecomment-1012871667
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154966#issuecomment-1012877524
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We still need something like this to not break mongodb I think. Any ideas here @dotlambda and @adisbladis?
+Result of `nixpkgs-review pr 154966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- home-assistant
