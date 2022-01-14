@@ -1,35 +1,41 @@
-From: "Prillan" <Prillan@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cozy: remove
-Date: Fri, 14 Jan 2022 08:16:00 +0000
-Message-ID: <154903.c1012902845@nixpkgs.nixlore.dev>
-In-Reply-To: <154903@nixpkgs.nixlore.dev>
-References: <154903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go365: fix for darwin
+Date: Fri, 14 Jan 2022 08:26:35 +0000
+Message-ID: <154987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154903#issuecomment-1012902845
-X-GitHub-Login: Prillan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154987
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Perhaps moving it and updating python-aliases.nix to mentioned that it was moved instead? (If it being in `python*Packages` is the issue here)
-> 
-> Go ahead and do that.
-> 
-> > Also, why is it bad that it's not on PyPI? I don't understand that argument
-> 
-> Because `python3Packages.cozy` is supposed to be https://pypi.org/project/Cozy/
+###### Motivation for this change
 
-I'm fairly new to nixpkgs packaging and the process, so please excuse my ignorance if this doesn't make sense.
+Seems easier to fix rather than to mark as broken
 
-Your argument seems to be that it doesn't match what's on PyPI and that means that it's better to remove it completely than to keep it in the wrong place. I disagree with that. If you don't want to move it yourself, then not touching it is better than removing it, imo.
+###### Things done
 
-Also, I still don't understand why it's "supposed to be" whatever's on PyPI, is that something that is documented somewhere? I'm guessing that there are multiple python packages not on PyPI, but packaged in nixpkgs. Is the problem that a package with the same name exists in PyPI? Then perhaps, there's a slight risk of confusion if the package on PyPI was an actual library someone wanted to install. This one contains a single file, with a single function, so I don't think we need to bother.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-def checkPalindrome(v):
-    if not isinstance(v,int) and not isinstance(v,str):
-        raise  TypeError("传入的参数只能是整数或字符串")
-    v1 = str(v)
-    return v1 == v1[::-1]
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154987
+base-commit: 9afe9ed71008c68557936299b593fac3f194f0fb
