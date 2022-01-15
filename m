@@ -1,15 +1,20 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayidle: 1.7 -> 1.7.1
-Date: Sat, 15 Jan 2022 18:33:27 +0000
-Message-ID: <155133.merged.1642271607@nixpkgs.nixlore.dev>
-In-Reply-To: <155133@nixpkgs.nixlore.dev>
-References: <155133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] signal-desktop: Fix "Failed to load GLES library: libGLESv2.so.2"
+Date: Sat, 15 Jan 2022 18:37:00 +0000
+Message-ID: <155141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155133
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155141
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeb0de543eafa195e2056b127b1dd6640529c5db.
+Bot-based backport to `release-21.11`, triggered by a label in #155138.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155141
+base-commit: 1aced6f70256996285b10be1df94aa1113762826
