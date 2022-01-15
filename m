@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PageEdit: init at 1.7.0
-Date: Sat, 15 Jan 2022 02:22:15 +0000
-Message-ID: <153403.c1013587888@nixpkgs.nixlore.dev>
-In-Reply-To: <153403@nixpkgs.nixlore.dev>
-References: <153403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.mini-nvim: init at 2021-12-28
+Date: Sat, 15 Jan 2022 08:47:22 +0000
+Message-ID: <153367.closed.1642236442@nixpkgs.nixlore.dev>
+In-Reply-To: <153367@nixpkgs.nixlore.dev>
+References: <153367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153403#issuecomment-1013587888
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153367
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/687
+Closed without merging.
