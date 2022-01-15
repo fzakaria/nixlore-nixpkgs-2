@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whois: 5.5.10 -> 5.5.11
-Date: Sat, 15 Jan 2022 13:23:14 +0000
-Message-ID: <154440.merged.1642252994@nixpkgs.nixlore.dev>
-In-Reply-To: <154440@nixpkgs.nixlore.dev>
-References: <154440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maubot: init at 0.4.1
+Date: Sat, 15 Jan 2022 13:59:25 +0000
+Message-ID: <154261.c1013687096@nixpkgs.nixlore.dev>
+In-Reply-To: <154261@nixpkgs.nixlore.dev>
+References: <154261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154440
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154261#issuecomment-1013687096
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4d1eff44eb12cb5500fb2ab05a1a7303711254e.
+There's a detail I haven't accounted for. Maubot ships with both a CLI tool for managing the bot via a CLI, and a Python module which implements the actual bot functionality. There isn't a binary to run the bot, only a Python module to run via `python -m maubot`. How would I go about packaging that?
