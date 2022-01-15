@@ -1,23 +1,15 @@
-From: "ddelabru" <ddelabru@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: 1.1.6 -> 2.0.6
-Date: Thu, 13 Jan 2022 04:25:24 +0000
-Message-ID: <148479.c1011785288@nixpkgs.nixlore.dev>
-In-Reply-To: <148479@nixpkgs.nixlore.dev>
-References: <148479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] blender: 2.93.5 -> 3.0.0, keep old as blender_2_93, refactor, support wayland
+Date: Sat, 15 Jan 2022 22:21:13 +0000
+Message-ID: <148550.c1013763280@nixpkgs.nixlore.dev>
+In-Reply-To: <148550@nixpkgs.nixlore.dev>
+References: <148550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148479#issuecomment-1011785288
-X-GitHub-Login: ddelabru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148550#issuecomment-1013763280
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a look at the Rack source code and it seems the one line where the `zenity`  executable filename is defined isn't in the Rack source code itself but in a submodule https://github.com/AndrewBelt/osdialog.git , in the C source file `osdialog_zenity.c`:
-
-```c
-static const char zenityBin[] = "zenity";
-```
-
-So I think that's what needs patching specifically.
-
-Edited to add: I found that to get this working I also had to update the git ref + checksum for `osdialog`. I think it's maintained by the lead developer of Rack and was updated for zenity support concurrent with the 2.0.4 release of Rack.
+Ehhh, rebasing this on top of blender-with-wrapper is hard :angry:
