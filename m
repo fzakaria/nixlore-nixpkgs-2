@@ -1,30 +1,26 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sway: 1.6.1 -> 1.7
-Date: Fri, 14 Jan 2022 14:43:57 +0000
-Message-ID: <151902.c1013187256@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jan 2022 13:47:20 +0000
+Message-ID: <151902.c1013685342@nixpkgs.nixlore.dev>
 In-Reply-To: <151902@nixpkgs.nixlore.dev>
 References: <151902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151902#issuecomment-1013187256
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151902#issuecomment-1013685342
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Might be worth trying with `WLR_RENDERER=vulkan` `VK_LAYER_PATH = "${pkgs.vulkan-validation-layers}/share/vulkan/explicit_layer.d"` instead of pixman?
+I think Pixman should be fine for now. We needed `WLR_RENDERER_ALLOW_SOFTWARE` before so that wasn't ideal either.
 
-Crashes with a similar error:
-```
-<<< Welcome to NixOS 22.05pre-git (x86_64) - tty2 >>>
+For other renderers we should look into getting proper hardware acceleration to work:
 
+https://github.com/NixOS/nixpkgs/blob/02a162f479aa17a90212acc613c1117a25170d0e/nixos/tests/sway.nix#L20-L23
 
-machine login: alice (automatic login)
+I wouldn't consider it a high-priority TODO but feel free to have a look at it if someone has time and motivation.
 
+IIRC it might at least require changes to Mesa as well since we currently don't even build VirGL by default (I enabled it once but it still wasn't enough - maybe that's changed though). For Vulkan there's also Venus now (https://docs.mesa3d.org/drivers/venus.html) but it requires Vulkan support from the host driver (so not appropriate for our VM tests; plus there are a lot of other requirements that we cannot satisfy).
+Another problem might've been that 3D acceleration with QEMU requires the `-sdl` (`-display sdl,gl=on`) flag while our VM tests run headless. Anyway, not sure how the current situation looks but I definitely had 3D hardware-acceleration working with QEMU/KVM on NixOS (but that wasn't a headless setup).
 
-[alice@machine:~]$ sway
-00:00:00.126 [wlr] [render/vulkan/renderer.c:1487] Could not match drm and vulkan device
-00:00:00.126 [sway/server.c:79] Failed to create renderer
-
-[alice@machine:~]$
-```
+In the end hardware acceleration might not be possible on a headless setup yet.
