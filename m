@@ -1,41 +1,73 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heisenbridge: 1.8.2 -> 1.10.0
-Date: Sat, 15 Jan 2022 01:45:59 +0000
-Message-ID: <155062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heisenbridge: 1.8.2 -> 1.10.0
+Date: Sat, 15 Jan 2022 01:46:00 +0000
+Message-ID: <155062.patch.f51b5782da82@nixpkgs.nixlore.dev>
+In-Reply-To: <155062@nixpkgs.nixlore.dev>
+References: <155062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155062/commits/f51b5782da82f3f1085fa2a473232ee3fe6e6953
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/hifi/heisenbridge/releases/tag/v1.10.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155062
-base-commit: b65da092044b172f229bc611eabcbe212a1018c1
+ pkgs/servers/heisenbridge/default.nix | 28 ++++++---------------------
+ 1 file changed, 6 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
+index 0bc7bdb0bdfd..c38ff947263f 100644
+--- a/pkgs/servers/heisenbridge/default.nix
++++ b/pkgs/servers/heisenbridge/default.nix
+@@ -1,44 +1,28 @@
+ { lib, fetchFromGitHub, fetchpatch, python3 }:
+-
+-let
+-  python = python3.override {
+-    packageOverrides = self: super: {
+-      mautrix_0_13 = self.mautrix.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.13.3";
+-        src = oldAttrs.src.override {
+-          inherit (oldAttrs) pname;
+-          inherit version;
+-          sha256 = "1e4a292469f3e200c182aaa5bf693a5c3834b2a0cfb3d29e4c9a1559db7740e3";
+-        };
+-      });
+-    };
+-  };
+-in
+-
+-python.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "heisenbridge";
+-  version = "1.8.2";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hifi";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "173prcd56rwlxjxlw67arnm12k1l317xi5s6m7jhmp8zbbrj5vwr";
++    sha256 = "sha256-rQBmg1CBourj/dDJ7P108gGMRdXWp6nwvHIBiQbJLQ0=";
+   };
+ 
+   postPatch = ''
+     echo "${version}" > heisenbridge/version.txt
+   '';
+ 
+-  propagatedBuildInputs = with python.pkgs; [
++  propagatedBuildInputs = with python3.pkgs; [
+     aiohttp
+     irc
+-    mautrix_0_13
++    mautrix
+     python-socks
+     pyyaml
+   ];
+ 
+-  checkInputs = with python.pkgs; [
++  checkInputs = with python3.pkgs; [
+     pytestCheckHook
+   ];
+ 
