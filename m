@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Bump NATS Server to v2.7.0
-Date: Sat, 15 Jan 2022 21:54:12 +0000
-Message-ID: <155136.c1013759924@nixpkgs.nixlore.dev>
-In-Reply-To: <155136@nixpkgs.nixlore.dev>
-References: <155136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] firefox: 96.0 -> 96.0.1, firefox-bin: 96.0 -> 96.0.1
+Date: Sat, 15 Jan 2022 22:00:38 +0000
+Message-ID: <155114.c1013760755@nixpkgs.nixlore.dev>
+In-Reply-To: <155114@nixpkgs.nixlore.dev>
+References: <155114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155136#issuecomment-1013759924
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155114#issuecomment-1013760755
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These commits need to be squashed to a single commit with the commit message `nats-server: 2.6.3 -> 2.7.0`.
-
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+@ofBorg test firefox
