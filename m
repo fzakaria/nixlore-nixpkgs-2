@@ -1,69 +1,35 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] skawarePackages.buildPackage: reformat with nixpkgs-fmt
-Date: Sat, 15 Jan 2022 21:03:59 +0000
-Message-ID: <155147.patch.b648a4742eff@nixpkgs.nixlore.dev>
-In-Reply-To: <155147@nixpkgs.nixlore.dev>
-References: <155147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] gnuradio: 3.9 -> 3.10
+Date: Sat, 15 Jan 2022 21:21:59 +0000
+Message-ID: <155148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155147/commits/b648a4742effbfbf9da7196f016fa5d68ff9c356
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155148
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../skaware/build-skaware-package.nix             | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/skaware/build-skaware-package.nix b/pkgs/build-support/skaware/build-skaware-package.nix
-index 342b945dafd5..cd6519654074 100644
---- a/pkgs/build-support/skaware/build-skaware-package.nix
-+++ b/pkgs/build-support/skaware/build-skaware-package.nix
-@@ -21,9 +21,9 @@
-   # : lines
- , postInstall
-   # : list Maintainer
--, maintainers ? []
-+, maintainers ? [ ]
-   # : passtrhu arguments (e.g. tests)
--, passthru ? {}
-+, passthru ? { }
- 
- }:
- 
-@@ -54,7 +54,8 @@ let
-     "CONTRIBUTING"
-   ];
- 
--in stdenv.mkDerivation {
-+in
-+stdenv.mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-@@ -73,8 +74,8 @@ in stdenv.mkDerivation {
-     # This might not hold for e.g. BSD.
-     "--with-sysdep-devurandom=yes"
-     (if stdenv.isDarwin
--      then "--disable-shared"
--      else "--enable-shared")
-+    then "--disable-shared"
-+    else "--enable-shared")
-   ]
-     # On darwin, the target triplet from -dumpmachine includes version number,
-     # but skarnet.org software uses the triplet to test binary compatibility.
-@@ -82,11 +83,11 @@ in stdenv.mkDerivation {
-     # binary built on a different version of darwin.
-     # http://www.skarnet.org/cgi-bin/archive.cgi?1:mss:623:heiodchokfjdkonfhdph
-     ++ (lib.optional stdenv.isDarwin
--         "--build=${stdenv.hostPlatform.system}");
-+    "--build=${stdenv.hostPlatform.system}");
- 
-   inherit postConfigure;
- 
--  makeFlags = lib.optional stdenv.cc.isClang [ "AR=${stdenv.cc.targetPrefix}ar" "RANLIB=${stdenv.cc.targetPrefix}ranlib" ];               
-+  makeFlags = lib.optional stdenv.cc.isClang [ "AR=${stdenv.cc.targetPrefix}ar" "RANLIB=${stdenv.cc.targetPrefix}ranlib" ];
- 
-   # TODO(Profpatsch): ensure that there is always a $doc output!
-   postInstall = ''
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155148
+base-commit: 31f069f779ee739fba946ccc58521ebb57646b19
