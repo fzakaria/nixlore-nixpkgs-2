@@ -1,79 +1,129 @@
 From: "Jochen Kiemes" <jochen@kiemes.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] wg-netmanager: init at 0.3.6
-Date: Sat, 15 Jan 2022 22:07:41 +0000
-Message-ID: <155149.patch.ebd7d953a33f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] wg-netmanager: add service
+Date: Sat, 15 Jan 2022 22:07:42 +0000
+Message-ID: <155149.patch.28966eed7fca@nixpkgs.nixlore.dev>
 In-Reply-To: <155149@nixpkgs.nixlore.dev>
 References: <155149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155149/commits/ebd7d953a33fac20975d9db99b2f423956ba09f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155149/commits/28966eed7fca004b5352a0d4c8d9879425e05fd7
 X-GitHub-Login: gin66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/wg-netmanager/default.nix      | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/tools/networking/wg-netmanager/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/networking/wg-netmanager.nix     | 62 +++++++++++++++++++
+ .../networking/wg-netmanager/default.nix      | 13 +---
+ 3 files changed, 65 insertions(+), 11 deletions(-)
+ create mode 100644 nixos/modules/services/networking/wg-netmanager.nix
 
-diff --git a/pkgs/tools/networking/wg-netmanager/default.nix b/pkgs/tools/networking/wg-netmanager/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 73a61c4ca0e7..f0e372161be1 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -906,6 +906,7 @@
+   ./services/networking/vsftpd.nix
+   ./services/networking/wasabibackend.nix
+   ./services/networking/websockify.nix
++  ./services/networking/wg-netmanager.nix
+   ./services/networking/wg-quick.nix
+   ./services/networking/wireguard.nix
+   ./services/networking/wpa_supplicant.nix
+diff --git a/nixos/modules/services/networking/wg-netmanager.nix b/nixos/modules/services/networking/wg-netmanager.nix
 new file mode 100644
-index 000000000000..cea545f82672
+index 000000000000..2db9f082cae1
 --- /dev/null
-+++ b/pkgs/tools/networking/wg-netmanager/default.nix
-@@ -0,0 +1,40 @@
-+# Test compilation/test with:
-+#   nix build -f ~/src/nixpkgs wg-netmanager
-+#
-+# Test execution with:
-+#   nix-env -f ~/src/nixpkgs -iA wg-netmanager
++++ b/nixos/modules/services/networking/wg-netmanager.nix
+@@ -0,0 +1,62 @@
++{ config, lib, pkgs, ... }:
 +
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, darwin }:
++with lib;
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "wg-netmanager";
-+  version = "0.3.6";
++let
++  cfg = config.services.wg-netmanager;
 +
-+  src = fetchFromGitHub {
-+    owner = "gin66";
-+    repo = "wg_netmanager";
-+    rev = "wg_netmanager-v${version}";
-+    sha256 = "0r0c7jv06rmm8qaxiax93nq0z1lpmsblg1b3nfyxmv4fwxc00xsn";
++in
++{
++
++  ###### interface
++
++  options = {
++
++    services.wg-netmanager = {
++
++      enable = mkEnableOption "Wireguard network manager";
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.wg-netmanager;
++        defaultText = literalExpression "pkgs.wg-netmanager";
++        description = ''
++          wg-netmanager derivation to use.
++        '';
++      };
++
++    };
++
 +  };
 +
-+  # related to the Cargo.lock file
-+  cargoSha256 = "0n258nycmpyb7ysrgsf0rx7mgpqjnjd3wf64dgrj12s4zphmy4as";
++  ###### implementation
 +
-+  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
++  config = mkIf cfg.enable (
 +
-+  # Testing this project requires sudo, Docker and network access, etc.
-+  doCheck = true;
++    systemd.services.wg-netmanager = {
++      description = "Wireguard network manager";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      serviceConfig = {
++        Type = "simple";
++        Restart = "on-failure";
++        ExecStart = "${pkgs.wg-netmanager}/bin/wg_netmanager -c ${configFile}";
++        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++        ExecStop = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
 +
-+  # Test 01 tries to create a wireguard interface, which requires ip.
-+  # No idea, how to include ip during testing
-+  checkFlags = "--test 02_";
++        ReadWritePaths = [
++          "/tmp"  # wg-netmanager creates files in /tmp before deleting them after use
++        ];
++      unitConfig =  {
++        ConditionPathExists = "/etc/wg_netmanager/network.yaml";
++        ConditionPathExists = "/etc/wg_netmanager/peer.yaml";
++      };
++    };
 +
-+  meta = with lib; {
-+    description = "Wireguard network manager";
-+    longDescription = "Wireguard network manager, written in rust, simplifies the setup of wireguard nodes, identifies short connections between nodes residing in the same subnet, identifies unreachable aka dead nodes and maintains the routes between all nodes automatically. To achieve this, wireguard network manager needs to be running on each node.";
-+    homepage = "https://github.com/gin66/wg_netmanager";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ gin66 ];
-+    platforms = platforms.linux;
++  );
++
++  meta = {
++    maintainers = with lib.maintainers; [ gin66 ];
++    # doc = ./wg-netmanager.xml;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82bd5f88666f..5b9a7d3deca8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10762,6 +10762,8 @@ with pkgs;
+diff --git a/pkgs/tools/networking/wg-netmanager/default.nix b/pkgs/tools/networking/wg-netmanager/default.nix
+index cea545f82672..4f66130c92df 100644
+--- a/pkgs/tools/networking/wg-netmanager/default.nix
++++ b/pkgs/tools/networking/wg-netmanager/default.nix
+@@ -1,9 +1,3 @@
+-# Test compilation/test with:
+-#   nix build -f ~/src/nixpkgs wg-netmanager
+-#
+-# Test execution with:
+-#   nix-env -f ~/src/nixpkgs -iA wg-netmanager
+-
+ { lib, stdenv, fetchFromGitHub, rustPlatform, darwin }:
  
-   wg-friendly-peer-names = callPackage ../tools/networking/wg-friendly-peer-names { };
+ rustPlatform.buildRustPackage rec {
+@@ -22,11 +16,8 @@ rustPlatform.buildRustPackage rec {
  
-+  wg-netmanager = callPackage ../tools/networking/wg-netmanager { };
-+
-   woff2 = callPackage ../development/web/woff2 { };
+   buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
  
-   woof = callPackage ../tools/misc/woof { };
+-  # Testing this project requires sudo, Docker and network access, etc.
+-  doCheck = true;
+-
+-  # Test 01 tries to create a wireguard interface, which requires ip.
+-  # No idea, how to include ip during testing
++  # Test 01 tries to create a wireguard interface, which requires sudo.
++  doCheck = false;
+   checkFlags = "--test 02_";
+ 
+   meta = with lib; {
