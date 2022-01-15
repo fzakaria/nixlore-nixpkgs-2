@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ets: init at 0.2.1
-Date: Sat, 15 Jan 2022 17:44:38 +0000
-Message-ID: <155076.rc785336339@nixpkgs.nixlore.dev>
-In-Reply-To: <155076.patch.8d2537a820cc@nixpkgs.nixlore.dev>
-References: <155076@nixpkgs.nixlore.dev> <155076.patch.8d2537a820cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbxfs: init at 1.0.58
+Date: Sat, 15 Jan 2022 17:45:44 +0000
+Message-ID: <155134.c1013723764@nixpkgs.nixlore.dev>
+In-Reply-To: <155134@nixpkgs.nixlore.dev>
+References: <155134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155076#discussion_r785336339
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155134#issuecomment-1013723764
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ets/default.nix b/pkgs/tools/misc/ets/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  preBuild = ''
-> +    rm -rf fixtures
-> +  '';
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/share/man/man1
-> +    cp ets.1 $out/share/man/man1
-
-```suggestion
-    installManPage ets.1
-```
+I just don't have the energy right now to figure out what that error means. Help?
