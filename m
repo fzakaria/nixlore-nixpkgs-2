@@ -1,22 +1,24 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ergochat: init at 2.9.1 (+ module/test)
-Date: Sat, 15 Jan 2022 12:01:38 +0000
-Message-ID: <154805.rc785301344@nixpkgs.nixlore.dev>
-In-Reply-To: <154805.patch.6b55249a5d04@nixpkgs.nixlore.dev>
-References: <154805@nixpkgs.nixlore.dev> <154805.patch.6b55249a5d04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 8.0.6 -> 8.1.0
+Date: Sat, 15 Jan 2022 12:03:32 +0000
+Message-ID: <154717.c1013670457@nixpkgs.nixlore.dev>
+In-Reply-To: <154717@nixpkgs.nixlore.dev>
+References: <154717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154805#discussion_r785301344
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154717#issuecomment-1013670457
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/irc/ergochat/default.nix b/pkgs/servers/irc/ergochat/default.nix
-> @@ -0,0 +1,26 @@
-> +{ buildGo117Module, fetchFromGitHub, lib, nixosTests }:
-> +
-> +buildGo117Module rec {
-> +  pname = "ergo";
+Result of `nixpkgs-review pr 154717` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-unsure if this should be `ergochat`?
+  1 package marked as broken and skipped:
+
+- terraform-full
+
+  2 packages built:
+
+- teleport
+- terraform-providers.teleport
