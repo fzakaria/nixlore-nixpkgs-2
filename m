@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-cli: 1.4.0 -> 1.5.0
-Date: Sat, 15 Jan 2022 07:59:41 +0000
-Message-ID: <154452.merged.1642233581@nixpkgs.nixlore.dev>
-In-Reply-To: <154452@nixpkgs.nixlore.dev>
-References: <154452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] nixos/kresd: fix IPv6 scope syntax
+Date: Sat, 15 Jan 2022 08:02:02 +0000
+Message-ID: <154531.merged.1642233722@nixpkgs.nixlore.dev>
+In-Reply-To: <154531@nixpkgs.nixlore.dev>
+References: <154531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154452
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154531
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ff813615ae9df3e2441fd2d0fab2ee0e82335e8.
+Merged into release-21.11 as 8e82ab3a62f308dce3193b2c4e21969dd41f987c.
