@@ -1,32 +1,29 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/security/rucredstash/default.nix
-Date: Sat, 15 Jan 2022 17:43:39 +0000
-Message-ID: <155135.patch.424e937b7bd8@nixpkgs.nixlore.dev>
-In-Reply-To: <155135@nixpkgs.nixlore.dev>
-References: <155135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ets: init at 0.2.1
+Date: Sat, 15 Jan 2022 17:44:38 +0000
+Message-ID: <155076.rc785336339@nixpkgs.nixlore.dev>
+In-Reply-To: <155076.patch.8d2537a820cc@nixpkgs.nixlore.dev>
+References: <155076@nixpkgs.nixlore.dev> <155076.patch.8d2537a820cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155135/commits/424e937b7bd82884d287c02a5f7b49f9b3791324
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155076#discussion_r785336339
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/rucredstash/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/ets/default.nix b/pkgs/tools/misc/ets/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  preBuild = ''
+> +    rm -rf fixtures
+> +  '';
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/man/man1
+> +    cp ets.1 $out/share/man/man1
 
-diff --git a/pkgs/tools/security/rucredstash/default.nix b/pkgs/tools/security/rucredstash/default.nix
-index dd4a056ccfd7..14ecfa085fbd 100644
---- a/pkgs/tools/security/rucredstash/default.nix
-+++ b/pkgs/tools/security/rucredstash/default.nix
-@@ -22,8 +22,7 @@ rustPlatform.buildRustPackage rec {
-   cargoSha256 = "0qnfrwpdvjksc97iiwn1r6fyqaqn0q3ckbdzswf9flvwshqzb6ih";
- 
-   meta = with lib; {
--    description =
--      "Rust port for credstash. Manages credentials securely in AWS cloud";
-+    description = "Rust port for credstash. Manages credentials securely in AWS cloud";
-     homepage = "https://github.com/psibi/rucredstash";
-     license = licenses.mit;
-     maintainers = with maintainers; [ psibi ];
+```suggestion
+    installManPage ets.1
+```
