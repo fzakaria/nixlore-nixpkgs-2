@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 1.1.1 -> 1.2.1
-Date: Sat, 15 Jan 2022 16:04:32 +0000
-Message-ID: <155117.merged.1642262672@nixpkgs.nixlore.dev>
-In-Reply-To: <155117@nixpkgs.nixlore.dev>
-References: <155117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] prosody: remove outdated passthrough test reference
+Date: Sat, 15 Jan 2022 16:06:20 +0000
+Message-ID: <155127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155117
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155127
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da03b3341dfd3920dbd6a4ec506fefeda22e9957.
+Bot-based backport to `release-21.11`, triggered by a label in #155126.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155127
+base-commit: 1aced6f70256996285b10be1df94aa1113762826
