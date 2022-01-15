@@ -1,53 +1,95 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] treewide: remove some libglade dependents
-Date: Sat, 15 Jan 2022 01:30:38 +0000
-Message-ID: <155061@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] fslint: drop
+Date: Sat, 15 Jan 2022 01:30:39 +0000
+Message-ID: <155061.patch.a9bbc8be84d2@nixpkgs.nixlore.dev>
+In-Reply-To: <155061@nixpkgs.nixlore.dev>
+References: <155061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061/commits/a9bbc8be84d2459aeb9d8fe8bc310fc34c091f3e
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- #148779 Python 2 has reached its end of life and packages depending on it shall be patched or removed
-- `libglade` depends on Python 2. The functionality of libglade itself has been subsumed as "Builder" in Gtk3. Gtk2 is end of life as well, btw.
-- Dropped a some packages that depend on `libglade`, and their transitive dependencies.
-- Notable drops:
-  - `libgtkmm`, the C++ bindings, and all applications using it
-  - `libgksu` and `gksu`
-  - gtk-sharp and thus all Gtk2 applications written in C#
-  - `lablgtk` and all Gtk2 application written in OCaml
-  - Various random applications ("leaf packages")
-
-Some packages are fixed instead of being removed. Some more can be, I'll replace the drop commits with fix commits as we go. Help welcome (see #155173 for example).
-
-This PR is still a WIP, but it has mostly reached its final form. Commits that are incomplete are marked with TODO in the message.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Requires python2 and libglade (both EOL).
+Upstream recommends using [czkawka](https://qarmin.github.io/czkawka/) instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155061
-base-commit: 0be46d0515c69cddaea4c4e01b62e2a318c379b4
+ pkgs/applications/misc/fslint/default.nix | 41 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ pkgs/top-level/all-packages.nix           |  2 --
+ 3 files changed, 1 insertion(+), 43 deletions(-)
+ delete mode 100644 pkgs/applications/misc/fslint/default.nix
+
+diff --git a/pkgs/applications/misc/fslint/default.nix b/pkgs/applications/misc/fslint/default.nix
+deleted file mode 100644
+index 1f2ec2805490..000000000000
+--- a/pkgs/applications/misc/fslint/default.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, python2, makeWrapper }:
+-
+-let pythonEnv = python2.withPackages(ps: [ ps.pyGtkGlade]);
+-in stdenv.mkDerivation rec {
+-  pname   = "fslint";
+-  version = "2.46";
+-
+-  src = fetchFromGitHub {
+-    owner  = "pixelb";
+-    repo   = "fslint";
+-    rev    = version;
+-    sha256 = "048pc1rsslbsrfchl2wmdd4hpa2gycglib7kdx8vqs947zcm0sfv";
+-  };
+-
+-  buildInputs = [
+-    pythonEnv makeWrapper
+-  ];
+-
+-  prePatch = ''
+-    substituteInPlace fslint-gui --replace "liblocation=os.path.dirname(os.path.abspath(sys.argv[0]))" "liblocation='$out'"
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/bin
+-    cp * -R $out/
+-    cp fslint-gui $out/bin/fslint
+-
+-    wrapProgram "$out/bin/fslint" \
+-      --prefix PYTHONPATH : "${pythonEnv.interpreter}"
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "A utility to find and clean various forms of lint on a filesystem";
+-    homepage = "https://www.pixelbeat.org/fslint/";
+-    license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.dasj19 ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 42b4b8f59b49..a9730df3c360 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -304,6 +304,7 @@ mapAliases ({
+   foomatic_filters = foomatic-filters;  # 2016-08
+   fscryptctl-experimental = throw "The package fscryptctl-experimental has been removed. Please switch to fscryptctl."; # 2021-11-07
+   fsharp41 = throw "fsharp41 has been removed, please use dotnet-sdk_5 or later";
++  fslint = throw "fslint has been removed: end of life. Upstream recommends using czkawka (https://qarmin.github.io/czkawka/) instead"; # 2022-01-15
+   fuse_exfat = exfat;                   # 2015-09-11
+   fuseki = apache-jena-fuseki; # added 2018-04-25
+   fwupdate = throw "fwupdate was merged into fwupd"; # added 2020-05-19
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 80896900dd13..3e4deae23b9a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30412,8 +30412,6 @@ with pkgs;
+ 
+   tts = callPackage ../tools/audio/tts { };
+ 
+-  fslint = callPackage ../applications/misc/fslint { };
+-
+   ### GAMES
+ 
+   _1oom = callPackage ../games/1oom { };
