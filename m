@@ -1,41 +1,29 @@
-From: "brandonweeks" <brandonweeks@users.noreply.github.com>
+From: "Brandon Weeks" <me@brandonweeks.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xen: mark versions older than 4.12 as vulnerable
-Date: Sat, 15 Jan 2022 05:22:31 +0000
-Message-ID: <155070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xen: mark versions older than 4.12 as vulnerable
+Date: Sat, 15 Jan 2022 05:22:32 +0000
+Message-ID: <155070.patch.170b58c4161f@nixpkgs.nixlore.dev>
+In-Reply-To: <155070@nixpkgs.nixlore.dev>
+References: <155070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155070/commits/170b58c4161fb89c1df74c317c09484744909142
 X-GitHub-Login: brandonweeks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Until #121513 lands, the packaged version of Xen (4.10) is woefully outdated and contains dozens of vulnerabilities.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155070
-base-commit: d00f78b8af2265cfe8e2a2f25234592f1aed1a56
+ pkgs/applications/virtualization/xen/generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/virtualization/xen/generic.nix b/pkgs/applications/virtualization/xen/generic.nix
+index 8299304045d0..72315bccd358 100644
+--- a/pkgs/applications/virtualization/xen/generic.nix
++++ b/pkgs/applications/virtualization/xen/generic.nix
+@@ -254,5 +254,6 @@ stdenv.mkDerivation (rec {
+     platforms = [ "x86_64-linux" ];
+     maintainers = with lib.maintainers; [ eelco tstrobel oxij ];
+     license = lib.licenses.gpl2;
++    knownVulnerabilities = optional (versionOlder version "4.12") "This version of Xen no longer receives security support. See https://xenbits.xen.org/docs/unstable/support-matrix.html.";
+   } // (config.meta or {});
+ } // removeAttrs config [ "xenfiles" "buildInputs" "patches" "postPatch" "meta" ])
