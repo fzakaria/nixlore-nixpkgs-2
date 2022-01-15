@@ -1,194 +1,42 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mbpfan: convert to structural settings
-Date: Sat, 15 Jan 2022 11:09:05 +0000
-Message-ID: <155093.patch.272fc86d2ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <155093@nixpkgs.nixlore.dev>
-References: <155093@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] python3Packages.grandalf: 0.6 -> 0.7, dvc: 0.24.3 -> 2.9.3
+Date: Sat, 15 Jan 2022 11:11:36 +0000
+Message-ID: <155094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155093/commits/272fc86d2ce5d88c5abf16d701c34d310a446a2d
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155094
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../from_md/release-notes/rl-2205.section.xml |   8 ++
- .../manual/release-notes/rl-2205.section.md   |   2 +
- nixos/modules/services/misc/mbpfan.nix        | 112 ++++++++----------
- 3 files changed, 62 insertions(+), 60 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.7
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 59740dff3ff1..34e31b6e505e 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -551,6 +551,14 @@
-           renamed to <literal>linux-firmware</literal>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The <literal>services.mbpfan</literal> module was converted to
-+          a
-+          <link xlink:href="https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md">RFC
-+          0042</link> configuration.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           A new module was added for the
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 85cd8082007b..068984d0e151 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -192,6 +192,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - The `firmwareLinuxNonfree` package has been renamed to `linux-firmware`.
- 
-+- The `services.mbpfan` module was converted to a [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) configuration.
-+
- - A new module was added for the [Starship](https://starship.rs/) shell prompt,
-   providing the options `programs.starship.enable` and `programs.starship.settings`.
- 
-diff --git a/nixos/modules/services/misc/mbpfan.nix b/nixos/modules/services/misc/mbpfan.nix
-index 8af531b73d78..d2b0f0da2ad9 100644
---- a/nixos/modules/services/misc/mbpfan.nix
-+++ b/nixos/modules/services/misc/mbpfan.nix
-@@ -5,6 +5,8 @@ with lib;
- let
-   cfg = config.services.mbpfan;
-   verbose = if cfg.verbose then "v" else "";
-+  settingsFormat = pkgs.formats.ini {};
-+  settingsFile = settingsFormat.generate "config.conf" cfg.settings;
- 
- in {
-   options.services.mbpfan = {
-@@ -19,54 +21,6 @@ in {
-       '';
-     };
- 
--    minFanSpeed = mkOption {
--      type = types.int;
--      default = 2000;
--      description = ''
--        The minimum fan speed.
--      '';
--    };
--
--    maxFanSpeed = mkOption {
--      type = types.int;
--      default = 6199;
--      description = ''
--        The maximum fan speed.
--      '';
--    };
--
--    lowTemp = mkOption {
--      type = types.int;
--      default = 55;
--      description = ''
--        The low temperature.
--      '';
--    };
--
--    highTemp = mkOption {
--      type = types.int;
--      default = 58;
--      description = ''
--        The high temperature.
--      '';
--    };
--
--    maxTemp = mkOption {
--      type = types.int;
--      default = 86;
--      description = ''
--        The maximum temperature.
--      '';
--    };
--
--    pollingInterval = mkOption {
--      type = types.int;
--      default = 1;
--      description = ''
--        The polling interval.
--      '';
--    };
--
-     verbose = mkOption {
-       type = types.bool;
-       default = false;
-@@ -74,23 +28,61 @@ in {
-         If true, sets the log level to verbose.
-       '';
-     };
-+
-+    settings = mkOption {
-+      default = {};
-+      description = "The INI configuration for Mbpfan.";
-+      type = types.submodule {
-+        freeformType = settingsFormat.type;
-+
-+        options.general.min_fan1_speed = mkOption {
-+          type = types.int;
-+          default = 2000;
-+          description = "The minimum fan speed.";
-+        };
-+        options.general.max_fan1_speed = mkOption {
-+          type = types.int;
-+          default = 6199;
-+          description = "The maximum fan speed.";
-+        };
-+        options.general.low_temp = mkOption {
-+          type = types.int;
-+          default = 55;
-+          description = "The low temperature.";
-+        };
-+        options.general.high_temp = mkOption {
-+          type = types.int;
-+          default = 58;
-+          description = "The high temperature.";
-+        };
-+        options.general.max_temp = mkOption {
-+          type = types.int;
-+          default = 86;
-+          description = "The maximum temperature.";
-+        };
-+        options.general.polling_interval = mkOption {
-+          type = types.int;
-+          default = 1;
-+          description = "The polling interval.";
-+        };
-+      };
-+    };
-   };
- 
-+  imports = [
-+    (mkRenamedOptionModule [ "services" "mbpfan" "pollingInterval" ] [ "services" "mbpfan" "settings" "general" "polling_interval" ])
-+    (mkRenamedOptionModule [ "services" "mbpfan" "maxTemp" ] [ "services" "mbpfan" "settings" "general" "max_temp" ])
-+    (mkRenamedOptionModule [ "services" "mbpfan" "lowTemp" ] [ "services" "mbpfan" "settings" "general" "low_temp" ])
-+    (mkRenamedOptionModule [ "services" "mbpfan" "highTemp" ] [ "services" "mbpfan" "settings" "general" "high_temp" ])
-+    (mkRenamedOptionModule [ "services" "mbpfan" "minFanSpeed" ] [ "services" "mbpfan" "settings" "general" "min_fan1_speed" ])
-+    (mkRenamedOptionModule [ "services" "mbpfan" "maxFanSpeed" ] [ "services" "mbpfan" "settings" "general" "max_fan1_speed" ])
-+  ];
-+
-   config = mkIf cfg.enable {
-     boot.kernelModules = [ "coretemp" "applesmc" ];
- 
--    environment = {
--      etc."mbpfan.conf".text = ''
--        [general]
--        min_fan1_speed = ${toString cfg.minFanSpeed}
--        max_fan1_speed = ${toString cfg.maxFanSpeed}
--        low_temp = ${toString cfg.lowTemp}
--        high_temp = ${toString cfg.highTemp}
--        max_temp = ${toString cfg.maxTemp}
--        polling_interval = ${toString cfg.pollingInterval}
--      '';
--      systemPackages = [ cfg.package ];
--    };
-+    environment.etc."mbpfan.conf".source = settingsFile;
-+    environment.systemPackages = [ cfg.package ];
- 
-     systemd.services.mbpfan = {
-       description = "A fan manager daemon for MacBook Pro";
+Switch to `pytestCheckHook`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155094
+base-commit: ba8ec8bf860a0afa3c001025b046e4fe5232a339
