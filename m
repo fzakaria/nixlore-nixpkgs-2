@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wluma: 2.0.1 -> 3.0.0
-Date: Sat, 15 Jan 2022 03:28:51 +0000
-Message-ID: <155059.merged.1642217331@nixpkgs.nixlore.dev>
-In-Reply-To: <155059@nixpkgs.nixlore.dev>
-References: <155059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: init at 1.10.0 (resurrected)
+Date: Sat, 15 Jan 2022 03:58:34 +0000
+Message-ID: <155058.rc785267628@nixpkgs.nixlore.dev>
+In-Reply-To: <155058.rc785242909@nixpkgs.nixlore.dev>
+References: <155058@nixpkgs.nixlore.dev> <155058.rc785242909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155059
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155058#discussion_r785267628
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2efc97211316560936d8b69f6c5ce8e7af74ff8e.
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +    # TODO: Use Nix provide only the source submodules that are needed.
+> +    fetchSubmodules = true;
+> +    # Remove unicode file names which leads to different checksums on HFS+
+> +    # vs. other filesystems because of unicode normalisation.
+> +    postFetch = ''
+> +      rm -rf $out/winml/test/collateral/models/UnicodePath/
+> +    '';
+> +  };
+
+yes, but it will affect the sha, so you have to re-compute that
