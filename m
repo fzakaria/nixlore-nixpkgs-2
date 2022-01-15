@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clamd fails to start at boot when no internet acces (like wifi no logged in yet)
-Date: Sat, 15 Jan 2022 21:53:59 +0000
-Message-ID: <155131.c1013759904@nixpkgs.nixlore.dev>
-In-Reply-To: <155131@nixpkgs.nixlore.dev>
-References: <155131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Bump NATS Server to v2.7.0
+Date: Sat, 15 Jan 2022 21:54:12 +0000
+Message-ID: <155136.c1013759924@nixpkgs.nixlore.dev>
+In-Reply-To: <155136@nixpkgs.nixlore.dev>
+References: <155136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155131#issuecomment-1013759904
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155136#issuecomment-1013759924
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we didn't follow the upstream units enough:
+These commits need to be squashed to a single commit with the commit message `nats-server: 2.6.3 -> 2.7.0`.
 
-https://github.com/Cisco-Talos/clamav/blob/c389dfa4c3af92b006ada4f7595bbc3e6df3f356/freshclam/clamav-freshclam.service.in#L7
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
