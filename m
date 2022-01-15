@@ -1,19 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add yex-lang language interpreter
-Date: Sat, 15 Jan 2022 08:46:34 +0000
-Message-ID: <154155.rc785287098@nixpkgs.nixlore.dev>
-In-Reply-To: <154155@nixpkgs.nixlore.dev>
-References: <154155@nixpkgs.nixlore.dev>
+Subject: Re: bison: Test failures while building with qemu-binfmt (e.g. armv7l-linux)
+Date: Sat, 15 Jan 2022 09:37:45 +0000
+Message-ID: <154308.c1013651696@nixpkgs.nixlore.dev>
+In-Reply-To: <154308@nixpkgs.nixlore.dev>
+References: <154308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154155#discussion_r785287098
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154308#issuecomment-1013651696
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/yex-lang/derivation.nix b/pkgs/development/interpreters/yex-lang/derivation.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, rustPlatform, pkgconfig, fetchFromGitHub }:
-
-Maybe rename this file to `default.nix`?
+I wonder why test does not fail for me. I'm on NixOS unstable.
