@@ -1,16 +1,23 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.mini-nvim: init at 2021-12-28
-Date: Sat, 15 Jan 2022 08:48:00 +0000
-Message-ID: <153367.c1013645381@nixpkgs.nixlore.dev>
-In-Reply-To: <153367@nixpkgs.nixlore.dev>
-References: <153367@nixpkgs.nixlore.dev>
+Subject: Re: Request: JetBrains `remote-dev-server`
+Date: Sat, 15 Jan 2022 11:49:19 +0000
+Message-ID: <153335.c1013668402@nixpkgs.nixlore.dev>
+In-Reply-To: <153335@nixpkgs.nixlore.dev>
+References: <153335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153367#issuecomment-1013645381
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153335#issuecomment-1013668402
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since newer version of `mini.nvim` was merged into master, I think we can close this:
-https://github.com/NixOS/nixpkgs/pull/154246
+> Anyway, isn't this a [standalone product](https://www.jetbrains.com/remote-development/gateway/) now?
+
+Gateway is the client. What I am requesting is support for the server side, to be able to use Gateway and connect.
+
+In the page you link they state:
+
+> JetBrains Gateway will take care of deploying the IDE backend there and connecting to it.
+
+Which won't work on NixOS. (At least for me. Can provide details later.)
