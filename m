@@ -1,107 +1,96 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] gtk-sharp*: remove old optional Gnome2 dependencies
-Date: Sat, 15 Jan 2022 01:30:49 +0000
-Message-ID: <155061.patch.48e2f6885f79@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] timekeeper: drop
+Date: Sat, 15 Jan 2022 01:30:50 +0000
+Message-ID: <155061.patch.34af921dc9bc@nixpkgs.nixlore.dev>
 In-Reply-To: <155061@nixpkgs.nixlore.dev>
 References: <155061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061/commits/48e2f6885f797d42a8630982713623c10413963e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061/commits/34af921dc9bc69897570362cdd70c9c5f01e3ee1
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They were marked as optional with `dependency ? null`, however they
-were references unconditionally in the `buildInputs`. I don't know how
-all of this ever worked, but it's removed anyways now.
 ---
- pkgs/development/libraries/gtk-sharp/2.0.nix | 12 ++----------
- pkgs/development/libraries/gtk-sharp/3.0.nix | 12 ++----------
- pkgs/top-level/all-packages.nix              | 12 ++----------
- 3 files changed, 6 insertions(+), 30 deletions(-)
+ .../office/timekeeper/default.nix             | 44 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 46 deletions(-)
+ delete mode 100644 pkgs/applications/office/timekeeper/default.nix
 
-diff --git a/pkgs/development/libraries/gtk-sharp/2.0.nix b/pkgs/development/libraries/gtk-sharp/2.0.nix
-index f35f5e0552c4..b083ca02cf2c 100644
---- a/pkgs/development/libraries/gtk-sharp/2.0.nix
-+++ b/pkgs/development/libraries/gtk-sharp/2.0.nix
-@@ -6,14 +6,6 @@
- , glib
- , pango
- , gtk2
--, GConf ? null
--, libglade ? null
--, libgtkhtml ? null
--, gtkhtml ? null
--, libgnomecanvas ? null
--, libgnomeui ? null
--, libgnomeprint ? null
--, libgnomeprintui ? null
- , libxml2
- , monoDLLFixer
- , autoconf
-@@ -54,8 +46,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config autoconf automake libtool which ];
- 
-   buildInputs = [
--    mono glib pango gtk2 GConf libglade libgnomecanvas
--    libgtkhtml libgnomeui libgnomeprint libgnomeprintui gtkhtml libxml2
-+    mono glib pango gtk2
-+    libxml2
-   ];
- 
-   preConfigure = ''
-diff --git a/pkgs/development/libraries/gtk-sharp/3.0.nix b/pkgs/development/libraries/gtk-sharp/3.0.nix
-index 6b996244a9f3..8b594a00a7e5 100644
---- a/pkgs/development/libraries/gtk-sharp/3.0.nix
-+++ b/pkgs/development/libraries/gtk-sharp/3.0.nix
-@@ -6,14 +6,6 @@
- , glib
- , pango
- , gtk3
--, GConf ? null
--, libglade ? null
--, libgtkhtml ? null
--, gtkhtml ? null
--, libgnomecanvas ? null
--, libgnomeui ? null
--, libgnomeprint ? null
--, libgnomeprintui ? null
- , libxml2
- , monoDLLFixer
- }:
-@@ -30,8 +22,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
--    mono glib pango gtk3 GConf libglade libgnomecanvas
--    libgtkhtml libgnomeui libgnomeprint libgnomeprintui gtkhtml libxml2
-+    mono glib pango gtk3
-+    libxml2
-   ];
- 
-   patches = [
+diff --git a/pkgs/applications/office/timekeeper/default.nix b/pkgs/applications/office/timekeeper/default.nix
+deleted file mode 100644
+index ba9390251fc5..000000000000
+--- a/pkgs/applications/office/timekeeper/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ stdenv
+-, fetchFromGitHub
+-, poco
+-, pkg-config
+-, gnome2
+-, gtkmm2
+-, lib
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "timekeeper";
+-  version = "1.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "bburdette";
+-    repo = "TimeKeeper";
+-    rev = "v${version}";
+-    fetchSubmodules = true;
+-    sha256 = "03rvzkygnn7igcindbb5bcmfy0l83n0awkzprsnhlb6ndxax3k9w";
+-  };
+-
+-  nativeBuildInputs = [
+-    poco
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    gtkmm2
+-    gnome2.libglademm
+-    gnome2.libglade
+-  ];
+-
+-  installPhase = ''
+-    install -Dm755 TimeKeeper/TimeKeeper $out/bin/timekeeper
+-    '';
+-
+-  meta = with lib; {
+-    description = "Log hours worked and make reports";
+-    homepage = "https://github.com/bburdette/TimeKeeper";
+-    maintainers = with maintainers; [ bburdette ];
+-    platforms = [ "x86_64-linux" ];
+-    license = licenses.bsd3;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index da55491c6c60..4af5fcab81e5 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -808,6 +808,7 @@ mapAliases ({
+   pgtap = postgresqlPackages.pgtap;
+   plv8 = postgresqlPackages.plv8;
+   tilp2 = throw "tilp2 has been removed"; # added 2022-01-15
++  timekeeper = throw "timekeeper has been removed"; # added 2022-01-16
+   timescaledb = postgresqlPackages.timescaledb;
+   tlauncher = throw "tlauncher has been removed because there questionable practices and legality concerns";
+   tsearch_extras = postgresqlPackages.tsearch_extras;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d846dba31461..3f469c274819 100644
+index 3f469c274819..23cea2c42040 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17057,17 +17057,9 @@ with pkgs;
+@@ -10241,8 +10241,6 @@ with pkgs;
  
-   gtk-engine-murrine = callPackage ../development/libraries/gtk-engine-murrine { };
+   timetagger = callPackage ../servers/timetagger { };
  
--  gtk-sharp-2_0 = callPackage ../development/libraries/gtk-sharp/2.0.nix {
--    inherit (gnome2) libglade libgtkhtml gtkhtml
--              libgnomecanvas libgnomeui libgnomeprint
--              libgnomeprintui GConf;
--  };
-+  gtk-sharp-2_0 = callPackage ../development/libraries/gtk-sharp/2.0.nix { };
+-  timekeeper = callPackage ../applications/office/timekeeper { };
+-
+   timezonemap = callPackage ../development/libraries/timezonemap { };
  
--  gtk-sharp-3_0 = callPackage ../development/libraries/gtk-sharp/3.0.nix {
--    inherit (gnome2) libglade libgtkhtml gtkhtml
--              libgnomecanvas libgnomeui libgnomeprint
--              libgnomeprintui GConf;
--  };
-+  gtk-sharp-3_0 = callPackage ../development/libraries/gtk-sharp/3.0.nix { };
- 
-   gtk-sharp-beans = callPackage ../development/libraries/gtk-sharp-beans { };
- 
+   tzupdate = callPackage ../applications/misc/tzupdate { };
