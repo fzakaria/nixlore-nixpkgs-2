@@ -1,44 +1,145 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: outsource component tests
-Date: Sat, 15 Jan 2022 01:07:04 +0000
-Message-ID: <155060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] home-assistant: prune overrides
+Date: Sat, 15 Jan 2022 01:07:05 +0000
+Message-ID: <155060.patch.6cb5b31dc4a3@nixpkgs.nixlore.dev>
+In-Reply-To: <155060@nixpkgs.nixlore.dev>
+References: <155060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155060/commits/6cb5b31dc4a3e37309696f127adb740fa4c2d86a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Try `nixpkgs-review` on this PR and you will see that each component's tests are in their own package, reducing the time spent on rebuilding home-assistant when updating one of its almost-leaf dependencies.
-One big disadvantage of this approach is that it will artificially blow up the number of rebuilds caused by some PRs.
-I'm also curious to see how this impacts evaluation times according to ofborg.
-
-I'm happy to get help with the "dirty" work of disabling the tests of entire components or specific tests that fail.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-by: Robert Schütz <nix@dotlambda.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155060
-base-commit: 4fa26474495acc710fa2b88e7a3f51d90ad3a530
+ pkgs/servers/home-assistant/default.nix | 108 ------------------------
+ 1 file changed, 108 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index cdae29cf3d0f..1a67003bdce4 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -40,87 +40,6 @@ let
+     # Override the version of some packages pinned in Home Assistant's setup.py and requirements_all.txt
+     (mkOverride "python-slugify" "4.0.1" "69a517766e00c1268e5bbfc0d010a0a8508de0b18d30ad5a1ff357f8ae724270")
+ 
+-    (self: super: {
+-      httpcore = super.httpcore.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.14.3";
+-        src = fetchFromGitHub {
+-          owner = "encode";
+-          repo = "httpcore";
+-          rev = version;
+-          sha256 = "sha256-jPsbMhY1lWKBXlh6hsX6DGKXi/g7VQSU00tF6H7qkOo=";
+-        };
+-        propagatedBuildInputs = oldAttrs.propagatedBuildInputs ++ [ python3.pkgs.certifi ];
+-        doCheck = false;
+-      });
+-    })
+-
+-    (self: super: {
+-      httpx = super.httpx.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.21.1";
+-        src = fetchFromGitHub {
+-          owner = "encode";
+-          repo = "httpx";
+-          rev = version;
+-          sha256 = "sha256-ayhLP+1hPWAx2ds227CKp5cebVkD5B2Z59L+3dzdINc=";
+-        };
+-        doCheck = false;
+-      });
+-    })
+-
+-    (self: super: {
+-      pytest-httpx = super.pytest-httpx.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.15.0";
+-        src = fetchFromGitHub {
+-          owner = "Colin-bin";
+-          repo = "pytest_httpx";
+-          rev = "v${version}";
+-          sha256 = "08dxvjkxlnam3r0yp17495d1vksyawzzkpykacjql1gi6hqlfrwg";
+-        };
+-      });
+-    })
+-
+-    (self: super: {
+-      respx = super.respx.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.19.0";
+-        src = fetchFromGitHub {
+-          owner = "lundberg";
+-          repo = "respx";
+-          rev = version;
+-          sha256 = "sha256-xiAt42kc1+rro99KMwzYKi3XC+wxYVqOY11tM+M/uV8=";
+-        };
+-      });
+-    })
+-
+-    (self: super: {
+-      envoy-reader = super.envoy-reader.overridePythonAttrs (oldAttrs: rec {
+-        patches = [
+-          # Support for later httpx, https://github.com/jesserizzo/envoy_reader/pull/82
+-          (fetchpatch {
+-            name = "support-later-httpx.patch";
+-            url = "https://github.com/jesserizzo/envoy_reader/commit/6019a89419fe9c830ba839be7d39ec54725268b0.patch";
+-            sha256 = "17vsrx13rskvh8swvjisb2dk6x1jdbjcm8ikkpidia35pa24h272";
+-          })
+-        ];
+-      });
+-    })
+-
+-    (self: super: {
+-      sanic = super.sanic.overridePythonAttrs (oldAttrs: rec {
+-        version = "21.9.3";
+-        src = fetchFromGitHub {
+-          owner = "sanic-org";
+-          repo = "sanic";
+-          rev = "v${version}";
+-          sha256 = "0m18jdw1mvf7jhpnrxhm96p24pxvv0h9m71a8c7sqqkwnnpa3p5i";
+-        };
+-        disabledTests = oldAttrs.disabledTests ++ [
+-          "test_redirect"
+-          "test_chained_redirect"
+-          "test_unix_connection"
+-        ];
+-      });
+-    })
+-
+     (self: super: {
+       huawei-lte-api = super.huawei-lte-api.overridePythonAttrs (oldAttrs: rec {
+         version = "1.4.18";
+@@ -222,33 +141,6 @@ let
+       });
+     })
+ 
+-    # Remove as soon the dependency is updated and pytest-httpx > 0.15
+-    (self: super: {
+-      luftdaten = super.luftdaten.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.7.1";
+-        src = fetchFromGitHub {
+-          owner = "home-assistant-ecosystem";
+-          repo = "python-luftdaten";
+-          rev = version;
+-          sha256 = "sha256-76Y5TJet0WtzYXuK8Og0rmpsUIlXK7b37oesh+MliU8=";
+-        };
+-      });
+-    })
+-
+-    # Remove as soon the dependency is updated and pytest-httpx > 0.15
+-    (self: super: {
+-      pyrmvtransport = super.pyrmvtransport.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.3.3";
+-        src = fetchFromGitHub {
+-          owner = "cgtobi";
+-          repo = "pyrmvtransport";
+-          rev = "v${version}";
+-          sha256 = "sha256-nFxGEyO+wyRzPayjjv8WNIJ+XIWbVn0dyyjQKHiyr40=";
+-        };
+-        doCheck = false;
+-      });
+-    })
+-
+     # home-assistant-frontend does not exist in python3.pkgs
+     (self: super: {
+       home-assistant-frontend = self.callPackage ./frontend.nix { };
