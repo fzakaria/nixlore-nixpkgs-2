@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sierra-gtk-theme: 2019-12-16 -> unstable-2021-05-24
-Date: Sat, 15 Jan 2022 15:52:42 +0000
-Message-ID: <154574.c1013705246@nixpkgs.nixlore.dev>
-In-Reply-To: <154574@nixpkgs.nixlore.dev>
-References: <154574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.lxqt-globalkeys: 1.0.0 -> 1.0.1
+Date: Sat, 15 Jan 2022 15:52:43 +0000
+Message-ID: <154580.c1013705249@nixpkgs.nixlore.dev>
+In-Reply-To: <154580@nixpkgs.nixlore.dev>
+References: <154580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154574#issuecomment-1013705246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154580#issuecomment-1013705249
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
