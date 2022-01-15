@@ -1,64 +1,128 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] libglademm: drop
-Date: Sat, 15 Jan 2022 01:30:51 +0000
-Message-ID: <155061.patch.5f192c0e73a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] guile-gnome: drop
+Date: Sat, 15 Jan 2022 01:30:52 +0000
+Message-ID: <155061.patch.4850d0ebb89b@nixpkgs.nixlore.dev>
 In-Reply-To: <155061@nixpkgs.nixlore.dev>
 References: <155061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061/commits/5f192c0e73a25fa92d6749bb07519cd803b33916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061/commits/4850d0ebb89b7a295c7fd1afa49c41be03040945
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-2/bindings/libglademm/default.nix     | 17 -----------------
- pkgs/desktops/gnome-2/default.nix               |  5 +----
- 2 files changed, 1 insertion(+), 21 deletions(-)
- delete mode 100644 pkgs/desktops/gnome-2/bindings/libglademm/default.nix
+ .../guile-modules/guile-gnome/default.nix     | 70 -------------------
+ pkgs/top-level/aliases.nix                    |  3 +-
+ pkgs/top-level/all-packages.nix               |  6 --
+ 3 files changed, 2 insertions(+), 77 deletions(-)
+ delete mode 100644 pkgs/development/guile-modules/guile-gnome/default.nix
 
-diff --git a/pkgs/desktops/gnome-2/bindings/libglademm/default.nix b/pkgs/desktops/gnome-2/bindings/libglademm/default.nix
+diff --git a/pkgs/development/guile-modules/guile-gnome/default.nix b/pkgs/development/guile-modules/guile-gnome/default.nix
 deleted file mode 100644
-index b997a9ddd1a3..000000000000
---- a/pkgs/desktops/gnome-2/bindings/libglademm/default.nix
+index ead08ce0231b..000000000000
+--- a/pkgs/development/guile-modules/guile-gnome/default.nix
 +++ /dev/null
-@@ -1,17 +0,0 @@
--{ stdenv, fetchurl, pkg-config, intltool, gtkmm2, libglade }:
+@@ -1,70 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, gconf
+-, glib
+-, gnome_vfs
+-, gtk2
+-, guile
+-, guile-cairo
+-, guile-lib
+-, gwrap
+-, libglade
+-, libgnome
+-, libgnomecanvas
+-, libgnomeui
+-, pango
+-, pkg-config
+-, texinfo
+-}:
 -
 -stdenv.mkDerivation rec {
--  name = "libglademm-2.6.7";
+-  pname = "guile-gnome-platform";
+-  version = "2.16.4";
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/libglademm/2.6/${name}.tar.bz2";
--    sha256 = "1hrbg9l5qb7w0xvr7013qamkckyj0fqc426c851l69zpmhakqm1q";
+-    url = "mirror://gnu/guile-gnome/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-ravUjtWZPYUo/WBOCqDZatgaYdBtps3WgyNXKtbCFsM=";
 -  };
 -
--  outputs = [ "out" "devdoc" ];
+-  nativeBuildInputs = [
+-    pkg-config
+-    texinfo
+-  ];
+-  buildInputs = [
+-    gconf
+-    glib
+-    gnome_vfs
+-    gtk2
+-    guile
+-    guile-cairo
+-    gwrap
+-    libglade
+-    libgnome
+-    libgnomecanvas
+-    libgnomeui
+-    pango
+-  ] ++ lib.optional doCheck guile-lib;
 -
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ intltool ];
+-  # The test suite tries to open an X display, which fails.
+-  doCheck = false;
 -
--  propagatedBuildInputs = [ gtkmm2 libglade ];
+-  makeFlags = [
+-    "GUILE_AUTO_COMPILE=0"
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://www.gnu.org/software/guile-gnome/";
+-    description = "GNOME bindings for GNU Guile";
+-    longDescription = ''
+-      GNU guile-gnome brings the power of Scheme to your graphical application.
+-      guile-gnome modules support the entire Gnome library stack: from Pango to
+-      GnomeCanvas, GTK to GStreamer, Glade to GtkSourceView, you will find in
+-      guile-gnome a comprehensive environment for developing modern
+-      applications.
+-    '';
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ vyp ];
+-    platforms = platforms.linux;
+-  };
 -}
-diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index 90d6fd0b7aa5..a8ff7b58ed30 100644
---- a/pkgs/desktops/gnome-2/default.nix
-+++ b/pkgs/desktops/gnome-2/default.nix
-@@ -62,10 +62,6 @@ lib.makeScope pkgs.newScope (self: with self; {
-     autoreconfHook = pkgs.autoreconfHook269;
-   };
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4af5fcab81e5..8a5ebb1f9745 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -382,7 +382,8 @@ mapAliases ({
+   gtk_doc = gtk-doc; # added 2018-02-25
+   gtklick = throw "gtklick has been removed from nixpkgs as the project is stuck on python2"; # added 2022-01-01
+   guileCairo = guile-cairo; # added 2017-09-24
+-  guileGnome = guile-gnome; # added 2017-09-24
++  guileGnome = throw "guile-gnome has been removed"; # 2022-01-16
++  guile-gnome = throw "guile-gnome has been removed"; # 2022-01-16
+   gnome3 = gnome; # added 2021-05-07
+   guileLint = guile-lint; # added 2017-09-27
+   guile_lib = guile-lib; # added 2017-09-24
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23cea2c42040..c5641edc30d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13969,12 +13969,6 @@ with pkgs;
  
--#### BINDINGS
+   guile-git = callPackage ../development/guile-modules/guile-git { };
+ 
+-  guile-gnome = callPackage ../development/guile-modules/guile-gnome {
+-    gconf = gnome2.GConf;
+-    guile = guile_2_0;
+-    inherit (gnome2) gnome_vfs libglade libgnome libgnomecanvas libgnomeui;
+-  };
 -
--  libglademm = callPackage ./bindings/libglademm { };
--
- } // lib.optionalAttrs (config.allowAliases or true) {
-   inherit (pkgs)
-     # GTK Libs
-@@ -89,4 +85,5 @@ lib.makeScope pkgs.newScope (self: with self; {
-   gnome_icon_theme = self.gnome-icon-theme;
-   gnomeicontheme = self.gnome-icon-theme;
-   gnome_common = gnome-common;
-+  libglademm = throw "libglademm has been removed"; # 2022-01-15
- })
+   guile-json = callPackage ../development/guile-modules/guile-json { };
+ 
+   guile-lib = callPackage ../development/guile-modules/guile-lib { };
