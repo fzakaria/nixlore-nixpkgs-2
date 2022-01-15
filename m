@@ -1,76 +1,133 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] python2Packages.{pygtk,pyGtkGlade}: remove libglade support
-Date: Sat, 15 Jan 2022 01:30:40 +0000
-Message-ID: <155061.patch.724822a79dc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] yarssr: drop
+Date: Sat, 15 Jan 2022 01:30:41 +0000
+Message-ID: <155061.patch.fb163439eb96@nixpkgs.nixlore.dev>
 In-Reply-To: <155061@nixpkgs.nixlore.dev>
 References: <155061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061/commits/724822a79dc6fee025f246bda73b61239e89034c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061/commits/fb163439eb96f4052a60cb426d522897ba25b669
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python2-modules/pygtk/default.nix | 6 +++---
- pkgs/top-level/python-aliases.nix                  | 1 +
- pkgs/top-level/python2-packages.nix                | 4 ----
- 3 files changed, 4 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/yarssr/default.nix | 81 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 1 insertion(+), 83 deletions(-)
+ delete mode 100644 pkgs/applications/misc/yarssr/default.nix
 
-diff --git a/pkgs/development/python2-modules/pygtk/default.nix b/pkgs/development/python2-modules/pygtk/default.nix
-index 938b55630c06..465d711ec6ff 100644
---- a/pkgs/development/python2-modules/pygtk/default.nix
-+++ b/pkgs/development/python2-modules/pygtk/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, fetchpatch, python, pkg-config, gtk2, pygobject2, pycairo, pango
--, buildPythonPackage, libglade ? null, isPy3k }:
-+, buildPythonPackage, isPy3k }:
- 
- buildPythonPackage rec {
-   pname = "pygtk";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-     pango
--  ] ++ lib.optional (libglade != null) libglade;
-+  ];
- 
-   propagatedBuildInputs = [ gtk2 pygobject2 pycairo ];
- 
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
- 
-   installPhase = "installPhase";
- 
--  checkPhase = lib.optionalString (libglade == null)
-+  checkPhase =
-     ''
-       sed -i -e "s/glade = importModule('gtk.glade', buildDir)//" \
-              tests/common.py
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index e8416f911097..a221e083fa31 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -72,6 +72,7 @@ mapAliases ({
-   prometheus_client = prometheus-client; # added 2021-06-10
-   prompt_toolkit = prompt-toolkit; # added 2021-07-22
-   pur = throw "pur has been renamed to pkgs.pur"; # added 2021-11-08
-+  pyGtkGlade = throw "Glade support for pygtk has been removed"; # added 2022-01-15
-   pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
-   pymssql = throw "pymssql has been abandoned upstream."; # added 2020-05-04
-   pysmart-smartx = pysmart; # added 2021-10-22
-diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 4a15b64da09f..22f72a33d2c9 100644
---- a/pkgs/top-level/python2-packages.nix
-+++ b/pkgs/top-level/python2-packages.nix
-@@ -108,10 +108,6 @@ with self; with super; {
- 
-   pygtk = callPackage ../development/python2-modules/pygtk { };
- 
--  pyGtkGlade = self.pygtk.override {
--    inherit (pkgs.gnome2) libglade;
+diff --git a/pkgs/applications/misc/yarssr/default.nix b/pkgs/applications/misc/yarssr/default.nix
+deleted file mode 100644
+index d031f63a097a..000000000000
+--- a/pkgs/applications/misc/yarssr/default.nix
++++ /dev/null
+@@ -1,81 +0,0 @@
+-{ fetchFromGitHub, stdenv, lib, gettext, gtk2, makeWrapper, perlPackages, gnome2 }:
+-
+-let
+-  perlDeps = with perlPackages; [
+-    Glib
+-    Gtk2
+-    Gnome2
+-    Pango
+-    Cairo
+-    Gnome2Canvas
+-    Gnome2VFS
+-    Gtk2GladeXML
+-    Gtk2TrayIcon
+-    XMLLibXML
+-    XMLSAXBase
+-    XMLParser
+-    XMLRSS
+-    HTMLParser
+-    DateTime
+-    DateTimeFormatMail
+-    DateTimeFormatW3CDTF
+-    DateTimeLocale
+-    DateTimeTimeZone
+-    ParamsValidate
+-    ModuleImplementation
+-    ModuleRuntime
+-    TryTiny
+-    ClassSingleton
+-    URI
+-    AnyEvent
+-    AnyEventHTTP
+-    commonsense
+-    FileSlurp
+-    JSON
+-    Guard
+-    LocaleGettext
+-  ];
+-  libs = [
+-    stdenv.cc.cc.lib
+-    gtk2
+-  ];
+-in
+-stdenv.mkDerivation {
+-  version = "unstable-2017-12-01";
+-  pname = "yarssr";
+-
+-  src = fetchFromGitHub {
+-    owner = "JGRennison";
+-    repo = "yarssr";
+-    rev = "e70eb9fc6563599bfb91c6de6a79654de531c18d";
+-    sha256 = "0x7hz8x8qyp3i1vb22zhcnvwxm3jhmmmlr22jqc5b09vpmbw1l45";
 -  };
 -
-   pyjwt = callPackage ../development/python2-modules/pyjwt { };
+-  nativeBuildInputs = [ perlPackages.perl gettext makeWrapper ];
+-  buildInputs = perlDeps ++ [ gnome2.libglade ];
+-  propagatedBuildInputs = libs ++ perlDeps;
+-
+-  installPhase = ''
+-    DESTDIR=$out make install
+-    mv $out/usr/* $out/
+-    rm -R $out/usr
+-    sed -i -r "s!use lib [^;]+;!use lib '$out/share/yarssr';!" $out/bin/yarssr
+-    sed -i -r "s!$Yarssr::PREFIX = [^;]+;!$Yarssr::PREFIX = '$out';!" $out/bin/yarssr
+-    sed -i -r "s!use Yarssr::Browser;!!" $out/share/yarssr/Yarssr/GUI.pm
+-    chmod a+x $out/bin/yarssr
+-  '';
+-
+-  postFixup = ''
+-    wrapProgram $out/bin/yarssr \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath libs} \
+-      --set PERL5LIB "${perlPackages.makePerlPath perlDeps}"
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/tsyrogit/zxcvbn-c";
+-    description = "A fork of Yarssr (a RSS reader for the GNOME Tray) from http://yarssr.sf.net with various fixes";
+-    license = licenses.gpl1;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ xurei ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a9730df3c360..d01c937e2f3c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1130,6 +1130,7 @@ mapAliases ({
+   xv = xxv; # added 2020-02-22
+   xvfb_run = xvfb-run; # added 2021-05-07
+   yacc = bison; # moved from top-level 2021-03-14
++  yarssr = throw "yarssr has been removed as part of the python2 deprecation"; # added 2022-01-15
+   youtubeDL = youtube-dl;  # added 2014-10-26
+   ytop = throw "ytop has been abandoned by upstream. Consider switching to bottom instead";
+   yubikey-neo-manager = throw "yubikey-neo-manager has been removed because it was broken. Use yubikey-manager-qt instead."; # added 2021-03-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e4deae23b9a..56f625f63ce0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30000,8 +30000,6 @@ with pkgs;
  
-   pyroma = callPackage ../development/python2-modules/pyroma { };
+   yarp = callPackage ../applications/science/robotics/yarp {};
+ 
+-  yarssr = callPackage ../applications/misc/yarssr { };
+-
+   yate = callPackage ../applications/misc/yate { };
+ 
+   ydiff = with python3.pkgs; toPythonApplication ydiff;
