@@ -1,113 +1,105 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] vapor: drop package
-Date: Sat, 15 Jan 2022 13:11:55 +0000
-Message-ID: <155106.patch.6e6058400a59@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] love_0_8: drop
+Date: Sat, 15 Jan 2022 13:11:56 +0000
+Message-ID: <155106.patch.0b087a8cbede@nixpkgs.nixlore.dev>
 In-Reply-To: <155106@nixpkgs.nixlore.dev>
 References: <155106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155106/commits/6e6058400a596509044c6833a1596d3cec5ebb33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155106/commits/0b087a8cbede561e09e3cb3144c79c6070350811
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/vapor/default.nix    | 61 ---------------------------------
- pkgs/top-level/aliases.nix      |  1 +
- pkgs/top-level/all-packages.nix |  2 --
- 3 files changed, 1 insertion(+), 63 deletions(-)
- delete mode 100644 pkgs/games/vapor/default.nix
+ pkgs/development/interpreters/love/0.8.nix | 54 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  1 -
+ 3 files changed, 1 insertion(+), 55 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/love/0.8.nix
 
-diff --git a/pkgs/games/vapor/default.nix b/pkgs/games/vapor/default.nix
+diff --git a/pkgs/development/interpreters/love/0.8.nix b/pkgs/development/interpreters/love/0.8.nix
 deleted file mode 100644
-index 2fa7ca189270..000000000000
---- a/pkgs/games/vapor/default.nix
+index af11bbd4574b..000000000000
+--- a/pkgs/development/interpreters/love/0.8.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
--{ lib, stdenv, fetchurl, love, lua, makeWrapper, makeDesktopItem }:
+@@ -1,54 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config
+-, SDL, libGLU, libGL, openal, lua
+-, libdevil, freetype, physfs
+-, libmodplug, mpg123, libvorbis, libogg
+-}:
 -
--let
--  pname = "vapor";
--  version = "0.2.3";
--  commitid = "dbf509f";
--
--  icon = fetchurl {
--    url = "http://vapor.love2d.org/sites/default/files/vapT240x90.png";
--    sha256 = "1xlra74lpm1y54z6zm6is0gldkswp3wdw09m6a306ch0xjf3f87f";
--  };
--
--  desktopItem = makeDesktopItem {
--    name = "Vapor";
--    exec = pname;
--    icon = icon;
--    comment = "LÖVE Distribution Client";
--    desktopName = "Vapor";
--    genericName = "vapor";
--    categories = "Game;";
--  };
--
--in
--
--stdenv.mkDerivation {
--  name = "${pname}-${version}";
+-stdenv.mkDerivation rec {
+-  pname = "love";
+-  version = "0.8.0";
 -
 -  src = fetchurl {
--    url =
--    "https://github.com/josefnpat/${pname}/releases/download/${version}/${pname}_${commitid}.love";
--    sha256 = "0w2qkrrkzfy4h4jld18apypmbi8a8r89y2l11axlv808i2rg68fk";
+-    url = "https://github.com/love2d/love/releases/download/${version}/love-${version}-linux-src.tar.gz";
+-    sha256 = "1k4fcsa8zzi04ja179bmj24hvqcbm3icfvrvrzyz2gw9qwfclrwi";
 -  };
 -
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ lua love ];
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [
+-    SDL libGLU libGL openal lua
+-    libdevil freetype physfs libmodplug mpg123 libvorbis libogg
+-  ];
 -
--  dontUnpack = true;
+-  preConfigure = ''
+-    luaoptions="${"''"} lua luajit "
+-    for i in lua luajit-; do
+-      for j in 5 5.0 5.1 5.2 5.3 5.4; do
+-        luaoptions="$luaoptions $i$j "
+-      done
+-    done
+-    luaso="$(echo "${lua}/lib/"lib*.so.*)"
+-    luaso="''${luaso##*/lib}"
+-    luaso="''${luaso%%.so*}"
+-    luaoptions="$luaoptions $luaso"
+-    sed -e "s/${"''"} lua lua.*;/$luaoptions;/" -i configure
 -
--  installPhase =
--  ''
--    mkdir -p $out/bin
--    mkdir -p $out/share
--
--    cp -v $src $out/share/${pname}.love
--
--    makeWrapper ${love}/bin/love $out/bin/${pname} --add-flags $out/share/${pname}.love
--
--    chmod +x $out/bin/${pname}
--    mkdir -p $out/share/applications
--    ln -s ${desktopItem}/share/applications/* $out/share/applications/
+-    luaincdir="$(echo "${lua}/include"/*/ )"
+-    test -d "$luaincdir" && {
+-      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I$luaincdir"
+-    } || true
 -  '';
 -
--  meta = with lib; {
--    description = "LÖVE Distribution Client allowing access to many games";
--    platforms = platforms.linux;
--    license = licenses.zlib;
--    maintainers = with maintainers; [ leenaars ];
--    downloadPage = "http://vapor.love2d.org/";
--  };
+-  NIX_CFLAGS_COMPILE = toString [
+-    "-I${SDL.dev}/include/SDL"
+-    "-I${freetype.dev}include/freetype2"
+-    "-DGL_GLEXT_PROTOTYPES" # https://community.khronos.org/t/glgenbuffers-was-not-declared-in-this-scope/59283/2
+-  ];
 -
+-  meta = {
+-    homepage = "https://love2d.org";
+-    description = "A Lua-based 2D game engine/scripting language";
+-    license = lib.licenses.zlib;
+-    platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.raskin ];
+-  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 672f2c46af71..472b18751b93 100644
+index 472b18751b93..6ae247fe4026 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1040,6 +1040,7 @@ mapAliases ({
-   uzbl = throw "uzbl has been removed from nixpkgs, as it's unmaintained and uses insecure libraries";
-   v4l_utils = v4l-utils; # added 2019-08-07
-   v8_3_16_14 = throw "v8_3_16_14 was removed in 2019-11-01: no longer referenced by other packages";
-+  vapor = throw "vapor was removed because it was unmaintained and upstream service no longer exists";
-   vamp = { vampSDK = vamp-plugin-sdk; }; # added 2020-03-26
-   varnish62 = throw "varnish62 was removed from nixpkgs, because it is unmaintained upstream. Please switch to a different release."; # 2021-07-26
-   varnish63 = throw "varnish63 was removed from nixpkgs, because it is unmaintained upstream. Please switch to a different release."; # 2021-07-26
+@@ -573,6 +573,7 @@ mapAliases ({
+   lua5_expat = luaPackages.luaexpat; # added 2017-05-02
+   lua5_sec = luaPackages.luasec; # added 2017-05-02
+   lumpy = throw "lumpy has been removed from nixpkgs, as it is stuck on python2."; # added 2022-01-12
++  love_0_8 = throw "love_0_8 was removed because it very old engine and no longer used by any package in nixpkgs"; # added 2022-01-15
+   lxappearance-gtk3 = throw "lxappearance-gtk3 has been removed. Use lxappearance instead, which now defaults to Gtk3";  # added 2020-06-03
+   lzma = xz; # moved from top-level 2021-03-14
+   m3d-linux = m33-linux; # added 2016-08-13
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 65ca09d3aa73..b11de8543d14 100644
+index b11de8543d14..f7de6e8f1256 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31276,8 +31276,6 @@ with pkgs;
+@@ -13519,7 +13519,6 @@ with pkgs;
+   lolcode = callPackage ../development/interpreters/lolcode { };
  
-   ut2004demo = res.ut2004Packages.ut2004 [ res.ut2004Packages.ut2004-demo ];
- 
--  vapor = callPackage ../games/vapor { love = love_0_8; };
--
-   vapoursynth = callPackage ../development/libraries/vapoursynth {
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-   };
+   love_0_7 = callPackage ../development/interpreters/love/0.7.nix { lua=lua5_1; };
+-  love_0_8 = callPackage ../development/interpreters/love/0.8.nix { lua=lua5_1; };
+   love_0_9 = callPackage ../development/interpreters/love/0.9.nix { };
+   love_0_10 = callPackage ../development/interpreters/love/0.10.nix { };
+   love_11 = callPackage ../development/interpreters/love/11.nix { };
