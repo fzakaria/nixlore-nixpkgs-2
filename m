@@ -1,18 +1,23 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minigalaxy: adds support for windows games
-Date: Sat, 15 Jan 2022 13:14:22 +0000
-Message-ID: <154238.c1013680521@nixpkgs.nixlore.dev>
-In-Reply-To: <154238@nixpkgs.nixlore.dev>
-References: <154238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whois: 5.5.10 -> 5.5.11
+Date: Sat, 15 Jan 2022 13:22:57 +0000
+Message-ID: <154440.c1013681721@nixpkgs.nixlore.dev>
+In-Reply-To: <154440@nixpkgs.nixlore.dev>
+References: <154440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154238#issuecomment-1013680521
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154440#issuecomment-1013681721
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A module won't be needed for a simple `.override`, I was mostly just collecting thoughts with my first comment :p
+Change looks good to me
 
-I'm usually for just works, but wine is just on a different level with half a gigabyte of dependencies.
-I'll leave it for @rapenne-s to decide whether it should be opt-in or opt-out
+ * Implemented a --no-recursion command line option to disable recursion
+    from registrar to registry servers.
+  * Updated the .pro, .vu and .xxx TLD servers.
+  * Updated the list of new gTLDs.
+  * Removed 7 new gTLDs which are no longer active.
+  * Updated make_version_h.pl to support Ubuntu no-change uploads,
+   contributed by Matthias Klose.
