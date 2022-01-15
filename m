@@ -1,64 +1,61 @@
 From: =?utf-8?q?=E2=99=AA_hiljusti_=F0=9F=8E=AE?= <hiljusti@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sigi: init at 2.1.1
-Date: Sat, 15 Jan 2022 09:11:04 +0000
-Message-ID: <155087.patch.d43ee23e8d0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sigi: 2.1.1 -> 3.0.0
+Date: Sat, 15 Jan 2022 09:11:05 +0000
+Message-ID: <155087.patch.78200d6de1f4@nixpkgs.nixlore.dev>
 In-Reply-To: <155087@nixpkgs.nixlore.dev>
 References: <155087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155087/commits/d43ee23e8d0b9265f7eb6fc0e8bc0d3a860e7b70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155087/commits/78200d6de1f4845b63bb82331f0757c038caeddb
 X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bea08efd6853a54b31152b52cbc84ea824fdf1f0)
+(cherry picked from commit 022fc3ab02c636703a4e14d55fa9da62fab176ab)
 ---
- pkgs/applications/misc/sigi/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/misc/sigi/default.nix
+ pkgs/applications/misc/sigi/default.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/misc/sigi/default.nix b/pkgs/applications/misc/sigi/default.nix
-new file mode 100644
-index 000000000000..2d64883d0083
---- /dev/null
+index 2d64883d0083..731608db7da1 100644
+--- a/pkgs/applications/misc/sigi/default.nix
 +++ b/pkgs/applications/misc/sigi/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, rustPlatform, fetchFromGitHub, testVersion, sigi }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "sigi";
-+  version = "2.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "hiljusti";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-y0m1AQE5qoUfPZjJfo7w5h+zZ1pbz8FkLFDM13MTWvQ=";
-+  };
-+
-+  cargoSha256 = "sha256-NTjL57Y1Uzk5F34BW3lB3xUpD60Opt0fGWuXHQU5L3g=";
-+
-+  passthru.tests.version = testVersion { package = sigi; };
-+
-+  meta = with lib; {
-+    description = "CLI tool for organization and planning";
-+    homepage = "https://github.com/hiljusti/sigi";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ hiljusti ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 628d18f70595..c7fefd50dde6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9420,6 +9420,8 @@ with pkgs;
+@@ -1,24 +1,28 @@
+-{ lib, rustPlatform, fetchFromGitHub, testVersion, sigi }:
++{ lib, rustPlatform, fetchCrate, installShellFiles, testVersion, sigi }:
  
-   sigal = callPackage ../applications/misc/sigal { };
+ rustPlatform.buildRustPackage rec {
+   pname = "sigi";
+-  version = "2.1.1";
++  version = "3.0.0";
  
-+  sigi = callPackage ../applications/misc/sigi { };
+-  src = fetchFromGitHub {
+-    owner = "hiljusti";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-y0m1AQE5qoUfPZjJfo7w5h+zZ1pbz8FkLFDM13MTWvQ=";
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-1xZMj6NjwA9pVOEL4CDv4XHC3usu3WdjsLJuW3vgxc8=";
+   };
+ 
+-  cargoSha256 = "sha256-NTjL57Y1Uzk5F34BW3lB3xUpD60Opt0fGWuXHQU5L3g=";
++  nativeBuildInputs = [ installShellFiles ];
 +
-   sigil = libsForQt5.callPackage ../applications/editors/sigil { };
++  postInstall = ''
++    installManPage sigi.1
++  '';
++
++  cargoSha256 = "sha256-NUWm2GkK7bASo6bAOgQgHate45iDG5l3G/KhtLrjzQ8=";
  
-   signald = callPackage ../applications/networking/instant-messengers/signald { };
+   passthru.tests.version = testVersion { package = sigi; };
+ 
+   meta = with lib; {
+     description = "CLI tool for organization and planning";
+     homepage = "https://github.com/hiljusti/sigi";
+-    license = licenses.gpl3;
++    license = licenses.gpl2;
+     maintainers = with maintainers; [ hiljusti ];
+   };
+ }
