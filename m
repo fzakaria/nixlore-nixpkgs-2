@@ -1,128 +1,84 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] guile-gnome: drop
-Date: Sat, 15 Jan 2022 01:30:52 +0000
-Message-ID: <155061.patch.4850d0ebb89b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] obconf: drop
+Date: Sat, 15 Jan 2022 01:30:53 +0000
+Message-ID: <155061.patch.82c39d692990@nixpkgs.nixlore.dev>
 In-Reply-To: <155061@nixpkgs.nixlore.dev>
 References: <155061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061/commits/4850d0ebb89b7a295c7fd1afa49c41be03040945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061/commits/82c39d692990a6c1073c2a73580d4da0e549eac8
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../guile-modules/guile-gnome/default.nix     | 70 -------------------
- pkgs/top-level/aliases.nix                    |  3 +-
- pkgs/top-level/all-packages.nix               |  6 --
- 3 files changed, 2 insertions(+), 77 deletions(-)
- delete mode 100644 pkgs/development/guile-modules/guile-gnome/default.nix
+ pkgs/tools/X11/obconf/default.nix | 30 ------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ pkgs/top-level/all-packages.nix   |  4 ----
+ 3 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/tools/X11/obconf/default.nix
 
-diff --git a/pkgs/development/guile-modules/guile-gnome/default.nix b/pkgs/development/guile-modules/guile-gnome/default.nix
+diff --git a/pkgs/tools/X11/obconf/default.nix b/pkgs/tools/X11/obconf/default.nix
 deleted file mode 100644
-index ead08ce0231b..000000000000
---- a/pkgs/development/guile-modules/guile-gnome/default.nix
+index 5cbcec63c59d..000000000000
+--- a/pkgs/tools/X11/obconf/default.nix
 +++ /dev/null
-@@ -1,70 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, gconf
--, glib
--, gnome_vfs
--, gtk2
--, guile
--, guile-cairo
--, guile-lib
--, gwrap
--, libglade
--, libgnome
--, libgnomecanvas
--, libgnomeui
--, pango
--, pkg-config
--, texinfo
--}:
+@@ -1,30 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, gtk2, libglade, openbox,
+-  imlib2, libstartup_notification, makeWrapper, libSM }:
 -
 -stdenv.mkDerivation rec {
--  pname = "guile-gnome-platform";
--  version = "2.16.4";
+-  pname = "obconf";
+-  version = "2.0.4";
 -
 -  src = fetchurl {
--    url = "mirror://gnu/guile-gnome/${pname}/${pname}-${version}.tar.gz";
--    hash = "sha256-ravUjtWZPYUo/WBOCqDZatgaYdBtps3WgyNXKtbCFsM=";
+-    url = "http://openbox.org/dist/obconf/obconf-${version}.tar.gz";
+-    sha256 = "1fanjdmd8727kk74x5404vi8v7s4kpq48l583d12fsi4xvsfb8vi";
 -  };
 -
--  nativeBuildInputs = [
--    pkg-config
--    texinfo
--  ];
+-  nativeBuildInputs = [ pkg-config ];
 -  buildInputs = [
--    gconf
--    glib
--    gnome_vfs
--    gtk2
--    guile
--    guile-cairo
--    gwrap
--    libglade
--    libgnome
--    libgnomecanvas
--    libgnomeui
--    pango
--  ] ++ lib.optional doCheck guile-lib;
--
--  # The test suite tries to open an X display, which fails.
--  doCheck = false;
--
--  makeFlags = [
--    "GUILE_AUTO_COMPILE=0"
+-    gtk2 libglade libSM openbox imlib2 libstartup_notification
+-    makeWrapper
 -  ];
 -
--  meta = with lib; {
--    homepage = "https://www.gnu.org/software/guile-gnome/";
--    description = "GNOME bindings for GNU Guile";
--    longDescription = ''
--      GNU guile-gnome brings the power of Scheme to your graphical application.
--      guile-gnome modules support the entire Gnome library stack: from Pango to
--      GnomeCanvas, GTK to GStreamer, Glade to GtkSourceView, you will find in
--      guile-gnome a comprehensive environment for developing modern
--      applications.
--    '';
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ vyp ];
--    platforms = platforms.linux;
+-  postInstall = ''
+-    wrapProgram $out/bin/obconf --prefix XDG_DATA_DIRS : ${openbox}/share/
+-  '';
+-
+-  meta = {
+-    description = "GUI configuration tool for openbox";
+-    homepage = "http://openbox.org/wiki/ObConf";
+-    license = lib.licenses.gpl2;
+-    maintainers = [ lib.maintainers.lhvwb ];
+-    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4af5fcab81e5..8a5ebb1f9745 100644
+index 8a5ebb1f9745..4eba8ceb97f0 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -382,7 +382,8 @@ mapAliases ({
-   gtk_doc = gtk-doc; # added 2018-02-25
-   gtklick = throw "gtklick has been removed from nixpkgs as the project is stuck on python2"; # added 2022-01-01
-   guileCairo = guile-cairo; # added 2017-09-24
--  guileGnome = guile-gnome; # added 2017-09-24
-+  guileGnome = throw "guile-gnome has been removed"; # 2022-01-16
-+  guile-gnome = throw "guile-gnome has been removed"; # 2022-01-16
-   gnome3 = gnome; # added 2021-05-07
-   guileLint = guile-lint; # added 2017-09-27
-   guile_lib = guile-lib; # added 2017-09-24
+@@ -687,6 +687,7 @@ mapAliases ({
+   nylas-mail-bin = throw "nylas-mail-bin was deprecated on 2019-09-11: abandoned by upstream";
+   oauth2_proxy = oauth2-proxy; # added 2021-04-18
+   opencascade_oce = opencascade; # added 2018-04-25
++  obconf = throw "obconf has been removed"; # added 2022-01-16
+   oblogout = throw "oblogout has been removed from nixpkgs, as it's archived upstream."; # added 2019-12-10
+   octoprint-plugins = throw "octoprint-plugins are now part of the octoprint.python.pkgs package set."; # added 2021-01-24
+   ofp = throw "ofp is not compatible with odp-dpdk";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23cea2c42040..c5641edc30d9 100644
+index c5641edc30d9..714283d3680f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13969,12 +13969,6 @@ with pkgs;
+@@ -27797,10 +27797,6 @@ with pkgs;
  
-   guile-git = callPackage ../development/guile-modules/guile-git { };
+   nvpy = callPackage ../applications/editors/nvpy { };
  
--  guile-gnome = callPackage ../development/guile-modules/guile-gnome {
--    gconf = gnome2.GConf;
--    guile = guile_2_0;
--    inherit (gnome2) gnome_vfs libglade libgnome libgnomecanvas libgnomeui;
+-  obconf = callPackage ../tools/X11/obconf {
+-    inherit (gnome2) libglade;
 -  };
 -
-   guile-json = callPackage ../development/guile-modules/guile-json { };
+   oberon-risc-emu = callPackage ../misc/emulators/oberon-risc-emu { };
  
-   guile-lib = callPackage ../development/guile-modules/guile-lib { };
+   obs-studio = libsForQt5.callPackage ../applications/video/obs-studio {};
