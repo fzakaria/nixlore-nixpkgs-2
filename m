@@ -1,10 +1,12 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "Sibi Prabakaran" <sibi@psibi.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rucredstash: init at 0.9.0
-Date: Sat, 15 Jan 2022 17:43:37 +0000
-Message-ID: <155135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rucredstash: init at 0.9.0
+Date: Sat, 15 Jan 2022 17:43:38 +0000
+Message-ID: <155135.patch.334faf088c48@nixpkgs.nixlore.dev>
+In-Reply-To: <155135@nixpkgs.nixlore.dev>
+References: <155135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155135/commits/334faf088c486d4cc8cd9f91688f9839e9b76cb9
 X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 Rust port of credstash. Helps to store credentials securely in AWS.
 
 Tested it locally on a NixOS machine:
+
 ``` shellsession
 ❯ /nix/store/rcnqj388k0lrfza48m9f09ksp7h1is8c-rucredstash-0.9.0/bin/rucredstash --help
 rucredstash 0.9.0
@@ -50,28 +53,61 @@ SUBCOMMANDS:
     putall    Put credentials from json or file into the store
     setup     setup the credential store
 ```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155135
-base-commit: f12f99a320c2c748421970800162f462f8dba7e3
+ pkgs/tools/security/rucredstash/default.nix | 31 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 +++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/security/rucredstash/default.nix
+
+diff --git a/pkgs/tools/security/rucredstash/default.nix b/pkgs/tools/security/rucredstash/default.nix
+new file mode 100644
+index 000000000000..dd4a056ccfd7
+--- /dev/null
++++ b/pkgs/tools/security/rucredstash/default.nix
+@@ -0,0 +1,31 @@
++{ lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, stdenv, Security }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rucredstash";
++  version = "0.9.0";
++
++  src = fetchFromGitHub {
++    owner = "psibi";
++    repo = "rucredstash";
++    rev = "v${version}";
++    sha256 = "1jwsj2y890nxpgmlfbr9hms2raspp5h89ykzsh014mf7lb3yxzwg";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ]
++    ++ lib.optional stdenv.isDarwin Security;
++
++  # Disable tests since it requires network access and relies on the
++  # presence of certain AWS infrastructure
++  doCheck = false;
++
++  cargoSha256 = "0qnfrwpdvjksc97iiwn1r6fyqaqn0q3ckbdzswf9flvwshqzb6ih";
++
++  meta = with lib; {
++    description =
++      "Rust port for credstash. Manages credentials securely in AWS cloud";
++    homepage = "https://github.com/psibi/rucredstash";
++    license = licenses.mit;
++    maintainers = with maintainers; [ psibi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6cb53114a47..a484cd1093a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28402,6 +28402,10 @@ with pkgs;
+ 
+   rubyripper = callPackage ../applications/audio/rubyripper {};
+ 
++  rucredstash = callPackage ../tools/security/rucredstash {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   runc = callPackage ../applications/virtualization/runc {};
+ 
+   rymcast = callPackage ../applications/audio/rymcast {
