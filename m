@@ -1,52 +1,40 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcc: 0.23.0 -> 0.24.0
-Date: Sat, 15 Jan 2022 08:21:31 +0000
-Message-ID: <155080.c1013642106@nixpkgs.nixlore.dev>
-In-Reply-To: <155080@nixpkgs.nixlore.dev>
-References: <155080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.exchangelib: 4.6.2 -> 4.7.0
+Date: Sat, 15 Jan 2022 08:52:37 +0000
+Message-ID: <155082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155080#issuecomment-1013642106
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155082
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-crashes with bpftrace calling a bcc function calling something in libbpf, but that's using the system's libbpf and not the one it was built with, so that won't work well:
-```
-#0  0x00007ffff011a5d1 in __strlen_avx2 ()
-   from /nix/store/s9qbqh7gzacs7h68b2jfmn9l6q4jwfjz-glibc-2.33-59/lib/libc.so.6
-#1  0x00007ffff002cd75 in __vfprintf_internal ()
-   from /nix/store/s9qbqh7gzacs7h68b2jfmn9l6q4jwfjz-glibc-2.33-59/lib/libc.so.6
-#2  0x00007ffff002d543 in buffered_vfprintf ()
-   from /nix/store/s9qbqh7gzacs7h68b2jfmn9l6q4jwfjz-glibc-2.33-59/lib/libc.so.6
-#3  0x00007ffff002c445 in __vfprintf_internal ()
-   from /nix/store/s9qbqh7gzacs7h68b2jfmn9l6q4jwfjz-glibc-2.33-59/lib/libc.so.6
-#4  0x00007ffff7f84b7b in libbpf_print ()
-   from /nix/store/kgsfd3zvjgmpal75qnyrhk2jvs7ibs70-libbpf-0.6.1/lib/libbpf.so.0
-#5  0x00007ffff7f91064 in __bpf_object__open_xattr.constprop.0 ()
-   from /nix/store/kgsfd3zvjgmpal75qnyrhk2jvs7ibs70-libbpf-0.6.1/lib/libbpf.so.0
-#6  0x00007ffff7f91147 in bpf_object.open_xattr ()
-   from /nix/store/kgsfd3zvjgmpal75qnyrhk2jvs7ibs70-libbpf-0.6.1/lib/libbpf.so.0
-#7  0x00007ffff7f9851d in bpf_prog_load_xattr ()
-   from /nix/store/kgsfd3zvjgmpal75qnyrhk2jvs7ibs70-libbpf-0.6.1/lib/libbpf.so.0
-#8  0x00007ffff7f98723 in bpf_prog_load_deprecated ()
-   from /nix/store/kgsfd3zvjgmpal75qnyrhk2jvs7ibs70-libbpf-0.6.1/lib/libbpf.so.0
-#9  0x00007ffff667c5de in libbpf_bpf_prog_load ()
-   from /nix/store/wzrn7wp5809ryphzlqshj8jzxq1jf9b1-bcc-0.24.0/lib/libbcc_bpf.so.0
-#10 0x00007ffff667d6a5 in bcc_prog_load_xattr ()
-   from /nix/store/wzrn7wp5809ryphzlqshj8jzxq1jf9b1-bcc-0.24.0/lib/libbcc_bpf.so.0
-#11 0x00007ffff667de93 in bcc_prog_load ()
-   from /nix/store/wzrn7wp5809ryphzlqshj8jzxq1jf9b1-bcc-0.24.0/lib/libbcc_bpf.so.0
-#12 0x000000000049b57f in bpftrace::try_load(libbpf::bpf_prog_type, bpf_insn*, unsigned long, char const*) ()
-#13 0x000000000049b877 in bpftrace::BPFfeature::detect_prog_type(libbpf::bpf_prog_type, char const*)
-    ()
-#14 0x00000000005498fe in bpftrace::ast::SemanticAnalyser::visit(bpftrace::ast::AttachPoint&) ()
-#15 0x000000000054a1ac in bpftrace::ast::SemanticAnalyser::visit(bpftrace::ast::Probe&) ()
-#16 0x000000000053b2c0 in bpftrace::ast::SemanticAnalyser::visit(bpftrace::ast::Program&) ()
-#17 0x000000000053c42d in bpftrace::ast::SemanticAnalyser::analyse() ()
-#18 0x000000000043ed1f in main ()
-```
+###### Motivation for this change
+https://github.com/ecederstrand/exchangelib/releases/tag/v4.7.0
 
-I guess it's time to ask upstream to cut a new release so we can update all of them at the same time? :/
-I'm not sure how we can make this work otherwise... It's probably possible to keep a bcc23 around for bpftrace but that's a bit meh as well, what do you think?
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155082
+base-commit: 3cbdd13b11d040e5a660cb9ed2c754c4e9717a6c
