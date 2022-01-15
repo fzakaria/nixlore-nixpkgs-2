@@ -1,15 +1,24 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pulumi: use gh for versions and parallelize pulumi API downloads
-Date: Sat, 15 Jan 2022 11:07:19 +0000
-Message-ID: <154880.c1013663146@nixpkgs.nixlore.dev>
-In-Reply-To: <154880@nixpkgs.nixlore.dev>
-References: <154880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 8.0.6 -> 8.1.0
+Date: Sat, 15 Jan 2022 11:09:04 +0000
+Message-ID: <154717.c1013663344@nixpkgs.nixlore.dev>
+In-Reply-To: <154717@nixpkgs.nixlore.dev>
+References: <154717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154880#issuecomment-1013663146
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154717#issuecomment-1013663344
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll squash after approval.
+Result of `nixpkgs-review pr 154717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- terraform-full
+
+  2 packages built:
+
+- teleport
+- terraform-providers.teleport
