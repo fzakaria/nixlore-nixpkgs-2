@@ -1,8 +1,8 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python2Packages.pyyaml: init at 5.4.1.1
-Date: Sat, 15 Jan 2022 19:29:43 +0000
-Message-ID: <154755.reopened.1642274983@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jan 2022 19:36:58 +0000
+Message-ID: <154755.closed.1642275418@nixpkgs.nixlore.dev>
 In-Reply-To: <154755@nixpkgs.nixlore.dev>
 References: <154755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
