@@ -1,18 +1,19 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ocamlPackages, coq: remove liblgtk
-Date: Sat, 15 Jan 2022 23:17:49 +0000
-Message-ID: <155155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tatsu: Fix the build
+Date: Sat, 15 Jan 2022 23:18:19 +0000
+Message-ID: <155143.c1013769739@nixpkgs.nixlore.dev>
+In-Reply-To: <155143@nixpkgs.nixlore.dev>
+References: <155143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155155
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155143#issuecomment-1013769739
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am in the process of removing `ocamlPackages.lablgtk` because it depends on `libglade`, which is about to be removed. I managed to handle most dependents but for `coq` I need your help. I see that it depends on both `lablgtk` and `lablgtk3` with some heavy version gating. Please help me removing the `lablgtk` dependency. This probably means that we will have to drop support for some older `coq` versions, but I'm not sure.
+Result of `nixpkgs-review pr 155143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@roconnor @thoughtpolice @vbgl @Zimmi48
+  1 package built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/155155
+- python310Packages.ics
