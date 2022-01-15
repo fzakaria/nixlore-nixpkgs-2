@@ -1,69 +1,40 @@
-From: "Zenithal" <i@zenithal.me>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] command-not-found: make NIX_AUTO_RUN work when multiple choices
-Date: Sat, 15 Jan 2022 23:40:39 +0000
-Message-ID: <155158.patch.d046fcf4b1da@nixpkgs.nixlore.dev>
-In-Reply-To: <155158@nixpkgs.nixlore.dev>
-References: <155158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pixinsight: init at 1.8.8-12
+Date: Sat, 15 Jan 2022 23:52:43 +0000
+Message-ID: <155159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155158/commits/d046fcf4b1da09e04a1b9a04c1d9ac9e42fffc94
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155159
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../command-not-found/command-not-found.pl    | 29 ++++++++++++++++---
- 1 file changed, 25 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Addition of the PixInsight image processing software for astrophotography. See also https://discourse.nixos.org/t/faking-root-in-build-sandbox/17089/10?u=sheepforce
 
-diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
-index 220d057b7f4f..5f4b30d90190 100644
---- a/nixos/modules/programs/command-not-found/command-not-found.pl
-+++ b/nixos/modules/programs/command-not-found/command-not-found.pl
-@@ -21,9 +21,11 @@ my $res = $dbh->selectall_arrayref(
-     "select package from Programs where system = ? and name = ?",
-     { Slice => {} }, $system, $program);
- 
--if (!defined $res || scalar @$res == 0) {
-+my $len = !defined $res ? 0 : scalar @$res;
-+
-+if ($len == 0) {
-     print STDERR "$program: command not found\n";
--} elsif (scalar @$res == 1) {
-+} elsif ($len == 1) {
-     my $package = @$res[0]->{package};
-     if ($ENV{"NIX_AUTO_RUN"} // "") {
-         exec("nix-shell", "-p", $package, "--run", shell_quote("exec", @ARGV));
-@@ -35,11 +37,30 @@ ephemeral shell by typing:
- EOF
-     }
- } else {
--    print STDERR <<EOF;
-+    if ($ENV{"NIX_AUTO_RUN"} // "") {
-+        print STDERR "Select a package that provides '$program':\n";
-+        for my $i (0 .. $len - 1) {
-+            print STDERR "  [", $i + 1, "]: @$res[$i]->{package}\n";
-+        }
-+        my $choice = 0;
-+        while (1) { # exec will break this loop
-+            no warnings "numeric";
-+            print STDERR "Your choice [1-${len}]: ";
-+            # 0 can be invalid user input like non-number string
-+            # so we start from 1
-+            $choice = <STDIN> + 0;
-+            if (1 <= $choice && $choice <= $len) {
-+                exec("nix-shell", "-p", @$res[$choice - 1]->{package},
-+                    "--run", shell_quote("exec", @ARGV));
-+            }
-+        }
-+    } else {
-+        print STDERR <<EOF;
- The program '$program' is not in your PATH. It is provided by several packages.
- You can make it available in an ephemeral shell by typing one of the following:
- EOF
--    print STDERR "  nix-shell -p $_->{package}\n" foreach @$res;
-+        print STDERR "  nix-shell -p $_->{package}\n" foreach @$res;
-+    }
- }
- 
- exit 127;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155159
+base-commit: a0688e9280bc01b46b5c30d028eb410d7b9e1b0e
