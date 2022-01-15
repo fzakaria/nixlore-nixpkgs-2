@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mojave-gtk-theme: 2021-07-20 -> unstable-2021-12-20
-Date: Sat, 15 Jan 2022 15:52:44 +0000
-Message-ID: <154888.c1013705259@nixpkgs.nixlore.dev>
-In-Reply-To: <154888@nixpkgs.nixlore.dev>
-References: <154888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 8.0.6 -> 8.1.0
+Date: Sat, 15 Jan 2022 16:05:44 +0000
+Message-ID: <154717.c1013707503@nixpkgs.nixlore.dev>
+In-Reply-To: <154717@nixpkgs.nixlore.dev>
+References: <154717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154888#issuecomment-1013705259
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154717#issuecomment-1013707503
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 154717` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/690
+  1 package marked as broken and skipped:
+
+- terraform-full
+
+  2 packages built:
+
+- teleport
+- terraform-providers.teleport
