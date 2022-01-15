@@ -1,27 +1,24 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: init at 1.10.0 (resurrected)
-Date: Sat, 15 Jan 2022 13:18:19 +0000
-Message-ID: <155058.rc785307325@nixpkgs.nixlore.dev>
-In-Reply-To: <155058.rc785242909@nixpkgs.nixlore.dev>
-References: <155058@nixpkgs.nixlore.dev> <155058.rc785242909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: outsource component tests
+Date: Sat, 15 Jan 2022 13:27:40 +0000
+Message-ID: <155060.c1013682367@nixpkgs.nixlore.dev>
+In-Reply-To: <155060@nixpkgs.nixlore.dev>
+References: <155060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155058#discussion_r785307325
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155060#issuecomment-1013682367
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +    # TODO: Use Nix provide only the source submodules that are needed.
-> +    fetchSubmodules = true;
-> +    # Remove unicode file names which leads to different checksums on HFS+
-> +    # vs. other filesystems because of unicode normalisation.
-> +    postFetch = ''
-> +      rm -rf $out/winml/test/collateral/models/UnicodePath/
-> +    '';
-> +  };
+Devolo and glances both fail due API incompatibility with cryptography.
 
-That's very nice!
+```py
+  >           return callback(request=request, extensions=request.extensions)
+  E           TypeError: raise_type_error() got an unexpected keyword argument 'extensions'
+  
+  /nix/store/adqkkd6qvb78cdnq4v9f8df7zyd3g1m2-python3.9-pytest-httpx-0.15.0/lib/python3.9/site-packages/pytest_httpx/_httpx_mock.py:178: TypeError
+```
+
+I believe this was fixed in #154966, so we'd need a rebase here.
