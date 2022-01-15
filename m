@@ -1,17 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.grandalf: 0.6 -> 0.7, dvc: 0.24.3 -> 2.9.3
-Date: Sat, 15 Jan 2022 22:55:37 +0000
-Message-ID: <155094.c1013767279@nixpkgs.nixlore.dev>
-In-Reply-To: <155094@nixpkgs.nixlore.dev>
-References: <155094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meshtastic: 1.2.54 -> 1.2.56
+Date: Sat, 15 Jan 2022 22:58:15 +0000
+Message-ID: <155153.c1013767516@nixpkgs.nixlore.dev>
+In-Reply-To: <155153@nixpkgs.nixlore.dev>
+References: <155153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155094#issuecomment-1013767279
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155153#issuecomment-1013767516
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review ... --package-regex="python39"` passes on macos 10.15 (everything python 3.10 seems broken on macos at the moment)
+Result of `nixpkgs-review pr 155153` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nixpkgs-review` on nixos x86_64 and aarch64, only `python310Packages.scmrepo` fails
+  2 packages built:
+
+- python310Packages.meshtastic
+- python39Packages.meshtastic
