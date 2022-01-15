@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql11Packages.plpgsql_check: 2.0.6 -> 2.1.0
-Date: Sat, 15 Jan 2022 16:05:20 +0000
-Message-ID: <153114.merged.1642262720@nixpkgs.nixlore.dev>
-In-Reply-To: <153114@nixpkgs.nixlore.dev>
-References: <153114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 197 -> 200
+Date: Sat, 15 Jan 2022 20:34:37 +0000
+Message-ID: <153191.c1013749956@nixpkgs.nixlore.dev>
+In-Reply-To: <153191@nixpkgs.nixlore.dev>
+References: <153191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153114
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153191#issuecomment-1013749956
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3a0ca4172e22e46e1f77f149be71b49c9c3fd0c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/693
