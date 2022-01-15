@@ -1,20 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libredirect support for `mkstemp` family of functions
-Date: Sat, 15 Jan 2022 22:34:24 +0000
-Message-ID: <155154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: 0.3.1 -> 0.3.2
+Date: Sat, 15 Jan 2022 22:40:51 +0000
+Message-ID: <155109.merged.1642286451@nixpkgs.nixlore.dev>
+In-Reply-To: <155109@nixpkgs.nixlore.dev>
+References: <155109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155154
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155109
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be helpful if `libredirect` also redirected the following functions:
-
-`mkstemp` `mkostemp` `mkstemps` `mkostemps` `mkdtemp` `mktemp`
-
-Shouldn't be particularly tricky, the `XXXXXX` template-suffix business can probably be ignored.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/155154
+Merged into master as d8062c345d08c7c3545bf11141faad5eeb2caf66.
