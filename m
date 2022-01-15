@@ -1,15 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next-21.11] release.nix: fix eval with aarch64-, but not x86_64-darwin supported
-Date: Sat, 15 Jan 2022 08:35:22 +0000
-Message-ID: <154507.closed.1642235722@nixpkgs.nixlore.dev>
-In-Reply-To: <154507@nixpkgs.nixlore.dev>
-References: <154507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add yex-lang language interpreter
+Date: Sat, 15 Jan 2022 08:36:00 +0000
+Message-ID: <154155.rc785286302@nixpkgs.nixlore.dev>
+In-Reply-To: <154155.r853528189@nixpkgs.nixlore.dev>
+References: <154155@nixpkgs.nixlore.dev> <154155.r853528189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154507
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154155#discussion_r785286302
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/interpreters/yex-lang/derivation.nix b/pkgs/development/interpreters/yex-lang/derivation.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, rustPlatform, pkgconfig, fetchFromGitHub }:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  name = "yex-lang-${version}";
+
+Can we use pname + version (see #103997)?
