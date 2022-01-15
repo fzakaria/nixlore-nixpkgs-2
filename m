@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice-up: 1.8.2 -> 1.9.1
-Date: Sat, 15 Jan 2022 04:46:04 +0000
-Message-ID: <154983.merged.1642221964@nixpkgs.nixlore.dev>
-In-Reply-To: <154983@nixpkgs.nixlore.dev>
-References: <154983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] adoptopenjdk-bin: add 17, update other versions
+Date: Sat, 15 Jan 2022 04:50:07 +0000
+Message-ID: <155036.c1013611400@nixpkgs.nixlore.dev>
+In-Reply-To: <155036@nixpkgs.nixlore.dev>
+References: <155036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154983
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155036#issuecomment-1013611400
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b90729b51f8d83694d5d208b71dbfc173ed79d43.
+See also #140364
