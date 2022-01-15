@@ -1,40 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mitogen: 0.3.0 -> 0.3.2
-Date: Sat, 15 Jan 2022 23:31:45 +0000
-Message-ID: <155156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mitogen: 0.3.0 -> 0.3.2
+Date: Sat, 15 Jan 2022 23:31:46 +0000
+Message-ID: <155156.patch.c61555af9614@nixpkgs.nixlore.dev>
+In-Reply-To: <155156@nixpkgs.nixlore.dev>
+References: <155156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155156/commits/c61555af9614a1c1de324a05610b431a5fc19f54
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.3.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155156
-base-commit: 5cd5fb71bc190ba84a5e562cc7d12831733287cf
+ pkgs/development/python-modules/mitogen/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mitogen/default.nix b/pkgs/development/python-modules/mitogen/default.nix
+index 789d68c7f93e..d99bdec4b0da 100644
+--- a/pkgs/development/python-modules/mitogen/default.nix
++++ b/pkgs/development/python-modules/mitogen/default.nix
+@@ -1,23 +1,29 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mitogen";
+-  version = "0.3.0";
++  version = "0.3.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "mitogen-hq";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-SotxlsJDIeFd4BN9C7afyyybET5ST2yaoWVEyT/lr48=";
++    sha256 = "sha256-ACd1z9h9RLu6Kho59L2YkXkLtBEywYbO+drUvoZaVlg=";
+   };
+ 
+   # Tests require network access and Docker support
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "mitogen" ];
++  pythonImportsCheck = [
++    "mitogen"
++  ];
+ 
+   meta = with lib; {
+     description = "Python Library for writing distributed self-replicating programs";
