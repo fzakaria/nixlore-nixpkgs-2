@@ -1,17 +1,16 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: make GIO_EXTRA_MODULES a session variable, take two
-Date: Sat, 15 Jan 2022 13:12:04 +0000
-Message-ID: <151105.c1013680213@nixpkgs.nixlore.dev>
-In-Reply-To: <151105@nixpkgs.nixlore.dev>
-References: <151105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.pry-nav: init at 1.0.0
+Date: Sat, 15 Jan 2022 16:12:24 +0000
+Message-ID: <151111.c1013708560@nixpkgs.nixlore.dev>
+In-Reply-To: <151111@nixpkgs.nixlore.dev>
+References: <151111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151105#issuecomment-1013680213
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151111#issuecomment-1013708560
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested basic functionality (log in, open a file browser) for the major display managers (lightdm, gdm, sddm) and desktop environments (gnome, plasma5, xfce, enlightenment, cinnamon, lxqt, mate) in a VM with `programs.dconf`, `services.gvfs` and `services.gnome.glib-networking` all enabled. Also since this is mostly a gnome thing I spent a bit more time fiddling around in gdm and gnome but didn't find any obvious issues.
-
-Would this be enough or should we do some kind of call for testers?
+Thank you for your contribution, and sorry for the delay.
+`pkgs/top-level/ruby-packages.nix` is automatically generated, you need to follow this steps https://nixos.org/manual/nixpkgs/stable/#adding-a-gem-to-the-default-gemset to add a gem.
