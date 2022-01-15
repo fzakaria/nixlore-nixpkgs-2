@@ -1,24 +1,15 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: 8.0.6 -> 8.1.0
-Date: Sat, 15 Jan 2022 12:57:01 +0000
-Message-ID: <154717.c1013677918@nixpkgs.nixlore.dev>
-In-Reply-To: <154717@nixpkgs.nixlore.dev>
-References: <154717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blink1-tool: 1.98a -> 2.2.0
+Date: Sat, 15 Jan 2022 12:59:09 +0000
+Message-ID: <155037.merged.1642251549@nixpkgs.nixlore.dev>
+In-Reply-To: <155037@nixpkgs.nixlore.dev>
+References: <155037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154717#issuecomment-1013677918
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155037
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154717` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- terraform-full
-
-  2 packages failed to build:
-
-- teleport
-- terraform-providers.teleport
+Merged into master as 79b8a3e26342acda4881c6d5a6644af9d827c349.
