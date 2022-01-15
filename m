@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatext: 1.152.1 -> 1.153.0
-Date: Sat, 15 Jan 2022 17:26:49 +0000
-Message-ID: <154373.r853577929@nixpkgs.nixlore.dev>
-In-Reply-To: <154373@nixpkgs.nixlore.dev>
-References: <154373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: Add entries for various Matrix files
+Date: Sat, 15 Jan 2022 17:44:19 +0000
+Message-ID: <154074.merged.1642268659@nixpkgs.nixlore.dev>
+In-Reply-To: <154074@nixpkgs.nixlore.dev>
+References: <154074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154373#pullrequestreview-853577929
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154074
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as 9f7f16789c729baf0ffd88c524a4bf50c716ae8f.
