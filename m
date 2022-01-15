@@ -1,15 +1,30 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbxfs: init at 1.0.58
-Date: Sat, 15 Jan 2022 17:45:44 +0000
-Message-ID: <155134.c1013723764@nixpkgs.nixlore.dev>
-In-Reply-To: <155134@nixpkgs.nixlore.dev>
-References: <155134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ets: init at 0.2.1
+Date: Sat, 15 Jan 2022 17:46:17 +0000
+Message-ID: <155076.rc785336497@nixpkgs.nixlore.dev>
+In-Reply-To: <155076.patch.8d2537a820cc@nixpkgs.nixlore.dev>
+References: <155076@nixpkgs.nixlore.dev> <155076.patch.8d2537a820cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155134#issuecomment-1013723764
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155076#discussion_r785336497
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just don't have the energy right now to figure out what that error means. Help?
+> diff --git a/pkgs/tools/misc/ets/default.nix b/pkgs/tools/misc/ets/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  };
+> +
+> +  patches = [ ./go-mod.patch ];
+> +
+> +  vendorSha256 = "sha256-+8dXfqOu8XTw2uEx3GAynQSHtzifejZtddr1CdxrupA=";
+> +
+> +  ldflags = [ "-s" "-w" "-X main.version=v${version}-nixpkgs" ];
+> +
+
+```suggestion
+  nativeBuildInputs = [ installShellFiles ];
+
+```
