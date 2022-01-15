@@ -1,38 +1,50 @@
-From: "Simon Bruder" <simon@sbruder.de>
+From: "jbuchermn" <jbuchermn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yuzu-mainline: 844 -> 882
-Date: Sat, 15 Jan 2022 10:13:58 +0000
-Message-ID: <155091.patch.ea244615cabd@nixpkgs.nixlore.dev>
-In-Reply-To: <155091@nixpkgs.nixlore.dev>
-References: <155091@nixpkgs.nixlore.dev>
+Subject: Can't start VLC on Wayland
+Date: Sat, 15 Jan 2022 10:25:48 +0000
+Message-ID: <155092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155091/commits/ea244615cabd1896ec984dfaf8e209017aa5898d
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155092
+X-GitHub-Login: jbuchermn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/yuzu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Packaged VLC does not seem to support wayland.
 
-diff --git a/pkgs/misc/emulators/yuzu/default.nix b/pkgs/misc/emulators/yuzu/default.nix
-index c9f7cbd378f7..108da20f4a23 100644
---- a/pkgs/misc/emulators/yuzu/default.nix
-+++ b/pkgs/misc/emulators/yuzu/default.nix
-@@ -4,13 +4,13 @@ let
- in {
-   mainline = libsForQt5.callPackage ./base.nix rec {
-     pname = "yuzu-mainline";
--    version = "844";
-+    version = "882";
-     branchName = branch;
-     src = fetchFromGitHub {
-       owner = "yuzu-emu";
-       repo = "yuzu-mainline";
-       rev = "mainline-0-${version}";
--      sha256 = "0vr1pqackvcb1sppfaqsibkm1agpdlg70lqfl5gcizkq9668gr12";
-+      sha256 = "17j845laxnaq50icwl32yisdivwcnwa59fxdr297yxrz4hmfzhxq";
-       fetchSubmodules = true;
-     };
-   };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install vlc
+2. Start with `QT_QPA_PLATFORM=wayland vlc` on e.g. sway
+3. VLC opens as a XWayland window
+
+### Expected behavior
+VLC opens as a Wayland native window
+
+### Screenshots
+Not applicable
+
+### Additional context
+Possibly related to VLC not depending on qtwayland.
+
+### Notify maintainers
+@AndersonTorres 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.91, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+EDIT: Typo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155092
