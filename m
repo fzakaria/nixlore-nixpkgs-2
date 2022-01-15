@@ -1,25 +1,20 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 0.10.2 -> 11.0.0
-Date: Sat, 15 Jan 2022 12:43:41 +0000
-Message-ID: <155099.r853545019@nixpkgs.nixlore.dev>
-In-Reply-To: <155099@nixpkgs.nixlore.dev>
-References: <155099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] gitea: 1.15.9 -> 1.15.10
+Date: Sat, 15 Jan 2022 13:01:06 +0000
+Message-ID: <155104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155099#pullrequestreview-853545019
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155104
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #155031.
 
-Diff LGTM. Can take screenshot, copy to clipboard and save to file under KDE X11.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Result of `nixpkgs-review pr 155099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- flameshot
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155104
+base-commit: 69f169c5f08e7a5827aaafad342a5eddfc805e16
