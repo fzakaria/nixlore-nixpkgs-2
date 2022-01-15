@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twinkly-client: 0.0.2 -> 0.0.3
-Date: Sat, 15 Jan 2022 10:06:35 +0000
-Message-ID: <154854.c1013655489@nixpkgs.nixlore.dev>
-In-Reply-To: <154854@nixpkgs.nixlore.dev>
-References: <154854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] teleport: 6.1.3 -> 6.2.26
+Date: Sat, 15 Jan 2022 10:07:20 +0000
+Message-ID: <154727.c1013655602@nixpkgs.nixlore.dev>
+In-Reply-To: <154727@nixpkgs.nixlore.dev>
+References: <154727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154854#issuecomment-1013655489
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154727#issuecomment-1013655602
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build home-assistant
+Result of `nixpkgs-review pr 154727` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- teleport
