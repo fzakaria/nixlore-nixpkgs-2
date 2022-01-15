@@ -1,35 +1,435 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] gnuradio: 3.9 -> 3.10
-Date: Sat, 15 Jan 2022 21:21:59 +0000
-Message-ID: <155148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gnuradio: 3.9 -> 3.10
+Date: Sat, 15 Jan 2022 21:22:00 +0000
+Message-ID: <155148.patch.1794554a9aa7@nixpkgs.nixlore.dev>
+In-Reply-To: <155148@nixpkgs.nixlore.dev>
+References: <155148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155148/commits/1794554a9aa7dccc6a1b42b50402cb88c10c1d7d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155148
-base-commit: 31f069f779ee739fba946ccc58521ebb57646b19
+ pkgs/applications/radio/gnuradio/3.9.nix     | 293 +++++++++++++++++++
+ pkgs/applications/radio/gnuradio/default.nix |  28 +-
+ pkgs/top-level/all-packages.nix              |  32 ++
+ 3 files changed, 348 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/applications/radio/gnuradio/3.9.nix
+
+diff --git a/pkgs/applications/radio/gnuradio/3.9.nix b/pkgs/applications/radio/gnuradio/3.9.nix
+new file mode 100644
+index 000000000000..784ab7bd0fc2
+--- /dev/null
++++ b/pkgs/applications/radio/gnuradio/3.9.nix
+@@ -0,0 +1,293 @@
++{ lib, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++# Remove gcc and python references
++, removeReferencesTo
++, pkg-config
++, volk
++, cppunit
++, orc
++, boost
++, log4cpp
++, mpir
++, doxygen
++, python
++, codec2
++, gsm
++, fftwFloat
++, alsa-lib
++, libjack2
++, CoreAudio
++, uhd
++, SDL
++, gsl
++, soapysdr
++, libsodium
++, libsndfile
++, libunwind
++, thrift
++, cppzmq
++, zeromq
++# Needed only if qt-gui is disabled, from some reason
++, icu
++# GUI related
++, gtk3
++, pango
++, gobject-introspection
++, cairo
++, qt5
++, libsForQt5
++# Features available to override, the list of them is in featuresInfo. They
++# are all turned on by default.
++, features ? {}
++# If one wishes to use a different src or name for a very custom build
++, overrideSrc ? {}
++, pname ? "gnuradio"
++, versionAttr ? {
++  major = "3.9";
++  minor = "5";
++  patch = "0";
++}
++}:
++
++let
++  sourceSha256 = "sha256-TWCXLoS+ImKNd2zkxMks4FXsQMvGKgcW5/MW8S1Y1TY=";
++  featuresInfo = {
++    # Needed always
++    basic = {
++      native = [
++        cmake
++        pkg-config
++        orc
++      ];
++      runtime = [
++        volk
++        boost
++        log4cpp
++        mpir
++      ]
++        # when gr-qtgui is disabled, icu needs to be included, otherwise
++        # building with boost 1.7x fails
++        ++ lib.optionals (!(hasFeature "gr-qtgui")) [ icu ];
++      pythonNative = with python.pkgs; [
++        Mako
++        six
++      ];
++    };
++    doxygen = {
++      native = [ doxygen ];
++      cmakeEnableFlag = "DOXYGEN";
++    };
++    man-pages = {
++      cmakeEnableFlag = "MANPAGES";
++    };
++    python-support = {
++      pythonRuntime = [ python.pkgs.six ];
++      native = [
++        python
++      ];
++      cmakeEnableFlag = "PYTHON";
++    };
++    testing-support = {
++      native = [ cppunit ];
++      cmakeEnableFlag = "TESTING";
++    };
++    post-install = {
++      cmakeEnableFlag = "POSTINSTALL";
++    };
++    gnuradio-runtime = {
++      cmakeEnableFlag = "GNURADIO_RUNTIME";
++      pythonRuntime = [
++        python.pkgs.pybind11
++      ];
++    };
++    gr-ctrlport = {
++      runtime = [
++        libunwind
++        thrift
++      ];
++      pythonRuntime = with python.pkgs; [
++        python.pkgs.thrift
++        # For gr-perf-monitorx
++        matplotlib
++        networkx
++      ];
++      cmakeEnableFlag = "GR_CTRLPORT";
++    };
++    gnuradio-companion = {
++      pythonRuntime = with python.pkgs; [
++        pyyaml
++        Mako
++        numpy
++        pygobject3
++      ];
++      native = [
++        python.pkgs.pytest
++      ];
++      runtime = [
++        gtk3
++        pango
++        gobject-introspection
++        cairo
++        libsndfile
++      ];
++      cmakeEnableFlag = "GRC";
++    };
++    gr-blocks = {
++      cmakeEnableFlag = "GR_BLOCKS";
++    };
++    gr-fec = {
++      cmakeEnableFlag = "GR_FEC";
++    };
++    gr-fft = {
++      runtime = [ fftwFloat ];
++      cmakeEnableFlag = "GR_FFT";
++    };
++    gr-filter = {
++      runtime = [ fftwFloat ];
++      cmakeEnableFlag = "GR_FILTER";
++      pythonRuntime = with python.pkgs; [
++        scipy
++        pyqtgraph
++      ];
++    };
++    gr-analog = {
++      cmakeEnableFlag = "GR_ANALOG";
++    };
++    gr-digital = {
++      cmakeEnableFlag = "GR_DIGITAL";
++    };
++    gr-dtv = {
++      cmakeEnableFlag = "GR_DTV";
++    };
++    gr-audio = {
++      runtime = []
++        ++ lib.optionals stdenv.isLinux [ alsa-lib libjack2 ]
++        ++ lib.optionals stdenv.isDarwin [ CoreAudio ]
++      ;
++      cmakeEnableFlag = "GR_AUDIO";
++    };
++    gr-channels = {
++      cmakeEnableFlag = "GR_CHANNELS";
++    };
++    gr-qtgui = {
++      runtime = [ qt5.qtbase libsForQt5.qwt ];
++      pythonRuntime = [ python.pkgs.pyqt5 ];
++      cmakeEnableFlag = "GR_QTGUI";
++    };
++    gr-trellis = {
++      cmakeEnableFlag = "GR_TRELLIS";
++    };
++    gr-uhd = {
++      runtime = [
++        uhd
++      ];
++      cmakeEnableFlag = "GR_UHD";
++    };
++    gr-uhd-rfnoc = {
++      runtime = [
++        uhd
++      ];
++      cmakeEnableFlag = "UHD_RFNOC";
++    };
++    gr-utils = {
++      cmakeEnableFlag = "GR_UTILS";
++      pythonRuntime = with python.pkgs; [
++        # For gr_plot
++        matplotlib
++      ];
++    };
++    gr-modtool = {
++      pythonRuntime = with python.pkgs; [
++        setuptools
++        click
++        click-plugins
++      ];
++      cmakeEnableFlag = "GR_MODTOOL";
++    };
++    gr-blocktool = {
++      cmakeEnableFlag = "GR_BLOCKTOOL";
++    };
++    gr-video-sdl = {
++      runtime = [ SDL ];
++      cmakeEnableFlag = "GR_VIDEO_SDL";
++    };
++    gr-vocoder = {
++      runtime = [ codec2 gsm ];
++      cmakeEnableFlag = "GR_VOCODER";
++    };
++    gr-wavelet = {
++      cmakeEnableFlag = "GR_WAVELET";
++      runtime = [ gsl libsodium ];
++    };
++    gr-zeromq = {
++      runtime = [ cppzmq zeromq ];
++      cmakeEnableFlag = "GR_ZEROMQ";
++    };
++    gr-network = {
++      cmakeEnableFlag = "GR_NETWORK";
++    };
++    gr-soapy = {
++      cmakeEnableFlag = "GR_SOAPY";
++      runtime = [
++        soapysdr
++      ];
++    };
++  };
++  shared = (import ./shared.nix {
++    inherit
++      stdenv
++      lib
++      python
++      removeReferencesTo
++      featuresInfo
++      features
++      versionAttr
++      sourceSha256
++      overrideSrc
++      fetchFromGitHub
++    ;
++    qt = qt5;
++    gtk = gtk3;
++  });
++  inherit (shared) hasFeature; # function
++in
++
++stdenv.mkDerivation rec {
++  inherit pname;
++  inherit (shared)
++    version
++    src
++    nativeBuildInputs
++    buildInputs
++    cmakeFlags
++    disallowedReferences
++    stripDebugList
++    doCheck
++    dontWrapPythonPrograms
++    dontWrapQtApps
++    meta
++  ;
++  patches = [
++    # Not accepted upstream, see https://github.com/gnuradio/gnuradio/pull/5227
++    ./modtool-newmod-permissions.patch
++  ];
++  passthru = shared.passthru // {
++    # Deps that are potentially overriden and are used inside GR plugins - the same version must
++    inherit boost volk;
++  } // lib.optionalAttrs (hasFeature "gr-uhd") {
++    inherit uhd;
++  } // lib.optionalAttrs (hasFeature "gr-qtgui") {
++    inherit (libsForQt5) qwt;
++  };
++
++  postInstall = shared.postInstall
++    # This is the only python reference worth removing, if needed.
++    + lib.optionalString (!hasFeature "python-support") ''
++      ${removeReferencesTo}/bin/remove-references-to -t ${python} $out/lib/cmake/gnuradio/GnuradioConfig.cmake
++      ${removeReferencesTo}/bin/remove-references-to -t ${python} $(readlink -f $out/lib/libgnuradio-runtime.so)
++      ${removeReferencesTo}/bin/remove-references-to -t ${python.pkgs.pybind11} $out/lib/cmake/gnuradio/gnuradio-runtimeTargets.cmake
++    ''
++  ;
++}
+diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+index 784ab7bd0fc2..3e1366547ee7 100644
+--- a/pkgs/applications/radio/gnuradio/default.nix
++++ b/pkgs/applications/radio/gnuradio/default.nix
+@@ -9,7 +9,7 @@
+ , cppunit
+ , orc
+ , boost
+-, log4cpp
++, spdlog
+ , mpir
+ , doxygen
+ , python
+@@ -18,6 +18,8 @@
+ , fftwFloat
+ , alsa-lib
+ , libjack2
++, libiio
++, libad9361
+ , CoreAudio
+ , uhd
+ , SDL
+@@ -45,14 +47,14 @@
+ , overrideSrc ? {}
+ , pname ? "gnuradio"
+ , versionAttr ? {
+-  major = "3.9";
+-  minor = "5";
++  major = "3.10";
++  minor = "0";
+   patch = "0";
+ }
+ }:
+ 
+ let
+-  sourceSha256 = "sha256-TWCXLoS+ImKNd2zkxMks4FXsQMvGKgcW5/MW8S1Y1TY=";
++  sourceSha256 = "sha256-1K8nlNiirks3MJ+9cH9bkILVFtu5OxhKkNhetGqojn4=";
+   featuresInfo = {
+     # Needed always
+     basic = {
+@@ -64,7 +66,7 @@ let
+       runtime = [
+         volk
+         boost
+-        log4cpp
++        spdlog
+         mpir
+       ]
+         # when gr-qtgui is disabled, icu needs to be included, otherwise
+@@ -171,6 +173,22 @@ let
+     gr-channels = {
+       cmakeEnableFlag = "GR_CHANNELS";
+     };
++    gr-pdu = {
++      cmakeEnableFlag = "GR_PDU";
++      runtime = [
++        libiio
++        libad9361
++      ];
++    };
++    gr-iio = {
++      cmakeEnableFlag = "GR_IIO";
++      runtime = [
++        libiio
++      ];
++    };
++    common-precompiled-headers = {
++      cmakeEnableFlag = "COMMON_PCH";
++    };
+     gr-qtgui = {
+       runtime = [ qt5.qtbase libsForQt5.qwt ];
+       pythonRuntime = [ python.pkgs.pyqt5 ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6cb53114a47..eb7dd982d750 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25373,6 +25373,38 @@ with pkgs;
+       };
+     };
+   };
++  gnuradio3_9 = callPackage ../applications/radio/gnuradio/wrapper.nix {
++    unwrapped = callPackage ../applications/radio/gnuradio/3.9.nix {
++      inherit (darwin.apple_sdk.frameworks) CoreAudio;
++      python = python3;
++    };
++  };
++  gnuradio3_9Packages = lib.recurseIntoAttrs gnuradio.pkgs;
++  # A build without gui components and other utilites not needed for end user
++  # libraries
++  gnuradio3_9Minimal = gnuradio.override {
++    doWrap = false;
++    unwrapped = gnuradio.unwrapped.override {
++      volk = volk.override {
++        # So it will not reference python
++        enableModTool = false;
++      };
++      features = {
++        gnuradio-companion = false;
++        python-support = false;
++        examples = false;
++        gr-qtgui = false;
++        gr-utils = false;
++        gr-modtool = false;
++        gr-blocktool = false;
++        sphinx = false;
++        doxygen = false;
++        # Doesn't make it reference python eventually, but makes reverse
++        # depdendencies require python to use cmake files of GR.
++        gr-ctrlport = false;
++      };
++    };
++  };
+   gnuradio3_8 = callPackage ../applications/radio/gnuradio/wrapper.nix {
+     unwrapped = callPackage ../applications/radio/gnuradio/3.8.nix {
+       inherit (darwin.apple_sdk.frameworks) CoreAudio;
