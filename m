@@ -1,29 +1,25 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/networkd: add/update Link/Netdev Options
-Date: Sat, 15 Jan 2022 21:19:40 +0000
-Message-ID: <154207.rc785353073@nixpkgs.nixlore.dev>
-In-Reply-To: <154207.rc780912134@nixpkgs.nixlore.dev>
-References: <154207@nixpkgs.nixlore.dev> <154207.rc780912134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dictu: 0.22.0 -> 0.23.0
+Date: Sat, 15 Jan 2022 21:20:40 +0000
+Message-ID: <154436.r853594671@nixpkgs.nixlore.dev>
+In-Reply-To: <154436@nixpkgs.nixlore.dev>
+References: <154436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154207#discussion_r785353073
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154436#pullrequestreview-853594671
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -131,34 +173,67 @@ let
-> [...]
->        ];
->  
-> +      sectionBridge = checkUnitConfig "Bridge" [
-> +        (assertOnlyFields [
-> +          "HelloTimeSec"
-> +          "MaxAgeSec"
-> +          "ForwardDelaySec"
-> +          "AgeingTimeSec"
+Approved.
 
-none of the other `*Sec` Options are checked. I would kinda could imagine that systemd offers support for other time units. As far as i remember they usually only mention the base unit and offer support for others ...
+Result of `nixpkgs-review pr 154436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-But i haven't checked either.
+  1 package built:
+
+- dictu
+
+REPL works
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
