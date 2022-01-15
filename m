@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt.lxqt-globalkeys: 1.0.0 -> 1.0.1
-Date: Sat, 15 Jan 2022 15:52:43 +0000
-Message-ID: <154580.c1013705249@nixpkgs.nixlore.dev>
-In-Reply-To: <154580@nixpkgs.nixlore.dev>
-References: <154580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox_decrypt: init at unstable-2021-12-29
+Date: Sat, 15 Jan 2022 18:53:44 +0000
+Message-ID: <154637.rc785341809@nixpkgs.nixlore.dev>
+In-Reply-To: <154637.patch.c0da379c1c82@nixpkgs.nixlore.dev>
+References: <154637@nixpkgs.nixlore.dev> <154637.patch.c0da379c1c82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154580#issuecomment-1013705249
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154637#discussion_r785341809
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/security/firefox_decrypt/default.nix b/pkgs/tools/security/firefox_decrypt/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  '';
+> +
+> +  passthru.updateScript = ./update.sh;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/unode/firefox_decrypt";
+> +    description = "A tool to extract passwords from profiles of Mozilla Firefox and derivates.";
+> +    license = licenses.gpl3;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/690
+```suggestion
+    license = licenses.gpl3Plus;
+```
