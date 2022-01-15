@@ -1,21 +1,33 @@
-From: "BBBSnowball" <BBBSnowball@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bison: Test failures while building with qemu-binfmt (e.g. armv7l-linux)
-Date: Sat, 15 Jan 2022 20:40:25 +0000
-Message-ID: <154308.c1013750694@nixpkgs.nixlore.dev>
-In-Reply-To: <154308@nixpkgs.nixlore.dev>
-References: <154308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/networkd: add/update Link/Netdev Options
+Date: Sat, 15 Jan 2022 21:14:23 +0000
+Message-ID: <154207.rc785352671@nixpkgs.nixlore.dev>
+In-Reply-To: <154207.rc780910837@nixpkgs.nixlore.dev>
+References: <154207@nixpkgs.nixlore.dev> <154207.rc780910837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154308#issuecomment-1013750694
-X-GitHub-Login: BBBSnowball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154207#discussion_r785352671
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! Looking for PR or making one was on my TODO list. It looks like zhaofengli beat me to it by a few months :-)
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -67,12 +83,37 @@ let
+> [...]
+>  
+>      netdev = let
+>  
+> +      macvlanChecks = [
+> +        (assertOnlyFields [
+> +          "Mode"
+> +          "SourceMACAddress"
+> +          "BroadcastMulticastQueueLength"
 
-I can't easily test against master right now. However, I agree that the PR brings the binfmt feature that we need (and if it didn't work out, that would be a another bug).
+The Problem with a check for `SourceMACAddress` is that it can contain multiple MACAddresses:
 
-I'm a bit puzzled because I thought that I had looked at master but apparently not: The code was already merged at that time and I didn't see it.
+> A whitespace-separated list of remote hardware addresses allowed on the MACVLAN. This option only has an effect in source mode. Use full colon-, hyphen- or dot-delimited hexadecimal. This option may appear more than once, in which case the lists are merged. If the empty string is assigned to this option, the list of hardware addresses defined prior to this is reset. Defaults to unset.
 
-In any case, I think we can close this bug if queezle agrees.
+I don't think there's a check for that scenarioa and i kinda don't feel like writing one :sweat_smile:
+
+As for `BroadcastMulticastQueueLength` i'm going to add a check :+1:
