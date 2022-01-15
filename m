@@ -1,40 +1,82 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "Philipp Woelfel" <woelfel@ucalgary.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lightly-qt: init at 0.4.1
-Date: Sat, 15 Jan 2022 02:09:31 +0000
-Message-ID: <155063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lightly-qt: init at 0.4.1
+Date: Sat, 15 Jan 2022 02:09:32 +0000
+Message-ID: <155063.patch.be7e5971739d@nixpkgs.nixlore.dev>
+In-Reply-To: <155063@nixpkgs.nixlore.dev>
+References: <155063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155063/commits/be7e5971739da2cf4928b63c44f4071a21217780
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds a package for the KDE application style "Lightly". This is the top-rated application style at https://store.kde.org
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155063
-base-commit: ec938613e0999480c9468eea5259bb07147550a2
+ pkgs/data/themes/lightly-qt/default.nix | 43 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/data/themes/lightly-qt/default.nix
+
+diff --git a/pkgs/data/themes/lightly-qt/default.nix b/pkgs/data/themes/lightly-qt/default.nix
+new file mode 100644
+index 000000000000..9092811d5f2a
+--- /dev/null
++++ b/pkgs/data/themes/lightly-qt/default.nix
+@@ -0,0 +1,43 @@
++{
++  mkDerivation,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  extra-cmake-modules,
++  kdecoration,
++  plasma-workspace,
++  qtbase,
++  qt5
++}:
++
++mkDerivation rec {
++  pname = "lightly-qt";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "Luwx";
++    repo = "Lightly";
++    rev = "v${version}";
++    sha256 = "0qkjzgjplgwczhk6959iah4ilvazpprv7yb809jy75kkp1jw8mwk";
++  };
++
++  buildInputs = [
++    kdecoration
++    plasma-workspace
++    qtbase
++    qt5.qtx11extras
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++  ];
++
++  meta = {
++    description = "A fork of breeze theme style that aims to be visually modern and minimalistic";
++    homepage = "https://github.com/Luwx/Lightly";
++    license = lib.licenses.gpl2;
++    maintainers = [ lib.maintainers.pwoelfel ];
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6cb53114a47..4db3d8c8af6c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23621,6 +23621,8 @@ with pkgs;
+ 
+   libre-franklin = callPackage ../data/fonts/libre-franklin { };
+ 
++  lightly-qt = libsForQt5.callPackage ../data/themes/lightly-qt { };
++
+   line-awesome = callPackage ../data/fonts/line-awesome { };
+ 
+   linux-manual = callPackage ../data/documentation/linux-manual { };
