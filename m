@@ -1,34 +1,49 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] nix-bash-completions: Reduce priority for Nix 2.4
-Date: Sat, 15 Jan 2022 09:06:12 +0000
-Message-ID: <155086.patch.af945e4f0a92@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] nixos/acme: add an option for reloading systemd services after renewal
+Date: Sat, 15 Jan 2022 09:06:13 +0000
+Message-ID: <155086.patch.cc47d0d2f925@nixpkgs.nixlore.dev>
 In-Reply-To: <155086@nixpkgs.nixlore.dev>
 References: <155086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155086/commits/af945e4f0a923c8fe91b35422878d5b9f8e3fb62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155086/commits/cc47d0d2f92589540eaa18025ff93212dcfae624
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reducing the priority makes the system build prefer the Nix-provided
-completions, for e.g. the new `nix` commands.
-
-(cherry picked from commit 8608d393e87a33d8ebc95f76f4c5fa03467d096e)
+(cherry picked from commit 88ad030bba8b90da97ac9638b0eec693fe78fc03)
 ---
- pkgs/shells/bash/nix-bash-completions/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/security/acme.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/shells/bash/nix-bash-completions/default.nix b/pkgs/shells/bash/nix-bash-completions/default.nix
-index 2034eed1f5da..2e8b49385fb4 100644
---- a/pkgs/shells/bash/nix-bash-completions/default.nix
-+++ b/pkgs/shells/bash/nix-bash-completions/default.nix
-@@ -32,5 +32,7 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ hedning ];
-+    # Set a lower priority such that the newly provided completion from Nix 2.4 are preferred.
-+    priority = 10;
-   };
- }
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index cfbc8e91903e..88c5774d187c 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -314,6 +314,9 @@ let
+           if [ -e renewed ]; then
+             rm renewed
+             ${data.postRun}
++            ${optionalString (data.reloadServices != [])
++                "systemctl --no-block try-reload-or-restart ${escapeShellArgs data.reloadServices}"
++            }
+           fi
+         '');
+       };
+@@ -474,6 +477,15 @@ let
+         description = "Group running the ACME client.";
+       };
+ 
++      reloadServices = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        description = ''
++          The list of systemd services to call <code>systemctl try-reload-or-restart</code>
++          on.
++        '';
++      };
++
+       postRun = mkOption {
+         type = types.lines;
+         default = "";
