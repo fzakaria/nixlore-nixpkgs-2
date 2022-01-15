@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkstyle: 8.45.1 -> 9.2.1
-Date: Sat, 15 Jan 2022 18:39:30 +0000
-Message-ID: <154412.merged.1642271970@nixpkgs.nixlore.dev>
-In-Reply-To: <154412@nixpkgs.nixlore.dev>
-References: <154412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argocd: 2.2.1 -> 2.2.2
+Date: Sat, 15 Jan 2022 18:40:18 +0000
+Message-ID: <154369.merged.1642272018@nixpkgs.nixlore.dev>
+In-Reply-To: <154369@nixpkgs.nixlore.dev>
+References: <154369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154369
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab8bfe0d3b262dbf8268703f5911f19d58f3daa9.
+Merged into master as 2cb556b6105da17706f7d29859c4b881684ba466.
