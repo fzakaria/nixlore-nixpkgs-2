@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lumina.lumina: add code specific to NixOS
-Date: Sat, 15 Jan 2022 15:52:43 +0000
-Message-ID: <154757.c1013705254@nixpkgs.nixlore.dev>
-In-Reply-To: <154757@nixpkgs.nixlore.dev>
-References: <154757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mojave-gtk-theme: 2021-07-20 -> unstable-2021-12-20
+Date: Sat, 15 Jan 2022 15:52:44 +0000
+Message-ID: <154888.c1013705259@nixpkgs.nixlore.dev>
+In-Reply-To: <154888@nixpkgs.nixlore.dev>
+References: <154888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154757#issuecomment-1013705254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154888#issuecomment-1013705259
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
