@@ -1,132 +1,87 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] hawkthorne: drop
-Date: Sat, 15 Jan 2022 13:12:00 +0000
-Message-ID: <155106.patch.d720494491b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] love_0_9: drop
+Date: Sat, 15 Jan 2022 13:12:01 +0000
+Message-ID: <155106.patch.1ba023e76b7b@nixpkgs.nixlore.dev>
 In-Reply-To: <155106@nixpkgs.nixlore.dev>
 References: <155106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155106/commits/d720494491b9e5f4daa1d8e21d3b76d503043fe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155106/commits/1ba023e76b7b4bcb5187f78e397f7f0260326671
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/hawkthorne/default.nix    | 39 ----------------------------
- pkgs/games/hawkthorne/makefile.patch | 33 -----------------------
- pkgs/top-level/aliases.nix           |  1 +
- pkgs/top-level/all-packages.nix      |  2 --
- 4 files changed, 1 insertion(+), 74 deletions(-)
- delete mode 100644 pkgs/games/hawkthorne/default.nix
- delete mode 100644 pkgs/games/hawkthorne/makefile.patch
+ pkgs/development/interpreters/love/0.9.nix | 36 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  1 -
+ 3 files changed, 1 insertion(+), 37 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/love/0.9.nix
 
-diff --git a/pkgs/games/hawkthorne/default.nix b/pkgs/games/hawkthorne/default.nix
+diff --git a/pkgs/development/interpreters/love/0.9.nix b/pkgs/development/interpreters/love/0.9.nix
 deleted file mode 100644
-index 3da78349dbb1..000000000000
---- a/pkgs/games/hawkthorne/default.nix
+index fb1171f31c49..000000000000
+--- a/pkgs/development/interpreters/love/0.9.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
--{ fetchgit, lib, stdenv, love, curl, zip }:
+@@ -1,36 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config
+-, SDL2, libGLU, libGL, openal, luajit
+-, libdevil, freetype, physfs
+-, libmodplug, mpg123, libvorbis, libogg
+-}:
 -
--stdenv.mkDerivation {
--  version = "0.12.1";
--  pname = "hawkthorne";
+-stdenv.mkDerivation rec {
+-  pname = "love";
+-  version = "0.9.2";
 -
--  src = fetchgit {
--    url = "https://github.com/hawkthorne/hawkthorne-journey.git";
--    rev = "610b9b3907b2a1b21da2ae926e4c7c4c9e19959b";
--    sha256 = "013smhdf9sh91153fpk2bwhhnpg6pn7kfrpw77jmf0v48i3q44h2";
+-  src = fetchurl {
+-    url = "https://github.com/love2d/love/releases/download/${version}/love-${version}-linux-src.tar.gz";
+-    sha256 = "0wn1npr5gal5b1idh4a5fwc3f5c36lsbjd4r4d699rqlviid15d9";
 -  };
 -
+-  nativeBuildInputs = [ pkg-config ];
 -  buildInputs = [
--    love curl zip
+-    SDL2 libGLU libGL openal luajit
+-    libdevil freetype physfs libmodplug mpg123 libvorbis libogg
 -  ];
 -
--  patches = [
--    ./makefile.patch
+-  configureFlags = [
+-    "--with-lua=luajit"
 -  ];
 -
--  enableParallelBuilding = true;
+-  NIX_CFLAGS_COMPILE = [ "-DluaL_reg=luaL_Reg" ]; # needed since luajit-2.1.0-beta3
 -
 -  meta = {
--    description = "Journey to the Center of Hawkthorne - A fan-made retro-style game based on the show Community";
--    longDescription = ''
--      Journey to the Center of Hawkthorne is an open source game written in Love2D.
--      It's based on the show Community, starring Jim Rash and Joel McHale as
--      the primary will-they-or-won't-they relationship.
--
--      This game has been entirely developed by fans of the show, who were inspired
--      to bring to life the video game used to determine the winner of Pierce
--      Hawthorne's inheritance.
--    '';
--    homepage = "https://www.reddit.com/r/hawkthorne";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ campadrenalin ];
+-    homepage = "https://love2d.org";
+-    description = "A Lua-based 2D game engine/scripting language";
+-    license = lib.licenses.zlib;
+-    platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.raskin ];
 -    broken = true;
 -  };
 -}
-diff --git a/pkgs/games/hawkthorne/makefile.patch b/pkgs/games/hawkthorne/makefile.patch
-deleted file mode 100644
-index 16a79683149d..000000000000
---- a/pkgs/games/hawkthorne/makefile.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--diff --git a/Makefile b/Makefile
--index 55eb817..f3406aa 100644
----- a/Makefile
--+++ b/Makefile
--@@ -18,10 +18,14 @@ endif
--
-- tilemaps := $(patsubst %.tmx,%.lua,$(wildcard src/maps/*.tmx))
--
---maps: $(tilemaps)
---
-- love: build/hawkthorne.love
--
--+shebang: build/hawkthorne.love
--+	cat <(echo '#!/usr/bin/env love') build/hawkthorne.love > build/hawkthorne
--+	chmod +x build/hawkthorne
--+
--+maps: $(tilemaps)
--+
-- build/hawkthorne.love: $(tilemaps) src/*
-- 	mkdir -p build
-- 	cd src && zip --symlinks -q -r ../build/hawkthorne.love . -x ".*" \
--@@ -30,6 +34,12 @@ build/hawkthorne.love: $(tilemaps) src/*
-- run: $(tilemaps) $(LOVE)
-- 	$(LOVE) src
--
--+check: test
--+
--+install: shebang
--+	mkdir -p $(out)/bin
--+	cp build/hawkthorne $(out)/bin
--+
-- src/maps/%.lua: src/maps/%.tmx bin/tmx2lua
-- 	bin/tmx2lua $<
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 055ed4514488..65c958ce4931 100644
+index 65c958ce4931..07a21bb16308 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -385,6 +385,7 @@ mapAliases ({
-   gupnp_igd = gupnp-igd; # added 2018-02-25
-   gupnptools = gupnp-tools;  # added 2015-12-19
-   gutenberg = zola;  # added 2018-11-17
-+  hawkthorne = throw "hawkthorne has been removed because it depended on a broken version of love"; # added 2022-01-15
-   hal-flash = throw "hal-flash has been removed as Adobe Flash Player is now deprecated."; # added 2021-02-07
-   heimdalFull = heimdal; # added 2018-05-01
-   hepmc = hepmc2; # added 2019-08-05
+@@ -576,6 +576,7 @@ mapAliases ({
+   lumpy = throw "lumpy has been removed from nixpkgs, as it is stuck on python2."; # added 2022-01-12
+   love_0_7 = throw "love_0_8 was removed because it very old engine and no longer used by any package in nixpkgs"; # added 2022-01-15
+   love_0_8 = throw "love_0_8 was removed because it very old engine and no longer used by any package in nixpkgs"; # added 2022-01-15
++  love_0_9 = throw "love_0_9 was removed because was broken for a long time and no longer used by any package in nixpkgs"; # added 2022-01-15
+   lxappearance-gtk3 = throw "lxappearance-gtk3 has been removed. Use lxappearance instead, which now defaults to Gtk3";  # added 2020-06-03
+   lzma = xz; # moved from top-level 2021-03-14
+   m3d-linux = m33-linux; # added 2016-08-13
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2c5ba64ee4b0..85a87bad9106 100644
+index 85a87bad9106..edd149b0f966 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30700,8 +30700,6 @@ with pkgs;
+@@ -13518,7 +13518,6 @@ with pkgs;
  
-   harmonist = callPackage ../games/harmonist { };
+   lolcode = callPackage ../development/interpreters/lolcode { };
  
--  hawkthorne = callPackage ../games/hawkthorne { love = love_0_9; };
--
-   hedgewars = libsForQt514.callPackage ../games/hedgewars {
-     inherit (haskellPackages) ghcWithPackages;
-   };
+-  love_0_9 = callPackage ../development/interpreters/love/0.9.nix { };
+   love_0_10 = callPackage ../development/interpreters/love/0.10.nix { };
+   love_11 = callPackage ../development/interpreters/love/11.nix { };
+   love = love_0_10;
