@@ -1,44 +1,65 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flameshot: 0.10.2 -> 11.0.0
-Date: Sat, 15 Jan 2022 11:40:28 +0000
-Message-ID: <155099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flameshot: 0.10.2 -> 11.0.0
+Date: Sat, 15 Jan 2022 11:40:29 +0000
+Message-ID: <155099.patch.499c06a14fc1@nixpkgs.nixlore.dev>
+In-Reply-To: <155099@nixpkgs.nixlore.dev>
+References: <155099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155099/commits/499c06a14fc11ac144f5f35ec3686470d5ccf522
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This update seems to fix my high dpi issues.
-
-<https://github.com/flameshot-org/flameshot/releases/tag/v11.0.0>
->  Fractional scaling on linux is still not resolved. (But we have identified a workaround finally. Hope to merge soon.)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155099
-base-commit: 741f4a776927f2db571c7ce896728991ac0a4685
+ pkgs/tools/misc/flameshot/default.nix | 22 ++--------------------
+ 1 file changed, 2 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/tools/misc/flameshot/default.nix b/pkgs/tools/misc/flameshot/default.nix
+index 1c0fd19ad2aa..82cf7a3b78fd 100644
+--- a/pkgs/tools/misc/flameshot/default.nix
++++ b/pkgs/tools/misc/flameshot/default.nix
+@@ -1,7 +1,6 @@
+ { mkDerivation
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , qtbase
+ , cmake
+ , qttools
+@@ -11,32 +10,15 @@
+ 
+ mkDerivation rec {
+   pname = "flameshot";
+-  version = "0.10.2";
++  version = "11.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "flameshot-org";
+     repo = "flameshot";
+     rev = "v${version}";
+-    sha256 = "sha256-rZUiaS32C77tFJmEkw/9MGbVTVscb6LOCyWaWO5FyR4=";
++    sha256 = "sha256-SlnEXW3Uhdgl0icwYyYsKQOcYkAtHpAvL6LMXBF2gWM=";
+   };
+ 
+-  patches = [
+-    # Use absolute install path for `Exec=` in the desktop file.
+-    # This is required since KWin relies on absolute paths in `Exec=` to find a process'
+-    # corresponding desktop file and check if it's allowed to take screenshot.
+-    # Should be removed when the next release comes out.
+-    (fetchpatch {
+-      url = "https://github.com/flameshot-org/flameshot/commit/1031980ed1e62d24d7f719998b7951d48801e3fa.patch";
+-      sha256 = "sha256-o8Zz/bBvitXMDFt5rAfubiUPOx+EQ+ITgrfnFM3dFjE=";
+-    })
+-    # Fix autostart write path.
+-    # Should be removed when the next release comes out.
+-    (fetchpatch {
+-      url = "https://github.com/flameshot-org/flameshot/commit/7977cbb52c2d785abd0d85d9df5991e8f7cae441.patch";
+-      sha256 = "sha256-wWa9Y+4flBiggOMuX7KQyL+q3f2cALGeQBGusX2x6sk=";
+-    })
+-  ];
+-
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = pname;
