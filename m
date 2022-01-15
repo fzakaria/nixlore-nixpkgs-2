@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dokuwiki: Drop deprecated old interface
-Date: Fri, 14 Jan 2022 23:32:43 +0000
-Message-ID: <152676.c1013541842@nixpkgs.nixlore.dev>
-In-Reply-To: <152676@nixpkgs.nixlore.dev>
-References: <152676@nixpkgs.nixlore.dev>
+Subject: Re: qt5.qtsvg fails to build on x86_64-darwin [21.11]
+Date: Sat, 15 Jan 2022 06:35:51 +0000
+Message-ID: <152902.closed.1642228551@nixpkgs.nixlore.dev>
+In-Reply-To: <152902@nixpkgs.nixlore.dev>
+References: <152902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152676#issuecomment-1013541842
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152902
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NinjaTrappeur you were using this if I remember correcty. This looks good to me to merge.
-I'm going to wait a couple more days in case you have time to have a look.
+Closed.
