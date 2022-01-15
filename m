@@ -1,25 +1,19 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncdu: 1.16 -> 2.0
-Date: Sat, 15 Jan 2022 11:32:23 +0000
-Message-ID: <152163.rc785299214@nixpkgs.nixlore.dev>
-In-Reply-To: <152163.rc785276013@nixpkgs.nixlore.dev>
-References: <152163@nixpkgs.nixlore.dev> <152163.rc785276013@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jan 2022 11:42:42 +0000
+Message-ID: <152163.c1013667579@nixpkgs.nixlore.dev>
+In-Reply-To: <152163@nixpkgs.nixlore.dev>
+References: <152163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152163#discussion_r785299214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152163#issuecomment-1013667579
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3596,7 +3596,9 @@ with pkgs;
->  
->    reg = callPackage ../tools/virtualization/reg { };
->  
-> -  river = callPackage ../applications/window-managers/river { };
-> +  river = callPackage ../applications/window-managers/river {
-> +    zig = zig_0_8_1;
-> +  };
+Unfortunately, due to https://github.com/NixOS/nixpkgs/issues/86299 preventing zig from working, this update would prevent mac users from using ncdu which is a major regression for me and many others who often use this tool.
 
-This change was backported from https://github.com/NixOS/nixpkgs/pull/151518, I'll rebase now that it's merged.
+We would have to keep the old ncdu around and make it default for mac users if we don't want to regress. This might be a good idea anyways since the ncdu 2.0 introduces new features like color some users might not want.
+
+@toonn do you know whether the system libraries issue will be resolved any time soon?
