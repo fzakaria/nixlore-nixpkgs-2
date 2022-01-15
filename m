@@ -1,35 +1,27 @@
-From: "Jethril" <Jethril@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Custom getty systemd unit is generated with errors on unstable
-Date: Fri, 14 Jan 2022 09:16:13 +0000
-Message-ID: <140304.c1012941995@nixpkgs.nixlore.dev>
-In-Reply-To: <140304@nixpkgs.nixlore.dev>
-References: <140304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackshades: 1.3.1 -> 2.4.7
+Date: Sat, 15 Jan 2022 04:10:52 +0000
+Message-ID: <140265.rc785268520@nixpkgs.nixlore.dev>
+In-Reply-To: <140265.rc720882086@nixpkgs.nixlore.dev>
+References: <140265@nixpkgs.nixlore.dev> <140265.rc720882086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140304#issuecomment-1012941995
-X-GitHub-Login: Jethril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140265#discussion_r785268520
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a workaround for the autologin issue, I wrote the following configuration (tested on NixOS 21.11):
+> diff --git a/pkgs/games/blackshades/default.nix b/pkgs/games/blackshades/default.nix
+> @@ -1,29 +1,25 @@
+> [...]
+>    pname = "blackshades";
+> -  version = "1.3.1";
+> +  version = "2.4.0";
+>  
+> -  src = fetchFromSourcehut {
+> -    owner = "~cnx";
+> -    repo = pname;
+> +  src = fetchgit {
 
-```nix
-{ pkgs }:
-let
-  script = pkgs.writeText "login-program.sh" ''
-    if [[ "$(tty)" == '/dev/tty1' ]]; then
-      ${pkgs.shadow}/bin/login -f some-user;
-    else
-      ${pkgs.shadow}/bin/login;
-    fi
-  '';
-in
-  {
-    getty = {
-      loginProgram = "${pkgs.bash}/bin/sh";
-      loginOptions = toString script;
-      extraArgs = [ "--skip-login" ];
-    };
-  }
-```
+Done!
