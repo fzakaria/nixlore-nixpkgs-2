@@ -1,51 +1,43 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] nixos/doc: Add note about big updates regarding hydrus to release notes
-Date: Sat, 15 Jan 2022 09:07:27 +0000
-Message-ID: <155086.patch.8c2e9701aa59@nixpkgs.nixlore.dev>
-In-Reply-To: <155086@nixpkgs.nixlore.dev>
-References: <155086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-21.11] sigi: init at 3.0.0
+Date: Sat, 15 Jan 2022 09:11:02 +0000
+Message-ID: <155087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155086/commits/8c2e9701aa5983c68f79606bd48a5c677533440d
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155087
+X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 40fb87f5ca84fb7d5299041a9aa632410108f6e7)
----
- .../manual/from_md/release-notes/rl-2111.section.xml   | 10 ++++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md      |  2 ++
- 2 files changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index d9ae0ac94818..42829cdaf06d 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -2021,6 +2021,16 @@ Superuser created successfully.
-           file.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          hydrus has been upgraded from version <literal>438</literal>
-+          to <literal>462</literal>. Since upgrading between releases
-+          this old is advised against, be sure to have a backup of your
-+          data before upgrading. For details, see
-+          <link xlink:href="https://hydrusnetwork.github.io/hydrus/help/getting_started_installing.html#big_updates">the
-+          hydrus manual</link>.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
- </section>
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index ceac3c60e8d9..875cd6fae879 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -547,3 +547,5 @@ In addition to numerous new and upgraded packages, this release has the followin
- - `julia` now refers to `julia-stable` instead of `julia-lts`. In practice this means it has been upgraded from `1.0.4` to `1.5.4`.
- 
- - RetroArch has been upgraded from version `1.8.5` to `1.9.13.2`. Since the previous release was quite old, if you're having issues after the upgrade, please delete your `$XDG_CONFIG_HOME/retroarch/retroarch.cfg` file.
-+
-+- hydrus has been upgraded from version `438` to `462`. Since upgrading between releases this old is advised against, be sure to have a backup of your data before upgrading. For details, see [the hydrus manual](https://hydrusnetwork.github.io/hydrus/help/getting_started_installing.html#big_updates).
+This is a new package (A CLI tool for organization).
+
+I cherry-picked the 3 commits leading to sigi 3.0.0 in the master branch - there is no functional difference between sigi 2.1.1 and sigi 3.0.0, it was a licensing change from GPL3+ to GPL2.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155087
+base-commit: 8e82ab3a62f308dce3193b2c4e21969dd41f987c
