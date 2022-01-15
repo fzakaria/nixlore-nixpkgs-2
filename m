@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] hydrus: 467 -> 469
-Date: Sat, 15 Jan 2022 05:49:00 +0000
-Message-ID: <154841.merged.1642225740@nixpkgs.nixlore.dev>
-In-Reply-To: <154841@nixpkgs.nixlore.dev>
-References: <154841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: add prompt to shell_interact()
+Date: Sat, 15 Jan 2022 05:50:53 +0000
+Message-ID: <154804.c1013618859@nixpkgs.nixlore.dev>
+In-Reply-To: <154804@nixpkgs.nixlore.dev>
+References: <154804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154841
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154804#issuecomment-1013618859
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as a8c382a6412f79798f39e67e8bdcb05a0c171fe0.
+> can you plz elaborate what behavior this patch is expected to fix and launch some of the tests that are most likely depending on this code?
+
+This is purely for interactive debugging of tests when running commands against virtual machines.
