@@ -1,13 +1,13 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ergochat: init at 2.9.1 (+ module/test)
-Date: Sat, 15 Jan 2022 12:12:32 +0000
-Message-ID: <154805.rc785302175@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jan 2022 12:14:52 +0000
+Message-ID: <154805.rc785302354@nixpkgs.nixlore.dev>
 In-Reply-To: <154805.rc785301344@nixpkgs.nixlore.dev>
 References: <154805@nixpkgs.nixlore.dev> <154805.rc785301344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154805#discussion_r785302175
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154805#discussion_r785302354
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +buildGo117Module rec {
 > +  pname = "ergo";
 
-`ergochat` is only the organization on GitHub. 
-Documentation, project_name and logo are bound to `ergo`, ergo the `pname` should be called `ergo`.
+alright, just thought that maybe `nix-env -i` would be conused then (but who uses that anyway)
