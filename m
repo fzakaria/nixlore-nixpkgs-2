@@ -1,15 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.15.9 -> 1.15.10
-Date: Sat, 15 Jan 2022 12:56:09 +0000
-Message-ID: <155031.merged.1642251369@nixpkgs.nixlore.dev>
-In-Reply-To: <155031@nixpkgs.nixlore.dev>
-References: <155031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 8.0.6 -> 8.1.0
+Date: Sat, 15 Jan 2022 12:57:01 +0000
+Message-ID: <154717.c1013677918@nixpkgs.nixlore.dev>
+In-Reply-To: <154717@nixpkgs.nixlore.dev>
+References: <154717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155031
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154717#issuecomment-1013677918
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0668257afcf03dd940d299e57f3dc0b455235284.
+Result of `nixpkgs-review pr 154717` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- terraform-full
+
+  2 packages failed to build:
+
+- teleport
+- terraform-providers.teleport
