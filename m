@@ -1,42 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.consonance: 0.1.3 -> 0.1.5
-Date: Sat, 15 Jan 2022 08:59:14 +0000
-Message-ID: <155084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.consonance: 0.1.3 -> 0.1.5
+Date: Sat, 15 Jan 2022 08:59:15 +0000
+Message-ID: <155084.patch.0c0b0905e73f@nixpkgs.nixlore.dev>
+In-Reply-To: <155084@nixpkgs.nixlore.dev>
+References: <155084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155084/commits/0c0b0905e73f7b6b8b9728bb6f6ba906f1f9cc3a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release
-
-Switch to `pytestCheckHook`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155084
-base-commit: 3cbdd13b11d040e5a660cb9ed2c754c4e9717a6c
+ .../python-modules/consonance/default.nix     | 46 ++++++++++++++-----
+ 1 file changed, 34 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/consonance/default.nix b/pkgs/development/python-modules/consonance/default.nix
+index 7722226ef3f1..a31930bd0c4b 100644
+--- a/pkgs/development/python-modules/consonance/default.nix
++++ b/pkgs/development/python-modules/consonance/default.nix
+@@ -1,29 +1,51 @@
+-{ buildPythonPackage, lib, fetchFromGitHub, dissononce, python-axolotl-curve25519
+-, transitions, protobuf, nose
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, dissononce
++, python-axolotl-curve25519
++, transitions
++, protobuf
++, pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "consonance";
+-  version = "0.1.3";
++  version = "0.1.5";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "tgalal";
+     repo = "consonance";
+     rev = version;
+-    sha256 = "1ifs0fq6i41rdna1kszv5sf87qbqx1mn98ffyx4xhw4i9r2grrjv";
++    hash = "sha256-BhgxLxjKZ4dSL7DqkaoS+wBPCd1SYZomRKrtDLdGmYQ=";
+   };
+ 
+-  checkInputs = [ nose ];
+-  checkPhase = ''
+-    # skipping online test as it requires network with uplink
+-    nosetests tests/test_handshakes_offline.py
+-  '';
++  propagatedBuildInputs = [
++    dissononce
++    python-axolotl-curve25519
++    transitions
++    protobuf
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [
++    "tests/test_handshakes_offline.py"
++  ];
+ 
+-  propagatedBuildInputs = [ dissononce python-axolotl-curve25519 transitions protobuf ];
++  pythonImportsCheck = [
++    "consonance"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://pypi.org/project/consonance/";
+-    license = licenses.gpl3;
+     description = "WhatsApp's handshake implementation using Noise Protocol";
++    homepage = "https://github.com/tgalal/consonance";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ ];
+   };
+ }
