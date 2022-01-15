@@ -1,28 +1,21 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypoint: 0.4.1 -> 0.7.1
-Date: Sat, 15 Jan 2022 04:40:58 +0000
-Message-ID: <155027.rc785270460@nixpkgs.nixlore.dev>
-In-Reply-To: <155027.patch.369764ce1bb2@nixpkgs.nixlore.dev>
-References: <155027@nixpkgs.nixlore.dev> <155027.patch.369764ce1bb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spice-up: 1.8.2 -> 1.9.1
+Date: Sat, 15 Jan 2022 04:45:12 +0000
+Message-ID: <154983.c1013610792@nixpkgs.nixlore.dev>
+In-Reply-To: <154983@nixpkgs.nixlore.dev>
+References: <154983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155027#discussion_r785270460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154983#issuecomment-1013610792
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/waypoint/default.nix b/pkgs/applications/networking/cluster/waypoint/default.nix
-> @@ -77,7 +76,7 @@ buildGoModule rec {
->        through a consistent and repeatable workflow.
->      '';
->      license = licenses.mpl20;
-> -    maintainers = with maintainers; [ winpat jk ];
-> -    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ winpat jk techknowlogick ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+Result of `nixpkgs-review pr 154983` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
+  1 package built:
 
-Maybe we don't need to set this if default platforms work (#153464).
+- spice-up
+
+![屏幕截图 2022-01-15 12 44 43](https://user-images.githubusercontent.com/20080233/149609280-e20b0231-94a4-44a9-a4d0-f05dcd60371f.png)
