@@ -1,55 +1,61 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "TheOPtimal" <TheOPtimal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mitogen: 0.3.0 -> 0.3.2
-Date: Sat, 15 Jan 2022 23:31:46 +0000
-Message-ID: <155156.patch.c61555af9614@nixpkgs.nixlore.dev>
-In-Reply-To: <155156@nixpkgs.nixlore.dev>
-References: <155156@nixpkgs.nixlore.dev>
+Subject: GNOME and accountsservice are acting up
+Date: Sat, 15 Jan 2022 23:39:22 +0000
+Message-ID: <155157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155156/commits/c61555af9614a1c1de324a05610b431a5fc19f54
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155157
+X-GitHub-Login: TheOPtimal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mitogen/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+### Describe the bug
+GNOME is acting up - ~~system partitions like /boot and / show up in the sidebar~~, no users are detected in the users panel in GNOME Control Center, and partitions don't get automounted.
 
-diff --git a/pkgs/development/python-modules/mitogen/default.nix b/pkgs/development/python-modules/mitogen/default.nix
-index 789d68c7f93e..d99bdec4b0da 100644
---- a/pkgs/development/python-modules/mitogen/default.nix
-+++ b/pkgs/development/python-modules/mitogen/default.nix
-@@ -1,23 +1,29 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "mitogen";
--  version = "0.3.0";
-+  version = "0.3.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "mitogen-hq";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-SotxlsJDIeFd4BN9C7afyyybET5ST2yaoWVEyT/lr48=";
-+    sha256 = "sha256-ACd1z9h9RLu6Kho59L2YkXkLtBEywYbO+drUvoZaVlg=";
-   };
- 
-   # Tests require network access and Docker support
-   doCheck = false;
- 
--  pythonImportsCheck = [ "mitogen" ];
-+  pythonImportsCheck = [
-+    "mitogen"
-+  ];
- 
-   meta = with lib; {
-     description = "Python Library for writing distributed self-replicating programs";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use [my NixOS configuration](https://gitlab.com/TheOPtimal/nixos-config), this happens on both `optimal-pc` and `optimalbook` configurations
+2. Log in to GNOME
+3. Watch the mayhem unfold
+
+### Expected behavior
+GNOME works normally, my user shows up in GNOME Control Center and partitions are auto-mounted
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+I have traced this problem to `accountsservice` - I entered the following commands in GNOME Looking Glass (press Alt+F2 and type `lg`)
+```js
+u = imports.gi.AccountsService.UserManager.get_default().get_user(imports.gi.GLib.get_user_name())
+
+u.is_local_account()
+u.is_system_account()
+```
+Both `is_local_account` and `is_system_account` returned true - I don't know how this is possible, but it could be the culprit.
+
+### Notify maintainers
+
+`accountsservice` maintainers:
+@pSub
+GNOME team members:
+@hedning
+@jtojnar
+@dasj19
+@maxeaubrey
+(Should I add `udisks2` maintainer here?)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.12, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155157
