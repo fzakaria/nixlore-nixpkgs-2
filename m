@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ergochat: init at 2.9.1 (+ module/test)
-Date: Sat, 15 Jan 2022 12:11:45 +0000
-Message-ID: <154805.rc785302125@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jan 2022 12:12:32 +0000
+Message-ID: <154805.rc785302175@nixpkgs.nixlore.dev>
 In-Reply-To: <154805.rc785301344@nixpkgs.nixlore.dev>
 References: <154805@nixpkgs.nixlore.dev> <154805.rc785301344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154805#discussion_r785302125
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154805#discussion_r785302175
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 > +buildGo117Module rec {
 > +  pname = "ergo";
 
-No. it's ergo if you see the README.
+`ergochat` is only the organization on GitHub. 
+Documentation, project_name and logo are bound to `ergo`, ergo the `pname` should be called `ergo`.
