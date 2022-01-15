@@ -1,17 +1,16 @@
-From: "shreerammodi" <shreerammodi@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inklecate: switch to source release
-Date: Sat, 15 Jan 2022 02:43:45 +0000
-Message-ID: <154991.r853500358@nixpkgs.nixlore.dev>
-In-Reply-To: <154991@nixpkgs.nixlore.dev>
-References: <154991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] stdenv/darwin: fix for curl with zstd and idn2
+Date: Sat, 15 Jan 2022 03:22:28 +0000
+Message-ID: <154868.c1013598770@nixpkgs.nixlore.dev>
+In-Reply-To: <154868@nixpkgs.nixlore.dev>
+References: <154868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154991#pullrequestreview-853500358
-X-GitHub-Login: shreerammodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154868#issuecomment-1013598770
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shreerammodi <shreerammodi@users.noreply.github.com>
+Looks good to me.
+I would merge personally, are you looking to get more eyes on this ?
