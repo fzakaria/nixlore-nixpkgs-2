@@ -1,89 +1,92 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.dictdiffer: init at 0.9.0
-Date: Sat, 15 Jan 2022 11:11:40 +0000
-Message-ID: <155094.patch.8a1cb86eb9c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.scmrepo: init at 0.0.7
+Date: Sat, 15 Jan 2022 11:11:41 +0000
+Message-ID: <155094.patch.5c401b54421e@nixpkgs.nixlore.dev>
 In-Reply-To: <155094@nixpkgs.nixlore.dev>
 References: <155094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155094/commits/8a1cb86eb9c7fda44b0a152c753122950c2110c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155094/commits/5c401b54421efbdf56e4fde560bbaead4f1bc0a7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dictdiffer/default.nix     | 50 +++++++++++++++++++
+ .../python-modules/scmrepo/default.nix        | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/dictdiffer/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scmrepo/default.nix
 
-diff --git a/pkgs/development/python-modules/dictdiffer/default.nix b/pkgs/development/python-modules/dictdiffer/default.nix
+diff --git a/pkgs/development/python-modules/scmrepo/default.nix b/pkgs/development/python-modules/scmrepo/default.nix
 new file mode 100644
-index 000000000000..5e043e55f853
+index 000000000000..f4a024a46e99
 --- /dev/null
-+++ b/pkgs/development/python-modules/dictdiffer/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/scmrepo/default.nix
+@@ -0,0 +1,53 @@
 +{ lib
++, asyncssh
 +, buildPythonPackage
++, dulwich
 +, fetchFromGitHub
-+, pytestCheckHook
++, fsspec
++, funcy
++, GitPython
++, pathspec
++, pygit2
++, pygtrie
 +, pythonOlder
-+, setuptools-scm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dictdiffer";
-+  version = "0.9.0";
-+  format = "setuptools";
++  pname = "scmrepo";
++  version = "0.0.7";
++  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "inveniosoftware";
++    owner = "iterative";
 +    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-lQyPs3lQWtsvNPuvvwJUTDzrFaOX5uwGuRHe3yWUheU=";
++    rev = version;
++    hash = "sha256-tZsogqcfAqpSo9yOz4z0mgY9SVU1epPmcBuyLJsHLfY=";
 +  };
 +
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
++  propagatedBuildInputs = [
++    asyncssh
++    dulwich
++    fsspec
++    funcy
++    GitPython
++    pathspec
++    pygit2
++    pygtrie
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "'pytest-runner>=2.7'," ""
-+    substituteInPlace pytest.ini \
-+      --replace ' --isort --pydocstyle --pycodestyle --doctest-glob="*.rst" --doctest-modules --cov=dictdiffer --cov-report=term-missing' ""
-+  '';
++  # Requires a running Docker instance
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "dictdiffer"
++    "scmrepo"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Module to diff and patch dictionaries";
-+    homepage = "https://github.com/inveniosoftware/dictdiffer";
-+    license = licenses.mit;
++    description = "SCM wrapper and fsspec filesystem";
++    homepage = "https://github.com/iterative/scmrepo";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57a99e5a2dbc..234b406fb157 100644
+index 234b406fb157..09a4db120b04 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2128,6 +2128,8 @@ in {
+@@ -8783,6 +8783,8 @@ in {
  
-   dict2xml = callPackage ../development/python-modules/dict2xml { };
+   scipy = callPackage ../development/python-modules/scipy { };
  
-+  dictdiffer = callPackage ../development/python-modules/dictdiffer { };
++  scmrepo = callPackage ../development/python-modules/scmrepo { };
 +
-   dictionaries = callPackage ../development/python-modules/dictionaries { };
+   scour = callPackage ../development/python-modules/scour { };
  
-   dictpath = callPackage ../development/python-modules/dictpath { };
+   scp = callPackage ../development/python-modules/scp { };
