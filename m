@@ -1,22 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flask: depend on setuptools
-Date: Sun, 16 Jan 2022 18:15:26 +0000
-Message-ID: <155245.rc785477507@nixpkgs.nixlore.dev>
-In-Reply-To: <155245.rc785477293@nixpkgs.nixlore.dev>
-References: <155245@nixpkgs.nixlore.dev> <155245.rc785477293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipget: 0.7.0 -> 0.8.0
+Date: Sun, 16 Jan 2022 18:15:50 +0000
+Message-ID: <155132.merged.1642356950@nixpkgs.nixlore.dev>
+In-Reply-To: <155132@nixpkgs.nixlore.dev>
+References: <155132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155245#discussion_r785477507
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155132
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
-> @@ -26,6 +27,7 @@ buildPythonPackage rec {
->      itsdangerous
->      jinja2
->      werkzeug
-> +    setuptools
-
-Done.
+Merged into master as dda70942acd7da4c4cac514640947be2125ede51.
