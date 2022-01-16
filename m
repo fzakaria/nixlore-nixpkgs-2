@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciidoctor-with-extensions: enable html5s backend (#104831)
-Date: Sun, 16 Jan 2022 22:11:54 +0000
-Message-ID: <155265.c1013962743@nixpkgs.nixlore.dev>
-In-Reply-To: <155265@nixpkgs.nixlore.dev>
-References: <155265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinta: 2.0.1 -> 2.0.2, add translations
+Date: Sun, 16 Jan 2022 22:17:22 +0000
+Message-ID: <155224.rc785516566@nixpkgs.nixlore.dev>
+In-Reply-To: <155224.rc785477349@nixpkgs.nixlore.dev>
+References: <155224@nixpkgs.nixlore.dev> <155224.rc785477349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155265#issuecomment-1013962743
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155224#discussion_r785516566
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/graphics/pinta/default.nix b/pkgs/applications/graphics/pinta/default.nix
+> @@ -37,35 +40,39 @@ buildDotnetModule rec {
+> [...]
+> -    cp -r Pinta.Resources/icons/hicolor/16x16/* $out/share/icons/hicolor/16x16/
+> +    # Build translations
+> +    dotnet msbuild Pinta \
+> +      -p:ContinuousIntegrationBuild=true \
+> +      -p:Deterministic=true \
+> +      -target:CompileTranslations,PublishTranslations \
+> +      -p:BuildTranslations=true \
+> +      -p:PublishDir="$NIX_BUILD_TOP/source/publish"
 
-https://discourse.nixos.org/t/overriding-asciidoctor-package-in-devshell/17162/1
+Anyway, using `dotnet build` also worked here. Switching to it since `dotnet msbuild` is not documented it seems?
