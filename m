@@ -1,36 +1,32 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "Ryan Lahfa" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] maintainers: add raitobezarius to the list
-Date: Sun, 16 Jan 2022 22:22:20 +0000
-Message-ID: <155269.patch.0e150500c581@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] Address PR comments (1)
+Date: Sun, 16 Jan 2022 22:22:21 +0000
+Message-ID: <155269.patch.308a74889358@nixpkgs.nixlore.dev>
 In-Reply-To: <155269@nixpkgs.nixlore.dev>
 References: <155269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155269/commits/0e150500c581f990afae642e6455c475adfb0a66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155269/commits/308a7488935824b5201689417ad51933df73d802
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/socketio-client/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 40c117f2c185..de99d05f0815 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9719,6 +9719,13 @@
-     githubId = 1016742;
-     name = "Rafael García";
+diff --git a/pkgs/development/python-modules/socketio-client/default.nix b/pkgs/development/python-modules/socketio-client/default.nix
+index 09bdf2e7be41..5a1bdee59a8b 100644
+--- a/pkgs/development/python-modules/socketio-client/default.nix
++++ b/pkgs/development/python-modules/socketio-client/default.nix
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "A socket.io client library for protocol 1.x";
+     homepage = "https://github.com/invisibleroads/socketIO-client";
+-    license = licenses.gpl3;
++    license = licenses.mit;
+     maintainers = with maintainers; [ raitobezarius ];
    };
-+  raitobezarius = {
-+    email = "ryan@lahfa.xyz";
-+    matrix = "@raitobezarius:matrix.org";
-+    github = "RaitoBezarius";
-+    githubId = 314564;
-+    name = "Ryan Lahfa";
-+  };
-   raquelgb = {
-     email = "raquel.garcia.bautista@gmail.com";
-     github = "raquelgb";
+ }
