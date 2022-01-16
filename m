@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PageEdit: init at 1.7.0
-Date: Sun, 16 Jan 2022 17:09:28 +0000
-Message-ID: <153403.rc785470291@nixpkgs.nixlore.dev>
-In-Reply-To: <153403.patch.e134663fd7fe@nixpkgs.nixlore.dev>
-References: <153403@nixpkgs.nixlore.dev> <153403.patch.e134663fd7fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brasero: 3.12.2 -> 3.12.3
+Date: Sun, 16 Jan 2022 17:30:08 +0000
+Message-ID: <153479.r853702039@nixpkgs.nixlore.dev>
+In-Reply-To: <153479@nixpkgs.nixlore.dev>
+References: <153479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153403#discussion_r785470291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153479#pullrequestreview-853702039
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/PageEdit/default.nix b/pkgs/applications/office/PageEdit/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, mkDerivation, fetchFromGitHub, cmake, qtsvg, qtwebengine, qttranslations }:
-> +
-> +mkDerivation rec{
-> +  pname = "PageEdit";
-> +  version = "1.7.0";
-> +  src = fetchFromGitHub {
+Approved.
 
-```suggestion
-  version = "1.7.0";
+Result of `nixpkgs-review pr 153479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  src = fetchFromGitHub {
-```
+  3 packages built:
+
+- brasero
+- brasero-original
+- sound-juicer
+
+Builds and runs
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
