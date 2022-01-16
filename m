@@ -1,41 +1,71 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lsd: 0.20.1 -> 0.21.0
-Date: Sun, 16 Jan 2022 10:57:40 +0000
-Message-ID: <155205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lsd: 0.20.1 -> 0.21.0
+Date: Sun, 16 Jan 2022 10:57:41 +0000
+Message-ID: <155205.patch.65b77d8aaa1b@nixpkgs.nixlore.dev>
+In-Reply-To: <155205@nixpkgs.nixlore.dev>
+References: <155205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155205/commits/65b77d8aaa1b79185ff02505ad00d980bd5218fd
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/Peltoche/lsd/releases/tag/0.21.0
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155205
-base-commit: fcb92f6d7e34c344b2fac922bf0a43e2a19dd89e
+ pkgs/tools/misc/lsd/default.nix | 23 ++++++++---------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/misc/lsd/default.nix b/pkgs/tools/misc/lsd/default.nix
+index c0d1c278bfdd..d72fad1a666c 100644
+--- a/pkgs/tools/misc/lsd/default.nix
++++ b/pkgs/tools/misc/lsd/default.nix
+@@ -2,20 +2,22 @@
+ , fetchFromGitHub
+ , rustPlatform
+ , installShellFiles
++, testVersion
++, lsd
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lsd";
+-  version = "0.20.1";
++  version = "0.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Peltoche";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-r/Rllu+tgKqz+vkxA8BSN+3V0lUUd6dEATfickQp4+s=";
++    sha256 = "sha256-4pa8yJjUTO5MUDuljfU9Vo2ZjbsIwWJsJj6VVNfN25A=";
+   };
+ 
+-  cargoSha256 = "sha256-O8P29eYlHgmmAADZ/DgTBmj0ZOa+4u/Oee+TMF+/4Ro=";
++  cargoSha256 = "sha256-P0HJVp2ReJuLSZrArw/EAfLFDOZqswI0nD1SCHwegoE=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   postInstall = ''
+@@ -25,18 +27,9 @@ rustPlatform.buildRustPackage rec {
+   # Found argument '--test-threads' which wasn't expected, or isn't valid in this context
+   doCheck = false;
+ 
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-
+-    testFile=$(mktemp /tmp/lsd-test.XXXX)
+-    echo 'abc' > $testFile
+-    $out/bin/lsd --classic --blocks "size,name" -l $testFile | grep "4 B $testFile"
+-    $out/bin/lsd --version | grep "${version}"
+-    rm $testFile
+-
+-    runHook postInstallCheck
+-  '';
++  passthru.tests.version = testVersion {
++    package = lsd;
++  };
+ 
+   meta = with lib; {
+     homepage = "https://github.com/Peltoche/lsd";
