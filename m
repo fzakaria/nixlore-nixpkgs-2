@@ -1,17 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "WesleyAC" <WesleyAC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/rename: Sort alphabetically
-Date: Sun, 16 Jan 2022 01:14:08 +0000
-Message-ID: <155167.r853619658@nixpkgs.nixlore.dev>
-In-Reply-To: <155167@nixpkgs.nixlore.dev>
-References: <155167@nixpkgs.nixlore.dev>
+Subject: `flex` package should provide `lex` binary
+Date: Sun, 16 Jan 2022 01:18:31 +0000
+Message-ID: <155168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155167#pullrequestreview-853619658
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155168
+X-GitHub-Login: WesleyAC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+On most linux distributions, `/bin/lex` is provided by the `flex` package as a symlink to `/bin/flex`. This is not the case on NixOS, which makes building some software that expects a `lex` binary difficult.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+NixOS should change the `flex` package to provide `/bin/lex` in addition to the `/bin/flex` and `/bin/flex++` that it currently provides.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155168
