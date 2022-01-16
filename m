@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] dpdk: add ARMv8 sandboxed build support
-Date: Sun, 16 Jan 2022 07:19:50 +0000
-Message-ID: <154977.merged.1642317590@nixpkgs.nixlore.dev>
-In-Reply-To: <154977@nixpkgs.nixlore.dev>
-References: <154977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome: switch to makeScopeWithSplicing
+Date: Sun, 16 Jan 2022 07:54:18 +0000
+Message-ID: <154751.c1013828409@nixpkgs.nixlore.dev>
+In-Reply-To: <154751@nixpkgs.nixlore.dev>
+References: <154751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154977
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154751#issuecomment-1013828409
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as cbf106ac0784ba121f1503a044614dd004f35451.
+The issue is that the `throw`ing attributes shadow attributes from `pkgs`, which are used by other packages in the scope.
+
+We are intentionally moving them outside the scope to avoid the shadowing while leaving them accessible as attributes under `gnome`. But that will fail when the attributes are actually pulled through `pkgs*.gnome` since those include the `throw`ers.
