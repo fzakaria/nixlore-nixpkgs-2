@@ -1,19 +1,20 @@
-From: "WesleyAC" <WesleyAC@users.noreply.github.com>
+From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `flex` package should provide `lex` binary
-Date: Sun, 16 Jan 2022 10:27:20 +0000
-Message-ID: <155168.c1013849333@nixpkgs.nixlore.dev>
-In-Reply-To: <155168@nixpkgs.nixlore.dev>
-References: <155168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: make NIX_AUTO_RUN work when multiple choices
+Date: Sun, 16 Jan 2022 10:30:37 +0000
+Message-ID: <155158.c1013849768@nixpkgs.nixlore.dev>
+In-Reply-To: <155158@nixpkgs.nixlore.dev>
+References: <155158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155168#issuecomment-1013849333
-X-GitHub-Login: WesleyAC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155158#issuecomment-1013849768
+X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are several instances of people running into this problem on IRC:
+> You are aware that this program will no longer work when channels are deprecated? 
+> See #39789
 
-https://logs.nix.samueldr.com/nixos/2018-06-10#1283909;
-https://logs.nix.samueldr.com/nixos/2019-05-21#2239729;
-https://logs.nix.samueldr.com/nixos/2020-12-31#4419780;
+Thanks for refering to that issue.
+
+I think even with that deprecation this PR is OK. We still need some `command-not-found` wrapper, after all. Before deprecation we wrap around sqlite, after deprecation we can wrap around nix-index. Just a change of the frontend. The actual handling logic is the same.
