@@ -1,21 +1,21 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: work around nixpkgs aarch64-darwin issues
-Date: Sun, 16 Jan 2022 19:39:01 +0000
-Message-ID: <155251.c1013938642@nixpkgs.nixlore.dev>
-In-Reply-To: <155251@nixpkgs.nixlore.dev>
-References: <155251@nixpkgs.nixlore.dev>
+Subject: Re: GNOME and accountsservice are acting up
+Date: Sun, 16 Jan 2022 19:42:08 +0000
+Message-ID: <155157.c1013939092@nixpkgs.nixlore.dev>
+In-Reply-To: <155157@nixpkgs.nixlore.dev>
+References: <155157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155251#issuecomment-1013938642
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155157#issuecomment-1013939092
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155251` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I looked through your gnome-related configuration and I don't see anything out of the ordinary.
 
-  3 packages failed to build:
+With the account issue I experience the same as you do. So I have to check why it happens on my system.
 
-- bashup-events32
-- bashup-events44
-- resholve
+But with the mounting issue could you try to enable:
+`services.gvfs.enable = true;`
+and see if it helps with automounting. If that does not help try to see what shows up in the logs: `journalctl -xe` when you plug in an usb device
