@@ -1,19 +1,27 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [21.11] tailscale: 1.14.6 -> 1.20.1
-Date: Sun, 16 Jan 2022 22:59:34 +0000
-Message-ID: <155271.r853780479@nixpkgs.nixlore.dev>
-In-Reply-To: <155271@nixpkgs.nixlore.dev>
-References: <155271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dnspython: 2.1.0 -> 2.2.0
+Date: Sun, 16 Jan 2022 23:06:08 +0000
+Message-ID: <155222.rc785536132@nixpkgs.nixlore.dev>
+In-Reply-To: <155222@nixpkgs.nixlore.dev>
+References: <155222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155271#pullrequestreview-853780479
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155222#discussion_r785536132
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4250,6 +4250,16 @@
+> [...]
+> +    github = "gador";
+> +    githubId = 1883533;
+> +    name = "Florian Brandes";
+> +    keys = [{
+> +      longkeyid = "rsa4096/0xBBB3E40E53797FD9";
+> +      fingerprint = "0200 3EF8 8D2B CF2D 8F00  FFDC BBB3 E40E 5379 7FD9";
+> +    }];
+> +  };
 
-As a Tailscale developer, I can confirm that going from 1.14 to 1.20 fixes a ton of painful issues, so +1 to backporting. I don't think any Tailscale user would prefer the "stability" of staying on 1.14 vs. having all the rolled up bugfixes of 1.20.
-
-Reviewed-by: danderson <danderson@users.noreply.github.com>
+Please put this into a separate commit with the message ``maintainers: add NAME`` and sort it alphabetically.
