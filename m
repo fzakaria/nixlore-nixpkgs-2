@@ -1,68 +1,39 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fbterm: refactor
-Date: Sun, 16 Jan 2022 15:16:19 +0000
-Message-ID: <155226.patch.3051b532d1fc@nixpkgs.nixlore.dev>
-In-Reply-To: <155226@nixpkgs.nixlore.dev>
-References: <155226@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gqrx:_2.15.2_=E2=86=92_2.15.4?=
+Date: Sun, 16 Jan 2022 15:17:37 +0000
+Message-ID: <155227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155226/commits/3051b532d1fc7a14cd7cd9cd1289e0d21e596731
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155227
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fbterm/default.nix | 28 ++++++++---------------
- 1 file changed, 10 insertions(+), 18 deletions(-)
+###### Motivation for this change
+[Changelog](https://github.com/gqrx-sdr/gqrx/releases)
 
-diff --git a/pkgs/os-specific/linux/fbterm/default.nix b/pkgs/os-specific/linux/fbterm/default.nix
-index ecf1b5e2b314..cbea00ae184d 100644
---- a/pkgs/os-specific/linux/fbterm/default.nix
-+++ b/pkgs/os-specific/linux/fbterm/default.nix
-@@ -1,24 +1,17 @@
- { stdenv, lib, fetchurl, gpm, freetype, fontconfig, pkg-config, ncurses, libx86 }:
--let
--  s = # Generated upstream information
--    {
--      version = "1.7.0";
--      pname = "fbterm";
--      hash = "0pciv5by989vzvjxsv1jsv4bdp4m8j0nfbl29jm5fwi12w4603vj";
--      url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/fbterm/fbterm-1.7.0.tar.gz";
--      sha256 = "0pciv5by989vzvjxsv1jsv4bdp4m8j0nfbl29jm5fwi12w4603vj";
--    };
--  buildInputs = [ gpm freetype fontconfig ncurses ]
--    ++ lib.optional stdenv.hostPlatform.isx86 libx86;
--in
--stdenv.mkDerivation {
--  inherit (s) pname version;
-+
-+stdenv.mkDerivation rec {
-+  version = "1.7.0";
-+  pname = "fbterm";
-+
-   src = fetchurl {
--    inherit (s) url sha256;
-+    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/fbterm/fbterm-${version}.tar.gz";
-+    sha256 = "0pciv5by989vzvjxsv1jsv4bdp4m8j0nfbl29jm5fwi12w4603vj";
-   };
- 
-   nativeBuildInputs = [ pkg-config ncurses ];
--  inherit buildInputs;
-+  buildInputs = [ gpm freetype fontconfig ncurses ]
-+    ++ lib.optional stdenv.hostPlatform.isx86 libx86;
- 
-   preConfigure = ''
-     sed -e '/ifdef SYS_signalfd/atypedef long long loff_t;' -i src/fbterm.cpp
-@@ -51,10 +44,9 @@ stdenv.mkDerivation {
-   ];
- 
-   meta = with lib; {
--    inherit (s) version;
-     description = "Framebuffer terminal emulator";
-     homepage = "https://code.google.com/archive/p/fbterm/";
--    maintainers = [ maintainers.raskin ];
-+    maintainers = with maintainers; [ raskin ];
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-   };
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155227
+base-commit: baf11b26b230974157e0e5507411661393fd47bc
