@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polymc: init at 1.0.4
-Date: Sun, 16 Jan 2022 05:43:16 +0000
-Message-ID: <154051.c1013815365@nixpkgs.nixlore.dev>
-In-Reply-To: <154051@nixpkgs.nixlore.dev>
-References: <154051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pip: add pip-tools to tests
+Date: Sun, 16 Jan 2022 08:44:11 +0000
+Message-ID: <153883.c1013834337@nixpkgs.nixlore.dev>
+In-Reply-To: <153883@nixpkgs.nixlore.dev>
+References: <153883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154051#issuecomment-1013815365
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153883#issuecomment-1013834337
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@starcraft66 Thank you for your work!
+We can have it as a test, but we should not block on it. IMO pip is more important than any of its dependents.
