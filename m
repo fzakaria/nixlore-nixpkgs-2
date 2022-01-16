@@ -1,32 +1,29 @@
 From: "Ryan Lahfa" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] Address PR comments (1)
-Date: Sun, 16 Jan 2022 22:22:21 +0000
-Message-ID: <155269.patch.308a74889358@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] Address PR comments (2)
+Date: Sun, 16 Jan 2022 22:22:22 +0000
+Message-ID: <155269.patch.fb4f04cf2bb3@nixpkgs.nixlore.dev>
 In-Reply-To: <155269@nixpkgs.nixlore.dev>
 References: <155269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155269/commits/308a7488935824b5201689417ad51933df73d802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155269/commits/fb4f04cf2bb35718fd12b7ac881a08bd49c4bf56
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/python-modules/socketio-client/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/socketio-client/update.sh | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/socketio-client/default.nix b/pkgs/development/python-modules/socketio-client/default.nix
-index 09bdf2e7be41..5a1bdee59a8b 100644
---- a/pkgs/development/python-modules/socketio-client/default.nix
-+++ b/pkgs/development/python-modules/socketio-client/default.nix
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A socket.io client library for protocol 1.x";
-     homepage = "https://github.com/invisibleroads/socketIO-client";
--    license = licenses.gpl3;
-+    license = licenses.mit;
-     maintainers = with maintainers; [ raitobezarius ];
-   };
- }
+diff --git a/pkgs/development/python-modules/socketio-client/update.sh b/pkgs/development/python-modules/socketio-client/update.sh
+index 79851c802d11..e69de29bb2d1 100755
+--- a/pkgs/development/python-modules/socketio-client/update.sh
++++ b/pkgs/development/python-modules/socketio-client/update.sh
+@@ -1,5 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p nix-update
+-set -eu -o pipefail
+-
+-nix-update python3Packages.socketio-client
