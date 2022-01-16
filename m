@@ -1,23 +1,21 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar: 0.9.8 -> 0.9.9
-Date: Sun, 16 Jan 2022 18:28:43 +0000
-Message-ID: <155243.rc785478781@nixpkgs.nixlore.dev>
-In-Reply-To: <155243.patch.eda3747c9fc4@nixpkgs.nixlore.dev>
-References: <155243@nixpkgs.nixlore.dev> <155243.patch.eda3747c9fc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resholve: work around nixpkgs aarch64-darwin issues
+Date: Sun, 16 Jan 2022 18:28:57 +0000
+Message-ID: <155251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155243#discussion_r785478781
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155251
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-> @@ -50,7 +51,7 @@ stdenv.mkDerivation rec {
->    strictDeps = false;
->  
->    buildInputs = with lib;
-> -    [ wayland wlroots gtkmm3 libsigcxx jsoncpp spdlog gtk-layer-shell howard-hinnant-date libxkbcommon ]
-> +    [ wayland wlroots gtkmm3 libsigcxx jsoncpp spdlog gtk-layer-shell howard-hinnant-date libxkbcommon catch2 ]
+These are hopefully both just short-term workarounds.
+- add an oil-dev patch to work around build failure documented in NixOS#154203
+- override configargparse to disable tests and work around failure reported in NixOS#156807
 
-Double check but I think this should be a checkInput; it's only used for tests
+The OfBorg results should clarify whether this works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155251
+base-commit: 945ec499041db73043f745fad3b2a3a01e826081
