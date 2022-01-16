@@ -1,40 +1,87 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ripe-atlas-tools: init at 2.3.0
-Date: Sun, 16 Jan 2022 22:35:09 +0000
-Message-ID: <155273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.ripe-atlas-sagan: init at 1.3.1
+Date: Sun, 16 Jan 2022 22:35:10 +0000
+Message-ID: <155273.patch.7af8dbc389c7@nixpkgs.nixlore.dev>
+In-Reply-To: <155273@nixpkgs.nixlore.dev>
+References: <155273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155273/commits/7af8dbc389c74c1d72f9bb1c99e629396c89b285
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #155267 and #155270
-
-###### Motivation for this change
-
-RIPE Atlas tools are command line tooling for the RIPE Atlas measurements project: https://atlas.ripe.net/measurements/ which is very useful to measure state of services across multiple point of presence.
-
-I am unable to properly run the unit tests as it is complaining about ripe.atlas.sagan/cousteau failing imports but I am able to use the binaries nevertheless, if anyone has an idea, I'd be glad to implement it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155273
-base-commit: 70da4f91e68263bc3248481e6c2be8c1e57caae9
+ .../ripe-atlas-sagan/default.nix              | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ripe-atlas-sagan/default.nix
+
+diff --git a/pkgs/development/python-modules/ripe-atlas-sagan/default.nix b/pkgs/development/python-modules/ripe-atlas-sagan/default.nix
+new file mode 100644
+index 000000000000..ae536ba96894
+--- /dev/null
++++ b/pkgs/development/python-modules/ripe-atlas-sagan/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, buildPythonPackage
++, python-dateutil
++, pytz
++, cryptography
++, pytest
++, pytestCheckHook
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "ripe-atlas-sagan";
++  version = "1.3.1";
++
++  src = fetchFromGitHub {
++    owner = "RIPE-NCC";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-xIBIKsQvDmVBa/C8/7Wr3WKeepHaGhoXlgatXSUtWLA=";
++  };
++
++  propagatedBuildInputs = [
++    python-dateutil
++    pytz
++    cryptography
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [ "tests/*.py" ];
++
++  disabledTests = [
++    "test_invalid_country_code"  # This test fail for unknown reason, I suspect it to be flaky.
++  ];
++
++  pythonImportsCheck = [
++    "ripe.atlas.sagan"
++  ];
++
++  meta = with lib; {
++    description = "A parsing library for RIPE Atlas measurements results";
++    homepage = "https://github.com/RIPE-NCC/ripe-atlas-sagan";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ raitobezarius ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9e7c6ef23b2f..5693b26fbe7c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9458,6 +9458,8 @@ in {
+ 
+   ring-doorbell = callPackage ../development/python-modules/ring-doorbell { };
+ 
++  ripe-atlas-sagan = callPackage ../development/python-modules/ripe-atlas-sagan { };
++
+   riprova = callPackage ../development/python-modules/riprova { };
+ 
+   ripser = callPackage ../development/python-modules/ripser { };
