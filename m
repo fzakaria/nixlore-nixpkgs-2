@@ -1,40 +1,75 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sinit: refactor
-Date: Sun, 16 Jan 2022 15:23:51 +0000
-Message-ID: <155228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sinit: refactor
+Date: Sun, 16 Jan 2022 15:23:52 +0000
+Message-ID: <155228.patch.34950c73596c@nixpkgs.nixlore.dev>
+In-Reply-To: <155228@nixpkgs.nixlore.dev>
+References: <155228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155228/commits/34950c73596cd2a8369d929cd5dd412a5ca308e0
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-cleanup
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155228
-base-commit: baf11b26b230974157e0e5507411661393fd47bc
+ pkgs/os-specific/linux/sinit/default.nix | 39 ++++++++++--------------
+ 1 file changed, 16 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sinit/default.nix b/pkgs/os-specific/linux/sinit/default.nix
+index f88eca9b4873..a412461bfd51 100644
+--- a/pkgs/os-specific/linux/sinit/default.nix
++++ b/pkgs/os-specific/linux/sinit/default.nix
+@@ -1,36 +1,29 @@
+-{lib, stdenv, fetchgit, rcinit ? null, rcshutdown ? null, rcreboot ? null}:
+-let
+-  s = # Generated upstream information
+-  rec {
+-    baseName="sinit";
+-    version="1.1";
+-    name="${baseName}-${version}";
+-    url="https://git.suckless.org/sinit/";
+-    sha256="sha256-VtXkgixgElKKOT26uKN9feXDVjjtSgTWvcgk5o5MLmw=";
++{ lib, stdenv, fetchgit, rcinit ? null, rcshutdown ? null, rcreboot ? null }:
++
++stdenv.mkDerivation rec {
++  pname = "sinit";
++  version = "1.1";
++
++  src = fetchgit {
++    url = "https://git.suckless.org/sinit/";
++    sha256 = "sha256-VtXkgixgElKKOT26uKN9feXDVjjtSgTWvcgk5o5MLmw=";
+     rev = "refs/tags/v${version}";
+   };
+   buildInputs = [
+     (lib.getOutput "static" stdenv.cc.libc)
+   ];
+-in
+-stdenv.mkDerivation {
+-  inherit (s) name version;
+-  inherit buildInputs;
+-  src = fetchgit {
+-    inherit (s) url sha256 rev;
+-  };
+-  makeFlags = ["PREFIX=$(out)"];
++  makeFlags = [ "PREFIX=$(out)" ];
+   preConfigure = ""
+     + (lib.optionalString (rcinit != null) ''sed -re 's@(rcinitcmd[^"]*")[^"]*"@\1${rcinit}"@' -i config.def.h; '')
+     + (lib.optionalString (rcshutdown != null) ''sed -re 's@(rc(reboot|poweroff)cmd[^"]*")[^"]*"@\1${rcshutdown}"@' -i config.def.h; '')
+     + (lib.optionalString (rcreboot != null) ''sed -re 's@(rc(reboot)cmd[^"]*")[^"]*"@\1${rcreboot}"@' -i config.def.h; '')
+-    ;
+-  meta = {
+-    inherit (s) version;
++  ;
++
++  meta = with lib; {
+     description = "A very minimal Linux init implementation from suckless.org";
+-    license = lib.licenses.mit ;
+-    maintainers = [lib.maintainers.raskin];
+-    platforms = lib.platforms.linux;
++    license = licenses.mit;
++    maintainers = with maintainers; [ raskin ];
++    platforms = platforms.linux;
+     homepage = "https://tools.suckless.org/sinit";
+     downloadPage = "https://git.suckless.org/sinit";
+   };
