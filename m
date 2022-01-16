@@ -1,72 +1,39 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcc: 0.23.0 -> 0.24.0
-Date: Sun, 16 Jan 2022 06:47:15 +0000
-Message-ID: <155080.c1013821266@nixpkgs.nixlore.dev>
-In-Reply-To: <155080@nixpkgs.nixlore.dev>
-References: <155080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytibber: 0.21.6 -> 0.22.0
+Date: Sun, 16 Jan 2022 06:53:11 +0000
+Message-ID: <155186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155080#issuecomment-1013821266
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155186
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry if I sounded rude, I appreciate the effort (and pain we keep getting put through with this...)
+###### Motivation for this change
 
-For what it's worth, I've tried yet another approach: package whatever libbpf commit bcc has as submodule, so both bcc and bpftrace use the same version.
-There are a couple of deprecation warnings but it built fine and bpftrace appears to work, so that might be a way forward, but I haven't taken the time to check all other users of libbpf still work: what do you think?
+###### Things done
 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I've also just asked upstream when they plan on releasing here: https://github.com/libbpf/libbpf/issues/440
-
-
-Here's a diff from master with what I tested (should probably also change libbpf "version" field to something '0.7-pre'ish to be clean):
-```
-diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
-index caeaed455f7e..ecae3ae86d9f 100644
---- a/pkgs/os-specific/linux/bcc/default.nix
-+++ b/pkgs/os-specific/linux/bcc/default.nix
-@@ -7,7 +7,7 @@
- 
- python.pkgs.buildPythonApplication rec {
-   pname = "bcc";
--  version = "0.23.0";
-+  version = "0.24.0";
- 
-   disabled = !stdenv.isLinux;
- 
-@@ -15,7 +15,7 @@ python.pkgs.buildPythonApplication rec {
-     owner = "iovisor";
-     repo = "bcc";
-     rev = "v${version}";
--    sha256 = "sha256-iLVUwJTDQ8Bn38sgHOcIR8TYxIB+gIlfTgr9+gPU0gE=";
-+    sha256 = "sha256-KrhbNQzdfzQaxe/V2x1Pa0kroD4YcXW1+lC+NWnLKns=";
-   };
-   format = "other";
- 
-diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
-index daee83e61dbc..59a7c6a210bb 100644
---- a/pkgs/os-specific/linux/libbpf/default.nix
-+++ b/pkgs/os-specific/linux/libbpf/default.nix
-@@ -17,8 +17,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "libbpf";
-     repo = "libbpf";
--    rev = "v${version}";
--    sha256 = "sha256-/MLPflnfooe7Wjy8M3CTowAi5oYpscruSkDsaVzhmYQ=";
-+    rev = "22411acc4b2c846868fd570b2d9f3b016d2af2cb";
-+    sha256 = "sha256-323QUh1zn4nKhJY+eQcReM3uIrWWi8aqkwEsLA+Oog0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     # install linux's libbpf-compatible linux/btf.h
--    install -Dm444 ../include/uapi/linux/btf.h -t $out/include/linux
-+    install -Dm444 ../include/uapi/linux/*.h -t $out/include/linux
-   '';
- 
-   # FIXME: Multi-output requires some fixes to the way the pkg-config file is
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155186
+base-commit: d4846c45268451eef906e4936ef0c6c512600188
