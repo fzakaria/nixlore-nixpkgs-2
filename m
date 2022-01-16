@@ -1,13 +1,13 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] emacsPackages.tree-sitter: fix grammar/native executor
-Date: Sun, 16 Jan 2022 03:25:42 +0000
-Message-ID: <150239.rc785385797@nixpkgs.nixlore.dev>
-In-Reply-To: <150239.patch.daee75e5b32a@nixpkgs.nixlore.dev>
-References: <150239@nixpkgs.nixlore.dev> <150239.patch.daee75e5b32a@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jan 2022 08:49:17 +0000
+Message-ID: <150239.rc785408891@nixpkgs.nixlore.dev>
+In-Reply-To: <150239.rc785385797@nixpkgs.nixlore.dev>
+References: <150239@nixpkgs.nixlore.dev> <150239.rc785385797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150239#discussion_r785385797
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150239#discussion_r785408891
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    :repo "emacs-tree-sitter/tree-sitter-langs"
 > +    :fetcher github)
 
-I think this may be necessary to use the syntax highlighting defaults?
-```suggestion
-    :fetcher github
-    :files (:defaults "queries"))
-```
+Oh yay, I kind of lived without this so far, thanks for pointing it out.
