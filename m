@@ -1,49 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] barcode: pull upstream fix for -fno-common toolchains
-Date: Sun, 16 Jan 2022 17:59:27 +0000
-Message-ID: <155248.patch.03bfd9f53e4f@nixpkgs.nixlore.dev>
-In-Reply-To: <155248@nixpkgs.nixlore.dev>
-References: <155248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinta: 2.0.1 -> 2.0.2, add translations
+Date: Sun, 16 Jan 2022 18:01:37 +0000
+Message-ID: <155224.rc785475969@nixpkgs.nixlore.dev>
+In-Reply-To: <155224.patch.78abd4df66a1@nixpkgs.nixlore.dev>
+References: <155224@nixpkgs.nixlore.dev> <155224.patch.78abd4df66a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155248/commits/03bfd9f53e4fa2f82b88296ff029fb03968a6e73
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155224#discussion_r785475969
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails as:
+> diff --git a/pkgs/applications/graphics/pinta/default.nix b/pkgs/applications/graphics/pinta/default.nix
+> @@ -37,35 +40,39 @@ buildDotnetModule rec {
+> [...]
+> -    # Rename the binary
+> -    mv $out/bin/Pinta $out/bin/pinta
+> +  # https://github.com/NixOS/nixpkgs/issues/38991
+> +  # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+> +  LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
+>  
+> -    # Copy desktop icons
+> -    for size in 16x16 22x22 24x24 32x32 96x96 scalable; do
 
-    $ nix build --impure --expr 'with import ./.{}; barcode.override { stdenv = clang12Stdenv; }' -L
-    ...
-    barcode> ld: barcode.h:126: multiple definition of `streaming';
-      main.o:/build/barcode-0.99/./barcode.h:126: first defined here
----
- pkgs/tools/graphics/barcode/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/graphics/barcode/default.nix b/pkgs/tools/graphics/barcode/default.nix
-index 2906304a6d2a..e77e8fae0c23 100644
---- a/pkgs/tools/graphics/barcode/default.nix
-+++ b/pkgs/tools/graphics/barcode/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   version = "0.99";
-@@ -7,6 +7,14 @@ stdenv.mkDerivation rec {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.xz";
-     sha256 = "1indapql5fjz0bysyc88cmc54y8phqrbi7c76p71fgjp45jcyzp8";
-   };
-+  patches = [
-+    # Pull upstream patch for -fno-common toolchains.
-+    (fetchpatch {
-+      name = "fno-common.patch";
-+      url = "http://git.savannah.gnu.org/cgit/barcode.git/patch/?id=4654f68706a459c9602d9932b56a56e8930f7d53";
-+      sha256 = "15kclzcwlh0ymr7m48vc0m8z98q0wf4xbfcky4g1y8yvvpvvrfgc";
-+    })
-+  ];
- 
-   hardeningDisable = [ "format" ];
- 
+No need to manually copy icon again?
