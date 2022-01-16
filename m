@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-security-too: init at 4.1.2
-Date: Sun, 16 Jan 2022 16:03:28 +0000
-Message-ID: <155212.c1013902730@nixpkgs.nixlore.dev>
-In-Reply-To: <155212@nixpkgs.nixlore.dev>
-References: <155212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koka: 2.3.6 -> 2.3.8
+Date: Sun, 16 Jan 2022 16:07:01 +0000
+Message-ID: <155184.c1013903403@nixpkgs.nixlore.dev>
+In-Reply-To: <155184@nixpkgs.nixlore.dev>
+References: <155184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155212#issuecomment-1013902730
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155184#issuecomment-1013903403
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `pony` failure should be addressed with #155230.
+Duplicate of #154592, so x86_64-darwin fails also.
