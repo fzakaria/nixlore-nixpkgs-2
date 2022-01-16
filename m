@@ -1,24 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gtk settings not respected in plasma wayland session
-Date: Sun, 16 Jan 2022 21:17:58 +0000
-Message-ID: <152914.c1013954224@nixpkgs.nixlore.dev>
-In-Reply-To: <152914@nixpkgs.nixlore.dev>
-References: <152914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: disable gtkdocs when cross compiling
+Date: Sun, 16 Jan 2022 21:54:53 +0000
+Message-ID: <152704.rc785508328@nixpkgs.nixlore.dev>
+In-Reply-To: <152704.patch.649a7d75b466@nixpkgs.nixlore.dev>
+References: <152704@nixpkgs.nixlore.dev> <152704.patch.649a7d75b466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152914#issuecomment-1013954224
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152704#discussion_r785508328
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did any of these work in the past?
+> diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+> @@ -25,6 +25,7 @@
+>  , elogind
+>  # needed until gobject-introspection does cross-compile (https://github.com/NixOS/nixpkgs/pull/88222)
+>  , withIntrospection ? (stdenv.buildPlatform == stdenv.hostPlatform)
+> +, withGtkDoc ? (stdenv.buildPlatform == stdenv.hostPlatform)
 
-- I believe Okular is Qt-based so no surprise there.
-- Lutris is [GTK 3](https://github.com/lutris/lutris/blob/66675a4d5537f6b2a2ba2b6df0b3cdf8924c823a/lutris/gui/application.py#L30) so I would expect it to work unless the app does something.
-- FIrefox probably uses something weird – maybe it just detect if theme is dark or light and use its own theme that most closely matches.
-
-I would suggest using plain demo apps for testing:
-- `nix-shell -I nixpkgs=channel:nixos-unstable -p gtk3.dev --run gtk3-widget-factory`
-- `nix-shell -I nixpkgs=channel:nixos-unstable -p gtk4.dev --run gtk4-widget-factory`
-- `nix-shell -I nixpkgs=channel:nixos-unstable -p libadwaita.devdoc --run adwaita-1-demo`
+nit: might be worth adding a short comment about what fails (polkit-1-scan) for future reference.
