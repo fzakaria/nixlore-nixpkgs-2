@@ -1,112 +1,176 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python36Packages.ipython: remove
-Date: Sun, 16 Jan 2022 06:39:25 +0000
-Message-ID: <155185.patch.c4766987a1fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.pytest_5: remove
+Date: Sun, 16 Jan 2022 06:39:26 +0000
+Message-ID: <155185.patch.1d99ca455f1f@nixpkgs.nixlore.dev>
 In-Reply-To: <155185@nixpkgs.nixlore.dev>
 References: <155185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155185/commits/c4766987a1fcf168a685c6109aa5ff6289734e90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155185/commits/1d99ca455f1f4fcaeee649b073c0cc08bc07c247
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since python36 is no longer part of nixpkgs.
+no longer needed
 ---
- .../python-modules/ipython/7.16.nix           | 69 -------------------
- pkgs/top-level/python-packages.nix            |  5 +-
- 2 files changed, 1 insertion(+), 73 deletions(-)
- delete mode 100644 pkgs/development/python-modules/ipython/7.16.nix
+ pkgs/development/python-modules/pytest/5.nix  | 95 -------------------
+ .../python-modules/sasmodels/default.nix      |  4 +-
+ pkgs/top-level/python-packages.nix            | 13 ---
+ 3 files changed, 2 insertions(+), 110 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pytest/5.nix
 
-diff --git a/pkgs/development/python-modules/ipython/7.16.nix b/pkgs/development/python-modules/ipython/7.16.nix
+diff --git a/pkgs/development/python-modules/pytest/5.nix b/pkgs/development/python-modules/pytest/5.nix
 deleted file mode 100644
-index 1f62cc9bc18d..000000000000
---- a/pkgs/development/python-modules/ipython/7.16.nix
+index ee04e3be429f..000000000000
+--- a/pkgs/development/python-modules/pytest/5.nix
 +++ /dev/null
-@@ -1,69 +0,0 @@
--{ lib
--, stdenv
--, buildPythonPackage
--, fetchPypi
--, pythonOlder
--# Build dependencies
--, glibcLocales
--# Test dependencies
--, nose
+@@ -1,95 +0,0 @@
+-{ lib, buildPythonPackage, pythonOlder, fetchPypi, isPy3k, isPyPy
+-, atomicwrites
+-, attrs
+-, hypothesis
+-, more-itertools
+-, packaging
+-, pathlib2
+-, pluggy
+-, py
 -, pygments
--# Runtime dependencies
--, jedi
--, decorator
--, pickleshare
--, traitlets
--, prompt-toolkit
--, pexpect
--, appnope
--, backcall
+-, setuptools
+-, setuptools-scm
+-, six
+-, toml
+-, wcwidth
+-, writeText
 -}:
 -
 -buildPythonPackage rec {
--  pname = "ipython";
--  version = "7.16.1";
--  disabled = pythonOlder "3.6";
+-  version = "5.4.3";
+-  pname = "pytest";
+-
+-  disabled = !isPy3k;
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "9f4fcb31d3b2c533333893b9172264e4821c1ac91839500f31bd43f2c59b3ccf";
+-    sha256 = "1n67lk8iwlsmfdm8663k8l7isllg1xd3n9p1yla7885szhdk6ybr";
 -  };
 -
--  prePatch = lib.optionalString stdenv.isDarwin ''
--    substituteInPlace setup.py --replace "'gnureadline'" " "
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "pluggy>=0.12,<1.0" "pluggy>=0.12,<2.0"
 -  '';
 -
--  buildInputs = [ glibcLocales ];
--
--  checkInputs = [ nose pygments ];
--
+-  checkInputs = [ hypothesis pygments ];
+-  nativeBuildInputs = [ setuptools-scm ];
 -  propagatedBuildInputs = [
--    jedi
--    decorator
--    pickleshare
--    traitlets
--    prompt-toolkit
--    pygments
--    pexpect
--    backcall
--  ] ++ lib.optionals stdenv.isDarwin [appnope];
+-    atomicwrites
+-    attrs
+-    more-itertools
+-    packaging
+-    pluggy
+-    py
+-    setuptools
+-    six
+-    toml
+-    wcwidth
+-  ] ++ lib.optionals (pythonOlder "3.6") [ pathlib2 ];
 -
--  LC_ALL="en_US.UTF-8";
+-  doCheck = !isPyPy; # https://github.com/pytest-dev/pytest/issues/3460
 -
--  doCheck = false; # Circular dependency with ipykernel
+-  preCheck = ''
+-    # don't test bash builtins
+-    rm testing/test_argcomplete.py
+-  '';
 -
+-  # Ignored file https://github.com/pytest-dev/pytest/pull/5605#issuecomment-522243929
 -  checkPhase = ''
--    nosetests
+-    runHook preCheck
+-    $out/bin/py.test -x testing/ -k "not test_collect_pyargs_with_testpaths" --ignore=testing/test_junitxml.py
+-    runHook postCheck
+-  '';
+-
+-  # Remove .pytest_cache when using py.test in a Nix build
+-  setupHook = writeText "pytest-hook" ''
+-    pytestcachePhase() {
+-        find $out -name .pytest_cache -type d -exec rm -rf {} +
+-    }
+-    preDistPhases+=" pytestcachePhase"
+-
+-    # pytest generates it's own bytecode files to improve assertion messages.
+-    # These files similar to cpython's bytecode files but are never laoded
+-    # by python interpreter directly. We remove them for a few reasons:
+-    # - files are non-deterministic: https://github.com/NixOS/nixpkgs/issues/139292
+-    #   (file headers are generatedt by pytest directly and contain timestamps)
+-    # - files are not needed after tests are finished
+-    pytestRemoveBytecodePhase () {
+-        # suffix is defined at:
+-        #    https://github.com/pytest-dev/pytest/blob/5.4.3/src/_pytest/assertion/rewrite.py#L42-L45
+-        find $out -name "*-pytest-*.py[co]" -delete
+-    }
+-    preDistPhases+=" pytestRemoveBytecodePhase"
 -  '';
 -
 -  pythonImportsCheck = [
--    "IPython"
+-    "pytest"
 -  ];
 -
 -  meta = with lib; {
--    description = "IPython: Productive Interactive Computing";
--    homepage = "http://ipython.org/";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ bjornfor fridh ];
+-    homepage = "https://docs.pytest.org";
+-    description = "Framework for writing tests";
+-    maintainers = with maintainers; [ domenkozar lovek323 madjar lsix ];
+-    license = licenses.mit;
 -  };
 -}
+diff --git a/pkgs/development/python-modules/sasmodels/default.nix b/pkgs/development/python-modules/sasmodels/default.nix
+index 0e9b563f0f70..f7d0e62ff15b 100644
+--- a/pkgs/development/python-modules/sasmodels/default.nix
++++ b/pkgs/development/python-modules/sasmodels/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , fetchFromGitHub
+ , buildPythonPackage
+-, pytest_5
++, pytest
+ , numpy
+ , scipy
+ , matplotlib
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+   buildInputs = [ opencl-headers ];
+   # Note: the 1.0.5 release should be compatible with pytest6, so this can
+   # be set back to 'pytest' at that point
+-  checkInputs = [ pytest_5 ];
++  checkInputs = [ pytest ];
+   propagatedBuildInputs = [ docutils matplotlib numpy scipy pyopencl ];
+ 
+   checkPhase = ''
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2df29237f8d0..93e75098d890 100644
+index 93e75098d890..27e9482fdfec 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4002,10 +4002,7 @@ in {
- 
-   ipython_genutils = callPackage ../development/python-modules/ipython_genutils { };
- 
--  ipython = if isPy36 then
--    callPackage ../development/python-modules/ipython/7.16.nix { }
+@@ -140,11 +140,6 @@ in {
+   # it should not override the version of pytest that is used for say
+   # Python 2. This is an ugly hack that is needed now because the hook
+   # propagates the package.
+-  pytestCheckHook_5 = if isPy3k then
+-    self.pytestCheckHook.override { pytest = self.pytest_5; }
 -  else
--    callPackage ../development/python-modules/ipython { };
-+  ipython = callPackage ../development/python-modules/ipython { };
+-    self.pytestCheckHook;
+-
+   pytestCheckHook_6_1 = if isPy3k then
+     self.pytestCheckHook.override { pytest = self.pytest_6_1; }
+   else
+@@ -7547,14 +7542,6 @@ in {
  
-   ipyvue = callPackage ../development/python-modules/ipyvue { };
+   pytest = self.pytest_6;
  
+-  pytest_5 = callPackage
+-    ../development/python-modules/pytest/5.nix {
+-      # hypothesis tests require pytest that causes dependency cycle
+-      hypothesis = self.hypothesis.override {
+-        doCheck = false;
+-      };
+-    };
+-
+   pytest_6 =
+     callPackage ../development/python-modules/pytest {
+       # hypothesis tests require pytest that causes dependency cycle
