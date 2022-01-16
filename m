@@ -1,23 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giara: 0.3 -> 1.0
-Date: Sun, 16 Jan 2022 09:19:10 +0000
-Message-ID: <155137.rc785412313@nixpkgs.nixlore.dev>
-In-Reply-To: <155137.patch.a59d23e2b2ec@nixpkgs.nixlore.dev>
-References: <155137@nixpkgs.nixlore.dev> <155137.patch.a59d23e2b2ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiogithubapi: 21.11.0 -> 22.1.0
+Date: Sun, 16 Jan 2022 09:19:19 +0000
+Message-ID: <155193.c1013839400@nixpkgs.nixlore.dev>
+In-Reply-To: <155193@nixpkgs.nixlore.dev>
+References: <155193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155137#discussion_r785412313
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155193#issuecomment-1013839400
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/giara/default.nix b/pkgs/applications/networking/giara/default.nix
-> @@ -6,17 +6,19 @@
->  , ninja
->  , python3
->  , wrapGAppsHook
-> -, gtk3
-> +, gtk4
+Result of `nixpkgs-review pr 155193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Haven't tested yet, but maybe we need to fetchpatch https://gitlab.gnome.org/World/giara/-/commit/6204427f8b8e3d8c72b669717a3f129ffae401d9.patch because the dependency declared in 1.0 seems to be wrong.
+  2 packages built:
+
+- python310Packages.aiogithubapi
+- python39Packages.aiogithubapi
