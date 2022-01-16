@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: insync-v3 server doesn't seem to start
-Date: Sun, 16 Jan 2022 09:25:40 +0000
-Message-ID: <152161.c1013840282@nixpkgs.nixlore.dev>
-In-Reply-To: <152161@nixpkgs.nixlore.dev>
-References: <152161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hangups: 0.4.15 -> 0.4.17
+Date: Sun, 16 Jan 2022 13:46:43 +0000
+Message-ID: <152158.merged.1642340803@nixpkgs.nixlore.dev>
+In-Reply-To: <152158@nixpkgs.nixlore.dev>
+References: <152158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152161#issuecomment-1013840282
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152158
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/139728?
+Merged into master as 38afc892b1bc190d9fd6b8f6c672b4aee1c4483c.
