@@ -1,29 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kodi.packages.trakt: init at 3.5.0
-Date: Sun, 16 Jan 2022 15:51:19 +0000
-Message-ID: <155225.rc785460538@nixpkgs.nixlore.dev>
-In-Reply-To: <155225.patch.a1ed2b8400f0@nixpkgs.nixlore.dev>
-References: <155225@nixpkgs.nixlore.dev> <155225.patch.a1ed2b8400f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.speaklater3: init at 1.4
+Date: Sun, 16 Jan 2022 15:51:24 +0000
+Message-ID: <155219.r853691730@nixpkgs.nixlore.dev>
+In-Reply-To: <155219@nixpkgs.nixlore.dev>
+References: <155219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155225#discussion_r785460538
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155219#pullrequestreview-853691730
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/addons/arrow/default.nix b/pkgs/applications/video/kodi/addons/arrow/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  pythonPath = "lib";
-> +  updateScript = addonUpdateScript {
-> +    attrPath = "kodi.packages.arrow";
-> +  };
-> +};
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/razzeee/script.module.arrow/blob/main/addon.xml";
-
-```suggestion
-    homepage = "https://github.com/razzeee/script.module.arrow";
-```
+This module hasn't been touched in a decade. This is a major concern especially as there are no tests which ensure that the packages works with current Python releases.
