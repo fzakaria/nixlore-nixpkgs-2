@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: validate kresd extraConfig syntax at build time
-Date: Tue, 11 Jan 2022 17:31:27 +0000
-Message-ID: <124155.c1010196910@nixpkgs.nixlore.dev>
-In-Reply-To: <124155@nixpkgs.nixlore.dev>
-References: <124155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] python3Packages.scrapy: disable flaky test
+Date: Sun, 16 Jan 2022 22:24:57 +0000
+Message-ID: <124303.c1013964907@nixpkgs.nixlore.dev>
+In-Reply-To: <124303@nixpkgs.nixlore.dev>
+References: <124303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124155#issuecomment-1010196910
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124303#issuecomment-1013964907
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Early preview of the `toYAML` thing I mentioned: https://github.com/NixOS/nixpkgs/pull/154610
-
-It can still be combined with additional lua code quite seamlessly.
+Closing as NixOS 21.05 is EOL.
