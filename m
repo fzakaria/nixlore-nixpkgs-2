@@ -1,44 +1,63 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "James Walker" <walkah@walkah.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [21.11] tailscale: 1.14.6 -> 1.20.1
-Date: Sun, 16 Jan 2022 22:31:39 +0000
-Message-ID: <155271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tailscale: 1.14.6 -> 1.18.1
+Date: Sun, 16 Jan 2022 22:31:40 +0000
+Message-ID: <155271.patch.9783ad7df470@nixpkgs.nixlore.dev>
+In-Reply-To: <155271@nixpkgs.nixlore.dev>
+References: <155271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155271/commits/9783ad7df4708df8fef0121cda34554cd6a1f0df
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR backports all tailscale updates from master. The commits applied cleanly.
-
-Testing done:
-- [x] Tested with my tailscale VPN on x86_64 and aarch64 hosts.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 42a7e36904bae3a1eea01b189ddd1dfdad4509e0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155271
-base-commit: 046cead56ec5f1ffca61b66739ef804e6dff9795
+ pkgs/servers/tailscale/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix    | 4 +++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 85f292711ef4..2a0165a9fe66 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -2,20 +2,20 @@
+ 
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.14.6";
++  version = "1.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    sha256 = "sha256-Mvt2j1AAkENT0krl2PbtzM7HXgs4miYXDchFm+8cspY=";
++    sha256 = "sha256-DmgCuv10TiB4UYISthJ1UghuPdvRKYl0cU9VxDvFjMc=";
+   };
+ 
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
+ 
+   CGO_ENABLED = 0;
+ 
+-  vendorSha256 = "sha256-v/jcNKcjE/c4DuxwfCy09xFTDk3yysP4tBmVW69FI4o=";
++  vendorSha256 = "sha256-ulgTwnuisnkQf0WLQhZ70MwuOpZuroh7ShxBGyv0d0k=";
+ 
+   doCheck = false;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e64b085e96c..d32a1123d226 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21603,7 +21603,9 @@ with pkgs;
+ 
+   syncserver = callPackage ../servers/syncserver { };
+ 
+-  tailscale = callPackage ../servers/tailscale { };
++  tailscale = callPackage ../servers/tailscale {
++    buildGoModule = buildGo117Module;
++  };
+ 
+   thanos = callPackage ../servers/monitoring/thanos { };
+ 
