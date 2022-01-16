@@ -1,41 +1,22 @@
-From: "Joerie de Gram" <j.de.gram@gmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] udisks: move util-linux to buildInputs
-Date: Sun, 16 Jan 2022 21:25:25 +0000
-Message-ID: <155261.patch.9742335d83c2@nixpkgs.nixlore.dev>
-In-Reply-To: <155261@nixpkgs.nixlore.dev>
-References: <155261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: start freshclan after network-online target
+Date: Sun, 16 Jan 2022 21:27:46 +0000
+Message-ID: <155207.c1013955843@nixpkgs.nixlore.dev>
+In-Reply-To: <155207@nixpkgs.nixlore.dev>
+References: <155207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155261/commits/9742335d83c2784980d8adb5630689efd87e6c5b
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155207#issuecomment-1013955843
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes cross compilation.
----
- pkgs/os-specific/linux/udisks/2-default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-index e5a5ff971a35..fd321d90cb2a 100644
---- a/pkgs/os-specific/linux/udisks/2-default.nix
-+++ b/pkgs/os-specific/linux/udisks/2-default.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     autoconf automake pkg-config libtool gettext which gobject-introspection
--    gtk-doc libxslt docbook_xml_dtd_412 docbook_xml_dtd_43 docbook_xsl util-linux
-+    gtk-doc libxslt docbook_xml_dtd_412 docbook_xml_dtd_43 docbook_xsl
-   ];
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [
--    expat libgudev libblockdev acl systemd glib libatasmart polkit
-+    expat libgudev libblockdev acl systemd glib libatasmart polkit util-linux
-   ];
- 
-   preConfigure = "NOCONFIGURE=1 ./autogen.sh";
+maybe freshclam could set some unit parameters to restart indefinitely on failures once it has been started for the first time, eg
+```
+serviceConfig = {
+  Restart = "on-failure";
+  RestartSec = "5min";
+};
+```
+the timer should retrigger every hour regardless. would that work?
