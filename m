@@ -1,17 +1,19 @@
-From: "booniepepper" <booniepepper@users.noreply.github.com>
+From: "WesleyAC" <WesleyAC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.11] sigi: init at 3.0.0
-Date: Sun, 16 Jan 2022 10:23:02 +0000
-Message-ID: <155087.c1013848522@nixpkgs.nixlore.dev>
-In-Reply-To: <155087@nixpkgs.nixlore.dev>
-References: <155087@nixpkgs.nixlore.dev>
+Subject: Re: `flex` package should provide `lex` binary
+Date: Sun, 16 Jan 2022 10:27:20 +0000
+Message-ID: <155168.c1013849333@nixpkgs.nixlore.dev>
+In-Reply-To: <155168@nixpkgs.nixlore.dev>
+References: <155168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155087#issuecomment-1013848522
-X-GitHub-Login: booniepepper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155168#issuecomment-1013849333
+X-GitHub-Login: WesleyAC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 Thanks! Is there anything I should do about the failing checks here, or is this just something that happens when backporting?
+Here are several instances of people running into this problem on IRC:
 
-Edit: Nvm, I misread notifications, and the failures I saw were related to picking the wrong destination branch at the beginning
+https://logs.nix.samueldr.com/nixos/2018-06-10#1283909;
+https://logs.nix.samueldr.com/nixos/2019-05-21#2239729;
+https://logs.nix.samueldr.com/nixos/2020-12-31#4419780;
