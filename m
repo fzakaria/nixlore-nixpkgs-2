@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncdu: 1.16 -> 2.0
-Date: Sun, 16 Jan 2022 18:18:07 +0000
-Message-ID: <152163.rc785477832@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jan 2022 18:30:34 +0000
+Message-ID: <152163.c1013927898@nixpkgs.nixlore.dev>
 In-Reply-To: <152163@nixpkgs.nixlore.dev>
 References: <152163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152163#discussion_r785477832
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152163#issuecomment-1013927898
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ncdu/default.nix b/pkgs/tools/misc/ncdu/default.nix
-> @@ -1,16 +1,30 @@
-> [...]
-> +    sha256 = "sha256-Zs2mgEdnsukbeM/cqCX5/a9qCkxuQAYloBrVWVQYR8w=";
->    };
->  
-> +  patches = [
-> +    ./c-import-order.patch # https://code.blicky.net/yorhel/ncdu/issues/183
-> +  ];
-> +
-> +  XDG_CACHE_HOME="Cache"; # FIXME This should be set in stdenv
+> Unfortunately, due to #86299 preventing zig from working, this update would prevent mac users from using ncdu which is a major regression for me and many others who often use this tool.
 
-If ``XDG_CACHE_HOME`` is unset it should fallback to ``$HOME/.cache``. So creating ``$HOME`` should be enough.
+This issue looks like it has been fixed in zig 0.9.0. Let me confirm this...
+
+Edit: oops, never mind, I thought that was a zig issue for a moment :sweat_smile: 
+
+Edit2: OK but I am curious why this issue would prevent Zig from working. Zig minimally depends on the system that it runs on, and thus tends to work regardless of weird system configurations. What's the issue specifically?
