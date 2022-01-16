@@ -1,21 +1,27 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME and accountsservice are acting up
-Date: Sun, 16 Jan 2022 19:42:08 +0000
-Message-ID: <155157.c1013939092@nixpkgs.nixlore.dev>
-In-Reply-To: <155157@nixpkgs.nixlore.dev>
-References: <155157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethercalc: new package and service
+Date: Sun, 16 Jan 2022 19:53:26 +0000
+Message-ID: <155252.rc785487140@nixpkgs.nixlore.dev>
+In-Reply-To: <155252.patch.92eb5bc48e8c@nixpkgs.nixlore.dev>
+References: <155252@nixpkgs.nixlore.dev> <155252.patch.92eb5bc48e8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155157#issuecomment-1013939092
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155252#discussion_r785487140
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked through your gnome-related configuration and I don't see anything out of the ordinary.
+> diff --git a/nixos/modules/services/web-apps/ethercalc.nix b/nixos/modules/services/web-apps/ethercalc.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.ethercalc;
+> +in {
+> +  options = {
+> +    services.ethercalc = {
+> +      enable = mkEnableOption "ethercalc, an online collaborative spreadsheet server (persistent state will be maintained under <filename>/var/lib/ethercalc</filename>)";
 
-With the account issue I experience the same as you do. So I have to check why it happens on my system.
-
-But with the mounting issue could you try to enable:
-`services.gvfs.enable = true;`
-and see if it helps with automounting. If that does not help try to see what shows up in the logs: `journalctl -xe` when you plug in an usb device
+not sure the comment on where state lives is necessary, `/var/lib/${serviceName}` is quite a common pattern.
