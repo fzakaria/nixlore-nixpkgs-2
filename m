@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.flask-paranoid: init at 0.2
-Date: Sun, 16 Jan 2022 23:11:07 +0000
-Message-ID: <155215.rc785538381@nixpkgs.nixlore.dev>
-In-Reply-To: <155215.r853781925@nixpkgs.nixlore.dev>
-References: <155215@nixpkgs.nixlore.dev> <155215.r853781925@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jan 2022 23:12:17 +0000
+Message-ID: <155215.rc785539007@nixpkgs.nixlore.dev>
+In-Reply-To: <155215.patch.4396e4f65889@nixpkgs.nixlore.dev>
+References: <155215@nixpkgs.nixlore.dev> <155215.patch.4396e4f65889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155215#discussion_r785538381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155215#discussion_r785539007
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4262,6 +4262,16 @@
+> diff --git a/pkgs/development/python-modules/flask-paranoid/default.nix b/pkgs/development/python-modules/flask-paranoid/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +    github = "gador";
-> +    githubId = 1883533;
-> +    name = "Florian Brandes";
-> +    keys = [{
-> +      longkeyid = "rsa4096/0xBBB3E40E53797FD9";
-> +      fingerprint = "0200 3EF8 8D2B CF2D 8F00  FFDC BBB3 E40E 5379 7FD9";
-> +    }];
-> +  };
+> +  propagatedBuildInputs = [
+> +    flask
+> +  ];
+> +
+> +  pythonImportsCheck = [ "flask_paranoid" ];
+> +
+> +  # PyPi version does not include test directory
+> +  doCheck = false;
 
-Please put this into a separate commit with the message ``maintainers: add NAME`` and sort it alphabetically.
+Can we fetch from GitHub and execute tests? They tag releases https://github.com/miguelgrinberg/flask-paranoid/tree/v0.2.
