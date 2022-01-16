@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next 2022-01-12
-Date: Sun, 16 Jan 2022 13:12:25 +0000
-Message-ID: <154708.c1013873803@nixpkgs.nixlore.dev>
-In-Reply-To: <154708@nixpkgs.nixlore.dev>
-References: <154708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eternal-terminal: 6.1.9 -> 6.1.11
+Date: Sun, 16 Jan 2022 14:18:18 +0000
+Message-ID: <155045.merged.1642342698@nixpkgs.nixlore.dev>
+In-Reply-To: <155045@nixpkgs.nixlore.dev>
+References: <155045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708#issuecomment-1013873803
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155045
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] python39Packages.xhtml2pdf.x86_64-linux https://hydra.nixos.org/build/164647608 (allegedly https://github.com/NixOS/nixpkgs/commit/5461824edefaca2f0f3b44c13275dad3f26f007a#commitcomment-63969200)
+Merged into master as 5c48f3fd45a765478baea49ae8dd7fa724f7e892.
