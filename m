@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sir4ur0n" <sir4ur0n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.msal-extensions: 0.3.0 -> 0.3.1
-Date: Sun, 16 Jan 2022 08:49:35 +0000
-Message-ID: <150647.merged.1642322975@nixpkgs.nixlore.dev>
-In-Reply-To: <150647@nixpkgs.nixlore.dev>
-References: <150647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] liquibase: add support for Amazon Redshift
+Date: Sun, 16 Jan 2022 11:47:49 +0000
+Message-ID: <150966.c1013860828@nixpkgs.nixlore.dev>
+In-Reply-To: <150966@nixpkgs.nixlore.dev>
+References: <150966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150647
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150966#issuecomment-1013860828
+X-GitHub-Login: sir4ur0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c1d6cfb95373af83148c57551650179ae2ae17e.
+This has been open for a month now and nobody reviewed it. Is there anything I can do to move this forward please? 😅
