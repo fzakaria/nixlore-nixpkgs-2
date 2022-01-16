@@ -1,16 +1,24 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prosody: 0.11.10 -> 0.11.11
-Date: Sun, 16 Jan 2022 16:02:26 +0000
-Message-ID: <153684.c1013902541@nixpkgs.nixlore.dev>
-In-Reply-To: <153684@nixpkgs.nixlore.dev>
-References: <153684@nixpkgs.nixlore.dev>
+Subject: Re: lemmy-ui fails to build
+Date: Sun, 16 Jan 2022 16:10:03 +0000
+Message-ID: <153794.c1013903877@nixpkgs.nixlore.dev>
+In-Reply-To: <153794@nixpkgs.nixlore.dev>
+References: <153794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153684#issuecomment-1013902541
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153794#issuecomment-1013903877
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please make this a bump to 0.11.12 recently released which is a security fix? (CVE-2022-0217)
-https://blog.prosody.im/prosody-0.11.12-released/
+Thank you for taking a look!
+prost is a protobuf library. You'll have to add at least the two following to the server
+```
+PROTOC = "${protobuf}/bin/protoc";
+PROTOC_INCLUDE = "${protobuf}/include";
+nativeBuildInputs = [ protobuf ];
+```
+(don't forget to add the protobuf dependency as an argument)
+
+let me know if anything doesn't make sense. Feel free to post if you run into troubles.
