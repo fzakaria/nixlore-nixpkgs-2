@@ -1,27 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httpagentparser: init at 1.9.1
-Date: Sun, 16 Jan 2022 15:00:36 +0000
-Message-ID: <155217.rc785453759@nixpkgs.nixlore.dev>
-In-Reply-To: <155217.rc785452152@nixpkgs.nixlore.dev>
-References: <155217@nixpkgs.nixlore.dev> <155217.rc785452152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-multiple-choice: add OpenOfficeOODoc perl module as dependency
+Date: Sun, 16 Jan 2022 15:15:34 +0000
+Message-ID: <155116.rc785455719@nixpkgs.nixlore.dev>
+In-Reply-To: <155116.rc785416265@nixpkgs.nixlore.dev>
+References: <155116@nixpkgs.nixlore.dev> <155116.rc785416265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155217#discussion_r785453759
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155116#discussion_r785455719
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/httpagentparser/default.nix b/pkgs/development/python-modules/httpagentparser/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/applications/misc/auto-multiple-choice/default.nix b/pkgs/applications/misc/auto-multiple-choice/default.nix
+> @@ -75,10 +75,12 @@ stdenv.mkDerivation rec {
 > [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "73Y9MZk912GCWs7myLNL4yuVzxZ10cc8PNNfnlKDGyY=";
-> +  };
-> +
-> +  checkInputs = [
-> +    pytestCheckHook
-> +  ];
+>        Gtk3
+>        LocaleGettext
+> +      OpenOfficeOODoc
+>        PerlMagick
+>        TextCSV
+>        XMLParser
+>        XMLSimple
+> +      XMLTwig
 
-removed
+Yes, this is a dependency of OODoc. I wrote in the commit message that it doesn't work without it. Based on your comment, I looked at how pulling of transitive dependencies works for Perl and it seem that we should use `makeFullPerlPath` instead of `makePerlPath`. I've pushed an updated commit with this change.
