@@ -1,27 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: 1.16 -> 2.0
-Date: Sun, 16 Jan 2022 21:36:09 +0000
-Message-ID: <152163.rc785500693@nixpkgs.nixlore.dev>
-In-Reply-To: <152163.rc785477832@nixpkgs.nixlore.dev>
-References: <152163@nixpkgs.nixlore.dev> <152163.rc785477832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GnuCash: refactor in support of enabling GSettings
+Date: Sun, 16 Jan 2022 22:52:25 +0000
+Message-ID: <152518.rc785530647@nixpkgs.nixlore.dev>
+In-Reply-To: <152518.rc781142692@nixpkgs.nixlore.dev>
+References: <152518@nixpkgs.nixlore.dev> <152518.rc781142692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152163#discussion_r785500693
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152518#discussion_r785530647
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ncdu/default.nix b/pkgs/tools/misc/ncdu/default.nix
-> @@ -1,16 +1,30 @@
+> diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+> @@ -1,106 +1,210 @@
 > [...]
-> +    sha256 = "sha256-Zs2mgEdnsukbeM/cqCX5/a9qCkxuQAYloBrVWVQYR8w=";
->    };
->  
-> +  patches = [
-> +    ./c-import-order.patch # https://code.blicky.net/yorhel/ncdu/issues/183
-> +  ];
-> +
-> +  XDG_CACHE_HOME="Cache"; # FIXME This should be set in stdenv
+> -    export LD_LIBRARY_PATH=$PWD/lib:$PWD/lib/gnucash:$PWD/lib/gnucash/test:$PWD/lib/gnucash/test/future''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH
+> -    export NIX_CFLAGS_LINK="-lgtest -lgtest_main"
+> -    make test-scm-query test-split-register-copy-ops test-link-ofx test-import-backend test-import-account-matcher test-import-pending-matches test-qofquerycore test-import-map test-gnc-numeric test-gnc-rational test-gnc-int128 test-qofsession test-kvp-value test-gnc-guid test-numeric test-vendor test-job test-employee test-customer test-address test-business test-recurrence test-transaction-voiding test-transaction-reversal test-split-vs-account test-tokenizer test-aqb test-import-parse test-link-module-tax-us test-dynload test-agedver test-incompatdep test-modsysver test-load-c test-gnc-path-util test-xml2-is-file test-load-example-account test-query test-querynew test-lots test-group-vs-book test-account-object test-engine test-qof test-commodities test-object test-guid test-load-engine test-userdata-dir-invalid-home test-userdata-dir test-resolve-file-path test-gnc-glib-utils test-sqlbe test-column-types test-backend-dbi test-xml-transaction test-xml-pricedb test-xml-commodity test-xml-account test-string-converters test-load-backend test-kvp-frames test-dom-converters1 test-autoclear test-sx test-print-parse-amount gncmod-futuremodsys
+> +    make \
+> +      test-account-object \
+> +      test-address \
+> +      test-agedver \
+> +      test-app-utils \
 
-Is there an idiomatic way of doing that?
+hmmm, well then we can leave it like it is right now even if it is ugly.
