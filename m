@@ -1,26 +1,20 @@
-From: "anttisoikkeli" <anttisoikkeli@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/roon-server: open TCP ports 9330-9332 in firewall
-Date: Sun, 16 Jan 2022 19:16:40 +0000
-Message-ID: <154180.c1013935251@nixpkgs.nixlore.dev>
-In-Reply-To: <154180@nixpkgs.nixlore.dev>
-References: <154180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zita-alsa-pcmi: 0.3.2 -> 0.4.0
+Date: Sun, 16 Jan 2022 19:58:01 +0000
+Message-ID: <154391.r853714440@nixpkgs.nixlore.dev>
+In-Reply-To: <154391@nixpkgs.nixlore.dev>
+References: <154391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154180#issuecomment-1013935251
-X-GitHub-Login: anttisoikkeli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154391#pullrequestreview-853714440
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And confirmed, this fixes the problem.
+Approved.
 
-The reason I didn't get it working earlier from config:
+LGTM.
+I built and ran ams, and made sure it produces sound.
 
-I was using:
-```
-nixpkgs.config.networking.firewall.allowedTCPPortRanges
-```
-While I should had been using:
-```
-networking.firewall.allowedTCPPortRanges
-```
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
