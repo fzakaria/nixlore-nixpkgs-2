@@ -1,27 +1,27 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan: 1.2.189.1 -> 1.2.198.0
-Date: Sun, 16 Jan 2022 22:57:25 +0000
-Message-ID: <155163.rc785532659@nixpkgs.nixlore.dev>
-In-Reply-To: <155163.rc785465627@nixpkgs.nixlore.dev>
-References: <155163@nixpkgs.nixlore.dev> <155163.rc785465627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mutmut: init at 2.2.0
+Date: Sun, 16 Jan 2022 22:59:04 +0000
+Message-ID: <155234.rc785533349@nixpkgs.nixlore.dev>
+In-Reply-To: <155234.patch.4326ef50cfee@nixpkgs.nixlore.dev>
+References: <155234@nixpkgs.nixlore.dev> <155234.patch.4326ef50cfee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155163#discussion_r785532659
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155234#discussion_r785533349
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
-> @@ -54,19 +22,22 @@ let
+> diff --git a/pkgs/development/python-modules/mutmut/default.nix b/pkgs/development/python-modules/mutmut/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
->  
->    # If we were to use "dev" here instead of headers, the setupHook would be
->    # placed in that output instead of "out".
->    outputs = ["out" "headers"];
->    outputInclude = "headers";
->  
-> -  src = (assert version == vulkan-headers.version;
-> +  src = (assert version == vulkan-headers.version
+> +    repo = pname;
+> +    owner = "boxed";
+> +    rev = version;
+> +    hash = "sha256-G+OL/9km2iUeZ1QCpU73CIWVWMexcs3r9RdCnAsESnY=";
+> +  };
+> +
+> +  postPatch = ''
+> +    sed -i 's/junit-xml==1.8/junit-xml==1.9/' requirements.txt
 
-Good idea; applied.
+Is there any reason to prefer this instead of `substituteInPlace`?
