@@ -1,39 +1,61 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] btrfs-progs: 5.14.1 -> 5.16
-Date: Sun, 16 Jan 2022 20:29:12 +0000
-Message-ID: <155258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] btrfs-progs: 5.14.1 -> 5.16
+Date: Sun, 16 Jan 2022 20:29:13 +0000
+Message-ID: <155258.patch.cd4acca2e22c@nixpkgs.nixlore.dev>
+In-Reply-To: <155258@nixpkgs.nixlore.dev>
+References: <155258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155258/commits/cd4acca2e22c33cfe3b03fc9370925dad6c9dfea
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155258
-base-commit: 24f708861c887372a891f9421c9304b643cc28df
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+index bdd26041d33a..ccaebd73f53f 100644
+--- a/pkgs/tools/filesystems/btrfs-progs/default.nix
++++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
+@@ -1,14 +1,16 @@
+-{ lib, stdenv, fetchurl, pkg-config, attr, acl, zlib, libuuid, e2fsprogs, lzo
+-, asciidoc, xmlto, docbook_xml_dtd_45, docbook_xsl, libxslt, zstd, python3
++{ lib, stdenv, fetchurl
++, asciidoc, docbook_xml_dtd_45, docbook_xsl, libxslt, pkg-config, python3, xmlto
++, zstd
++, acl, attr, e2fsprogs, libuuid, lzo, systemd, zlib
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "btrfs-progs";
+-  version = "5.14.1";
++  version = "5.16";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
+-    sha256 = "sha256-1UqTRlRcpG3xKOPMt31gwJfZDJO34xSZAjbijPr4xVs=";
++    sha256 = "0cqqlcq9bywfi3cpg5ivxiv7p9v6z1r6k4nnmin24mj1kp8krarq";
+   };
+ 
+   nativeBuildInputs = [
+@@ -16,7 +18,7 @@ stdenv.mkDerivation rec {
+     python3 python3.pkgs.setuptools
+   ];
+ 
+-  buildInputs = [ attr acl zlib libuuid e2fsprogs lzo zstd python3 ];
++  buildInputs = [ acl attr e2fsprogs libuuid lzo python3 systemd zlib zstd ];
+ 
+   # for python cross-compiling
+   _PYTHON_HOST_PLATFORM = stdenv.hostPlatform.config;
+@@ -31,6 +33,8 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = lib.optional stdenv.hostPlatform.isMusl "--disable-backtrace";
+ 
++  makeFlags = [ "udevruledir=$(out)/lib/udev/rules.d" ];
++
+   meta = with lib; {
+     description = "Utilities for the btrfs filesystem";
+     homepage = "https://btrfs.wiki.kernel.org/";
