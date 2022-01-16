@@ -1,31 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nordzy-icon-theme: init at unstable-2021-12-14
-Date: Sun, 16 Jan 2022 13:52:02 +0000
-Message-ID: <150488.rc785444204@nixpkgs.nixlore.dev>
-In-Reply-To: <150488.patch.c42362918379@nixpkgs.nixlore.dev>
-References: <150488@nixpkgs.nixlore.dev> <150488.patch.c42362918379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emacsPackages.tree-sitter: fix grammar/native executor
+Date: Sun, 16 Jan 2022 17:18:08 +0000
+Message-ID: <150239.rc785471282@nixpkgs.nixlore.dev>
+In-Reply-To: <150239.patch.00af59359fd4@nixpkgs.nixlore.dev>
+References: <150239@nixpkgs.nixlore.dev> <150239.patch.00af59359fd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150488#discussion_r785444204
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150239#discussion_r785471282
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/nordzy-icon-theme/default.nix b/pkgs/data/icons/nordzy-icon-theme/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/tsc/default.nix b/pkgs/applications/editors/emacs/elisp-packages/tsc/default.nix
+> @@ -0,0 +1,74 @@
 > [...]
-> +  pname = "nordzy-icon-theme";
-> +  version = "unstable-2021-12-14";
+> +with lib.licenses;
+> +with rustPlatform;
+> +with llvmPackages;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "alvatip";
-> +    repo = "Nordzy-icon";
-> +    rev = "5c247a4f19cf9849615631d1bf77727b945b634e";
-> +    sha256 = "Jqn5CF80xlYJ7H4qI1VEj91vcKPPoMXP5+sPs0ksiC4=";
+> +let
+> +  version = "0.16.1";
+> +
+> +  meta = {
 
-```suggestion
-    rev = "ee5d01733fb69c05f5f4531105036148c47f9419";
-    sha256 = "HRBPBZ3Q3ZHRcGcI1zxOI2PWO9/dkkOu9JdOdpIQxac=";
-```
-Use the latest revision.
+This is unused. Should it be moved into `symlinkJoin { .. }` below?
