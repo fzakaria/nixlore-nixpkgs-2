@@ -1,19 +1,16 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: Reexec when using flakes
-Date: Sun, 16 Jan 2022 15:21:42 +0000
-Message-ID: <153981.c1013895324@nixpkgs.nixlore.dev>
-In-Reply-To: <153981@nixpkgs.nixlore.dev>
-References: <153981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: 0.11.10 -> 0.11.11
+Date: Sun, 16 Jan 2022 16:02:26 +0000
+Message-ID: <153684.c1013902541@nixpkgs.nixlore.dev>
+In-Reply-To: <153684@nixpkgs.nixlore.dev>
+References: <153684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153981#issuecomment-1013895324
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153684#issuecomment-1013902541
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To match the behaviour of non-flakes where the `nixos-rebuild` version of the system that will be built is used
-
-I have a custom version of `nixos-rebuild` for my system https://github.com/Enzime/dotfiles-nix/blob/%F0%9F%94%A5/overlays/nixos-rebuild.nix
-
-Also it made developing/debugging `nixos-rebuild` a lot faster than having to switch a generation
+Could you please make this a bump to 0.11.12 recently released which is a security fix? (CVE-2022-0217)
+https://blog.prosody.im/prosody-0.11.12-released/
