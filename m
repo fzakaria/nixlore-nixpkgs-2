@@ -1,16 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome: switch to makeScopeWithSplicing
-Date: Sun, 16 Jan 2022 02:37:38 +0000
-Message-ID: <154751.c1013798171@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jan 2022 04:28:56 +0000
+Message-ID: <154751.c1013808880@nixpkgs.nixlore.dev>
 In-Reply-To: <154751@nixpkgs.nixlore.dev>
 References: <154751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154751#issuecomment-1013798171
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154751#issuecomment-1013808880
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, applying the aliases on top of the scope is really ugly too. And so is the splicing code.
-Maybe the best option is really just biting the bullet and moving everything under `gnome` into the top-level.
+Hmm as jank as splicing is, I am surprised the throwing attributes would effect the other attributes.
