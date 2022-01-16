@@ -1,15 +1,23 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] pipewire: 0.3.40 -> 0.3.42
-Date: Sun, 16 Jan 2022 16:51:13 +0000
-Message-ID: <154032.c1013910964@nixpkgs.nixlore.dev>
-In-Reply-To: <154032@nixpkgs.nixlore.dev>
-References: <154032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/elasticsearch: fix crashes on large datanodes
+Date: Sun, 16 Jan 2022 16:57:36 +0000
+Message-ID: <153596.rc785469028@nixpkgs.nixlore.dev>
+In-Reply-To: <153596.patch.420f522dfaf3@nixpkgs.nixlore.dev>
+References: <153596@nixpkgs.nixlore.dev> <153596.patch.420f522dfaf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154032#issuecomment-1013910964
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153596#discussion_r785469028
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar mind taking care of this and the follow-up PR for 0.3.43? AFAIK neither has had any issues that prevent backporting.
+> diff --git a/nixos/modules/services/search/elasticsearch.nix b/nixos/modules/services/search/elasticsearch.nix
+> @@ -163,6 +175,8 @@ in
+>          User = "elasticsearch";
+>          PermissionsStartOnly = true;
+>          LimitNOFILE = "1024000";
+> +        Restart = "always";
+> +        TimeoutStartSec = "infinity";
+
+Can we set this to something like 2 or 5 or 10 minutes instead forever?
