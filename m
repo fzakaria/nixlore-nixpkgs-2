@@ -1,27 +1,29 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kodi.packages.trakt: init at 3.5.0
-Date: Sun, 16 Jan 2022 15:48:37 +0000
-Message-ID: <155225.rc785460174@nixpkgs.nixlore.dev>
-In-Reply-To: <155225.r853691248@nixpkgs.nixlore.dev>
-References: <155225@nixpkgs.nixlore.dev> <155225.r853691248@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jan 2022 15:51:19 +0000
+Message-ID: <155225.rc785460538@nixpkgs.nixlore.dev>
+In-Reply-To: <155225.patch.a1ed2b8400f0@nixpkgs.nixlore.dev>
+References: <155225@nixpkgs.nixlore.dev> <155225.patch.a1ed2b8400f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155225#discussion_r785460174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155225#discussion_r785460538
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/addons/trakt-py/default.nix b/pkgs/applications/video/kodi/addons/trakt-py/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/applications/video/kodi/addons/arrow/default.nix b/pkgs/applications/video/kodi/addons/arrow/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +  ];
-> +
-> + passthru = {
-> +    pythonPath = "lib";
-> +    updateScript = addonUpdateScript {
-> +      attrPath = "kodi.packages.trakt-py";
-> +    };
+> +  pythonPath = "lib";
+> +  updateScript = addonUpdateScript {
+> +    attrPath = "kodi.packages.arrow";
 > +  };
+> +};
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/razzeee/script.module.arrow/blob/main/addon.xml";
 
-Please keep consistent spacing: 2 spaces per level of indentation.
+```suggestion
+    homepage = "https://github.com/razzeee/script.module.arrow";
+```
