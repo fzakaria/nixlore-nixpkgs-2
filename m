@@ -1,15 +1,17 @@
-From: "mateusdcc" <mateusdcc@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add yex-lang language interpreter
-Date: Sun, 16 Jan 2022 01:44:42 +0000
-Message-ID: <154155.c1013791960@nixpkgs.nixlore.dev>
-In-Reply-To: <154155@nixpkgs.nixlore.dev>
-References: <154155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/networkd: add/update Link/Netdev Options
+Date: Sun, 16 Jan 2022 01:46:54 +0000
+Message-ID: <154207.c1013792285@nixpkgs.nixlore.dev>
+In-Reply-To: <154207@nixpkgs.nixlore.dev>
+References: <154207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154155#issuecomment-1013791960
-X-GitHub-Login: mateusdcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154207#issuecomment-1013792285
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I hope everything is correct now
+Sorry @pennae i've meant to attribut you but somehow copied the wrong nick. I've fixed that :see_no_evil: 
+
+Regarding the other open points: I'm going to address them once i find some time in the next days.
