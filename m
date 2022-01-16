@@ -1,17 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lighttpd: 1.4.59 -> 1.4.63, add patch for CVE-2022-22707
-Date: Sun, 16 Jan 2022 23:17:28 +0000
-Message-ID: <155152.r853782688@nixpkgs.nixlore.dev>
-In-Reply-To: <155152@nixpkgs.nixlore.dev>
-References: <155152@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gqrx:_2.15.2_=E2=86=92_2.15.4?=
+Date: Sun, 16 Jan 2022 23:18:27 +0000
+Message-ID: <155227.merged.1642375107@nixpkgs.nixlore.dev>
+In-Reply-To: <155227@nixpkgs.nixlore.dev>
+References: <155227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155152#pullrequestreview-853782688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155227
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as d18d62d487a523376369559fa7425f67c958da8b.
