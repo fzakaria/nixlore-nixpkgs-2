@@ -1,15 +1,15 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GoldenCheetah 3.5 fails to import data while upstream build works
-Date: Wed, 12 Jan 2022 18:35:22 +0000
-Message-ID: <129926.closed.1642012522@nixpkgs.nixlore.dev>
-In-Reply-To: <129926@nixpkgs.nixlore.dev>
-References: <129926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nheko Matrix client with with Spaces support
+Date: Sun, 16 Jan 2022 22:25:42 +0000
+Message-ID: <129715.c1013965043@nixpkgs.nixlore.dev>
+In-Reply-To: <129715@nixpkgs.nixlore.dev>
+References: <129715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129926
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129715#issuecomment-1013965043
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there a reason this PR targets `release-21.05`?
