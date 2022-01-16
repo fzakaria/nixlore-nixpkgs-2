@@ -1,32 +1,17 @@
-From: "wackbyte" <wackbyte@pm.me>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: 5.0.0 -> 5.0.2
-Date: Sun, 16 Jan 2022 01:44:54 +0000
-Message-ID: <155171.patch.35a71711ab23@nixpkgs.nixlore.dev>
-In-Reply-To: <155171@nixpkgs.nixlore.dev>
-References: <155171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 7.4.26 -> 7.4.27, 8.0.13 -> 8.0.14
+Date: Sun, 16 Jan 2022 01:53:09 +0000
+Message-ID: <155122.c1013792948@nixpkgs.nixlore.dev>
+In-Reply-To: <155122@nixpkgs.nixlore.dev>
+References: <155122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155171/commits/35a71711ab23e34ba562533c00acbe9fc1eb412f
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155122#issuecomment-1013792948
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/krita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64.
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index e9393a2e5a87..063c5cc1551c 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -1,7 +1,7 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix (args // {
--  version = "5.0.0";
-+  version = "5.0.2";
-   kde-channel = "stable";
--  sha256 = "sha256-hNWDPbyrP9OkGPTDdnDYKtkZQw8MbQpXuZOQdHHuzFc=";
-+  sha256 = "sha256-5nUfx+tQSXekiAo3brvTmVyH2tFUSGCE6COX5l1JnL8=";
- })
+Many packages also built happily on nixos aarch64
