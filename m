@@ -1,41 +1,141 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/modules/rename: Sort alphabetically
-Date: Sun, 16 Jan 2022 01:11:41 +0000
-Message-ID: <155167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/modules/rename: Sort alphabetically
+Date: Sun, 16 Jan 2022 01:11:42 +0000
+Message-ID: <155167.patch.1f71224fe866@nixpkgs.nixlore.dev>
+In-Reply-To: <155167@nixpkgs.nixlore.dev>
+References: <155167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155167/commits/1f71224fe86605ef4cd23ed327b3da7882dad382
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This was a mess previously
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155167
-base-commit: ca55d9bfba8b9ff29b713835458f718753eb7ea4
+ nixos/modules/rename.nix | 91 +++++++++++++++++++---------------------
+ 1 file changed, 43 insertions(+), 48 deletions(-)
+
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 0171a8511d5b..f1fb1a610767 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -17,35 +17,55 @@ with lib;
+     (mkAliasOptionModule [ "environment" "checkConfigurationOptions" ] [ "_module" "check" ])
+ 
+     # Completely removed modules
++    (mkRemovedOptionModule [ "environment" "blcr" "enable" ] "The BLCR module has been removed")
+     (mkRemovedOptionModule [ "fonts" "fontconfig" "penultimate" ] "The corresponding package has removed from nixpkgs.")
+-    (mkRemovedOptionModule [ "services" "quagga" ] "the corresponding package has been removed from nixpkgs")
++    (mkRemovedOptionModule [ "hardware" "brightnessctl" ] ''
++      The brightnessctl module was removed because newer versions of
++      brightnessctl don't require the udev rules anymore (they can use the
++      systemd-logind API). Instead of using the module you can now
++      simply add the brightnessctl package to environment.systemPackages.
++    '')
++    (mkRemovedOptionModule [ "hardware" "u2f" ] ''
++      The U2F modules module was removed, as all it did was adding the
++      udev rules from libu2f-host to the system. Udev gained native support
++      to handle FIDO security tokens, so this isn't necessary anymore.
++    '')
++    (mkRemovedOptionModule [ "networking" "vpnc" ] "Use environment.etc.\"vpnc/service.conf\" instead.")
++    (mkRemovedOptionModule [ "networking" "wicd" ] "The corresponding package was removed from nixpkgs.")
++    (mkRemovedOptionModule [ "programs" "way-cooler" ] ("way-cooler is abandoned by its author: " +
++      "https://way-cooler.org/blog/2020/01/09/way-cooler-post-mortem.html"))
++    (mkRemovedOptionModule [ "security" "hideProcessInformation" ] ''
++        The hidepid module was removed, since the underlying machinery
++        is broken when using cgroups-v2.
++    '')
++    (mkRemovedOptionModule [ "services" "beegfs" ] "The BeeGFS module has been removed")
++    (mkRemovedOptionModule [ "services" "beegfsEnable" ] "The BeeGFS module has been removed")
++    (mkRemovedOptionModule [ "services" "cgmanager" "enable"] "cgmanager was deprecated by lxc and therefore removed from nixpkgs.")
+     (mkRemovedOptionModule [ "services" "chronos" ] "The corresponding package was removed from nixpkgs.")
+     (mkRemovedOptionModule [ "services" "couchpotato" ] "The corresponding package was removed from nixpkgs.")
+     (mkRemovedOptionModule [ "services" "deepin" ] "The corresponding packages were removed from nixpkgs.")
++    (mkRemovedOptionModule [ "services" "dnscrypt-proxy" ] "Use services.dnscrypt-proxy2 instead")
+     (mkRemovedOptionModule [ "services" "firefox" "syncserver" ] "The corresponding package was removed from nixpkgs.")
+-    (mkRemovedOptionModule [ "services" "marathon" ] "The corresponding package was removed from nixpkgs.")
+-    (mkRemovedOptionModule [ "services" "moinmoin" ] "The corresponding package was removed from nixpkgs.")
+-    (mkRemovedOptionModule [ "services" "mesos" ] "The corresponding package was removed from nixpkgs.")
+-    (mkRemovedOptionModule [ "services" "winstone" ] "The corresponding package was removed from nixpkgs.")
+-    (mkRemovedOptionModule [ "networking" "vpnc" ] "Use environment.etc.\"vpnc/service.conf\" instead.")
+-    (mkRemovedOptionModule [ "networking" "wicd" ] "The corresponding package was removed from nixpkgs.")
+-    (mkRemovedOptionModule [ "environment" "blcr" "enable" ] "The BLCR module has been removed")
+-    (mkRemovedOptionModule [ "services" "beegfsEnable" ] "The BeeGFS module has been removed")
+-    (mkRemovedOptionModule [ "services" "beegfs" ] "The BeeGFS module has been removed")
+-    (mkRemovedOptionModule ["services" "cgmanager" "enable"] "cgmanager was deprecated by lxc and therefore removed from nixpkgs.")
+-    (mkRemovedOptionModule [ "services" "osquery" ] "The osquery module has been removed")
++    (mkRemovedOptionModule [ "services" "flashpolicyd" ] "The flashpolicyd module has been removed. Adobe Flash Player is deprecated.")
+     (mkRemovedOptionModule [ "services" "fourStore" ] "The fourStore module has been removed")
+-    (mkRemovedOptionModule [ "services" "frab" ] "The frab module has been removed")
+     (mkRemovedOptionModule [ "services" "fourStoreEndpoint" ] "The fourStoreEndpoint module has been removed")
++    (mkRemovedOptionModule [ "services" "frab" ] "The frab module has been removed")
++    (mkRemovedOptionModule [ "services" "kippo" ] "The corresponding package was removed from nixpkgs.")
++    (mkRemovedOptionModule [ "services" "marathon" ] "The corresponding package was removed from nixpkgs.")
+     (mkRemovedOptionModule [ "services" "mathics" ] "The Mathics module has been removed")
++    (mkRemovedOptionModule [ "services" "meguca" ] "Use meguca has been removed from nixpkgs")
++    (mkRemovedOptionModule [ "services" "mesos" ] "The corresponding package was removed from nixpkgs.")
++    (mkRemovedOptionModule [ "services" "moinmoin" ] "The corresponding package was removed from nixpkgs.")
+     (mkRemovedOptionModule [ "services" "mwlib" ] "The corresponding package was removed from nixpkgs.")
+-    (mkRemovedOptionModule [ "programs" "way-cooler" ] ("way-cooler is abandoned by its author: " +
+-      "https://way-cooler.org/blog/2020/01/09/way-cooler-post-mortem.html"))
+-    (mkRemovedOptionModule [ "services" "xserver" "multitouch" ] ''
+-      services.xserver.multitouch (which uses xf86_input_mtrack) has been removed
+-      as the underlying package isn't being maintained. Working alternatives are
+-      libinput and synaptics.
++    (mkRemovedOptionModule [ "services" "osquery" ] "The osquery module has been removed")
++    (mkRemovedOptionModule [ "services" "prey" ] ''
++      prey-bash-client is deprecated upstream
+     '')
++    (mkRemovedOptionModule [ "services" "quagga" ] "the corresponding package has been removed from nixpkgs")
++    (mkRemovedOptionModule [ "services" "seeks" ] "")
++    (mkRemovedOptionModule [ "services" "venus" ] "The corresponding package was removed from nixpkgs.")
++    (mkRemovedOptionModule [ "services" "wakeonlan"] "This module was removed in favor of enabling it with networking.interfaces.<name>.wakeOnLan")
++    (mkRemovedOptionModule [ "services" "winstone" ] "The corresponding package was removed from nixpkgs.")
+     (mkRemovedOptionModule [ "services" "xserver" "displayManager" "auto" ] ''
+       The services.xserver.displayManager.auto module has been removed
+       because it was only intended for use in internal NixOS tests, and gave the
+@@ -53,38 +73,13 @@ with lib;
+       LightDM. Please use the services.xserver.displayManager.autoLogin options
+       instead, or any other display manager in NixOS as they all support auto-login.
+     '')
+-    (mkRemovedOptionModule [ "services" "dnscrypt-proxy" ] "Use services.dnscrypt-proxy2 instead")
+-    (mkRemovedOptionModule [ "services" "meguca" ] "Use meguca has been removed from nixpkgs")
+-    (mkRemovedOptionModule ["hardware" "brightnessctl" ] ''
+-      The brightnessctl module was removed because newer versions of
+-      brightnessctl don't require the udev rules anymore (they can use the
+-      systemd-logind API). Instead of using the module you can now
+-      simply add the brightnessctl package to environment.systemPackages.
++    (mkRemovedOptionModule [ "services" "xserver" "multitouch" ] ''
++      services.xserver.multitouch (which uses xf86_input_mtrack) has been removed
++      as the underlying package isn't being maintained. Working alternatives are
++      libinput and synaptics.
+     '')
+     (mkRemovedOptionModule [ "virtualisation" "rkt" ] "The rkt module has been removed, it was archived by upstream")
+ 
+-    (mkRemovedOptionModule ["services" "prey" ] ''
+-      prey-bash-client is deprecated upstream
+-    '')
+-
+-    (mkRemovedOptionModule ["hardware" "u2f" ] ''
+-      The U2F modules module was removed, as all it did was adding the
+-      udev rules from libu2f-host to the system. Udev gained native support
+-      to handle FIDO security tokens, so this isn't necessary anymore.
+-    '')
+-
+-    (mkRemovedOptionModule [ "services" "seeks" ] "")
+-    (mkRemovedOptionModule [ "services" "venus" ] "The corresponding package was removed from nixpkgs.")
+-    (mkRemovedOptionModule [ "services" "flashpolicyd" ] "The flashpolicyd module has been removed. Adobe Flash Player is deprecated.")
+-
+-    (mkRemovedOptionModule [ "security" "hideProcessInformation" ] ''
+-        The hidepid module was removed, since the underlying machinery
+-        is broken when using cgroups-v2.
+-    '')
+-    (mkRemovedOptionModule ["services" "wakeonlan"] "This module was removed in favor of enabling it with networking.interfaces.<name>.wakeOnLan")
+-
+-    (mkRemovedOptionModule [ "services" "kippo" ] "The corresponding package was removed from nixpkgs.")
+-
+     # Do NOT add any option renames here, see top of the file
+   ];
+ }
