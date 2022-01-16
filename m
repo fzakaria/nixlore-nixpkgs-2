@@ -1,17 +1,27 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: start freshclan after network-online target
-Date: Sun, 16 Jan 2022 20:38:14 +0000
-Message-ID: <155207.c1013948157@nixpkgs.nixlore.dev>
-In-Reply-To: <155207@nixpkgs.nixlore.dev>
-References: <155207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n2048: refactor
+Date: Sun, 16 Jan 2022 20:39:52 +0000
+Message-ID: <155254.rc785491782@nixpkgs.nixlore.dev>
+In-Reply-To: <155254.patch.f60b7917bfa2@nixpkgs.nixlore.dev>
+References: <155254@nixpkgs.nixlore.dev> <155254.patch.f60b7917bfa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155207#issuecomment-1013948157
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155254#discussion_r785491782
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks like this would block clamd startup until `network-online.target` is reached. do the upstream units do this too?
+> diff --git a/pkgs/games/n2048/default.nix b/pkgs/games/n2048/default.nix
+> @@ -1,35 +1,26 @@
+> [...]
+> -let
+> -  s =
+> -  rec {
+> -    baseName = "n2048";
+> +
+> +stdenv.mkDerivation rec {
+> +    pname = "n2048";
+>      version = "0.1";
 
-indeed it does, but it's still an improvement over "it fails to start". I admit it would better if it would start independently of freshclam, and freshclam could try to restart every **frequency refresh**.
+nit: this leaves odd indentation in the new version
