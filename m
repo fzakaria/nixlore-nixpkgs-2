@@ -1,22 +1,22 @@
-From: "TheOPtimal" <TheOPtimal@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME and accountsservice are acting up
-Date: Sun, 16 Jan 2022 17:52:58 +0000
-Message-ID: <155157.c1013921870@nixpkgs.nixlore.dev>
-In-Reply-To: <155157@nixpkgs.nixlore.dev>
-References: <155157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] barcode: pull upstream fix for -fno-common toolchains
+Date: Sun, 16 Jan 2022 17:59:26 +0000
+Message-ID: <155248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155157#issuecomment-1013921870
-X-GitHub-Login: TheOPtimal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155248
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > no users are detected in the users panel in GNOME Control Center, and partitions don't get automounted.
-> 
-> I don't have any users in gnome-control-center either. When was the last time you had users there?
-> 
-> Under what circumstances you don't get the partitions automounted?
+Without the change build fails as:
 
-1. I think this all happened when I added my home-manager configuration, however I'm not sure.
-2. I plug in a USB drive, it doesn't mount. I plug in an Android device, it doesn't get detected at all.
+    $ nix build --impure --expr 'with import ./.{}; barcode.override { stdenv = clang12Stdenv; }' -L
+    ...
+    barcode> ld: barcode.h:126: multiple definition of `streaming';
+      main.o:/build/barcode-0.99/./barcode.h:126: first defined here
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155248
+base-commit: 72f9a08648a27096b9a176a12b1e09573244adb6
