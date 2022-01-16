@@ -1,82 +1,76 @@
 From: "Dmytro Kostiuchenko" <edio@archlinux.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] asciidoctor-with-extensions: enable html5s backend (#104831)
-Date: Sun, 16 Jan 2022 21:57:25 +0000
-Message-ID: <155265.patch.d5cc6c22ad1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Enable asciidoctor-rouge extension
+Date: Sun, 16 Jan 2022 21:57:26 +0000
+Message-ID: <155265.patch.358ff9897676@nixpkgs.nixlore.dev>
 In-Reply-To: <155265@nixpkgs.nixlore.dev>
 References: <155265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155265/commits/d5cc6c22ad1a905bae720f6d984c01bac23d5556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155265/commits/358ff989767672c8bb4ecc4dd71a699f798d09d7
 X-GitHub-Login: koiuo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../typesetting/asciidoctor-with-extensions/Gemfile   |  5 +++--
+ .../typesetting/asciidoctor-with-extensions/Gemfile   |  1 +
  .../asciidoctor-with-extensions/Gemfile.lock          |  4 ++++
  .../asciidoctor-with-extensions/gemset.nix            | 11 +++++++++++
- 3 files changed, 18 insertions(+), 2 deletions(-)
+ 3 files changed, 16 insertions(+)
 
 diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile
-index feb1437d6d40..3675775e1688 100644
+index 3675775e1688..9e65ac43afa1 100644
 --- a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile
 +++ b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile
-@@ -1,10 +1,11 @@
- source 'https://rubygems.org'
- gem 'asciidoctor'
-+gem 'asciidoctor-bibtex'
- gem 'asciidoctor-diagram'
--gem 'asciidoctor-pdf'
- gem 'asciidoctor-epub3'
-+gem 'asciidoctor-html5s'
+@@ -7,6 +7,7 @@ gem 'asciidoctor-html5s'
  gem 'asciidoctor-mathematical'
--gem 'asciidoctor-bibtex'
-+gem 'asciidoctor-pdf'
+ gem 'asciidoctor-pdf'
  gem 'asciidoctor-revealjs'
++gem 'asciidoctor-rouge'
  gem 'coderay'
  gem 'pygments.rb'
+ gem 'rouge'
 diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
-index 14829ed7b0a6..eba0e0d1f9fe 100644
+index eba0e0d1f9fe..98418e183d45 100644
 --- a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
 +++ b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
-@@ -23,6 +23,9 @@ GEM
-       asciidoctor (>= 1.5.6, < 3.0.0)
-       gepub (~> 1.0.0)
-       mime-types (~> 3.0)
-+    asciidoctor-html5s (0.5.1)
-+      asciidoctor (>= 1.5.7, < 3.0)
-+      thread_safe (~> 0.3.4)
-     asciidoctor-mathematical (0.3.5)
-       asciidoctor (~> 2.0)
-       asciimath (~> 2.0)
-@@ -120,6 +123,7 @@ DEPENDENCIES
-   asciidoctor-bibtex
-   asciidoctor-diagram
-   asciidoctor-epub3
-+  asciidoctor-html5s
+@@ -44,6 +44,9 @@ GEM
+       asciidoctor (>= 2.0.0, < 3.0.0)
+       concurrent-ruby (~> 1.0)
+       thread_safe (~> 0.3.5)
++    asciidoctor-rouge (0.4.0)
++      asciidoctor (>= 1.5.6, < 2.1)
++      rouge (>= 2.2, < 4)
+     asciimath (2.0.3)
+     bibtex-ruby (5.1.6)
+       latex-decode (~> 0.0)
+@@ -127,6 +130,7 @@ DEPENDENCIES
    asciidoctor-mathematical
    asciidoctor-pdf
    asciidoctor-revealjs
++  asciidoctor-rouge
+   coderay
+   pygments.rb
+   rouge
 diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix b/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
-index 6bd49e099623..72421655f695 100644
+index 72421655f695..e88f9701d0d3 100644
 --- a/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
 +++ b/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
-@@ -93,6 +93,17 @@
+@@ -137,6 +137,17 @@
      };
-     version = "1.5.1";
+     version = "4.1.0";
    };
-+  asciidoctor-html5s = {
-+    dependencies = ["asciidoctor" "thread_safe"];
++  asciidoctor-rouge = {
++    dependencies = ["asciidoctor" "rouge"];
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "1zfbfcqyrsk8bnd526ang3b4j3m5pbns7x3fdxarrm8vv1qplss1";
++      sha256 = "197sbzs9km58pgfqdnnglhqr7anhb0m330cv1vxfc3s2qz106zjz";
 +      type = "gem";
 +    };
-+    version = "0.5.1";
++    version = "0.4.0";
 +  };
-   asciidoctor-mathematical = {
-     dependencies = ["asciidoctor" "asciimath" "mathematical"];
+   asciimath = {
      groups = ["default"];
+     platforms = [];
