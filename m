@@ -1,72 +1,41 @@
-From: "florian on nixos (Florian Brandes)" <florian.brandes@posteo.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dnspython: 2.1.0 -> 2.2.0
-Date: Sun, 16 Jan 2022 14:26:12 +0000
-Message-ID: <155222.patch.357a1d14817f@nixpkgs.nixlore.dev>
-In-Reply-To: <155222@nixpkgs.nixlore.dev>
-References: <155222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentracker: mark linux only
+Date: Sun, 16 Jan 2022 14:29:12 +0000
+Message-ID: <155223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155222/commits/357a1d14817f86bd1369a434e082ecaaaa5aff52
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155223
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed for pgadmin4 init
-https://github.com/NixOS/nixpkgs/pull/154764
-include fix for missing /etc/protocols
-https://github.com/rthalley/dnspython/issues/662
----
- .../python-modules/dnspython/default.nix      | 24 +++++++++++++++----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
-index e4a319b31a89..40b3d7a36dec 100644
---- a/pkgs/development/python-modules/dnspython/default.nix
-+++ b/pkgs/development/python-modules/dnspython/default.nix
-@@ -2,26 +2,40 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
-+, setuptools-scm
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "dnspython";
--  version = "2.1.0";
-+  version = "2.2.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    extension = "zip";
--    sha256 = "e4a87f0b573201a0f3727fa18a516b055fd1107e0e5477cded4a2de497df1dd4";
-+    extension = "tar.gz";
-+    sha256 = "1mi6l2n766y1gic3x1swp2jk2nr7wbkb191qinwhddnh6bh534z7";
-   };
- 
--  # needs networking for some tests
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # dns.exception.SyntaxError: protocol not found
-+    "test_misc_good_WKS_text"
-+  ];
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-   pythonImportsCheck = [ "dns" ];
- 
-   meta = with lib; {
-     description = "A DNS toolkit for Python";
-     homepage = "https://www.dnspython.org";
-     license = with licenses; [ isc ];
-+    maintainers = with maintainers; [ gador ];
-   };
- }
+- see https://logs.nix.ci/?key=nixos/nixpkgs.154677&attempt_id=a3273c24-6e78-4709-915d-aad261f7fa91
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155223
+base-commit: 5c32667d6e1c635dfedca3bc64d01d48f831bdce
