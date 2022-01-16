@@ -1,36 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] framac: Update to GTK 3
-Date: Sun, 16 Jan 2022 02:17:45 +0000
-Message-ID: <155173.patch.701dcec35145@nixpkgs.nixlore.dev>
-In-Reply-To: <155173@nixpkgs.nixlore.dev>
-References: <155173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.11] sigi: init at 3.0.0
+Date: Sun, 16 Jan 2022 02:21:45 +0000
+Message-ID: <155087.merged.1642299705@nixpkgs.nixlore.dev>
+In-Reply-To: <155087@nixpkgs.nixlore.dev>
+References: <155087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155173/commits/701dcec35145c66f3a588c7f617cda709734850c
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155087
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lablgtk2 depends on libglade, which is being removed.
-This will result in partial gui since ocamlgraph has not been ported to GTK 3:
-https://github.com/backtracking/ocamlgraph/issues/87
----
- pkgs/development/tools/analysis/frama-c/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
-index 1b627376aca0..b5ae5055d02d 100644
---- a/pkgs/development/tools/analysis/frama-c/default.nix
-+++ b/pkgs/development/tools/analysis/frama-c/default.nix
-@@ -44,8 +44,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoconf wrapGAppsHook ];
- 
-   buildInputs = with ocamlPackages; [
--    ncurses ocaml findlib ltl2ba ocamlgraph ocamlgraph_gtk yojson menhirLib camlzip
--    lablgtk coq graphviz zarith apron why3 mlgmpidl doxygen
-+    ncurses ocaml findlib ltl2ba ocamlgraph yojson menhirLib camlzip
-+    lablgtk3 lablgtk3-sourceview3 coq graphviz zarith apron why3 mlgmpidl doxygen
-     gdk-pixbuf
-   ];
- 
+Merged into release-21.11 as 2bf8d0b948155663530be0e2a0d04d7744e55716.
