@@ -1,15 +1,27 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update rtl88x2bu driver repository
-Date: Fri, 14 Jan 2022 01:36:56 +0000
-Message-ID: <147053.c1012670835@nixpkgs.nixlore.dev>
-In-Reply-To: <147053@nixpkgs.nixlore.dev>
-References: <147053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bikeshed: init at 3.3.2 & its dependencies
+Date: Sun, 16 Jan 2022 22:55:42 +0000
+Message-ID: <147036.rc785531980@nixpkgs.nixlore.dev>
+In-Reply-To: <147036.patch.e54be9a1383a@nixpkgs.nixlore.dev>
+References: <147036@nixpkgs.nixlore.dev> <147036.patch.e54be9a1383a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147053#issuecomment-1012670835
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036#discussion_r785531980
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the time it would have been the most actively maintained repo I could find/get working.
+> diff --git a/pkgs/applications/misc/bikeshed/default.nix b/pkgs/applications/misc/bikeshed/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +  checkInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  checkPhase = ''
+> +    $out/bin/bikeshed test
+> +  '';
+
+If we are not using pytestCheckHook then we shouldn't use it as an input. Does this even use pytest now?
