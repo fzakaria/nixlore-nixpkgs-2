@@ -1,18 +1,18 @@
-From: "WesleyAC" <WesleyAC@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `flex` package should provide `lex` binary
-Date: Sun, 16 Jan 2022 01:18:31 +0000
-Message-ID: <155168@nixpkgs.nixlore.dev>
+Subject: Unison: drop gtk2 support
+Date: Sun, 16 Jan 2022 01:22:26 +0000
+Message-ID: <155169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155168
-X-GitHub-Login: WesleyAC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155169
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On most linux distributions, `/bin/lex` is provided by the `flex` package as a symlink to `/bin/flex`. This is not the case on NixOS, which makes building some software that expects a `lex` binary difficult.
+The `unison` package (the old one, not the programming language) still depends on `lablgtk`, which is about to be removed. We probably need to disable GUI support for now. Upstream also has a Gtk3 WIP, of which I don't know how usable it is yet.
 
-NixOS should change the `flex` package to provide `/bin/lex` in addition to the `/bin/flex` and `/bin/flex++` that it currently provides.
+CC @viric @vbgl
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/155168
+GitHub: https://github.com/NixOS/nixpkgs/issues/155169
