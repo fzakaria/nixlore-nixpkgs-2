@@ -1,26 +1,26 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hostapd: patch SAE/EAP-pwd side-channel attack update 2
-Date: Sun, 16 Jan 2022 22:21:32 +0000
-Message-ID: <155268.patch.145cfeb353b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wpa_supplicant: patch patch SAE/EAP-pwd side-channel attack update 2
+Date: Sun, 16 Jan 2022 22:21:33 +0000
+Message-ID: <155268.patch.2f3a49ec918e@nixpkgs.nixlore.dev>
 In-Reply-To: <155268@nixpkgs.nixlore.dev>
 References: <155268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155268/commits/145cfeb353b76cf2a1928028133c3e1a3f13e7e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155268/commits/2f3a49ec918e011e7dfdb1963ce61c20fcf3d85f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/hostapd/default.nix | 23 ++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ .../linux/wpa_supplicant/default.nix          | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
-index 5d4edc4f7e76..59b868c2efd6 100644
---- a/pkgs/os-specific/linux/hostapd/default.nix
-+++ b/pkgs/os-specific/linux/hostapd/default.nix
-@@ -49,6 +49,29 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+index 656fa477768a..8576da2e5a76 100644
+--- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
++++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+@@ -47,6 +47,28 @@ stdenv.mkDerivation rec {
        url = "https://w1.fi/cgit/hostap/patch/?id=a0541334a6394f8237a4393b7372693cd7e96f15";
        sha256 = "1gbhlz41x1ar1hppnb76pqxj6vimiypy7c4kq6h658637s4am3xg";
      })
@@ -46,7 +46,6 @@ index 5d4edc4f7e76..59b868c2efd6 100644
 +      url = "https://w1.fi/security/2022-1/0004-EAP-pwd-Derive-the-y-coordinate-for-PWE-with-own-imp.patch";
 +      sha256 = "17lya82bq923lvxafnb80xvmw0v1z8l56dbgnbllwz79zzzsxdfn";
 +    })
-+
-   ];
- 
-   outputs = [ "out" "man" ];
+   ] ++ lib.optionals readOnlyModeSSIDs [
+     # Allow read-only networks
+     ./0001-Implement-read-only-mode-for-ssids.patch
