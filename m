@@ -1,81 +1,70 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "tomjnixon" <tomjnixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: enable BPF_UNPRIV_DEFAULT_OFF between 5.10 and 5.15
-Date: Sun, 16 Jan 2022 00:51:29 +0000
-Message-ID: <155165.patch.e33c37771357@nixpkgs.nixlore.dev>
-In-Reply-To: <155165@nixpkgs.nixlore.dev>
-References: <155165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetch-rebar-deps: fix bad use of prePhases
+Date: Sun, 16 Jan 2022 01:03:07 +0000
+Message-ID: <155166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155165/commits/e33c377713577abff7599b04248bbf4da1a68864
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155166
+X-GitHub-Login: tomjnixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable unprivileged access to BPF syscalls to prevent denial of service
-and privilege escalation via
+###### Motivation for this change
 
-a) potential speculative execution side-channel-attacks on unmitigated
-hardware[0]
+This was introduced in 50dd4a6cb2c8003d995459db7c9e8d8eee59cc08
 
-or
+'prePhases' is a list of phase names, so this failed trying to run 'cp'
+with no arguments.
 
-b) unvalidated memory access in ringbuffer helper functions[1].
+It would be nice if this could be tested automatically, but that's hard for fixed-output derivations like this. Here's an example that exercises it:
+```nix
+let
+  nixpkgs = import ./path/to/nixpkgs/default.nix {};
+  lockfile = ''
+    {"1.2.0",
+    [{<<"cowlib">>,{pkg,<<"cowlib">>,<<"2.8.0">>},1}]}.
+    [
+    {pkg_hash,[
+     {<<"cowlib">>, <<"FD0FF1787DB84AC415B8211573E9A30A3EBE71B5CBFF7F720089972B2319C8A4">>}]},
+    {pkg_hash_ext,[
+     {<<"cowlib">>, <<"79F954A7021B302186A950A32869DBC185523D99D3E44CE430CD1F3289F41ED4">>}]}
+    ].
+  '';
+in
+  nixpkgs.beam.packages.erlang.fetchRebar3Deps {
+    name = "test";
+    version = "test";
+    src = nixpkgs.writeText "rebar.lock" lockfile;
+    sha256 = "0lryhy18d2x90piq7kpia97izg7lsq4jvx0mfqj820gnpk0pls14";
+  }
+```
+It would be good to have this in 21.11 if possible -- it's trivial as there has been no changes since.
 
-Fixes: CVE-2021-4204, CVE-2022-23222
+Thanks!
 
-[0] https://ebpf.io/summit-2021-slides/eBPF_Summit_2021-Keynote-Daniel_Borkmann-BPF_and_Spectre.pdf
-[1] https://www.openwall.com/lists/oss-security/2022/01/13/1
+###### Things done
 
-(cherry picked from commit 3ee206291a20b2d18e651c77bf161ef42108901f)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../doc/manual/from_md/release-notes/rl-2111.section.xml | 9 +++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md        | 2 ++
- pkgs/os-specific/linux/kernel/common-config.nix          | 1 +
- 3 files changed, 12 insertions(+)
-
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index 065198f123d9..a4587e9a776f 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -1436,6 +1436,15 @@ Superuser created successfully.
-           for those who want to have all RetroArch cores available.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The Linux kernel for security reasons now restricts access to
-+          BPF syscalls via <literal>BPF_UNPRIV_DEFAULT_OFF=y</literal>.
-+          Unprivileged access can be reenabled via the
-+          <literal>kernel.unprivileged_bpf_disabled</literal> sysctl
-+          knob.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-notable-changes">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 772c69a5d42c..a64e7bd48cd5 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -419,6 +419,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - `retroArchCores` has been removed. This means that using `nixpkgs.config.retroarch` to customize RetroArch cores is not supported anymore. Instead, use package overrides, for example: `retroarch.override { cores = with libretro; [ citra snes9x ]; };`. Also, `retroarchFull` derivation is available for those who want to have all RetroArch cores available.
- 
-+- The Linux kernel for security reasons now restricts access to BPF syscalls via `BPF_UNPRIV_DEFAULT_OFF=y`. Unprivileged access can be reenabled via the `kernel.unprivileged_bpf_disabled` sysctl knob.
-+
- ## Other Notable Changes {#sec-release-21.11-notable-changes}
- 
- 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index e5d4f318d075..a22974c734ba 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -527,6 +527,7 @@ let
-       UPROBE_EVENT          = { optional = true; tristate = whenOlder "4.11" "y";};
-       UPROBE_EVENTS         = { optional = true; tristate = whenAtLeast "4.11" "y";};
-       BPF_SYSCALL           = whenAtLeast "4.4" yes;
-+      BPF_UNPRIV_DEFAULT_OFF = whenBetween "5.10" "5.15" yes;
-       BPF_EVENTS            = whenAtLeast "4.4" yes;
-       FUNCTION_PROFILER     = yes;
-       RING_BUFFER_BENCHMARK = no;
+GitHub: https://github.com/NixOS/nixpkgs/pull/155166
+base-commit: 4fa26474495acc710fa2b88e7a3f51d90ad3a530
