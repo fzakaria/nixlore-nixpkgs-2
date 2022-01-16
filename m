@@ -1,15 +1,35 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CockroachDB: 20.1.8 -> {20.2.18, 21.1.13, 21.2.4}
-Date: Sun, 16 Jan 2022 13:12:25 +0000
-Message-ID: <152626.c1013873799@nixpkgs.nixlore.dev>
-In-Reply-To: <152626@nixpkgs.nixlore.dev>
-References: <152626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubiomes-viewer: init at 1.12.1
+Date: Sun, 16 Jan 2022 14:25:01 +0000
+Message-ID: <152918.rc785448717@nixpkgs.nixlore.dev>
+In-Reply-To: <152918.patch.66370f4f12a3@nixpkgs.nixlore.dev>
+References: <152918@nixpkgs.nixlore.dev> <152918.patch.66370f4f12a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152626#issuecomment-1013873799
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152918#discussion_r785448717
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wrote a message on the cockroachdb community slack (https://cockroachdb.slack.com/archives/CP4D9LD5F/p1642209906118000) on Jan 14th about potentially getting help with this. Someone responded on the 15th, so I'm hoping to be able to get some help sometime this week.
+> diff --git a/pkgs/applications/misc/cubiomes-viewer/default.nix b/pkgs/applications/misc/cubiomes-viewer/default.nix
+> @@ -0,0 +1,67 @@
+> +{
+> +  lib, stdenv
+> +, fetchFromGitHub
+> +, qmake, qtbase, wrapQtAppsHook
+> +, makeDesktopItem, copyDesktopItems
+> +}:
+
+```suggestion
+{ lib
+, stdenv
+, fetchFromGitHub
+, qtbase
+, qmake
+, wrapQtAppsHook
+, copyDesktopItems
+, makeDesktopItem
+}:
+```
+nit: should each be on their own line, in order of usage except for lib which always goes first
