@@ -1,41 +1,39 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] octavePackages.miscellaneous: remove mlterm buildInput
-Date: Sun, 16 Jan 2022 17:09:48 +0000
-Message-ID: <155239.patch.b93eef4add51@nixpkgs.nixlore.dev>
-In-Reply-To: <155239@nixpkgs.nixlore.dev>
-References: <155239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libsForQt5.mapbox-gl-qml: 1.7.6 -> 1.7.7.1
+Date: Sun, 16 Jan 2022 17:13:32 +0000
+Message-ID: <155240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155239/commits/b93eef4add51a20cda163cd010aad1857ef6b6b1
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155240
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem necessary, approved by maintainer:
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/pull/155239#issuecomment-1014775861
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/octave-modules/miscellaneous/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/octave-modules/miscellaneous/default.nix b/pkgs/development/octave-modules/miscellaneous/default.nix
-index 74c3879aa9ef..db2f45a5ac3d 100644
---- a/pkgs/development/octave-modules/miscellaneous/default.nix
-+++ b/pkgs/development/octave-modules/miscellaneous/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , fetchurl
- # Build-time dependencies
--, mlterm
- , ncurses # >= 5
- , units
- }:
-@@ -17,7 +16,6 @@ buildOctavePackage rec {
-   };
- 
-   buildInputs = [
--    mlterm
-     ncurses
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/155240
+base-commit: 55c5f68771ec0fe221003152992c8911356544a7
