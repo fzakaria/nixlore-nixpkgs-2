@@ -1,68 +1,67 @@
 From: "Massimo Redaelli" <massimo@typish.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kodi.packages.trakt-py: init at 4.4.0
-Date: Sun, 16 Jan 2022 14:46:22 +0000
-Message-ID: <155225.patch.e58344d08e76@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] kodi.packages.trakt: init at 3.5.0
+Date: Sun, 16 Jan 2022 14:46:23 +0000
+Message-ID: <155225.patch.4b775ed53fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <155225@nixpkgs.nixlore.dev>
 References: <155225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155225/commits/e58344d08e761cba6c6c6620fd8939d112aba5d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155225/commits/4b775ed53fb40936cdbc83db185e24aedd5b98ef
 X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../kodi/addons/trakt-module/default.nix      | 31 +++++++++++++++++++
+ .../video/kodi/addons/trakt/default.nix       | 30 +++++++++++++++++++
  pkgs/top-level/kodi-packages.nix              |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/trakt-module/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/trakt/default.nix
 
-diff --git a/pkgs/applications/video/kodi/addons/trakt-module/default.nix b/pkgs/applications/video/kodi/addons/trakt-module/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/trakt/default.nix b/pkgs/applications/video/kodi/addons/trakt/default.nix
 new file mode 100644
-index 000000000000..ad7610e0f023
+index 000000000000..f2a662616ccf
 --- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/trakt-module/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildKodiAddon, fetchzip, addonUpdateScript, requests, six, arrow }:
++++ b/pkgs/applications/video/kodi/addons/trakt/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildKodiAddon, fetchzip, addonUpdateScript, trakt-module, dateutil }:
 +buildKodiAddon rec {
-+  pname = "trakt-module";
-+  namespace = "script.module.trakt";
-+  version = "4.4.0+matrix.1";
++  pname = "trakt";
++  namespace = "script.trakt";
++  version = "3.5.0";
 +
 +  src = fetchzip {
 +    url = "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
-+    sha256 = "19kjhrykx92sy67cajxjckzdwgq47ipwml0bx9vmdr9d191h14p8";
++    sha256 = "07fb0wjcr8ggidswrjs1r1hzi6grykiyi855bgm7pjzzk95kl99v";
 +  };
 +
 +  propagatedBuildInputs = [
-+    requests
-+    six
-+    arrow
++    dateutil
++    trakt-module
 +  ];
 +
 +  passthru = {
 +    pythonPath = "lib";
 +    updateScript = addonUpdateScript {
-+      attrPath = "kodi.packages.trakt-module";
++      attrPath = "kodi.packages.trakt";
 +    };
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/Razzeee/script.module.trakt";
-+    description = "Python trakt.py library packed for Kodi";
-+    license = licenses.mit;
++    homepage = "https://kodi.wiki/view/Add-on:Trakt";
++    description = "Trakt.tv movie and TV show scrobbler for Kodi";
++    license = licenses.gpl2Only;
 +    maintainers = teams.kodi.members;
 +  };
 +}
 diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index 90f12a65538a..a977821645f2 100644
+index a977821645f2..d86c9c6778e8 100644
 --- a/pkgs/top-level/kodi-packages.nix
 +++ b/pkgs/top-level/kodi-packages.nix
-@@ -167,4 +167,6 @@ let self = rec {
-   typing_extensions = callPackage ../applications/video/kodi/addons/typing_extensions { };
- 
+@@ -169,4 +169,6 @@ let self = rec {
    arrow = callPackage ../applications/video/kodi/addons/arrow { };
+ 
+   trakt-module = callPackage ../applications/video/kodi/addons/trakt-module { };
 +
-+  trakt-module = callPackage ../applications/video/kodi/addons/trakt-module { };
++  trakt = callPackage ../applications/video/kodi/addons/trakt { };
  }; in self
