@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-security-too: init at 4.1.2
-Date: Sun, 16 Jan 2022 23:17:06 +0000
-Message-ID: <155212.r853782557@nixpkgs.nixlore.dev>
-In-Reply-To: <155212@nixpkgs.nixlore.dev>
-References: <155212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lighttpd: 1.4.59 -> 1.4.63, add patch for CVE-2022-22707
+Date: Sun, 16 Jan 2022 23:17:28 +0000
+Message-ID: <155152.r853782688@nixpkgs.nixlore.dev>
+In-Reply-To: <155152@nixpkgs.nixlore.dev>
+References: <155152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155212#pullrequestreview-853782557
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155152#pullrequestreview-853782688
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please also fix the init commit.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
