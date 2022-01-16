@@ -1,15 +1,23 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e2fsprogs: 1.46.4 -> 1.46.5
-Date: Sun, 16 Jan 2022 16:14:23 +0000
-Message-ID: <153491.c1013904578@nixpkgs.nixlore.dev>
-In-Reply-To: <153491@nixpkgs.nixlore.dev>
-References: <153491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PageEdit: init at 1.7.0
+Date: Sun, 16 Jan 2022 17:09:07 +0000
+Message-ID: <153403.rc785470255@nixpkgs.nixlore.dev>
+In-Reply-To: <153403.patch.e134663fd7fe@nixpkgs.nixlore.dev>
+References: <153403@nixpkgs.nixlore.dev> <153403.patch.e134663fd7fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153491#issuecomment-1013904578
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153403#discussion_r785470255
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test os-prober
+> diff --git a/pkgs/applications/office/PageEdit/default.nix b/pkgs/applications/office/PageEdit/default.nix
+> @@ -0,0 +1,24 @@
+> +{ lib, mkDerivation, fetchFromGitHub, cmake, qtsvg, qtwebengine, qttranslations }:
+> +
+> +mkDerivation rec{
+
+```suggestion
+mkDerivation rec {
+```
