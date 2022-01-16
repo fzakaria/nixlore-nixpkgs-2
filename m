@@ -1,15 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imgbrd-grabber: 7.5.1 -> 7.6.2
-Date: Tue, 11 Jan 2022 22:28:51 +0000
-Message-ID: <142372.closed.1641940131@nixpkgs.nixlore.dev>
-In-Reply-To: <142372@nixpkgs.nixlore.dev>
-References: <142372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtiff: fix cross by switching back to autoconf (21.05 backport)
+Date: Sun, 16 Jan 2022 22:26:26 +0000
+Message-ID: <142525.c1013965155@nixpkgs.nixlore.dev>
+In-Reply-To: <142525@nixpkgs.nixlore.dev>
+References: <142525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142372
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142525#issuecomment-1013965155
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as NixOS 21.05 is EOL.
