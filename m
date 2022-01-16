@@ -1,43 +1,65 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "florian on nixos (Florian Brandes)" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.httpagentparser: init at 1.9.1
-Date: Sun, 16 Jan 2022 13:48:31 +0000
-Message-ID: <155217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.httpagentparser: init at 1.9.1
+Date: Sun, 16 Jan 2022 13:48:32 +0000
+Message-ID: <155217.patch.bc53afc57441@nixpkgs.nixlore.dev>
+In-Reply-To: <155217@nixpkgs.nixlore.dev>
+References: <155217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155217/commits/bc53afc5744166078f76875a2e162e3395bff040
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init of httpagentparser
-
-###### Motivation for this change
-needed for pgadmin4 init
-https://github.com/NixOS/nixpkgs/pull/154764
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155217
-base-commit: 3c2143ee7f1591b641c06eb8ac476c1b8c12e791
+ .../httpagentparser/default.nix               | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/httpagentparser/default.nix
+
+diff --git a/pkgs/development/python-modules/httpagentparser/default.nix b/pkgs/development/python-modules/httpagentparser/default.nix
+new file mode 100644
+index 000000000000..e0c9dd09bcba
+--- /dev/null
++++ b/pkgs/development/python-modules/httpagentparser/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "httpagentparser";
++  version = "1.9.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "73Y9MZk912GCWs7myLNL4yuVzxZ10cc8PNNfnlKDGyY=";
++  };
++
++  # PyPi version does not include test directory
++  doCheck = false;
++
++  pythonImportsCheck = [ "httpagentparser" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/shon/httpagentparser";
++    description = "Extracts OS Browser etc information from http user agent string";
++    license = licenses.mit;
++    maintainers = with maintainers; [ gador ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e02cdeee1b4f..1c9bbefc94bc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3731,6 +3731,8 @@ in {
+ 
+   httmock = callPackage ../development/python-modules/httmock { };
+ 
++  httpagentparser = callPackage ../development/python-modules/httpagentparser { };
++
+   httpauth = callPackage ../development/python-modules/httpauth { };
+ 
+   httpbin = callPackage ../development/python-modules/httpbin { };
