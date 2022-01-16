@@ -1,41 +1,89 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solo2-cli: init at 0.1.1
-Date: Sun, 16 Jan 2022 02:09:59 +0000
-Message-ID: <155172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solo2-cli: init at 0.1.1
+Date: Sun, 16 Jan 2022 02:10:00 +0000
+Message-ID: <155172.patch.4a065e569ba5@nixpkgs.nixlore.dev>
+In-Reply-To: <155172@nixpkgs.nixlore.dev>
+References: <155172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155172/commits/4a065e569ba568ec708100bf20a49d0521ebe02c
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for the CLI for SoloKeys' new Solo2 key.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155172
-base-commit: adde93f135a011e77c46de20798674fa371ba903
+ pkgs/tools/security/solo2-cli/default.nix | 48 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  4 ++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/tools/security/solo2-cli/default.nix
+
+diff --git a/pkgs/tools/security/solo2-cli/default.nix b/pkgs/tools/security/solo2-cli/default.nix
+new file mode 100644
+index 000000000000..e3518799504e
+--- /dev/null
++++ b/pkgs/tools/security/solo2-cli/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, installShellFiles
++, pkg-config
++, pcsclite
++, udev
++, PCSC
++, IOKit
++, CoreFoundation
++, AppKit
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "solo2-cli";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "solokeys";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-3GIK0boxGD4Xa5OskP1535zCQyhMQ/oXbgThRivJzww=";
++  };
++
++  cargoSha256 = "sha256-MYxVegXUVeZ4AzDz+Si5TtTjUDEPTO0Nh008rgLtsLw=";
++
++  nativeBuildInputs = [ installShellFiles pkg-config ];
++
++  buildInputs = [ ]
++    ++ lib.optionals stdenv.isLinux [ pcsclite udev ]
++    ++ lib.optionals stdenv.isDarwin [ PCSC IOKit CoreFoundation AppKit ];
++
++  postInstall = ''
++    installShellCompletion target/*/release/solo2.{bash,fish,zsh}
++  '';
++
++  doCheck = true;
++
++  buildFeatures = [ "cli" ];
++
++  meta = with lib; {
++    description = "A CLI tool for managing SoloKeys' Solo2 USB security keys.";
++    homepage = "https://github.com/solokeys/solo2-cli";
++    license = with licenses; [ asl20 mit ]; # either at your option
++    maintainers = with maintainers; [ lukegb ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6cb53114a47..63451ad3bfe6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4893,6 +4893,10 @@ with pkgs;
+ 
+   s-tar = callPackage ../tools/archivers/s-tar {};
+ 
++  solo2-cli = callPackage ../tools/security/solo2-cli {
++    inherit (darwin.apple_sdk.frameworks) PCSC IOKit CoreFoundation AppKit;
++  };
++
+   sonota = callPackage ../tools/misc/sonota { };
+ 
+   sonobuoy = callPackage ../applications/networking/cluster/sonobuoy { };
