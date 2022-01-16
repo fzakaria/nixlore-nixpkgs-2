@@ -1,68 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiogithubapi: 21.11.0 -> 22.1.0
-Date: Sun, 16 Jan 2022 09:13:50 +0000
-Message-ID: <155193.patch.d5026c331820@nixpkgs.nixlore.dev>
-In-Reply-To: <155193@nixpkgs.nixlore.dev>
-References: <155193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giara: 0.3 -> 1.0
+Date: Sun, 16 Jan 2022 09:19:10 +0000
+Message-ID: <155137.rc785412313@nixpkgs.nixlore.dev>
+In-Reply-To: <155137.patch.a59d23e2b2ec@nixpkgs.nixlore.dev>
+References: <155137@nixpkgs.nixlore.dev> <155137.patch.a59d23e2b2ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155193/commits/d5026c33182093d2984c348df541d8b912bdd7d6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155137#discussion_r785412313
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiogithubapi/default.nix   | 23 +++++++++++--------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/applications/networking/giara/default.nix b/pkgs/applications/networking/giara/default.nix
+> @@ -6,17 +6,19 @@
+>  , ninja
+>  , python3
+>  , wrapGAppsHook
+> -, gtk3
+> +, gtk4
 
-diff --git a/pkgs/development/python-modules/aiogithubapi/default.nix b/pkgs/development/python-modules/aiogithubapi/default.nix
-index 9249df059bf0..92e87e1ab1a3 100644
---- a/pkgs/development/python-modules/aiogithubapi/default.nix
-+++ b/pkgs/development/python-modules/aiogithubapi/default.nix
-@@ -12,7 +12,8 @@
- 
- buildPythonPackage rec {
-   pname = "aiogithubapi";
--  version = "21.11.0";
-+  version = "22.1.0";
-+  format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -20,16 +21,9 @@ buildPythonPackage rec {
-     owner = "ludeeus";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-sxWgLd+oQv9qNOpyAYXsBcqGbo/ugNXzGF5nbdcNLFw=";
-+    sha256 = "sha256-rzZtf3xrbNg9VaOAOM6ux1A9S1WqUKBMKxWfHDo7/VM=";
-   };
- 
--  postPatch = ''
--    # Upstream is releasing with the help of a CI to PyPI, GitHub releases
--    # are not in their focus
--    substituteInPlace setup.py \
--      --replace 'version="main",' 'version="${version}",'
--  '';
--
-   propagatedBuildInputs = [
-     aiohttp
-     async-timeout
-@@ -42,7 +36,16 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "aiogithubapi" ];
-+  postPatch = ''
-+    # Upstream is releasing with the help of a CI to PyPI, GitHub releases
-+    # are not in their focus
-+    substituteInPlace setup.py \
-+      --replace 'version="main",' 'version="${version}",'
-+  '';
-+
-+  pythonImportsCheck = [
-+    "aiogithubapi"
-+  ];
- 
-   meta = with lib; {
-     description = "Python client for the GitHub API";
+Haven't tested yet, but maybe we need to fetchpatch https://gitlab.gnome.org/World/giara/-/commit/6204427f8b8e3d8c72b669717a3f129ffae401d9.patch because the dependency declared in 1.0 seems to be wrong.
