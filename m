@@ -1,27 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethercalc: new package and service
-Date: Sun, 16 Jan 2022 20:19:09 +0000
-Message-ID: <155252.rc785489695@nixpkgs.nixlore.dev>
-In-Reply-To: <155252.rc785487591@nixpkgs.nixlore.dev>
-References: <155252@nixpkgs.nixlore.dev> <155252.rc785487591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetModule: use setup hooks
+Date: Sun, 16 Jan 2022 20:20:50 +0000
+Message-ID: <155257.rc785489875@nixpkgs.nixlore.dev>
+In-Reply-To: <155257@nixpkgs.nixlore.dev>
+References: <155257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155252#discussion_r785489695
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155257#discussion_r785489875
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/ethercalc/default.nix b/pkgs/servers/web-apps/ethercalc/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/build-support/build-dotnet-module/hooks/dotnet-configure-hook.sh b/pkgs/build-support/build-dotnet-module/hooks/dotnet-configure-hook.sh
+> @@ -0,0 +1,32 @@
 > [...]
-> +  };
 > +
-> +  ethercalc = lib.head (lib.attrValues nodePackages);
+> +    runHook preConfigure
 > +
-> +  combined = ethercalc.override {
-> +    meta = with lib; {
-> +      description = "Online collaborative spreadsheet";
-> +      license = licenses.free;
+> +    if [ -z "${enableParallelBuilding-}" ]; then
+> +        parallelFlag="--disable-parallel"
+> +    fi
+> +
+> +    export HOME=$(mktemp -d)
 
-if multiple licenses apply you can also put a list here with all of them instead of just a single license.
+I'm not quite sure what the best place to set this is, all hooks depend on it. Maybe a seperate hook that doesn't run in any specific phase, but just exports the variable?
