@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Citra: Refactor & Update
-Date: Sun, 16 Jan 2022 22:47:35 +0000
-Message-ID: <152936.rc785528702@nixpkgs.nixlore.dev>
-In-Reply-To: <152936.patch.41466d50c6c4@nixpkgs.nixlore.dev>
-References: <152936@nixpkgs.nixlore.dev> <152936.patch.41466d50c6c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: disable gtkdocs when cross compiling
+Date: Sun, 16 Jan 2022 22:58:30 +0000
+Message-ID: <152704.rc785533129@nixpkgs.nixlore.dev>
+In-Reply-To: <152704.rc785508328@nixpkgs.nixlore.dev>
+References: <152704@nixpkgs.nixlore.dev> <152704.rc785508328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152936#discussion_r785528702
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152704#discussion_r785533129
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/citra/default.nix b/pkgs/misc/emulators/citra/default.nix
-> @@ -1,91 +1,30 @@
-> [...]
-> +    branchName = branch;
-> +    branchDesc = "A Nintendo 3DS Emulator, this branch contains additional features still under review";
-> +    src = fetchFromGitHub {
-> +      owner = "citra-emu";
-> +      repo = pname;
-> +      rev = "${branch}-${version}";
-> +      sha256 = "btHcctjeoibg6lbAv8LZ9h/vjJnzeWCgiYosnNUJkUs=";
-> +      fetchSubmodules = true;
+> diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+> @@ -25,6 +25,7 @@
+>  , elogind
+>  # needed until gobject-introspection does cross-compile (https://github.com/NixOS/nixpkgs/pull/88222)
+>  , withIntrospection ? (stdenv.buildPlatform == stdenv.hostPlatform)
+> +, withGtkDoc ? (stdenv.buildPlatform == stdenv.hostPlatform)
 
-We should use the system zstd, libressl (the changes done in the fork do not seem code related),
+@pennae done
