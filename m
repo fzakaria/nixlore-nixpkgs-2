@@ -1,17 +1,17 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Badly rendered font for gtk apps on Plasma Wayland
-Date: Mon, 17 Jan 2022 19:52:39 +0000
-Message-ID: <155291.c1014846288@nixpkgs.nixlore.dev>
-In-Reply-To: <155291@nixpkgs.nixlore.dev>
-References: <155291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] mautrix-whatsapp: 0.2.2 -> 0.2.3
+Date: Mon, 17 Jan 2022 19:59:21 +0000
+Message-ID: <155402.r854749577@nixpkgs.nixlore.dev>
+In-Reply-To: <155402@nixpkgs.nixlore.dev>
+References: <155402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155291#issuecomment-1014846288
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155402#pullrequestreview-854749577
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![immagine](https://user-images.githubusercontent.com/6931743/149829705-86c08442-9870-43a0-9b69-2e72c3d6ebd6.png)
+Approved.
 
-this seems like the gsettings are like they should be
+Reviewed-by: Vskilet <Vskilet@users.noreply.github.com>
