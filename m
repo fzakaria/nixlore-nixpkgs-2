@@ -1,15 +1,20 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 7.4.26 -> 7.4.27, 8.0.13 -> 8.0.14
-Date: Mon, 17 Jan 2022 11:41:50 +0000
-Message-ID: <155122.merged.1642419710@nixpkgs.nixlore.dev>
-In-Reply-To: <155122@nixpkgs.nixlore.dev>
-References: <155122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] vscode-extensions.stkb.rewrap: 1.15.4 -> 1.16.0
+Date: Mon, 17 Jan 2022 11:44:56 +0000
+Message-ID: <155365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155122
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155365
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f26cbfadb587554667d85f41689e36a741626f7.
+Bot-based backport to `release-21.11`, triggered by a label in #155305.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155365
+base-commit: b28d5bc405694cfc100811c62dc01cae8c8d6137
