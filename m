@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.cairocffi: segmentation fault on aarch64-darwin
-Date: Mon, 17 Jan 2022 01:03:52 +0000
-Message-ID: <153783.c1014020311@nixpkgs.nixlore.dev>
-In-Reply-To: <153783@nixpkgs.nixlore.dev>
-References: <153783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polymc: init at 1.0.4
+Date: Mon, 17 Jan 2022 04:46:03 +0000
+Message-ID: <154051.c1014138151@nixpkgs.nixlore.dev>
+In-Reply-To: <154051@nixpkgs.nixlore.dev>
+References: <154051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153783#issuecomment-1014020311
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154051#issuecomment-1014138151
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am going to adopt cairocffi and update it to 1.3.0 but I don't know if this fixes it. Maybe with the help of ofborg I can fix it otherwise I will mark it as broken.
+@starcraft66 .desktop file **exec**  parameter empty
+```console
+[Desktop Entry]
+Version=1.0
+Name=PolyMC
+Comment=A custom launcher for Minecraft that allows you to easily manage multiple installations of Minecraft at once.
+Type=Application
+Terminal=false
+
+Exec=
+
+StartupNotify=true
+Icon=org.polymc.PolyMC
+Categories=Game;
+Keywords=game;minecraft;launcher;
+```
