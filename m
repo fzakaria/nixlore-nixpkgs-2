@@ -1,29 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: h2-1.4.199: 1 advisory [9.1]
-Date: Mon, 17 Jan 2022 10:22:58 +0000
-Message-ID: <155329@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 110: htmldoc-1.9.12: 1 advisory [7.8]
+Date: Mon, 17 Jan 2022 10:23:00 +0000
+Message-ID: <155330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155330
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=h2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=h2+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=htmldoc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=htmldoc+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-23463](https://nvd.nist.gov/vuln/detail/CVE-2021-23463) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-43579](https://nvd.nist.gov/vuln/detail/CVE-2021-43579) CVSSv3=7.8 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2021-23463
+### CVE-2021-43579
 
-The package com.h2database:h2 from 1.4.198 and before 2.0.202 are vulnerable to XML External Entity (XXE) Injection via the org.h2.jdbc.JdbcSQLXML class object, when it receives parsed string data from org.h2.jdbc.JdbcResultSet.getSQLXML() method. If it executes the getSource() method when the parameter is DOMSource.class it will trigger the vulnerability.
+A stack-based buffer overflow in image_load_bmp() in HTMLDOC <= 1.9.13 results in remote code execution if the victim converts an HTML document linking to a crafted BMP file.
 
 -----
-Scanned versions: nixos-21.11: 3ddd960a3b5; nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 3ddd960a3b5.
 
-Cc @2chilled
+Cc @shanemikel
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/155329
+GitHub: https://github.com/NixOS/nixpkgs/issues/155330
