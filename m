@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pdm-pep517: init at 0.9.4
-Date: Mon, 17 Jan 2022 19:11:13 +0000
-Message-ID: <155385.merged.1642446673@nixpkgs.nixlore.dev>
-In-Reply-To: <155385@nixpkgs.nixlore.dev>
-References: <155385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] lighttpd: add patch for CVE-2022-22707
+Date: Mon, 17 Jan 2022 19:15:18 +0000
+Message-ID: <155277.r854726814@nixpkgs.nixlore.dev>
+In-Reply-To: <155277@nixpkgs.nixlore.dev>
+References: <155277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155385
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155277#pullrequestreview-854726814
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68d7778e92165b0ce6025b0b63169bd634313bc3.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
