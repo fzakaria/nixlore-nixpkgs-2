@@ -1,34 +1,38 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: podman-3.4.2: 1 advisory [6.5]
-Date: Mon, 17 Jan 2022 10:28:31 +0000
-Message-ID: <155344@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 110: postgresql-10.19: 2 advisories [7.2]
+Date: Mon, 17 Jan 2022 10:28:33 +0000
+Message-ID: <155345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155345
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=podman&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=podman+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=postgresql&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=postgresql+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-4024](https://nvd.nist.gov/vuln/detail/CVE-2021-4024) CVSSv3=6.5 (nixos-21.11)
+* [ ] [CVE-2019-9193](https://nvd.nist.gov/vuln/detail/CVE-2019-9193) CVSSv3=7.2 (nixos-21.11)
+* [ ] [CVE-2021-3393](https://nvd.nist.gov/vuln/detail/CVE-2021-3393) CVSSv3=4.3 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2021-4024
+### CVE-2019-9193
 
-A flaw was found in podman. The `podman machine` function (used to create and manage Podman virtual machine containing a Podman process) spawns a `gvproxy` process on the host system. The `gvproxy` API is accessible on port 7777 on all IP addresses on the host. If that port is open on the host's firewall, an attacker can potentially use the `gvproxy` API to forward ports on the host to ports in the VM, making private services on the VM accessible to the network. This issue could be also used to interrupt the host's services by forwarding all ports to the VM.
+** DISPUTED ** In PostgreSQL 9.3 through 11.2, the "COPY TO/FROM PROGRAM" function allows superusers and users in the 'pg_execute_server_program' group to execute arbitrary code in the context of the database's operating system user. This functionality is enabled by default and can be abused to run arbitrary operating system commands on Windows, Linux, and macOS. NOTE: Third parties claim/state this is not an issue because PostgreSQL functionality for ‘COPY TO/FROM PROGRAM’ is acting as intended. References state that in PostgreSQL, a superuser can execute commands as the server user without using the ‘COPY FROM PROGRAM’.
+
+### CVE-2021-3393
+
+An information leak was discovered in postgresql in versions before 13.2, before 12.6 and before 11.11. A user having UPDATE permission but not SELECT permission to a particular column could craft queries which, under some circumstances, might disclose values from that column in error messages. An attacker could use this flaw to obtain information stored in a column they are allowed to write but not read.
 
 -----
 Scanned versions: nixos-21.11: 3ddd960a3b5.
 
-Cc @adisbladis
-Cc @kalbasit
+Cc @danbst
+Cc @globin
+Cc @ivan
 Cc @marsam
-Cc @saschagrunert
-Cc @vdemeester
-Cc @zowoq
+Cc @thoughtpolice
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/155344
+GitHub: https://github.com/NixOS/nixpkgs/issues/155345
