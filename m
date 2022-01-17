@@ -1,34 +1,59 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: ghostscript-9.53.3: 2 advisories [5.5]
-Date: Mon, 17 Jan 2022 10:17:35 +0000
-Message-ID: <155319@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 110: gitlab-14.6.1: 6 advisories [7.5]
+Date: Mon, 17 Jan 2022 10:17:37 +0000
+Message-ID: <155320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155320
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=ghostscript&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=ghostscript+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=gitlab&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gitlab+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-45944](https://nvd.nist.gov/vuln/detail/CVE-2021-45944) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2021-45949](https://nvd.nist.gov/vuln/detail/CVE-2021-45949) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-22200](https://nvd.nist.gov/vuln/detail/CVE-2021-22200) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2021-22201](https://nvd.nist.gov/vuln/detail/CVE-2021-22201) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2021-22196](https://nvd.nist.gov/vuln/detail/CVE-2021-22196) CVSSv3=5.4 (nixos-unstable)
+* [ ] [CVE-2021-22197](https://nvd.nist.gov/vuln/detail/CVE-2021-22197) CVSSv3=4.3 (nixos-unstable)
+* [ ] [CVE-2021-22198](https://nvd.nist.gov/vuln/detail/CVE-2021-22198) CVSSv3=4.3 (nixos-unstable)
+* [ ] [CVE-2021-32823](https://nvd.nist.gov/vuln/detail/CVE-2021-32823) CVSSv3=3.7 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-45944
+### CVE-2021-22200
 
-Ghostscript GhostPDL 9.50 through 9.53.3 has a use-after-free in sampled_data_sample (called from sampled_data_continue and interp).
+An issue has been discovered in GitLab CE/EE affecting all versions starting with 12.6. Under a special condition it was possible to access data of an internal repository through a public project fork as an anonymous user.
 
-### CVE-2021-45949
+### CVE-2021-22201
 
-Ghostscript GhostPDL 9.50 through 9.54.0 has a heap-based buffer overflow in sampled_data_finish (called from sampled_data_continue and interp).
+An issue has been discovered in GitLab CE/EE affecting all versions starting from 13.9. A specially crafted import file could read files on the server.
+
+### CVE-2021-22196
+
+An issue has been discovered in GitLab CE/EE affecting all versions starting from 13.4. It was possible to exploit a stored cross-site-scripting in merge request via a specifically crafted branch name.
+
+### CVE-2021-22197
+
+An issue has been discovered in GitLab CE/EE affecting all versions starting from 10.6 where an infinite loop exist when an authenticated user with specific rights access a MR having source and target branch pointing to each other
+
+### CVE-2021-22198
+
+An issue has been discovered in GitLab CE/EE affecting all versions from 13.8 and above allowing an authenticated user to delete incident metric images of public projects.
+
+### CVE-2021-32823
+
+In the bindata RubyGem before version 2.4.10 there is a potential denial-of-service vulnerability. In affected versions it is very slow for certain classes in BinData to be created. For example BinData::Bit100000, BinData::Bit100001, BinData::Bit100002, BinData::Bit<N>. In combination with <user_input>.constantize there is a potential for a CPU-based DoS. In version 2.4.10 bindata improved the creation time of Bits and Integers.
 
 -----
-Scanned versions: nixos-21.11: 3ddd960a3b5; nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-unstable: 5aaed40d22f.
 
-Cc @viric
+Cc @fpletz
+Cc @globin
+Cc @krav
+Cc @talyz
+Cc @yayayayaka
+Cc @yu-re-ka
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/155319
+GitHub: https://github.com/NixOS/nixpkgs/issues/155320
