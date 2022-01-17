@@ -1,21 +1,20 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.11] hostapd/wpa_supplicant: SAE/EAP-pwd side-channel attack update 2
-Date: Mon, 17 Jan 2022 13:33:06 +0000
-Message-ID: <155268.r854402130@nixpkgs.nixlore.dev>
-In-Reply-To: <155268@nixpkgs.nixlore.dev>
-References: <155268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] release.nix: fix eval with aarch64-, but not x86_64-darwin supported
+Date: Mon, 17 Jan 2022 13:35:26 +0000
+Message-ID: <155370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155268#pullrequestreview-854402130
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155370
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #154506.
 
-LGTM.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-w1.fi is unlikely to change its patch format anytime soon. Feel free to ignore the above nit and merge as is if you wish.
-
-Reviewed-by: picnoir <picnoir@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155370
+base-commit: dddab8718ea021aa0953e73f33eb6bec5549cf93
