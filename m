@@ -1,36 +1,47 @@
-From: "Harrison Houghton" <hora.rhino@gmail.com>
+From: "brenix" <brenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freenect: fix
-Date: Mon, 17 Jan 2022 23:33:31 +0000
-Message-ID: <155431.patch.3bba30376b77@nixpkgs.nixlore.dev>
-In-Reply-To: <155431@nixpkgs.nixlore.dev>
-References: <155431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vimPlugins: Add a few (n)vim plugins
+Date: Mon, 17 Jan 2022 23:36:09 +0000
+Message-ID: <155432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155431/commits/3bba30376b77d2dcae738e304dcaa396d1d9c88c
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155432
+X-GitHub-Login: brenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned in the linked PKGBUILD, the proper variable is
-GLUT_LIBRARIES these days.
----
- pkgs/development/libraries/freenect/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/freenect/default.nix b/pkgs/development/libraries/freenect/default.nix
-index 0e96a346f418..59b161384045 100644
---- a/pkgs/development/libraries/freenect/default.nix
-+++ b/pkgs/development/libraries/freenect/default.nix
-@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake pkg-config ];
- 
-+  # see https://aur.archlinux.org/cgit/aur.git/commit/PKGBUILD?h=libfreenect&id=0d17db49ba64bcb9e3a4eed61cf55c9a5ceb97f1
-+  patchPhase = lib.concatMapStrings (x: ''
-+    substituteInPlace ${x} --replace "{GLUT_LIBRARY}" "{GLUT_LIBRARIES}"
-+  '') [ "examples/CMakeLists.txt" "wrappers/cpp/CMakeLists.txt" ];
-+
-   meta = {
-     description = "Drivers and libraries for the Xbox Kinect device on Windows, Linux, and macOS";
-     homepage = "http://openkinect.org";
+Adds the following (n)vim plugins:
+
+ - [AndrewRadev/switch.vim](https://github.com/AndrewRadev/switch.vim)
+ - [numToStr/Navigator.nvim](https://github.com/numToStr/Navigator.nvim)
+ - [projekt0n/circles.nvim](https://github.com/projekt0n/circles.nvim)
+ - [terrortylor/nvim-comment](https://github.com/terrortylor/nvim-comment)
+ - [~~ray-x/go.nvim~~](https://github.com/ray-x/go.nvim) - Dropped from PR as will require additional deps/setup
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155432
+base-commit: fc6511e3c38955d93aab4def776a718477f02668
