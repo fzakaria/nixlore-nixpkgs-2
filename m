@@ -1,42 +1,79 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "florian on nixos (Florian Brandes)" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mongomock: init at 3.23.0
-Date: Mon, 17 Jan 2022 21:09:16 +0000
-Message-ID: <155419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mongomock: init at 3.23.0
+Date: Mon, 17 Jan 2022 21:09:17 +0000
+Message-ID: <155419.patch.e1fb40639992@nixpkgs.nixlore.dev>
+In-Reply-To: <155419@nixpkgs.nixlore.dev>
+References: <155419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155419/commits/e1fb4063999293bd953331999160e906dac285c3
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-add mongomock, which is nedded by #155212
-
-Note: This depends on #155418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155419
-base-commit: 38ae3526d49b498efff02beeca9fb959c21183fc
+ .../python-modules/mongomock/default.nix      | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mongomock/default.nix
+
+diff --git a/pkgs/development/python-modules/mongomock/default.nix b/pkgs/development/python-modules/mongomock/default.nix
+new file mode 100644
+index 000000000000..0f2f305c97c3
+--- /dev/null
++++ b/pkgs/development/python-modules/mongomock/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pbr
++, sentinels
++, six
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "mongomock";
++  version = "3.23.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1pdh4pj5n6dsaqy98q40wig5y6imfs1p043cgkaaw8f2hxy5x56r";
++  };
++
++  nativeBuildInputs = [
++    pbr
++  ];
++
++  propagatedBuildInputs = [
++    sentinels
++    six
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "mongomock" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/mongomock/mongomock";
++    description = "Fake pymongo stub for testing simple MongoDB-dependent code";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ gador ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e02cdeee1b4f..feaa9c53aef5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5062,6 +5062,8 @@ in {
+ 
+   mohawk = callPackage ../development/python-modules/mohawk { };
+ 
++  mongomock = callPackage ../development/python-modules/mongomock { };
++
+   mongodict = callPackage ../development/python-modules/mongodict { };
+ 
+   mongoengine = callPackage ../development/python-modules/mongoengine { };
