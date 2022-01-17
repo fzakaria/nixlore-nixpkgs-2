@@ -1,28 +1,31 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/borgbackup: Add a persistentTimer option.
-Date: Mon, 17 Jan 2022 11:20:14 +0000
-Message-ID: <153346.rc785876653@nixpkgs.nixlore.dev>
-In-Reply-To: <153346.patch.7caa6f4de48a@nixpkgs.nixlore.dev>
-References: <153346@nixpkgs.nixlore.dev> <153346.patch.7caa6f4de48a@nixpkgs.nixlore.dev>
+Subject: Re: problem building alacritty
+Date: Mon, 17 Jan 2022 11:33:10 +0000
+Message-ID: <153304.c1014422591@nixpkgs.nixlore.dev>
+In-Reply-To: <153304@nixpkgs.nixlore.dev>
+References: <153304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153346#discussion_r785876653
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153304#issuecomment-1014422591
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -320,6 +330,19 @@ in {
->              '';
->            };
->  
-> +          persistentTimer = mkOption {
-> +            default = false;
-> +            type = types.bool;
-> +            example = true;
-> +            description = ''
+> is there any workaround instead of using the intel version? i would like to update my system again :D
 
-```suggestion
-            description = literalDocBook ''
+You can use overlays to disable check:
+
+```
+# overlays.nix
+[
+  (self: super: {
+    alacritty = super.alacritty.overrideAttrs (
+      o: rec {
+        doCheck = false;
+      }
+    );
+  })
+]
+
 ```
