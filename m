@@ -1,56 +1,129 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/keycloak: Use LoadCredential to load secrets + module formatting
-Date: Mon, 17 Jan 2022 11:59:15 +0000
-Message-ID: <155367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/keycloak: Use LoadCredential to load secrets
+Date: Mon, 17 Jan 2022 11:59:16 +0000
+Message-ID: <155367.patch.5010f4fff908@nixpkgs.nixlore.dev>
+In-Reply-To: <155367@nixpkgs.nixlore.dev>
+References: <155367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155367/commits/5010f4fff90803f2026a6d5c8a5bb005434091a1
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Use systemd's LoadCredential mechanism to make the secret files
+available to the service.
 
-- ### Use `LoadCredential` to load secrets
-  Use systemd's `LoadCredential` mechanism to make the secret files available to the service.
+This gets rid of the privileged part of the ExecPreStart script which
+only served to copy these files and assign the correct
+permissions. There's been issues with this approach when used in
+combination with DynamicUser, where sometimes the user isn't created
+before the ExecPreStart script runs, causing the error
 
-  This gets rid of the privileged part of the `ExecPreStart` script which only served to copy these files and assign the correct
-permissions. There's been issues with this approach when used in combination with `DynamicUser`, where sometimes the user isn't created before the `ExecPreStart` script runs, causing the error
+install: invalid user ‘keycloak’
 
-  > install: invalid user ‘keycloak’
+This should fix that issue.
 
-  This should fix that issue.
-
-  Unfortunately, all of the `ExecPreStart` script had to be moved to `ExecStart`, since credentials aren't provided to `ExecPreStart`. See https://github.com/systemd/systemd/issues/19604.
-
-- ### Reformat the module
-  Instead of referencing all library functions through `lib.` and builtins through `builtins.` at every invocation, inherit them into the appropriate scope. This is a follow-up to #154193.
-
-  Also, reformat the module with `nixpkgs-fmt`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Unfortunately, all of the ExecPreStart script had to be moved to
+ExecStart, since credentials aren't provided to ExecPreStart. See
+https://github.com/systemd/systemd/issues/19604.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155367
-base-commit: 262f5046c5c645f127ee75a78afdc722f6819a0c
+ nixos/modules/services/web-apps/keycloak.nix | 72 +++++++++-----------
+ 1 file changed, 31 insertions(+), 41 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+index aff4ed8dd608..b324bc13dfb3 100644
+--- a/nixos/modules/services/web-apps/keycloak.nix
++++ b/nixos/modules/services/web-apps/keycloak.nix
+@@ -735,52 +735,16 @@ in
+               JBOSS_MODULEPATH = "${cfg.package}/modules";
+             };
+             serviceConfig = {
+-              ExecStartPre = let
+-                startPreFullPrivileges = ''
+-                  set -o errexit -o pipefail -o nounset -o errtrace
+-                  shopt -s inherit_errexit
+-
+-                  umask u=rwx,g=,o=
+-
+-                  install -T -m 0400 -o keycloak -g keycloak '${cfg.database.passwordFile}' /run/keycloak/secrets/db_password
+-                '' + lib.optionalString (cfg.sslCertificate != null && cfg.sslCertificateKey != null) ''
+-                  install -T -m 0400 -o keycloak -g keycloak '${cfg.sslCertificate}' /run/keycloak/secrets/ssl_cert
+-                  install -T -m 0400 -o keycloak -g keycloak '${cfg.sslCertificateKey}' /run/keycloak/secrets/ssl_key
+-                '';
+-                startPre = ''
+-                  set -o errexit -o pipefail -o nounset -o errtrace
+-                  shopt -s inherit_errexit
+-
+-                  umask u=rwx,g=,o=
+-
+-                  install -m 0600 ${cfg.package}/standalone/configuration/*.properties /run/keycloak/configuration
+-                  install -T -m 0600 ${keycloakConfig} /run/keycloak/configuration/standalone.xml
+-
+-                  replace-secret '@db-password@' '/run/keycloak/secrets/db_password' /run/keycloak/configuration/standalone.xml
+-
+-                  export JAVA_OPTS=-Djboss.server.config.user.dir=/run/keycloak/configuration
+-                  add-user-keycloak.sh -u admin -p '${cfg.initialAdminPassword}'
+-                '' + lib.optionalString (cfg.sslCertificate != null && cfg.sslCertificateKey != null) ''
+-                  pushd /run/keycloak/ssl/
+-                  cat /run/keycloak/secrets/ssl_cert <(echo) \
+-                      /run/keycloak/secrets/ssl_key <(echo) \
+-                      /etc/ssl/certs/ca-certificates.crt \
+-                      > allcerts.pem
+-                  openssl pkcs12 -export -in /run/keycloak/secrets/ssl_cert -inkey /run/keycloak/secrets/ssl_key -chain \
+-                                 -name "${cfg.frontendUrl}" -out certificate_private_key_bundle.p12 \
+-                                 -CAfile allcerts.pem -passout pass:notsosecretpassword
+-                  popd
+-                '';
+-              in [
+-                "+${pkgs.writeShellScript "keycloak-start-pre-full-privileges" startPreFullPrivileges}"
+-                "${pkgs.writeShellScript "keycloak-start-pre" startPre}"
++              LoadCredential = [
++                "db_password:${cfg.database.passwordFile}"
++              ] ++ lib.optionals (cfg.sslCertificate != null && cfg.sslCertificateKey != null) [
++                "ssl_cert:${cfg.sslCertificate}"
++                "ssl_key:${cfg.sslCertificateKey}"
+               ];
+-              ExecStart = "${cfg.package}/bin/standalone.sh";
+               User = "keycloak";
+               Group = "keycloak";
+               DynamicUser = true;
+               RuntimeDirectory = map (p: "keycloak/" + p) [
+-                "secrets"
+                 "configuration"
+                 "deployments"
+                 "data"
+@@ -792,6 +756,32 @@ in
+               LogsDirectory = "keycloak";
+               AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+             };
++            script = ''
++              set -o errexit -o pipefail -o nounset -o errtrace
++              shopt -s inherit_errexit
++
++              umask u=rwx,g=,o=
++
++              install -m 0600 ${cfg.package}/standalone/configuration/*.properties /run/keycloak/configuration
++              install -T -m 0600 ${keycloakConfig} /run/keycloak/configuration/standalone.xml
++
++              replace-secret '@db-password@' "$CREDENTIALS_DIRECTORY/db_password" /run/keycloak/configuration/standalone.xml
++
++              export JAVA_OPTS=-Djboss.server.config.user.dir=/run/keycloak/configuration
++              add-user-keycloak.sh -u admin -p '${cfg.initialAdminPassword}'
++            '' + lib.optionalString (cfg.sslCertificate != null && cfg.sslCertificateKey != null) ''
++              pushd /run/keycloak/ssl/
++              cat "$CREDENTIALS_DIRECTORY/ssl_cert" <(echo) \
++                  "$CREDENTIALS_DIRECTORY/ssl_key" <(echo) \
++                  /etc/ssl/certs/ca-certificates.crt \
++                  > allcerts.pem
++              openssl pkcs12 -export -in "$CREDENTIALS_DIRECTORY/ssl_cert" -inkey "$CREDENTIALS_DIRECTORY/ssl_key" -chain \
++                             -name "${cfg.frontendUrl}" -out certificate_private_key_bundle.p12 \
++                             -CAfile allcerts.pem -passout pass:notsosecretpassword
++              popd
++            '' + ''
++              ${cfg.package}/bin/standalone.sh
++            '';
+           };
+ 
+         services.postgresql.enable = lib.mkDefault createLocalPostgreSQL;
