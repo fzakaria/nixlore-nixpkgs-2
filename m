@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: init at 20220107
-Date: Mon, 17 Jan 2022 20:13:30 +0000
-Message-ID: <150763.c1014857705@nixpkgs.nixlore.dev>
-In-Reply-To: <150763@nixpkgs.nixlore.dev>
-References: <150763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: Rework activation script restarts
+Date: Mon, 17 Jan 2022 21:11:09 +0000
+Message-ID: <150859.merged.1642453869@nixpkgs.nixlore.dev>
+In-Reply-To: <150859@nixpkgs.nixlore.dev>
+References: <150859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150763#issuecomment-1014857705
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150859
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/696
+Merged into master as eaf7be02b96e09f2687baba9c5c83636b1398935.
