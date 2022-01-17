@@ -1,27 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "hartwork" <hartwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hlint: add manpage
-Date: Mon, 17 Jan 2022 18:45:11 +0000
-Message-ID: <155382.rc786236325@nixpkgs.nixlore.dev>
-In-Reply-To: <155382.rc786235753@nixpkgs.nixlore.dev>
-References: <155382@nixpkgs.nixlore.dev> <155382.rc786235753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.4.2 -> 2.4.3 (security)
+Date: Mon, 17 Jan 2022 18:48:59 +0000
+Message-ID: <155253.c1014812075@nixpkgs.nixlore.dev>
+In-Reply-To: <155253@nixpkgs.nixlore.dev>
+References: <155253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155382#discussion_r786236325
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155253#issuecomment-1014812075
+X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -88,6 +88,13 @@ self: super: {
-> [...]
->    }) super.git-annex;
->  
-> +  hlint = super.hlint.overrideAttrs(oa: {
-> +    postInstall = ''
-> +      mkdir -p $out/share/man
-> +      cp data/hlint.1 $out/share/man
-> +      '';
-> +  });
+> The security issues are not very urgent, I assume?
 
-If you feel like it you could also use `install -Dm644 data/hlint.1 -t "$out/share/man"` to do directory creation and copying in one step.
+It depends on your threat model. I could argue for both sides — not to underestimate or not to over-panic. I cannot rule out that some of these may lead to more than denial of service (e.g. code execution) and some parties have assigned 8 out of 10. At the same time, I'm not aware of exploitability without large files and exploits beyond DoS are not something I know of. There is one individual on Twitter, who commented that one of these was a past zero-day of them, but I have not heard back from them, if they got more than DoS out of them. @vcunat does that answer the question?
