@@ -1,41 +1,67 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.{camlpdf,cpdf}:_2.4_=E2=86=92_2.5?=
-Date: Mon, 17 Jan 2022 08:26:41 +0000
-Message-ID: <155304@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.camlpdf:_2.4_=E2=86=92_2.5?=
+Date: Mon, 17 Jan 2022 08:26:42 +0000
+Message-ID: <155304.patch.26f746f58e64@nixpkgs.nixlore.dev>
+In-Reply-To: <155304@nixpkgs.nixlore.dev>
+References: <155304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155304/commits/26f746f58e640a52d5e10101f063bce334b06d00
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes & improvements: https://github.com/johnwhitington/camlpdf/blob/v2.5/Changes, https://github.com/johnwhitington/cpdf-source/blob/v2.5/Changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ocamlPackages.cpdf: 2.4 → 2.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155304
-base-commit: 4fa7c297f2b0cc61fc0ff927a70cce7c294795ff
+ pkgs/development/ocaml-modules/camlpdf/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/cpdf/default.nix    | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/camlpdf/default.nix b/pkgs/development/ocaml-modules/camlpdf/default.nix
+index f496ce91c826..3d79fa377a53 100644
+--- a/pkgs/development/ocaml-modules/camlpdf/default.nix
++++ b/pkgs/development/ocaml-modules/camlpdf/default.nix
+@@ -1,17 +1,17 @@
+ { lib, stdenv, fetchFromGitHub, which, ocaml, findlib }:
+ 
+-if !lib.versionAtLeast ocaml.version "4.02"
++if !lib.versionAtLeast ocaml.version "4.10"
+ then throw "camlpdf is not available for OCaml ${ocaml.version}"
+ else
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.4";
++  version = "2.5";
+   name = "ocaml${ocaml.version}-camlpdf-${version}";
+   src = fetchFromGitHub {
+     owner = "johnwhitington";
+     repo = "camlpdf";
+     rev = "v${version}";
+-    sha256 = "09kzrgmlxb567315p3fy59ba0kv7xhp548n9i3l4wf9n06p0ww9m";
++    sha256 = "sha256:1qmsa0xgi960y7r20mvf8hxiiml7l1908s4dm7nq262f19w51gsl";
+   };
+ 
+   buildInputs = [ which ocaml findlib ];
+diff --git a/pkgs/development/ocaml-modules/cpdf/default.nix b/pkgs/development/ocaml-modules/cpdf/default.nix
+index 2a0fae4a1dbb..d86c0d093247 100644
+--- a/pkgs/development/ocaml-modules/cpdf/default.nix
++++ b/pkgs/development/ocaml-modules/cpdf/default.nix
+@@ -4,7 +4,7 @@ if !lib.versionAtLeast ocaml.version "4.10"
+ then throw "cpdf is not available for OCaml ${ocaml.version}"
+ else
+ 
+-let version = "2.4"; in
++let version = "2.5"; in
+ 
+ stdenv.mkDerivation {
+   name = "ocaml${ocaml.version}-cpdf-${version}";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation {
+     owner = "johnwhitington";
+     repo = "cpdf-source";
+     rev = "v${version}";
+-    sha256 = "1a8lmfc76dr8x6pxgm4aypbys02pfma9yh4z3l1qxp2q1909na5l";
++    sha256 = "sha256:0ps6d78i5mp1gcigxfp9rxmjr1k00nkr37vllhr0rdyph97w41s1";
+   };
+ 
+   buildInputs = [ ocaml findlib ncurses ];
