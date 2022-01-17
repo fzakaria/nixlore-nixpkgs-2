@@ -1,29 +1,27 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: phoronix-test-suite-10.2.2: 1 advisory [5.4]
-Date: Mon, 17 Jan 2022 10:23:27 +0000
-Message-ID: <155342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
+Date: Mon, 17 Jan 2022 10:24:56 +0000
+Message-ID: <155290.rc785824721@nixpkgs.nixlore.dev>
+In-Reply-To: <155290.patch.639ff4f23c31@nixpkgs.nixlore.dev>
+References: <155290@nixpkgs.nixlore.dev> <155290.patch.639ff4f23c31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155342
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#discussion_r785824721
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=phoronix-test-suite&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=phoronix-test-suite+in%3Apath&type=Code)
+> diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +, fetchFromGitHub
+> +, buildPythonApplication
+> +, procps
+> +, writeShellScriptBin
+> +, findutils
+> +, input_remapper_version ? "1.3.0"
+> +, input_remapper_src_rev ? "76c3cadcfaa3f244d62bd911aa6642a86233ffa0"
+> +, input_remapper_src_hash ? "sha256-llSgPwCLY34sAmDEuF/w2qeXdPFLLo1MIPBmbxwZZ3k="
 
-* [ ] [CVE-2022-0157](https://nvd.nist.gov/vuln/detail/CVE-2022-0157) CVSSv3=5.4 (nixos-21.11)
-
-## CVE details
-
-### CVE-2022-0157
-
-phoronix-test-suite is vulnerable to Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')
-
------
-Scanned versions: nixos-21.11: 3ddd960a3b5.
-
-Cc @davidak
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/155342
+these are highly unusual. normally packages use these version verbatim and rely on `overrideAttrs` to change them.
