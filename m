@@ -1,117 +1,40 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/snapserver: don't open ports by default
-Date: Mon, 17 Jan 2022 21:57:22 +0000
-Message-ID: <155424.patch.0d49836dec33@nixpkgs.nixlore.dev>
-In-Reply-To: <155424@nixpkgs.nixlore.dev>
-References: <155424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cot: disable failing test
+Date: Mon, 17 Jan 2022 21:59:48 +0000
+Message-ID: <155425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155424/commits/0d49836dec33b6749c1775a48d019a4a52a41cc5
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155425
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../from_md/release-notes/rl-2205.section.xml |  9 ++++++++
- .../manual/release-notes/rl-2205.section.md   |  4 ++++
- nixos/modules/services/audio/snapserver.nix   | 22 +++++++++++++------
- nixos/tests/snapcast.nix                      |  1 +
- 4 files changed, 29 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Fix build (https://hydra.nixos.org/build/164496381)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index c8a942f2abb9..53cacda0d771 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -2333,6 +2333,15 @@
-           generating host-global NNCP configuration.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The option <literal>services.snapserver.openFirewall</literal>
-+          will no longer default to <literal>true</literal> starting
-+          with NixOS 22.11. Enable it explicitly if you need to control
-+          Snapserver remotely or connect streamig clients from other
-+          hosts.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
- </section>
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 809f6f9068eb..86383f85c45e 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -824,4 +824,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - The `programs.nncp` options were added for generating host-global NNCP configuration.
- 
-+- The option `services.snapserver.openFirewall` will no longer default to
-+  `true` starting with NixOS 22.11. Enable it explicitly if you need to control
-+  Snapserver remotely or connect streamig clients from other hosts.
-+
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
-index 6d5ce98df895..91d97a0b551e 100644
---- a/nixos/modules/services/audio/snapserver.nix
-+++ b/nixos/modules/services/audio/snapserver.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, ... }:
-+{ config, options, lib, pkgs, ... }:
- 
- with lib;
- 
-@@ -101,6 +101,8 @@ in {
- 
-       openFirewall = mkOption {
-         type = types.bool;
-+        # Make the behavior consistent with other services. Set the default to
-+        # false and remove the accompanying warning after NixOS 22.05 is released.
-         default = true;
-         description = ''
-           Whether to automatically open the specified ports in the firewall.
-@@ -273,10 +275,16 @@ in {
- 
-   config = mkIf cfg.enable {
- 
--    # https://github.com/badaix/snapcast/blob/98ac8b2fb7305084376607b59173ce4097c620d8/server/streamreader/stream_manager.cpp#L85
--    warnings = filter (w: w != "") (mapAttrsToList (k: v: if v.type == "spotify" then ''
--      services.snapserver.streams.${k}.type = "spotify" is deprecated, use services.snapserver.streams.${k}.type = "librespot" instead.
--    '' else "") cfg.streams);
-+    warnings =
-+      # https://github.com/badaix/snapcast/blob/98ac8b2fb7305084376607b59173ce4097c620d8/server/streamreader/stream_manager.cpp#L85
-+      filter (w: w != "") (mapAttrsToList (k: v: if v.type == "spotify" then ''
-+        services.snapserver.streams.${k}.type = "spotify" is deprecated, use services.snapserver.streams.${k}.type = "librespot" instead.
-+      '' else "") cfg.streams)
-+      # Remove this warning after NixOS 22.05 is released.
-+      ++ optional (options.services.snapserver.openFirewall.highestPrio >= (mkOptionDefault null).priority) ''
-+        services.snapserver.openFirewall will no longer default to true starting with NixOS 22.11.
-+        Enable it explicitly if you need to control Snapserver remotely.
-+      '';
- 
-     systemd.services.snapserver = {
-       after = [ "network.target" ];
-@@ -304,8 +312,8 @@ in {
- 
-     networking.firewall.allowedTCPPorts =
-       optionals cfg.openFirewall [ cfg.port ]
--      ++ optional cfg.tcp.enable cfg.tcp.port
--      ++ optional cfg.http.enable cfg.http.port;
-+      ++ optional (cfg.openFirewall && cfg.tcp.enable) cfg.tcp.port
-+      ++ optional (cfg.openFirewall && cfg.http.enable) cfg.http.port;
-   };
- 
-   meta = {
-diff --git a/nixos/tests/snapcast.nix b/nixos/tests/snapcast.nix
-index 30b8343e2ffe..9b62e4724e75 100644
---- a/nixos/tests/snapcast.nix
-+++ b/nixos/tests/snapcast.nix
-@@ -19,6 +19,7 @@ in {
-         port = port;
-         tcp.port = tcpPort;
-         http.port = httpPort;
-+        openFirewall = true;
-         buffer = bufferSize;
-         streams = {
-           mpd = {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155425
+base-commit: 9ef57dfac71a134056e5eeb43fafb0277cc39fa6
