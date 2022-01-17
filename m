@@ -1,65 +1,39 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: vim-8.2.3877: 8 advisories [7.8]
-Date: Mon, 17 Jan 2022 10:28:53 +0000
-Message-ID: <155354@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 110: wasm3-0.5.0: 3 advisories [5.5]
+Date: Mon, 17 Jan 2022 10:28:55 +0000
+Message-ID: <155355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155355
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=vim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vim+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=wasm3&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=wasm3+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-4173](https://nvd.nist.gov/vuln/detail/CVE-2021-4173) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2021-4187](https://nvd.nist.gov/vuln/detail/CVE-2021-4187) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2021-4192](https://nvd.nist.gov/vuln/detail/CVE-2021-4192) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2022-0128](https://nvd.nist.gov/vuln/detail/CVE-2022-0128) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2021-4166](https://nvd.nist.gov/vuln/detail/CVE-2021-4166) CVSSv3=7.1 (nixos-unstable)
-* [ ] [CVE-2021-4193](https://nvd.nist.gov/vuln/detail/CVE-2021-4193) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2022-0156](https://nvd.nist.gov/vuln/detail/CVE-2022-0156) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2022-0158](https://nvd.nist.gov/vuln/detail/CVE-2022-0158) CVSSv3=3.3 (nixos-unstable)
+* [ ] [CVE-2021-45929](https://nvd.nist.gov/vuln/detail/CVE-2021-45929) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-45946](https://nvd.nist.gov/vuln/detail/CVE-2021-45946) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-45947](https://nvd.nist.gov/vuln/detail/CVE-2021-45947) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-4173
+### CVE-2021-45929
 
-vim is vulnerable to Use After Free
+Wasm3 0.5.0 has an out-of-bounds write in CompileBlock (called from CompileElseBlock and Compile_If).
 
-### CVE-2021-4187
+### CVE-2021-45946
 
-vim is vulnerable to Use After Free
+Wasm3 0.5.0 has an out-of-bounds write in CompileBlock (called from Compile_LoopOrBlock and CompileBlockStatements).
 
-### CVE-2021-4192
+### CVE-2021-45947
 
-vim is vulnerable to Use After Free
-
-### CVE-2022-0128
-
-vim is vulnerable to Out-of-bounds Read
-
-### CVE-2021-4166
-
-vim is vulnerable to Out-of-bounds Read
-
-### CVE-2021-4193
-
-vim is vulnerable to Out-of-bounds Read
-
-### CVE-2022-0156
-
-vim is vulnerable to Use After Free
-
-### CVE-2022-0158
-
-vim is vulnerable to Heap-based Buffer Overflow
+Wasm3 0.5.0 has an out-of-bounds write in Runtime_Release (called from EvaluateExpression and InitDataSegments).
 
 -----
-Scanned versions: nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 3ddd960a3b5; nixos-unstable: 5aaed40d22f.
 
-Cc @equirosa
-Cc @lovek323
+Cc @malbarbo
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/155354
+GitHub: https://github.com/NixOS/nixpkgs/issues/155355
