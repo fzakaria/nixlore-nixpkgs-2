@@ -1,35 +1,18 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
-Date: Mon, 17 Jan 2022 17:48:02 +0000
-Message-ID: <155395.rc786211549@nixpkgs.nixlore.dev>
-In-Reply-To: <155395.patch.4a403f9e3392@nixpkgs.nixlore.dev>
-References: <155395@nixpkgs.nixlore.dev> <155395.patch.4a403f9e3392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mlterm: 3.9.1 -> 3.9.2
+Date: Mon, 17 Jan 2022 17:48:14 +0000
+Message-ID: <155239.c1014775861@nixpkgs.nixlore.dev>
+In-Reply-To: <155239@nixpkgs.nixlore.dev>
+References: <155239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155395#discussion_r786211549
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155239#issuecomment-1014775861
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/planetaryannihilation/default.nix b/pkgs/games/planetaryannihilation/default.nix
-> @@ -16,7 +16,8 @@ assert ((config.planetary_annihilation or null).sha256 or null) != null;
->  */
->  
->  stdenv.mkDerivation {
-> -  name = "planetary-annihalation";
-> +  pname = "planetary-annihalation";
-> +  version = "62857";
->  
->    src = fetchurl {
+Honestly, I am not sure why `octavePackages.miscellaneous` depends on mlterm any more.
+I just manually ran the test suite for miscellaneous with mlterm removed, and everything passed. I think it may be a left over dependency from when I was putting the definitions together and I forgot to remove this one when merging into master.
 
-We can use the following and drop the `config` stuff completely.
-
-
-```
-  src = requireFile {
-    message = "This file has to be downloaded manually via nix-prefetch-url.";
-    name = "PA_Linux_${version}.tar.bz2";
-    sha256 = "0imi3k5144dsn3ka9khx3dj76klkw46ga7m6rddqjk4yslwabh3k";
-  };
-```
+Based on the lack of change in test results, I think it is safe to remove mlterm as a `buildInput` for miscellaneous.
