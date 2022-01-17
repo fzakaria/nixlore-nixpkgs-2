@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mlterm: 3.9.1 -> 3.9.2
-Date: Mon, 17 Jan 2022 12:04:36 +0000
-Message-ID: <155239.c1014448445@nixpkgs.nixlore.dev>
-In-Reply-To: <155239@nixpkgs.nixlore.dev>
-References: <155239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.html-sanitizer: 1.9.2 -> 1.9.3
+Date: Mon, 17 Jan 2022 12:05:26 +0000
+Message-ID: <155210.merged.1642421126@nixpkgs.nixlore.dev>
+In-Reply-To: <155210@nixpkgs.nixlore.dev>
+References: <155210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155239#issuecomment-1014448445
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155210
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mlterm octavePackages.miscellaneous
+Merged into staging as d80624e31fe8c4f960a59627127d7bf26ed97ab0.
