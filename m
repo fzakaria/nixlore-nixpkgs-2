@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.socketio-client: init at 0.7.2
-Date: Mon, 17 Jan 2022 09:26:56 +0000
-Message-ID: <155269.rc785776947@nixpkgs.nixlore.dev>
-In-Reply-To: <155269.patch.fea4aa8a268b@nixpkgs.nixlore.dev>
-References: <155269@nixpkgs.nixlore.dev> <155269.patch.fea4aa8a268b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.build: ignore DeprecationWarning
+Date: Mon, 17 Jan 2022 09:28:00 +0000
+Message-ID: <155302.r854078917@nixpkgs.nixlore.dev>
+In-Reply-To: <155302@nixpkgs.nixlore.dev>
+References: <155302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155269#discussion_r785776947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155302#pullrequestreview-854078917
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/socketio-client/default.nix b/pkgs/development/python-modules/socketio-client/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  checkInputs = [
-> +    coverage
-> +    nose
-> +  ];
-> +
-> +  # Perform networking tests.
-> +  doCheck = false;
+Approved.
 
-Missing pythonImportsCheck
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
