@@ -1,30 +1,42 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: glibc-2.33-62: 1 advisory [7.5]
-Date: Mon, 17 Jan 2022 10:17:43 +0000
-Message-ID: <155323@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 110: go-1.15.15: 2 advisories [7.5]
+Date: Mon, 17 Jan 2022 10:17:45 +0000
+Message-ID: <155324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155324
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=glibc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=glibc+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-38604](https://nvd.nist.gov/vuln/detail/CVE-2021-38604) CVSSv3=7.5 (nixos-21.11)
+* [ ] [CVE-2021-44716](https://nvd.nist.gov/vuln/detail/CVE-2021-44716) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-44717](https://nvd.nist.gov/vuln/detail/CVE-2021-44717) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-38604
+### CVE-2021-44716
 
-In librt in the GNU C Library (aka glibc) through 2.34, sysdeps/unix/sysv/linux/mq_notify.c mishandles certain NOTIFY_REMOVED data, leading to a NULL pointer dereference. NOTE: this vulnerability was introduced as a side effect of the CVE-2021-33574 fix.
+net/http in Go before 1.16.12 and 1.17.x before 1.17.5 allows uncontrolled memory consumption in the header canonicalization cache via HTTP/2 requests.
+
+### CVE-2021-44717
+
+Go before 1.16.12 and 1.17.x before 1.17.5 on UNIX allows write operations to an unintended file or unintended network connection as a consequence of erroneous closing of file descriptor 0 after file-descriptor exhaustion.
 
 -----
-Scanned versions: nixos-21.11: 3ddd960a3b5.
+Scanned versions: nixos-21.11: 3ddd960a3b5; nixos-unstable: 5aaed40d22f.
 
-Cc @edolstra
-Cc @ma27
+Cc @Frostman
+Cc @c00w
+Cc @cstrahan
+Cc @kalbasit
+Cc @mdlayher
+Cc @mic92
+Cc @orivej
+Cc @rvolosatovs
+Cc @zowoq
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/155323
+GitHub: https://github.com/NixOS/nixpkgs/issues/155324
