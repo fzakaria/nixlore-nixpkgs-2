@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.spacy: 3.2.1 fix
-Date: Mon, 17 Jan 2022 04:55:02 +0000
-Message-ID: <153771.c1014141000@nixpkgs.nixlore.dev>
-In-Reply-To: <153771@nixpkgs.nixlore.dev>
-References: <153771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polymc: init at 1.0.4
+Date: Mon, 17 Jan 2022 05:43:55 +0000
+Message-ID: <154051.c1014161562@nixpkgs.nixlore.dev>
+In-Reply-To: <154051@nixpkgs.nixlore.dev>
+References: <154051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153771#issuecomment-1014141000
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154051#issuecomment-1014161562
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`spacy` broken again on master caused by `thinc`.
+Okay, I see what's going on here. I think the desktop file you're looking at comes from the PolyMC source repo and isn't the one from this package. Admittedly, I don't use desktop launchers and didn't test this myself which I should do in the future.
+
+I'll take a look at this and open a PR this week to fix it.
