@@ -1,27 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethercalc: new package and service
-Date: Mon, 17 Jan 2022 13:26:25 +0000
-Message-ID: <155252.rc786004179@nixpkgs.nixlore.dev>
-In-Reply-To: <155252.rc785487591@nixpkgs.nixlore.dev>
-References: <155252@nixpkgs.nixlore.dev> <155252.rc785487591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] hostapd/wpa_supplicant: SAE/EAP-pwd side-channel attack update 2
+Date: Mon, 17 Jan 2022 13:27:52 +0000
+Message-ID: <155268.c1014540122@nixpkgs.nixlore.dev>
+In-Reply-To: <155268@nixpkgs.nixlore.dev>
+References: <155268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155252#discussion_r786004179
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155268#issuecomment-1014540122
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/ethercalc/default.nix b/pkgs/servers/web-apps/ethercalc/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  ethercalc = lib.head (lib.attrValues nodePackages);
-> +
-> +  combined = ethercalc.override {
-> +    meta = with lib; {
-> +      description = "Online collaborative spreadsheet";
-> +      license = licenses.free;
-
-Will do so! (though probably not today)
+Nit: Is there a particular reason to choose `fetchurl` over `fetchpatch` here?
