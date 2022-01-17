@@ -1,19 +1,17 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fceux: 2.6.0 -> 2.6.1
-Date: Mon, 17 Jan 2022 21:17:12 +0000
-Message-ID: <155404.c1014891545@nixpkgs.nixlore.dev>
-In-Reply-To: <155404@nixpkgs.nixlore.dev>
-References: <155404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.4.2 -> 2.4.3 (security)
+Date: Mon, 17 Jan 2022 21:17:41 +0000
+Message-ID: <155253.r854786892@nixpkgs.nixlore.dev>
+In-Reply-To: <155253@nixpkgs.nixlore.dev>
+References: <155253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155404#issuecomment-1014891545
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155253#pullrequestreview-854786892
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- fceux
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
