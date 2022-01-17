@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iconnconfig: init at 0.5.2-beta
-Date: Thu, 06 Jan 2022 02:24:49 +0000
-Message-ID: <99598.c1006233408@nixpkgs.nixlore.dev>
-In-Reply-To: <99598@nixpkgs.nixlore.dev>
-References: <99598@nixpkgs.nixlore.dev>
+Subject: Re: noto-fonts-cjk doesn't include serif fonts
+Date: Mon, 17 Jan 2022 10:23:40 +0000
+Message-ID: <99940.closed.1642415020@nixpkgs.nixlore.dev>
+In-Reply-To: <99940@nixpkgs.nixlore.dev>
+References: <99940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99598#issuecomment-1006233408
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99940
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
