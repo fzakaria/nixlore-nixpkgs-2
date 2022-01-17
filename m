@@ -1,15 +1,15 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Regressions due to a boost bump
-Date: Sun, 16 Jan 2022 21:12:42 +0000
-Message-ID: <151469.c1013953438@nixpkgs.nixlore.dev>
-In-Reply-To: <151469@nixpkgs.nixlore.dev>
-References: <151469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.4.1 -> 2.4.2
+Date: Mon, 17 Jan 2022 13:26:46 +0000
+Message-ID: <151445.c1014538495@nixpkgs.nixlore.dev>
+In-Reply-To: <151445@nixpkgs.nixlore.dev>
+References: <151445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151469#issuecomment-1013953438
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151445#issuecomment-1014538495
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, that would be why, thanks.  Nevertheless, the binary exhibits the same problem described in that issue in interactive use.
+Cannot read property 'match' of null
