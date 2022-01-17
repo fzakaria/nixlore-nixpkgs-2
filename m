@@ -1,29 +1,29 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dash: add test
-Date: Mon, 17 Jan 2022 11:49:42 +0000
-Message-ID: <155362.rc785907777@nixpkgs.nixlore.dev>
-In-Reply-To: <155362.patch.ce00fa6d26ec@nixpkgs.nixlore.dev>
-References: <155362@nixpkgs.nixlore.dev> <155362.patch.ce00fa6d26ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monitor: 0.11.0 -> 0.12.0
+Date: Mon, 17 Jan 2022 11:55:06 +0000
+Message-ID: <155359.rc785914547@nixpkgs.nixlore.dev>
+In-Reply-To: <155359.patch.d35021fc314f@nixpkgs.nixlore.dev>
+References: <155359@nixpkgs.nixlore.dev> <155359.patch.d35021fc314f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155362#discussion_r785907777
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155359#discussion_r785914547
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/dash/default.nix b/pkgs/shells/dash/default.nix
-> @@ -52,5 +54,13 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/system/monitor/default.nix b/pkgs/applications/system/monitor/default.nix
+> @@ -53,8 +56,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +    libX11
+> +    libXext
+> +    libXNVCtrl
+>    ];
 >  
->    passthru = {
->      shellPath = "/bin/dash";
-> +    tests = {
-> +      "execute-simple-command" = runCommand "${pname}-execute-simple-command" { } ''
-> +        mkdir $out
-> +        ${dash}/bin/dash -c 'echo "Hello World!"' > $out/success
+> +  NIX_LDFLAGS = "-lXext";
+> +
+> +  mesonFlags = "-Dindicator-wingpanel=enabled";
 
 ```suggestion
-        ${dash}/bin/dash -c 'echo "Hello World!" > $out/success'
+  mesonFlags = [ "-Dindicator-wingpanel=enabled" ];
 ```
-
-Might as well use shell redirection from within dash
