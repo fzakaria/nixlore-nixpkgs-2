@@ -1,15 +1,17 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaml-merge: unstable-2016-02-16 -> unstable-2022-01-12
-Date: Mon, 17 Jan 2022 01:33:49 +0000
-Message-ID: <155218.c1014057670@nixpkgs.nixlore.dev>
-In-Reply-To: <155218@nixpkgs.nixlore.dev>
-References: <155218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
+Date: Mon, 17 Jan 2022 01:34:12 +0000
+Message-ID: <155290.c1014057831@nixpkgs.nixlore.dev>
+In-Reply-To: <155290@nixpkgs.nixlore.dev>
+References: <155290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155218#issuecomment-1014057670
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#issuecomment-1014057831
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also works and solves it for me.
+Not sure if I put the module in the appropriate place.
+
+There's a FIXME there that needs investigating, I think it's this issue https://github.com/sezanzeb/input-remapper/issues/140
