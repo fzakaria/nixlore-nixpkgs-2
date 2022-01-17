@@ -1,34 +1,15 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hydra-init fails if sudo is disabled
-Date: Mon, 17 Jan 2022 10:44:22 +0000
-Message-ID: <155357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-21.11] keycloak: 15.1.0 -> 16.1.0 + module improvements
+Date: Mon, 17 Jan 2022 10:45:46 +0000
+Message-ID: <155201.merged.1642416346@nixpkgs.nixlore.dev>
+In-Reply-To: <155201@nixpkgs.nixlore.dev>
+References: <155201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155357
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155201
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-hydra-init (and the rest of hydra) fails if sudo is disabled.
-
-```
-systemd[1]: Starting hydra-init.service...
-sudo[2278042]:     root : unable to stat /etc/sudoers : No such file or directory ; PWD=/ ; USER=postgres ;
-hydra-init-pre-start[2278042]: sudo: unable to stat /etc/sudoers: No such file or directory
-hydra-init-pre-start[2278042]: sudo: no valid sudoers sources found, quitting
-hydra-init-pre-start[2278042]: sudo: error initializing audit plugin sudoers_audit
-systemd[1]: hydra-init.service: Control process exited, code=exited, status=1/FAILURE
-```
-
-### Steps To Reproduce
-Install hydra and set ``security.sudo.enable = false``
-
-### Expected behavior
-Hydra works.
-
-NixOS 21.11
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/155357
+Merged into release-21.11 as b28d5bc405694cfc100811c62dc01cae8c8d6137.
