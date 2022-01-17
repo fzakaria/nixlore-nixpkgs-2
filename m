@@ -1,15 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/update.nix: use ascii arrow
-Date: Mon, 17 Jan 2022 17:19:14 +0000
-Message-ID: <155309.c1014753891@nixpkgs.nixlore.dev>
-In-Reply-To: <155309@nixpkgs.nixlore.dev>
-References: <155309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape: fix line spacing problem
+Date: Mon, 17 Jan 2022 17:20:49 +0000
+Message-ID: <155364.r854658355@nixpkgs.nixlore.dev>
+In-Reply-To: <155364@nixpkgs.nixlore.dev>
+References: <155364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155309#issuecomment-1014753891
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155364#pullrequestreview-854658355
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd much prefer an unaligned arrow I can just type than a unicode character I need to go look up
+Approved.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
