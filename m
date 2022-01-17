@@ -1,40 +1,35 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
-Date: Mon, 17 Jan 2022 01:30:06 +0000
-Message-ID: <155290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add LunNova
+Date: Mon, 17 Jan 2022 01:30:07 +0000
+Message-ID: <155290.patch.fbc2b41e3e9d@nixpkgs.nixlore.dev>
+In-Reply-To: <155290@nixpkgs.nixlore.dev>
+References: <155290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290/commits/fbc2b41e3e9d7c24a11d10fe8e4b5c7dab47febb
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add [input-remapper](https://github.com/sezanzeb/input-remapper) package and module to allow remapping keys on most input devices.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (but emulated)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155290
-base-commit: ec5bab977a2ec7394a876b3f992fe4bd5fd6c3ef
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ca162d3ddba7..adeadd7be490 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7058,6 +7058,12 @@
+     githubId = 30698906;
+     name = "Luna D Dragon";
+   };
++  LunNova = {
++    email = "nixpkgs-maintainer@lunnova.dev";
++    github = "LunNova";
++    githubId = 782440;
++    name = "Luna Nova";
++  };
+   lionello = {
+     email = "lio@lunesu.com";
+     github = "lionello";
