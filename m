@@ -1,47 +1,54 @@
-From: "piyush-kurur" <piyush-kurur@users.noreply.github.com>
+From: "Piyush P Kurur" <ppk@iitpkd.ac.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Override parallel build of raaz due to backpack issues
-Date: Mon, 17 Jan 2022 11:03:37 +0000
-Message-ID: <155361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.raaz: disable parallel building
+Date: Mon, 17 Jan 2022 11:03:38 +0000
+Message-ID: <155361.patch.c223d76995ff@nixpkgs.nixlore.dev>
+In-Reply-To: <155361@nixpkgs.nixlore.dev>
+References: <155361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155361/commits/c223d76995ff1d47156069833a808e2035dff2a5
 X-GitHub-Login: piyush-kurur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To ensure that the haskell raaz package starts building. The reason that it fails building is the following
-
-1. Raaz uses backpack, the haskell languages mixin based module system for
-    organising` code, however
-
-2. This sometimes does not work well with some settings of the compiler/cabal-install
-     as this ticket shows <https://gitlab.haskell.org/ghc/ghc/-/issues/17188>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Parallel builds seems to interfere with backpack type checking.
+See: https://gitlab.haskell.org/ghc/ghc/-/issues/17188 for more details.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155361
-base-commit: 3207a7988344d6b793a4480766952b16ddff3390
+ .../haskell-modules/configuration-common.nix           | 10 ++++++++++
+ .../configuration-hackage2nix/broken.yaml              |  1 -
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index cff4b641b31b..7931b2da8f06 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2216,6 +2216,16 @@ self: super: {
+   # Invalid CPP in test suite: https://github.com/cdornan/memory-cd/issues/1
+   memory-cd = dontCheck super.memory-cd;
+ 
++  # raaz-0.3 onwards uses backpack and it does not play nicely with
++  # parallel builds using -j
++  #
++  # See: https://gitlab.haskell.org/ghc/ghc/-/issues/17188
++  #
++  # Overwrite the build cores
++  raaz = overrideCabal (drv: {
++    enableParallelBuilding = false;
++  }) super.raaz;
++
+   # https://github.com/andreymulik/sdp/issues/3
+   sdp = disableLibraryProfiling super.sdp;
+   sdp-binary = disableLibraryProfiling super.sdp-binary;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 0919e1675059..1a2584f51c0c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4010,7 +4010,6 @@ broken-packages:
+   - quiver
+   - quokka
+   - quoridor-hs
+-  - raaz
+   - RabbitMQ
+   - rad
+   - radian
