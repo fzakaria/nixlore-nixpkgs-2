@@ -1,29 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: solr-8.6.3: 1 advisory [9.8]
-Date: Mon, 17 Jan 2022 10:28:43 +0000
-Message-ID: <155350@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 110: solr-8.6.3: 1 advisory [9.8]
+Date: Mon, 17 Jan 2022 10:28:44 +0000
+Message-ID: <155350.c1014366875@nixpkgs.nixlore.dev>
+In-Reply-To: <155350@nixpkgs.nixlore.dev>
+References: <155350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155350#issuecomment-1014366875
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=solr&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=solr+in%3Apath&type=Code)
-
-* [ ] [CVE-2021-44548](https://nvd.nist.gov/vuln/detail/CVE-2021-44548) CVSSv3=9.8 (nixos-21.11, nixos-unstable)
-
-## CVE details
-
-### CVE-2021-44548
-
-An Improper Input Validation vulnerability in DataImportHandler of Apache Solr allows an attacker to provide a Windows UNC path resulting in an SMB network call being made from the Solr host to another host on the network. If the attacker has wider access to the network, this may lead to SMB attacks, which may result in: * The exfiltration of sensitive data such as OS user hashes (NTLM/LM hashes), * In case of misconfigured systems, SMB Relay Attacks which can lead to user impersonation on SMB Shares or, in a worse-case scenario, Remote Code Execution This issue affects all Apache Solr versions prior to 8.11.1. This issue only affects Windows.
-
------
-Scanned versions: nixos-21.11: 3ddd960a3b5; nixos-unstable: 5aaed40d22f.
-
-Cc @aanderse
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/155350
+See also: #124680
