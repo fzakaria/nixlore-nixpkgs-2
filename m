@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.openai: init at 0.11.4
-Date: Sun, 16 Jan 2022 23:00:01 +0000
-Message-ID: <147185.rc785533708@nixpkgs.nixlore.dev>
-In-Reply-To: <147185.rc770466904@nixpkgs.nixlore.dev>
-References: <147185@nixpkgs.nixlore.dev> <147185.rc770466904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xxh: init at 0.8.8
+Date: Mon, 17 Jan 2022 09:59:59 +0000
+Message-ID: <147189.rc785804182@nixpkgs.nixlore.dev>
+In-Reply-To: <147189.patch.45db27da2ee6@nixpkgs.nixlore.dev>
+References: <147189@nixpkgs.nixlore.dev> <147189.patch.45db27da2ee6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147185#discussion_r785533708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147189#discussion_r785804182
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/nixos/tests/xxh.nix b/nixos/tests/xxh.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +    rev = "v${version}";
-> +    sha256 = "O2O4+GkyMyAxJqMNgiyPKoSXeJk0HGAst02QV6c9mJs=";
-> +  };
+> +        owner = "xxh";
+> +        repo = "xxh-shell-zsh";
+> +        # gets rarely updated, we can then just replace the hash
+> +        rev = "91e1f84f8d6e0852c3235d4813f341230cac439f";
+> +        sha256 = "sha256-Y1FrIRxTd0yooK+ZzKcCd6bLSy5E2fRXYAzrIsm7rIc=";
+> +      };
 > +
-> +  propagatedBuildInputs = [
-> +    openpyxl
-> +    pandas
-> +    pandas-stubs
+> +      patchPhase = ''
 
-I don't know how we generally handle this.
+```suggestion
+      postPatch = ''
+```
