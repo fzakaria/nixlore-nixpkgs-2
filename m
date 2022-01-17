@@ -1,55 +1,54 @@
 From: "brenix" <brenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vimPlugins.switch-vim: init at 2021-09-29
-Date: Mon, 17 Jan 2022 23:36:10 +0000
-Message-ID: <155432.patch.45fb0f90a549@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vimPlugins.Navigator-nvim: init at 2021-11-18
+Date: Mon, 17 Jan 2022 23:36:11 +0000
+Message-ID: <155432.patch.5c79054b9895@nixpkgs.nixlore.dev>
 In-Reply-To: <155432@nixpkgs.nixlore.dev>
 References: <155432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155432/commits/45fb0f90a5490077842b0e5decac691d42b766f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155432/commits/5c79054b9895f4a240839802aceaed3fbd11895e
 X-GitHub-Login: brenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 13 +++++++++++++
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 14 insertions(+)
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index fa4861b25b8f..4904407fce6d 100644
+index 4904407fce6d..4a1a68b08ed0 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -6085,6 +6085,19 @@ final: prev:
-     meta.homepage = "https://github.com/keith/swift.vim/";
+@@ -3549,6 +3549,18 @@ final: prev:
+     meta.homepage = "https://github.com/shaunsingh/moonlight.nvim/";
    };
  
-+  switch-vim = buildVimPluginFrom2Nix {
-+    pname = "switch.vim";
-+    version = "2021-09-29";
++  Navigator-nvim = buildVimPluginFrom2Nix {
++    pname = "Navigator.nvim";
++    version = "2021-11-18";
 +    src = fetchFromGitHub {
-+      owner = "AndrewRadev";
-+      repo = "switch.vim";
-+      rev = "900c5d3ee79b1771c5e07bf7290068ea35881756";
-+      sha256 = "0fqvwlf01v7bpsmb3ssqw1kbpvfrk7qvrwxsy4y1bnm60kvnqb7a";
-+      fetchSubmodules = true;
++      owner = "numToStr";
++      repo = "Navigator.nvim";
++      rev = "f7b689d72649e1d5132116c76ac2ad8b97c210d4";
++      sha256 = "17yfc7ss9yslf8dvwl0vi3mdpcxp5j1g6dc8qrz20v2dx8hjxd1q";
 +    };
-+    meta.homepage = "https://github.com/AndrewRadev/switch.vim/";
++    meta.homepage = "https://github.com/numToStr/Navigator.nvim/";
 +  };
 +
-   symbols-outline-nvim = buildVimPluginFrom2Nix {
-     pname = "symbols-outline.nvim";
-     version = "2021-12-09";
+   ncm2 = buildVimPluginFrom2Nix {
+     pname = "ncm2";
+     version = "2021-10-08";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 8af9f09d042d..8dc69ddb3b0d 100644
+index 8dc69ddb3b0d..6e7126ad8b95 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -23,6 +23,7 @@ andrep/vimacs
- andreshazard/vim-logreview
- AndrewRadev/sideways.vim
- AndrewRadev/splitjoin.vim
-+AndrewRadev/switch.vim
- AndrewRadev/tagalong.vim
- andsild/peskcolor.vim
- andviro/flake8-vim
+@@ -557,6 +557,7 @@ ntpeters/vim-better-whitespace
+ numirias/semshi
+ numtostr/comment.nvim
+ numToStr/FTerm.nvim
++numToStr/Navigator.nvim
+ nvie/vim-flake8
+ nvim-lua/completion-nvim
+ nvim-lua/diagnostic-nvim
