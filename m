@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.18.3 -> 0.18.5
-Date: Sat, 15 Jan 2022 18:46:00 +0000
-Message-ID: <148915.merged.1642272360@nixpkgs.nixlore.dev>
-In-Reply-To: <148915@nixpkgs.nixlore.dev>
-References: <148915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alps: init at 2021-09-29
+Date: Mon, 17 Jan 2022 19:48:51 +0000
+Message-ID: <148674.rc786261183@nixpkgs.nixlore.dev>
+In-Reply-To: <148674.patch.6782373cf32a@nixpkgs.nixlore.dev>
+References: <148674@nixpkgs.nixlore.dev> <148674.patch.6782373cf32a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148915
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148674#discussion_r786261183
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8988dd1d036dfa0291c6077e0163b606bb18be9.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4455,6 +4455,16 @@
+>      githubId = 1621335;
+>      name = "Andrew Trachenko";
+>    };
+> +  gordias = {
+
+If it's preferable to separate this out into its own PR, I'd be happy to do that.
