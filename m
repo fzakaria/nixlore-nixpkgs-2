@@ -1,26 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.socketio-client: init at 0.7.2
-Date: Mon, 17 Jan 2022 10:04:36 +0000
-Message-ID: <155269.rc785807907@nixpkgs.nixlore.dev>
-In-Reply-To: <155269.patch.fea4aa8a268b@nixpkgs.nixlore.dev>
-References: <155269@nixpkgs.nixlore.dev> <155269.patch.fea4aa8a268b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/chromium: Add DefaultSearchProviderEnabled option
+Date: Mon, 17 Jan 2022 10:06:24 +0000
+Message-ID: <155139.merged.1642413984@nixpkgs.nixlore.dev>
+In-Reply-To: <155139@nixpkgs.nixlore.dev>
+References: <155139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155269#discussion_r785807907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155139
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/socketio-client/default.nix b/pkgs/development/python-modules/socketio-client/default.nix
-> @@ -0,0 +1,42 @@
-> +{ lib
-> +, buildPythonPackage
-> +, requests
-> +, six
-> +, websocket-client
-> +, coverage
-> +, nose
-
-```suggestion
-```
+Merged into master as 1f82dc8d9b5b103df12fef90ce51d9d4c99286b6.
