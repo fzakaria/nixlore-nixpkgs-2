@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma does not pass color theme to gtk 4 apps
-Date: Mon, 17 Jan 2022 20:54:50 +0000
-Message-ID: <155293.c1014879474@nixpkgs.nixlore.dev>
-In-Reply-To: <155293@nixpkgs.nixlore.dev>
-References: <155293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mwdblib: 3.4.1 -> 4.1.0
+Date: Mon, 17 Jan 2022 20:58:23 +0000
+Message-ID: <155410.c1014881043@nixpkgs.nixlore.dev>
+In-Reply-To: <155410@nixpkgs.nixlore.dev>
+References: <155410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155293#issuecomment-1014879474
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155410#issuecomment-1014881043
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've submitted https://bugs.kde.org/show_bug.cgi?id=448675
+`karton-mwdb-reporter` has to be updated.
