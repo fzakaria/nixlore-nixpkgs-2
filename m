@@ -1,15 +1,26 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] lighttpd: add patch for CVE-2022-22707
-Date: Mon, 17 Jan 2022 19:15:39 +0000
-Message-ID: <155277.merged.1642446939@nixpkgs.nixlore.dev>
-In-Reply-To: <155277@nixpkgs.nixlore.dev>
-References: <155277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
+Date: Mon, 17 Jan 2022 19:16:56 +0000
+Message-ID: <155395.rc786248944@nixpkgs.nixlore.dev>
+In-Reply-To: <155395.rc786211549@nixpkgs.nixlore.dev>
+References: <155395@nixpkgs.nixlore.dev> <155395.rc786211549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155277
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155395#discussion_r786248944
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 47748f3fd3f28ac1b2333f7193ca6551039a1e32.
+> diff --git a/pkgs/games/planetaryannihilation/default.nix b/pkgs/games/planetaryannihilation/default.nix
+> @@ -16,7 +16,8 @@ assert ((config.planetary_annihilation or null).sha256 or null) != null;
+>  */
+>  
+>  stdenv.mkDerivation {
+> -  name = "planetary-annihalation";
+> +  pname = "planetary-annihalation";
+> +  version = "62857";
+>  
+>    src = fetchurl {
+
+should be fixed
