@@ -1,33 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: link zsh-5.8 to zsh
-Date: Mon, 17 Jan 2022 15:02:30 +0000
-Message-ID: <155383.c1014633636@nixpkgs.nixlore.dev>
-In-Reply-To: <155383@nixpkgs.nixlore.dev>
-References: <155383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.resolvelib: 0.5.5 -> 0.8.1
+Date: Mon, 17 Jan 2022 15:02:38 +0000
+Message-ID: <155380.c1014633761@nixpkgs.nixlore.dev>
+In-Reply-To: <155380@nixpkgs.nixlore.dev>
+References: <155380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155383#issuecomment-1014633636
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155380#issuecomment-1014633761
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155383` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- aliceml
-- timedoctor
-
-  10 packages built:
-
-- edid-generator
-- gitstatus
-- grml-zsh-config
-- passExtensions.pass-tomb
-- tomb
-- zsh
-- zsh-autosuggestions
-- zsh-powerlevel10k
-- zsh-syntax-highlighting
-- zthrottle
+in `python-packages.nix` we do not allow multiple versions of the same package that could end up in the runtime closure. So, if pdm is used as a library (which is why it would go in `python-packages.nix`) there is no option but having one broken package.
