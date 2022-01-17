@@ -1,70 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: vim-8.2.3451: 9 advisories [7.8]
-Date: Mon, 17 Jan 2022 10:28:50 +0000
-Message-ID: <155353@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 110: vim-8.2.3451: 9 advisories [7.8]
+Date: Mon, 17 Jan 2022 10:28:51 +0000
+Message-ID: <155353.c1014366992@nixpkgs.nixlore.dev>
+In-Reply-To: <155353@nixpkgs.nixlore.dev>
+References: <155353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155353#issuecomment-1014366992
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=vim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vim+in%3Apath&type=Code)
-
-* [ ] [CVE-2021-4136](https://nvd.nist.gov/vuln/detail/CVE-2021-4136) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2021-4173](https://nvd.nist.gov/vuln/detail/CVE-2021-4173) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2021-4187](https://nvd.nist.gov/vuln/detail/CVE-2021-4187) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2021-4192](https://nvd.nist.gov/vuln/detail/CVE-2021-4192) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2022-0128](https://nvd.nist.gov/vuln/detail/CVE-2022-0128) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2021-4166](https://nvd.nist.gov/vuln/detail/CVE-2021-4166) CVSSv3=7.1 (nixos-21.11)
-* [ ] [CVE-2021-4193](https://nvd.nist.gov/vuln/detail/CVE-2021-4193) CVSSv3=5.5 (nixos-21.11)
-* [ ] [CVE-2022-0156](https://nvd.nist.gov/vuln/detail/CVE-2022-0156) CVSSv3=5.5 (nixos-21.11)
-* [ ] [CVE-2022-0158](https://nvd.nist.gov/vuln/detail/CVE-2022-0158) CVSSv3=3.3 (nixos-21.11)
-
-## CVE details
-
-### CVE-2021-4136
-
-vim is vulnerable to Heap-based Buffer Overflow
-
-### CVE-2021-4173
-
-vim is vulnerable to Use After Free
-
-### CVE-2021-4187
-
-vim is vulnerable to Use After Free
-
-### CVE-2021-4192
-
-vim is vulnerable to Use After Free
-
-### CVE-2022-0128
-
-vim is vulnerable to Out-of-bounds Read
-
-### CVE-2021-4166
-
-vim is vulnerable to Out-of-bounds Read
-
-### CVE-2021-4193
-
-vim is vulnerable to Out-of-bounds Read
-
-### CVE-2022-0156
-
-vim is vulnerable to Use After Free
-
-### CVE-2022-0158
-
-vim is vulnerable to Heap-based Buffer Overflow
-
------
-Scanned versions: nixos-21.11: 3ddd960a3b5.
-
-Cc @equirosa
-Cc @lovek323
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/155353
+See also: #150709, #147910
