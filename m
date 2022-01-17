@@ -1,29 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Override parallel build of raaz due to backpack issues
-Date: Mon, 17 Jan 2022 11:07:21 +0000
-Message-ID: <155361.rc785863260@nixpkgs.nixlore.dev>
-In-Reply-To: <155361.patch.c223d76995ff@nixpkgs.nixlore.dev>
-References: <155361@nixpkgs.nixlore.dev> <155361.patch.c223d76995ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
+Date: Mon, 17 Jan 2022 11:07:35 +0000
+Message-ID: <155290.rc785863460@nixpkgs.nixlore.dev>
+In-Reply-To: <155290.patch.639ff4f23c31@nixpkgs.nixlore.dev>
+References: <155290@nixpkgs.nixlore.dev> <155290.patch.639ff4f23c31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155361#discussion_r785863260
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#discussion_r785863460
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2216,6 +2216,16 @@ self: super: {
+> diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
+> @@ -0,0 +1,160 @@
 > [...]
-> +  # raaz-0.3 onwards uses backpack and it does not play nicely with
-> +  # parallel builds using -j
-> +  #
-> +  # See: https://gitlab.haskell.org/ghc/ghc/-/issues/17188
-> +  #
-> +  # Overwrite the build cores
-> +  raaz = overrideCabal (drv: {
-> +    maxBuildCores=1;
+> +    pydbus
+> +    psutil
+> +  ] ++ xmodmapList;
+> +
+> +  postInstall = ''
+> +    sed -r "s#RUN\+\=\"/bin/input-remapper-control#RUN\+\=\"$out/bin/input-remapper-control#g" -i data/99-input-remapper.rules
+> +    sed -r "s#ExecStart\=/usr/bin/input-remapper-service#ExecStart\=$out/bin/input-remapper-service#g" -i data/input-remapper.service
+> +    sed -r "s#WantedBy\=default.target#WantedBy\=graphical.target#g" -i data/input-remapper.service
 
-```suggestion
-    enableParallelBuilding = false;
-```
+bit ambivalent about this one. why not keep `default.target` here and in the module definition?
