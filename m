@@ -1,43 +1,49 @@
-From: "olegkapitonov" <olegkapitonov@users.noreply.github.com>
+From: "Oleg Kapitonov" <kapitonov1987@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fix MTP support on KDE Plasma and Dolphin
-Date: Mon, 17 Jan 2022 19:44:52 +0000
-Message-ID: <155405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fix MTP support on KDE Plasma and Dolphin
+Date: Mon, 17 Jan 2022 19:44:53 +0000
+Message-ID: <155405.patch.c1e4f4d66129@nixpkgs.nixlore.dev>
+In-Reply-To: <155405@nixpkgs.nixlore.dev>
+References: <155405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155405/commits/c1e4f4d661296c36886d81952862a6efb1fdccd4
 X-GitHub-Login: olegkapitonov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-MTP support on KDE Plasma and Dolphin is broken, this change will fix it.
-
-Fixes #151397
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155405
-base-commit: bde25c026dcded7cd7cde46c738c20f3a2b32076
+ nixos/modules/services/x11/desktop-managers/plasma5.nix | 3 ++-
+ pkgs/applications/kde/kio-extras.nix                    | 6 ++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index 9bacdaa9be98..b7aa2eba81cf 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -394,7 +394,8 @@ in
+ 
+       # Extra UDEV rules used by Solid
+       services.udev.packages = [
+-        pkgs.libmtp
++        # libmtp has "bin", "dev", "out" outputs. UDEV rules file is in "out".
++        pkgs.libmtp.out
+         pkgs.media-player-info
+       ];
+ 
+diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
+index 4a41493a525c..82ecd193d1cf 100644
+--- a/pkgs/applications/kde/kio-extras.nix
++++ b/pkgs/applications/kde/kio-extras.nix
+@@ -19,5 +19,11 @@ mkDerivation {
+     kpty syntax-highlighting libmtp libssh openexr openslp
+     phonon qtsvg samba solid gperf
+   ];
++
++  # org.kde.kmtpd5 DBUS service launches kiod5 binary from kio derivation, not from kio-extras
++  postInstall = ''
++    sed 's,Exec=.*,Exec=${kio}/libexec/kf5/kiod5,' "$out/share/dbus-1/services/org.kde.kmtpd5.service"
++  '';
++
+   CXXFLAGS = [ "-I${ilmbase.dev}/include/OpenEXR" ];
+ }
