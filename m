@@ -1,21 +1,23 @@
-From: "skogsbrus" <skogsbrus@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package conflict: python packages & docker-compose
-Date: Mon, 17 Jan 2022 14:35:35 +0000
-Message-ID: <155373.c1014610213@nixpkgs.nixlore.dev>
-In-Reply-To: <155373@nixpkgs.nixlore.dev>
-References: <155373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] git-workspace: 0.8.0 -> 0.9.0
+Date: Mon, 17 Jan 2022 14:35:42 +0000
+Message-ID: <155358.r854479330@nixpkgs.nixlore.dev>
+In-Reply-To: <155358@nixpkgs.nixlore.dev>
+References: <155358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155373#issuecomment-1014610213
-X-GitHub-Login: skogsbrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155358#pullrequestreview-854479330
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some additional checks that I've done after getting some help from @K900  on Matrix:
+Approved.
 
-* I have verified that the issue persists even when using `nix-shell --pure`. Packages are importable then too, until docker-compose is added.
+Result of `nixpkgs-review pr 155358` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-* Running `nix-shell -p 'python39.withPackages(ps: [ ps.psycopg2 ])' docker-compose` actually does work. With this I'm able to run `python -c 'import psycopg2'` inside the shell.
+  1 package built:
 
-But I suppose this still is an issue...?
+- git-workspace
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
