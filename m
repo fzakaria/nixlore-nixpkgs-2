@@ -1,29 +1,43 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-graphics-compiler: mark as broken on darwin
-Date: Mon, 17 Jan 2022 12:29:11 +0000
-Message-ID: <155368.patch.e53337159f06@nixpkgs.nixlore.dev>
-In-Reply-To: <155368@nixpkgs.nixlore.dev>
-References: <155368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mill: 0.9.12 -> 0.10.0
+Date: Mon, 17 Jan 2022 12:29:46 +0000
+Message-ID: <155369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155368/commits/e53337159f064f35e6ddaf74593afb5682c56e13
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155369
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/intel-graphics-compiler/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
-index 85332a946450..176affd047c9 100644
---- a/pkgs/development/compilers/intel-graphics-compiler/default.nix
-+++ b/pkgs/development/compilers/intel-graphics-compiler/default.nix
-@@ -77,5 +77,6 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ gloaming ];
-+    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/intel-graphics-compiler.x86_64-darwin
-   };
- }
+This is a major upgrade of mill with lots of improvements, but to my knowledge there are no breaking changes.
+
+I have tested it manually without any problems.
+
+###### Things done
+
+- Built on platform(s)
+  - [x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155369
+base-commit: a2eb3809884313c1fc6af2be88910a3cccbda08e
