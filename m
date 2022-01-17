@@ -1,15 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [21.11] tailscale: 1.14.6 -> 1.20.1
-Date: Sun, 16 Jan 2022 23:48:12 +0000
-Message-ID: <155271.c1013980778@nixpkgs.nixlore.dev>
-In-Reply-To: <155271@nixpkgs.nixlore.dev>
-References: <155271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ripe-atlas-tools: init at 2.3.0
+Date: Mon, 17 Jan 2022 00:10:35 +0000
+Message-ID: <155273.c1013985659@nixpkgs.nixlore.dev>
+In-Reply-To: <155273@nixpkgs.nixlore.dev>
+References: <155273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155271#issuecomment-1013980778
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155273#issuecomment-1013985659
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also tested this on aarch64. Works fine.
+Hm, we might want to honor https://github.com/RIPE-NCC/ripe-atlas-tools/blob/master/docs/packaging.rst advice which involves writing the nixpkgs version in the user-agent or the NixOS version? Unsure which one of those are relevant.
