@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] btrfs-progs: 5.14.1 -> 5.16
-Date: Mon, 17 Jan 2022 15:46:24 +0000
-Message-ID: <155258.merged.1642434384@nixpkgs.nixlore.dev>
-In-Reply-To: <155258@nixpkgs.nixlore.dev>
-References: <155258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpgme: add patch for Python 3.10 support
+Date: Mon, 17 Jan 2022 15:48:24 +0000
+Message-ID: <155384.c1014679451@nixpkgs.nixlore.dev>
+In-Reply-To: <155384@nixpkgs.nixlore.dev>
+References: <155384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155258
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155384#issuecomment-1014679451
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 831fd2cd0546dc658687174217fbb88658006cb7.
+This will trigger a little over 1k builds.
