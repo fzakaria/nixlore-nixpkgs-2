@@ -1,17 +1,19 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geeqie: 1.6 -> 1.7.1
-Date: Mon, 17 Jan 2022 23:20:26 +0000
-Message-ID: <155429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geeqie: 1.6 -> 1.7.1
+Date: Mon, 17 Jan 2022 23:20:27 +0000
+Message-ID: <155429.patch.64eac0ea11db@nixpkgs.nixlore.dev>
+In-Reply-To: <155429@nixpkgs.nixlore.dev>
+References: <155429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155429/commits/64eac0ea11db33f062cebb680f5b6c1270c96de4
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This especially fixes
-```
+
   $ geeqie
 
   (geeqie:1879548): Gdk-ERROR **: 00:08:00.631: The program 'geeqie'
@@ -28,35 +30,60 @@ This especially fixes
   function.)
   zsh: trace trap (core dumped)  geeqie
   $
-```
+
 which stems from some issue with clutter-gtk.
-
-###### Motivation for this change
-
-Geeqie 1.6 is essentially useless at the moment without further action (`--disable-clutter` might help).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155429
-base-commit: c4525c86bea8d963199cfe49a5fedd0095dc38db
+ pkgs/applications/graphics/geeqie/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/geeqie/default.nix b/pkgs/applications/graphics/geeqie/default.nix
+index 299c335e76c4..4ed4d257ba52 100644
+--- a/pkgs/applications/graphics/geeqie/default.nix
++++ b/pkgs/applications/graphics/geeqie/default.nix
+@@ -1,17 +1,17 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, autoconf, automake, gettext, intltool
+ , gtk3, lcms2, exiv2, libchamplain, clutter-gtk, ffmpegthumbnailer, fbida
+-, wrapGAppsHook, fetchpatch
++, wrapGAppsHook, fetchpatch, bash, doxygen
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "geeqie";
+-  version = "1.6";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "BestImageViewer";
+     repo = "geeqie";
+     rev = "v${version}";
+-    sha256 = "sha256-fvqpimrtzNy2UStOw3qLfC8i8V1fSrmTTsvc1ihqPsU=";
++    sha256 = "sha256-0E1TeAhkiK+hFJ4oMoeZLvfRehTzdGF3AtEVwf/MaF8=";
+   };
+ 
+   patches = [
+@@ -23,11 +23,15 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
++  postPatch = ''
++    patchShebangs .
++  '';
++
+   preConfigure = "./autogen.sh";
+ 
+   nativeBuildInputs =
+     [ pkg-config autoconf automake gettext intltool
+-      wrapGAppsHook
++      wrapGAppsHook bash doxygen
+     ];
+ 
+   buildInputs = [
+@@ -59,7 +63,7 @@ stdenv.mkDerivation rec {
+ 
+     license = licenses.gpl2Plus;
+ 
+-    homepage = "http://geeqie.sourceforge.net";
++    homepage = "https://www.geeqie.org/";
+ 
+     maintainers = with maintainers; [ jfrankenau pSub markus1189 ];
+     platforms = platforms.gnu ++ platforms.linux;
