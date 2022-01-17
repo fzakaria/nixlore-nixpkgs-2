@@ -1,15 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] haskellPackages: update stackage and hackage
-Date: Mon, 17 Jan 2022 11:58:08 +0000
-Message-ID: <154461.c1014443362@nixpkgs.nixlore.dev>
-In-Reply-To: <154461@nixpkgs.nixlore.dev>
-References: <154461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] keycloak: 15.1.0 -> 16.1.0 + module improvements
+Date: Mon, 17 Jan 2022 12:06:46 +0000
+Message-ID: <154193.c1014450320@nixpkgs.nixlore.dev>
+In-Reply-To: <154193@nixpkgs.nixlore.dev>
+References: <154193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154461#issuecomment-1014443362
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154193#issuecomment-1014450320
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch is: https://drive.google.com/file/d/1btMk9RHYA5w0WkXasxUgjJWa3I_s1UR-/view?usp=sharing
+Oh, whoops! Oh well, I did it now in #155367, while I was working on the module.
