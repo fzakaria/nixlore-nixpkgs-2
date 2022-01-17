@@ -1,42 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: go-1.15.15: 2 advisories [7.5]
-Date: Mon, 17 Jan 2022 10:17:45 +0000
-Message-ID: <155324@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 110: go-1.15.15: 2 advisories [7.5]
+Date: Mon, 17 Jan 2022 10:17:47 +0000
+Message-ID: <155324.c1014356652@nixpkgs.nixlore.dev>
+In-Reply-To: <155324@nixpkgs.nixlore.dev>
+References: <155324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155324#issuecomment-1014356652
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
-
-* [ ] [CVE-2021-44716](https://nvd.nist.gov/vuln/detail/CVE-2021-44716) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2021-44717](https://nvd.nist.gov/vuln/detail/CVE-2021-44717) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
-
-## CVE details
-
-### CVE-2021-44716
-
-net/http in Go before 1.16.12 and 1.17.x before 1.17.5 allows uncontrolled memory consumption in the header canonicalization cache via HTTP/2 requests.
-
-### CVE-2021-44717
-
-Go before 1.16.12 and 1.17.x before 1.17.5 on UNIX allows write operations to an unintended file or unintended network connection as a consequence of erroneous closing of file descriptor 0 after file-descriptor exhaustion.
-
------
-Scanned versions: nixos-21.11: 3ddd960a3b5; nixos-unstable: 5aaed40d22f.
-
-Cc @Frostman
-Cc @c00w
-Cc @cstrahan
-Cc @kalbasit
-Cc @mdlayher
-Cc @mic92
-Cc @orivej
-Cc @rvolosatovs
-Cc @zowoq
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/155324
+See also: #147878, #142972
