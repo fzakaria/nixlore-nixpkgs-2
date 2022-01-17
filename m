@@ -1,30 +1,20 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels: enable NINTENDO_FF
-Date: Mon, 17 Jan 2022 15:35:53 +0000
-Message-ID: <155387.patch.37ac9b37a2ce@nixpkgs.nixlore.dev>
-In-Reply-To: <155387@nixpkgs.nixlore.dev>
-References: <155387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] uriparser: Fix cross building
+Date: Mon, 17 Jan 2022 15:37:27 +0000
+Message-ID: <155388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155387/commits/37ac9b37a2ceb9cba91780f6b9cd878b3607148a
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155388
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-21.11`, triggered by a label in #155374.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 93c6b390eb2a..2d2d65c8d295 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -718,6 +718,7 @@ let
-       HID_ACRUX_FF       = yes;
-       DRAGONRISE_FF      = yes;
-       HOLTEK_FF          = yes;
-+      NINTENDO_FF        = yes;
-       SONY_FF            = yes;
-       SMARTJOYPLUS_FF    = yes;
-       THRUSTMASTER_FF    = yes;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155388
+base-commit: 6afc3b137a34a56ce2e3e19d0cc1d45ddc77dacc
