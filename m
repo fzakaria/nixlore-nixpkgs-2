@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-wayland: init at 1.7.2+wayland1
-Date: Mon, 17 Jan 2022 09:53:33 +0000
-Message-ID: <150169.merged.1642413213@nixpkgs.nixlore.dev>
-In-Reply-To: <150169@nixpkgs.nixlore.dev>
-References: <150169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboot: Support cmdline variable from netboot.xyz
+Date: Mon, 17 Jan 2022 15:07:35 +0000
+Message-ID: <150360.c1014643883@nixpkgs.nixlore.dev>
+In-Reply-To: <150360@nixpkgs.nixlore.dev>
+References: <150360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150169
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150360#issuecomment-1014643883
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44e6704c37815e41e7cc59e64a2c68cd9b48bc81.
+> After thinking about it, I think just having `cmdline` be separate is better, that way you'll always get the kernel params you compiled with unless you explicitly override it in `cmdline`, otherwise you would have to retype all your kernel params in `cmdline` if you ever set it.
+
+I agree.
