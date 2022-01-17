@@ -1,27 +1,15 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
-Date: Mon, 17 Jan 2022 19:26:11 +0000
-Message-ID: <155290.rc786252409@nixpkgs.nixlore.dev>
-In-Reply-To: <155290.rc785609533@nixpkgs.nixlore.dev>
-References: <155290@nixpkgs.nixlore.dev> <155290.rc785609533@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jan 2022 19:26:56 +0000
+Message-ID: <155290.c1014833835@nixpkgs.nixlore.dev>
+In-Reply-To: <155290@nixpkgs.nixlore.dev>
+References: <155290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#discussion_r786252409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#issuecomment-1014833835
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +, fetchFromGitHub
-> +, buildPythonApplication
-> +, procps
-> +, writeShellScriptBin
-> +, findutils
-> +, input_remapper_version ? "1.3.0"
-> +, input_remapper_src_rev ? "76c3cadcfaa3f244d62bd911aa6642a86233ffa0"
-> +, input_remapper_src_hash ? "sha256-llSgPwCLY34sAmDEuF/w2qeXdPFLLo1MIPBmbxwZZ3k="
-
-If I reference src.rev that also won't pick up the rev from an overriden src.
+Leaving this as a draft for a bit, hopefully going to get some changes upstreamed and then can simplify this.
