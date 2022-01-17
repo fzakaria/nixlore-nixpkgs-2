@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentabletdriver: v0.5.3.3 -> v0.6.0.2
-Date: Mon, 17 Jan 2022 01:40:52 +0000
-Message-ID: <155283.c1014060840@nixpkgs.nixlore.dev>
-In-Reply-To: <155283@nixpkgs.nixlore.dev>
-References: <155283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipenv: add completion
+Date: Mon, 17 Jan 2022 01:51:41 +0000
+Message-ID: <155216.c1014065319@nixpkgs.nixlore.dev>
+In-Reply-To: <155216@nixpkgs.nixlore.dev>
+References: <155216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155283#issuecomment-1014060840
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155216#issuecomment-1014065319
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @InfinityGhost.
+Use [`installShellCompletion`](https://nixos.org/manual/nixpkgs/stable/#installshellfiles) instead of doing it manually
