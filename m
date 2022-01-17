@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: 2.5.0 -> 2.5.1
-Date: Mon, 17 Jan 2022 17:59:05 +0000
-Message-ID: <154851.merged.1642442345@nixpkgs.nixlore.dev>
-In-Reply-To: <154851@nixpkgs.nixlore.dev>
-References: <154851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse: 2.8.0.beta10 -> 2.8.0.beta11
+Date: Mon, 17 Jan 2022 18:20:02 +0000
+Message-ID: <154951.c1014796117@nixpkgs.nixlore.dev>
+In-Reply-To: <154951@nixpkgs.nixlore.dev>
+References: <154951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154851
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154951#issuecomment-1014796117
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2bbe79d403338d5390f7be632f76e2e8efcc5b1.
+I've deployed this to all my instances and tested ldap, checklist, and data explorer plugins.
