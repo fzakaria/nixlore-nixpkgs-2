@@ -1,13 +1,13 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ethercalc: new package and service
-Date: Mon, 17 Jan 2022 12:41:30 +0000
-Message-ID: <155252.rc785967763@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jan 2022 12:43:15 +0000
+Message-ID: <155252.rc785969991@nixpkgs.nixlore.dev>
 In-Reply-To: <155252.rc785487591@nixpkgs.nixlore.dev>
 References: <155252@nixpkgs.nixlore.dev> <155252.rc785487591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155252#discussion_r785967763
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155252#discussion_r785969991
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      description = "Online collaborative spreadsheet";
 > +      license = licenses.free;
 
-Okay, will do so in incoming force push :-) (I'm just slightly worried that people might misunderstand the list of licenses as "I have the option" (like with many GPLv2+ licensed software, where I as a user can choose which version to use) instead of "all of those licenses apply, each to different files".)
+that's a legitimate worry. :thinking: might be worth asking about on discourse and amending the manual with the results?
