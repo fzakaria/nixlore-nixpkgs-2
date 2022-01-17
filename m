@@ -1,15 +1,15 @@
-From: "nickjanus" <nickjanus@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minigalaxy: adds support for windows games
-Date: Mon, 17 Jan 2022 05:59:13 +0000
-Message-ID: <154238.c1014166904@nixpkgs.nixlore.dev>
-In-Reply-To: <154238@nixpkgs.nixlore.dev>
-References: <154238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kodi.packages.arteplussept: init at 1.1.1
+Date: Mon, 17 Jan 2022 06:45:31 +0000
+Message-ID: <154523.c1014190059@nixpkgs.nixlore.dev>
+In-Reply-To: <154523@nixpkgs.nixlore.dev>
+References: <154523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154238#issuecomment-1014166904
-X-GitHub-Login: nickjanus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154523#issuecomment-1014190059
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@legendofmiracles it was a good learning exercise in any case, so I went ahead and added the module with wrapper. Hope that's alright! edit: I have tested the module locally, btw
+Hm, I tried the addon exclusively and it worked, but you are right, this dependency is listed. I added it in a separate PR but did not test the addon yet because of time constraints.
