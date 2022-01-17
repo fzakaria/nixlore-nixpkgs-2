@@ -1,27 +1,19 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jellyfin-ffmpeg: init at 4.4.1-4, use as default for jellyfin
-Date: Mon, 17 Jan 2022 21:05:21 +0000
-Message-ID: <151617.rc786288680@nixpkgs.nixlore.dev>
-In-Reply-To: <151617.patch.e6e91ba24b43@nixpkgs.nixlore.dev>
-References: <151617@nixpkgs.nixlore.dev> <151617.patch.e6e91ba24b43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: 1.6.1 -> 1.7
+Date: Mon, 17 Jan 2022 22:35:06 +0000
+Message-ID: <151902.c1014929780@nixpkgs.nixlore.dev>
+In-Reply-To: <151902@nixpkgs.nixlore.dev>
+References: <151902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151617#discussion_r786288680
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151902#issuecomment-1014929780
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    for file in $(cat debian/patches/series); do
-> +      patch -p1 < debian/patches/$file
-> +    done
-> +
-> +    ${old.prePatch}
-> +  '';
-> +
-> +  doCheck = false; # https://github.com/jellyfin/jellyfin-ffmpeg/issues/79
+For apps which bundle their own outdated electron versions, it's usually possible to use an alternative electron version.
 
-I am not overly familiar with the `ffmpeg` codebase, there are several tests failing due to these outdated reference values. Feel free to suggest any clean ways to disable just the failing tests.
+Could consider doing this for apps which stop working with this update.
+
+Example arch build doing this for discord https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=discord_arch_electron
