@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tanka: 0.17.3 -> 0.19.0
-Date: Mon, 17 Jan 2022 03:34:45 +0000
-Message-ID: <154482.c1014109317@nixpkgs.nixlore.dev>
-In-Reply-To: <154482@nixpkgs.nixlore.dev>
-References: <154482@nixpkgs.nixlore.dev>
+Subject: Re: bison: Test failures while building with qemu-binfmt (e.g. armv7l-linux)
+Date: Mon, 17 Jan 2022 05:24:25 +0000
+Message-ID: <154308.c1014154693@nixpkgs.nixlore.dev>
+In-Reply-To: <154308@nixpkgs.nixlore.dev>
+References: <154308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154482#issuecomment-1014109317
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154308#issuecomment-1014154693
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/434
+Yes, booting in to a configuration that has https://github.com/NixOS/nixpkgs/pull/143060 applied and then rebuilding works. I could even build a commit that failed before, so I'm closing the issue. Thanks for the help!
