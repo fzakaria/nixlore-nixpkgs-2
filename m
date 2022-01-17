@@ -1,33 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: nomad-1.0.13: 1 advisory [8.8]
-Date: Mon, 17 Jan 2022 10:23:20 +0000
-Message-ID: <155339@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 110: openexr-3.1.2: 1 advisory [5.5]
+Date: Mon, 17 Jan 2022 10:23:22 +0000
+Message-ID: <155340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155340
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=nomad&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=nomad+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=openexr&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=openexr+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-43415](https://nvd.nist.gov/vuln/detail/CVE-2021-43415) CVSSv3=8.8 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-45942](https://nvd.nist.gov/vuln/detail/CVE-2021-45942) CVSSv3=5.5 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2021-43415
+### CVE-2021-45942
 
-HashiCorp Nomad and Nomad Enterprise up to 1.0.13, 1.1.7, and 1.2.0, with the QEMU task driver enabled, allowed authenticated users with job submission capabilities to bypass the configured allowed image paths. Fixed in 1.0.14, 1.1.8, and 1.2.1.
+OpenEXR 3.1.0 through 3.1.3 has a heap-based buffer overflow in Imf_3_1::LineCompositeTask::execute (called from IlmThread_3_1::NullThreadPoolProvider::addTask and IlmThread_3_1::ThreadPool::addGlobalTask). NOTE: db217f2 may be inapplicable.
 
 -----
-Scanned versions: nixos-21.11: 3ddd960a3b5; nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 3ddd960a3b5.
 
-Cc @endocrimes
-Cc @maxeaubrey
-Cc @pradeepchhetri
-Cc @rushmorem
-Cc @techknowlogick
+Cc @paperdigits
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/155339
+GitHub: https://github.com/NixOS/nixpkgs/issues/155340
