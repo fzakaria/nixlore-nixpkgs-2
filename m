@@ -1,19 +1,25 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: drop support for nomad 1.0
-Date: Mon, 17 Jan 2022 16:08:58 +0000
-Message-ID: <155038.r854593709@nixpkgs.nixlore.dev>
-In-Reply-To: <155038@nixpkgs.nixlore.dev>
-References: <155038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inklecate: switch to source release
+Date: Mon, 17 Jan 2022 17:45:20 +0000
+Message-ID: <154991.r854675347@nixpkgs.nixlore.dev>
+In-Reply-To: <154991@nixpkgs.nixlore.dev>
+References: <154991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155038#pullrequestreview-854593709
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154991#pullrequestreview-854675347
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-👍
+Result of `nixpkgs-review pr 154991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+  1 package built:
+
+- inklecate
+
+Runs fine
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
