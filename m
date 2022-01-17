@@ -1,22 +1,27 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] alps: init at 2021-09-29
-Date: Mon, 17 Jan 2022 19:48:51 +0000
-Message-ID: <148674.rc786261183@nixpkgs.nixlore.dev>
-In-Reply-To: <148674.patch.6782373cf32a@nixpkgs.nixlore.dev>
-References: <148674@nixpkgs.nixlore.dev> <148674.patch.6782373cf32a@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jan 2022 20:22:02 +0000
+Message-ID: <148674.rc786273531@nixpkgs.nixlore.dev>
+In-Reply-To: <148674.rc762521345@nixpkgs.nixlore.dev>
+References: <148674@nixpkgs.nixlore.dev> <148674.rc762521345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148674#discussion_r786261183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148674#discussion_r786273531
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4455,6 +4455,16 @@
->      githubId = 1621335;
->      name = "Andrew Trachenko";
->    };
-> +  gordias = {
+> diff --git a/pkgs/servers/alps/default.nix b/pkgs/servers/alps/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  pname = "alps";
+> +  version = "d4c35f3c3157bece8e50fd95f2ee1081be30d7ae";
+> +
+> +  src = fetchFromSourcehut {
+> +    owner = "~migadu";
+> +    repo = "alps";
+> +    rev = "v${version}";
+> +    sha256 = "0000000000000000000000000000000000000000000000000000";
 
-If it's preferable to separate this out into its own PR, I'd be happy to do that.
+Done, thanks!
