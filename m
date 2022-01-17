@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
-Date: Mon, 17 Jan 2022 19:26:56 +0000
-Message-ID: <155290.c1014833835@nixpkgs.nixlore.dev>
-In-Reply-To: <155290@nixpkgs.nixlore.dev>
-References: <155290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] mautrix-whatsapp: 0.2.2 -> 0.2.3
+Date: Mon, 17 Jan 2022 19:28:05 +0000
+Message-ID: <155402.r854733401@nixpkgs.nixlore.dev>
+In-Reply-To: <155402@nixpkgs.nixlore.dev>
+References: <155402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#issuecomment-1014833835
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155402#pullrequestreview-854733401
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leaving this as a draft for a bit, hopefully going to get some changes upstreamed and then can simplify this.
+Approved.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
