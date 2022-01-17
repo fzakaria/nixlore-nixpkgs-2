@@ -1,29 +1,15 @@
-From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GnuCash: refactor in support of enabling GSettings
-Date: Mon, 17 Jan 2022 17:12:20 +0000
-Message-ID: <152518.rc786183270@nixpkgs.nixlore.dev>
-In-Reply-To: <152518.rc781141680@nixpkgs.nixlore.dev>
-References: <152518@nixpkgs.nixlore.dev> <152518.rc781141680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkFranzDerivation: fix tray icon on Wayland
+Date: Mon, 17 Jan 2022 23:37:40 +0000
+Message-ID: <152126.merged.1642462660@nixpkgs.nixlore.dev>
+In-Reply-To: <152126@nixpkgs.nixlore.dev>
+References: <152126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152518#discussion_r786183270
-X-GitHub-Login: StephenWithPH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152126
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
-> @@ -1,106 +1,210 @@
-> [...]
-> +    glibcLocales
-> +    wrapGAppsHook
-> +
-> +    cmake
-> +
-> +    makeWrapper
-> +
-> +    aqbanking
-
-> I think you messed something up with this change.
-
-I'm confused. Everything builds just fine, checks are green, and everything works locally on my machine. What do you see that's broken?
+Merged into master as 13e3f202d27e96a1e0fc3ad288899bb46add775b.
