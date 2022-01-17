@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gvm-tools: disable failing tests
-Date: Mon, 17 Jan 2022 09:19:15 +0000
-Message-ID: <155307.c1014302446@nixpkgs.nixlore.dev>
-In-Reply-To: <155307@nixpkgs.nixlore.dev>
-References: <155307@nixpkgs.nixlore.dev>
+Subject: Re: ocamlPackages, coq: remove liblgtk
+Date: Mon, 17 Jan 2022 09:20:02 +0000
+Message-ID: <155155.c1014303237@nixpkgs.nixlore.dev>
+In-Reply-To: <155155@nixpkgs.nixlore.dev>
+References: <155155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155307#issuecomment-1014302446
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155155#issuecomment-1014303237
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155307` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- python310Packages.gvm-tools
+Let's keep these old Coq versions as long as Gtk2 is kept in nixpkgs. In fact, we could even keep them longer (if needed) by just removing the IDE part of the package.
