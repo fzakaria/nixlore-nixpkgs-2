@@ -1,19 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.17.2 -> 1.17.3
-Date: Mon, 17 Jan 2022 09:32:50 +0000
-Message-ID: <155310.c1014316720@nixpkgs.nixlore.dev>
-In-Reply-To: <155310@nixpkgs.nixlore.dev>
-References: <155310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.socketio-client: init at 0.7.2
+Date: Mon, 17 Jan 2022 09:33:18 +0000
+Message-ID: <155269.rc785782091@nixpkgs.nixlore.dev>
+In-Reply-To: <155269.rc785732377@nixpkgs.nixlore.dev>
+References: <155269@nixpkgs.nixlore.dev> <155269.rc785732377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155310#issuecomment-1014316720
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155269#discussion_r785782091
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155310` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/socketio-client/default.nix b/pkgs/development/python-modules/socketio-client/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    websocket-client
+> +    requests
+> +  ];
+> +
+> +  checkInputs = [
+> +    coverage
+> +    nose
+> +  ];
 
-  1 package built:
-
-- deno
+From what I gather, there are only network tests in this library: https://github.com/invisibleroads/socketIO-client/blob/master/socketIO_client/tests/__init__.py ; so it makes sense to remove these I believe.
