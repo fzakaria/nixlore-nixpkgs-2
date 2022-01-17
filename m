@@ -1,17 +1,19 @@
-From: "nshalman" <nshalman@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboot: Support cmdline variable from netboot.xyz
-Date: Mon, 17 Jan 2022 15:07:35 +0000
-Message-ID: <150360.c1014643883@nixpkgs.nixlore.dev>
-In-Reply-To: <150360@nixpkgs.nixlore.dev>
-References: <150360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emacsPackages.tree-sitter: fix grammar/native executor
+Date: Mon, 17 Jan 2022 19:16:06 +0000
+Message-ID: <150239.c1014827391@nixpkgs.nixlore.dev>
+In-Reply-To: <150239@nixpkgs.nixlore.dev>
+References: <150239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150360#issuecomment-1014643883
-X-GitHub-Login: nshalman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150239#issuecomment-1014827391
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After thinking about it, I think just having `cmdline` be separate is better, that way you'll always get the kernel params you compiled with unless you explicitly override it in `cmdline`, otherwise you would have to retype all your kernel params in `cmdline` if you ever set it.
+> Is there a way to get a clean checkout with fetchgit that doesn't mess around with the repository?
 
-I agree.
+Maybe you've already found this, but part of the issue seems to be that `fetchgit` by default doesn't keep the `.git` directory, so the `git submodule` commands run by [tree-sitter-langs-build.el](https://github.com/emacs-tree-sitter/tree-sitter-langs/blob/master/tree-sitter-langs-build.el) will fail.
+
+Apparently there's a way to keep `.git` around by passing `leaveDotGit = true` to `fetchgit`. Although it seems like it's generally [discouraged](https://discourse.nixos.org/t/keep-git-folder-in-when-fetching-a-git-repo/8590/9), that might be a way forward here?
