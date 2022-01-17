@@ -1,23 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.resolvelib: 0.5.5 -> 0.8.1
-Date: Mon, 17 Jan 2022 22:49:17 +0000
-Message-ID: <155380.rc786321225@nixpkgs.nixlore.dev>
-In-Reply-To: <155380.rc786255738@nixpkgs.nixlore.dev>
-References: <155380@nixpkgs.nixlore.dev> <155380.rc786255738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/virtualisation/linode-image: init
+Date: Mon, 17 Jan 2022 22:50:02 +0000
+Message-ID: <155426.c1014935904@nixpkgs.nixlore.dev>
+In-Reply-To: <155426@nixpkgs.nixlore.dev>
+References: <155426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155380#discussion_r786321225
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155426#issuecomment-1014935904
+X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8493,7 +8493,18 @@ in {
->  
->    resampy = callPackage ../development/python-modules/resampy { };
->  
-> -  resolvelib = callPackage ../development/python-modules/resolvelib { };
-> +  resolvelib-0_5 = callPackage ../development/python-modules/resolvelib {
-
-@fridh does it make sense to move the newer version of resolvelib into the pdm directory for now?
+It also should be mentioned that in order to boot properly, as in the guide, the boot kernel must be set to "GRUB2" in the Linode boot configuration, with all boot helpers disabled. I'm not really sure where to mention that though, if at all, since it is kind of out-of-scope of the image itself.
