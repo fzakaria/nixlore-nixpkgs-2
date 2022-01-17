@@ -1,15 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: update 2022-01-17
-Date: Mon, 17 Jan 2022 04:16:15 +0000
-Message-ID: <155297.c1014125214@nixpkgs.nixlore.dev>
-In-Reply-To: <155297@nixpkgs.nixlore.dev>
-References: <155297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Kernels 2022-01-16
+Date: Mon, 17 Jan 2022 04:44:09 +0000
+Message-ID: <155298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155297#issuecomment-1014125214
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155298
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build terraform-full
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155298
+base-commit: 85a146fecb4ccefc074bee197b619e66bd0cdfa3
