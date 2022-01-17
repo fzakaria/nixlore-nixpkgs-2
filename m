@@ -1,26 +1,23 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/elasticsearch: fix crashes on large datanodes
-Date: Mon, 17 Jan 2022 14:43:21 +0000
-Message-ID: <153596.rc786069214@nixpkgs.nixlore.dev>
-In-Reply-To: <153596.rc785469028@nixpkgs.nixlore.dev>
-References: <153596@nixpkgs.nixlore.dev> <153596.rc785469028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix static build
+Date: Mon, 17 Jan 2022 16:27:19 +0000
+Message-ID: <154048.rc786154271@nixpkgs.nixlore.dev>
+In-Reply-To: <154048.rc785834577@nixpkgs.nixlore.dev>
+References: <154048@nixpkgs.nixlore.dev> <154048.rc785834577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153596#discussion_r786069214
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154048#discussion_r786154271
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/search/elasticsearch.nix b/nixos/modules/services/search/elasticsearch.nix
-> @@ -163,6 +175,8 @@ in
->          User = "elasticsearch";
->          PermissionsStartOnly = true;
->          LimitNOFILE = "1024000";
-> +        Restart = "always";
-> +        TimeoutStartSec = "infinity";
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -118,19 +116,21 @@ stdenv.mkDerivation rec {
+>      cat > $DUMMY_PASSWD <<EOF
+>      $(whoami)::$(id -u):$(id -g)::$HOME:$SHELL
+>      EOF
+> -
+> +    '' + lib.optionalString (!stdenv.hostPlatform.isStatic) ''
 
-If we set an arbitrary value here, perfectly functional clusters will fail to start. I think the more proper solution here is to make ES a "notify" type service like on other distros. I'll try to make those changes and update this PR.
-https://github.com/elastic/elasticsearch/blob/master/distribution/packages/src/common/systemd/elasticsearch.service
-
-That being said, setting arbitrary timeouts isn't the right thing to do here. It causes unnecessary confusion for anyone that has large/slow nodes. For example, some nodes I manage have startup times of over 15 minutes. Someone else might have to deal with even slower nodes. Short of converting to notify, a timeout of infinity most closely resembles the behavior of elasticsearch in upstream packages.
+I can't tell why, but the code in preCheck is not even run for the static build. If it was, it would fail on the line `cp $HOME/.ssh/environment.base $HOME/.ssh/environment` because that file would not exist. Probably better disable all of preCheck, so not make an impression that any of it is relevant.
