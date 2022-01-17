@@ -1,40 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gromacs: 2021.4 -> 2021.5
-Date: Mon, 17 Jan 2022 14:53:10 +0000
-Message-ID: <155381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gromacs: 2021.4 -> 2021.5
+Date: Mon, 17 Jan 2022 14:53:11 +0000
+Message-ID: <155381.patch.17d0b66cf694@nixpkgs.nixlore.dev>
+In-Reply-To: <155381@nixpkgs.nixlore.dev>
+References: <155381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155381/commits/17d0b66cf6940aabb7901fa03e9bd38e4e008963
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bug fix release: https://manual.gromacs.org/documentation/current/release-notes/2021/2021.5.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155381
-base-commit: ed5883c1b62cab398c8b5fff78f6b11414f278a9
+ .../science/molecular-dynamics/gromacs/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+index f30e94f03d88..dd4bb6ef1425 100644
+--- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+@@ -19,11 +19,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "gromacs";
+-  version = "2021.4";
++  version = "2021.5";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.gromacs.org/pub/gromacs/gromacs-${version}.tar.gz";
+-    sha256 = "07ds8abxq0k7vfpjvxb8in3fhb6lz0pbdzbmlidyzaw37qz8lw6b";
++    sha256 = "1dh9l2gcv61h1r6qsg8vr3k1xp8jgd27czzg24kzf4k823k3z9pb";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
