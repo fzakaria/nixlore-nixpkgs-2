@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: gitlab-14.6.1: 6 advisories [7.5]
-Date: Mon, 17 Jan 2022 10:17:37 +0000
-Message-ID: <155320@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 110: gitlab-14.6.2: 6 advisories [7.5]
+Date: Mon, 17 Jan 2022 10:17:39 +0000
+Message-ID: <155321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155321
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,12 +12,12 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=gitlab&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gitlab+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-22200](https://nvd.nist.gov/vuln/detail/CVE-2021-22200) CVSSv3=7.5 (nixos-unstable)
-* [ ] [CVE-2021-22201](https://nvd.nist.gov/vuln/detail/CVE-2021-22201) CVSSv3=6.5 (nixos-unstable)
-* [ ] [CVE-2021-22196](https://nvd.nist.gov/vuln/detail/CVE-2021-22196) CVSSv3=5.4 (nixos-unstable)
-* [ ] [CVE-2021-22197](https://nvd.nist.gov/vuln/detail/CVE-2021-22197) CVSSv3=4.3 (nixos-unstable)
-* [ ] [CVE-2021-22198](https://nvd.nist.gov/vuln/detail/CVE-2021-22198) CVSSv3=4.3 (nixos-unstable)
-* [ ] [CVE-2021-32823](https://nvd.nist.gov/vuln/detail/CVE-2021-32823) CVSSv3=3.7 (nixos-unstable)
+* [ ] [CVE-2021-22200](https://nvd.nist.gov/vuln/detail/CVE-2021-22200) CVSSv3=7.5 (nixos-21.11)
+* [ ] [CVE-2021-22201](https://nvd.nist.gov/vuln/detail/CVE-2021-22201) CVSSv3=6.5 (nixos-21.11)
+* [ ] [CVE-2021-22196](https://nvd.nist.gov/vuln/detail/CVE-2021-22196) CVSSv3=5.4 (nixos-21.11)
+* [ ] [CVE-2021-22197](https://nvd.nist.gov/vuln/detail/CVE-2021-22197) CVSSv3=4.3 (nixos-21.11)
+* [ ] [CVE-2021-22198](https://nvd.nist.gov/vuln/detail/CVE-2021-22198) CVSSv3=4.3 (nixos-21.11)
+* [ ] [CVE-2021-32823](https://nvd.nist.gov/vuln/detail/CVE-2021-32823) CVSSv3=3.7 (nixos-21.11)
 
 ## CVE details
 
@@ -46,7 +46,7 @@ An issue has been discovered in GitLab CE/EE affecting all versions from 13.8 an
 In the bindata RubyGem before version 2.4.10 there is a potential denial-of-service vulnerability. In affected versions it is very slow for certain classes in BinData to be created. For example BinData::Bit100000, BinData::Bit100001, BinData::Bit100002, BinData::Bit<N>. In combination with <user_input>.constantize there is a potential for a CPU-based DoS. In version 2.4.10 bindata improved the creation time of Bits and Integers.
 
 -----
-Scanned versions: nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 3ddd960a3b5.
 
 Cc @fpletz
 Cc @globin
@@ -56,4 +56,4 @@ Cc @yayayayaka
 Cc @yu-re-ka
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/155320
+GitHub: https://github.com/NixOS/nixpkgs/issues/155321
