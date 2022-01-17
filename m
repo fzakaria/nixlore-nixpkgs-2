@@ -1,46 +1,27 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spot: 0.2.2 -> 0.3.0
-Date: Mon, 17 Jan 2022 10:34:13 +0000
-Message-ID: <155356.patch.f32154da149d@nixpkgs.nixlore.dev>
-In-Reply-To: <155356@nixpkgs.nixlore.dev>
-References: <155356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
+Date: Mon, 17 Jan 2022 10:37:21 +0000
+Message-ID: <155290.rc785834671@nixpkgs.nixlore.dev>
+In-Reply-To: <155290.patch.639ff4f23c31@nixpkgs.nixlore.dev>
+References: <155290@nixpkgs.nixlore.dev> <155290.patch.639ff4f23c31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155356/commits/f32154da149de645bcbe02f6d80a1a71427c67e4
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#discussion_r785834671
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xou816/spot/releases/tag/0.3.0
----
- pkgs/applications/audio/spot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +, python3
+> +, pkgconfig
+> +, wrapGAppsHook
+> +, gettext
+> +, gtk3
+> +, glib
+> +, gobject-introspection
+> +, xmodmap ? null # safe to override to null if you don't want xmodmap support
 
-diff --git a/pkgs/applications/audio/spot/default.nix b/pkgs/applications/audio/spot/default.nix
-index e17e85036949..e91cc9cc0207 100644
---- a/pkgs/applications/audio/spot/default.nix
-+++ b/pkgs/applications/audio/spot/default.nix
-@@ -21,19 +21,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "spot";
--  version = "0.2.2";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "xou816";
-     repo = "spot";
-     rev = version;
--    hash = "sha256-g0oVhlfez9i+Vv8lt/aNftCVqdgPMDySBBeLyOv7Zl8=";
-+    hash = "sha256-An9PJsuXZkvJhP67cisWxFd2dpky53EY/xcR6StgWFY=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-n10aYzkRqEe1h2WPAfARjH79Npvv+3fdX9jCtxv2a34=";
-+    hash = "sha256-2qMmPIBoZS6WT06VzCmnYWaIfLzWN2HUvk7y9GKuuXg=";
-   };
- 
-   nativeBuildInputs = [
+this is a bit unusual for a couple reasons. the default argument will never be used (since the derivation only targets linux), but more importantly optional features usually have `withX` boolean flags in the header. overriding with `null` is a valid way of doing it, but an explicit flag is usually cleaner (especially if a dependency should be added to a feature in the future).
