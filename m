@@ -1,15 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Gau-thier" <Gau-thier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] tor-browser-bundle-bin: 10.5.6 -> 10.5.10
-Date: Sun, 16 Jan 2022 21:32:55 +0000
-Message-ID: <140966.closed.1642368775@nixpkgs.nixlore.dev>
-In-Reply-To: <140966@nixpkgs.nixlore.dev>
-References: <140966@nixpkgs.nixlore.dev>
+Subject: Re: haskell packages with separate bin outputs fail due to a reference cycle on aarch64-darwin
+Date: Mon, 17 Jan 2022 21:38:42 +0000
+Message-ID: <140774.c1014904145@nixpkgs.nixlore.dev>
+In-Reply-To: <140774@nixpkgs.nixlore.dev>
+References: <140774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140966
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-1014904145
+X-GitHub-Login: Gau-thier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Regarding the pull requests https://github.com/NixOS/nixpkgs/pull/147964 and https://github.com/NixOS/nixpkgs/pull/154046 this will be fixed soon.
+
+But I am curious to understand how to implement this workaround:
+
+> > Is there any workaround?
+> 
+> https://github.com/srid/haskell-template/blob/6ecc41c90bc063a4649694533090982bfa5ca47b/flake.nix#L19-L30
+
+I have a basic `shell.nix` provided on my project, and I don't have any clue on how to do this fix... Any help/explanation would be nice.
