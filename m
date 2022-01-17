@@ -1,40 +1,75 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "florian on nixos (Florian Brandes)" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sentinels: init at 1.0.0
-Date: Mon, 17 Jan 2022 21:08:06 +0000
-Message-ID: <155418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sentinels: init at 1.0.0
+Date: Mon, 17 Jan 2022 21:08:07 +0000
+Message-ID: <155418.patch.0a85191a3ba3@nixpkgs.nixlore.dev>
+In-Reply-To: <155418@nixpkgs.nixlore.dev>
+References: <155418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155418/commits/0a85191a3ba37c8c8be5dbd447dca186bc464e28
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add sentinels, which is required by mongomock (which in turn is needed by #155212)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155418
-base-commit: 9789ed45b759c8f770bcba4b06c1a1c5ec386664
+ .../python-modules/sentinels/default.nix      | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sentinels/default.nix
+
+diff --git a/pkgs/development/python-modules/sentinels/default.nix b/pkgs/development/python-modules/sentinels/default.nix
+new file mode 100644
+index 000000000000..17c2c94a30ff
+--- /dev/null
++++ b/pkgs/development/python-modules/sentinels/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchPypi
++, setuptools
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "sentinels";
++  version = "1.0.0";
++
++  disabled = pythonOlder "3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1cglkxph47pki4db4kjx5g4ikxp2milqdlcjgqwmx4p1gx6p1q3v";
++  };
++
++  propagatedBuildInputs = [
++    setuptools
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "sentinels" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/vmalloc/sentinels/";
++    description = "Various objects to denote special meanings in python";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ gador ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7bfe838ab082..08479a0cdd99 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8819,6 +8819,8 @@ in {
+ 
+   sentinel = callPackage ../development/python-modules/sentinel { };
+ 
++  sentinels = callPackage ../development/python-modules/sentinels { };
++
+   sentry-sdk = callPackage ../development/python-modules/sentry-sdk { };
+ 
+   sepaxml = callPackage ../development/python-modules/sepaxml { };
