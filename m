@@ -1,40 +1,33 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "skogsbrus" <skogsbrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uriparser: Fix cross building
-Date: Mon, 17 Jan 2022 14:15:28 +0000
-Message-ID: <155374.patch.9049874ff1e7@nixpkgs.nixlore.dev>
-In-Reply-To: <155374@nixpkgs.nixlore.dev>
-References: <155374@nixpkgs.nixlore.dev>
+Subject: Re: Package conflict: python packages & docker-compose
+Date: Mon, 17 Jan 2022 14:15:45 +0000
+Message-ID: <155373.c1014591441@nixpkgs.nixlore.dev>
+In-Reply-To: <155373@nixpkgs.nixlore.dev>
+References: <155373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155374/commits/9049874ff1e79408862d0ca7b854315c20526c73
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155373#issuecomment-1014591441
+X-GitHub-Login: skogsbrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When cross building, we need to disable building tests or cmake will
-complain about the missing gtest.
+For what it's worth, I see the same behaviour if I change the shell file like so:
 
-Also switching from targetPlatform to buildPlatform caused doCheck to be
-properly set to false
----
- pkgs/development/libraries/uriparser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/uriparser/default.nix b/pkgs/development/libraries/uriparser/default.nix
-index 0c48c6500c53..28eea0525176 100644
---- a/pkgs/development/libraries/uriparser/default.nix
-+++ b/pkgs/development/libraries/uriparser/default.nix
-@@ -14,10 +14,10 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DURIPARSER_BUILD_DOCS=OFF"
--  ];
-+  ] ++ lib.optional (!doCheck) "-DURIPARSER_BUILD_TESTS=OFF";
- 
-   checkInputs = [ gtest ];
--  doCheck = stdenv.targetPlatform.system == stdenv.hostPlatform.system;
-+  doCheck = stdenv.buildPlatform == stdenv.hostPlatform;
- 
-   meta = with lib; {
-     homepage = "https://uriparser.github.io/";
+1.
+```
+let
+  pkgs = import <nixpkgs> {};
+in pkgs.mkShell {
+  buildInputs = [
+    pkgs.python39Packages.psycopg2
+    pkgs.docker-compose
+  ];
+}
+```
+or use `nix-shell -p`:
+2.
+```
+nix-shell -p python39Packages.psycopg2 docker-compose
+```
+So I think that rules out any configuration error on my part?
