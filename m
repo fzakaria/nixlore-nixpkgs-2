@@ -1,15 +1,30 @@
-From: "rail" <rail@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CockroachDB: 20.1.8 -> {20.2.18, 21.1.13, 21.2.4}
-Date: Mon, 17 Jan 2022 19:36:32 +0000
-Message-ID: <152626.c1014838824@nixpkgs.nixlore.dev>
-In-Reply-To: <152626@nixpkgs.nixlore.dev>
-References: <152626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python39Packages.opensfm: init at 0.5.2
+Date: Mon, 17 Jan 2022 20:46:59 +0000
+Message-ID: <152957.c1014875828@nixpkgs.nixlore.dev>
+In-Reply-To: <152957@nixpkgs.nixlore.dev>
+References: <152957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152626#issuecomment-1014838824
-X-GitHub-Login: rail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957#issuecomment-1014875828
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably this one: https://github.com/bufbuild/buf/blob/63520331f5c01b9f388d787c4e2959a9a299262c/private/buf/bufcli/bufcli.go#L885-L892 -> https://github.com/bufbuild/buf/blob/63520331f5c01b9f388d787c4e2959a9a299262c/private/buf/bufcli/bufcli.go#L533 -> https://github.com/bufbuild/buf/blob/63520331f5c01b9f388d787c4e2959a9a299262c/private/pkg/app/app_unix.go#L79-L81 here it uses `~/.config`.
+No more disabled tests, and no segfaults!
+
+I've bumped this to the (unreleased) `0.5.2` because the last release appeared to have some cxx standard issues that are only pronounced when using the new ceres (`std::integer_sequence<>`...), hotfixing which would've left a bunch of runtime errors.
+
+**I think the derivation is ready to be merged.** Now that everything works I would reach out the upstream developers: hopefully they'd be willing to cooperate and remove the need for all the patches I've introduced. If that works out, I'll open a follow-up PR to remove the ad hoc hacks and ensure integration with `nixpkgs-update`
+
+---
+
+One more thing, I've been checking shebangs manually as follows:
+```
+nix build .#python3Packages.opensfm
+./result/bin/opensfm_run_all ${opensfm-src}/data/berlin # modifies data/berlin in-place
+```
+(there's been a lot of issues with shebangs)
+
+How should I automate this sort of a test?
