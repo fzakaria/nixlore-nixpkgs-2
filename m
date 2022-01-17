@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tempest: remove unittest2 requirement
-Date: Mon, 17 Jan 2022 02:22:28 +0000
-Message-ID: <155057.rc785598267@nixpkgs.nixlore.dev>
-In-Reply-To: <155057.rc785250630@nixpkgs.nixlore.dev>
-References: <155057@nixpkgs.nixlore.dev> <155057.rc785250630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager-openvpn/-l2tp: add dependency if built without Gnome
+Date: Mon, 17 Jan 2022 09:20:58 +0000
+Message-ID: <155066.c1014304077@nixpkgs.nixlore.dev>
+In-Reply-To: <155066@nixpkgs.nixlore.dev>
+References: <155066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155057#discussion_r785598267
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155066#issuecomment-1014304077
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
-> @@ -36,6 +36,14 @@ buildPythonApplication rec {
->      sha256 = "0521d3042360c0fb469b16f99174a9abddbae8a2d2a81268cfc664f1ccfdd0f9";
->    };
->  
-> +  patches = [
-> +    # remove need for unittest2
-> +    (fetchpatch {
-> +      url = "https://github.com/openstack/tempest/pull/32/commits/cd3745c27b7d8fcdaffc72b965a3d803d9ee12c2.patch";
-
-this is annoying, why don't they say it's a read-only mirror then?
+maintainers ping (not sure if notified automatically): @obadz (maintainer for both nm-l2tp and nm-openvpn)
