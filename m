@@ -1,27 +1,17 @@
 From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Universal module for matrix appservices/bridges
-Date: Thu, 13 Jan 2022 22:01:17 +0000
-Message-ID: <114419.rc784356939@nixpkgs.nixlore.dev>
-In-Reply-To: <114419.rc780805544@nixpkgs.nixlore.dev>
-References: <114419@nixpkgs.nixlore.dev> <114419.rc780805544@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jan 2022 06:32:12 +0000
+Message-ID: <114419.c1014184573@nixpkgs.nixlore.dev>
+In-Reply-To: <114419@nixpkgs.nixlore.dev>
+References: <114419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114419#discussion_r784356939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114419#issuecomment-1014184573
 X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-appservices/as-formats.nix b/nixos/modules/services/misc/matrix-appservices/as-formats.nix
-> @@ -0,0 +1,160 @@
-> [...]
-> +    '';
-> +  };
-> +
-> +  matrix-appservice = {
-> +    startupScript = ''
-> +      ${command} \
-> +        --config=$SETTINGS_FILE \
-> +        --port=$(echo ${asConfig.listenAddress} | sed 's/.*://') \
+I've extracted this module into its own repo/flake here: https://gitlab.com/coffeetables/nix-matrix-appservices. I think this will be easier for me to maintain and document for people that have already started using this module, or want to start. And maybe once all the bugs and rough edges get worked out, it will be in a better state to merge into nixpkgs.
 
-ohh my bad, its not used, I was debating between using `listenAddress` or `host`/`port` options and decided on using the latter so I could set a default host. I actually think I'm just going to remove the `matrix-appservice` format, since a user would have to override most of it anyways. And I'm not currently using any `matrix-appservice` bridges, so I can't test it.
+Feel free to create any issues or PRs in that repo if you would like to help with the module.
