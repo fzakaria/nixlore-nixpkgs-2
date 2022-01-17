@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tanka: 0.17.3 -> 0.19.0
-Date: Mon, 17 Jan 2022 13:30:36 +0000
-Message-ID: <154482.merged.1642426236@nixpkgs.nixlore.dev>
-In-Reply-To: <154482@nixpkgs.nixlore.dev>
-References: <154482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: fix eval with aarch64-, but not x86_64-darwin supported
+Date: Mon, 17 Jan 2022 13:31:20 +0000
+Message-ID: <154506.merged.1642426280@nixpkgs.nixlore.dev>
+In-Reply-To: <154506@nixpkgs.nixlore.dev>
+References: <154506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154482
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154506
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcfd043049343bde5ad074c4602f2a3e70d957e8.
+Merged into master as 9822f31f0b14790978e3740c5135c77468116cc3.
