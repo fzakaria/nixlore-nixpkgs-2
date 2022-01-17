@@ -1,42 +1,27 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium: 0.49.4 -> 0.49.5
-Date: Mon, 17 Jan 2022 16:48:47 +0000
-Message-ID: <155393.patch.efb2746ba4d0@nixpkgs.nixlore.dev>
-In-Reply-To: <155393@nixpkgs.nixlore.dev>
-References: <155393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
+Date: Mon, 17 Jan 2022 16:51:00 +0000
+Message-ID: <155290.rc786169982@nixpkgs.nixlore.dev>
+In-Reply-To: <155290.rc785867678@nixpkgs.nixlore.dev>
+References: <155290@nixpkgs.nixlore.dev> <155290.rc785867678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155393/commits/efb2746ba4d0a8200f1d0ec39076cd739bd884b2
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#discussion_r786169982
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/trilium/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +    # fix exit code for test script
+> +    substituteInPlace tests/test.py \
+> +      --replace 'unittest.TextTestRunner(verbosity=2).run(testsuite)' 'sys.exit(not unittest.TextTestRunner(verbosity=2).run(testsuite).wasSuccessful())'
+> +
+> +    # fix test_rename_config
+> +    # TODO remove after next version
+> +    substituteInPlace tests/testcases/test_migrations.py \
+> +      --replace 'os.rmdir(new)' 'import shutil;shutil.rmtree(new)'
 
-diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-index fc4605911ddb..39bb5d1bf141 100644
---- a/pkgs/applications/office/trilium/default.nix
-+++ b/pkgs/applications/office/trilium/default.nix
-@@ -19,16 +19,16 @@ let
-     maintainers = with maintainers; [ fliegendewurst ];
-   };
- 
--  version = "0.49.4";
-+  version = "0.49.5";
- 
-   desktopSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
--    sha256 = "078w7jjkn8af3i0y0s236ky54h08b2wgzcaiakqiqx4gxdpf6jrq";
-+    sha256 = "0bis0xkpcr8rvhm9364v0np5cnvkscv2fgl90f455lcwy7kk9m12";
-   };
- 
-   serverSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
--    sha256 = "0hygdxb97373z5cn3s4wr66wc41w7a55kxjyb8alck1fl9l6agn1";
-+    sha256 = "1wv9xz1asjadz1jzgpaxf6lzbj5azgsq0qpawp3y257h488r1z9k";
-   };
- 
- in {
+Made a PR to get temp file uses changed: https://github.com/sezanzeb/input-remapper/pull/264
