@@ -1,61 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 110: dnsmasq-2.86: 7 advisories [9.8]
-Date: Mon, 17 Jan 2022 10:17:31 +0000
-Message-ID: <155317@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 110: gdal-3.3.2: 1 advisory [5.5]
+Date: Mon, 17 Jan 2022 10:17:33 +0000
+Message-ID: <155318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155318
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=dnsmasq&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=dnsmasq+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=gdal&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gdal+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-45951](https://nvd.nist.gov/vuln/detail/CVE-2021-45951) CVSSv3=9.8 (nixos-unstable)
-* [ ] [CVE-2021-45952](https://nvd.nist.gov/vuln/detail/CVE-2021-45952) CVSSv3=9.8 (nixos-unstable)
-* [ ] [CVE-2021-45953](https://nvd.nist.gov/vuln/detail/CVE-2021-45953) CVSSv3=9.8 (nixos-unstable)
-* [ ] [CVE-2021-45954](https://nvd.nist.gov/vuln/detail/CVE-2021-45954) CVSSv3=9.8 (nixos-unstable)
-* [ ] [CVE-2021-45955](https://nvd.nist.gov/vuln/detail/CVE-2021-45955) CVSSv3=9.8 (nixos-unstable)
-* [ ] [CVE-2021-45956](https://nvd.nist.gov/vuln/detail/CVE-2021-45956) CVSSv3=9.8 (nixos-unstable)
-* [ ] [CVE-2021-45957](https://nvd.nist.gov/vuln/detail/CVE-2021-45957) CVSSv3=9.8 (nixos-unstable)
+* [ ] [CVE-2021-45943](https://nvd.nist.gov/vuln/detail/CVE-2021-45943) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-45951
+### CVE-2021-45943
 
-Dnsmasq 2.86 has a heap-based buffer overflow in check_bad_address (called from check_for_bogus_wildcard and FuzzCheckForBogusWildcard).
-
-### CVE-2021-45952
-
-Dnsmasq 2.86 has a heap-based buffer overflow in dhcp_reply (called from dhcp_packet and FuzzDhcp).
-
-### CVE-2021-45953
-
-Dnsmasq 2.86 has a heap-based buffer overflow in extract_name (called from hash_questions and fuzz_util.c).
-
-### CVE-2021-45954
-
-Dnsmasq 2.86 has a heap-based buffer overflow in extract_name (called from answer_auth and FuzzAuth).
-
-### CVE-2021-45955
-
-Dnsmasq 2.86 has a heap-based buffer overflow in resize_packet (called from FuzzResizePacket and fuzz_rfc1035.c).
-
-### CVE-2021-45956
-
-Dnsmasq 2.86 has a heap-based buffer overflow in print_mac (called from log_packet and dhcp_reply).
-
-### CVE-2021-45957
-
-Dnsmasq 2.86 has a heap-based buffer overflow in answer_request (called from FuzzAnswerTheRequest and fuzz_rfc1035.c).
+GDAL 3.3.0 through 3.4.0 has a heap-based buffer overflow in PCIDSK::CPCIDSKFile::ReadFromFile (called from PCIDSK::CPCIDSKSegment::ReadFromFile and PCIDSK::CPCIDSKBinarySegment::CPCIDSKBinarySegment).
 
 -----
-Scanned versions: nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 3ddd960a3b5; nixos-unstable: 5aaed40d22f.
 
-Cc @edolstra
-Cc @fpletz
-Cc @globin
+Cc @marcweber
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/155317
+GitHub: https://github.com/NixOS/nixpkgs/issues/155318
