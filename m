@@ -1,40 +1,36 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] curl: 7.80.0 -> 7.81.0
-Date: Mon, 17 Jan 2022 13:44:53 +0000
-Message-ID: <155371.patch.20b0e16c3294@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] yapf: 0.31.0 -> 0.32.0
+Date: Mon, 17 Jan 2022 13:44:54 +0000
+Message-ID: <155371.patch.04e867f86b06@nixpkgs.nixlore.dev>
 In-Reply-To: <155371@nixpkgs.nixlore.dev>
 References: <155371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155371/commits/20b0e16c329467b563e3d9edf9dd60ba72f38f70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155371/commits/04e867f86b0693385bc6f445ad7ba2fb504c14e2
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.se/changes.html#7_81_0
 ---
- pkgs/tools/networking/curl/default.nix | 4 ++--
+ pkgs/development/python-modules/yapf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index a5abbc26a741..c3ca81c7c66a 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -43,14 +43,14 @@ assert gssSupport -> libkrb5 != null;
+diff --git a/pkgs/development/python-modules/yapf/default.nix b/pkgs/development/python-modules/yapf/default.nix
+index 9c759f3a2b7e..2d6fc9520ccd 100644
+--- a/pkgs/development/python-modules/yapf/default.nix
++++ b/pkgs/development/python-modules/yapf/default.nix
+@@ -6,11 +6,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "curl";
--  version = "7.80.0";
-+  version = "7.81.0";
+ buildPythonPackage rec {
+   pname = "yapf";
+-  version = "0.31.0";
++  version = "0.32.0";
  
-   src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/${pname}-${version}.tar.bz2"
-       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] pname}-${version}/${pname}-${version}.tar.bz2"
-     ];
--    sha256 = "170qb2w2p5fga0vqhhnzi417z4h4vy764sz16pzhm5fd9471a3fx";
-+    sha256 = "sha256-Hno41wGOwGDx8W34OYVPCInpThIsTPpdOjfC3Fbx4lg=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-QI+5orJUwwL0nbg8WfmqC0sP0OwlvjpcURgTJ5Iv9j0=";
++    hash = "sha256-o/UIXTfvfj4ATEup+bPkDFT/GQHNER8FFFrjE6fGfRs=";
    };
  
-   patches = [
+   checkInputs = [
