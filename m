@@ -1,27 +1,16 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethercalc: new package and service
-Date: Mon, 17 Jan 2022 12:43:15 +0000
-Message-ID: <155252.rc785969991@nixpkgs.nixlore.dev>
-In-Reply-To: <155252.rc785487591@nixpkgs.nixlore.dev>
-References: <155252@nixpkgs.nixlore.dev> <155252.rc785487591@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 110: libbpf-0.6.1: 2 advisories [6.5]
+Date: Mon, 17 Jan 2022 12:44:43 +0000
+Message-ID: <155331.c1014480950@nixpkgs.nixlore.dev>
+In-Reply-To: <155331@nixpkgs.nixlore.dev>
+References: <155331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155252#discussion_r785969991
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155331#issuecomment-1014480950
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/ethercalc/default.nix b/pkgs/servers/web-apps/ethercalc/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  ethercalc = lib.head (lib.attrValues nodePackages);
-> +
-> +  combined = ethercalc.override {
-> +    meta = with lib; {
-> +      description = "Online collaborative spreadsheet";
-> +      license = licenses.free;
-
-that's a legitimate worry. :thinking: might be worth asking about on discourse and amending the manual with the results?
+Thanks for this! I don't see how this crosses privilege boundaries (so probably not worth a CVE for me), but we've discussed upgrading libbpf despite the lack of release since these versions yet for bcc 0.24.
+I'll proceed with it tomorrow evening (~now+25h) unless waiting just a bit more would get us a release to properly upgrade to.
