@@ -1,13 +1,13 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/borgbackup: Add a persistentTimer option.
-Date: Mon, 17 Jan 2022 18:05:27 +0000
-Message-ID: <153346.rc786219637@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jan 2022 18:12:05 +0000
+Message-ID: <153346.rc786222549@nixpkgs.nixlore.dev>
 In-Reply-To: <153346.rc786189486@nixpkgs.nixlore.dev>
 References: <153346@nixpkgs.nixlore.dev> <153346.rc786189486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153346#discussion_r786219637
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153346#discussion_r786222549
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        Persistent = cfg.persistentTimer;
 > +        OnCalendar = cfg.startAt;
 
-sorry, but this is my first nixos-option i am doing. I might need some more guidance on how to do that.
-
-could we use something like `(filterAttrs (cfg: cfg.startAt != []) cfg.services)` or what are more fitting functions?
-
-should the filtering be done at line 104? or in 722?
+you could filter in either place, but in 722 it makes for a definition that's a bit easier to understand. in 104 you'd have to wrap the value in a `mkIf (cfg.startAt != [])`, which looks really odd and like spooky action at a distance :) in 722 it'd just be changing `jobs` to `(filterAttrs (cfg: cfg.startAt != []) jobs)`, which seems preferrable for clarity of what happens.
