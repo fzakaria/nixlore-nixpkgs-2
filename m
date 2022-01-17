@@ -1,49 +1,93 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mattermost: 6.2.1 -> 6.3.0 (extended support release)
-Date: Mon, 17 Jan 2022 05:25:47 +0000
-Message-ID: <155299.patch.e6415e1dc266@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/mattermost: update release notes
+Date: Mon, 17 Jan 2022 05:25:48 +0000
+Message-ID: <155299.patch.9db1fb4772f6@nixpkgs.nixlore.dev>
 In-Reply-To: <155299@nixpkgs.nixlore.dev>
 References: <155299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155299/commits/e6415e1dc266204575affe723fbd1843f1e68cb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155299/commits/9db1fb4772f6a7ea548d64e3f9e672a69b8418a9
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../from_md/release-notes/rl-2205.section.xml | 19 +++++++++++++++----
+ .../manual/release-notes/rl-2205.section.md   |  8 ++++++--
+ .../modules/services/web-apps/mattermost.nix  |  2 +-
+ 3 files changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index fc8a299d251c..2630bb4d56ad 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -10,7 +10,7 @@
- , storePathAsBuildHash ? false }:
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 2d8086aba774..6f1059bba304 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -32,10 +32,14 @@
+       </listitem>
+       <listitem>
+         <para>
+-          Mattermost has been updated to version 6.2. Migrations may
+-          take a while, see the
+-          <link xlink:href="https://docs.mattermost.com/install/self-managed-changelog.html#release-v6.2-feature-release">upgrade
+-          notes</link>.
++          Mattermost has been updated to extended support release 6.3,
++          as the previously packaged extended support release 5.37 is
++          <link xlink:href="https://docs.mattermost.com/upgrade/extended-support-release.html">reaching
++          its end of life</link>. Migrations may take a while, see the
++          <link xlink:href="https://docs.mattermost.com/install/self-managed-changelog.html#release-v6-3-extended-support-release">changelog</link>
++          and
++          <link xlink:href="https://docs.mattermost.com/upgrade/important-upgrade-notes.html">important
++          upgrade notes</link>.
+         </para>
+       </listitem>
+     </itemizedlist>
+@@ -517,6 +521,13 @@
+           <literal>programs.starship.settings</literal>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>services.mattermost.plugins</literal> has been added
++          to allow the declarative installation of Mattermost plugins.
++          Plugins are automatically repackaged using autoPatchelf.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+ </section>
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index f83573a3a860..7dbaf4157e56 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -13,8 +13,9 @@ In addition to numerous new and upgraded packages, this release has the followin
  
- let
--  version = "6.2.1";
-+  version = "6.3.0";
+ - PHP 8.1 is now available
  
-   goPackagePath = "github.com/mattermost/mattermost-server";
+-- Mattermost has been updated to version 6.2. Migrations may take a while,
+-  see the [upgrade notes](https://docs.mattermost.com/install/self-managed-changelog.html#release-v6.2-feature-release).
++- Mattermost has been updated to extended support release 6.3, as the previously packaged extended support release 5.37 is [reaching its end of life](https://docs.mattermost.com/upgrade/extended-support-release.html).
++  Migrations may take a while, see the [changelog](https://docs.mattermost.com/install/self-managed-changelog.html#release-v6-3-extended-support-release)
++  and [important upgrade notes](https://docs.mattermost.com/upgrade/important-upgrade-notes.html).
  
-@@ -22,7 +22,7 @@ let
-       owner = "mattermost";
-       repo = "mattermost-server";
-       rev = "v${version}";
--      sha256 = "WjBsbW7aEI+MX2I1LrEJh8JgNQ4Do7PpeshXgaQAk1s=";
-+      sha256 = "y3VTDl01UrMpgoN06lf98C+uTu2N9u0EAWYADPpOI3w=";
-     };
+ ## New Services {#sec-release-22.05-new-services}
  
-     ldflags = [
-@@ -65,7 +65,7 @@ let
+@@ -177,3 +178,6 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-     src = fetchurl {
-       url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--      sha256 = "pV/MwMCK8vMzASXuM1+ePcarIgrcNAkFLEdmPya911E=";
-+      sha256 = "PqinkPC7J6Ng1fjTrcAa6ZqiyB2JKkGRdvJ6h2wNS5w=";
-     };
+ - A new module was added for the [Starship](https://starship.rs/) shell prompt,
+   providing the options `programs.starship.enable` and `programs.starship.settings`.
++
++- `services.mattermost.plugins` has been added to allow the declarative installation of Mattermost plugins.
++  Plugins are automatically repackaged using autoPatchelf.
+diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
+index 310a673f5114..2901f307dc5a 100644
+--- a/nixos/modules/services/web-apps/mattermost.nix
++++ b/nixos/modules/services/web-apps/mattermost.nix
+@@ -181,7 +181,7 @@ in
+         description = ''
+           Plugins to add to the configuration. Overrides any installed if non-null.
+           This is a list of paths to .tar.gz files or derivations evaluating to
+-          .tar.gz files. All entries will be passed to `mattermost plugin add`.
++          .tar.gz files.
+         '';
+       };
  
-     installPhase = ''
