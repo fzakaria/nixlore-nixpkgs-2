@@ -1,37 +1,17 @@
-From: "pennae" <github@quasiparticle.net>
+From: "scubed2" <scubed2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mosquitto: wait for network-online.target, not network.target
-Date: Mon, 17 Jan 2022 20:04:16 +0000
-Message-ID: <155407.patch.dc101d9fef9c@nixpkgs.nixlore.dev>
-In-Reply-To: <155407@nixpkgs.nixlore.dev>
-References: <155407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fceux: 2.6.0 -> 2.6.1
+Date: Mon, 17 Jan 2022 20:05:12 +0000
+Message-ID: <155404.r854752538@nixpkgs.nixlore.dev>
+In-Reply-To: <155404@nixpkgs.nixlore.dev>
+References: <155404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155407/commits/dc101d9fef9c4c4f27251cdb500dd7b21aa3718f
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155404#pullrequestreview-854752538
+X-GitHub-Login: scubed2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-network.target is reached earlier, but with much fewer services
-available. DNS is likely to be not functional before
-network-online.target, so waiting for that seems better for that reason
-alone. the existing backends for network-online.target all seem to do
-reasonable things (wait until all links are in *some* stable state), so
-we shouldn't lose anything from waiting.
----
- nixos/modules/services/networking/mosquitto.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
-index 2d498d4dbbcf..85d3ea5bd751 100644
---- a/nixos/modules/services/networking/mosquitto.nix
-+++ b/nixos/modules/services/networking/mosquitto.nix
-@@ -556,7 +556,7 @@ in
-     systemd.services.mosquitto = {
-       description = "Mosquitto MQTT Broker Daemon";
-       wantedBy = [ "multi-user.target" ];
--      after = [ "network.target" ];
-+      after = [ "network-online.target" ];
-       serviceConfig = {
-         Type = "notify";
-         NotifyAccess = "main";
+Reviewed-by: scubed2 <scubed2@users.noreply.github.com>
