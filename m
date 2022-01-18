@@ -1,45 +1,27 @@
-From: "ImGabe" <gabrielpmonte@hotmail.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.christian-kohler.path-intellisense: init at 2.6.1
-Date: Tue, 18 Jan 2022 19:33:55 +0000
-Message-ID: <155513.patch.25d0a0007169@nixpkgs.nixlore.dev>
-In-Reply-To: <155513@nixpkgs.nixlore.dev>
-References: <155513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapserver: don't open ports by default
+Date: Tue, 18 Jan 2022 19:37:42 +0000
+Message-ID: <155424.rc787090454@nixpkgs.nixlore.dev>
+In-Reply-To: <155424.rc786318353@nixpkgs.nixlore.dev>
+References: <155424@nixpkgs.nixlore.dev> <155424.rc786318353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155513/commits/25d0a0007169c602cdc3f9c54445dc40065e12e2
-X-GitHub-Login: gabrielpmonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155424#discussion_r787090454
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+> @@ -564,6 +564,14 @@
+> [...]
+>          </itemizedlist>
+>        </listitem>
+> +      <listitem>
+> +        <para>
+> +          The option <literal>services.snapserver.openFirewall</literal>
+> +          will no longer default to <literal>true</literal> starting
+> +          with NixOS 22.11. Enable it explicitly if you need to control
+> +          Snapserver remotely.
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 794a66578017..bf03af186ae0 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -367,6 +367,22 @@ let
- 
-       chenglou92.rescript-vscode = callPackage ./rescript { };
- 
-+      christian-kohler.path-intellisense = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "path-intellisense";
-+          publisher = "christian-kohler";
-+          version = "2.6.1";
-+          sha256 = "sha256-ol98g3pliBlyEQ+n7cR4O04J/0QB9U8+fvf+FC0j0Fc=";
-+        };
-+        meta = with lib; {
-+          description = "Visual Studio Code plugin that autocompletes filenames";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=christian-kohler.path-intellisense";
-+          homepage = "https://github.com/ChristianKohler/PathIntellisense";
-+          license = licenses.mit;
-+          maintainers = with maintainers; [ imgabe ];
-+        };
-+      };
-+
-       cmschuetz12.wal = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "wal";
+No offense taken. I opened this PR because of #149889 with which I do agree, even if it means that virtually everyone who wants to use this module will need one extra line in their config.
