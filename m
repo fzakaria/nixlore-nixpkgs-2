@@ -1,33 +1,30 @@
-From: "be7a" <git@be7a.de>
+From: "be7a" <bela.stoyan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] mopidy-ytmusic: enable tests
-Date: Tue, 18 Jan 2022 18:51:42 +0000
-Message-ID: <155508.patch.5fd5a6cdcf71@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] mopidy-ytmusic: add meta.homepage
+Date: Tue, 18 Jan 2022 18:51:43 +0000
+Message-ID: <155508.patch.91e193ae72fc@nixpkgs.nixlore.dev>
 In-Reply-To: <155508@nixpkgs.nixlore.dev>
 References: <155508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155508/commits/5fd5a6cdcf716a29604589386feb93e8452962b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155508/commits/91e193ae72fc2c7959d876dabbf4278dc348775a
 X-GitHub-Login: 0xbe7a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mopidy/ytmusic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/mopidy/ytmusic.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/audio/mopidy/ytmusic.nix b/pkgs/applications/audio/mopidy/ytmusic.nix
-index 41edec2135ba..ee9159adb355 100644
+index ee9159adb355..83ec4f628594 100644
 --- a/pkgs/applications/audio/mopidy/ytmusic.nix
 +++ b/pkgs/applications/audio/mopidy/ytmusic.nix
-@@ -20,8 +20,8 @@ python3Packages.buildPythonApplication rec {
-     substituteInPlace setup.py \
-       --replace 'ytmusicapi>=0.19.1,<0.20.0' 'ytmusicapi>=0.19.1'
-   '';
--  
--  doCheck = false;
-+
-+  doCheck = true;
+@@ -25,6 +25,7 @@ python3Packages.buildPythonApplication rec {
  
    meta = with lib; {
      description = "Mopidy extension for playing music from YouTube Music";
++    homepage = "https://github.com/OzymandiasTheGreat/mopidy-ytmusic";
+     license = licenses.asl20;
+     maintainers = [ maintainers.nickhu ];
+   };
