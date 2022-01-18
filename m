@@ -1,115 +1,187 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libredirect: add support for unlink, unlinkat, rmdir
-Date: Tue, 18 Jan 2022 20:32:36 +0000
-Message-ID: <155519.patch.b3a7dc22d12e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libredirect: add support for mkstemp family of functions
+Date: Tue, 18 Jan 2022 20:32:37 +0000
+Message-ID: <155519.patch.2185a70fa4ee@nixpkgs.nixlore.dev>
 In-Reply-To: <155519@nixpkgs.nixlore.dev>
 References: <155519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155519/commits/b3a7dc22d12e8c7007a71e965ee24f6b609fe212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155519/commits/2185a70fa4eec7a42dc3c0cce61ece4b71b0a7a0
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add coverage of these and mkdir functions in tests
 ---
- pkgs/build-support/libredirect/default.nix   |  4 ++--
- pkgs/build-support/libredirect/libredirect.c | 24 ++++++++++++++++++++
- pkgs/build-support/libredirect/test.c        | 18 +++++++++++++++
- 3 files changed, 44 insertions(+), 2 deletions(-)
+ pkgs/build-support/libredirect/default.nix   |  4 +-
+ pkgs/build-support/libredirect/libredirect.c | 65 ++++++++++++++++++++
+ pkgs/build-support/libredirect/test.c        | 40 ++++++++++++
+ 3 files changed, 108 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/libredirect/default.nix b/pkgs/build-support/libredirect/default.nix
-index 5545c93c19e1..9a35db97c9ff 100644
+index 9a35db97c9ff..4c344a24b93b 100644
 --- a/pkgs/build-support/libredirect/default.nix
 +++ b/pkgs/build-support/libredirect/default.nix
-@@ -57,7 +57,7 @@ else stdenv.mkDerivation rec {
+@@ -57,7 +57,9 @@ else stdenv.mkDerivation rec {
      ''}
  
      if [ -n "$doInstallCheck" ]; then
--      $CC -Wall -std=c99 -O3 test.c -o test
-+      $CC -Wall -std=c99 -D_POSIX_C_SOURCE=200809L -O3 test.c -o test
+-      $CC -Wall -std=c99 -D_POSIX_C_SOURCE=200809L -O3 test.c -o test
++      $CC -Wall -std=c99 \
++        ${lib.optionalString (!stdenv.isDarwin) "-D_GNU_SOURCE"} \
++        -O3 test.c -o test
      fi
  
      runHook postBuild
-@@ -91,7 +91,7 @@ else stdenv.mkDerivation rec {
-   installCheckPhase = ''
-     (
-       source "$hook/nix-support/setup-hook"
--      NIX_REDIRECTS="/foo/bar/test=${coreutils}/bin/true" ./test
-+      NIX_REDIRECTS="/foo/bar/test=${coreutils}/bin/true:/bar/baz=$(mktemp -d)" ./test
-     )
-   '';
- 
 diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
-index 0dc7feb382c3..e33199402c4b 100644
+index e33199402c4b..a59bc1bbaa32 100644
 --- a/pkgs/build-support/libredirect/libredirect.c
 +++ b/pkgs/build-support/libredirect/libredirect.c
-@@ -354,3 +354,27 @@ WRAPPER(int, mkdirat)(int dirfd, const char *path, mode_t mode)
-     return mkdirat_real(dirfd, rewrite(path, buf), mode);
+@@ -84,6 +84,13 @@ static const char * rewrite(const char * path, char * buf)
+     return path;
  }
- WRAPPER_DEF(mkdirat)
-+
-+WRAPPER(int, unlink)(const char *path)
+ 
++static char * rewrite_non_const(char * path, char * buf)
 +{
-+    int (*unlink_real) (const char *path) = LOOKUP_REAL(unlink);
-+    char buf[PATH_MAX];
-+    return unlink_real(rewrite(path, buf));
++    // as long as the argument `path` is non-const, we can consider discarding
++    // the const qualifier of the return value to be safe.
++    return (char *)rewrite(path, buf);
 +}
-+WRAPPER_DEF(unlink)
 +
-+WRAPPER(int, unlinkat)(int dirfd, const char *path, int flags)
-+{
-+    int (*unlinkat_real) (int dirfd, const char *path, int flags) = LOOKUP_REAL(unlinkat);
-+    char buf[PATH_MAX];
-+    return unlinkat_real(dirfd, rewrite(path, buf), flags);
-+}
-+WRAPPER_DEF(unlinkat)
+ static int open_needs_mode(int flags)
+ {
+ #ifdef O_TMPFILE
+@@ -378,3 +385,61 @@ WRAPPER(int, rmdir)(const char *path)
+     return rmdir_real(rewrite(path, buf));
+ }
+ WRAPPER_DEF(rmdir)
 +
-+WRAPPER(int, rmdir)(const char *path)
-+{
-+    int (*rmdir_real) (const char *path) = LOOKUP_REAL(rmdir);
-+    char buf[PATH_MAX];
-+    return rmdir_real(rewrite(path, buf));
++static void copy_temp_wildcard(char * dest, char * src, int suffixlen) {
++    int dest_len = strnlen(dest, PATH_MAX);
++    int src_len = strnlen(src, PATH_MAX);
++    memcpy(dest + dest_len - (6 + suffixlen), src + src_len - (6 + suffixlen), 6);
 +}
-+WRAPPER_DEF(rmdir)
++
++WRAPPER(int, mkstemp)(char *template)
++{
++    int (*mkstemp_real) (char *template) = LOOKUP_REAL(mkstemp);
++    char buf[PATH_MAX];
++    char * rewritten = rewrite_non_const(template, buf);
++    int retval = mkstemp_real(rewritten);
++    if (retval >= 0 && rewritten != template) {
++        copy_temp_wildcard(template, rewritten, 0);
++    }
++    return retval;
++}
++WRAPPER_DEF(mkstemp)
++
++WRAPPER(int, mkostemp)(char *template, int flags)
++{
++    int (*mkostemp_real) (char *template, int flags) = LOOKUP_REAL(mkostemp);
++    char buf[PATH_MAX];
++    char * rewritten = rewrite_non_const(template, buf);
++    int retval = mkostemp_real(rewritten, flags);
++    if (retval >= 0 && rewritten != template) {
++        copy_temp_wildcard(template, rewritten, 0);
++    }
++    return retval;
++}
++WRAPPER_DEF(mkostemp)
++
++WRAPPER(int, mkstemps)(char *template, int suffixlen)
++{
++    int (*mkstemps_real) (char *template, int suffixlen) = LOOKUP_REAL(mkstemps);
++    char buf[PATH_MAX];
++    char * rewritten = rewrite_non_const(template, buf);
++    int retval = mkstemps_real(rewritten, suffixlen);
++    if (retval >= 0 && rewritten != template) {
++        copy_temp_wildcard(template, rewritten, suffixlen);
++    }
++    return retval;
++}
++WRAPPER_DEF(mkstemps)
++
++WRAPPER(int, mkostemps)(char *template, int suffixlen, int flags)
++{
++    int (*mkostemps_real) (char *template, int suffixlen, int flags) = LOOKUP_REAL(mkostemps);
++    char buf[PATH_MAX];
++    char * rewritten = rewrite_non_const(template, buf);
++    int retval = mkostemps_real(rewritten, suffixlen, flags);
++    if (retval >= 0 && rewritten != template) {
++        copy_temp_wildcard(template, rewritten, suffixlen);
++    }
++    return retval;
++}
++WRAPPER_DEF(mkostemps)
 diff --git a/pkgs/build-support/libredirect/test.c b/pkgs/build-support/libredirect/test.c
-index 853f26bb5209..c546a8958288 100644
+index c546a8958288..f15b44ff3d86 100644
 --- a/pkgs/build-support/libredirect/test.c
 +++ b/pkgs/build-support/libredirect/test.c
-@@ -1,4 +1,5 @@
+@@ -1,9 +1,11 @@
  #include <assert.h>
-+#include <errno.h>
+ #include <errno.h>
  #include <fcntl.h>
++#include <limits.h>
  #include <spawn.h>
  #include <stdio.h>
-@@ -9,6 +10,7 @@
- #include <sys/types.h>
- #include <sys/wait.h>
+ #include <stdlib.h>
++#include <string.h>
+ #include <unistd.h>
  
-+#define TESTDIR "/bar/baz"
- #define TESTPATH "/foo/bar/test"
- #define SUBTEST "./test sub"
+ #include <sys/stat.h>
+@@ -43,11 +45,25 @@ void test_subprocess(void) {
+     assert(system(SUBTEST) == 0);
+ }
  
-@@ -59,6 +61,22 @@ int main(int argc, char *argv[])
- 
-     assert(stat(TESTPATH, &testsb) != -1);
- 
-+    assert(mkdir(TESTDIR "/dir-mkdir", 0777) == 0);
-+    assert(unlink(TESTDIR "/dir-mkdir") == -1); // it's a directory!
-+#ifndef __APPLE__
-+    assert(errno == EISDIR);
-+#endif
-+    assert(rmdir(TESTDIR "/dir-mkdir") == 0);
-+    assert(unlink(TESTDIR "/dir-mkdir") == -1);
-+    assert(errno == ENOENT);
++void assert_mktemp_path(
++    const char * orig_prefix,
++    const char * orig_suffix,
++    const char * updated
++) {
++    // prefix unchanged
++    assert(strncmp(updated, orig_prefix, strlen(orig_prefix)) == 0);
++    // wildcards replaced
++    assert(strcmp(updated + strlen(orig_prefix), "XXXXXX") != 0);
++    // suffix unchanged
++    assert(strcmp(updated + strlen(orig_prefix) + 6, orig_suffix) == 0);
++}
 +
-+    assert(mkdirat(123, TESTDIR "/dir-mkdirat", 0777) == 0);
-+    assert(unlinkat(123, TESTDIR "/dir-mkdirat", 0) == -1); // it's a directory!
-+#ifndef __APPLE__
-+    assert(errno == EISDIR);
-+#endif
-+    assert(unlinkat(123, TESTDIR "/dir-mkdirat", AT_REMOVEDIR) == 0);
+ int main(int argc, char *argv[])
+ {
+     FILE *testfp;
+     int testfd;
+     struct stat testsb;
++    char buf[PATH_MAX];
+ 
+     testfp = fopen(TESTPATH, "r");
+     assert(testfp != NULL);
+@@ -77,6 +93,30 @@ int main(int argc, char *argv[])
+ #endif
+     assert(unlinkat(123, TESTDIR "/dir-mkdirat", AT_REMOVEDIR) == 0);
+ 
++    strncpy(buf, TESTDIR "/tempXXXXXX", PATH_MAX);
++    testfd = mkstemp(buf);
++    assert(testfd > 0);
++    assert_mktemp_path(TESTDIR "/temp", "", buf);
++    close(testfd);
++
++    strncpy(buf, TESTDIR "/tempXXXXXX", PATH_MAX);
++    testfd = mkostemp(buf, 0);
++    assert(testfd > 0);
++    assert_mktemp_path(TESTDIR "/temp", "", buf);
++    close(testfd);
++
++    strncpy(buf, TESTDIR "/tempXXXXXX.test", PATH_MAX);
++    testfd = mkstemps(buf, strlen(".test"));
++    assert(testfd > 0);
++    assert_mktemp_path(TESTDIR "/temp", ".test", buf);
++    close(testfd);
++
++    strncpy(buf, TESTDIR "/tempXXXXXX.test", PATH_MAX);
++    testfd = mkostemps(buf, strlen(".test"), 0);
++    assert(testfd > 0);
++    assert_mktemp_path(TESTDIR "/temp", ".test", buf);
++    close(testfd);
 +
      test_spawn();
      test_system();
