@@ -1,40 +1,35 @@
-From: "CodeLongAndProsper90" <CodeLongAndProsper90@users.noreply.github.com>
+From: "Scott Little" <jupiter@m.rdis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gay: init at 1.2.8
-Date: Tue, 18 Jan 2022 22:59:16 +0000
-Message-ID: <155541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add CodeLongAndProsper90
+Date: Tue, 18 Jan 2022 22:59:17 +0000
+Message-ID: <155541.patch.9d5ec67cfeb9@nixpkgs.nixlore.dev>
+In-Reply-To: <155541@nixpkgs.nixlore.dev>
+References: <155541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155541/commits/9d5ec67cfeb9683e84c7ea4a05425133179ee890
 X-GitHub-Login: CodeLongAndProsper90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add [ms-jpq/gay](https://github.com/ms-jpq/gay).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155541
-base-commit: d69a8c54f92e0df2c6e357a62a7e8f3f2f167f13
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c7ec1c514a75..775722483f6b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2291,6 +2291,12 @@
+     githubId = 34317;
+     name = "Corey O'Connor";
+   };
++  CodeLongAndProsper90 = {
++    github = "CodeLongAndProsper90";
++    githubId = 50145141;
++    email = "jupiter@m.rdis.dev";
++    name = "Scott Little";
++  };
+   codsl = {
+     email = "codsl@riseup.net";
+     github = "codsl";
