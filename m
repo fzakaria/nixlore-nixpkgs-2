@@ -1,27 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson-201401 init at 1.0.0
-Date: Tue, 18 Jan 2022 08:29:25 +0000
-Message-ID: <155451.rc786512304@nixpkgs.nixlore.dev>
-In-Reply-To: <155451@nixpkgs.nixlore.dev>
-References: <155451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-security-too: init at 4.1.2
+Date: Tue, 18 Jan 2022 08:30:44 +0000
+Message-ID: <155212.c1015178032@nixpkgs.nixlore.dev>
+In-Reply-To: <155212@nixpkgs.nixlore.dev>
+References: <155212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155451#discussion_r786512304
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155212#issuecomment-1015178032
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/epson-201401w/default.nix b/pkgs/misc/drivers/epson-201401w/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  pname = "epson-201401w";
-> +  inherit version;
-> +
-> +  src = fetchurl {
-> +    # NOTE: Don't forget to update the webarchive link too!
-> +    urls = [
-> +      "https://download3.ebz.epson.net/dsc/f/03/00/03/45/41/92e9c9254f0ee4230a069545ba27ec2858a2c457/epson-inkjet-printer-201401w-1.0.0-1lsb3.2.src.rpm"
-> +      "https://web.archive.org/web/https://download3.ebz.epson.net/dsc/f/03/00/03/45/41/92e9c9254f0ee4230a069545ba27ec2858a2c457/epson-inkjet-printer-201401w-1.0.0-1lsb3.2.src.rpm"
-
-503 Service Unavailable
+@mkg20001 I removed you as maintainer in the last commit, since I haven't heard from you since https://github.com/NixOS/nixpkgs/pull/154764#pullrequestreview-851662817 
+If you still want to be listed as maintainer, please let me know
