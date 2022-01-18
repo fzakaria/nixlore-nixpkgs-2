@@ -1,45 +1,136 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] airtame: remove
-Date: Tue, 18 Jan 2022 22:42:18 +0000
-Message-ID: <155539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] airtame: remove
+Date: Tue, 18 Jan 2022 22:42:19 +0000
+Message-ID: <155539.patch.3c457c542dce@nixpkgs.nixlore.dev>
+In-Reply-To: <155539@nixpkgs.nixlore.dev>
+References: <155539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155539/commits/3c457c542dcee5e12ad6ae47ec0d1db798f84dff
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The download has been broken for eons, and the latest
+version (4.1.1) has switched to Snap instead of a tarball.
 
-Purging FFmpeg < 4
-
-The download has been broken for eons, and the latest version (4.1.1) has switched to Snap instead of a tarball.
-
-Considering the fact that it hasn't been updated and no one's complained, I'd say this is ripe for removal.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Considering the fact that it hasn't been updated and no one's
+complained, I'd say this is ripe for removal.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155539
-base-commit: 1cc7e3698650c804151ec04cdadd00dcbe87d58b
+ pkgs/applications/misc/airtame/default.nix | 79 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 81 deletions(-)
+ delete mode 100644 pkgs/applications/misc/airtame/default.nix
+
+diff --git a/pkgs/applications/misc/airtame/default.nix b/pkgs/applications/misc/airtame/default.nix
+deleted file mode 100644
+index 90373b6b00c5..000000000000
+--- a/pkgs/applications/misc/airtame/default.nix
++++ /dev/null
+@@ -1,79 +0,0 @@
+-{ stdenv, lib, fetchurl, makeDesktopItem, makeWrapper
+-, alsa-lib, atk, cairo, cups, curl, dbus, expat, ffmpeg_3, fontconfig, freetype
+-, gdk-pixbuf, glib, glibc, gnome2, gtk2, libX11, libXScrnSaver, libXcomposite
+-, libXcursor, libXdamage, libXext, libXfixes, libXi, libXrandr, libXrender
+-, libXtst, libopus, libpulseaudio, libxcb, nspr, nss, pango, udev, x264
+-}:
+-
+-let libPath = lib.makeLibraryPath [
+-  alsa-lib atk cairo cups curl dbus expat ffmpeg_3 fontconfig freetype gdk-pixbuf
+-  glib glibc gnome2.GConf gtk2 libopus nspr nss pango stdenv.cc.cc udev x264
+-  libX11 libXScrnSaver libXcomposite libXcursor libXdamage libXext libXfixes
+-  libXi libXrandr libXrender libXtst libpulseaudio libxcb
+-];
+-in stdenv.mkDerivation rec {
+-  pname = "airtame";
+-  version = "3.3.0";
+-  longName = "${pname}-application";
+-
+-  src = fetchurl {
+-    url = "https://downloads.airtame.com/application/ga/lin_x64/releases/${longName}-${version}.tar.gz";
+-    sha256 = "16ca1vcxpka26jcrfbxpq74kcizgrm138j94bby6kzqp2swhrl76";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  desktopItem = makeDesktopItem rec {
+-    name = "airtame";
+-    exec = longName;
+-    comment = "Airtame Streaming Client";
+-    desktopName = "Airtame";
+-    icon = name;
+-    genericName = comment;
+-    categories = "Network;";
+-  };
+-
+-  installPhase = ''
+-    opt="$out/opt/airtame"
+-    mkdir -p "$opt"
+-    cp -R . "$opt"
+-    mkdir -p "$out/bin"
+-    ln -s "$opt/${longName}" "$out/bin/"
+-    mkdir -p "$out/share"
+-    cp -r "${desktopItem}/share/applications" "$out/share/"
+-    mkdir -p "$out/share/icons"
+-    ln -s "$opt/icon.png" "$out/share/icons/airtame.png"
+-
+-    # Flags and rpath are copied from launch-airtame.sh.
+-    vendorlib="\
+-    $opt/resources/app.asar.unpacked/modules/streamer/dist/deps/airtame-modules:\
+-    $opt/resources/app.asar.unpacked/encryption/out/lib:\
+-    $opt/resources/deps/airtame-core/lib:\
+-    $opt/resources/deps/airtame-encryption/lib"
+-
+-    echo $vendorlib
+-
+-    rpath="${libPath}:$opt:$vendorlib"
+-
+-    find "$opt" \( -type f -executable -o -name "*.so" -o -name "*.so.*" \) \
+-      -exec patchelf --set-rpath "$rpath" {} \;
+-
+-    # The main binary also needs libudev which was removed by --shrink-rpath.
+-    interp="$(< $NIX_CC/nix-support/dynamic-linker)"
+-    patchelf --set-interpreter "$interp" $opt/${longName}
+-
+-    wrapProgram $opt/${longName} \
+-      --prefix LD_LIBRARY_PATH=$rpath \
+-      --add-flags "--disable-gpu --enable-transparent-visuals"
+-  '';
+-
+-  dontPatchELF = true;
+-
+-  meta = with lib; {
+-    homepage = "https://airtame.com/download";
+-    description = "Wireless streaming client for Airtame devices";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ thanegill ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 0118bd5473bf..09a2c96e0df0 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -42,6 +42,7 @@ mapAliases ({
+   aesop = throw "aesop has been removed from nixpkgs, as it was unmaintained."; # added 2021-08-05
+   ag = silver-searcher; # added 2018-04-25
+   aircrackng = aircrack-ng; # added 2016-01-14
++  airtame = throw "airtame has been removed due to being unmaintained."; # added 2022-01-19
+   aleth = throw "aleth (previously packaged as cpp_ethereum) has been removed; abandoned upstream."; # added 2020-11-30
+   alienfx = throw "alienfx has been removed."; # added 2019-12-08
+   alsaLib = alsa-lib; # added 2021-06-09
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 582c6921259f..1a4dde71cd5c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -972,8 +972,6 @@ with pkgs;
+ 
+   airspyhf = callPackage ../applications/radio/airspyhf { };
+ 
+-  airtame = callPackage ../applications/misc/airtame { };
+-
+   aj-snapshot  = callPackage ../applications/audio/aj-snapshot { };
+ 
+   ajour = callPackage ../tools/games/ajour {
