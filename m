@@ -1,21 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hostapd: 2.9 -> 2.10; wpa_supplicant: 2.9 -> 2.10
-Date: Tue, 18 Jan 2022 18:21:08 +0000
-Message-ID: <155266.rc787033881@nixpkgs.nixlore.dev>
-In-Reply-To: <155266.patch.90482284fa12@nixpkgs.nixlore.dev>
-References: <155266@nixpkgs.nixlore.dev> <155266.patch.90482284fa12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] (r)discount: use deterministic mangling
+Date: Tue, 18 Jan 2022 18:21:29 +0000
+Message-ID: <155492.rc787034113@nixpkgs.nixlore.dev>
+In-Reply-To: <155492.patch.c859908cd68d@nixpkgs.nixlore.dev>
+References: <155492@nixpkgs.nixlore.dev> <155492.patch.c859908cd68d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155266#discussion_r787033881
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155492#discussion_r787034113
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
-> @@ -16,38 +16,8 @@ stdenv.mkDerivation rec {
->      (fetchurl {
->        # Note: fetchurl seems to be unhappy with openwrt git
->        # server's URLs containing semicolons. Using the github mirror instead.
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -135,6 +135,13 @@ in
+>      hardeningDisable = [ "format" ];
+>    };
+>  
+> +  rdiscount = attrs: {
+> +    # Disable randomized mangling to make outputs reproducible
+> +    dontBuild = false;
+> +    buildInputs = [ discount ];
+> +    patches = [ ./rdiscount-use-nixpkgs-libmarkdown.patch ];
 
-Nit: Since we are not using the github link we could have also used fetchpatch.
+Is this patch coming from Debian? If yes, adding a link to the source would be nice.
