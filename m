@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtiff: fix cross by switching back to autoconf (21.05 backport)
-Date: Sun, 16 Jan 2022 22:26:26 +0000
-Message-ID: <142525.closed.1642371986@nixpkgs.nixlore.dev>
-In-Reply-To: <142525@nixpkgs.nixlore.dev>
-References: <142525@nixpkgs.nixlore.dev>
+Subject: Re: Add a warning to cordless package to avoid bans on Discord
+Date: Tue, 18 Jan 2022 14:03:28 +0000
+Message-ID: <142530.c1015441766@nixpkgs.nixlore.dev>
+In-Reply-To: <142530@nixpkgs.nixlore.dev>
+References: <142530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142525
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142530#issuecomment-1015441766
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm looking after this too. I think adding the `broken` meta tag would be an alternative too!
