@@ -1,39 +1,15 @@
-From: "Joel" <joel@joel.tokyo>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] mypy: 0.930 -> 0.931
-Date: Tue, 18 Jan 2022 14:54:10 +0000
-Message-ID: <155482.patch.8722d1569127@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] Merge staging-next into staging
+Date: Tue, 18 Jan 2022 14:54:11 +0000
+Message-ID: <155482.patch.a2220bf2241f@nixpkgs.nixlore.dev>
 In-Reply-To: <155482@nixpkgs.nixlore.dev>
 References: <155482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155482/commits/8722d1569127fefcda863820484a6689cdc98e1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155482/commits/a2220bf2241fbca6225298defe56289cd082710d
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-index 149aefb9a57f..5c5e985641ff 100644
---- a/pkgs/development/python-modules/mypy/default.nix
-+++ b/pkgs/development/python-modules/mypy/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "mypy";
--  version = "0.930";
-+  version = "0.931";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "python";
-     repo = "mypy";
-     rev = "v${version}";
--    sha256 = "sha256-0yo6f9hRYFfwdfukOGNNTgPCIFO2MZdfMvzbci7FWRs=";
-+    sha256 = "1v83flrdxh8grcp40qw04q4hzjflih9xwib64078vsxv2w36f817";
-   };
- 
-   patches = [
+[nixlore: commit a2220bf2241fbca6225298defe56289cd082710d is a merge and has no patch of its own.]
