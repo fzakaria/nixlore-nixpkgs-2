@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt5.qtsvg fails to build on x86_64-darwin [21.11]
-Date: Tue, 18 Jan 2022 19:28:14 +0000
-Message-ID: <152902.c1015759481@nixpkgs.nixlore.dev>
-In-Reply-To: <152902@nixpkgs.nixlore.dev>
-References: <152902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CockroachDB: 20.1.8 -> {20.2.18, 21.1.13, 21.2.4}
+Date: Tue, 18 Jan 2022 21:36:03 +0000
+Message-ID: <152626.c1015855969@nixpkgs.nixlore.dev>
+In-Reply-To: <152626@nixpkgs.nixlore.dev>
+References: <152626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152902#issuecomment-1015759481
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152626#issuecomment-1015855969
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-21.11-darwin` after a month 🎉
+I also apparently am unable to connect to the cockroach web dashboard (`localhost:8080`). I'm getting errors in my console because various javascript files have the mime type of `text/plain`.
