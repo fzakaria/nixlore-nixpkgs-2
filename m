@@ -1,42 +1,63 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildPerlPackage: use LINKTYPE=static when building statically
-Date: Tue, 18 Jan 2022 15:09:30 +0000
-Message-ID: <155487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildPerlPackage: use LINKTYPE=static when building statically
+Date: Tue, 18 Jan 2022 15:09:31 +0000
+Message-ID: <155487.patch.fe31e3e2bd40@nixpkgs.nixlore.dev>
+In-Reply-To: <155487@nixpkgs.nixlore.dev>
+References: <155487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155487/commits/fe31e3e2bd40bcef9e52bd98def871808d33881d
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Needed to build pkgsStatic.avahi
-
-###### Things done
-Tried to fix the static building of perlPackages. Couldn't test it because I ran out of disk memory.
-Would appreciate a review from @alyssais.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155487
-base-commit: ae543ed85540627600ffecdeca215d4115193ce6
+ doc/languages-frameworks/perl.section.md          | 4 ++++
+ pkgs/development/perl-modules/generic/builder.sh  | 7 ++++++-
+ pkgs/development/perl-modules/generic/default.nix | 2 ++
+ 3 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/perl.section.md b/doc/languages-frameworks/perl.section.md
+index 9bfd209fec5a..95afc0eab89e 100644
+--- a/doc/languages-frameworks/perl.section.md
++++ b/doc/languages-frameworks/perl.section.md
+@@ -157,3 +157,7 @@ The output can be pasted into `pkgs/top-level/perl-packages.nix` or wherever els
+ ### Cross-compiling modules {#ssec-perl-cross-compilation}
+ 
+ Nixpkgs has experimental support for cross-compiling Perl modules. In many cases, it will just work out of the box, even for modules with native extensions. Sometimes, however, the Makefile.PL for a module may (indirectly) import a native module. In that case, you will need to make a stub for that module that will satisfy the Makefile.PL and install it into `lib/perl5/site_perl/cross_perl/${perl.version}`. See the `postInstall` for `DBI` for an example.
++
++### Static linking {#ssec-perl-static-linking}
++
++When using `pkgsStatic` to build a perl module, the `configurePhase` will run `perl Makefile.PL` with `LINKTYPE=static` cf [ExtUtils::MakeMaker's doc](https://metacpan.org/pod/ExtUtils::MakeMaker#Static-Linking-of-a-new-Perl-Binary).
+diff --git a/pkgs/development/perl-modules/generic/builder.sh b/pkgs/development/perl-modules/generic/builder.sh
+index 9b42401fc4dc..0613b0595fc1 100644
+--- a/pkgs/development/perl-modules/generic/builder.sh
++++ b/pkgs/development/perl-modules/generic/builder.sh
+@@ -22,7 +22,12 @@ preConfigure() {
+         fi
+     done
+ 
+-    perl Makefile.PL PREFIX=$out INSTALLDIRS=site $makeMakerFlags PERL=$(type -P perl) FULLPERL=\"$fullperl/bin/perl\"
++    # https://metacpan.org/pod/ExtUtils::MakeMaker#Static-Linking-of-a-new-Perl-Binary
++    if [ "$LINKTYPE" = "static" ]; then
++        perl Makefile.PL PREFIX=$out INSTALLDIRS=site $makeMakerFlags PERL=$(type -P perl) FULLPERL=\"$fullperl/bin/perl\" LINKTYPE=static
++    else
++        perl Makefile.PL PREFIX=$out INSTALLDIRS=site $makeMakerFlags PERL=$(type -P perl) FULLPERL=\"$fullperl/bin/perl\"
++    fi
+ }
+ 
+ if test -n "$perlPreHook"; then
+diff --git a/pkgs/development/perl-modules/generic/default.nix b/pkgs/development/perl-modules/generic/default.nix
+index 9beacd65a646..5d07e006d0db 100644
+--- a/pkgs/development/perl-modules/generic/default.nix
++++ b/pkgs/development/perl-modules/generic/default.nix
+@@ -17,6 +17,8 @@ toPerlModule(stdenv.mkDerivation (
+ 
+     checkTarget = "test";
+ 
++    LINKTYPE = if stdenv.targetPlatform.isStatic then "static" else "dynamic";
++
+     # Prevent CPAN downloads.
+     PERL_AUTOINSTALL = "--skipdeps";
+ 
