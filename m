@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-21.11] e2fsprogs: 1.46.4 -> 1.46.5
-Date: Tue, 18 Jan 2022 18:26:53 +0000
-Message-ID: <155507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] e2fsprogs: 1.46.4 -> 1.46.5
+Date: Tue, 18 Jan 2022 18:26:54 +0000
+Message-ID: <155507.patch.43c560cbb951@nixpkgs.nixlore.dev>
+In-Reply-To: <155507@nixpkgs.nixlore.dev>
+References: <155507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155507/commits/43c560cbb951fafd790589c3dd74a978fd042c90
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-21.11`, triggered by a label in #153491.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 7cb7d96e3ebe8d3805f339c796a94402678ac42d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155507
-base-commit: 48d619083b97d6baa77e14a15818b06a25f83795
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index 5f1775e77e09..939e9067b80f 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "e2fsprogs";
+-  version = "1.46.4";
++  version = "1.46.5";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "0ra2d1wasksy1zy3rgviwdni40dnamchisjrrqqi940y545m493m";
++    sha256 = "1fgvwbj9ihz5svzrd2l0s18k16r4qg3wimrniv71fn3vdcg0shxp";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "info" ];
