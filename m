@@ -1,31 +1,58 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "jtraue" <jtraue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: Added nomachine server and rename to nomachine
-Date: Mon, 17 Jan 2022 16:31:28 +0000
-Message-ID: <153072.rc786157137@nixpkgs.nixlore.dev>
-In-Reply-To: <153072.patch.63686e66b744@nixpkgs.nixlore.dev>
-References: <153072@nixpkgs.nixlore.dev> <153072.patch.63686e66b744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgx-sdk, sgx-psw: improve samples
+Date: Tue, 18 Jan 2022 09:44:20 +0000
+Message-ID: <153237.c1015236978@nixpkgs.nixlore.dev>
+In-Reply-To: <153237@nixpkgs.nixlore.dev>
+References: <153237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153072#discussion_r786157137
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153237#issuecomment-1015236978
+X-GitHub-Login: jtraue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/admin/nomachine.nix b/nixos/modules/services/admin/nomachine.nix
-> @@ -0,0 +1,258 @@
-> [...]
-> +with lib;
-> +let
-> +  cfg = config.services.nxserver;
-> +  nxserver = pkgs.nomachine;
-> +
-> +  preStartScript = pkgs.writeScript "nxserver-prestart" ''
-> +    #!${pkgs.runtimeShell}
-> +
-
-```suggestion
-    set -euo pipefail
-
+I ran this on my i5-8500 using 5.15.12. Looks fine until it comes to the remote attestation test: 
 ```
-To make the unit fail and stop if something goes wrong.
+Info: ProtobufDemoEnclave successfully returned.
+
+*** Running test RemoteAttestation-HW ***
+
+
+First round, we will try ECDSA algorithm.
+
+Call sgx_get_extended_epid_group_id success.
+MSG0 body generated -
+4 bytes:
+{
+0x0, 0x0, 0x0, 0x0
+}
+
+Sending msg0 to remote attestation service provider.
+
+Sent MSG0 to remote attestation service.
+
+Info, call sgx_select_att_key_id fail, current platform configuration doesn't support this attestation key ID. [main]
+Second round, we will try EPID algorithm.
+
+Call sgx_get_extended_epid_group_id success.
+MSG0 body generated -
+4 bytes:
+{
+0x0, 0x0, 0x0, 0x0
+}
+
+Sending msg0 to remote attestation service provider.
+
+Sent MSG0 to remote attestation service.
+
+Call sgx_select_att_key_id success.
+Call sgx_create_enclave success.
+Call enclave_init_ra success.
+Error, call sgx_ra_get_msg1_ex fail [main].
+Call enclave_ra_close success.
+Enter a character before exit ...
+```
+
+When I remove this test, all the others succeed.
+@veehaitch Neither dmesg nor aesmd contain any helpful information. Can you guide me in debugging this?
