@@ -1,23 +1,27 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] help2man: restore nls support on darwin, make nls explicit
-Date: Tue, 18 Jan 2022 11:07:18 +0000
-Message-ID: <150637.rc786643454@nixpkgs.nixlore.dev>
-In-Reply-To: <150637.rc786538120@nixpkgs.nixlore.dev>
-References: <150637@nixpkgs.nixlore.dev> <150637.rc786538120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: init at 20220107
+Date: Tue, 18 Jan 2022 14:51:30 +0000
+Message-ID: <150763.rc786835439@nixpkgs.nixlore.dev>
+In-Reply-To: <150763.patch.6d8b9679dcec@nixpkgs.nixlore.dev>
+References: <150763@nixpkgs.nixlore.dev> <150763.patch.6d8b9679dcec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150637#discussion_r786643454
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150763#discussion_r786835439
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/help2man/default.nix b/pkgs/development/tools/misc/help2man/default.nix
-> @@ -17,7 +17,11 @@ stdenv.mkDerivation rec {
->    strictDeps = true;
->  
->    nativeBuildInputs = [ gettext perlPackages.perl perlPackages.LocaleGettext ];
-> -  buildInputs = [ perlPackages.LocaleGettext ];
-> +  buildInputs = [ perlPackages.LocaleGettext libintl ];
+> diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  pname = "signalbackup-tools";
+> +  version = "20220107";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "bepaald";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sB8/xQgSORtwupcwSejKUhHoz04exdYS0ymefw9wXDQ=";
 
-I was assuming that it should be `null` on linux (well, glibc systems) and use the glibc versions. I don't have a source for this assumption though.
+sri hashes should retain the sha256- prefix.
