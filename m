@@ -1,19 +1,29 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.6.3 -> 3.6.4
-Date: Tue, 18 Jan 2022 22:17:37 +0000
-Message-ID: <155238.r856037228@nixpkgs.nixlore.dev>
-In-Reply-To: <155238@nixpkgs.nixlore.dev>
-References: <155238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-freezegun: init at 1.1.6
+Date: Tue, 18 Jan 2022 22:19:13 +0000
+Message-ID: <155422.rc787196581@nixpkgs.nixlore.dev>
+In-Reply-To: <155422.rc786330037@nixpkgs.nixlore.dev>
+References: <155422@nixpkgs.nixlore.dev> <155422.rc786330037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155238#pullrequestreview-856037228
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155422#discussion_r787196581
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/types-freezegun/default.nix b/pkgs/development/python-modules/types-freezegun/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0kxiv0yjbbvp1zx694ir149b26kjzvb6600fh397v32b8jvs8w2w";
+> +  };
+> +
+> +  # Module doesn't have tests
+> +  doCheck = false;
 
-Builds on my system
+In the past were those tests not for the stubs itself. I guess that I should have another look.
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+Yes, `pythonImportsCheck` was missing. Is addressed by #155528.
