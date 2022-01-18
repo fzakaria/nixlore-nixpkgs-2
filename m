@@ -1,12 +1,12 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix build
-Date: Tue, 18 Jan 2022 21:29:37 +0000
-Message-ID: <155399.rc787163928@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jan 2022 21:30:25 +0000
+Message-ID: <155399.rc787164370@nixpkgs.nixlore.dev>
 In-Reply-To: <155399.rc787163187@nixpkgs.nixlore.dev>
 References: <155399@nixpkgs.nixlore.dev> <155399.rc787163187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155399#discussion_r787163928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155399#discussion_r787164370
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  ${if stdenv.hostPlatform.isStatic then "NIX_LDFLAGS" else null}="-lkeyutils -laudit";
 > +
 
-You need conditional on withKerberos, I think
+And I thought NIX_LDFLAGS is generally frown upon.
