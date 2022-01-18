@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix darwin build
-Date: Tue, 18 Jan 2022 12:17:54 +0000
-Message-ID: <153412.c1015356170@nixpkgs.nixlore.dev>
-In-Reply-To: <153412@nixpkgs.nixlore.dev>
-References: <153412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/borgbackup: Add a persistentTimer option.
+Date: Tue, 18 Jan 2022 12:21:30 +0000
+Message-ID: <153346.c1015358786@nixpkgs.nixlore.dev>
+In-Reply-To: <153346@nixpkgs.nixlore.dev>
+References: <153346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153412#issuecomment-1015356170
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153346#issuecomment-1015358786
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you check that it was the same after you've updated the URL?
+@ofborg test borgbackup
