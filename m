@@ -1,71 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python3Packages.itanium_demangler: switch to pytestCheckHook
-Date: Tue, 18 Jan 2022 21:54:37 +0000
-Message-ID: <155525.patch.f16b4d91726d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.archinfo: 9.1.10913 -> 9.1.11508
+Date: Tue, 18 Jan 2022 21:54:38 +0000
+Message-ID: <155525.patch.59fd9386093c@nixpkgs.nixlore.dev>
 In-Reply-To: <155525@nixpkgs.nixlore.dev>
 References: <155525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155525/commits/f16b4d91726d59fb8f14ef8160c4753b1ae81636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155525/commits/59fd9386093c755303d17d8a97ddb9d491f5138b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../itanium_demangler/default.nix             | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/archinfo/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/itanium_demangler/default.nix b/pkgs/development/python-modules/itanium_demangler/default.nix
-index c67259eee0f6..ade063a625ae 100644
---- a/pkgs/development/python-modules/itanium_demangler/default.nix
-+++ b/pkgs/development/python-modules/itanium_demangler/default.nix
-@@ -1,30 +1,36 @@
--{ buildPythonPackage
-+{ lib
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index ce7bfb1668f1..beae6671be4a 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -3,17 +3,21 @@
  , fetchFromGitHub
--, lib
--, pytest
-+, pytestCheckHook
+ , pytestCheckHook
+ , nose
++, pythonOlder
  }:
  
  buildPythonPackage rec {
--  pname = "itanium_demangler";
-+  pname = "itanium-demangler";
-   version = "1.0"; # pulled from pypi version
+   pname = "archinfo";
+-  version = "9.1.10913";
++  version = "9.1.11508";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "whitequark";
--    repo = "python-${pname}";
-+    repo = "python-itanium_demangler";
-     rev = "29c77860be48e6dafe3496e4d9d0963ce414e366";
--    sha256 = "0qm95l6542nk63986w9lgzkxg824l31714i584s02rh9xwfg1xfx";
-+    hash = "sha256-3fXwHO8JZgE0QSWScMKgRKDX5380cYPSMNMKUgwtqWI=";
+     owner = "angr";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-VLFbjKX7WXWoJCS9hYwtEikGC48gRg7E24D9Un+/gdc=";
++    hash = "sha256-r21n0rbHxb/e34PGpbA5KpnILFtmkXThBWbASChvVs0=";
    };
  
--  checkInputs = [ pytest ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
+   checkInputs = [
+@@ -21,7 +25,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
--  checkPhase = ''
--    pytest tests/test.py
--  '';
-+  pytestFlagsArray = [
-+    "tests/test.py"
-+  ];
-+
+-  pythonImportsCheck = [ "archinfo" ];
 +  pythonImportsCheck = [
-+    " itanium_demangler "
++    "archinfo"
 +  ];
  
    meta = with lib; {
--    description = "A pure Python parser for the Itanium C++ ABI symbol mangling language";
-+    description = "Python parser for the Itanium C++ ABI symbol mangling language";
-     homepage = "https://github.com/whitequark/python-itanium_demangler";
-     license = licenses.bsd0;
--    maintainers = [ maintainers.pamplemousse ];
-+    maintainers = with maintainers; [ pamplemousse ];
-   };
- }
+     description = "Classes with architecture-specific information";
