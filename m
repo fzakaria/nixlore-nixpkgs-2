@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bookstack: Improve configuration handling and fix issues
-Date: Mon, 17 Jan 2022 14:19:49 +0000
-Message-ID: <154564.c1014595285@nixpkgs.nixlore.dev>
-In-Reply-To: <154564@nixpkgs.nixlore.dev>
-References: <154564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/heisenbridge: Improve hardening
+Date: Tue, 18 Jan 2022 00:30:12 +0000
+Message-ID: <154659.merged.1642465812@nixpkgs.nixlore.dev>
+In-Reply-To: <154659@nixpkgs.nixlore.dev>
+References: <154659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154564#issuecomment-1014595285
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154659
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that the script was missing `set -euo pipefail`, so I added that too.
+Merged into master as 71358dd07098a8f51cde54be4baa06125c9c0d80.
