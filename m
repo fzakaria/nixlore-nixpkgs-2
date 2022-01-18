@@ -1,47 +1,68 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cue: 0.4.0 -> 0.4.1
-Date: Tue, 18 Jan 2022 12:35:23 +0000
-Message-ID: <155471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cue: 0.4.0 -> 0.4.1
+Date: Tue, 18 Jan 2022 12:35:24 +0000
+Message-ID: <155471.patch.7b69cc4124c7@nixpkgs.nixlore.dev>
+In-Reply-To: <155471@nixpkgs.nixlore.dev>
+References: <155471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155471/commits/7b69cc4124c74ec9046cb7f2914f33cb399305ba
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump cue. Also
+Also
 
 - download source from GitHub,
 
 - run test suite, and
 
 - add simple installation test.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155471
-base-commit: 363577461d27f8283a249602da91d68b61d189a0
+ pkgs/development/tools/cue/default.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/cue/default.nix b/pkgs/development/tools/cue/default.nix
+index f177ced3092d..9119dbce158d 100644
+--- a/pkgs/development/tools/cue/default.nix
++++ b/pkgs/development/tools/cue/default.nix
+@@ -1,18 +1,19 @@
+-{ buildGoModule, fetchgit, lib }:
++{ buildGoModule, fetchFromGitHub, lib }:
+ 
+ buildGoModule rec {
+   pname = "cue";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+-  src = fetchgit {
+-    url = "https://cue.googlesource.com/cue";
++  src = fetchFromGitHub {
++    owner = "cue-lang";
++    repo = "cue";
+     rev = "v${version}";
+-    sha256 = "sha256-rcGEl+CMFyxZKsOKhVimhv5/ONo3xS6FjgKModZGR2o=";
++    sha256 = "1q1mkqb6fk515g556yn8ks3gqrimfbadprmbv5rill1lpipq5xbj";
+   };
+ 
+-  vendorSha256 = "sha256-eSKVlBgnHR1R0j1lNwtFoIgRuj8GqoMbvuBl/N1SanY=";
++  vendorSha256 = "12p77a97lbff6qhncs5qx13k3wmf9hrr09mhh12isw5s0p0n53xm";
+ 
+-  doCheck = false;
++  checkPhase = "go test ./...";
+ 
+   subPackages = [ "cmd/cue" ];
+ 
+@@ -20,6 +21,11 @@ buildGoModule rec {
+     "-s" "-w" "-X cuelang.org/go/cmd/cue/cmd.version=${version}"
+   ];
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/cue eval - <<<'a: "all good"' > /dev/null
++  '';
++
+   meta = {
+     description = "A data constraint language which aims to simplify tasks involving defining and using data";
+     homepage = "https://cuelang.org/";
