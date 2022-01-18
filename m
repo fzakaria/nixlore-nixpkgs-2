@@ -1,29 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lamdor" <lamdor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_x265:_3.4_=E2=86=92_3.5?=
-Date: Tue, 18 Jan 2022 17:55:27 +0000
-Message-ID: <154347.rc787015059@nixpkgs.nixlore.dev>
-In-Reply-To: <154347.rc785772767@nixpkgs.nixlore.dev>
-References: <154347@nixpkgs.nixlore.dev> <154347.rc785772767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.s3transfer: enable tests
+Date: Tue, 18 Jan 2022 18:16:24 +0000
+Message-ID: <154280.c1015684668@nixpkgs.nixlore.dev>
+In-Reply-To: <154280@nixpkgs.nixlore.dev>
+References: <154280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154347#discussion_r787015059
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154280#issuecomment-1015684668
+X-GitHub-Login: lamdor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
-> @@ -1,102 +1,131 @@
-> [...]
-> +  # (we are in x265_<version>/source/build)
-> +  preBuild = lib.optionalString (multibitdepthSupport) ''
-> +    cmake -S ../ -B ../build-10bits ${toString cmakeCommonFlags} ${toString cmakeStaticLibFlags}
-> +    make -C ../build-10bits -j $NIX_BUILD_CORES
-> +    cmake -S ../ -B ../build-12bits ${toString cmakeCommonFlags} ${toString cmakeStaticLibFlags} -DMAIN12=ON
-> +    make -C ../build-12bits -j $NIX_BUILD_CORES
-> +    ln -s ../build-10bits/libx265.a ./libx265-10.a
-> +    ln -s ../build-12bits/libx265.a ./libx265-12.a
-
-Ah I understand now!
-Yes it is a symlink pointing to a static lib _inside_ the build environment.
-We tell cmake to build the 10 and 12 bits static libs in a directory of their own and then we resume the 'main' build in the default dir created by cmake (shared libs and binaries).
+@YorikSar I haven't yet had time to look more into it and create an issue. If someone beats me to it, that would be great.
