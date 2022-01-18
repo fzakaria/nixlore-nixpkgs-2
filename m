@@ -1,29 +1,28 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Experiment: CODENOTIFY
-Date: Tue, 18 Jan 2022 07:52:57 +0000
-Message-ID: <155440.rc786487289@nixpkgs.nixlore.dev>
-In-Reply-To: <155440.rc786355032@nixpkgs.nixlore.dev>
-References: <155440@nixpkgs.nixlore.dev> <155440.rc786355032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ronn: make manpages reproducible
+Date: Tue, 18 Jan 2022 07:56:52 +0000
+Message-ID: <155363.rc786489631@nixpkgs.nixlore.dev>
+In-Reply-To: <155363.rc786174894@nixpkgs.nixlore.dev>
+References: <155363@nixpkgs.nixlore.dev> <155363.rc786174894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155440#discussion_r786487289
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155363#discussion_r786489631
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/codeowners.yml b/.github/workflows/codeowners.yml
-> @@ -0,0 +1,19 @@
-> +name: Ping maintainers
-> +
-> +on:
-> +  pull_request:
-> +    types: [opened, synchronize, ready_for_review]
-> +  push:
+> diff --git a/pkgs/development/tools/ronn/gemset.nix b/pkgs/development/tools/ronn/gemset.nix
+> @@ -22,6 +22,11 @@
+>        type = "gem";
+>      };
+>      version = "2.2.0.1";
+> +    # Disable randomized mangling to make ronn's outputs reproducible
+> +    dontBuild = false;
+> +    postPatch = ''
+> +      substituteInPlace ext/generate.c --replace '#if DEBIAN_GLITCH' '#if 1'
+> +    '';
 
-Having looked at it a bit more I don't think using `sourcegraph/codenotify` is a good idea.
+This is best handled in pkgs/development/ruby-modules/gem-config/default.nix so all packages can benefit from the fix.
 
-> https://github.com/sourcegraph/codenotify#why-use-codenotify
-> There can be a CODENOTIFY file in any directory.
-
-IMHO allowing `CODENOTIFY` files at arbitrary places in the tree that can't be easily inspected without tooling is a negative considering the size of our tree and number of contributors.
+In terms of changing the build flag, usually, this is done by passing the appropriate "buildFlags" attribute.
