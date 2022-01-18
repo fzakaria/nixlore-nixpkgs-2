@@ -1,66 +1,45 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] llvmPackages_{12,13,git}.compiler-rt: remove new runtimes in useLLVM
-Date: Tue, 18 Jan 2022 22:10:13 +0000
-Message-ID: <155527.patch.59fc3fd57fb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] chromiumDev: 98.0.4710.4 -> 98.0.4736.0
+Date: Tue, 18 Jan 2022 22:10:14 +0000
+Message-ID: <155527.patch.321f37a913d3@nixpkgs.nixlore.dev>
 In-Reply-To: <155527@nixpkgs.nixlore.dev>
 References: <155527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/59fc3fd57fb868ff948860eee8127f33b87d10fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/321f37a913d3094a2da7c502167230243574966f
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM 12 added the memory profiling runtime and LLVM 13 the ORC
-runtime. Both need a libc in order to build (or at least headers not
-present in clang's resource root), so we'll disable them for any sort of
-baremetal-ish build. memprof likely doesn't work in a baremetal
-situation at all, orc is unknown. Whether both would compile with musl
-is to be checked.
-
-(cherry picked from commit b591a98be43218e8ef5b71148f807c62d0b8bbe7)
+(cherry picked from commit cb91e61c5680e499e70fe535b4f18569b8f81908)
 ---
- pkgs/development/compilers/llvm/12/compiler-rt/default.nix  | 1 +
- pkgs/development/compilers/llvm/13/compiler-rt/default.nix  | 2 ++
- pkgs/development/compilers/llvm/git/compiler-rt/default.nix | 2 ++
- 3 files changed, 5 insertions(+)
+ .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
-index 13c611ca8cc6..4b2907ed3078 100644
---- a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
-@@ -30,6 +30,7 @@ stdenv.mkDerivation {
-     "-DCOMPILER_RT_BUILD_XRAY=OFF"
-     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
-     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
-+    "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
-   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
-     "-DCMAKE_C_COMPILER_WORKS=ON"
-     "-DCMAKE_CXX_COMPILER_WORKS=ON"
-diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
-index e30db5fcd954..10b89b91b96f 100644
---- a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
-@@ -33,6 +33,8 @@ stdenv.mkDerivation {
-     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
-     "-DCOMPILER_RT_BUILD_XRAY=OFF"
-     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
-+    "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
-+    "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
-   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
-     "-DCMAKE_C_COMPILER_WORKS=ON"
-     "-DCMAKE_CXX_COMPILER_WORKS=ON"
-diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
-index 5874a91e03c8..019148039d17 100644
---- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
-@@ -32,6 +32,8 @@ stdenv.mkDerivation {
-     "-DCOMPILER_RT_BUILD_XRAY=OFF"
-     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
-     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
-+    "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
-+    "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
-   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
-     "-DCMAKE_C_COMPILER_WORKS=ON"
-     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 2eaa9a6a23b9..22bebdfd48b2 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -31,15 +31,15 @@
+     }
+   },
+   "dev": {
+-    "version": "98.0.4710.4",
+-    "sha256": "0ay4bn9963k7bbv31wfc1iy2z6n6jjk1h2mn7m7893i81raisk8m",
+-    "sha256bin64": "0n4kb6iiv9aih7yzrnr9m7znqb2p37grlj8by6gpjfikx3fxf5gg",
++    "version": "98.0.4736.0",
++    "sha256": "1bakzvzx0604k20p16lxmbl0s8za6fy4akng35c1kzf350jznq7n",
++    "sha256bin64": "09adpl6b43fzlms081c1bs3vrlwrm3kq0mfcqff4q33i0wb5wl25",
+     "deps": {
+       "gn": {
+-        "version": "2021-11-16",
++        "version": "2021-11-24",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "4aa9bdfa05b688c58d3d7d3e496f3f18cbb3d89e",
+-        "sha256": "0jwjfbxlbqxlz7wm46vyrxn3pgwyyd03as6gy5mcvvk9aialqh9f"
++        "rev": "b79031308cc878488202beb99883ec1f2efd9a6d",
++        "sha256": "1fdn48y0nvs2qm67qvp1i75d9278ddi5v3bpxgjf28zrh9yragwd"
+       }
+     }
+   },
