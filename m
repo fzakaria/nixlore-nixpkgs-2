@@ -1,27 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] bespokesynth: 1.0 -> 1.1.0. Fixing issues with file loading
-Date: Tue, 18 Jan 2022 18:32:20 +0000
-Message-ID: <144708.rc787042089@nixpkgs.nixlore.dev>
-In-Reply-To: <144708.rc785541844@nixpkgs.nixlore.dev>
-References: <144708@nixpkgs.nixlore.dev> <144708.rc785541844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update Raspberry Pi packages
+Date: Tue, 18 Jan 2022 19:54:57 +0000
+Message-ID: <144649.c1015783160@nixpkgs.nixlore.dev>
+In-Reply-To: <144649@nixpkgs.nixlore.dev>
+References: <144649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144708#discussion_r787042089
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144649#issuecomment-1015783160
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
-> @@ -50,70 +28,92 @@ let
-> [...]
-> +    libxcb
-> +    xcbutil
-> +    libxkbcommon
-> +    xcbutilkeysyms
-> +    xcb-util-cursor
-> +    pcre
-> +    mount
-> +    patchelf
-
-Thanks!
+Could you maybe make your own PR, @zhaofengli? It would be great to have support for this in master.
