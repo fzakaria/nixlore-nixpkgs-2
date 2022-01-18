@@ -1,23 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alps: init at 2021-09-29
-Date: Mon, 17 Jan 2022 20:51:30 +0000
-Message-ID: <148674.rc786283638@nixpkgs.nixlore.dev>
-In-Reply-To: <148674.rc786280795@nixpkgs.nixlore.dev>
-References: <148674@nixpkgs.nixlore.dev> <148674.rc786280795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-wlr: 0.4.0 -> 0.5.0
+Date: Tue, 18 Jan 2022 09:43:57 +0000
+Message-ID: <148883.c1015236646@nixpkgs.nixlore.dev>
+In-Reply-To: <148883@nixpkgs.nixlore.dev>
+References: <148883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148674#discussion_r786283638
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148883#issuecomment-1015236646
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/alps/default.nix b/pkgs/servers/alps/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, buildGoModule, fetchFromSourcehut }:
-> +
-> +buildGoModule rec {
-> +  pname = "alps";
-> +  version = "d4c35f3c3157bece8e50fd95f2ee1081be30d7ae";
+> Any update on this?
 
-Thank you! I've pushed the changes
+We need people who are familiar with this package to read the upstream change and [test the package (and affected modules)](https://nixos.wiki/wiki/Nixpkgs/Reviewing_changes) before merging, if you think this update looks good please leave a comment :-)
+
+@ofborg build xdg-desktop-portal-wlr
+@ofborg test sway
