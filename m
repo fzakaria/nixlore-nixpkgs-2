@@ -1,31 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inklecate: switch to source release
-Date: Tue, 18 Jan 2022 21:09:32 +0000
-Message-ID: <154991.rc787151404@nixpkgs.nixlore.dev>
-In-Reply-To: <154991.rc787033613@nixpkgs.nixlore.dev>
-References: <154991@nixpkgs.nixlore.dev> <154991.rc787033613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 21.3.3 -> 21.3.4
+Date: Tue, 18 Jan 2022 21:10:20 +0000
+Message-ID: <154926.c1015836518@nixpkgs.nixlore.dev>
+In-Reply-To: <154926@nixpkgs.nixlore.dev>
+References: <154926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154991#discussion_r787151404
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154926#issuecomment-1015836518
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/inklecate/default.nix b/pkgs/development/compilers/inklecate/default.nix
-> @@ -1,54 +1,42 @@
-> [...]
-> -    license         = licenses.mit;
-> -    platforms       = platforms.unix;
-> -    maintainers     = with maintainers; [ shreerammodi ];
-> +    '';
-> +    homepage = "https://www.inklestudios.com/ink/";
-> +    downloadPage = "https://github.com/inkle/ink/";
-> +    license = licenses.mit;
-> +    platforms = platforms.unix;
-
-Yes :/
-
-@IvarWithoutBones do you know of a similar situation for another package using `buildDotnetModule`?
-
-Maybe it's possible to write just one deps.nix where only `Microsoft.NETCore.App.Host.*` is conditional on the platform?
+We could look at the URL again before this hits master.   It can be resolved easily without causing any rebuild.
