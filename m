@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mongomock: init at 3.23.0
-Date: Tue, 18 Jan 2022 19:39:24 +0000
-Message-ID: <155419.c1015771224@nixpkgs.nixlore.dev>
-In-Reply-To: <155419@nixpkgs.nixlore.dev>
-References: <155419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensupaplex: init at 7.1.2
+Date: Tue, 18 Jan 2022 19:39:47 +0000
+Message-ID: <155505.r855893758@nixpkgs.nixlore.dev>
+In-Reply-To: <155505@nixpkgs.nixlore.dev>
+References: <155505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155419#issuecomment-1015771224
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155505#pullrequestreview-855893758
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Approved.
 
-Result of `nixpkgs-review pr 155419` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Runs and builds for me
 
-2 packages built:
-
-- python310Packages.mongomock
-- python39Packages.mongomock
+Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
