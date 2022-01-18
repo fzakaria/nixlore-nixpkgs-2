@@ -1,42 +1,48 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "Jean-Baptiste Giraudeau" <jean-baptiste.giraudeau@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] vscode-extensions.stkb.rewrap: 1.14.0 -> 1.15.4
-Date: Tue, 18 Jan 2022 22:11:08 +0000
-Message-ID: <155527.patch.ebd6ab9707bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] varnish: use jemalloc instead of glibc's malloc on linux.
+Date: Tue, 18 Jan 2022 22:11:09 +0000
+Message-ID: <155527.patch.d89eab1e4271@nixpkgs.nixlore.dev>
 In-Reply-To: <155527@nixpkgs.nixlore.dev>
 References: <155527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/ebd6ab9707bd6790b0176c8565636c8d698d90ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/d89eab1e42717622cfdd5f43f3b99e8680bdb637
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 94c5e47f9abe3deabc27f82686c9bbad1069e833)
----
- pkgs/misc/vscode-extensions/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ this is the recommanded default, as glibc cause memory leaks:
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index dcbb303c2ea3..3561d041587c 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1495,11 +1495,16 @@ let
-         mktplcRef = {
-           publisher = "stkb";
-           name = "rewrap";
--          version = "1.14.0";
--          sha256 = "qRwKX36a1aLzE1tqaOkH7JfE//pvKdPZ07zasPF3Dl4=";
-+          version = "1.15.4";
-+          sha256 = "sha256-yuXyClvhGsonvddYHDMkLSvwEsD21vOeE54Gs9BRpeg=";
-         };
-         meta = with lib; {
-+          changelog = "https://github.com/stkb/Rewrap/blob/master/CHANGELOG.md";
-+          description = "Hard word wrapping for comments and other text at a given column.";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=stkb.rewrap";
-+          homepage = "https://github.com/stkb/Rewrap#readme";
-           license = licenses.asl20;
-+          maintainers = with maintainers; [ datafoo ];
-         };
-       };
+ "We ran into a problem with glibc's malloc on Linux where it seemed
+ like it failed to ever give memory back to the OS, causing the system
+ to swap. We have now switched to jemalloc which appears not to have
+ this problem." (from varnish-cache/doc/changes.rst)
+
+(cherry picked from commit 24ce179bacd8e7a82557b02fbab037bc3a3b71b0)
+---
+ pkgs/servers/varnish/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index 5988c3a211e6..030af847874b 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -1,5 +1,5 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pcre, pcre2, libxslt, groff, ncurses, pkg-config, readline, libedit, coreutils
+-, python3, makeWrapper }:
++{ lib, stdenv, fetchurl, fetchpatch, pcre, pcre2, jemalloc, libxslt, groff, ncurses, pkg-config, readline, libedit
++, coreutils, python3, makeWrapper }:
+ 
+ let
+   common = { version, sha256, extraNativeBuildInputs ? [] }:
+@@ -19,7 +19,8 @@ let
+         libxslt groff ncurses readline libedit makeWrapper python3
+       ]
+       ++ lib.optional (lib.versionOlder version "7") pcre
+-      ++ lib.optional (lib.versionAtLeast version "7") pcre2;
++      ++ lib.optional (lib.versionAtLeast version "7") pcre2
++      ++ lib.optional stdenv.hostPlatform.isLinux jemalloc;
+ 
+       buildFlags = [ "localstatedir=/var/spool" ];
  
