@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipenv: add completion
-Date: Tue, 18 Jan 2022 17:52:47 +0000
-Message-ID: <155216.merged.1642528367@nixpkgs.nixlore.dev>
-In-Reply-To: <155216@nixpkgs.nixlore.dev>
-References: <155216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform.withPlugins: load providers from libexec
+Date: Tue, 18 Jan 2022 17:56:59 +0000
+Message-ID: <155477.c1015669438@nixpkgs.nixlore.dev>
+In-Reply-To: <155477@nixpkgs.nixlore.dev>
+References: <155477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155216
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155477#issuecomment-1015669438
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84ccd32d19ae50fdeb2e3244ae845f2d9c8bcc52.
+This probably warrants some release note, but I wanted to get feedback first.
