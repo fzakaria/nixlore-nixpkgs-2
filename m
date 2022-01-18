@@ -1,153 +1,40 @@
-From: "ivanbrennan" <ivan.brennan@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.xmonad: test configured recompilation
-Date: Tue, 18 Jan 2022 14:30:21 +0000
-Message-ID: <155478.patch.44af29e6f5d8@nixpkgs.nixlore.dev>
-In-Reply-To: <155478@nixpkgs.nixlore.dev>
-References: <155478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] archivy: 1.6.1 -> 1.7.1
+Date: Tue, 18 Jan 2022 14:38:49 +0000
+Message-ID: <155479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155478/commits/44af29e6f5d8ca7d27ff951a52615ae238c27ccb
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155479
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add test coverage for the enableConfiguredRecompile option, checking
-that we can compile and exec a new xmonad from a user's local config, as
-well as restart the originally configured xmonad.
+###### Motivation for this change
+Closes #155313, #155314
 
-As I needed a reliable way to wait for recompilation to finish before
-proceeding with subsequent test steps, I adjusted the startup behavior
-to write a file ("oldXMonad" or "newXMonad") to /etc upon startup, and
-replaced some "sleep" calls with "wait_for_file".
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/xmonad.nix | 100 ++++++++++++++++++++++++++++++++++-------
- 1 file changed, 85 insertions(+), 15 deletions(-)
-
-diff --git a/nixos/tests/xmonad.nix b/nixos/tests/xmonad.nix
-index 078cd2118107..a14d4b819eb6 100644
---- a/nixos/tests/xmonad.nix
-+++ b/nixos/tests/xmonad.nix
-@@ -1,4 +1,55 @@
--import ./make-test-python.nix ({ pkgs, ...} : {
-+import ./make-test-python.nix ({ pkgs, ...}:
-+
-+let
-+  mkConfig = name: keys: ''
-+    import XMonad
-+    import XMonad.Operations (restart)
-+    import XMonad.Util.EZConfig
-+    import XMonad.Util.SessionStart
-+    import Control.Monad (when)
-+    import Text.Printf (printf)
-+    import System.Posix.Process (executeFile)
-+    import System.Info (arch,os)
-+    import System.Environment (getArgs)
-+    import System.FilePath ((</>))
-+
-+    main = launch $ def { startupHook = startup } `additionalKeysP` myKeys
-+
-+    startup = isSessionStart >>= \sessInit ->
-+      spawn "touch /tmp/${name}"
-+        >> if sessInit then setSessionStarted else spawn "xterm"
-+
-+    myKeys = [${builtins.concatStringsSep ", " keys}]
-+
-+    compiledConfig = printf "xmonad-%s-%s" arch os
-+
-+    compileRestart resume =
-+      whenX (recompile True) $
-+        when resume writeStateToFile
-+          *> catchIO
-+            ( do
-+                dir <- getXMonadDataDir
-+                args <- getArgs
-+                executeFile (dir </> compiledConfig) False args Nothing
-+            )
-+  '';
-+
-+  oldKeys =
-+    [ ''("M-C-x", spawn "xterm")''
-+      ''("M-q", restart "xmonad" True)''
-+      ''("M-C-q", compileRestart True)''
-+      ''("M-C-t", spawn "touch /tmp/somefile")'' # create somefile
-+    ];
-+
-+  newKeys =
-+    [ ''("M-C-x", spawn "xterm")''
-+      ''("M-q", restart "xmonad" True)''
-+      ''("M-C-q", compileRestart True)''
-+      ''("M-C-r", spawn "rm /tmp/somefile")'' # delete somefile
-+    ];
-+
-+  newConfig = pkgs.writeText "xmonad.hs" (mkConfig "newXMonad" newKeys);
-+in {
-   name = "xmonad";
-   meta = with pkgs.lib.maintainers; {
-     maintainers = [ nequissimus ];
-@@ -10,21 +61,10 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-     services.xserver.displayManager.defaultSession = "none+xmonad";
-     services.xserver.windowManager.xmonad = {
-       enable = true;
-+      enableConfiguredRecompile = true;
-       enableContribAndExtras = true;
-       extraPackages = with pkgs.haskellPackages; haskellPackages: [ xmobar ];
--      config = ''
--        import XMonad
--        import XMonad.Operations (restart)
--        import XMonad.Util.EZConfig
--        import XMonad.Util.SessionStart
--
--        main = launch $ def { startupHook = startup } `additionalKeysP` myKeys
--
--        startup = isSessionStart >>= \sessInit ->
--          if sessInit then setSessionStarted else spawn "xterm"
--
--        myKeys = [ ("M-C-x", spawn "xterm"), ("M-q", restart "xmonad" True) ]
--      '';
-+      config = mkConfig "oldXMonad" oldKeys;
-     };
-   };
- 
-@@ -38,10 +78,40 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-     machine.wait_for_window("${user.name}.*machine")
-     machine.sleep(1)
-     machine.screenshot("terminal1")
-+    machine.succeed("rm /tmp/oldXMonad")
-     machine.send_key("alt-q")
--    machine.sleep(3)
-+    machine.wait_for_file("/tmp/oldXMonad")
-     machine.wait_for_window("${user.name}.*machine")
-     machine.sleep(1)
-     machine.screenshot("terminal2")
-+
-+    # /tmp/somefile should not exist yet
-+    machine.fail("stat /tmp/somefile")
-+
-+    # original config has a keybinding that creates somefile
-+    machine.send_key("alt-ctrl-t")
-+    machine.sleep(1)
-+    machine.succeed("stat /tmp/somefile")
-+
-+    # set up the new config
-+    machine.succeed("mkdir -p ${user.home}/.xmonad")
-+    machine.copy_from_host("${newConfig}", "${user.home}/.xmonad/xmonad.hs")
-+
-+    # recompile xmonad using the new config
-+    machine.send_key("alt-ctrl-q")
-+    machine.wait_for_file("/tmp/newXMonad")
-+
-+    # new config has a keybinding that deletes somefile
-+    machine.send_key("alt-ctrl-r")
-+    machine.sleep(1)
-+    machine.fail("stat /tmp/somefile")
-+
-+    # restart with the old config, and confirm the old keybinding is back
-+    machine.succeed("rm /tmp/oldXMonad")
-+    machine.send_key("alt-q")
-+    machine.wait_for_file("/tmp/oldXMonad")
-+    machine.send_key("alt-ctrl-t")
-+    machine.sleep(1)
-+    machine.succeed("stat /tmp/somefile")
-   '';
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/155479
+base-commit: 722fe9809f0fa38919c750814affb2321cb5ed27
