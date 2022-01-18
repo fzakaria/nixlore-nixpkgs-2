@@ -1,17 +1,31 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 21.3.3 -> 21.3.4
-Date: Tue, 18 Jan 2022 21:00:27 +0000
-Message-ID: <154926.c1015829337@nixpkgs.nixlore.dev>
-In-Reply-To: <154926@nixpkgs.nixlore.dev>
-References: <154926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inklecate: switch to source release
+Date: Tue, 18 Jan 2022 21:09:32 +0000
+Message-ID: <154991.rc787151404@nixpkgs.nixlore.dev>
+In-Reply-To: <154991.rc787033613@nixpkgs.nixlore.dev>
+References: <154991@nixpkgs.nixlore.dev> <154991.rc787033613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154926#issuecomment-1015829337
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154991#discussion_r787151404
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @primeos: this sounds OK to merge to me. Still waiting for something? (I see the "draft" status)
+> diff --git a/pkgs/development/compilers/inklecate/default.nix b/pkgs/development/compilers/inklecate/default.nix
+> @@ -1,54 +1,42 @@
+> [...]
+> -    license         = licenses.mit;
+> -    platforms       = platforms.unix;
+> -    maintainers     = with maintainers; [ shreerammodi ];
+> +    '';
+> +    homepage = "https://www.inklestudios.com/ink/";
+> +    downloadPage = "https://github.com/inkle/ink/";
+> +    license = licenses.mit;
+> +    platforms = platforms.unix;
 
-Yes, I was hoping for https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/14505 to be merged soon (https://github.com/NixOS/nixpkgs/pull/154926#pullrequestreview-852184906) to ensure that the referenced commit (patch URL) will not be GCed (in case the MR gets updated) but it should already be good to go (AFAIK Hydra will cache that patch anyway so it should only be an "issue" (minor annoyance) for people who don't use the official binary cache). So feel free to merge ;)
+Yes :/
+
+@IvarWithoutBones do you know of a similar situation for another package using `buildDotnetModule`?
+
+Maybe it's possible to write just one deps.nix where only `Microsoft.NETCore.App.Host.*` is conditional on the platform?
