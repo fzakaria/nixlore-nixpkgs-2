@@ -1,17 +1,20 @@
-From: "0xbe7a" <0xbe7a@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.svdtools: 0.1.20 -> 0.1.21
-Date: Tue, 18 Jan 2022 22:47:37 +0000
-Message-ID: <155514.r856059005@nixpkgs.nixlore.dev>
-In-Reply-To: <155514@nixpkgs.nixlore.dev>
-References: <155514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.afsapi: 0.0.4 -> 0.2.0
+Date: Tue, 18 Jan 2022 22:49:04 +0000
+Message-ID: <155534.c1015903314@nixpkgs.nixlore.dev>
+In-Reply-To: <155534@nixpkgs.nixlore.dev>
+References: <155534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155514#pullrequestreview-856059005
-X-GitHub-Login: 0xbe7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155534#issuecomment-1015903314
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 155534` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: 0xbe7a <0xbe7a@users.noreply.github.com>
+  2 packages built:
+
+- python310Packages.afsapi
+- python39Packages.afsapi
