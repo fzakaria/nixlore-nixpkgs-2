@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/asserts: use throw to display message for assertMsg
-Date: Tue, 18 Jan 2022 14:58:34 +0000
-Message-ID: <155400.c1015495181@nixpkgs.nixlore.dev>
-In-Reply-To: <155400@nixpkgs.nixlore.dev>
-References: <155400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] archivy: 1.6.1 -> 1.7.1
+Date: Tue, 18 Jan 2022 15:00:44 +0000
+Message-ID: <155479.c1015497310@nixpkgs.nixlore.dev>
+In-Reply-To: <155479@nixpkgs.nixlore.dev>
+References: <155479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155400#issuecomment-1015495181
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155479#issuecomment-1015497310
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding the conflict, I think we should spread the insertions. https://github.com/NixOS/nixpkgs/pull/155483
+cc @Uzay-G
