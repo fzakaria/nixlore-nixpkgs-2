@@ -1,31 +1,22 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] e2fsprogs: add meta.changelog
-Date: Tue, 18 Jan 2022 18:26:55 +0000
-Message-ID: <155507.patch.1c68efa3f798@nixpkgs.nixlore.dev>
-In-Reply-To: <155507@nixpkgs.nixlore.dev>
-References: <155507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.flask-gravatar: init at 0.5.0
+Date: Tue, 18 Jan 2022 18:31:19 +0000
+Message-ID: <155214.c1015696648@nixpkgs.nixlore.dev>
+In-Reply-To: <155214@nixpkgs.nixlore.dev>
+References: <155214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155507/commits/1c68efa3f798d9a284d69ca3cde78451ecb0cc60
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155214#issuecomment-1015696648
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b8dc52c3f6fb59e32f7c66dd73b45733480dc3f)
----
- pkgs/tools/filesystems/e2fsprogs/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-index 939e9067b80f..d630c7d43f61 100644
---- a/pkgs/tools/filesystems/e2fsprogs/default.nix
-+++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
-@@ -67,6 +67,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     homepage = "http://e2fsprogs.sourceforge.net/";
-+    changelog = "http://e2fsprogs.sourceforge.net/e2fsprogs-release.html#${version}";
-     description = "Tools for creating and checking ext2/ext3/ext4 filesystems";
-     license = with licenses; [
-       gpl2Plus
+Result of `nixpkgs-review pr 155214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python310Packages.flask-gravatar
+- python39Packages.flask-gravatar
