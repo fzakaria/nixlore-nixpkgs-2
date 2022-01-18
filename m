@@ -1,40 +1,39 @@
-From: "robertodr" <robertodr@users.noreply.github.com>
+From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] highfive: 2.2 -> 2.3.1
-Date: Tue, 18 Jan 2022 16:25:48 +0000
-Message-ID: <155495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] highfive: 2.2 -> 2.3.1
+Date: Tue, 18 Jan 2022 16:25:49 +0000
+Message-ID: <155495.patch.091c72ae5ce2@nixpkgs.nixlore.dev>
+In-Reply-To: <155495@nixpkgs.nixlore.dev>
+References: <155495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155495/commits/091c72ae5ce231f0096057020a4331a20f8dd3b7
 X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update the library to its latest released version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155495
-base-commit: 21115ea8f90fce9d20caa0fdf91d4558c6ca935d
+ pkgs/development/libraries/highfive/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/highfive/default.nix b/pkgs/development/libraries/highfive/default.nix
+index 015147d70bc3..1a8ea5c1ae56 100644
+--- a/pkgs/development/libraries/highfive/default.nix
++++ b/pkgs/development/libraries/highfive/default.nix
+@@ -12,13 +12,13 @@ assert mpiSupport -> mpi != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "highfive";
+-  version = "2.2";
++  version = "2.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "BlueBrain";
+     repo = "HighFive";
+-    rev = "4c70d818ed18231563fe49ff197d1c41054be592";
+-    sha256 = "02xy3c2ix3nw8109aw75ixj651knzc5rjqwqrxximm4hzwx09frk";
++    rev = "v${version}";
++    sha256 = "qaIThJGdoLgs82h+W4BKQEu1yy1bB8bZFiuxI7IxInw=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
