@@ -1,37 +1,66 @@
-From: =?utf-8?q?Adrian_Lucr=C3=A8ce_C=C3=A9leste?= <adrian.lucrece.celeste@ibm.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] jenkins: 2.303.1 -> 2.303.3
-Date: Tue, 18 Jan 2022 22:10:12 +0000
-Message-ID: <155527.patch.df702a2585ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] llvmPackages_{12,13,git}.compiler-rt: remove new runtimes in useLLVM
+Date: Tue, 18 Jan 2022 22:10:13 +0000
+Message-ID: <155527.patch.59fc3fd57fb8@nixpkgs.nixlore.dev>
 In-Reply-To: <155527@nixpkgs.nixlore.dev>
 References: <155527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/df702a2585eed498e0486cbfe96b8a78a157e28f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/59fc3fd57fb868ff948860eee8127f33b87d10fa
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3c5996d1e6cebd3d15d0639994cce177459747a7)
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+LLVM 12 added the memory profiling runtime and LLVM 13 the ORC
+runtime. Both need a libc in order to build (or at least headers not
+present in clang's resource root), so we'll disable them for any sort of
+baremetal-ish build. memprof likely doesn't work in a baremetal
+situation at all, orc is unknown. Whether both would compile with musl
+is to be checked.
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index a7d9aeda000b..0b113a6fe8ca 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jenkins";
--  version = "2.303.1";
-+  version = "2.303.3";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
--    sha256 = "0rf06axz1hxssg942w2g66avak30jy6rfdwxynhriqv3vrf17bja";
-+    sha256 = "8a6ae7367755b3f31a050faa945f7a3991abdb43d941c7294cac890c1e2779d8";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+(cherry picked from commit b591a98be43218e8ef5b71148f807c62d0b8bbe7)
+---
+ pkgs/development/compilers/llvm/12/compiler-rt/default.nix  | 1 +
+ pkgs/development/compilers/llvm/13/compiler-rt/default.nix  | 2 ++
+ pkgs/development/compilers/llvm/git/compiler-rt/default.nix | 2 ++
+ 3 files changed, 5 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+index 13c611ca8cc6..4b2907ed3078 100644
+--- a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+@@ -30,6 +30,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
++    "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
+   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+index e30db5fcd954..10b89b91b96f 100644
+--- a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+@@ -33,6 +33,8 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
++    "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
++    "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
+   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+index 5874a91e03c8..019148039d17 100644
+--- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+@@ -32,6 +32,8 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
++    "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
++    "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
+   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
