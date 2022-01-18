@@ -1,15 +1,15 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssh: Rename option, old option is deprecated upstream
-Date: Tue, 18 Jan 2022 13:03:16 +0000
-Message-ID: <155041.c1015391390@nixpkgs.nixlore.dev>
-In-Reply-To: <155041@nixpkgs.nixlore.dev>
-References: <155041@nixpkgs.nixlore.dev>
+Subject: Re: ncmpcpp fails to display non latin symbols
+Date: Tue, 18 Jan 2022 13:10:35 +0000
+Message-ID: <154690.c1015397482@nixpkgs.nixlore.dev>
+In-Reply-To: <154690@nixpkgs.nixlore.dev>
+References: <154690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155041#issuecomment-1015391390
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154690#issuecomment-1015397482
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to current master
+i noticed a similar-looking report upstream at ncmpcpp/ncmpcpp#403, though unfortunately there's not much detail about what the problem was in the end
