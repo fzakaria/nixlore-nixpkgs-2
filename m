@@ -1,17 +1,15 @@
-From: "phenax" <phenax@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa 21.3.x resulting in flickering on Intel GPUs
-Date: Tue, 18 Jan 2022 16:59:02 +0000
-Message-ID: <153377.c1015619037@nixpkgs.nixlore.dev>
-In-Reply-To: <153377@nixpkgs.nixlore.dev>
-References: <153377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e2fsprogs: 1.46.4 -> 1.46.5
+Date: Tue, 18 Jan 2022 18:22:04 +0000
+Message-ID: <153491.merged.1642530124@nixpkgs.nixlore.dev>
+In-Reply-To: <153491@nixpkgs.nixlore.dev>
+References: <153491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153377#issuecomment-1015619037
-X-GitHub-Login: phenax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153491
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've included that patch in #154926. Does someone have time to test it (https://nixos.wiki/wiki/OpenGL#Testing_Mesa_updates) and report if it indeed fixes the issues?
-
-It works like a charm. Thanks @primeos!
+Merged into staging as 8fd298a93a28aed4dfcea6d59714c8b50452d310.
