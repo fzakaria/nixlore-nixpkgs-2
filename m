@@ -1,15 +1,17 @@
-From: "queezle42" <queezle42@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Bind mount for /etc/resolv.conf fails often
-Date: Mon, 10 Jan 2022 17:23:58 +0000
-Message-ID: <126234.closed.1641835438@nixpkgs.nixlore.dev>
-In-Reply-To: <126234@nixpkgs.nixlore.dev>
-References: <126234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support.ocaml.dune: check for minimalOCamlVersion typo
+Date: Tue, 18 Jan 2022 11:35:11 +0000
+Message-ID: <126488.c1015326360@nixpkgs.nixlore.dev>
+In-Reply-To: <126488@nixpkgs.nixlore.dev>
+References: <126488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126234
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126488#issuecomment-1015326360
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/minimumocamlversion-and-minimalocamlversion/17186/2
