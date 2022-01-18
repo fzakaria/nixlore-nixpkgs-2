@@ -1,29 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3Packages.ailment: 9.1.10913 -> 9.1.11508
-Date: Tue, 18 Jan 2022 21:54:42 +0000
-Message-ID: <155525.patch.71afea9bdf4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python3Packages.angr: 9.1.10913 -> 9.1.11508
+Date: Tue, 18 Jan 2022 21:54:43 +0000
+Message-ID: <155525.patch.dfe095b5b59c@nixpkgs.nixlore.dev>
 In-Reply-To: <155525@nixpkgs.nixlore.dev>
 References: <155525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155525/commits/71afea9bdf4fa6a58efec8bdc74873bfc6c603f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155525/commits/dfe095b5b59c79c18b60a717a29661951f98e7b4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+python3Packages.angr: 9.1.10913 -> 9.1.11508
 ---
- pkgs/development/python-modules/ailment/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/angr/default.nix           | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-index ca74671ab81a..b51f5f165624 100644
---- a/pkgs/development/python-modules/ailment/default.nix
-+++ b/pkgs/development/python-modules/ailment/default.nix
-@@ -7,20 +7,25 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 4468dfabecd0..55153f5cf44d 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -22,6 +22,7 @@
+ , pycparser
+ , pythonOlder
+ , pyvex
++, sympy
+ , sqlalchemy
+ , rpyc
+ , sortedcontainers
+@@ -45,18 +46,18 @@ in
  
  buildPythonPackage rec {
-   pname = "ailment";
+   pname = "angr";
 -  version = "9.1.10913";
 +  version = "9.1.11508";
 +  format = "setuptools";
@@ -31,21 +40,43 @@ index ca74671ab81a..b51f5f165624 100644
    disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "angr";
+     owner = pname;
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-S+ntSC9KySj2njkxEkr7p2TDsBqY0Gf+zzwomnGwSEk=";
-+    hash = "sha256-ZT3rMzWwMG1tpPcpOqGvlFt0nuiPD0d3nECVDC7XDv8=";
+-    sha256 = "sha256-AZlqSalTOQh3QR959ZuanFuTZVKi9valKJ3snsquC/A=";
++    hash = "sha256-8Cuh+QxKU3wYRRDYrMXPrzp4yg1pyH4QbJeEsTHDZqA=";
    };
  
--  propagatedBuildInputs = [ pyvex ];
-+  propagatedBuildInputs = [
-+    pyvex
+-  setupPyBuildFlags = lib.optionals stdenv.isLinux [ "--plat-name" "linux" ];
+-
+   propagatedBuildInputs = [
+     ailment
+     archinfo
+@@ -75,20 +76,24 @@ buildPythonPackage rec {
+     progressbar2
+     protobuf
+     psutil
+-    sqlalchemy
+     pycparser
+     pyvex
+-    sqlalchemy
+     rpyc
+     sortedcontainers
++    sqlalchemy
++    sympy
+     unicorn'
+   ];
+ 
++  setupPyBuildFlags = lib.optionals stdenv.isLinux [
++    "--plat-name"
++    "linux"
 +  ];
- 
-   # Tests depend on angr (possibly a circular dependency)
-   doCheck = false;
 +
-   #pythonImportsCheck = [ "ailment" ];
+   # Tests have additional requirements, e.g., pypcode and angr binaries
+   # cle is executing the tests with the angr binaries
+   doCheck = false;
  
-   meta = with lib; {
+-  # See http://angr.io/api-doc/
+   pythonImportsCheck = [
+     "angr"
+     "claripy"
