@@ -1,15 +1,31 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: init at 20220107
-Date: Mon, 17 Jan 2022 23:42:24 +0000
-Message-ID: <150763.c1014957242@nixpkgs.nixlore.dev>
-In-Reply-To: <150763@nixpkgs.nixlore.dev>
-References: <150763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] help2man: restore nls support on darwin, make nls explicit
+Date: Tue, 18 Jan 2022 09:02:09 +0000
+Message-ID: <150637.rc786538120@nixpkgs.nixlore.dev>
+In-Reply-To: <150637.patch.e68d2cf12840@nixpkgs.nixlore.dev>
+References: <150637@nixpkgs.nixlore.dev> <150637.patch.e68d2cf12840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150763#issuecomment-1014957242
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150637#discussion_r786538120
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, would you be a good person to review this PR? If not, could you ping the appropriate person, if you know who that would be?
+> diff --git a/pkgs/development/tools/misc/help2man/default.nix b/pkgs/development/tools/misc/help2man/default.nix
+> @@ -17,7 +17,11 @@ stdenv.mkDerivation rec {
+>    strictDeps = true;
+>  
+>    nativeBuildInputs = [ gettext perlPackages.perl perlPackages.LocaleGettext ];
+> -  buildInputs = [ perlPackages.LocaleGettext ];
+> +  buildInputs = [ perlPackages.LocaleGettext libintl ];
+
+```suggestion
+  buildInputs = [ perlPackages.LocaleGettext gettext ];
+```
+
+from all-packages.nix
+```
+# On non-GNU systems we need GNU Gettext for libintl.
+libintl = if stdenv.hostPlatform.libc != "glibc" then gettext else null;
+```
