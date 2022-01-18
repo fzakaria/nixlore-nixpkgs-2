@@ -1,15 +1,36 @@
-From: "florpe" <florpe@users.noreply.github.com>
+From: "datafoo" <34766150+datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] Merge #153627: opentoonz: 1.4.0 -> 1.5.0 (into release-21.11)
-Date: Tue, 18 Jan 2022 22:11:00 +0000
-Message-ID: <155527.patch.5e39ca30d067@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] maintainers: add datafoo
+Date: Tue, 18 Jan 2022 22:11:01 +0000
+Message-ID: <155527.patch.71e3d5aa1a7d@nixpkgs.nixlore.dev>
 In-Reply-To: <155527@nixpkgs.nixlore.dev>
 References: <155527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/5e39ca30d06786c4d17677b3ad10b2f9cc2dae77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/71e3d5aa1a7d63e7cfa3cd93955274d0af26a88d
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5e39ca30d06786c4d17677b3ad10b2f9cc2dae77 is a merge and has no patch of its own.]
+(cherry picked from commit d6f2a19ff4727475cd56c320dd7a5636d2e11c6c)
+---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3c73c9b6677e..444c3457c818 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2605,6 +2605,12 @@
+     email = "christoph.senjak@googlemail.com";
+     name = "Christoph-Simon Senjak";
+   };
++  datafoo = {
++    email = "34766150+datafoo@users.noreply.github.com";
++    github = "datafoo";
++    githubId = 34766150;
++    name = "datafoo";
++  };
+   davhau = {
+     email = "d.hauer.it@gmail.com";
+     name = "David Hauer";
