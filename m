@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CockroachDB: 20.1.8 -> {20.2.18, 21.1.13, 21.2.4}
-Date: Tue, 18 Jan 2022 16:13:17 +0000
-Message-ID: <152626.c1015568408@nixpkgs.nixlore.dev>
-In-Reply-To: <152626@nixpkgs.nixlore.dev>
-References: <152626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlauncher: init at 2.839
+Date: Tue, 18 Jan 2022 18:04:48 +0000
+Message-ID: <152744.c1015675680@nixpkgs.nixlore.dev>
+In-Reply-To: <152744@nixpkgs.nixlore.dev>
+References: <152744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152626#issuecomment-1015568408
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152744#issuecomment-1015675680
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build cockroachdb_21_2
+Going to remove tlauncher again. See #155504 for details.
