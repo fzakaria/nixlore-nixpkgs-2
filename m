@@ -1,42 +1,128 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] npush: init at 0.7
-Date: Tue, 18 Jan 2022 17:22:35 +0000
-Message-ID: <155501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] npush: init at 0.7
+Date: Tue, 18 Jan 2022 17:22:36 +0000
+Message-ID: <155501.patch.78c338cb1006@nixpkgs.nixlore.dev>
+In-Reply-To: <155501@nixpkgs.nixlore.dev>
+References: <155501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155501/commits/78c338cb10067c45d370709b4f9ec75bdd075328
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, include a runner script to help copying level files before running the
-game.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, adding a helper run-npush that takes care of preparing the game to run
+with the official levelset.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155501
-base-commit: 8400959b349a8b73cf9670fa883adca1bfa2f61c
+ pkgs/games/npush/default.nix    | 47 +++++++++++++++++++++++++++++++++
+ pkgs/games/npush/run.nix        | 31 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  3 +++
+ 3 files changed, 81 insertions(+)
+ create mode 100644 pkgs/games/npush/default.nix
+ create mode 100644 pkgs/games/npush/run.nix
+
+diff --git a/pkgs/games/npush/default.nix b/pkgs/games/npush/default.nix
+new file mode 100644
+index 000000000000..d4124557f6e6
+--- /dev/null
++++ b/pkgs/games/npush/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, stdenv
++, fetchurl
++, ncurses
++}:
++
++stdenv.mkDerivation rec {
++  pname = "npush";
++  version = "0.7";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/project/npush/${pname}/${version}/${pname}-${version}.tgz";
++    hash = "sha256-8hbSsyeehzd4T3fUhDyebyI/oTHOHr3a8ArYAquivNk=";
++  };
++
++  outputs = [ "out" "doc" ];
++
++  buildInputs = [
++    ncurses
++  ];
++
++  dontConfigure = true;
++
++  makeFlags = [
++    "CC=${stdenv.cc.targetPrefix}c++"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/npush/levels $doc/share/doc/npush
++    cp npush $out/bin/
++    cp levels/* $out/share/npush/levels
++    cp CHANGES COPYING CREDITS index.html \
++       readme.txt screenshot1.png screenshot2.png $doc/share/doc/npush/
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "http://npush.sourceforge.net/";
++    description = "A Sokoban-like game";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = with platforms; unix;
++  };
++}
+diff --git a/pkgs/games/npush/run.nix b/pkgs/games/npush/run.nix
+new file mode 100644
+index 000000000000..bc4a3b5fda3f
+--- /dev/null
++++ b/pkgs/games/npush/run.nix
+@@ -0,0 +1,31 @@
++{ runtimeShell
++, symlinkJoin
++, writeShellScriptBin
++, npush
++}:
++
++let
++  runScript = writeShellScriptBin "run-npush" ''
++    set -euo pipefail
++    CWD=$(pwd)
++
++    if [ -d "./levels" ]; then
++      echo "Directory ./levels found; skipping levelset copy"
++    else
++      echo "Directory ./levels not found; copying the official levelset to the current directory"
++      mkdir -p ./levels
++      cp ${npush}/share/npush/levels/* levels/
++      chmod 644 levels/*
++    fi
++    echo "Now calling npush"
++    exec "${npush}/bin/npush"
++  '';
++in
++symlinkJoin {
++  name = "run-npush-${npush.version}";
++
++  paths = [
++    npush
++    runScript
++  ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7c37f80b8f15..8dbc6111132a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30902,6 +30902,9 @@ with pkgs;
+ 
+   njam = callPackage ../games/njam { };
+ 
++  npush = callPackage ../games/npush { };
++  run-npush = callPackage ../games/npush/run.nix { };
++
+   newtonwars = callPackage ../games/newtonwars { };
+ 
+   nudoku = callPackage ../games/nudoku { };
