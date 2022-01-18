@@ -1,20 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-tabulate: add pythonImportsCheck
-Date: Tue, 18 Jan 2022 22:33:14 +0000
-Message-ID: <155530.c1015894472@nixpkgs.nixlore.dev>
-In-Reply-To: <155530@nixpkgs.nixlore.dev>
-References: <155530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] types.singleLineStr: strings that don't contain '\n'
+Date: Tue, 18 Jan 2022 22:33:59 +0000
+Message-ID: <155522.c1015894863@nixpkgs.nixlore.dev>
+In-Reply-To: <155522@nixpkgs.nixlore.dev>
+References: <155522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155530#issuecomment-1015894472
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155522#issuecomment-1015894863
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I think we should also disallow `\r` for good measure.
 
-  2 packages built:
+> not sure the extra type (in this form) is needed though.
 
-- python310Packages.types-tabulate
-- python39Packages.types-tabulate
+I find the `description` more natural.
+
+>  strMatching "[^\n]*" should work just as well (and be faster during eval).
+
+Then the type could be based off that. I think the file has some examples of using `//` for this purpose.
