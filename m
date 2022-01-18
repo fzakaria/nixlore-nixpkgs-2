@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bookstack: Improve configuration handling and fix issues
-Date: Tue, 18 Jan 2022 14:35:43 +0000
-Message-ID: <154564.merged.1642516543@nixpkgs.nixlore.dev>
-In-Reply-To: <154564@nixpkgs.nixlore.dev>
-References: <154564@nixpkgs.nixlore.dev>
+Subject: Re: Update Monitor (0.12.0)
+Date: Tue, 18 Jan 2022 14:40:01 +0000
+Message-ID: <154578.closed.1642516801@nixpkgs.nixlore.dev>
+In-Reply-To: <154578@nixpkgs.nixlore.dev>
+References: <154578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154564
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154578
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50863c506ec6c90c7e846b621469fc770f50f803.
+Closed.
