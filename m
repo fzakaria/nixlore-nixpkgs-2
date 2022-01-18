@@ -1,27 +1,25 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshd: Assert that users keys are all one-line
-Date: Tue, 18 Jan 2022 09:47:39 +0000
-Message-ID: <155427.rc786577281@nixpkgs.nixlore.dev>
-In-Reply-To: <155427.patch.7d379773d279@nixpkgs.nixlore.dev>
-References: <155427@nixpkgs.nixlore.dev> <155427.patch.7d379773d279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/syncthing: add 22000/udp to firewall
+Date: Tue, 18 Jan 2022 09:48:10 +0000
+Message-ID: <155443.c1015240035@nixpkgs.nixlore.dev>
+In-Reply-To: <155443@nixpkgs.nixlore.dev>
+References: <155443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155427#discussion_r786577281
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155443#issuecomment-1015240035
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -65,10 +65,13 @@ let
-> [...]
->        mode = "0444";
-> -      source = pkgs.writeText "${u.name}-authorized_keys" ''
-> -        ${concatStringsSep "\n" u.openssh.authorizedKeys.keys}
-> -        ${concatMapStrings (f: readFile f + "\n") u.openssh.authorizedKeys.keyFiles}
-> -      '';
-> +      source =
-> +        let inherit (u.openssh.authorizedKeys) keys keyFiles; in
-> +        assert !(lib.any (lib.hasInfix "\n") keys);
+> is the QUIC listener enabled by default? if so LGTM, if not it might be nice to open that port only if it's actually enabled (if that's easy to figure out from the module config at all)
 
-this is better done with a different type on the `openssh.authorizedKeys` option, or if that's not feasible with a module-level assertion that also prints *which* key is invalid. while an assert does protect you from malformed keys it'll also remove all information about which key was faulty and where it was defined. (types preserve both, assertions can preserve the former easily.)
+I believe it is, see `default` here:
+https://docs.syncthing.net/users/config.html#listen-addresses
+
+Copying for reference:
+```
+Default listen addresses (default)
+
+    This is equivalent to tcp://0.0.0.0:22000, quic://0.0.0.0:22000 and dynamic+https://relays.syncthing.net/endpoint.
+```
