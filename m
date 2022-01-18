@@ -1,21 +1,17 @@
-From: "0xbe7a" <0xbe7a@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pferd: 3.2.0 -> 3.3.1
-Date: Tue, 18 Jan 2022 13:47:16 +0000
-Message-ID: <155474.c1015427867@nixpkgs.nixlore.dev>
-In-Reply-To: <155474@nixpkgs.nixlore.dev>
-References: <155474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mbpfan: convert to structural settings
+Date: Tue, 18 Jan 2022 14:05:45 +0000
+Message-ID: <155093.c1015443727@nixpkgs.nixlore.dev>
+In-Reply-To: <155093@nixpkgs.nixlore.dev>
+References: <155093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155474#issuecomment-1015427867
-X-GitHub-Login: 0xbe7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155093#issuecomment-1015443727
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155474` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Sorry for the delay. Please rebase and I'll merge ASAP to avoid another conflict.
 
-  1 package built:
-
-- pferd
-
-//cc @SuperSandro2000
+Rebased now.
