@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim setup broken on unstable
-Date: Tue, 18 Jan 2022 14:04:19 +0000
-Message-ID: <154299.c1015442484@nixpkgs.nixlore.dev>
-In-Reply-To: <154299@nixpkgs.nixlore.dev>
-References: <154299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.s3transfer: enable tests
+Date: Tue, 18 Jan 2022 14:05:13 +0000
+Message-ID: <154280.c1015443289@nixpkgs.nixlore.dev>
+In-Reply-To: <154280@nixpkgs.nixlore.dev>
+References: <154280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154299#issuecomment-1015442484
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154280#issuecomment-1015443289
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happens, btw, most surely because neovim does not find any plugins.
+I'm also affected by this.
+
+@lamdor @duckpuppy Did you happen to open an issue about this?
