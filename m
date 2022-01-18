@@ -1,66 +1,44 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] chromium: 96.0.4664.110 -> 97.0.4692.71
-Date: Tue, 18 Jan 2022 22:10:27 +0000
-Message-ID: <155527.patch.1f1351befae9@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] openexr: add patch for CVE-2021-45942
+Date: Tue, 18 Jan 2022 22:10:28 +0000
+Message-ID: <155527.patch.01c1cb6da551@nixpkgs.nixlore.dev>
 In-Reply-To: <155527@nixpkgs.nixlore.dev>
 References: <155527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/1f1351befae9c6bed988fa4a80d9b7df903bd633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/01c1cb6da5511e6c06bb98fcf3f8af0d1d1f80ad
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2022/01/stable-channel-update-for-desktop.html
+the CVE description is currently suggesting
+https://github.com/AcademySoftwareFoundation/openexr/commit/db217f29dfb24f6b4b5100c24ac5e7490e1c57d0
+as the fix, but it is wrong
 
-This update includes 37 security fixes.
+checked this patch does silence valgrind's complaints with
+reproducer file https://oss-fuzz.com/download?testcase_id=5275682339422208
 
-CVEs:
-CVE-2022-0096 CVE-2022-0097 CVE-2022-0098 CVE-2022-0099 CVE-2022-0100
-CVE-2022-0101 CVE-2022-0102 CVE-2022-0103 CVE-2022-0104 CVE-2022-0105
-CVE-2022-0106 CVE-2022-0107 CVE-2022-0108 CVE-2022-0109 CVE-2022-0110
-CVE-2022-0111 CVE-2022-0112 CVE-2022-0113 CVE-2022-0114 CVE-2022-0115
-CVE-2022-0116 CVE-2022-0117 CVE-2022-0118 CVE-2022-0120
-
-(cherry picked from commit 43a33f1f01c8d28df0a79343566218ea0ef98943)
+(cherry picked from commit a238071df44df8bebfa4f08fe81661b86f8d4f95)
 ---
- .../browsers/chromium/upstream-info.json      | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/openexr/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index e373fac57915..0d7b0f826c27 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,21 +1,21 @@
- {
-   "stable": {
--    "version": "96.0.4664.110",
--    "sha256": "1s3ilq0ik36qgqp7l88gfd1yx97zscn8yr2kprsrjfp9q8lrva9n",
--    "sha256bin64": "17cyj1jx47fz6y26f196xhlngrw5gnjgcvapvgkgswlwd7y67jcb",
-+    "version": "97.0.4692.71",
-+    "sha256": "0z7ximvm4a78kxyp4j0i2jzklxazpw6jcqi9jkaf8bvq9ga8kqca",
-+    "sha256bin64": "1z1d50i5pvqaw6hjdxwasbznzgqwrnd1z8jmy2x05b6i49vd7r9j",
-     "deps": {
-       "gn": {
--        "version": "2021-09-24",
-+        "version": "2021-11-03",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "0153d369bbccc908f4da4993b1ba82728055926a",
--        "sha256": "0y4414h8jqsbz5af6pn91c0vkfp4s281s85g992xfyl785c5zbsi"
-+        "rev": "90294ccdcf9334ed25a76ac9b67689468e506342",
-+        "sha256": "0n0jml8s00ayy186jzrf207hbz70pxiq426znxwxd4gjcp60scsa"
-       }
-     },
-     "chromedriver": {
--      "version": "96.0.4664.45",
--      "sha256_linux": "15wybxlh38sw7f2bzalf9ivfp8262cpcvhq08nw9d2cj3j39f13m",
--      "sha256_darwin": "0r3b8wgbd8xjb09f4vc402gp77y2aqjk9hpqvvr6xgdr7nqym20f",
--      "sha256_darwin_aarch64": "1yynw8ngs2655blnf1s6r9flbxlwgaybdvgl6r6h7ppl974dl7rm"
-+      "version": "97.0.4692.36",
-+      "sha256_linux": "11x28m31bsfq1flqrsa5mawss39kznia2ig5ams5qkm2v5p3y39d",
-+      "sha256_darwin": "1ysnfvj0795yc3g8sbz7g9mhc5j0sxm2r3ad2fh13sarnhn6wrs4",
-+      "sha256_darwin_aarch64": "09m1qpk6901gqs4c7isgryffhb92szfzbxfybxhn2g5i4wrns6j7"
-     }
-   },
-   "beta": {
+diff --git a/pkgs/development/libraries/openexr/default.nix b/pkgs/development/libraries/openexr/default.nix
+index d60b7b7fc436..31ca48552755 100644
+--- a/pkgs/development/libraries/openexr/default.nix
++++ b/pkgs/development/libraries/openexr/default.nix
+@@ -26,6 +26,13 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/AcademySoftwareFoundation/openexr/commit/2f19a01923885fda75ec9d19332de080ec7102bd.patch";
+       sha256 = "1yxmrdzq1x1911wdzwnzr29jmg2r4wd4yx3vhjn0y5dpny0ri5y5";
+     })
++    (fetchpatch {
++      name = "CVE-2021-45942.patch";
++      url = "https://github.com/AcademySoftwareFoundation/openexr/commit/11cad77da87c4fa2aab7d58dd5339e254db7937e.patch";
++      stripLen = 4;
++      extraPrefix = "OpenEXR/IlmImf/";
++      sha256 = "1wa2jn6sa0n3phaqvklnlbgk1bz60y756ad4jk4d757pzpnannsy";
++    })
+   ];
+ 
+   nativeBuildInputs = [ cmake ];
