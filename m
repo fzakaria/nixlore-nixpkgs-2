@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/syncthing: add 22000/udp to firewall
-Date: Tue, 18 Jan 2022 09:43:42 +0000
-Message-ID: <155443.c1015236425@nixpkgs.nixlore.dev>
-In-Reply-To: <155443@nixpkgs.nixlore.dev>
-References: <155443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2021.12.9 -> 2021.12.10
+Date: Tue, 18 Jan 2022 09:45:15 +0000
+Message-ID: <155450.merged.1642499115@nixpkgs.nixlore.dev>
+In-Reply-To: <155450@nixpkgs.nixlore.dev>
+References: <155450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155443#issuecomment-1015236425
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155450
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is the QUIC listener enabled by default? if so LGTM, if not it might be nice to open that port only if it's actually enabled (if that's easy to figure out from the module config at all)
+Merged into master as 4cb2e264598d4d4fba59569d757c88edb53b947f.
