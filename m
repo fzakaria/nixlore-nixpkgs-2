@@ -1,27 +1,21 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] h2: 1.4.199 -> 2.1.210
-Date: Tue, 18 Jan 2022 00:17:43 +0000
-Message-ID: <155436.rc786341620@nixpkgs.nixlore.dev>
-In-Reply-To: <155436.patch.463b70773507@nixpkgs.nixlore.dev>
-References: <155436@nixpkgs.nixlore.dev> <155436.patch.463b70773507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flux-led: 0.28.3 -> 0.28.4
+Date: Tue, 18 Jan 2022 00:18:00 +0000
+Message-ID: <155437.c1014968585@nixpkgs.nixlore.dev>
+In-Reply-To: <155437@nixpkgs.nixlore.dev>
+References: <155437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155436#discussion_r786341620
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155437#issuecomment-1014968585
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/h2/default.nix b/pkgs/servers/h2/default.nix
-> @@ -2,13 +2,15 @@
-> [...]
->  
-> -  version = "1.4.199";
-> +  version = "2.1.210";
->  
->    src = fetchzip {
-> -    url = "https://h2database.com/h2-2019-03-13.zip";
-> -    sha256 = "0pdvbnx7nqfqs7x1zkwz2q34331l55jknpk6arf6dksvnd71hinj";
-> +    url = "https://github.com/h2database/h2database/releases/download/version-2.1.210/h2-2022-01-17.zip";
+Result of `nixpkgs-review pr 155437` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-could use `version-${version}` but since bumping the version requires changing the date as well...
+  3 packages built:
+
+- home-assistant-component-tests.flux_led
+- python310Packages.flux-led
+- python39Packages.flux-led
