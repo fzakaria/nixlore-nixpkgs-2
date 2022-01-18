@@ -1,39 +1,65 @@
-From: "smasher164" <smasher164@users.noreply.github.com>
+From: "Akhil Indurti" <aindurti@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ivy: init at version 0.1.13
-Date: Tue, 18 Jan 2022 21:33:01 +0000
-Message-ID: <155524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ivy: init at 0.1.13
+Date: Tue, 18 Jan 2022 21:33:02 +0000
+Message-ID: <155524.patch.e0f89ab345ce@nixpkgs.nixlore.dev>
+In-Reply-To: <155524@nixpkgs.nixlore.dev>
+References: <155524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155524/commits/e0f89ab345ce22cb2a6f976508e3ee268f9cd763
 X-GitHub-Login: smasher164
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155524
-base-commit: e5e160e08e420c98338a194947b7b0827d2c3c0b
+ pkgs/development/interpreters/ivy/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/interpreters/ivy/default.nix
+
+diff --git a/pkgs/development/interpreters/ivy/default.nix b/pkgs/development/interpreters/ivy/default.nix
+new file mode 100644
+index 000000000000..1e994a7a603e
+--- /dev/null
++++ b/pkgs/development/interpreters/ivy/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "ivy";
++  version = "0.1.13";
++
++  src = fetchFromGitHub {
++    rev = "v${version}";
++    owner = "robpike";
++    repo = "ivy";
++    sha256 = "sha256-IiQrmmHitKUItm/ZSTQ3jGO3ls8vPPexyOtUvfq3yeU=";
++  };
++
++  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
++
++  subPackages = [ "." ];
++
++  meta = with lib; {
++    homepage = "https://github.com/robpike/ivy";
++    description = "ivy, an APL-like calculator";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ smasher164 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e8ae72acf459..672eab7ec771 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13480,6 +13480,10 @@ with pkgs;
+ 
+   io = callPackage ../development/interpreters/io { };
+ 
++  ivy = callPackage ../development/interpreters/ivy {
++    buildGoModule = buildGo117Module;
++  };
++
+   j = callPackage ../development/interpreters/j {
+     stdenv = clangStdenv;
+   };
