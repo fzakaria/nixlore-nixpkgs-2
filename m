@@ -1,56 +1,40 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.svdtools: 0.1.20 -> 0.1.21
-Date: Tue, 18 Jan 2022 20:10:17 +0000
-Message-ID: <155514.patch.3fd202bda576@nixpkgs.nixlore.dev>
-In-Reply-To: <155514@nixpkgs.nixlore.dev>
-References: <155514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions: update installed extensions
+Date: Tue, 18 Jan 2022 20:10:19 +0000
+Message-ID: <155515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155514/commits/3fd202bda57688f5267a3f592fc8e889ac8ad1e9
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155515
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/svdtools/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/svdtools/default.nix b/pkgs/development/python-modules/svdtools/default.nix
-index b02058b8d301..03db4b6356e2 100644
---- a/pkgs/development/python-modules/svdtools/default.nix
-+++ b/pkgs/development/python-modules/svdtools/default.nix
-@@ -11,15 +11,22 @@
- 
- buildPythonPackage rec {
-   pname = "svdtools";
--  version = "0.1.20";
-+  version = "0.1.21";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit version pname;
--    sha256 = "028s1bn50mfpaygf1wc2mvf06s50wqfplqrkhrjz6kx8vzrmwj72";
-+    sha256 = "0qc94haqkj4dbhify1l3x0ji1dx34m79nfnsk1c7l1kl2zjvz6bz";
-   };
- 
-+  # remove upon next release
-+  # see: https://github.com/stm32-rs/svdtools/pull/96
-+  prePatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'PyYAML ~= 5.3' 'PyYAML >= 5.3'
-+  '';
-+
-   propagatedBuildInputs = [
-     braceexpand
-     click
-@@ -34,7 +41,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python package to handle vendor-supplied, often buggy SVD files";
-     homepage = "https://github.com/stm32-rs/svdtools";
--    changelog = "https://github.com/stm32-rs/svdtools/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/stm32-rs/svdtools/blob/v${version}/CHANGELOG-python.md";
-     license = with licenses; [ asl20 /* or */ mit ];
-     maintainers = with maintainers; [ newam ];
-   };
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155515
+base-commit: 42d3974dbdcee206177872435ab960d4ab2dbbf5
