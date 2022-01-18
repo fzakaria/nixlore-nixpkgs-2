@@ -1,45 +1,43 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Brian McGee" <brian@41north.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] chromiumDev: 98.0.4750.0 -> 98.0.4758.9
-Date: Tue, 18 Jan 2022 22:10:19 +0000
-Message-ID: <155527.patch.e37bf7d818a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] google-chrome: add pre and post install hooks
+Date: Tue, 18 Jan 2022 22:10:20 +0000
+Message-ID: <155527.patch.2e15415fede3@nixpkgs.nixlore.dev>
 In-Reply-To: <155527@nixpkgs.nixlore.dev>
 References: <155527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/e37bf7d818a700cb6139d45896092b7df91d08d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/2e15415fede3883a4bfcf35ca832fc53f525f686
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c169d1d5f3218e246c93e02c9229710a81008532)
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+This makes it easier to override the derivation
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 248352015a36..1ca7fcff31b7 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,15 +31,15 @@
-     }
-   },
-   "dev": {
--    "version": "98.0.4750.0",
--    "sha256": "0qygnmb1wlbarni2pdfs1xl50ggvf0211c6mj7341wwsbd0bpkgr",
--    "sha256bin64": "1psbh5xwlgr4ain4s9vk7d0kdbbd14v29f95ai5i4d2d3cpj2319",
-+    "version": "98.0.4758.9",
-+    "sha256": "1sq6v2hdhpk12w37sz7jf5vwkn72ydcqzcxysf7hs2flcfgscydj",
-+    "sha256bin64": "1jfj08jpxji2q890zbvpvmgf5bjqgvigkr1hg8ch8vaaybs5wr04",
-     "deps": {
-       "gn": {
--        "version": "2021-12-03",
-+        "version": "2021-12-07",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "e0afadf7a743d5b14737bd454df45d5f1caf0d23",
--        "sha256": "00pxhfikscghgm79zckh9j00jgjmdy6hixkpfq5vmgc0xpxif78v"
-+        "rev": "fc295f3ac7ca4fe7acc6cb5fb052d22909ef3a8f",
-+        "sha256": "02bx3bp85kkis704gndb6jvjph7gv3ij746bq4anl30kfrkpcifh"
-       }
-     }
-   },
+(cherry picked from commit 234c7cf4310ac897bcc2d1faca7e696fa7016f07)
+---
+ .../networking/browsers/google-chrome/default.nix             | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index 03bdb84f4384..fe6ef5c059de 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -104,6 +104,8 @@ in stdenv.mkDerivation {
+   binpath = makeBinPath deps;
+ 
+   installPhase = ''
++    runHook preInstall
++
+     case ${channel} in
+       beta) appname=chrome-beta      dist=beta     ;;
+       dev)  appname=chrome-unstable  dist=unstable ;;
+@@ -154,6 +156,8 @@ in stdenv.mkDerivation {
+       patchelf --set-rpath $rpath $elf
+       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $elf
+     done
++
++    runHook postInstall
+   '';
+ 
+   meta = {
