@@ -1,58 +1,27 @@
-From: "jtraue" <jtraue@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgx-sdk, sgx-psw: improve samples
-Date: Tue, 18 Jan 2022 09:44:20 +0000
-Message-ID: <153237.c1015236978@nixpkgs.nixlore.dev>
-In-Reply-To: <153237@nixpkgs.nixlore.dev>
-References: <153237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doublecmd: init at 1.0.2
+Date: Tue, 18 Jan 2022 10:04:46 +0000
+Message-ID: <153228.rc786592694@nixpkgs.nixlore.dev>
+In-Reply-To: <153228.patch.600a14b34a9c@nixpkgs.nixlore.dev>
+References: <153228@nixpkgs.nixlore.dev> <153228.patch.600a14b34a9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153237#issuecomment-1015236978
-X-GitHub-Login: jtraue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153228#discussion_r786592694
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran this on my i5-8500 using 5.15.12. Looks fine until it comes to the remote attestation test: 
-```
-Info: ProtobufDemoEnclave successfully returned.
+> diff --git a/pkgs/applications/misc/double-commander/default.nix b/pkgs/applications/misc/double-commander/default.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +  stdenv, lib
+> +  , fetchFromGitHub
+> +  , fpc, lazarus
+> +  , which, autoPatchelfHook
+> +  , libqt5pas, qt5, gtk2, dbus
+> +}:
+> +
+> +let qtLazarus = lazarus.override {
 
-*** Running test RemoteAttestation-HW ***
-
-
-First round, we will try ECDSA algorithm.
-
-Call sgx_get_extended_epid_group_id success.
-MSG0 body generated -
-4 bytes:
-{
-0x0, 0x0, 0x0, 0x0
-}
-
-Sending msg0 to remote attestation service provider.
-
-Sent MSG0 to remote attestation service.
-
-Info, call sgx_select_att_key_id fail, current platform configuration doesn't support this attestation key ID. [main]
-Second round, we will try EPID algorithm.
-
-Call sgx_get_extended_epid_group_id success.
-MSG0 body generated -
-4 bytes:
-{
-0x0, 0x0, 0x0, 0x0
-}
-
-Sending msg0 to remote attestation service provider.
-
-Sent MSG0 to remote attestation service.
-
-Call sgx_select_att_key_id success.
-Call sgx_create_enclave success.
-Call enclave_init_ra success.
-Error, call sgx_ra_get_msg1_ex fail [main].
-Call enclave_ra_close success.
-Enter a character before exit ...
-```
-
-When I remove this test, all the others succeed.
-@veehaitch Neither dmesg nor aesmd contain any helpful information. Can you guide me in debugging this?
+I just wonder why you need to override lazarus? I maintain [cudatext](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/cudatext/default.nix), that's lazarus project as well.
