@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.gevent: 20.9.0 -> 21.12.0
-Date: Tue, 18 Jan 2022 08:35:19 +0000
-Message-ID: <155453.closed.1642494919@nixpkgs.nixlore.dev>
-In-Reply-To: <155453@nixpkgs.nixlore.dev>
-References: <155453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epson-201401 init at 1.0.0
+Date: Tue, 18 Jan 2022 08:37:43 +0000
+Message-ID: <155451.rc786518439@nixpkgs.nixlore.dev>
+In-Reply-To: <155451.patch.d34287ce0020@nixpkgs.nixlore.dev>
+References: <155451@nixpkgs.nixlore.dev> <155451.patch.d34287ce0020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155453
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155451#discussion_r786518439
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6706,6 +6706,12 @@
+>      githubId = 1104419;
+>      name = "Lucas Hoffmann";
+>    };
+> +  lunarequest = {
+
+Add yourself to maintainer list as separate commit with message `maintainers: add lunarequest`.
