@@ -1,36 +1,15 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] yapf: 0.31.0 -> 0.32.0
-Date: Tue, 18 Jan 2022 14:53:39 +0000
-Message-ID: <155482.patch.04e867f86b06@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] Merge staging-next into staging
+Date: Tue, 18 Jan 2022 14:53:40 +0000
+Message-ID: <155482.patch.ad23b427394c@nixpkgs.nixlore.dev>
 In-Reply-To: <155482@nixpkgs.nixlore.dev>
 References: <155482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155482/commits/04e867f86b0693385bc6f445ad7ba2fb504c14e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155482/commits/ad23b427394c385383d07f43a49f8f3cf22dbd91
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yapf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/yapf/default.nix b/pkgs/development/python-modules/yapf/default.nix
-index 9c759f3a2b7e..2d6fc9520ccd 100644
---- a/pkgs/development/python-modules/yapf/default.nix
-+++ b/pkgs/development/python-modules/yapf/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "yapf";
--  version = "0.31.0";
-+  version = "0.32.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-QI+5orJUwwL0nbg8WfmqC0sP0OwlvjpcURgTJ5Iv9j0=";
-+    hash = "sha256-o/UIXTfvfj4ATEup+bPkDFT/GQHNER8FFFrjE6fGfRs=";
-   };
- 
-   checkInputs = [
+[nixlore: commit ad23b427394c385383d07f43a49f8f3cf22dbd91 is a merge and has no patch of its own.]
