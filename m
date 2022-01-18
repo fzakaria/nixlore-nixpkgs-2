@@ -1,30 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] bespokesynth: 1.0 -> 1.1.0. Fixing issues with file loading
-Date: Sun, 16 Jan 2022 23:18:26 +0000
-Message-ID: <144708.rc785541844@nixpkgs.nixlore.dev>
-In-Reply-To: <144708.patch.4ceb6608439a@nixpkgs.nixlore.dev>
-References: <144708@nixpkgs.nixlore.dev> <144708.patch.4ceb6608439a@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jan 2022 18:30:50 +0000
+Message-ID: <144708.merged.1642530650@nixpkgs.nixlore.dev>
+In-Reply-To: <144708@nixpkgs.nixlore.dev>
+References: <144708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144708#discussion_r785541844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144708
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
-> @@ -50,70 +28,92 @@ let
-> [...]
-> +    libxcb
-> +    xcbutil
-> +    libxkbcommon
-> +    xcbutilkeysyms
-> +    xcb-util-cursor
-> +    pcre
-> +    mount
-> +    patchelf
-
-```suggestion
-```
-
-should be part of stdenv
+Merged into master as d3a146c2ec9c1dae66d11d1cd45052e5a9fde9c5.
