@@ -1,20 +1,17 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.afsapi: 0.0.4 -> 0.2.0
-Date: Tue, 18 Jan 2022 22:49:04 +0000
-Message-ID: <155534.c1015903314@nixpkgs.nixlore.dev>
-In-Reply-To: <155534@nixpkgs.nixlore.dev>
-References: <155534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airtame: remove
+Date: Tue, 18 Jan 2022 22:49:58 +0000
+Message-ID: <155539.r856060589@nixpkgs.nixlore.dev>
+In-Reply-To: <155539@nixpkgs.nixlore.dev>
+References: <155539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155534#issuecomment-1015903314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155539#pullrequestreview-856060589
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155534` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.afsapi
-- python39Packages.afsapi
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
