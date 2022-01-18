@@ -1,19 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: set meta.mainProgram
-Date: Tue, 18 Jan 2022 21:59:34 +0000
-Message-ID: <155488.c1015872282@nixpkgs.nixlore.dev>
-In-Reply-To: <155488@nixpkgs.nixlore.dev>
-References: <155488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] steam: fix `/etc/resolv.conf` reference in FHS env
+Date: Tue, 18 Jan 2022 22:03:22 +0000
+Message-ID: <155526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155488#issuecomment-1015872282
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155526
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed: 
-```
-nix run .\#rstudio-server
-Usage: rstudio-server {status|start|stop|restart|test-config|verify-installation|suspend-session|suspend-all|force-suspend-session|force-suspend-all|kill-session|kill-all|offline|online|active-sessions|version}
-```
+Bot-based backport to `release-21.11`, triggered by a label in #145258.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155526
+base-commit: 610d4ea2750e064bf34b33fa38cb671edd893d3d
