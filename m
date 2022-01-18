@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] murmur: Deprecate old name
-Date: Mon, 17 Jan 2022 17:01:08 +0000
-Message-ID: <140147.rc786176632@nixpkgs.nixlore.dev>
-In-Reply-To: <140147.patch.8c619d1a1cb2@nixpkgs.nixlore.dev>
-References: <140147@nixpkgs.nixlore.dev> <140147.patch.8c619d1a1cb2@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jan 2022 11:24:55 +0000
+Message-ID: <140147.c1015319095@nixpkgs.nixlore.dev>
+In-Reply-To: <140147@nixpkgs.nixlore.dev>
+References: <140147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140147#discussion_r786176632
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140147#issuecomment-1015319095
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -475,7 +475,7 @@ in
->        #minecraft = 114; # unused
->        vault = 115;
->        #ripped = 116; # unused
-> -      murmur = 117;
-> +      mumble-server = 117;
-
-Why do we need a persistent uid/gid at all? I believ we could be fine with DynamicUser. @hax404?
+Any reason behind the rename? It'll break people's configs, and upstream seems to still use "murmur" all over the place.
