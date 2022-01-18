@@ -1,45 +1,71 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] onionshare: 2.4 -> 2.5
-Date: Tue, 18 Jan 2022 09:46:41 +0000
-Message-ID: <155457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.cepa: init at 1.8.3
+Date: Tue, 18 Jan 2022 09:46:42 +0000
+Message-ID: <155457.patch.d124b87875cb@nixpkgs.nixlore.dev>
+In-Reply-To: <155457@nixpkgs.nixlore.dev>
+References: <155457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155457/commits/d124b87875cb79b15755b5b061e1d53993eb7e18
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/onionshare/onionshare/releases/tag/v2.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### TODO
-- [ ] ~package `meek`~
-- [x] package `snowflake`
-- [x] package `cepa` properly
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155457
-base-commit: 27eb58cf7c897dd20cc46a8ee2bf117eb4c96233
+ .../python-modules/cepa/default.nix           | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cepa/default.nix
+
+diff --git a/pkgs/development/python-modules/cepa/default.nix b/pkgs/development/python-modules/cepa/default.nix
+new file mode 100644
+index 000000000000..f198d8b058dd
+--- /dev/null
++++ b/pkgs/development/python-modules/cepa/default.nix
+@@ -0,0 +1,32 @@
++{ lib, buildPythonPackage, fetchPypi, python, mock }:
++
++buildPythonPackage rec {
++  pname = "cepa";
++  version = "1.8.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "HcbwsyTTei7SyidGSOzo/SyWodL0QPWMDKF6/Ute3no=";
++  };
++
++  postPatch = ''
++    rm test/unit/installation.py
++    sed -i "/test.unit.installation/d" test/settings.cfg
++    # https://github.com/torproject/stem/issues/56
++    sed -i '/MOCK_VERSION/d' run_tests.py
++  '';
++
++  checkInputs = [ mock ];
++
++  checkPhase = ''
++    touch .gitignore
++    ${python.interpreter} run_tests.py -u
++  '';
++
++  meta = with lib; {
++    description = "Controller library that allows applications to interact with Tor";
++    homepage = "https://github.com/onionshare/cepa";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ lourkeur ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cf58483ebdeb..2c50261fdfc7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1495,6 +1495,8 @@ in {
+ 
+   coqpit = callPackage ../development/python-modules/coqpit { };
+ 
++  cepa = callPackage ../development/python-modules/cepa { };
++
+   cerberus = callPackage ../development/python-modules/cerberus { };
+ 
+   cert-chain-resolver = callPackage ../development/python-modules/cert-chain-resolver { };
