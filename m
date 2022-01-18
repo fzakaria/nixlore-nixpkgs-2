@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos: add cachix-agent service
-Date: Tue, 18 Jan 2022 09:35:03 +0000
-Message-ID: <155009.rc786566230@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jan 2022 09:38:50 +0000
+Message-ID: <155009.rc786569492@nixpkgs.nixlore.dev>
 In-Reply-To: <155009.rc784916395@nixpkgs.nixlore.dev>
 References: <155009@nixpkgs.nixlore.dev> <155009.rc784916395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155009#discussion_r786566230
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155009#discussion_r786569492
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        EnvironmentFile = cfg.credentialsFile;
 > +        ExecStart = "${cfg.package}/bin/cachix deploy agent ${cfg.name} ${if cfg.profile != null then profile else ""}";
 
-would say it still applies because the options are typed as plain `str`. if they're limited like that we'd also skip escaping (but change the types of the options to `strMatching "[0-9a-zA-Z]+"` or something similar, just to be nice to users and catch errors early. personal opinion 🙂).
+It's very unlikely someone will hit a problem by using the agent in good faith :)
