@@ -1,15 +1,29 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] haskellPackages: update stackage and hackage
-Date: Tue, 18 Jan 2022 15:15:26 +0000
-Message-ID: <154461.c1015511883@nixpkgs.nixlore.dev>
-In-Reply-To: <154461@nixpkgs.nixlore.dev>
-References: <154461@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_x265:_3.4_=E2=86=92_3.5?=
+Date: Tue, 18 Jan 2022 17:30:13 +0000
+Message-ID: <154347.rc786995452@nixpkgs.nixlore.dev>
+In-Reply-To: <154347.rc785772767@nixpkgs.nixlore.dev>
+References: <154347@nixpkgs.nixlore.dev> <154347.rc785772767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154461#issuecomment-1015511883
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154347#discussion_r786995452
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Released `hnix` `0.16.0` today. That is a big leap release between `0.14.0.8`, (`0.15` got deprecated) & now `0.16.0` - so projects that use `hnix` really need to update to it, so currently `0.14.0.8` is the default target for `nixpkgs`, the `0.16` is to address after a couple of weeks time.
+> diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
+> @@ -1,102 +1,131 @@
+> [...]
+> +  # (we are in x265_<version>/source/build)
+> +  preBuild = lib.optionalString (multibitdepthSupport) ''
+> +    cmake -S ../ -B ../build-10bits ${toString cmakeCommonFlags} ${toString cmakeStaticLibFlags}
+> +    make -C ../build-10bits -j $NIX_BUILD_CORES
+> +    cmake -S ../ -B ../build-12bits ${toString cmakeCommonFlags} ${toString cmakeStaticLibFlags} -DMAIN12=ON
+> +    make -C ../build-12bits -j $NIX_BUILD_CORES
+> +    ln -s ../build-10bits/libx265.a ./libx265-10.a
+> +    ln -s ../build-12bits/libx265.a ./libx265-12.a
+
+~~The files need to be copied to out anyway and the symlink can't stay like this. Either it gets rewritten in the end or it is stale.~~
+
+The file is linked in the build directory not $out? Then this can be left like it is.
