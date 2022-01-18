@@ -1,54 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: 2021.12.9 -> 2021.12.10
-Date: Tue, 18 Jan 2022 08:01:03 +0000
-Message-ID: <155450.patch.5efc7a631f49@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.hap-python: 4.3.0 -> 4.4.0
+Date: Tue, 18 Jan 2022 08:01:04 +0000
+Message-ID: <155450.patch.5082a3f29dd2@nixpkgs.nixlore.dev>
 In-Reply-To: <155450@nixpkgs.nixlore.dev>
 References: <155450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155450/commits/5efc7a631f49521090789eef24ff1a13adeaa01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155450/commits/5082a3f29dd2954e2761b67df08397e22af0aacd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/hap-python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index aab639140e5f..8888fba7b74d 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/development/python-modules/hap-python/default.nix b/pkgs/development/python-modules/hap-python/default.nix
+index c58e50bee868..63a2e941f0fa 100644
+--- a/pkgs/development/python-modules/hap-python/default.nix
++++ b/pkgs/development/python-modules/hap-python/default.nix
+@@ -16,14 +16,14 @@
  
- {
--  version = "2021.12.9";
-+  version = "2021.12.10";
-   components = {
-     "abode" = ps: with ps; [ abodepy ];
-     "accuweather" = ps: with ps; [ accuweather ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 1cf23984adb5..0cb5e13fbd27 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -177,7 +177,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
+ buildPythonPackage rec {
+   pname = "hap-python";
+-  version = "4.3.0";
++  version = "4.4.0";
+   disabled = pythonOlder "3.6";
  
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2021.12.9";
-+  hassVersion = "2021.12.10";
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -194,7 +194,7 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = version;
--    hash = "sha256:17lh16c9kklx4q416ns12qjh1hc0g79y56kdkj1pvybblg0a07lm";
-+    hash = "sha256:0nyddcjy4diq5bakpb76frax44i0jraj2vvpfxrj50h9l5pdwsaf";
+   src = fetchFromGitHub {
+     owner = "ikalchev";
+     repo = "HAP-python";
+     rev = "v${version}";
+-    sha256 = "sha256-G4KL6iMeVn/tmvFtFL8vyqHGNfqk6j8iG4tDK9VpCyM=";
++    sha256 = "sha256-dSiI2W4U4FYwMRBInpxb/wkQLKxPzLHIkLPNgiZEhUA=";
    };
  
-   # leave this in, so users don't have to constantly update their downstream patch handling
+   propagatedBuildInputs = [
