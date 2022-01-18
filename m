@@ -1,27 +1,26 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/borgbackup: Add a persistentTimer option.
-Date: Tue, 18 Jan 2022 11:54:20 +0000
-Message-ID: <153346.rc786677637@nixpkgs.nixlore.dev>
-In-Reply-To: <153346.rc786673137@nixpkgs.nixlore.dev>
-References: <153346@nixpkgs.nixlore.dev> <153346.rc786673137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: fix darwin build
+Date: Tue, 18 Jan 2022 12:10:38 +0000
+Message-ID: <153412.c1015350908@nixpkgs.nixlore.dev>
+In-Reply-To: <153412@nixpkgs.nixlore.dev>
+References: <153412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153346#discussion_r786677637
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153412#issuecomment-1015350908
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -99,7 +99,17 @@ let
-> [...]
->          inherit (cfg) extraArgs extraInitArgs extraCreateArgs extraPruneArgs;
->        } // (mkPassEnv cfg) // cfg.environment;
-> -      inherit (cfg) startAt;
-> +    };
-> +
-> +  mkBackupTimers = name: cfg:
-> +    nameValuePair "borgbackup-job-${name}" {
-> +      description = "BorgBackup job ${name} timer";
-
-thanks for taking so much time. initially i just wanted to have a persistent method, but i fell this is going into a very good direction.
+This is broken on staging-next:
+https://hydra.nixos.org/build/164647419
+```
+trying https://gitlab.gnome.org/GNOME/gtk/-/commit/0ac61443694b477c41fc246cb387ef86aba441de.patch
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  1723  100  1723    0     0   3218      0 --:--:-- --:--:-- --:--:--  3214
+hash mismatch in fixed-output derivation '/nix/store/lz1d8bymwdfi2n3r6577p8ggbhxripcz-0ac61443694b477c41fc246cb387ef86aba441de.patch':
+  wanted: sha256:1ya1likckhng96ragamvslvgnc1z235k5c6j9fcmw8iiw0szy93a
+  got:    sha256:0v07lx5hqf9r26awwk0z61pkplgp324r8z9kqwwg70bzslhix8r9
+```
+cc #154708
