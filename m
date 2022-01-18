@@ -1,24 +1,19 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Experiment: CODENOTIFY
-Date: Tue, 18 Jan 2022 01:24:24 +0000
-Message-ID: <155440.rc786357585@nixpkgs.nixlore.dev>
-In-Reply-To: <155440.rc786355032@nixpkgs.nixlore.dev>
-References: <155440@nixpkgs.nixlore.dev> <155440.rc786355032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runc: 1.0.3 -> 1.1.0
+Date: Tue, 18 Jan 2022 01:25:13 +0000
+Message-ID: <155435.r854869662@nixpkgs.nixlore.dev>
+In-Reply-To: <155435@nixpkgs.nixlore.dev>
+References: <155435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155440#discussion_r786357585
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155435#pullrequestreview-854869662
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/codeowners.yml b/.github/workflows/codeowners.yml
-> @@ -0,0 +1,19 @@
-> +name: Ping maintainers
-> +
-> +on:
-> +  pull_request:
-> +    types: [opened, synchronize, ready_for_review]
-> +  push:
+Approved.
 
-I don't know. I figured that I wanted to re-run the action on every push for testing the initial setup. I guess that it'll comment on the PR after every push, but we'll have to find out
+tested in https://github.com/NixOS/nixpkgs/pull/155441
+
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
