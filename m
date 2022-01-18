@@ -1,37 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] apacheHttpd: 2.4.51 -> 2.4.52
-Date: Tue, 18 Jan 2022 22:10:49 +0000
-Message-ID: <155527.patch.2ecec88245a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] nixos/wordpress: Disable directory indexes
+Date: Tue, 18 Jan 2022 22:10:50 +0000
+Message-ID: <155527.patch.5d2da877b70d@nixpkgs.nixlore.dev>
 In-Reply-To: <155527@nixpkgs.nixlore.dev>
 References: <155527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/2ecec88245a21b3e008d3dabb401126a0a51bf44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/5d2da877b70db24ffd781e67f745214e4f4ba1ed
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 78700df9422e34cb8b6d9b4e12a52fa8f12848e8)
----
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes #151159
+Confirmed using path http://localhost/wp-includes/
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 9538ea9f450f..56d66a2e99cf 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -11,11 +11,11 @@
+(cherry picked from commit bb358d65666f7e710f25f828f4626febda8eb348)
+---
+ nixos/modules/services/web-apps/wordpress.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+index 8ebb72296627..629fd04dc033 100644
+--- a/nixos/modules/services/web-apps/wordpress.nix
++++ b/nixos/modules/services/web-apps/wordpress.nix
+@@ -359,7 +359,7 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "apache-httpd";
--  version = "2.4.51";
-+  version = "2.4.52";
+             DirectoryIndex index.php
+             Require all granted
+-            Options +FollowSymLinks
++            Options +FollowSymLinks -Indexes
+           </Directory>
  
-   src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    sha256 = "20e01d81fecf077690a4439e3969a9b22a09a8d43c525356e863407741b838f4";
-+    sha256 = "sha256-ASf33El+mYPpxRR0vtdeRWB/L4cKdnWobckK9tVy9ck=";
-   };
- 
-   # FIXME: -dev depends on -doc
+           # https://wordpress.org/support/article/hardening-wordpress/#securing-wp-config-php
