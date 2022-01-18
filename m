@@ -1,36 +1,31 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] chromiumBeta: 97.0.4692.56 -> 97.0.4692.71
-Date: Tue, 18 Jan 2022 22:10:22 +0000
-Message-ID: <155527.patch.ed2999df91a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] onlykey: set the group correctly in the udev rule
+Date: Tue, 18 Jan 2022 22:10:23 +0000
+Message-ID: <155527.patch.ab4d4f144e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <155527@nixpkgs.nixlore.dev>
 References: <155527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/ed2999df91a0ef46839294cde0d19b1ced0902a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/ab4d4f144e9c6896c06dba64131366dd12470ac7
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7f3d3af98d61749f0e2f87c60947cc84b077e006)
+(cherry picked from commit d59dc2d5edce007ed779aaff00195dd664ad7a68)
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/hardware/onlykey/onlykey.udev | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index d132b2b75455..e373fac57915 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "97.0.4692.56",
--    "sha256": "19i572z02hp7n7j7k5i38jr60jfli5jk5qnydfzxavwx9vjqjwgf",
--    "sha256bin64": "1im2dq2p5cdy6hj6n2lvn2nzwb5mgy57hyskhwhfm1fz5xzjzc3g",
-+    "version": "97.0.4692.71",
-+    "sha256": "0z7ximvm4a78kxyp4j0i2jzklxazpw6jcqi9jkaf8bvq9ga8kqca",
-+    "sha256bin64": "18wr4pgzfcvvdpvvxhpd4as2qnyggq9f8z90ikdz8yj8i71l5wnc",
-     "deps": {
-       "gn": {
-         "version": "2021-11-03",
+diff --git a/nixos/modules/hardware/onlykey/onlykey.udev b/nixos/modules/hardware/onlykey/onlykey.udev
+index 61e3ee4e8828..9c8873aafc9e 100644
+--- a/nixos/modules/hardware/onlykey/onlykey.udev
++++ b/nixos/modules/hardware/onlykey/onlykey.udev
+@@ -14,5 +14,5 @@ KERNEL=="ttyACM*", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="60fc", MODE:="066
+ #
+ ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789B]?", ENV{ID_MM_DEVICE_IGNORE}="1"
+ ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789A]?", ENV{MTP_NO_PROBE}="1"
+-SUBSYSTEMS=="usb", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789ABCD]?", GROUP+="plugdev"
+-KERNEL=="ttyACM*", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789B]?", GROUP+="plugdev"
++SUBSYSTEMS=="usb", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789ABCD]?", GROUP="plugdev"
++KERNEL=="ttyACM*", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789B]?", GROUP="plugdev"
