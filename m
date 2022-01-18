@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromacs: 2021.4 -> 2021.5
-Date: Tue, 18 Jan 2022 13:20:11 +0000
-Message-ID: <155381.merged.1642512011@nixpkgs.nixlore.dev>
-In-Reply-To: <155381@nixpkgs.nixlore.dev>
-References: <155381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mattermost: 6.2.1 -> 6.3.0 (extended support release)
+Date: Tue, 18 Jan 2022 13:27:54 +0000
+Message-ID: <155299.merged.1642512474@nixpkgs.nixlore.dev>
+In-Reply-To: <155299@nixpkgs.nixlore.dev>
+References: <155299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155381
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155299
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cf69d2b85647614357b798d69bc7ea538bdf22f.
+Merged into master as 70630b4a199b43fe7421b06184d0d3774c82ed37.
