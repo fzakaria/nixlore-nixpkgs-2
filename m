@@ -1,39 +1,41 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] cutter: 2.0.3 -> 2.0.4
-Date: Tue, 18 Jan 2022 22:10:44 +0000
-Message-ID: <155527.patch.952aee0d0dc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] signal-desktop: 5.26.1 -> 5.27.0
+Date: Tue, 18 Jan 2022 22:10:45 +0000
+Message-ID: <155527.patch.5707157edc02@nixpkgs.nixlore.dev>
 In-Reply-To: <155527@nixpkgs.nixlore.dev>
 References: <155527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/952aee0d0dc0204384d074a1a7a6664586ac8045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/5707157edc02dd1efcf4b8c8b8b43c43b88b8083
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1307805c33f412f18b2e25ae5c4fbdf8713584ab)
+(cherry picked from commit dd4432a118ec94f97e9c7667c02b7049d5db1814)
 ---
- pkgs/development/tools/analysis/rizin/cutter.nix | 4 ++--
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/rizin/cutter.nix b/pkgs/development/tools/analysis/rizin/cutter.nix
-index 3082d9d4f829..698f9e8231d0 100644
---- a/pkgs/development/tools/analysis/rizin/cutter.nix
-+++ b/pkgs/development/tools/analysis/rizin/cutter.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 38e718972f32..384feaac635b 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -24,7 +24,7 @@ let
  
- mkDerivation rec {
-   pname = "cutter";
--  version = "2.0.3";
-+  version = "2.0.4";
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "5.26.1"; # Please backport all updates to the stable channel.
++  version = "5.27.0"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -34,7 +34,7 @@ in stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "rizinorg";
-     repo = "cutter";
-     rev = "v${version}";
--    sha256 = "sha256-OC04d3j8Dfsob1dUjNBc1pSQFxJlexzWJ4v0V3QNkno=";
-+    sha256 = "sha256-Z5mqLkeA7AZnvKdpdRzaYfNMsGUI7i7wPTXVyIRYwxI=";
-     fetchSubmodules = true;
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "sha256-QIRt16AHILBNxKPxsOQ0n65W/bbalhXH1fM7KIaXP10=";
++    sha256 = "1agxn4fcgln5lsccvw5b7g2psv6nv2y7qm5df201c9pbwjak74nm";
    };
  
+   nativeBuildInputs = [
