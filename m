@@ -1,26 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: init at 1.0.2
-Date: Tue, 18 Jan 2022 10:17:29 +0000
-Message-ID: <153228.rc786603238@nixpkgs.nixlore.dev>
-In-Reply-To: <153228.patch.600a14b34a9c@nixpkgs.nixlore.dev>
-References: <153228@nixpkgs.nixlore.dev> <153228.patch.600a14b34a9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgx-sdk, sgx-psw: improve samples
+Date: Tue, 18 Jan 2022 16:20:35 +0000
+Message-ID: <153237.c1015575534@nixpkgs.nixlore.dev>
+In-Reply-To: <153237@nixpkgs.nixlore.dev>
+References: <153237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153228#discussion_r786603238
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153237#issuecomment-1015575534
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16221,6 +16221,8 @@ with pkgs;
->  
->    double-conversion = callPackage ../development/libraries/double-conversion { };
->  
-> +  doublecmd = callPackage ../applications/misc/double-commander { };
+> @veehaitch Neither dmesg nor aesmd contain any helpful information. Can you guide me in debugging this?
 
-```suggestion
-  doublecmd-qt = callPackage ../applications/misc/double-commander { widgetset = "qt5"; };
-  doublecmd-gtk = callPackage ../applications/misc/double-commander { widgetset = "gtk2"; };
-  doublecmd = doublecmd-qt;
-```
+Unfortunately, I don't know. Maybe it's a network issue?
