@@ -1,84 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.pyvex: 9.1.10913 -> 9.1.11508
-Date: Tue, 18 Jan 2022 21:54:39 +0000
-Message-ID: <155525.patch.062899d7255f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.claripy: 9.1.10913 -> 9.1.11508
+Date: Tue, 18 Jan 2022 21:54:40 +0000
+Message-ID: <155525.patch.f021c32c43aa@nixpkgs.nixlore.dev>
 In-Reply-To: <155525@nixpkgs.nixlore.dev>
 References: <155525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155525/commits/062899d7255fe613fbf8b024481a0f627359af0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155525/commits/f021c32c43aa6e7d1a40a6c6fc35ab9b49af928f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyvex/default.nix          | 32 +++++++++++++------
- 1 file changed, 22 insertions(+), 10 deletions(-)
+ .../python-modules/claripy/default.nix        | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 211ba18ae612..7b8aef7ec30d 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -7,23 +7,21 @@
- , fetchPypi
- , future
- , pycparser
-+, pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
+index d96d684e3e18..f026f39ccf0f 100644
+--- a/pkgs/development/python-modules/claripy/default.nix
++++ b/pkgs/development/python-modules/claripy/default.nix
+@@ -13,21 +13,18 @@
  
  buildPythonPackage rec {
-   pname = "pyvex";
+   pname = "claripy";
 -  version = "9.1.10913";
 +  version = "9.1.11508";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-EUgCyjD5ia5KQMvZWVAsXeKRjmSVE7tRRYH5u/Ozug0=";
-+    hash = "sha256-FNCAvag0ErVjzgXqiwDnX80WnjUdnWHtcLYuanlj0ME=";
+   src = fetchFromGitHub {
+     owner = "angr";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-66dc0y4mu5S5PtTx2fRkBdpNlH53ZpTiKyM3s0OUamw=";
++    sha256 = "sha256-xCtITYRiIBtJQ8FIr0NJC30YWoU8iZ4gMGv2blnFNIk=";
    };
  
--  postPatch = lib.optionalString stdenv.isDarwin ''
--    substituteInPlace vex/Makefile-gcc --replace '/usr/bin/ar' 'ar'
+-  # Use upstream z3 implementation
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "z3-solver>=4.8.5.0" ""
 -  '';
 -
--  setupPyBuildFlags = lib.optionals stdenv.isLinux [ "--plat-name" "linux" ];
--
    propagatedBuildInputs = [
-     archinfo
-     bitstring
-@@ -32,15 +30,29 @@ buildPythonPackage rec {
-     pycparser
+     cachetools
+     decorator
+@@ -41,7 +38,15 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace vex/Makefile-gcc \
-+      --replace '/usr/bin/ar' 'ar'
+-  pythonImportsCheck = [ "claripy" ];
++  postPatch = ''
++    # Use upstream z3 implementation
++    substituteInPlace setup.py \
++      --replace "z3-solver>=4.8.5.0" ""
 +  '';
 +
-+  setupPyBuildFlags = lib.optionals stdenv.isLinux [
-+    "--plat-name"
-+    "linux"
-+  ];
-+
-   preBuild = ''
-     export CC=${stdenv.cc.targetPrefix}cc
--    substituteInPlace pyvex_c/Makefile --replace 'AR=ar' 'AR=${stdenv.cc.targetPrefix}ar'
-+    substituteInPlace pyvex_c/Makefile \
-+      --replace 'AR=ar' 'AR=${stdenv.cc.targetPrefix}ar'
-   '';
- 
-   # No tests are available on PyPI, GitHub release has tests
-   # Switch to GitHub release after all angr parts are present
-   doCheck = false;
--  pythonImportsCheck = [ "pyvex" ];
-+
 +  pythonImportsCheck = [
-+    "pyvex"
++    "claripy"
 +  ];
  
    meta = with lib; {
-     description = "Python interface to libVEX and VEX IR";
+     description = "Python abstraction layer for constraint solvers";
