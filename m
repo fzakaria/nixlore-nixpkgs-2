@@ -1,41 +1,37 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] pijul: 1.0.0-alpha.56 -> 1.0.0-alpha.57
-Date: Tue, 18 Jan 2022 22:10:48 +0000
-Message-ID: <155527.patch.185483958861@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] apacheHttpd: 2.4.51 -> 2.4.52
+Date: Tue, 18 Jan 2022 22:10:49 +0000
+Message-ID: <155527.patch.2ecec88245a2@nixpkgs.nixlore.dev>
 In-Reply-To: <155527@nixpkgs.nixlore.dev>
 References: <155527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/185483958861b0151003c9412a9445f4f92cf729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/2ecec88245a21b3e008d3dabb401126a0a51bf44
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3aae5c9376711c8cc64b940677668bc6a4ba781b)
+(cherry picked from commit 78700df9422e34cb8b6d9b4e12a52fa8f12848e8)
 ---
- pkgs/applications/version-management/pijul/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
-index 03659e0ba40f..ac3beb54f6ec 100644
---- a/pkgs/applications/version-management/pijul/default.nix
-+++ b/pkgs/applications/version-management/pijul/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index 9538ea9f450f..56d66a2e99cf 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -11,11 +11,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "pijul";
--  version = "1.0.0-alpha.56";
-+  version = "1.0.0-alpha.57";
+ stdenv.mkDerivation rec {
+   pname = "apache-httpd";
+-  version = "2.4.51";
++  version = "2.4.52";
  
-   src = fetchCrate {
-     inherit version pname;
--    sha256 = "zV4F4dbjJ58yGiupUwj5Z0HrKR78Mzch8Zs98YfxSTQ=";
-+    sha256 = "sha256-HhGUoO8UHJkfQ5QQ/H+PT8mqvdPb8Ok4D3j7QArLBeA=";
+   src = fetchurl {
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    sha256 = "20e01d81fecf077690a4439e3969a9b22a09a8d43c525356e863407741b838f4";
++    sha256 = "sha256-ASf33El+mYPpxRR0vtdeRWB/L4cKdnWobckK9tVy9ck=";
    };
  
--  cargoSha256 = "JQGBTCNu9U2Kq6tc7VT07LEbzLW+jdVWrK5e2qjzGRA=";
-+  cargoSha256 = "sha256-SyyJqUC7bCUJf53/+GJ/7+huab8hycNABwAFaHHmJtY=";
- 
-   doCheck = false;
-   nativeBuildInputs = [ pkg-config ];
+   # FIXME: -dev depends on -doc
