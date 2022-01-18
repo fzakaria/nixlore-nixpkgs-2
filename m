@@ -1,29 +1,27 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pdfstudioviewer: init at 2021.1.2
-Date: Tue, 18 Jan 2022 09:29:06 +0000
-Message-ID: <155146.rc786560783@nixpkgs.nixlore.dev>
-In-Reply-To: <155146.patch.a5b5ef0d37b9@nixpkgs.nixlore.dev>
-References: <155146@nixpkgs.nixlore.dev> <155146.patch.a5b5ef0d37b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbxfs: init at 1.0.58
+Date: Tue, 18 Jan 2022 09:32:17 +0000
+Message-ID: <155134.rc786563697@nixpkgs.nixlore.dev>
+In-Reply-To: <155134.patch.6b30949169f0@nixpkgs.nixlore.dev>
+References: <155134@nixpkgs.nixlore.dev> <155134.patch.6b30949169f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155146#discussion_r786560783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155134#discussion_r786563697
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pdfstudioviewer/default.nix b/pkgs/applications/misc/pdfstudioviewer/default.nix
-> @@ -0,0 +1,89 @@
+> diff --git a/pkgs/tools/filesystems/dbxfs/default.nix b/pkgs/tools/filesystems/dbxfs/default.nix
+> @@ -0,0 +1,99 @@
 > [...]
-> +  dontBuild = true;
+> +    ];
+> +  };
+> +in
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "dbxfs";
+> +  version = "1.0.58";
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    mkdir -p $out/share
-> +    mkdir -p $out/share/applications
+> +  src = builtins.fetchGit {
 
-```suggestion
-```
-copyDesktopItems will create it.
+Use `fetchgit` instead.
