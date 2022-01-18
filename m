@@ -1,31 +1,17 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inklecate: switch to source release
-Date: Tue, 18 Jan 2022 19:30:33 +0000
-Message-ID: <154991.rc787082556@nixpkgs.nixlore.dev>
-In-Reply-To: <154991.rc787033613@nixpkgs.nixlore.dev>
-References: <154991@nixpkgs.nixlore.dev> <154991.rc787033613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 21.3.3 -> 21.3.4
+Date: Tue, 18 Jan 2022 21:00:27 +0000
+Message-ID: <154926.c1015829337@nixpkgs.nixlore.dev>
+In-Reply-To: <154926@nixpkgs.nixlore.dev>
+References: <154926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154991#discussion_r787082556
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154926#issuecomment-1015829337
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/inklecate/default.nix b/pkgs/development/compilers/inklecate/default.nix
-> @@ -1,54 +1,42 @@
-> [...]
-> -    license         = licenses.mit;
-> -    platforms       = platforms.unix;
-> -    maintainers     = with maintainers; [ shreerammodi ];
-> +    '';
-> +    homepage = "https://www.inklestudios.com/ink/";
-> +    downloadPage = "https://github.com/inkle/ink/";
-> +    license = licenses.mit;
-> +    platforms = platforms.unix;
+> @primeos: this sounds OK to merge to me. Still waiting for something? (I see the "draft" status)
 
-In the [ArchiSteamFarm package](https://github.com/legendofmiracles/nixpkgs/blob/7d1d2fe2f8c930dac1ea34b34b26979e4c5658fc/pkgs/applications/misc/ArchiSteamFarm/default.nix#L26) I had the same error, fixed it by having separate dependency files for each platform. 
-
-Maybe the [update script](https://github.com/legendofmiracles/nixpkgs/blob/7d1d2fe2f8c930dac1ea34b34b26979e4c5658fc/pkgs/applications/misc/ArchiSteamFarm/updater.sh#L29) I wrote can help with generating it for all platforms, even when the machine isn't native to it, through binfmt. 
-
-Though in total, that would make for 4 dependency files here :/.. feels like a bit much
+Yes, I was hoping for https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/14505 to be merged soon (https://github.com/NixOS/nixpkgs/pull/154926#pullrequestreview-852184906) to ensure that the referenced commit (patch URL) will not be GCed (in case the MR gets updated) but it should already be good to go (AFAIK Hydra will cache that patch anyway so it should only be an "issue" (minor annoyance) for people who don't use the official binary cache). So feel free to merge ;)
