@@ -1,28 +1,15 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: 1.49.2 -> 1.50.1
-Date: Tue, 18 Jan 2022 16:11:56 +0000
-Message-ID: <155064.c1015567133@nixpkgs.nixlore.dev>
-In-Reply-To: <155064@nixpkgs.nixlore.dev>
-References: <155064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: enable i18n by default
+Date: Tue, 18 Jan 2022 18:06:30 +0000
+Message-ID: <155065.merged.1642529190@nixpkgs.nixlore.dev>
+In-Reply-To: <155065@nixpkgs.nixlore.dev>
+References: <155065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155064#issuecomment-1015567133
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155065
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like our default has client before webclient, which according to https://github.com/matrix-org/synapse/issues/11763 will fail
-```
-        default = [{
-          port = 8448;
-          bind_address = "";
-          type = "http";
-          tls = true;
-          x_forwarded = false;
-          resources = [
-            { names = ["client" "webclient"]; compress = true; }
-            { names = ["federation"]; compress = false; }
-          ];
-        }];
-```
+Merged into master as ba7c4fa91dbfb59f5c65e8ed0186fea4e6471ac2.
