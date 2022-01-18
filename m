@@ -1,27 +1,29 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: add cachix-agent service
-Date: Tue, 18 Jan 2022 09:38:50 +0000
-Message-ID: <155009.rc786569492@nixpkgs.nixlore.dev>
-In-Reply-To: <155009.rc784916395@nixpkgs.nixlore.dev>
-References: <155009@nixpkgs.nixlore.dev> <155009.rc784916395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mysides: new package for darwin
+Date: Tue, 18 Jan 2022 09:39:24 +0000
+Message-ID: <155053.rc786569975@nixpkgs.nixlore.dev>
+In-Reply-To: <155053.patch.243eab4832a8@nixpkgs.nixlore.dev>
+References: <155053@nixpkgs.nixlore.dev> <155053.patch.243eab4832a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155009#discussion_r786569492
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155053#discussion_r786569975
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/cachix-agent/default.nix b/nixos/modules/services/system/cachix-agent/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/os-specific/darwin/mysides/default.nix b/pkgs/os-specific/darwin/mysides/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +      path = [ config.nix.package ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      # don't restart while changing
-> +      reloadIfChanged = true;
-> +      serviceConfig = {
-> +        Restart = "on-failure";
-> +        EnvironmentFile = cfg.credentialsFile;
-> +        ExecStart = "${cfg.package}/bin/cachix deploy agent ${cfg.name} ${if cfg.profile != null then profile else ""}";
+> +  unpackPhase = ''
+> +    7z x $src
+> +    bsdtar -xf Payload~
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -pv $out/bin
+> +    cp "usr/local/bin/mysides" "$out/bin/mysides"
 
-It's very unlikely someone will hit a problem by using the agent in good faith :)
+```suggestion
+    install -Dm755 usr/local/bin/mysides -t $out/bin
+```
