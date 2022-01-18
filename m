@@ -1,27 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: add cachix-agent service
-Date: Tue, 18 Jan 2022 09:50:57 +0000
-Message-ID: <155009.rc786580268@nixpkgs.nixlore.dev>
-In-Reply-To: <155009.rc784916395@nixpkgs.nixlore.dev>
-References: <155009@nixpkgs.nixlore.dev> <155009.rc784916395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ombi: 4.0.1468 -> 4.3.3
+Date: Tue, 18 Jan 2022 10:21:43 +0000
+Message-ID: <154919.merged.1642501303@nixpkgs.nixlore.dev>
+In-Reply-To: <154919@nixpkgs.nixlore.dev>
+References: <154919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155009#discussion_r786580268
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154919
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/cachix-agent/default.nix b/nixos/modules/services/system/cachix-agent/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +      path = [ config.nix.package ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      # don't restart while changing
-> +      reloadIfChanged = true;
-> +      serviceConfig = {
-> +        Restart = "on-failure";
-> +        EnvironmentFile = cfg.credentialsFile;
-> +        ExecStart = "${cfg.package}/bin/cachix deploy agent ${cfg.name} ${if cfg.profile != null then profile else ""}";
-
-true! was thinking about accidental misconfiguration, not bad faith. but as you say it's unlikely and will just fail in a different manner, so it's not really important here. :)
+Merged into master as a2e3f0c6b4d9151a593158700bec7f8496f8e122.
