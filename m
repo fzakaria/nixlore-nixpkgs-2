@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 110: libbpf-0.6.1: 2 advisories [6.5]
-Date: Tue, 18 Jan 2022 07:28:21 +0000
-Message-ID: <155331.closed.1642490901@nixpkgs.nixlore.dev>
-In-Reply-To: <155331@nixpkgs.nixlore.dev>
-References: <155331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flux-led: 0.28.3 -> 0.28.4
+Date: Tue, 18 Jan 2022 07:35:08 +0000
+Message-ID: <155437.merged.1642491308@nixpkgs.nixlore.dev>
+In-Reply-To: <155437@nixpkgs.nixlore.dev>
+References: <155437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155331
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155437
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 733b583b67ffa8dd2388fa6c596ce09174c465f5.
