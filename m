@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ombi: 4.0.1468 -> 4.3.3
-Date: Tue, 18 Jan 2022 10:21:43 +0000
-Message-ID: <154919.merged.1642501303@nixpkgs.nixlore.dev>
-In-Reply-To: <154919@nixpkgs.nixlore.dev>
-References: <154919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mysides: new package for darwin
+Date: Tue, 18 Jan 2022 11:14:45 +0000
+Message-ID: <155053.c1015311364@nixpkgs.nixlore.dev>
+In-Reply-To: <155053@nixpkgs.nixlore.dev>
+References: <155053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154919
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155053#issuecomment-1015311364
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2e3f0c6b4d9151a593158700bec7f8496f8e122.
+@legendofmiracles I have applied the requested changes on this PR and my other similar one. Thanks for taking the time to review.
