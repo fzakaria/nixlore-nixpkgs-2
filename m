@@ -1,47 +1,15 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "florpe" <florpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] vscode-extensions.apollographql.vscode-apollo: init at 1.19.9
-Date: Tue, 18 Jan 2022 22:11:02 +0000
-Message-ID: <155527.patch.354be380ff6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] Merge pull request #153822 from NixOS/backport-153731-to-release-21.11
+Date: Tue, 18 Jan 2022 22:11:03 +0000
+Message-ID: <155527.patch.bbbcd88de7fd@nixpkgs.nixlore.dev>
 In-Reply-To: <155527@nixpkgs.nixlore.dev>
 References: <155527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/354be380ff6a0303484e454515cb1381d04eee90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155527/commits/bbbcd88de7fd6e6ea08ea240b9d11a17da1f5edc
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3035c4ab5cd049c007a7ffd38f2104f503112e81)
----
- pkgs/misc/vscode-extensions/default.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 992faf871873..71a4c5e40203 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -144,6 +144,23 @@ let
-         };
-       };
- 
-+      apollographql.vscode-apollo = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vscode-apollo";
-+          publisher = "apollographql";
-+          version = "1.19.9";
-+          sha256 = "sha256-iJpzNKcuQrfq4Z0LXuadt6OKXelBbDQg/vuc7NJ2I5o=";
-+        };
-+        meta = with lib; {
-+          changelog = "https://marketplace.visualstudio.com/items/apollographql.vscode-apollo/changelog";
-+          description = "Rich editor support for GraphQL client and server development that seamlessly integrates with the Apollo platform";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=apollographql.vscode-apollo";
-+          homepage = "https://github.com/apollographql/vscode-graphql";
-+          license = licenses.mit;
-+          maintainers = with maintainers; [ datafoo ];
-+        };
-+      };
-+
-       arcticicestudio.nord-visual-studio-code = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "nord-visual-studio-code";
+[nixlore: commit bbbcd88de7fd6e6ea08ea240b9d11a17da1f5edc is a merge and has no patch of its own.]
