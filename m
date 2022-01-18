@@ -1,23 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix static build
-Date: Mon, 17 Jan 2022 21:36:14 +0000
-Message-ID: <154048.rc786298967@nixpkgs.nixlore.dev>
-In-Reply-To: <154048.rc785834577@nixpkgs.nixlore.dev>
-References: <154048@nixpkgs.nixlore.dev> <154048.rc785834577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ananicy: apply cgroup workaround if v2 is enabled
+Date: Tue, 18 Jan 2022 08:49:13 +0000
+Message-ID: <153762.merged.1642495753@nixpkgs.nixlore.dev>
+In-Reply-To: <153762@nixpkgs.nixlore.dev>
+References: <153762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154048#discussion_r786298967
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153762
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-> @@ -118,19 +116,21 @@ stdenv.mkDerivation rec {
->      cat > $DUMMY_PASSWD <<EOF
->      $(whoami)::$(id -u):$(id -g)::$HOME:$SHELL
->      EOF
-> -
-> +    '' + lib.optionalString (!stdenv.hostPlatform.isStatic) ''
-
-Ok, skipped preCheck entirely.
+Merged into master as 78ff70f52924b1e5c01753ca63c061dc7253cd15.
