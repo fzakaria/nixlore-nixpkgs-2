@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.flask-gravatar: init at 0.5.0
-Date: Tue, 18 Jan 2022 18:21:43 +0000
-Message-ID: <155214.rc787034281@nixpkgs.nixlore.dev>
-In-Reply-To: <155214.patch.aad4d13f529e@nixpkgs.nixlore.dev>
-References: <155214@nixpkgs.nixlore.dev> <155214.patch.aad4d13f529e@nixpkgs.nixlore.dev>
+Subject: Re: Open-supaplex
+Date: Tue, 18 Jan 2022 18:22:09 +0000
+Message-ID: <155439.c1015689058@nixpkgs.nixlore.dev>
+In-Reply-To: <155439@nixpkgs.nixlore.dev>
+References: <155439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155214#discussion_r787034281
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155439#issuecomment-1015689058
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-gravatar/default.nix b/pkgs/development/python-modules/flask-gravatar/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  src = fetchPypi {
-> +    pname = "Flask-Gravatar";
-> +    inherit version;
-> +    sha256 = "YGZfMcLGEokdto/4Aek+06CIHGyOw0arxk0qmSP1YuE=";
-> +  };
-> +
-> +
-> +  postPatch = ''
-
-```suggestion
-  };
-
-  postPatch = ''
-```
+I've created a PR which adds it, see #155505. Would you mind testing that?
