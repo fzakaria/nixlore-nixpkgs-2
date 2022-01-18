@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.charset-normalizer: 2.0.9 -> 2.0.10
-Date: Tue, 18 Jan 2022 14:53:56 +0000
-Message-ID: <155482.patch.30f2fe6f8499@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] Merge staging-next into staging
+Date: Tue, 18 Jan 2022 14:53:57 +0000
+Message-ID: <155482.patch.1342506d4029@nixpkgs.nixlore.dev>
 In-Reply-To: <155482@nixpkgs.nixlore.dev>
 References: <155482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155482/commits/30f2fe6f8499fb2a8a6d5e3be0ba912eb00e133b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155482/commits/1342506d402921d9eb8f446de36b9c6014e19f8f
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/charset-normalizer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
-index c29908e64999..ba7dd1db3b9a 100644
---- a/pkgs/development/python-modules/charset-normalizer/default.nix
-+++ b/pkgs/development/python-modules/charset-normalizer/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "charset-normalizer";
--  version = "2.0.9";
-+  version = "2.0.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.5";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "Ousret";
-     repo = "charset_normalizer";
-     rev = version;
--    hash = "sha256-S+7jyCv7yfecLd+g/rXvLA2e++nwKrEk2Xs7gUnF6uA=";
-+    hash = "sha256-QsUqrC2oycvyCbOzGmHahgNi40YZ0sujb3Cj8EnsGS8=";
-   };
- 
-   checkInputs = [
+[nixlore: commit 1342506d402921d9eb8f446de36b9c6014e19f8f is a merge and has no patch of its own.]
