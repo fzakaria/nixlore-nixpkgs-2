@@ -1,12 +1,12 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix build
-Date: Tue, 18 Jan 2022 21:28:27 +0000
-Message-ID: <155399.rc787163187@nixpkgs.nixlore.dev>
-In-Reply-To: <155399.patch.b7480c8674b4@nixpkgs.nixlore.dev>
-References: <155399@nixpkgs.nixlore.dev> <155399.patch.b7480c8674b4@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jan 2022 21:29:37 +0000
+Message-ID: <155399.rc787163928@nixpkgs.nixlore.dev>
+In-Reply-To: <155399.rc787163187@nixpkgs.nixlore.dev>
+References: <155399@nixpkgs.nixlore.dev> <155399.rc787163187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155399#discussion_r787163187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155399#discussion_r787163928
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  ${if stdenv.hostPlatform.isStatic then "NIX_LDFLAGS" else null}="-lkeyutils -laudit";
 > +
 
-Nice. Didn't knew about this "null =" trick
+You need conditional on withKerberos, I think
