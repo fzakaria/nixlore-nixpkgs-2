@@ -1,25 +1,23 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] programs.ssh.knownHosts.<name>.hostNames -> extraHostNames
-Date: Tue, 18 Jan 2022 21:24:37 +0000
-Message-ID: <155517.rc787160721@nixpkgs.nixlore.dev>
-In-Reply-To: <155517.rc787133637@nixpkgs.nixlore.dev>
-References: <155517@nixpkgs.nixlore.dev> <155517.rc787133637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix build
+Date: Tue, 18 Jan 2022 21:28:27 +0000
+Message-ID: <155399.rc787163187@nixpkgs.nixlore.dev>
+In-Reply-To: <155399.patch.b7480c8674b4@nixpkgs.nixlore.dev>
+References: <155399@nixpkgs.nixlore.dev> <155399.patch.b7480c8674b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155517#discussion_r787160721
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155399#discussion_r787163187
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-> @@ -269,10 +267,10 @@ in
->        [ { assertion = cfg.forwardX11 -> cfg.setXAuthLocation;
->            message = "cannot enable X11 forwarding without setting XAuth location";
->          }
-> -      ] ++ flip mapAttrsToList cfg.knownHosts (name: data: {
-> -        assertion = (data.publicKey == null && data.publicKeyFile != null) ||
-> -                    (data.publicKey != null && data.publicKeyFile == null);
-> -        message = "knownHost ${name} must contain either a publicKey or publicKeyFile";
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -98,6 +82,8 @@ stdenv.mkDerivation rec {
+>      ++ optional (!linkOpenssl) "--without-openssl"
+>      ++ extraConfigureFlags;
+>  
+> +  ${if stdenv.hostPlatform.isStatic then "NIX_LDFLAGS" else null}="-lkeyutils -laudit";
+> +
 
-Alas, you can't; I tried. If you want more specificity it could say `knownHost for [${lib.concatStringsSep ", " hostNames}]`.
+Nice. Didn't knew about this "null =" trick
