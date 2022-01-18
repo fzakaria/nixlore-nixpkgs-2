@@ -1,17 +1,27 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-multiple-choice: add OpenOfficeOODoc perl module as dependency
-Date: Tue, 18 Jan 2022 11:39:22 +0000
-Message-ID: <155116.r855296519@nixpkgs.nixlore.dev>
-In-Reply-To: <155116@nixpkgs.nixlore.dev>
-References: <155116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monitor: 0.11.0 -> 0.12.0
+Date: Tue, 18 Jan 2022 11:44:42 +0000
+Message-ID: <155359.rc786670783@nixpkgs.nixlore.dev>
+In-Reply-To: <155359.rc786391275@nixpkgs.nixlore.dev>
+References: <155359@nixpkgs.nixlore.dev> <155359.rc786391275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155116#pullrequestreview-855296519
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155359#discussion_r786670783
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/system/monitor/default.nix b/pkgs/applications/system/monitor/default.nix
+> @@ -53,8 +56,15 @@ stdenv.mkDerivation rec {
+> [...]
+>      sassc
+>      udisks2
+> +    libX11
+> +    libXext
+> +    libXNVCtrl
+>    ];
+>  
+> +  NIX_LDFLAGS = "-lXext";
 
-Reviewed-by: thblt <thblt@users.noreply.github.com>
+yes. can you phrase a comment? i don't know what it does
