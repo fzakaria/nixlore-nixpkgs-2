@@ -1,19 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-mainline: 844 -> 882
-Date: Tue, 18 Jan 2022 19:17:48 +0000
-Message-ID: <155091.c1015743132@nixpkgs.nixlore.dev>
-In-Reply-To: <155091@nixpkgs.nixlore.dev>
-References: <155091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pdfstudioviewer: init at 2021.1.2
+Date: Tue, 18 Jan 2022 19:18:09 +0000
+Message-ID: <155146.rc787073904@nixpkgs.nixlore.dev>
+In-Reply-To: <155146.patch.a5b5ef0d37b9@nixpkgs.nixlore.dev>
+References: <155146@nixpkgs.nixlore.dev> <155146.patch.a5b5ef0d37b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155091#issuecomment-1015743132
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155146#discussion_r787073904
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, that it seems it needs features from SDL2 2.0.18, but the version in nixpkgs is stuck at 2.0.14. See https://github.com/NixOS/nixpkgs/pull/136166.
+> diff --git a/pkgs/applications/misc/pdfstudioviewer/default.nix b/pkgs/applications/misc/pdfstudioviewer/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  gst_all_1,
+> +  sane-backends,
+> +  xorg,
+> +  gnome2,
+> +  alsa-lib,
+> +  libgccjit,
+> +  jdk11
+> +  }:
 
-Looking at upstream pineapple, their [`externals/SDL`](https://github.com/pineappleEA/pineapple-src/blob/EA-2413/externals/SDL/configure.ac#L25) should be updated enough, not sure why it isn't working. I quickly tried the `-DYUZU_USE_EXTERNAL_SDL` and `-DYUZU_USE_BUNDLED_SDL2` CMake flags but wasn't able to get it working. 
-
-I think as soon as the PR linked above is merged, this shouldn't be an issue anymore. I can't really test that to make sure though, as my computer would take several years compiling SDL.
+Please run `nixpkgs-fmt` on the entire file
