@@ -1,29 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] (r)discount: use deterministic mangling
-Date: Tue, 18 Jan 2022 18:40:43 +0000
-Message-ID: <155492.rc787047972@nixpkgs.nixlore.dev>
-In-Reply-To: <155492.rc787037017@nixpkgs.nixlore.dev>
-References: <155492@nixpkgs.nixlore.dev> <155492.rc787037017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu-mainline: 844 -> 882
+Date: Tue, 18 Jan 2022 18:44:07 +0000
+Message-ID: <155091.c1015715598@nixpkgs.nixlore.dev>
+In-Reply-To: <155091@nixpkgs.nixlore.dev>
+References: <155091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155492#discussion_r787047972
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155091#issuecomment-1015715598
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -135,6 +135,13 @@ in
->      hardeningDisable = [ "format" ];
->    };
->  
-> +  rdiscount = attrs: {
-> +    # Disable randomized mangling to make outputs reproducible
-> +    dontBuild = false;
-> +    buildInputs = [ discount ];
-
-> Is it not possible to build the gem with the vendored version and debian-glitch enabled?
-
-Sure, this works, although not by adding a flag only; requires a small patch, see #155363.
-
-I thought it would be a good idea (and also a nixpkgs best practice?) to de-vendor the `discount` dependency to allow easy overriding which is properly propagated. I'm also fine with just patching the vendored source. Your call! 🙂
+I’d have liked to also bump the EA version, but newer versions currently don’t build (errors during build of SDL2 external). This is not caused by upstream Yuzu development (their newer versions build without problems), but rather by the packaging of pineapple-ea. I tried to get newer EA versions to build, but sadly did not succeed. Any help/pointers to what would need to be changed in the derivation or if this certainly is a problem with pineapple’s packaging that would need fixing on their end would be appreciated.
