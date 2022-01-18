@@ -1,29 +1,23 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fake-background-webcam: init at unstable-2023-05-15
-Date: Tue, 18 Jan 2022 02:32:27 +0000
-Message-ID: <153255.c1015018201@nixpkgs.nixlore.dev>
-In-Reply-To: <153255@nixpkgs.nixlore.dev>
-References: <153255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opencv4: fix installation metadata
+Date: Tue, 18 Jan 2022 02:45:39 +0000
+Message-ID: <153373.rc786379800@nixpkgs.nixlore.dev>
+In-Reply-To: <153373.patch.694f92266664@nixpkgs.nixlore.dev>
+References: <153373@nixpkgs.nixlore.dev> <153373.patch.694f92266664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153255#issuecomment-1015018201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153373#discussion_r786379800
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pasqui23 
-(assuming you've rebased to incorporate jonringer's fixes)
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -333,6 +338,21 @@ stdenv.mkDerivation {
+>    postInstall = ''
+>      sed -i "s|{exec_prefix}/$out|{exec_prefix}|;s|{prefix}/$out|{prefix}|" \
+>        "$out/lib/pkgconfig/opencv4.pc"
+> +  ''
+> +  # install python distribution information, so other packages can `import opencv`
 
-For `cmapy`:
-
-```nix
-{
-  # ...
-  postPatch = ''
-    sed -i 's/opencv-python/opencv/' setup.py
-  '';
-}
-```
-
-Same with `requirements.txt` in `fake-backgroudn-webcam`, this should solve the opencv issues. But it seems that next you'll have to package google's `mediapipe`
+I think other packages do `import cv2` and it has always worked with `python3Packages.opencv4`? What hadn't worked is setuptools checking for requirements
