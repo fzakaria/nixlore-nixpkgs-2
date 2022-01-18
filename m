@@ -1,33 +1,27 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.gnome: increase autologin delay
-Date: Tue, 18 Jan 2022 23:06:00 +0000
-Message-ID: <155543.patch.720a88b3b4d1@nixpkgs.nixlore.dev>
-In-Reply-To: <155543@nixpkgs.nixlore.dev>
-References: <155543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gay: init at 1.2.8
+Date: Tue, 18 Jan 2022 23:08:28 +0000
+Message-ID: <155541.rc787222411@nixpkgs.nixlore.dev>
+In-Reply-To: <155541.patch.e33910576f08@nixpkgs.nixlore.dev>
+References: <155541@nixpkgs.nixlore.dev> <155541.patch.e33910576f08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155543/commits/720a88b3b4d13537c5d975efc6fd8af33108c168
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155541#discussion_r787222411
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Increase the autologin delay to 3 seconds in the hope to avoid some
-failures, see https://github.com/NixOS/nixpkgs/pull/151105#issuecomment-1015900206
----
- nixos/tests/gnome.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/gay/default.nix b/pkgs/tools/misc/gay/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +python39Packages.buildPythonPackage rec {
+> +  name = "gay";
+> +  version = "1.2.8";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ms-jpq";
+> +    repo = "gay";
+> +    rev = "1e3e96815c68214533a925c86a52b0acf832a359";
 
-diff --git a/nixos/tests/gnome.nix b/nixos/tests/gnome.nix
-index 4471126902a6..5b6731491693 100644
---- a/nixos/tests/gnome.nix
-+++ b/nixos/tests/gnome.nix
-@@ -19,7 +19,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
-           user = "alice";
-         };
-         # Catch GDM failures that don't happen with AutomaticLoginEnable, e.g. https://github.com/NixOS/nixpkgs/issues/149539
--        gdm.autoLogin.delay = 1;
-+        gdm.autoLogin.delay = 3;
-       };
- 
-       services.xserver.desktopManager.gnome.enable = true;
+Why are we not using the tag?
