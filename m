@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Experiment: CODENOTIFY
-Date: Tue, 18 Jan 2022 01:14:02 +0000
-Message-ID: <155440.rc786354988@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jan 2022 01:14:14 +0000
+Message-ID: <155440.rc786355032@nixpkgs.nixlore.dev>
 In-Reply-To: <155440.patch.4b268b01931e@nixpkgs.nixlore.dev>
 References: <155440@nixpkgs.nixlore.dev> <155440.patch.4b268b01931e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155440#discussion_r786354988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155440#discussion_r786355032
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +on:
 > +  pull_request:
+> +    types: [opened, synchronize, ready_for_review]
+> +  push:
 
-Probably want `pull_request_target` to avoid the first time approval problem.
+How does this action work with `push` events ?
