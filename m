@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim setup broken on unstable
-Date: Tue, 18 Jan 2022 14:12:30 +0000
-Message-ID: <154299.closed.1642515150@nixpkgs.nixlore.dev>
-In-Reply-To: <154299@nixpkgs.nixlore.dev>
-References: <154299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] haskellPackages: update stackage and hackage
+Date: Tue, 18 Jan 2022 15:15:26 +0000
+Message-ID: <154461.c1015511883@nixpkgs.nixlore.dev>
+In-Reply-To: <154461@nixpkgs.nixlore.dev>
+References: <154461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154299
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154461#issuecomment-1015511883
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Released `hnix` `0.16.0` today. That is a big leap release between `0.14.0.8`, (`0.15` got deprecated) & now `0.16.0` - so projects that use `hnix` really need to update to it, so currently `0.14.0.8` is the default target for `nixpkgs`, the `0.16` is to address after a couple of weeks time.
