@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.downloader-cli: 0.3.1 -> 0.3.2
-Date: Wed, 19 Jan 2022 18:13:40 +0000
-Message-ID: <155689.patch.f7b74591ea65@nixpkgs.nixlore.dev>
-In-Reply-To: <155689@nixpkgs.nixlore.dev>
-References: <155689@nixpkgs.nixlore.dev>
+Subject: drush is broken, not compatible with any php version in nixpkgs
+Date: Wed, 19 Jan 2022 18:15:33 +0000
+Message-ID: <155690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155689/commits/f7b74591ea65f774190251fde9e72b95845f7987
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155690
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/downloader-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/downloader-cli/default.nix b/pkgs/development/python-modules/downloader-cli/default.nix
-index e0c25c77e53c..9d99709c9166 100644
---- a/pkgs/development/python-modules/downloader-cli/default.nix
-+++ b/pkgs/development/python-modules/downloader-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "downloader-cli";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "deepjyoti30";
-     repo = pname;
-     rev = version;
--    sha256 = "0gbbjxb9vf5g890cls3mwzl8lmcn6jkpgm5cbrif740mn2b4q228";
-+    sha256 = "0hjwy3qa6al6p35pv01sdl3szh7asf6vlmhwjbkpppn4zi239k0y";
-   };
- 
-   propagatedBuildInputs = [ urllib3 ];
+I tried running `drush` in a Drupal website. It returned the following error:
+
+```
+Fatal error: Array and string offset access syntax with curly braces is no longer supported in /nix/store/dzc4vg5ngq1r0579b2sq3ihw1hs0389d-drush-6.1.0/src/includes/command.inc on line 749
+```
+
+This seems to have changed since PHP 7.4, and php73 has been dropped from nixpkgs due to the lack of upstream maintenance.
+
+It seems our `drush` in nixpkgs also is heavily outdated. We might want to switch to Drush 8, which still is supported and should work with D6, D7, D8, according to their docs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155690
