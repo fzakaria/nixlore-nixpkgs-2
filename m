@@ -1,25 +1,21 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugrep: 3.5.0 -> 3.6.0
-Date: Wed, 19 Jan 2022 12:37:53 +0000
-Message-ID: <155585.r856736102@nixpkgs.nixlore.dev>
-In-Reply-To: <155585@nixpkgs.nixlore.dev>
-References: <155585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 3.9.0 -> 3.9.1
+Date: Wed, 19 Jan 2022 12:38:54 +0000
+Message-ID: <155617.r856737155@nixpkgs.nixlore.dev>
+In-Reply-To: <155617@nixpkgs.nixlore.dev>
+References: <155617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155585#pullrequestreview-856736102
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155617#pullrequestreview-856737155
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 155585` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Works, gonna merge when ofborg is happy
 
-  1 package built:
+EDIT: actually we're just waiting for a Darwin build slot, and this won't run on darwin anyways. Just gonna merge in that case
 
-- ugrep
-
-Runs and works
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Reviewed-by: Synthetica9 <Synthetica9@users.noreply.github.com>
