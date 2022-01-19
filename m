@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_gmic-qt:_2.7.1_=E2=86=92_3.0.0?=
-Date: Wed, 19 Jan 2022 02:28:15 +0000
-Message-ID: <152884.c1016019678@nixpkgs.nixlore.dev>
-In-Reply-To: <152884@nixpkgs.nixlore.dev>
-References: <152884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sickgear: 0.25.11 -> 0.25.24
+Date: Wed, 19 Jan 2022 04:30:24 +0000
+Message-ID: <152943.merged.1642566624@nixpkgs.nixlore.dev>
+In-Reply-To: <152943@nixpkgs.nixlore.dev>
+References: <152943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152884#issuecomment-1016019678
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152943
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed upstream, not part of a release yet: https://github.com/dtschump/gmic-community/commit/df23b08bc52767762f0e38d040cd8ffeea4b865e
+Merged into master as 940d182e403228c2af36a5cadc528cbea09ed11f.
