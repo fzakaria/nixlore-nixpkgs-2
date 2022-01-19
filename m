@@ -1,41 +1,57 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flameshot: v0.10.2 -> v11.0.0
-Date: Wed, 19 Jan 2022 11:03:04 +0000
-Message-ID: <155603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flameshot: v0.10.2 -> v11.0.0
+Date: Wed, 19 Jan 2022 11:03:05 +0000
+Message-ID: <155603.patch.ee621df39f8c@nixpkgs.nixlore.dev>
+In-Reply-To: <155603@nixpkgs.nixlore.dev>
+References: <155603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155603/commits/ee621df39f8c7de7278d6b81147416d9812316cc
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix update notification by wrong upstream tagging in v0.10.2, bugfixes, stability fixes/patches can be removed 
-
-###### Things done
-Update version, hash, remove patches, checked functionality
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155603
-base-commit: 2ff2c9595d2df54cd84b91182cccb17b9056c07d
+ pkgs/tools/misc/flameshot/default.nix | 21 ++-------------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/tools/misc/flameshot/default.nix b/pkgs/tools/misc/flameshot/default.nix
+index 1c0fd19ad2aa..85dcb434ade0 100644
+--- a/pkgs/tools/misc/flameshot/default.nix
++++ b/pkgs/tools/misc/flameshot/default.nix
+@@ -11,32 +11,15 @@
+ 
+ mkDerivation rec {
+   pname = "flameshot";
+-  version = "0.10.2";
++  version = "11.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "flameshot-org";
+     repo = "flameshot";
+     rev = "v${version}";
+-    sha256 = "sha256-rZUiaS32C77tFJmEkw/9MGbVTVscb6LOCyWaWO5FyR4=";
++    sha256 = "sha256-SlnEXW3Uhdgl0icwYyYsKQOcYkAtHpAvL6LMXBF2gWM=";
+   };
+ 
+-  patches = [
+-    # Use absolute install path for `Exec=` in the desktop file.
+-    # This is required since KWin relies on absolute paths in `Exec=` to find a process'
+-    # corresponding desktop file and check if it's allowed to take screenshot.
+-    # Should be removed when the next release comes out.
+-    (fetchpatch {
+-      url = "https://github.com/flameshot-org/flameshot/commit/1031980ed1e62d24d7f719998b7951d48801e3fa.patch";
+-      sha256 = "sha256-o8Zz/bBvitXMDFt5rAfubiUPOx+EQ+ITgrfnFM3dFjE=";
+-    })
+-    # Fix autostart write path.
+-    # Should be removed when the next release comes out.
+-    (fetchpatch {
+-      url = "https://github.com/flameshot-org/flameshot/commit/7977cbb52c2d785abd0d85d9df5991e8f7cae441.patch";
+-      sha256 = "sha256-wWa9Y+4flBiggOMuX7KQyL+q3f2cALGeQBGusX2x6sk=";
+-    })
+-  ];
+-
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = pname;
