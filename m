@@ -1,27 +1,17 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rucredstash: init at 0.9.0
-Date: Wed, 19 Jan 2022 09:58:43 +0000
-Message-ID: <155135.rc787566339@nixpkgs.nixlore.dev>
-In-Reply-To: <155135.rc786566378@nixpkgs.nixlore.dev>
-References: <155135@nixpkgs.nixlore.dev> <155135.rc786566378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipectl: 0.2.2 -> 0.3.0
+Date: Wed, 19 Jan 2022 09:59:17 +0000
+Message-ID: <155512.c1016270677@nixpkgs.nixlore.dev>
+In-Reply-To: <155512@nixpkgs.nixlore.dev>
+References: <155512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155135#discussion_r787566339
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155512#issuecomment-1016270677
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rucredstash/default.nix b/pkgs/tools/security/rucredstash/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    repo = "rucredstash";
-> +    rev = "v${version}";
-> +    sha256 = "1jwsj2y890nxpgmlfbr9hms2raspp5h89ykzsh014mf7lb3yxzwg";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ openssl ]
-> +    ++ lib.optionals stdenv.isDarwin [ Security ];
+@risicle I don't see any breaking changes so I assume v0.3.0 is just for prestige, therefore a backport makes sense to me
 
-Thanks, done.
+@Ferdi265 is that so?
