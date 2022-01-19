@@ -1,15 +1,15 @@
 From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] Merge master into haskell-updates
-Date: Wed, 19 Jan 2022 01:43:29 +0000
-Message-ID: <155548.patch.934d058a48e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] Merge master into haskell-updates
+Date: Wed, 19 Jan 2022 01:43:30 +0000
+Message-ID: <155548.patch.3207a7988344@nixpkgs.nixlore.dev>
 In-Reply-To: <155548@nixpkgs.nixlore.dev>
 References: <155548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155548/commits/934d058a48e26b9b42f610024ba7139293e4164e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155548/commits/3207a7988344d6b793a4480766952b16ddff3390
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 934d058a48e26b9b42f610024ba7139293e4164e is a merge and has no patch of its own.]
+[nixlore: commit 3207a7988344d6b793a4480766952b16ddff3390 is a merge and has no patch of its own.]
