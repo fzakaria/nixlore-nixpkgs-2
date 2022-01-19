@@ -1,48 +1,51 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Provide NSS modules globally, make nscd unnecessary (v2)
-Date: Wed, 19 Jan 2022 15:26:14 +0000
-Message-ID: <155655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/nsswitch: use symlinkJoin instead of makeLibaryPath to build system.nssModules.path
+Date: Wed, 19 Jan 2022 15:26:15 +0000
+Message-ID: <155655.patch.6960b75addba@nixpkgs.nixlore.dev>
+In-Reply-To: <155655@nixpkgs.nixlore.dev>
+References: <155655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155655/commits/6960b75addba1867b3b314ad572022200d5e0bbc
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a follow-up to https://github.com/NixOS/nixpkgs/pull/138178 ([diff](https://gist.github.com/erikarvstedt/9362ee4b7961129ea618e8e39c5b1b41)) which fixes the binary incompatibilities of the original PR.
+This makes this point to a single folder, not a colon-separated list of
+directories, which makes it much easier to symlink to it (what the
+next commit does).
 
-This PR allows glibc client binaries to access NSS modules configured via `system.nssModules` without nscd.
-nscd has significant caching bugs and causes friction in general (#95107, #154928).
-For details about nscd bugs, see issue [`DNS responses are cached`](https://github.com/NixOS/nixpkgs/issues/135888) and the [Fedora nscd deprecation notes](https://fedoraproject.org/wiki/Changes/DeprecateNSCD#Benefit_to_Fedora).
-
-Some services set `LD_LIBRARY_PATH` to allow running them without nscd. These workarounds are now obsolete and are removed by this PR.
-
-### Implementation
-
-Provide global NSS modules at `/run/nss-modules-${word_size}-${glibc_version}/lib` (e.g. `/run/nss-modules-64-2.34/lib`) and patch glibc to use this path.
-The versioning suffix ensures that only binary compatible glibc client binaries will use this path.
-
-Repo [erikarvstedt/check-glibc-compatibilities](https://github.com/erikarvstedt/check-glibc-compatibilities/) shows that different NSS modules and glibc clients are compatible with each other, as long as they share the same minor glibc release (e.g. `2.34`).
-
-Because the patched code region is never inlined, the patch affects all binaries that dynamically link glibc. This includes binaries prebuilt with a non-nixpkgs libc that are processed with `patchelf` (like `slack`).
-
-### Todo
-- nscd is still enabled to provide NSS modules for binaries with non-system glibc versions and for 32-bit binaries on 64-bit hosts.
-  In light of its defects and lack of maintenance, it might be sensible to disable nscd by default.
-  Note: `unscd` is no replacement for nscd because it [doesn't implement](https://github.com/bytedance/unscd/blob/3a4df8de6723bc493e9cd94bb3e3fd831e48b8ca/nscd.c#L615-L621) all nsswitch functions ([src thread](https://github.com/NixOS/nixpkgs/pull/124019#issuecomment-856228888)).
-- We'll add release notes for this PR as soon as it reaches community consensus.
-- To support 32-bit binaries on 64-bit hosts without nscd, we could add options analogous to [`opengl.driSupport32Bit`](https://github.com/NixOS/nixpkgs/blob/610d4ea2750e064bf34b33fa38cb671edd893d3d/nixos/modules/hardware/opengl.nix#L60) and [`opengl.extraPackages32`](https://github.com/NixOS/nixpkgs/blob/610d4ea2750e064bf34b33fa38cb671edd893d3d/nixos/modules/hardware/opengl.nix#L99). As a minimum, `systemd` NSS modules should be provided. This can be addressed in another PR.
-
-### Appendix
-Fixes: #135888
-Fixes: #105353
-Fixes: #55276
-Cc: [#52411 (comment)](https://github.com/NixOS/nixpkgs/issues/52411#issuecomment-757347201)
-Closes: #111194
-
-This PR is co-authored by @flokli.
-
+This makes overriding *already existing* NSS modules harder, as we can't
+just pretend to the list, but it's probably a good idea to explicitly
+handle this, instead of silently shadowing - plus, I'm not aware of
+anything in nixpkgs actually overwriting existing NSS modules.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155655
-base-commit: 8b414d838dda52a896ab07beb8683ba9c4c8e5ba
+ nixos/modules/config/nsswitch.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
+index 91a36cef10e6..fb45664e44e1 100644
+--- a/nixos/modules/config/nsswitch.nix
++++ b/nixos/modules/config/nsswitch.nix
+@@ -14,14 +14,17 @@ with lib;
+       internal = true;
+       default = [];
+       description = ''
+-        Search path for NSS (Name Service Switch) modules.  This allows
+-        several DNS resolution methods to be specified via
++        Path containing NSS (Name Service Switch) modules.
++        This allows several DNS resolution methods to be specified via
+         <filename>/etc/nsswitch.conf</filename>.
+       '';
+       apply = list:
+         {
+           inherit list;
+-          path = makeLibraryPath list;
++          path = pkgs.symlinkJoin {
++            name = "nss-modules";
++            paths = list;
++          };
+         };
+     };
+ 
