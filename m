@@ -1,76 +1,46 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] lighttpd: 1.4.63 -> 1.4.64
-Date: Wed, 19 Jan 2022 14:06:15 +0000
-Message-ID: <155643.patch.846fafa68e26@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] spot: 0.3.0 -> 0.3.1
+Date: Wed, 19 Jan 2022 14:06:16 +0000
+Message-ID: <155643.patch.4e8deff9c86d@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/846fafa68e26d4ea642bbbacd5ea07b9503d75f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/4e8deff9c86da7d44c4d38dfb839cf480bd36bf3
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.lighttpd.net/2022/1/19/1.4.64/
+https://github.com/xou816/spot/releases/tag/0.3.1
 ---
- pkgs/servers/http/lighttpd/default.nix | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+ pkgs/applications/audio/spot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-index 356b21d354f7..182b4e40fdfc 100644
---- a/pkgs/servers/http/lighttpd/default.nix
-+++ b/pkgs/servers/http/lighttpd/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildPackages, fetchurl, pkg-config, pcre, libxml2, zlib, bzip2, which, file
-+{ lib, stdenv, buildPackages, fetchurl, pkg-config, pcre2, libxml2, zlib, bzip2, which, file
- , openssl
- , enableDbi ? false, libdbi
- , enableMagnet ? false, lua5_1
-@@ -9,26 +9,17 @@
- , enableWebDAV ? false, sqlite, libuuid
- , enableExtendedAttrs ? false, attr
- , perl
--, fetchpatch
- }:
+diff --git a/pkgs/applications/audio/spot/default.nix b/pkgs/applications/audio/spot/default.nix
+index e91cc9cc0207..3fe3b0d06d31 100644
+--- a/pkgs/applications/audio/spot/default.nix
++++ b/pkgs/applications/audio/spot/default.nix
+@@ -21,19 +21,19 @@
  
  stdenv.mkDerivation rec {
-   pname = "lighttpd";
--  version = "1.4.63";
-+  version = "1.4.64";
+   pname = "spot";
+-  version = "0.3.0";
++  version = "0.3.1";
  
-   src = fetchurl {
-     url = "https://download.lighttpd.net/lighttpd/releases-${lib.versions.majorMinor version}.x/${pname}-${version}.tar.xz";
--    sha256 = "1fgasvif13gvzz4rf5mjpy28cbw9fs4ymhx18494mxgb080pzvra";
-+    sha256 = "sha256-4Uidn6dJb78uBxwzi1k7IwDTjCPx5ZZ+UsnvSC4bDiY=";
+   src = fetchFromGitHub {
+     owner = "xou816";
+     repo = "spot";
+     rev = version;
+-    hash = "sha256-An9PJsuXZkvJhP67cisWxFd2dpky53EY/xcR6StgWFY=";
++    hash = "sha256-uZzylK9imEazwC/ogsDO8ZBvByE5/SNSV+mIlp7Z9Ww=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "CVE-2022-22707.patch";
--      url = "https://github.com/lighttpd/lighttpd1.4/commit/8c62a890e23f5853b1a562b03fe3e1bccc6e7664.patch";
--      sha256 = "0zm2khgllsd1ivh9m7sisfsyrdfz45zsmiwl963wf0gn8m100gzk";
--    })
--  ];
--
-   postPatch = ''
-     patchShebangs tests
-     # Linux sandbox has an empty hostname and not /etc/hosts, which fails some tests
-@@ -42,7 +33,7 @@ stdenv.mkDerivation rec {
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-2qMmPIBoZS6WT06VzCmnYWaIfLzWN2HUvk7y9GKuuXg=";
++    hash = "sha256-v5xdlsI6OlEpCYOTFePTyI8BkIrAwT6FR2JwiRTGgOA=";
+   };
  
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ pcre pcre.dev libxml2 zlib bzip2 which file openssl ]
-+  buildInputs = [ pcre2 pcre2.dev libxml2 zlib bzip2 which file openssl ]
-              ++ lib.optional enableDbi libdbi
-              ++ lib.optional enableMagnet lua5_1
-              ++ lib.optional enableMysql libmysqlclient
-@@ -64,7 +55,7 @@ stdenv.mkDerivation rec {
-                 ++ lib.optional enableExtendedAttrs "--with-attr";
- 
-   preConfigure = ''
--    export PATH=$PATH:${pcre.dev}/bin
-+    export PATH=$PATH:${pcre2.dev}/bin
-     sed -i "s:/usr/bin/file:${file}/bin/file:g" configure
-   '';
- 
+   nativeBuildInputs = [
