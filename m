@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] types.singleLineStr: strings that don't contain '\n'
-Date: Wed, 19 Jan 2022 17:01:26 +0000
-Message-ID: <155522.c1016672118@nixpkgs.nixlore.dev>
-In-Reply-To: <155522@nixpkgs.nixlore.dev>
-References: <155522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python3Packages.setuptools: 57.2.0 -> 60.5.0
+Date: Wed, 19 Jan 2022 17:33:57 +0000
+Message-ID: <155531.c1016702524@nixpkgs.nixlore.dev>
+In-Reply-To: <155531@nixpkgs.nixlore.dev>
+References: <155531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155522#issuecomment-1016672118
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155531#issuecomment-1016702524
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: for automatically trimming a trailing `\n` in `singleLineStr` *if* it's the only `\n`. that would neatly fix the wireguard example, and `''`-quoted strings as well.
+> Why do you want to cherry-pick this to staging? So to keep track of for another time?
+
+it's a mass rebuild. And my server can handle the build load. I can rebase onto master for others
