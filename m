@@ -1,186 +1,58 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-utils.buildVscodeExtension: move unzip to nativeBuildInputs
-Date: Wed, 19 Jan 2022 01:48:35 +0000
-Message-ID: <155448.r856161566@nixpkgs.nixlore.dev>
-In-Reply-To: <155448@nixpkgs.nixlore.dev>
-References: <155448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gigalixir: fix build
+Date: Wed, 19 Jan 2022 01:52:30 +0000
+Message-ID: <155497.r856163308@nixpkgs.nixlore.dev>
+In-Reply-To: <155497@nixpkgs.nixlore.dev>
+References: <155497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155448#pullrequestreview-856161566
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155497#pullrequestreview-856163308
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I tried building the package locally but got a test failure, I've posted the log below. It appears the test for this package is attempting to make a real HTTP call.
+```
+============================= test session starts ==============================
+platform darwin -- Python 3.9.9, pytest-6.2.5, py-1.11.0, pluggy-1.0.0
+rootdir: /private/tmp/nix-build-gigalixir-1.2.4.drv-0/gigalixir-1.2.4
+collected 54 items                                                             
 
-LGTM
+test/test_gigalixir.py .........................F....................... [ 90%]
+.....                                                                    [100%]
 
-Result of nixpkgs-review pr 155448 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  164 packages built:
+=================================== FAILURES ===================================
+_____________________________ test_create_ssh_key ______________________________
 
-- vscode-extensions.WakaTime.vscode-wakatime
-- vscode-extensions._4ops.terraform
-- vscode-extensions.a5huynh.vscode-ron
-- vscode-extensions.alanz.vscode-hie-server
-- vscode-extensions.alefragnani.project-manager
-- vscode-extensions.alexdima.copy-relative-path
-- vscode-extensions.alygin.vscode-tlaplus
-- vscode-extensions.angular.ng-template
-- vscode-extensions.antfu.icons-carbon
-- vscode-extensions.antfu.slidev
-- vscode-extensions.antyos.openscad
-- vscode-extensions.apollographql.vscode-apollo
-- vscode-extensions.arcticicestudio.nord-visual-studio-code
-- vscode-extensions.arrterian.nix-env-selector
-- vscode-extensions.asciidoctor.asciidoctor-vscode
-- vscode-extensions.asvetliakov.vscode-neovim
-- vscode-extensions.b4dm4n.vscode-nixpkgs-fmt
-- vscode-extensions.baccata.scaladex-search
-- vscode-extensions.bbenoist.nix
-- vscode-extensions.betterthantomorrow.calva
-- vscode-extensions.bodil.file-browser
-- vscode-extensions.bradlc.vscode-tailwindcss
-- vscode-extensions.brettm12345.nixfmt-vscode
-- vscode-extensions.bungcip.better-toml
-- vscode-extensions.chenglou92.rescript-vscode
-- vscode-extensions.cmschuetz12.wal
-- vscode-extensions.codezombiech.gitignore
-- vscode-extensions.coenraads.bracket-pair-colorizer
-- vscode-extensions.coenraads.bracket-pair-colorizer-2
-- vscode-extensions.coolbear.systemd-unit-file
-- vscode-extensions.cweijan.vscode-database-client2
-- vscode-extensions.davidanson.vscode-markdownlint
-- vscode-extensions.davidlday.languagetool-linter
-- vscode-extensions.dbaeumer.vscode-eslint
-- vscode-extensions.denoland.vscode-deno
-- vscode-extensions.dhall.dhall-lang
-- vscode-extensions.dhall.vscode-dhall-lsp-server
-- vscode-extensions.divyanshuagrawal.competitive-programming-helper
-- vscode-extensions.donjayamanne.githistory
-- vscode-extensions.dotjoshjohnson.xml
-- vscode-extensions.dracula-theme.theme-dracula
-- vscode-extensions.eamodio.gitlens
-- vscode-extensions.editorconfig.editorconfig
-- vscode-extensions.edonet.vscode-command-runner
-- vscode-extensions.elixir-lsp.vscode-elixir-ls
-- vscode-extensions.elmtooling.elm-ls-vscode
-- vscode-extensions.emmanuelbeziat.vscode-great-icons
-- vscode-extensions.esbenp.prettier-vscode
-- vscode-extensions.ethansk.restore-terminals
-- vscode-extensions.eugleo.magic-racket
-- vscode-extensions.faustinoaq.lex-flex-yacc-bison
-- vscode-extensions.file-icons.file-icons
-- vscode-extensions.foam.foam-vscode
-- vscode-extensions.formulahendry.auto-close-tag
-- vscode-extensions.formulahendry.auto-rename-tag
-- vscode-extensions.formulahendry.code-runner
-- vscode-extensions.foxundermoon.shell-format
-- vscode-extensions.freebroccolo.reasonml
-- vscode-extensions.github.copilot
-- vscode-extensions.github.github-vscode-theme
-- vscode-extensions.github.vscode-pull-request-github
-- vscode-extensions.golang.go
-- vscode-extensions.graphql.vscode-graphql
-- vscode-extensions.gruntfuggly.todo-tree
-- vscode-extensions.hashicorp.terraform
-- vscode-extensions.haskell.haskell
-- vscode-extensions.hookyqr.beautify
-- vscode-extensions.ibm.output-colorizer
-- vscode-extensions.iciclesoft.workspacesort
-- vscode-extensions.influxdata.flux
-- vscode-extensions.ionide.ionide-fsharp
-- vscode-extensions.jakebecker.elixir-ls
-- vscode-extensions.james-yu.latex-workshop
-- vscode-extensions.jdinhlife.gruvbox
-- vscode-extensions.jkillian.custom-local-formatters
-- vscode-extensions.jnoortheen.nix-ide
-- vscode-extensions.jock.svg
-- vscode-extensions.johnpapa.vscode-peacock
-- vscode-extensions.jpoissonnier.vscode-styled-components
-- vscode-extensions.justusadam.language-haskell
-- vscode-extensions.kahole.magit
-- vscode-extensions.kamikillerto.vscode-colorize
-- vscode-extensions.llvm-vs-code-extensions.vscode-clangd
-- vscode-extensions.lokalise.i18n-ally
-- vscode-extensions.mads-hartmann.bash-ide-vscode
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.mechatroner.rainbow-csv
-- vscode-extensions.mhutchie.git-graph
-- vscode-extensions.mikestead.dotenv
-- vscode-extensions.mishkinf.goto-next-previous-member
-- vscode-extensions.ms-azuretools.vscode-docker
-- vscode-extensions.ms-ceintl.vscode-language-pack-cs
-- vscode-extensions.ms-ceintl.vscode-language-pack-de
-- vscode-extensions.ms-ceintl.vscode-language-pack-es
-- vscode-extensions.ms-ceintl.vscode-language-pack-fr
-- vscode-extensions.ms-ceintl.vscode-language-pack-it
-- vscode-extensions.ms-ceintl.vscode-language-pack-ja
-- vscode-extensions.ms-ceintl.vscode-language-pack-ko
-- vscode-extensions.ms-ceintl.vscode-language-pack-pt-br
-- vscode-extensions.ms-ceintl.vscode-language-pack-qps-ploc
-- vscode-extensions.ms-ceintl.vscode-language-pack-ru
-- vscode-extensions.ms-ceintl.vscode-language-pack-tr
-- vscode-extensions.ms-ceintl.vscode-language-pack-zh-hans
-- vscode-extensions.ms-ceintl.vscode-language-pack-zh-hant
-- vscode-extensions.ms-dotnettools.csharp
-- vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools
-- vscode-extensions.ms-python.python
-- vscode-extensions.ms-python.vscode-pylance
-- vscode-extensions.ms-toolsai.jupyter
-- vscode-extensions.ms-toolsai.jupyter-renderers
-- vscode-extensions.ms-vscode-remote.remote-ssh
-- vscode-extensions.ms-vscode.cpptools
-- vscode-extensions.ms-vsliveshare.vsliveshare
-- vscode-extensions.msjsdiag.debugger-for-chrome
-- vscode-extensions.mskelton.one-dark-theme
-- vscode-extensions.mvllow.rose-pine
-- vscode-extensions.naumovs.color-highlight
-- vscode-extensions.ocamllabs.ocaml-platform
-- vscode-extensions.octref.vetur
-- vscode-extensions.pkief.material-icon-theme
-- vscode-extensions.pkief.material-product-icons
-- vscode-extensions.redhat.java
-- vscode-extensions.redhat.vscode-yaml
-- vscode-extensions.rioj7.commandOnAllFiles
-- vscode-extensions.rubbersheep.gi
-- vscode-extensions.rubymaniac.vscode-paste-and-indent
-- vscode-extensions.ryu1kn.partial-diff
-- vscode-extensions.scala-lang.scala
-- vscode-extensions.scalameta.metals
-- vscode-extensions.serayuzgur.crates
-- vscode-extensions.shardulm94.trailing-spaces
-- vscode-extensions.shyykoserhiy.vscode-spotify
-- vscode-extensions.skyapps.fish-vscode
-- vscode-extensions.slevesque.vscode-multiclip
-- vscode-extensions.spywhere.guides
-- vscode-extensions.stephlin.vscode-tmux-keybinding
-- vscode-extensions.stkb.rewrap
-- vscode-extensions.streetsidesoftware.code-spell-checker
-- vscode-extensions.svelte.svelte-vscode
-- vscode-extensions.svsool.markdown-memo
-- vscode-extensions.tabnine.tabnine-vscode
-- vscode-extensions.takayama.vscode-qq
-- vscode-extensions.tamasfe.even-better-toml
-- vscode-extensions.tiehuis.zig
-- vscode-extensions.timonwong.shellcheck
-- vscode-extensions.tobiasalthoff.atom-material-theme
-- vscode-extensions.tomoki1207.pdf
-- vscode-extensions.tuttieee.emacs-mcx
-- vscode-extensions.tyriar.sort-lines
-- vscode-extensions.usernamehw.errorlens
-- vscode-extensions.valentjn.vscode-ltex
-- vscode-extensions.viktorqvarfordt.vscode-pitch-black-theme
-- vscode-extensions.vincaslt.highlight-matching-tag
-- vscode-extensions.vscodevim.vim
-- vscode-extensions.vspacecode.vspacecode
-- vscode-extensions.vspacecode.whichkey
-- vscode-extensions.wholroyd.jinja
-- vscode-extensions.wix.vscode-import-cost
-- vscode-extensions.xadillax.viml
-- vscode-extensions.xaver.clang-format
-- vscode-extensions.xyz.local-history
-- vscode-extensions.yzhang.markdown-all-in-one
-- vscode-extensions.zhuangtongfa.material-theme
-- vscode-extensions.zxh404.vscode-proto3
+    @httpretty.activate
+    def test_create_ssh_key():
+        httpretty.register_uri(httpretty.POST, 'https://api.gigalixir.com/api/ssh_keys', body='', content_type='application/json', status=201)
+        runner = CliRunner()
+        result = runner.invoke(gigalixir.cli, ['add_ssh_key', 'fake-ssh-key'])
+        assert result.output == ''
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+test/test_gigalixir.py:382: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  httpretty.core:core.py:638 real call to socket.connect() for ('api.rollbar.com', 443)
+ERROR    gigalixir-cli:__init__.py:88 ('Connection aborted.', OSError(57, 'Socket is not connected'))
+=========================== short test summary info ============================
+FAILED test/test_gigalixir.py::test_create_ssh_key - assert 1 == 0
+========================= 1 failed, 53 passed in 1.71s =========================
+error: builder for '/nix/store/fiapfhdpd5pfhixk6mmcan2gll8kbvmv-gigalixir-1.2.4.drv' failed with exit code 1;
+       last 10 log lines:
+       > E       assert 1 == 0
+       > E        +  where 1 = <Result SystemExit(1)>.exit_code
+       >
+       > test/test_gigalixir.py:382: AssertionError
+       > ------------------------------ Captured log call -------------------------------
+       > WARNING  httpretty.core:core.py:638 real call to socket.connect() for ('api.rollbar.com', 443)
+       > ERROR    gigalixir-cli:__init__.py:88 ('Connection aborted.', OSError(57, 'Socket is not connected'))
+       > =========================== short test summary info ============================
+       > FAILED test/test_gigalixir.py::test_create_ssh_key - assert 1 == 0
+       > ========================= 1 failed, 53 passed in 1.71s =========================
+```
+Unrelated, but I opened https://github.com/gigalixir/gigalixir-cli/pull/95 upstream to fix the underlying issue. Looks like that package changed naming schemes and has had newer versions released.
