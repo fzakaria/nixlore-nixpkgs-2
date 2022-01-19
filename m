@@ -1,15 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1: colon-separated multi-device support
-Date: Wed, 19 Jan 2022 02:00:40 +0000
-Message-ID: <153095.c1016005822@nixpkgs.nixlore.dev>
-In-Reply-To: <153095@nixpkgs.nixlore.dev>
-References: <153095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add minimal NixOS entrypoint
+Date: Wed, 19 Jan 2022 10:03:31 +0000
+Message-ID: <153211.c1016274365@nixpkgs.nixlore.dev>
+In-Reply-To: <153211@nixpkgs.nixlore.dev>
+References: <153211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153095#issuecomment-1016005822
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#issuecomment-1016274365
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasJ Good for merge?
+Will merge tomorrow, unless anyone has more feedback.
