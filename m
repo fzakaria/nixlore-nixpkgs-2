@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.molecule{,-docker}: init
-Date: Tue, 18 Jan 2022 14:57:14 +0000
-Message-ID: <138849.c1015493804@nixpkgs.nixlore.dev>
-In-Reply-To: <138849@nixpkgs.nixlore.dev>
-References: <138849@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: envoy-1.16.4: 4 advisories [8.3]
+Date: Wed, 19 Jan 2022 20:09:35 +0000
+Message-ID: <138656.c1016828212@nixpkgs.nixlore.dev>
+In-Reply-To: <138656@nixpkgs.nixlore.dev>
+References: <138656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138849#issuecomment-1015493804
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138656#issuecomment-1016828212
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilpianista Why close the pull request? You can pick up the [commits](https://github.com/rnhmjoj/nixpkgs/tree/init-molecule) and force push here. I could do that myself but I'd rather you verify the packages actually work first.
+NixOS 21.05 is EOL.
