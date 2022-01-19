@@ -1,51 +1,51 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/nsswitch: use symlinkJoin instead of makeLibaryPath to build system.nssModules.path
-Date: Wed, 19 Jan 2022 15:26:15 +0000
-Message-ID: <155655.patch.6960b75addba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/nscd: fix formatting
+Date: Wed, 19 Jan 2022 15:26:16 +0000
+Message-ID: <155655.patch.61e98f00e7b0@nixpkgs.nixlore.dev>
 In-Reply-To: <155655@nixpkgs.nixlore.dev>
 References: <155655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155655/commits/6960b75addba1867b3b314ad572022200d5e0bbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155655/commits/61e98f00e7b0ed6c1cec9122cced3ebdfaf4a914
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes this point to a single folder, not a colon-separated list of
-directories, which makes it much easier to symlink to it (what the
-next commit does).
-
-This makes overriding *already existing* NSS modules harder, as we can't
-just pretend to the list, but it's probably a good idea to explicitly
-handle this, instead of silently shadowing - plus, I'm not aware of
-anything in nixpkgs actually overwriting existing NSS modules.
 ---
- nixos/modules/config/nsswitch.nix | 9 ++++++---
+ nixos/modules/services/system/nscd.nix | 9 ++++++---
  1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
-index 91a36cef10e6..fb45664e44e1 100644
---- a/nixos/modules/config/nsswitch.nix
-+++ b/nixos/modules/config/nsswitch.nix
-@@ -14,14 +14,17 @@ with lib;
-       internal = true;
-       default = [];
-       description = ''
--        Search path for NSS (Name Service Switch) modules.  This allows
--        several DNS resolution methods to be specified via
-+        Path containing NSS (Name Service Switch) modules.
-+        This allows several DNS resolution methods to be specified via
-         <filename>/etc/nsswitch.conf</filename>.
-       '';
-       apply = list:
-         {
-           inherit list;
--          path = makeLibraryPath list;
-+          path = pkgs.symlinkJoin {
-+            name = "nss-modules";
-+            paths = list;
-+          };
-         };
-     };
+diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+index 00a87e788dc4..cf6195bd96b3 100644
+--- a/nixos/modules/services/system/nscd.nix
++++ b/nixos/modules/services/system/nscd.nix
+@@ -48,7 +48,8 @@ in
+     environment.etc."nscd.conf".text = cfg.config;
  
+     systemd.services.nscd =
+-      { description = "Name Service Cache Daemon";
++      {
++        description = "Name Service Cache Daemon";
+ 
+         before = [ "nss-lookup.target" "nss-user-lookup.target" ];
+         wants = [ "nss-lookup.target" "nss-user-lookup.target" ];
+@@ -69,14 +70,16 @@ in
+         # files. So prefix the ExecStart command with "!" to prevent systemd
+         # from dropping privileges early. See ExecStart in systemd.service(5).
+         serviceConfig =
+-          { ExecStart = "!@${nscd}/sbin/nscd nscd";
++          {
++            ExecStart = "!@${nscd}/sbin/nscd nscd";
+             Type = "forking";
+             DynamicUser = true;
+             RuntimeDirectory = "nscd";
+             PIDFile = "/run/nscd/nscd.pid";
+             Restart = "always";
+             ExecReload =
+-              [ "${nscd}/sbin/nscd --invalidate passwd"
++              [
++                "${nscd}/sbin/nscd --invalidate passwd"
+                 "${nscd}/sbin/nscd --invalidate group"
+                 "${nscd}/sbin/nscd --invalidate hosts"
+               ];
