@@ -1,13 +1,13 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] treewide: remove some libglade dependents
-Date: Wed, 19 Jan 2022 17:34:01 +0000
-Message-ID: <155061.rc787986972@nixpkgs.nixlore.dev>
-In-Reply-To: <155061.patch.9a2a3d03957c@nixpkgs.nixlore.dev>
-References: <155061@nixpkgs.nixlore.dev> <155061.patch.9a2a3d03957c@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jan 2022 17:52:26 +0000
+Message-ID: <155061.rc788001787@nixpkgs.nixlore.dev>
+In-Reply-To: <155061.rc787986972@nixpkgs.nixlore.dev>
+References: <155061@nixpkgs.nixlore.dev> <155061.rc787986972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061#discussion_r787986972
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061#discussion_r788001787
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    opencascade_oce = opencascade; # added 2018-04-25
 > +  obconf = throw "obconf has been removed"; # added 2021-01-16
 
-Make that 2022 :)
+Oh no, muscle memory :see_no_evil: And I consistently did it wrong everywhere
