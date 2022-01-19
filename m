@@ -1,34 +1,20 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update easyeffects to 6.2.1
-Date: Wed, 19 Jan 2022 09:33:09 +0000
-Message-ID: <155588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] powershell: 7.2.0 -> 7.2.1
+Date: Wed, 19 Jan 2022 09:40:04 +0000
+Message-ID: <155589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155588
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155589
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Bot-based backport to `release-21.11`, triggered by a label in #152085.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: easyeffects
-
-current version: 6.1.3
-desired version: 6.2.1
-
-###### Notify maintainers
-
-maintainers: @jtojnar
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/155588
+GitHub: https://github.com/NixOS/nixpkgs/pull/155589
+base-commit: e7c77ae35b16ca7f51aa413281cf824805663dda
