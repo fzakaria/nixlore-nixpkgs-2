@@ -1,41 +1,47 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] manual: document deprecated `minimumOCamlVersion`
-Date: Wed, 19 Jan 2022 12:59:44 +0000
-Message-ID: <155628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] manual: document deprecated `minimumOCamlVersion`
+Date: Wed, 19 Jan 2022 12:59:45 +0000
+Message-ID: <155628.patch.c08c27e80e55@nixpkgs.nixlore.dev>
+In-Reply-To: <155628@nixpkgs.nixlore.dev>
+References: <155628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155628/commits/c08c27e80e55c692fab7d1da1b9761179d7e9148
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some contributors are (rightly) confused about the common use in `nixpkgs` of the undocumented `minimumOCamlVersion`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155628
-base-commit: d26decce48d94edce4574b7e776d846fa1041722
+ doc/languages-frameworks/ocaml.section.md | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/doc/languages-frameworks/ocaml.section.md b/doc/languages-frameworks/ocaml.section.md
+index d266a032268c..47035551d418 100644
+--- a/doc/languages-frameworks/ocaml.section.md
++++ b/doc/languages-frameworks/ocaml.section.md
+@@ -32,9 +32,9 @@ Given that most of the OCaml ecosystem is now built with dune, nixpkgs includes
+ 
+ Here is a simple package example.
+ 
+-- It defines an (optional) attribute `minimalOCamlVersion` that will be used to
+-  throw a descriptive evaluation error if building with an older OCaml is
+-  attempted.
++- It defines an (optional) attribute `minimalOCamlVersion` (see note below)
++  that will be used to throw a descriptive evaluation error if building with
++  an older OCaml is attempted.
+ 
+ - It uses the `fetchFromGitHub` fetcher to get its source.
+ 
+@@ -117,3 +117,11 @@ buildDunePackage rec {
+   };
+ }
+ ```
++
++Note about `minimalOCamlVersion`.  A deprecated version of this argument was
++spelled `minimumOCamlVersion`; setting the old attribute wrongly modifies the
++derivation hash and is therefore inappropriate. As a technical dept, currently
++packaged libraries may still use the old spelling: maintainers are invited to
++fix this when updating packages. Massive renaming is strongly discouraged as it
++would be challenging to review, difficult to test, and will cause unnecessary
++rebuild.
