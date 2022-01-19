@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdm: init at 1.12.6
-Date: Wed, 19 Jan 2022 13:27:13 +0000
-Message-ID: <155390.rc787742597@nixpkgs.nixlore.dev>
-In-Reply-To: <155390.patch.5dd5f15a5fb7@nixpkgs.nixlore.dev>
-References: <155390@nixpkgs.nixlore.dev> <155390.patch.5dd5f15a5fb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] (r)discount: use deterministic mangling
+Date: Wed, 19 Jan 2022 13:27:14 +0000
+Message-ID: <155492.rc787742616@nixpkgs.nixlore.dev>
+In-Reply-To: <155492.rc787037017@nixpkgs.nixlore.dev>
+References: <155492@nixpkgs.nixlore.dev> <155492.rc787037017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155390#discussion_r787742597
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155492#discussion_r787742616
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
-> @@ -0,0 +1,187 @@
-> [...]
-> +    # override resolvelib due to
-> +    # 1. pdm requiring a later version of resolvelib
-> +    # 2. Ansible being packaged as a library
-> +    # 3. Ansible being unable to upgrade to a later version of resolvelib
-> +    # see here for more details: https://github.com/NixOS/nixpkgs/pull/155380/files#r786255738
-> +    packageOverrides = self: super: {
-> +      resolvelib = self.callPackage ../../../development/python-modules/resolvelib {
-> +        version = "0.8.1";
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -135,6 +135,13 @@ in
+>      hardeningDisable = [ "format" ];
+>    };
+>  
+> +  rdiscount = attrs: {
+> +    # Disable randomized mangling to make outputs reproducible
+> +    dontBuild = false;
+> +    buildInputs = [ discount ];
 
-you can use `overridePythonAttrs` instead to pass a version and source
+This was also my assessment.
+
+On a different note, is there any way to run the tests for Ruby packages? As far as I can tell, this isn't common.
