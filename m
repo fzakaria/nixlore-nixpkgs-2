@@ -1,25 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform.withPlugins: load providers from libexec
-Date: Wed, 19 Jan 2022 19:51:12 +0000
-Message-ID: <155477.rc788087080@nixpkgs.nixlore.dev>
-In-Reply-To: <155477.patch.93286d4a3b06@nixpkgs.nixlore.dev>
-References: <155477@nixpkgs.nixlore.dev> <155477.patch.93286d4a3b06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar: 0.9.8 -> 0.9.9
+Date: Wed, 19 Jan 2022 19:53:35 +0000
+Message-ID: <155243.r857278777@nixpkgs.nixlore.dev>
+In-Reply-To: <155243@nixpkgs.nixlore.dev>
+References: <155243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155477#discussion_r788087080
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155243#pullrequestreview-857278777
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-> @@ -53,7 +61,10 @@ let
->        # mkisofs needed to create ISOs holding cloud-init data,
->        # and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
->        libvirt = automated-providers.libvirt.overrideAttrs (_: { propagatedBuildInputs = [ cdrtools ]; });
-> -      teleport = callPackage ./teleport { };
-> +      teleport = automated-providers.teleport.overrideAttrs (_: {
-> +        sourceRoot = "source/terraform";
-> +        checkInputs = [ teleport ];
+Approved.
 
-`doCheck` is false for `automated-providers`.
+works for me
+it produces the exact output the old version does
+this update is supposed to bring support to hide the bar
+but i think i need to have the bar started by sway for that to work, so i haven't tested that successfully
+
+Reviewed-by: evils <evils@users.noreply.github.com>
