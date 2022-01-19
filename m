@@ -1,42 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amass: 3.15.2 -> 3.16.0
-Date: Wed, 19 Jan 2022 16:05:08 +0000
-Message-ID: <155668.patch.cd873d3b5472@nixpkgs.nixlore.dev>
-In-Reply-To: <155668@nixpkgs.nixlore.dev>
-References: <155668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratman: init at 0.3.1
+Date: Wed, 19 Jan 2022 16:05:29 +0000
+Message-ID: <155619.rc787904711@nixpkgs.nixlore.dev>
+In-Reply-To: <155619.patch.f97806e5b7eb@nixpkgs.nixlore.dev>
+References: <155619@nixpkgs.nixlore.dev> <155619.patch.f97806e5b7eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155668/commits/cd873d3b547253e5a1508a63aefd6552bd7c2657
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155619#discussion_r787904711
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/amass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/networking/ratman/default.nix b/pkgs/tools/networking/ratman/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +, rustPlatform
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "ratman";
+> +  version = "0.3.0";
+> +
+> +  src = fetchurl {
 
-diff --git a/pkgs/tools/networking/amass/default.nix b/pkgs/tools/networking/amass/default.nix
-index c15633a4f5d4..7b8e6e07dcc9 100644
---- a/pkgs/tools/networking/amass/default.nix
-+++ b/pkgs/tools/networking/amass/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "amass";
--  version = "3.15.2";
-+  version = "3.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "OWASP";
-     repo = "Amass";
-     rev = "v${version}";
--    sha256 = "sha256-0zTnknpjTvUEai06JsRfQASclxpvaJnEfYK7biZeqU0=";
-+    sha256 = "sha256-V3FqiAvHnd3q3yhrhDaeka22R+mBqFdPjGqY4FGCx9M=";
-   };
- 
--  vendorSha256 = "sha256-Lh/VN+IBXpT8e7ok5Qjfk5tgXEUVwKMHYcp9WrChN3A=";
-+  vendorSha256 = "sha256-0hor9Sldl8HhlKfYhWhb79wnZSMn5/Hg0Ux937qQkT4=";
- 
-   outputs = [ "out" "wordlists" ];
- 
+I think fetchFromGitLab would be more appropriate here:
+
+```
+  src = fetchFromGitLab {
+    domain = "git.irde.st";
+    owner = "we";
+    repo = "irdest";
+    rev = "${pname}-${version}";
+    sha256 = "0h1gjsfizkvw79ck4adl79l5grbwmhdrbxd9sd3d75695737rhzk";
+  };
