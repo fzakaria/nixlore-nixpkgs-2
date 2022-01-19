@@ -1,17 +1,25 @@
-From: "Ferdi265" <Ferdi265@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipectl: 0.2.2 -> 0.3.0
-Date: Wed, 19 Jan 2022 12:03:14 +0000
-Message-ID: <155512.c1016401197@nixpkgs.nixlore.dev>
-In-Reply-To: <155512@nixpkgs.nixlore.dev>
-References: <155512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] programs.ssh.knownHosts.<name>.hostNames -> extraHostNames
+Date: Wed, 19 Jan 2022 12:07:07 +0000
+Message-ID: <155517.rc787680588@nixpkgs.nixlore.dev>
+In-Reply-To: <155517.rc787133637@nixpkgs.nixlore.dev>
+References: <155517@nixpkgs.nixlore.dev> <155517.rc787133637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155512#issuecomment-1016401197
-X-GitHub-Login: Ferdi265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155517#discussion_r787680588
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually use the patch version for bugfixes, and the minor version for new features with no intended breaking changes. Once I'm comfortable switching to 1.0.0, major will be breaking changes, minor will be compatible features, patch will be bugfixes.
+> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+> @@ -269,10 +267,10 @@ in
+>        [ { assertion = cfg.forwardX11 -> cfg.setXAuthLocation;
+>            message = "cannot enable X11 forwarding without setting XAuth location";
+>          }
+> -      ] ++ flip mapAttrsToList cfg.knownHosts (name: data: {
+> -        assertion = (data.publicKey == null && data.publicKeyFile != null) ||
+> -                    (data.publicKey != null && data.publicKeyFile == null);
+> -        message = "knownHost ${name} must contain either a publicKey or publicKeyFile";
 
-Technically, 0.3.0 changes the default temp directory, which might possibly be interpreted as not 100% compatible, but that is just pedantic nitpicking :)
+yup, feels like most instances will just have a dns name or hostname as the key and not set `hostNames` at all. thus we were thinking of removing `hostNames`, adding an `extraHostNames` of the same type, and where hostNames is used now using `[ name ] ++ extraHostNames` instead. that's probably also what you mean by marking `hostNames` as deprecated?
