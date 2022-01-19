@@ -1,43 +1,31 @@
-From: "IllustratedMan-code" <IllustratedMan-code@users.noreply.github.com>
+From: "David Lewis" <davidalewis00@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/autorandr: added new KillMode
-Date: Wed, 19 Jan 2022 20:13:57 +0000
-Message-ID: <155715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/autorandr: added new KillMode
+Date: Wed, 19 Jan 2022 20:13:58 +0000
+Message-ID: <155715.patch.9054207f4e3c@nixpkgs.nixlore.dev>
+In-Reply-To: <155715@nixpkgs.nixlore.dev>
+References: <155715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155715/commits/9054207f4e3c2975056be7253c0d09cfbc6241d8
 X-GitHub-Login: IllustratedMan-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Prevents Udev Rule from killing processes started by autorandr
-
-I did test it on my system and it did work (nixos-rebuild -I nixpkgs=$nixpkgs switch). I'm not entirely sure how to do the rest of the testing (is it applicable?).
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155715
-base-commit: de2e276badfedeec231d936384cd428c58a7599e
+ nixos/modules/services/misc/autorandr.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
+index 95cee5046e81..a65c5c9d11cf 100644
+--- a/nixos/modules/services/misc/autorandr.nix
++++ b/nixos/modules/services/misc/autorandr.nix
+@@ -43,6 +43,7 @@ in {
+         ExecStart = "${pkgs.autorandr}/bin/autorandr --batch --change --default ${cfg.defaultTarget}";
+         Type = "oneshot";
+         RemainAfterExit = false;
++        KillMode = "process";
+       };
+     };
+ 
