@@ -1,33 +1,91 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] varnish60: 6.0.9 -> 6.0.10
-Date: Wed, 19 Jan 2022 14:06:06 +0000
-Message-ID: <155643.patch.cf2bdd298b4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] twa: 1.9.1 -> 1.10.0
+Date: Wed, 19 Jan 2022 14:06:07 +0000
+Message-ID: <155643.patch.4dc70faa6fa8@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/cf2bdd298b4a406bfe37efb1e9fc37294bad02f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/4dc70faa6fa89a4dc39f2a74c9631996731ad958
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(#156769)
 ---
- pkgs/servers/varnish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/twa/default.nix | 31 ++++++++++++++++-----------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index 7684510d7715..7d52b3a0a266 100644
---- a/pkgs/servers/varnish/default.nix
-+++ b/pkgs/servers/varnish/default.nix
-@@ -48,8 +48,8 @@ let
- in
- {
-   varnish60 = common {
--    version = "6.0.9";
--    sha256 = "1g0pwyckc0xh6ag6wj082x9wn4q6p6krjgc16fkw1arl71c18wsh";
-+    version = "6.0.10";
-+    sha256 = "1sr60wg5mzjb14y75cga836f19sbmmpgh13mwc4alyg3irsbz1bb";
+diff --git a/pkgs/tools/networking/twa/default.nix b/pkgs/tools/networking/twa/default.nix
+index b6038aa54353..ab73eae70046 100644
+--- a/pkgs/tools/networking/twa/default.nix
++++ b/pkgs/tools/networking/twa/default.nix
+@@ -1,25 +1,25 @@
+-{ stdenv
++{ lib
++, stdenv
++, fetchFromGitHub
++, makeWrapper
+ , bash
+ , curl
+-, fetchFromGitHub
++, dnsutils
+ , gawk
+-, host
+ , jq
+-, lib
+-, makeWrapper
+ , ncurses
+ , netcat
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "twa";
+-  version = "1.9.1";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "trailofbits";
+     repo = "twa";
+-    rev = version;
+-    sha256 = "1ab3bcyhfach9y15w8ffvqqan2qk8h62n6z8nqbgygi7n1mf6jzx";
++    rev = "v${version}";
++    hash = "sha256-8c1o03iwStmhjKHmEXIZGyaSOAJRlOuhu0ERjCO5SHg=";
    };
-   varnish70 = (common {
-     version = "7.0.2";
+ 
+   dontBuild = true;
+@@ -28,12 +28,14 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ bash
+                   curl
++                  dnsutils
+                   gawk
+-                  host.dnsutils
+                   jq
+                   netcat ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     install -Dm 0755 twa "$out/bin/twa"
+     install -Dm 0755 tscore "$out/bin/tscore"
+     install -Dm 0644 twa.1 "$out/share/man/man1/twa.1"
+@@ -41,10 +43,13 @@ stdenv.mkDerivation rec {
+ 
+     wrapProgram "$out/bin/twa" \
+       --prefix PATH : ${lib.makeBinPath [ curl
+-                                                 host.dnsutils
+-                                                 jq
+-                                                 ncurses
+-                                                 netcat ]}
++                                          dnsutils
++                                          gawk
++                                          jq
++                                          ncurses
++                                          netcat ]}
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
