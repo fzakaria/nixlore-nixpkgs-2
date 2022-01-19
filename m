@@ -1,42 +1,43 @@
-From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
+From: "Mark Sagi-Kazar" <mark.sagikazar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helm-docs: 1.5.0 -> 1.7.0
-Date: Wed, 19 Jan 2022 22:43:02 +0000
-Message-ID: <155750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helm-docs: 1.5.0 -> 1.7.0
+Date: Wed, 19 Jan 2022 22:43:03 +0000
+Message-ID: <155750.patch.95732323ae53@nixpkgs.nixlore.dev>
+In-Reply-To: <155750@nixpkgs.nixlore.dev>
+References: <155750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155750/commits/95732323ae530b399511ac9a4e654d2116ec079c
 X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Mark Sagi-Kazar <mark.sagikazar@gmail.com>
-
-###### Motivation for this change
-Update to the lastest version
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155750
-base-commit: ddf6a38b15cfd3e18214ba539a8190de210db215
+ pkgs/applications/networking/cluster/helm-docs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm-docs/default.nix b/pkgs/applications/networking/cluster/helm-docs/default.nix
+index 7214530a046d..f7c05843bcfc 100644
+--- a/pkgs/applications/networking/cluster/helm-docs/default.nix
++++ b/pkgs/applications/networking/cluster/helm-docs/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "helm-docs";
+-  version = "1.5.0";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "norwoodj";
+     repo = "helm-docs";
+     rev = "v${version}";
+-    sha256 = "sha256-eyFuF03rqwfXyjEkqNRkjrJlHBazGYij1EtN0LAKdFk=";
++    sha256 = "sha256-TXwEVyRYRiVqCDL7IR+DIu1iKqaq81W5xkvz+laxVek=";
+   };
+ 
+-  vendorSha256 = "sha256-aAn969C4UhFGu5/qXIG/rc1cErQIDtPwEA+f0d43y0w=";
++  vendorSha256 = "sha256-XTV0gyUWe6G5gxucsXOaDOUQoKMCfhrWzlKwUOaA6y4=";
+ 
+   subPackages = [ "cmd/helm-docs" ];
+   ldflags = [
