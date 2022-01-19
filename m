@@ -1,26 +1,18 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] (r)discount: use deterministic mangling
-Date: Wed, 19 Jan 2022 11:22:18 +0000
-Message-ID: <155492.rc787648672@nixpkgs.nixlore.dev>
-In-Reply-To: <155492.rc787034113@nixpkgs.nixlore.dev>
-References: <155492@nixpkgs.nixlore.dev> <155492.rc787034113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] types.singleLineStr: strings that don't contain '\n'
+Date: Wed, 19 Jan 2022 11:24:08 +0000
+Message-ID: <155522.c1016362461@nixpkgs.nixlore.dev>
+In-Reply-To: <155522@nixpkgs.nixlore.dev>
+References: <155522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155492#discussion_r787648672
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155522#issuecomment-1016362461
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -135,6 +135,13 @@ in
->      hardeningDisable = [ "format" ];
->    };
->  
-> +  rdiscount = attrs: {
-> +    # Disable randomized mangling to make outputs reproducible
-> +    dontBuild = false;
-> +    buildInputs = [ discount ];
-> +    patches = [ ./rdiscount-use-nixpkgs-libmarkdown.patch ];
+> trim the end of strings
 
-It's always good to add links, even if it's just "inspired by URL"
+You could do so in the type by adding a conversion after the merge function; see `coerceTo`'s merge for an example.
+It makes sense to do so, because of the prevalent "end line" interpretation of `\n`, as opposed to "new line".
