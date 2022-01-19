@@ -1,24 +1,34 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "dmayle" <dmayle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sniprun: init at 1.1.2
-Date: Wed, 19 Jan 2022 17:50:40 +0000
-Message-ID: <155682.rc788000397@nixpkgs.nixlore.dev>
-In-Reply-To: <155682.patch.d8d6c4dabecd@nixpkgs.nixlore.dev>
-References: <155682@nixpkgs.nixlore.dev> <155682.patch.d8d6c4dabecd@nixpkgs.nixlore.dev>
+Subject: Please update canon-cups-ufr2 to a more recent version (5.4.0) which supports modern printers
+Date: Wed, 19 Jan 2022 17:52:30 +0000
+Message-ID: <155683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155682#discussion_r788000397
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155683
+X-GitHub-Login: dmayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -536,6 +543,43 @@ self: super: {
->      dependencies = with self; [ skim ];
->    });
->  
-> +  sniprun =
+###### Checklist
 
-I didn't add `michaelb/sniprun` to `vim-plugin-names` because it should NOT be there.
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-It requires to update the sha256 hashes of sniprun to update other plugins, which makes maintaining other plugins so complex.
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: canon-cups-ufr2
+
+current version: 3.70
+desired version: 5.40
+
+###### Notify maintainers
+
+maintainers: @kylesferrazza
+
+###### Note for maintainers
+
+I'm also including a PR that has been tested as working with my printer and not requiring some of the shenanigans required for version 3.70
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155683
