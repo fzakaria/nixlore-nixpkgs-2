@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rileyinman" <rileyinman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scorecard: 3.2.1 -> 4.0.1
-Date: Wed, 19 Jan 2022 15:58:03 +0000
-Message-ID: <155663.patch.6d60c48bf7fe@nixpkgs.nixlore.dev>
-In-Reply-To: <155663@nixpkgs.nixlore.dev>
-References: <155663@nixpkgs.nixlore.dev>
+Subject: intel-ocl download URL no longer valid
+Date: Wed, 19 Jan 2022 15:58:29 +0000
+Message-ID: <155664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155663/commits/6d60c48bf7fee606b0a098244197bbcbaad71a4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155664
+X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/scorecard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
+When attempting to upgrade my system, intel-ocl returns a 403 error. Trying to download the source URL manually confirms that it no longer exists on the intel site. I'm unsure how to go about finding the new direct download URL.
 
-diff --git a/pkgs/tools/security/scorecard/default.nix b/pkgs/tools/security/scorecard/default.nix
-index e08ff55bc18b..8fd4276427b1 100644
---- a/pkgs/tools/security/scorecard/default.nix
-+++ b/pkgs/tools/security/scorecard/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "scorecard";
--  version = "3.2.1";
-+  version = "4.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "ossf";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-MVFhw/r1sws82oofV4LHmiSlKxyYd8abYq8oFiB0HH8=";
-+    sha256 = "sha256-xZBK2gIIxuvO2fuSYyWitO1xT8ItfBVqt2JRJoyH+gg=";
-     # populate values otherwise taken care of by goreleaser,
-     # unfortunately these require us to use git. By doing
-     # this in postFetch we can delete .git afterwards and
-@@ -27,7 +27,7 @@ buildGoModule rec {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorSha256 = "sha256-WrM2aE0z6SnfoPEBqgn1TO6sSGPMrQvL6+ddvOS2w1k=";
-+  vendorSha256 = "sha256-SXBdtwYEslR871wLwCCHD7hsM/riHswyKrIilrsLqns=";
- 
-   # Install completions post-install
-   nativeBuildInputs = [ installShellFiles ];
+### Steps to reproduce
+Attempt to build intel-ocl.
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.4, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.335376.610d4ea2750"`
+ - channels(riley): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155664
