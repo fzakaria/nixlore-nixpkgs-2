@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgx-sdk, sgx-psw: improve samples
-Date: Tue, 18 Jan 2022 18:10:04 +0000
-Message-ID: <153237.c1015679838@nixpkgs.nixlore.dev>
-In-Reply-To: <153237@nixpkgs.nixlore.dev>
-References: <153237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1: colon-separated multi-device support
+Date: Wed, 19 Jan 2022 02:00:40 +0000
+Message-ID: <153095.c1016005822@nixpkgs.nixlore.dev>
+In-Reply-To: <153095@nixpkgs.nixlore.dev>
+References: <153095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153237#issuecomment-1015679838
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153095#issuecomment-1016005822
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe tcpdump helps?
+@dasJ Good for merge?
