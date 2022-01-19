@@ -1,19 +1,27 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (nixos/system/boot): make stage-2 respect `boot.initrd.verbose` flag
-Date: Wed, 19 Jan 2022 19:48:27 +0000
-Message-ID: <155622.c1016811925@nixpkgs.nixlore.dev>
-In-Reply-To: <155622@nixpkgs.nixlore.dev>
-References: <155622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: 0.10.0 -> 0.1.0
+Date: Wed, 19 Jan 2022 19:50:23 +0000
+Message-ID: <155710.rc788086558@nixpkgs.nixlore.dev>
+In-Reply-To: <155710.patch.2dc28cff0bb6@nixpkgs.nixlore.dev>
+References: <155710@nixpkgs.nixlore.dev> <155710.patch.2dc28cff0bb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155622#issuecomment-1016811925
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155710#discussion_r788086558
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be nice if this had a NixOS test
+> diff --git a/pkgs/applications/version-management/gitoxide/default.nix b/pkgs/applications/version-management/gitoxide/default.nix
+> @@ -12,16 +12,16 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "gitoxide";
+> -  version = "0.10.0";
+> +  version = "0.1.0";
 
-I’ve taken a look at the boot tests but none of them seems to somehow check for the output of the script? They all seem to spin up some machine and check if it booted correctly. Is there documentation for the test framework? 
+tag `v0.1.0` is from 2020-06-12
 
-Maybe someone more experienced can chime in and write a test instead of me having to tinker around for two hours to make it work :)
+https://github.com/Byron/gitoxide/tree/v0.1.0
+
+commit [`4624725f54a34dd6b35d3632fb3516965922f60a`](https://github.com/Byron/gitoxide/commit/4624725f54a34dd6b35d3632fb3516965922f60a) AKA tags: `git-index-v0.1.0`/`git-hash-v0.9.0`/`git-features-v0.19.0`/`git-bitmap-v0.0.1` is the latest tagged release
