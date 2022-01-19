@@ -1,15 +1,15 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VSCode language packs
-Date: Mon, 17 Jan 2022 19:02:37 +0000
-Message-ID: <139560.closed.1642446157@nixpkgs.nixlore.dev>
-In-Reply-To: <139560@nixpkgs.nixlore.dev>
-References: <139560@nixpkgs.nixlore.dev>
+Subject: Re: prometheus: 2.30.x
+Date: Wed, 19 Jan 2022 20:20:52 +0000
+Message-ID: <139619.c1016836763@nixpkgs.nixlore.dev>
+In-Reply-To: <139619@nixpkgs.nixlore.dev>
+References: <139619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139560
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139619#issuecomment-1016836763
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Update was done in the linked PR.
