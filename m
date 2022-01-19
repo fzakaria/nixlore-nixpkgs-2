@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wineStable: 6.0.2 -> 7.0 / wine{Unstable,Staging}: 7.0-rc6 -> 7.0
-Date: Wed, 19 Jan 2022 08:32:22 +0000
-Message-ID: <155529.c1016199599@nixpkgs.nixlore.dev>
-In-Reply-To: <155529@nixpkgs.nixlore.dev>
-References: <155529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Kernels 2022-01-16
+Date: Wed, 19 Jan 2022 08:35:35 +0000
+Message-ID: <155298.r856455627@nixpkgs.nixlore.dev>
+In-Reply-To: <155298@nixpkgs.nixlore.dev>
+References: <155298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155529#issuecomment-1016199599
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155298#pullrequestreview-856455627
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Airwave failure: "Unfortunately, we cannot download file vstsdk368_08_11_2017_build_121.zip automatically.", as usual.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
