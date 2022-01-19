@@ -1,41 +1,92 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/options: Add mkPackageOption
-Date: Wed, 19 Jan 2022 16:15:34 +0000
-Message-ID: <155669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/options: Add mkPackageOption
+Date: Wed, 19 Jan 2022 16:15:35 +0000
+Message-ID: <155669.patch.fdf7ede34431@nixpkgs.nixlore.dev>
+In-Reply-To: <155669@nixpkgs.nixlore.dev>
+References: <155669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155669/commits/fdf7ede344318318f82594b0d8a7012667eba1ea
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This is a squashed commit. These are the original commit messages:
 
-Many modules have the option to declare a different package than the default one. These options almost always follow a similar format. This is replicated here.
+lib/options: Add mkPackageOption
 
-###### Things done
+lib/options: Add missing semicolon
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+lib/options.nix: Make mkPackageOption more complicated
 
+lib/options: Fix indent. & spacing
+
+lib/options.nix: Remove example and align comment
+
+lib/options: ravenous overuse of arguments
+
+lib/options: Format better
+
+lib/options: Add default examplePath decl
+
+lib/options: Make better mkPackageOption function
+
+lib/options: Remove trailing whitespace
+
+lib/options: Improve mkPackageOptions
+
+lib/options: Remove pkgs prefixing
+Co-authored-by: pennae <82953136+pennae@users.noreply.github.com>
+
+lib/options: Slim down mkPackageOption further
+
+lib/options: mkPackageOption: Add "pkgs." to example
+
+lib/options: mkPackageOption: Make name & pkgs single arguments
+
+lib/options: mkPackageOption: Swap name & pkgs
+
+lib/options: Remove unnecessary import
+Co-authored-by: pennae <82953136+pennae@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155669
-base-commit: cc116a47ef2bc58eb23bf221fc1a9abb6cf5ef48
+ lib/options.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/lib/options.nix b/lib/options.nix
+index 53001a3113f9..b3a011168c3b 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -26,6 +26,7 @@ let
+     take
+     ;
+   inherit (lib.attrsets)
++    attrByPath
+     optionalAttrs
+     ;
+   inherit (lib.strings)
+@@ -99,6 +100,24 @@ rec {
+     type = lib.types.bool;
+   };
+ 
++  /* Creaties an Option attribute set for an option that specifies the
++     package a module should use.
++
++     The argument default is an attribute set path in pkgs.
++  */
++  mkPackageOption = pkgs: name:
++    { default ? [ name ], example ? null }:
++    let default' = if !isList default then [ default ] else default;
++    in mkOption {
++      type = lib.types.package;
++      description = "The ${name} package to use.";
++      default = attrByPath default'
++        (throw "${concatStringsSep "." default'} cannot be found in pkgs") pkgs;
++      defaultText = literalExpression ("pkgs." + concatStringsSep "." default');
++      ${if example != null then "example" else null} = literalExpression
++        (if isList example then "pkgs." + concatStringsSep "." example else example);
++    };
++
+   /* This option accepts anything, but it does not produce any result.
+ 
+      This is useful for sharing a module across different module sets
