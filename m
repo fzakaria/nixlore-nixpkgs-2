@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-freezegun: add pythonImportsCheck
-Date: Wed, 19 Jan 2022 19:06:07 +0000
-Message-ID: <155528.merged.1642619167@nixpkgs.nixlore.dev>
-In-Reply-To: <155528@nixpkgs.nixlore.dev>
-References: <155528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libredirect: add support for `unlink(at)?`, `rmdir`, `mko?stemps?`, `mkd?temp`
+Date: Wed, 19 Jan 2022 19:11:21 +0000
+Message-ID: <155519.rc788060247@nixpkgs.nixlore.dev>
+In-Reply-To: <155519.rc788023598@nixpkgs.nixlore.dev>
+References: <155519@nixpkgs.nixlore.dev> <155519.rc788023598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155528
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155519#discussion_r788060247
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a11d9fcd1f86c7ce1c1f8a25c3bb51789f56ff55.
+> diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
+> @@ -354,3 +361,117 @@ WRAPPER(int, mkdirat)(int dirfd, const char *path, mode_t mode)
+> [...]
+> +    return rmdir_real(rewrite(path, buf));
+> +}
+> +WRAPPER_DEF(rmdir)
+> +
+> +static void copy_temp_wildcard(char * dest, char * src, int suffixlen) {
+> +    int dest_len = strnlen(dest, PATH_MAX);
+> +    int src_len = strnlen(src, PATH_MAX);
+> +    memcpy(dest + dest_len - (6 + suffixlen), src + src_len - (6 + suffixlen), 6);
+
+Ah, makes sense. 👍
