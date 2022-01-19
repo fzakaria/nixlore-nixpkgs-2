@@ -1,26 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgcli: 3.3.0 -> 3.3.1
-Date: Wed, 19 Jan 2022 17:05:01 +0000
-Message-ID: <155570.r857098341@nixpkgs.nixlore.dev>
-In-Reply-To: <155570@nixpkgs.nixlore.dev>
-References: <155570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/options: Add mkPackageOption
+Date: Wed, 19 Jan 2022 17:09:49 +0000
+Message-ID: <155669.rc787965941@nixpkgs.nixlore.dev>
+In-Reply-To: <155669.rc787934617@nixpkgs.nixlore.dev>
+References: <155669@nixpkgs.nixlore.dev> <155669.rc787934617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155570#pullrequestreview-857098341
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155669#discussion_r787965941
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -99,6 +99,20 @@ rec {
+> [...]
+> +       mkPackageOption { name = "foo"; default = pkgs.hello; }
+> +       => { _type = "option"; default = «derivation /nix/store/3r2vg51hlxj3cx5vscp0vkv60bqxkaq0-hello-2.10.drv»; description = "The foo package to use."; example = «derivation /nix/store/3r2vg51hlxj3cx5vscp0vkv60bqxkaq0-hello-2.10.drv»; type = { ... }; }
+> +     */
+> +  mkPackageOption = { name, default, example ? default }:
+> +    mkOption {
+> +      type = lib.types.package;
+> +      description = "The ${name} package to use.";
+> +      inherit default example;
 
-LGTM!
-
-Tested the build successfully on `x86_64-darwin`.
-
-```
-$ /nix/store/lvq9703v05x7xjkaly7w8bagaw19fp4w-pgcli-3.3.1/bin/pgcli --version
-Version: 3.3.1
-```
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+to `lib/options.nix`? no. modules can do weird and wonderful things with their `pkgs`, like taking it from another nixpkgs version entirely.
