@@ -1,63 +1,42 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] dart: 2.14.3 -> 2.15.1
-Date: Wed, 19 Jan 2022 14:07:17 +0000
-Message-ID: <155643.patch.a9ebd6decfdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] yq-go: 4.17.2 -> 4.18.1
+Date: Wed, 19 Jan 2022 14:07:18 +0000
+Message-ID: <155643.patch.a36902286e17@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/a9ebd6decfdb99b7b1445f0bb25ca721ec7ce616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/a36902286e17406c76996ee4525049d4d28ef543
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-22567 and CVE-2021-22568.
-https://github.com/dart-lang/sdk/blob/2.15.1/CHANGELOG.md
 ---
- pkgs/development/interpreters/dart/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/tools/yq-go/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
-index d41c0a3c1f59..366b7df3edd4 100644
---- a/pkgs/development/interpreters/dart/default.nix
-+++ b/pkgs/development/interpreters/dart/default.nix
-@@ -2,7 +2,7 @@
- , lib
- , fetchurl
- , unzip
--, version ? "2.14.3"
-+, version ? "2.15.1"
- , sources ? let
-     base = "https://storage.googleapis.com/dart-archive/channels";
-     x86_64 = "x64";
-@@ -10,24 +10,24 @@
-     aarch64 = "arm64";
-     # Make sure that if the user overrides version parameter they're
-     # also need to override sources, to avoid mistakes
--    version = "2.14.3";
-+    version = "2.15.1";
-   in
-   {
-     "${version}-x86_64-darwin" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-macos-${x86_64}-release.zip";
--      sha256 = "0is4gz99i06yb4jisxcz2c15jqkaz6ayhg9b8zb3s0s8yp59r2iq";
-+      sha256 = "sha256-s6bkwh2m5KdRr/WxWXwItO9YaDpp/HI3xjnS2UHmN+I=";
-     };
-     "${version}-x86_64-linux" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${x86_64}-release.zip";
--      sha256 = "0wg1mnj4qrv22z510032jnwb3z39gvzlrv5wic2ci5mg7316xlya";
-+      sha256 = "sha256-D0XcqlO0CQtpsne4heqaTLOkFYnJEZET4bl4rVXOM18=";
-     };
-     "${version}-i686-linux" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${i686}-release.zip";
--      sha256 = "0gnjk3lh63m0naaw67g9w7wys5cgx2ipzd1dznqnlvxp2vj1gj5p";
-+      sha256 = "sha256-SRq5TtxS+bwCqVxa0U2Zhn8J1Wtm4Onq+3uQS+951sw=";
-     };
-     "${version}-aarch64-linux" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${aarch64}-release.zip";
--      sha256 = "1j7snnf3a0jly85njq8npqikrdhz9lkirhvik1hkpd9sv7qfbvd6";
-+      sha256 = "sha256-iDbClCNDUsxT6K6koc4EQuu7dppTbOfzCVedpQIKI5U=";
-     };
-   }
- }:
+diff --git a/pkgs/development/tools/yq-go/default.nix b/pkgs/development/tools/yq-go/default.nix
+index 59ba7ca8db4e..5d0108083655 100644
+--- a/pkgs/development/tools/yq-go/default.nix
++++ b/pkgs/development/tools/yq-go/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "yq-go";
+-  version = "4.17.2";
++  version = "4.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mikefarah";
+     repo = "yq";
+     rev = "v${version}";
+-    sha256 = "sha256-jfb/r4Z8i23A0e4cJqZoG2TPXGVFOf64FfnZy/keAeQ=";
++    sha256 = "sha256-1jPYrZgA1Sg8Cvhfd7BULcpePHH/Buczvgu92KrkSg8=";
+   };
+ 
+-  vendorSha256 = "sha256-0eaD4oT6DyCWkJ0He4A7ysOEJD8CtFH6diQYBuEOoIk=";
++  vendorSha256 = "sha256-5GPSyBWiQZ7Yb//JjPyamqvoeMdhvtuKpzOJZVjSREw=";
+ 
+   doCheck = false;
+ 
