@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 110: binutils-2.35.2: 1 advisory [7.8]
-Date: Wed, 19 Jan 2022 09:49:55 +0000
-Message-ID: <155315.closed.1642585795@nixpkgs.nixlore.dev>
-In-Reply-To: <155315@nixpkgs.nixlore.dev>
-References: <155315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rucredstash: init at 0.9.0
+Date: Wed, 19 Jan 2022 09:58:43 +0000
+Message-ID: <155135.rc787566339@nixpkgs.nixlore.dev>
+In-Reply-To: <155135.rc786566378@nixpkgs.nixlore.dev>
+References: <155135@nixpkgs.nixlore.dev> <155135.rc786566378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155315
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155135#discussion_r787566339
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/security/rucredstash/default.nix b/pkgs/tools/security/rucredstash/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    repo = "rucredstash";
+> +    rev = "v${version}";
+> +    sha256 = "1jwsj2y890nxpgmlfbr9hms2raspp5h89ykzsh014mf7lb3yxzwg";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ openssl ]
+> +    ++ lib.optionals stdenv.isDarwin [ Security ];
+
+Thanks, done.
