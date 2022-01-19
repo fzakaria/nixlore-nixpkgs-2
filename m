@@ -1,47 +1,67 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] radicale: 3.1.0 -> 3.1.3
-Date: Wed, 19 Jan 2022 22:13:48 +0000
-Message-ID: <155742.patch.415b274a6b3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] etesync-dav: 0.30.8 -> 0.32.1
+Date: Wed, 19 Jan 2022 22:13:49 +0000
+Message-ID: <155742.patch.7c8f56fc1789@nixpkgs.nixlore.dev>
 In-Reply-To: <155742@nixpkgs.nixlore.dev>
 References: <155742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155742/commits/415b274a6b3e104bc4b4bcff5c47f08eec4b8fe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155742/commits/7c8f56fc17894d50f7c162a2358d32f791fd65dc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Kozea/Radicale/blob/v3.1.3/CHANGELOG.md
+https://github.com/etesync/etesync-dav/blob/v0.32.1/ChangeLog.md
 ---
- pkgs/servers/radicale/3.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../applications/misc/etesync-dav/default.nix | 30 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/radicale/3.x.nix b/pkgs/servers/radicale/3.x.nix
-index 9922b98a827b..443e54433f1c 100644
---- a/pkgs/servers/radicale/3.x.nix
-+++ b/pkgs/servers/radicale/3.x.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/misc/etesync-dav/default.nix b/pkgs/applications/misc/etesync-dav/default.nix
+index 3acb493c1c04..aa290632748e 100644
+--- a/pkgs/applications/misc/etesync-dav/default.nix
++++ b/pkgs/applications/misc/etesync-dav/default.nix
+@@ -1,20 +1,36 @@
+-{ lib, stdenv, python3Packages, radicale3 }:
++{ lib
++, stdenv
++, python3
++, radicale3
++}:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "radicale";
--  version = "3.1.0";
-+  version = "3.1.3";
+-python3Packages.buildPythonApplication rec {
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      flask_wtf = super.flask_wtf.overridePythonAttrs (old: rec {
++        version = "0.15.1";
++        src = old.src.override {
++          inherit version;
++          sha256 = "ff177185f891302dc253437fe63081e7a46a4e99aca61dfe086fb23e54fff2dc";
++        };
++      });
++    };
++  };
++in python.pkgs.buildPythonApplication rec {
+   pname = "etesync-dav";
+-  version = "0.30.8";
++  version = "0.32.1";
  
-   src = fetchFromGitHub {
-     owner = "Kozea";
-     repo = "Radicale";
-     rev = "v${version}";
--    hash = "sha256-LtPv+3FQMGC2YP2+1cSPZVUIzrUhteJTl58+JdvGcQg=";
-+    hash = "sha256-a1oapCktJPvNO+MTsB9COtxSFB/ZIZvJiuqX+s+lncY=";
+-  src = python3Packages.fetchPypi {
++  src = python.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-HBLQsq3B6TMdcnUt8ukbk3+S0Ed44+gePkpuGZ2AyC4=";
++    sha256 = "a4e2ee83932755d29ac39c1e74005ec289880fd2d4d2164f09fe2464a294d720";
    };
  
-   postPatch = ''
-@@ -36,6 +36,6 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://radicale.org/v3.html";
-     description = "CalDAV and CardDAV server";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ dotlambda ];
-+    maintainers = with maintainers; [ dotlambda erictapen ];
-   };
- }
+-  propagatedBuildInputs = with python3Packages; [
++  propagatedBuildInputs = with python.pkgs; [
+     etebase
+     etesync
+     flask
+     flask_wtf
+-    radicale3
++    (python.pkgs.toPythonModule (radicale3.override { python3 = python; }))
+   ];
+ 
+   doCheck = false;
