@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgcli: 3.3.0 -> 3.3.1
-Date: Wed, 19 Jan 2022 20:40:30 +0000
-Message-ID: <155570.merged.1642624830@nixpkgs.nixlore.dev>
-In-Reply-To: <155570@nixpkgs.nixlore.dev>
-References: <155570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2021.12.3 -> 2022.1.1
+Date: Wed, 19 Jan 2022 20:43:24 +0000
+Message-ID: <155607.merged.1642625004@nixpkgs.nixlore.dev>
+In-Reply-To: <155607@nixpkgs.nixlore.dev>
+References: <155607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155570
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155607
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb2c87ec848fe7fc6ff0bffea29210a65b0b1d3e.
+Merged into master as 3b9bc35fd535cac22e55a3bab3b8e21cdb07244f.
