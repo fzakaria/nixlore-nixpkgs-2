@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.awsiotpythonsdk: 1.4.9 -> 1.5.0
-Date: Wed, 19 Jan 2022 19:19:44 +0000
-Message-ID: <155611.r857245679@nixpkgs.nixlore.dev>
-In-Reply-To: <155611@nixpkgs.nixlore.dev>
-References: <155611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swagger-codegen3: 3.0.31 -> 3.0.32
+Date: Wed, 19 Jan 2022 19:20:12 +0000
+Message-ID: <155654.c1016790579@nixpkgs.nixlore.dev>
+In-Reply-To: <155654@nixpkgs.nixlore.dev>
+References: <155654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155611#pullrequestreview-857245679
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155654#issuecomment-1016790579
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 155654` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-`expliot` is already broken.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- swagger-codegen3
