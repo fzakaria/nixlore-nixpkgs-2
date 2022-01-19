@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python310Packages.aioesphomeapi: 10.8.0 -> 10.8.1
-Date: Wed, 19 Jan 2022 14:06:56 +0000
-Message-ID: <155643.patch.c2d49ebbaa30@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] tailscale: 1.20.2 -> 1.20.3
+Date: Wed, 19 Jan 2022 14:06:57 +0000
+Message-ID: <155643.patch.8804d87bd35f@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/c2d49ebbaa30b7f5175b09258dd9c6951d7a69ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/8804d87bd35f52f81d964061457f14a39ee861c5
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
+ pkgs/servers/tailscale/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index e0f1b1df3c77..a10a84a0425e 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index ee768981f9bc..e3852931d18f 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "10.8.0";
-+  version = "10.8.1";
-   format = "setuptools";
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.20.2";
++  version = "1.20.3";
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "esphome";
-     repo = pname;
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
      rev = "v${version}";
--    sha256 = "1349b2as6r3m9sxlfss8plzafn31kf3rihwa58b4f7cmc4dhb2s8";
-+    sha256 = "1hi312gvkrmcxhrc8s3zxwbh87hakd42k5hk7c3xqilc4in3d5dv";
+-    sha256 = "sha256-uW/C4Bks7qGJEQhPoqd2LSk8MAD9gcDRsJbbowgsSuY=";
++    sha256 = "sha256-6ZiMkid5RneOIlDDSDkB8m0nAywZEUCJ96qveE2l53k=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
