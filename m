@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vale: 2.13.0 -> 2.14.0
-Date: Wed, 19 Jan 2022 11:35:04 +0000
-Message-ID: <155574.merged.1642592104@nixpkgs.nixlore.dev>
-In-Reply-To: <155574@nixpkgs.nixlore.dev>
-References: <155574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux config: enable Landlock LSM
+Date: Wed, 19 Jan 2022 11:37:32 +0000
+Message-ID: <155606.merged.1642592252@nixpkgs.nixlore.dev>
+In-Reply-To: <155606@nixpkgs.nixlore.dev>
+References: <155606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155574
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155606
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ecef720778def5994a5a80aa4a3fbc88306e9f6.
+Merged into master as c392f1e9cbd48d80f08cc7289bc1b71e382ecf23.
