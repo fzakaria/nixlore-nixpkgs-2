@@ -1,23 +1,29 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcc: 0.23.0 -> 0.24.0
-Date: Wed, 19 Jan 2022 23:17:23 +0000
-Message-ID: <155080.c1016958733@nixpkgs.nixlore.dev>
-In-Reply-To: <155080@nixpkgs.nixlore.dev>
-References: <155080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_5: init at 5.0
+Date: Wed, 19 Jan 2022 23:31:58 +0000
+Message-ID: <155484.rc788231000@nixpkgs.nixlore.dev>
+In-Reply-To: <155484.rc788092293@nixpkgs.nixlore.dev>
+References: <155484@nixpkgs.nixlore.dev> <155484.rc788092293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155080#issuecomment-1016958733
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155484#discussion_r788231000
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Adding @vcunat to Ccs as he took part of upstream release discussion)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16363,12 +16363,15 @@ with pkgs;
+> [...]
+> +  };
+>  
+>    # Aliases
+>    ffmpeg_3 = ffmpeg_3_4;
+>    # Please make sure this is updated to the latest version on the next major
+>    # update to ffmpeg
+> -  ffmpeg = ffmpeg_4;
+> +  ffmpeg = ffmpeg_5;
 
-So upstream will release 0.7 "in a few weeks", I see three ways forward:
- - least work would be to just wait for it, update libbpf and bcc and deal with any package that might no longer work as usual (there's no API removal, just deprecation warnings that I can see, so should be OK)
- - update libbpf now with a pre-0.7 version from git; since I didn't see API breakage it should work but we're taking a bit more risks, and I can't test everything (e.g. dpdk)
- - add a new libbpf_git package just for bcc/bpftrace for now, and remove it again when release is made. When libbpf 1.0 is released the deprecated functions will be removed (from the release plans issue 0.7 and possibly 0.8 will mostly be compatible leaving time for users to use new APIs), so we might need to split libbpf users at this point.
+Yup, that's why I targeted staging. I wanted to bump it and see what broke - my laptop isn't powerful enough to rebuild everything.
 
-Looking at the bcc release notes for 0.24: https://github.com/iovisor/bcc/releases the main takeaway seems to be linux 5.16 support, we're still at 5.10 for default kernel so it might be OK to wait a bit?
-Happy to go with anything, what do you think?
+I'll drop the later two commits and re-send them in another PR
