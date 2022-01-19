@@ -1,37 +1,41 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libreswan: 4.5 -> 4.6
-Date: Wed, 19 Jan 2022 21:47:45 +0000
-Message-ID: <155734.patch.5a0b189af669@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/libreswan: fixup 739c51ae4ef
+Date: Wed, 19 Jan 2022 21:47:46 +0000
+Message-ID: <155734.patch.0c995115ddea@nixpkgs.nixlore.dev>
 In-Reply-To: <155734@nixpkgs.nixlore.dev>
 References: <155734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155734/commits/5a0b189af669f684f5c34351ffa4660e7e493f5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155734/commits/0c995115ddea1ad1889b1d285f83e2a80d91639c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit edd7f7c6e180cbb2bcee4b61586a4a4e199e48b7)
+(cherry picked from commit 741a585052c99be0bf2633c6195be57a464b962e)
 ---
- pkgs/tools/networking/libreswan/default.nix | 4 ++--
+ nixos/tests/libreswan.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
-index 766a1030fd7e..d384fbf680a0 100644
---- a/pkgs/tools/networking/libreswan/default.nix
-+++ b/pkgs/tools/networking/libreswan/default.nix
-@@ -42,11 +42,11 @@ in
+diff --git a/nixos/tests/libreswan.nix b/nixos/tests/libreswan.nix
+index 56ab908aed9a..ff3d2344a679 100644
+--- a/nixos/tests/libreswan.nix
++++ b/nixos/tests/libreswan.nix
+@@ -89,7 +89,7 @@ in
+           """
+           Sends a message as Alice to Bob
+           """
+-          bob.execute("nc -lu ::0 1234 >/tmp/msg >&2 &")
++          bob.execute("nc -lu ::0 1234 >/tmp/msg &")
+           alice.sleep(1)
+           alice.succeed(f"echo '{msg}' | nc -uw 0 bob 1234")
+           bob.succeed(f"grep '{msg}' /tmp/msg")
+@@ -100,7 +100,7 @@ in
+           Starts eavesdropping on Alice and Bob
+           """
+           match = "src host alice and dst host bob"
+-          eve.execute(f"tcpdump -i br0 -c 1 -Avv {match} >/tmp/log >&2 &")
++          eve.execute(f"tcpdump -i br0 -c 1 -Avv {match} >/tmp/log &")
  
- stdenv.mkDerivation rec {
-   pname = "libreswan";
--  version = "4.5";
-+  version = "4.6";
  
-   src = fetchurl {
-     url = "https://download.libreswan.org/${pname}-${version}.tar.gz";
--    sha256 = "18whvmaxqfmaqbmq72calyzk21wyvxa0idddcsxd8x36vhdza0q7";
-+    sha256 = "1zsnsfx18pf5dy1p4jva2sfl0bdfx5y9ls54f9bp70m64r46yf96";
-   };
- 
-   strictDeps = true;
+       start_all()
