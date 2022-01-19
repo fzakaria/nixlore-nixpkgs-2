@@ -1,25 +1,19 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "astrojhgu" <astrojhgu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] programs.ssh.knownHosts.<name>.hostNames -> extraHostNames
-Date: Wed, 19 Jan 2022 13:06:30 +0000
-Message-ID: <155517.rc787725433@nixpkgs.nixlore.dev>
-In-Reply-To: <155517.rc787133637@nixpkgs.nixlore.dev>
-References: <155517@nixpkgs.nixlore.dev> <155517.rc787133637@nixpkgs.nixlore.dev>
+Subject: Re: Failed to upgrade caused by `gnome.vte`
+Date: Wed, 19 Jan 2022 13:13:06 +0000
+Message-ID: <155549.c1016452993@nixpkgs.nixlore.dev>
+In-Reply-To: <155549@nixpkgs.nixlore.dev>
+References: <155549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155517#discussion_r787725433
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155549#issuecomment-1016452993
+X-GitHub-Login: astrojhgu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-> @@ -269,10 +267,10 @@ in
->        [ { assertion = cfg.forwardX11 -> cfg.setXAuthLocation;
->            message = "cannot enable X11 forwarding without setting XAuth location";
->          }
-> -      ] ++ flip mapAttrsToList cfg.knownHosts (name: data: {
-> -        assertion = (data.publicKey == null && data.publicKeyFile != null) ||
-> -                    (data.publicKey != null && data.publicKeyFile == null);
-> -        message = "knownHost ${name} must contain either a publicKey or publicKeyFile";
+> try with --show-trace to pinpoint where it's at.
 
-ah! yeah, that sounds good. then eventually we can remove `hostNames`, maybe in 22.11 or so. :+1:
+I past the show trace result in the attached file
+
+[trace.md](https://github.com/NixOS/nixpkgs/files/7897341/trace.md)
