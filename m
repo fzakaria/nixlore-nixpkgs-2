@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: librsync-0.9.7: 1 advisory
-Date: Sun, 09 Jan 2022 16:52:36 +0000
-Message-ID: <90877.closed.1641747156@nixpkgs.nixlore.dev>
-In-Reply-To: <90877@nixpkgs.nixlore.dev>
-References: <90877@nixpkgs.nixlore.dev>
+Subject: Re: Characters from Zapf Dingbats in PDF are not rendered (poppler/fontconfig)
+Date: Wed, 19 Jan 2022 03:24:36 +0000
+Message-ID: <90705.c1016043617@nixpkgs.nixlore.dev>
+In-Reply-To: <90705@nixpkgs.nixlore.dev>
+References: <90705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90877
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90705#issuecomment-1016043617
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+There is already [enableGhostscriptFonts](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/fonts/ghostscript.nix), maybe setting that is enough.
