@@ -1,46 +1,39 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] spot: 0.3.0 -> 0.3.1
-Date: Wed, 19 Jan 2022 14:06:16 +0000
-Message-ID: <155643.patch.4e8deff9c86d@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python310Packages.sagemaker: 2.73.0 -> 2.74.0
+Date: Wed, 19 Jan 2022 14:06:17 +0000
+Message-ID: <155643.patch.eff0fc087cda@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/4e8deff9c86da7d44c4d38dfb839cf480bd36bf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/eff0fc087cdaeb4360e529d313436ec6bd64f27f
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xou816/spot/releases/tag/0.3.1
 ---
- pkgs/applications/audio/spot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/spot/default.nix b/pkgs/applications/audio/spot/default.nix
-index e91cc9cc0207..3fe3b0d06d31 100644
---- a/pkgs/applications/audio/spot/default.nix
-+++ b/pkgs/applications/audio/spot/default.nix
-@@ -21,19 +21,19 @@
+diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
+index 1caa20b38511..20da548c0e67 100644
+--- a/pkgs/development/python-modules/sagemaker/default.nix
++++ b/pkgs/development/python-modules/sagemaker/default.nix
+@@ -17,14 +17,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "spot";
--  version = "0.3.0";
-+  version = "0.3.1";
+ buildPythonPackage rec {
+   pname = "sagemaker";
+-  version = "2.73.0";
++  version = "2.74.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "xou816";
-     repo = "spot";
-     rev = version;
--    hash = "sha256-An9PJsuXZkvJhP67cisWxFd2dpky53EY/xcR6StgWFY=";
-+    hash = "sha256-uZzylK9imEazwC/ogsDO8ZBvByE5/SNSV+mIlp7Z9Ww=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6735874a29aefc1e989a132a2e24945e5b0d057d8b297a2da695cf8421a78810";
++    sha256 = "14215f5077151a7f32ca048ff7fad63c977d7cdeadc93d93c8957efbe3c89ba6";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-2qMmPIBoZS6WT06VzCmnYWaIfLzWN2HUvk7y9GKuuXg=";
-+    hash = "sha256-v5xdlsI6OlEpCYOTFePTyI8BkIrAwT6FR2JwiRTGgOA=";
-   };
- 
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
