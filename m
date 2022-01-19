@@ -1,17 +1,15 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.1.3 -> 1.1.4
-Date: Wed, 19 Jan 2022 19:10:10 +0000
-Message-ID: <155701.r857235428@nixpkgs.nixlore.dev>
-In-Reply-To: <155701@nixpkgs.nixlore.dev>
-References: <155701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cwcwidth: 0.1.4 -> 0.1.6
+Date: Wed, 19 Jan 2022 19:10:30 +0000
+Message-ID: <155662.r857235737@nixpkgs.nixlore.dev>
+In-Reply-To: <155662@nixpkgs.nixlore.dev>
+References: <155662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155701#pullrequestreview-857235428
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155662#pullrequestreview-857235737
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
+Already part of #154969.
