@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 8.2.3877 -> 8.2.4053
-Date: Wed, 19 Jan 2022 09:34:20 +0000
-Message-ID: <154416.closed.1642584860@nixpkgs.nixlore.dev>
-In-Reply-To: <154416@nixpkgs.nixlore.dev>
-References: <154416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-basic-release-checks: Print trace on lib.warn
+Date: Wed, 19 Jan 2022 12:26:42 +0000
+Message-ID: <154275.merged.1642595202@nixpkgs.nixlore.dev>
+In-Reply-To: <154275@nixpkgs.nixlore.dev>
+References: <154275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154416
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154275
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b77b529e4bb68ef34f1b4d770baf0159c7477bdd.
