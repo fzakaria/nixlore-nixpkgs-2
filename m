@@ -1,43 +1,59 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.sigrok: init at 0.5.1
-Date: Wed, 19 Jan 2022 12:40:01 +0000
-Message-ID: <155625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsigrok: take unversioned python argument
+Date: Wed, 19 Jan 2022 12:40:02 +0000
+Message-ID: <155625.patch.97052019cdbb@nixpkgs.nixlore.dev>
+In-Reply-To: <155625@nixpkgs.nixlore.dev>
+References: <155625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155625/commits/97052019cdbb70f95a33f28632700bedf8e898b1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`nix-shell -p "python3.withPackages (p: [ p.sigrok ])" --run "python -c 'import sigrok'" -I nixpkgs=.`
-
-cc @cyber-murmel
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+libsigrok can be built with different python versions which we want to
+use for integrating it into python*Packages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155625
-base-commit: fbe1ed2f8a5dbd36a93545a3bbbd0f3964d7ac33
+ pkgs/development/tools/libsigrok/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix              | 5 ++++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/libsigrok/default.nix b/pkgs/development/tools/libsigrok/default.nix
+index 9db3df428232..5a11db8b3b94 100644
+--- a/pkgs/development/tools/libsigrok/default.nix
++++ b/pkgs/development/tools/libsigrok/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, pkg-config, libzip, glib, libusb1, libftdi1, check
+-, libserialport, librevisa, doxygen, glibmm, python3
++, libserialport, librevisa, doxygen, glibmm, python
+ , version ? "0.5.1", sha256 ? "171b553dir5gn6w4f7n37waqk62nq2kf1jykx4ifjacdz5xdw3z4", doInstallCheck ? true
+ }:
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     sha256 = "14sd8xqph4kb109g073daiavpadb20fcz7ch1ipn0waz7nlly4sw";
+   };
+ 
+-  nativeBuildInputs = [ doxygen pkg-config python3 ];
++  nativeBuildInputs = [ doxygen pkg-config python ];
+   buildInputs = [ libzip glib libusb1 libftdi1 check libserialport librevisa glibmm ];
+ 
+   strictDeps = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 77500d7fbaf6..9c8d589a3648 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14529,9 +14529,12 @@ with pkgs;
+ 
+   libstdcxx5 = callPackage ../development/libraries/gcc/libstdc++/5.nix { };
+ 
+-  libsigrok = callPackage ../development/tools/libsigrok { };
++  libsigrok = callPackage ../development/tools/libsigrok {
++    python = python3;
++  };
+   # old version:
+   libsigrok_0_3 = libsigrok.override {
++    python = python3;
+     version = "0.3.0";
+     sha256 = "0l3h7zvn3w4c1b9dgvl3hirc4aj1csfkgbk87jkpl7bgl03nk4j3";
+     doInstallCheck = false;
