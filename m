@@ -1,25 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] programs.ssh.knownHosts.<name>.hostNames -> extraHostNames
-Date: Wed, 19 Jan 2022 10:23:54 +0000
-Message-ID: <155517.rc787592451@nixpkgs.nixlore.dev>
-In-Reply-To: <155517.rc787133637@nixpkgs.nixlore.dev>
-References: <155517@nixpkgs.nixlore.dev> <155517.rc787133637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix MTP support on KDE Plasma and Dolphin
+Date: Wed, 19 Jan 2022 10:34:36 +0000
+Message-ID: <155405.c1016300957@nixpkgs.nixlore.dev>
+In-Reply-To: <155405@nixpkgs.nixlore.dev>
+References: <155405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155517#discussion_r787592451
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155405#issuecomment-1016300957
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-> @@ -269,10 +267,10 @@ in
->        [ { assertion = cfg.forwardX11 -> cfg.setXAuthLocation;
->            message = "cannot enable X11 forwarding without setting XAuth location";
->          }
-> -      ] ++ flip mapAttrsToList cfg.knownHosts (name: data: {
-> -        assertion = (data.publicKey == null && data.publicKeyFile != null) ||
-> -                    (data.publicKey != null && data.publicKeyFile == null);
-> -        message = "knownHost ${name} must contain either a publicKey or publicKeyFile";
-
-an `extraHostNames` that's merged with the submodule name sounds good. doesn't break (presumably) most current uses as well, which is always a great plus :)
+Indeed, `/run/current-system/share/dbus-1/services/org.kde.kmtpd5.service` contains kio-extras instead of kio. Also, the file in the derivation itself seems  to not have changed (despite requiring a rebuild)
