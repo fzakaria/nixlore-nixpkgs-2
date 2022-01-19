@@ -1,23 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdm: init at 1.12.6
-Date: Wed, 19 Jan 2022 13:57:16 +0000
-Message-ID: <155390.c1016490175@nixpkgs.nixlore.dev>
-In-Reply-To: <155390@nixpkgs.nixlore.dev>
-References: <155390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] (r)discount: use deterministic mangling
+Date: Wed, 19 Jan 2022 14:06:07 +0000
+Message-ID: <155492.merged.1642601167@nixpkgs.nixlore.dev>
+In-Reply-To: <155492@nixpkgs.nixlore.dev>
+References: <155492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155390#issuecomment-1016490175
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155492
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Rebase onto python-unstable, force-push … and _at the same time_ change the target branch of this pull request to `python-unstable` in the upper right corner. If you succeed this will be a quiet change, if not you will likely ping a large number of people. smile
-
-Ha, well, I did this:
-
-```
-gh pr edit -B python-unstable && git push -f
-```
-
-in an attempt to do both as simultaneous as possible 😅 .
+Merged into master as 87875829d49179ae76ca70bb1661872d818cf008.
