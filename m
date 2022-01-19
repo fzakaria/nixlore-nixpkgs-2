@@ -1,54 +1,41 @@
-From: "astrojhgu" <astrojhgu@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Failed to upgrade caused by `gnome.vte`
-Date: Wed, 19 Jan 2022 02:13:53 +0000
-Message-ID: <155549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] programs.ssh.knownHosts.<name>.hostNames -> extraHostNames
+Date: Wed, 19 Jan 2022 02:20:01 +0000
+Message-ID: <155517.rc787298376@nixpkgs.nixlore.dev>
+In-Reply-To: <155517.rc787133637@nixpkgs.nixlore.dev>
+References: <155517@nixpkgs.nixlore.dev> <155517.rc787133637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155549
-X-GitHub-Login: astrojhgu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155517#discussion_r787298376
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Failed to upgrade with `nixos-rebuild boot --upgrade` in unstable channel.
+> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+> @@ -269,10 +267,10 @@ in
+>        [ { assertion = cfg.forwardX11 -> cfg.setXAuthLocation;
+>            message = "cannot enable X11 forwarding without setting XAuth location";
+>          }
+> -      ] ++ flip mapAttrsToList cfg.knownHosts (name: data: {
+> -        assertion = (data.publicKey == null && data.publicKeyFile != null) ||
+> -                    (data.publicKey != null && data.publicKeyFile == null);
+> -        message = "knownHost ${name} must contain either a publicKey or publicKeyFile";
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```
-sudo nixos-rebuild boot --upgrade
-```
-### Expected behavior
-The upgrading should be proceeded normally
+Ohhh... Now I see how it was being used. Hm.... now that I see that it doesn't seem as unreasonable to me.
 
-### Screenshots
+ Maybe the way to do it is have `extraHostNames` instead of `hostNames`, and always include the module name in there. Anyways, I'm making the changes you suggested and we can keep discussing how is the best way to go about it.
+ 
+ Or honestly even just changing this example:
+ ```
+myhost2 = {
+   hostNames = [ "myhost2" ];
+   publicKeyFile = ./pubkeys/myhost2_ssh_host_dsa_key.pub;
+};
 ```
-$> sudo nixos-rebuild boot --upgrade
-unpacking channels...
-building Nix...
-building the system configuration...
-trace: warning: findutils locate does not support pruning by directory component
-error: The ‘gnome.vte’ alias was removed on 2022-01-13. Please use ‘pkgs.vte’ directly.
-(use '--show-trace' to show detailed location information)
+to
 ```
-### Additional context
-Even though I had already removed all `gnome`-related items in my `/etc/nixos/configuration.nix`
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ sudo nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.91, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.1`
- - channels(root): `"nixos-22.05pre346355.d5dae6569ea"`
- - channels(astrojhgu): `"android, nixos-21.11pre329341.9e70e9f732f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+myhost2 = {
+   publicKeyFile = ./pubkeys/myhost2_ssh_host_dsa_key.pub;
+};
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/155549
