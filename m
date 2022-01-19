@@ -1,40 +1,37 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] pokerth, pokerth-server: pin to boost16x to fix build
-Date: Wed, 19 Jan 2022 14:06:52 +0000
-Message-ID: <155643.patch.a175820f63c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] thunderbird-unwrapped: 91.5.0 -> 91.5.1
+Date: Wed, 19 Jan 2022 14:06:53 +0000
+Message-ID: <155643.patch.16a14fbc1342@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/a175820f63c00a7eb1b18c654aa5ad0f2b98c8b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/16a14fbc13425d087dd2d948ddc6df9e9c715489
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking issue: #151469
 ---
- pkgs/top-level/all-packages.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 77dc90840a84..2a8606b468b5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31112,9 +31112,14 @@ with pkgs;
- 
-   pong3d = callPackage ../games/pong3d { };
- 
--  pokerth = libsForQt5.callPackage ../games/pokerth { };
-+  pokerth = libsForQt5.callPackage ../games/pokerth {
-+    boost = boost16x;
-+  };
- 
--  pokerth-server = libsForQt5.callPackage ../games/pokerth { target = "server"; };
-+  pokerth-server = libsForQt5.callPackage ../games/pokerth {
-+    boost = boost16x;
-+    target = "server";
-+  };
- 
-   powermanga = callPackage ../games/powermanga { };
- 
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index c9cc9f901a33..e373c443ea57 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -10,12 +10,12 @@ in
+ rec {
+   thunderbird = common rec {
+     pname = "thunderbird";
+-    version = "91.5.0";
++    version = "91.5.1";
+     application = "comm/mail";
+     binaryName = pname;
+     src = fetchurl {
+       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+-      sha512 = "e1cafbd99e67e8fef346e936890a22aeadded4aa8be604607535ae933251bc1b2a3b56c2b62045b3d37ecb09999adb746157df188d1a32dfe75685f3af959b7d";
++      sha512 = "5939e09b143e440efa906d95cda06826bd3a73b2edde5eed86229b8a0e4d1434519059f37d319d26978d7eea9b3906c5e1c1543a2bc2465625d5ab5438855717";
+     };
+     patches = [
+       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
