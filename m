@@ -1,42 +1,48 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.57 -> 1.0.0-beta
-Date: Wed, 19 Jan 2022 15:23:36 +0000
-Message-ID: <155591.r856956321@nixpkgs.nixlore.dev>
-In-Reply-To: <155591@nixpkgs.nixlore.dev>
-References: <155591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Provide NSS modules globally, make nscd unnecessary (v2)
+Date: Wed, 19 Jan 2022 15:26:14 +0000
+Message-ID: <155655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155591#pullrequestreview-856956321
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155655
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a follow-up to https://github.com/NixOS/nixpkgs/pull/138178 ([diff](https://gist.github.com/erikarvstedt/9362ee4b7961129ea618e8e39c5b1b41)) which fixes the binary incompatibilities of the original PR.
 
-```
-1 package built:
-pijul
+This PR allows glibc client binaries to access NSS modules configured via `system.nssModules` without nscd.
+nscd has significant caching bugs and causes friction in general (#95107, #154928).
+For details about nscd bugs, see issue [`DNS responses are cached`](https://github.com/NixOS/nixpkgs/issues/135888) and the [Fedora nscd deprecation notes](https://fedoraproject.org/wiki/Changes/DeprecateNSCD#Benefit_to_Fedora).
 
-$ nix-shell /home/fabian/.cache/nixpkgs-review/pr-155591/shell.nix
+Some services set `LD_LIBRARY_PATH` to allow running them without nscd. These workarounds are now obsolete and are removed by this PR.
 
-[nix-shell:~]$ cd ~/Development/Open/
+### Implementation
 
-[nix-shell:~/Development/Open]$ rm -r pijul/
+Provide global NSS modules at `/run/nss-modules-${word_size}-${glibc_version}/lib` (e.g. `/run/nss-modules-64-2.34/lib`) and patch glibc to use this path.
+The versioning suffix ensures that only binary compatible glibc client binaries will use this path.
 
-[nix-shell:~/Development/Open]$ pijul clone fabian@ssh.pijul.com:pijul/pijul
-Downloading changes [==================================================] 756/756                                                                 
-           Applying [==================================================] 756/756                                                                 
- Completing changes [                                                  ] 0/0                                                                   
+Repo [erikarvstedt/check-glibc-compatibilities](https://github.com/erikarvstedt/check-glibc-compatibilities/) shows that different NSS modules and glibc clients are compatible with each other, as long as they share the same minor glibc release (e.g. `2.34`).
 
-[nix-shell:~/Development/Open]$ cd pijul/
+Because the patched code region is never inlined, the patch affects all binaries that dynamically link glibc. This includes binaries prebuilt with a non-nixpkgs libc that are processed with `patchelf` (like `slack`).
 
-[nix-shell:~/Development/Open/pijul]$ ls
-Cargo.lock  Cargo.toml  COPYING      flake.lock  libpijul      pijul         README.md     shell.nix
-Cargo.nix   contrib     default.nix  flake.nix   oldshell.nix  pijul-macros  rustfmt.toml
+### Todo
+- nscd is still enabled to provide NSS modules for binaries with non-system glibc versions and for 32-bit binaries on 64-bit hosts.
+  In light of its defects and lack of maintenance, it might be sensible to disable nscd by default.
+  Note: `unscd` is no replacement for nscd because it [doesn't implement](https://github.com/bytedance/unscd/blob/3a4df8de6723bc493e9cd94bb3e3fd831e48b8ca/nscd.c#L615-L621) all nsswitch functions ([src thread](https://github.com/NixOS/nixpkgs/pull/124019#issuecomment-856228888)).
+- We'll add release notes for this PR as soon as it reaches community consensus.
+- To support 32-bit binaries on 64-bit hosts without nscd, we could add options analogous to [`opengl.driSupport32Bit`](https://github.com/NixOS/nixpkgs/blob/610d4ea2750e064bf34b33fa38cb671edd893d3d/nixos/modules/hardware/opengl.nix#L60) and [`opengl.extraPackages32`](https://github.com/NixOS/nixpkgs/blob/610d4ea2750e064bf34b33fa38cb671edd893d3d/nixos/modules/hardware/opengl.nix#L99). As a minimum, `systemd` NSS modules should be provided. This can be addressed in another PR.
 
-[nix-shell:~/Development/Open/pijul]$ pijul --version
-pijul 1.0.0-beta
-```
+### Appendix
+Fixes: #135888
+Fixes: #105353
+Fixes: #55276
+Cc: [#52411 (comment)](https://github.com/NixOS/nixpkgs/issues/52411#issuecomment-757347201)
+Closes: #111194
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+This PR is co-authored by @flokli.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155655
+base-commit: 8b414d838dda52a896ab07beb8683ba9c4c8e5ba
