@@ -1,15 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 110: sssd-2.6.0: 1 advisory [8.8]
-Date: Wed, 19 Jan 2022 09:23:48 +0000
-Message-ID: <155351.closed.1642584228@nixpkgs.nixlore.dev>
-In-Reply-To: <155351@nixpkgs.nixlore.dev>
-References: <155351@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 110: postgresql-9.6.24: 3 advisories [8.8]
+Date: Wed, 19 Jan 2022 09:43:03 +0000
+Message-ID: <155346.c1016257215@nixpkgs.nixlore.dev>
+In-Reply-To: <155346@nixpkgs.nixlore.dev>
+References: <155346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155346#issuecomment-1016257215
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The first and last issues are fixed in 9.6.21, and the second CVE is disputed (because it is intended functionality).
