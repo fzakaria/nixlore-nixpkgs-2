@@ -1,48 +1,49 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Luca Fulchir" <luker@fenrirproject.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_20/23]_gmic-qt:_2.7.1_=E2=86=92_3.0.0?=
-Date: Wed, 19 Jan 2022 21:37:03 +0000
-Message-ID: <155728.patch.ba256ccaa8a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] pynut2: init at 2.1.2
+Date: Wed, 19 Jan 2022 21:37:04 +0000
+Message-ID: <155728.patch.9309a5aad9fb@nixpkgs.nixlore.dev>
 In-Reply-To: <155728@nixpkgs.nixlore.dev>
 References: <155728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155728/commits/ba256ccaa8a48ab0c511be6697ea62c9dd902cc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155728/commits/9309a5aad9fb4affe3dfc9bd46b6e7c01cc41698
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://gmic.eu/gmic300/
-- https://discuss.pixls.us/t/release-of-gmic-3-0/17226#from-299-to-300-3
----
- pkgs/tools/graphics/gmic-qt/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Tests completely broken on source
 
-diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
-index c8c2abe769c0..8cc39c1f44af 100644
---- a/pkgs/tools/graphics/gmic-qt/default.nix
-+++ b/pkgs/tools/graphics/gmic-qt/default.nix
-@@ -92,12 +92,6 @@ mkDerivation rec {
-     sha256 = "nENXumOArRAHENqnBUjM7m+I5hf/WAFTVfm6cJgnv+0=";
-   };
+Signed-off-by: Luca Fulchir <luker@fenrirproject.org>
+---
+ pkgs/development/python-modules/pynut2/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pynut2/default.nix b/pkgs/development/python-modules/pynut2/default.nix
+index 11313dcadc69..a530007e91e0 100644
+--- a/pkgs/development/python-modules/pynut2/default.nix
++++ b/pkgs/development/python-modules/pynut2/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , requests
++#, pytestCheckHook
+ }:
  
--  patches = [
--    # Install GIMP plug-in to a correct destination
--    # https://github.com/c-koi/gmic-qt/pull/78
--    ./fix-gimp-plugin-path.patch
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -134,8 +128,8 @@ mkDerivation rec {
-   '';
+ buildPythonPackage rec {
+@@ -19,10 +20,12 @@ buildPythonPackage rec {
+     requests
+   ];
  
-   postFixup = lib.optionalString (variant == "gimp") ''
--    echo "wrapping $out/${gimp.targetPluginDir}/gmic_gimp_qt"
--    wrapQtApp "$out/${gimp.targetPluginDir}/gmic_gimp_qt"
-+    echo "wrapping $out/${gimp.targetPluginDir}/gmic_gimp_qt/gmic_gimp_qt"
-+    wrapQtApp "$out/${gimp.targetPluginDir}/gmic_gimp_qt/gmic_gimp_qt"
-   '';
+-  pythonImportsCheck = [ "pynut2.nut2" ];
++  # tests are completely broken, wrong imports and old api
++  #checkInputs = [
++  #  pytestCheckHook
++  #];
  
-   passthru = {
+-  # tests are unmaintained and broken
+-  doCheck = false;
++  pythonImportsCheck = [ "pynut2.nut2" ];
+ 
+   meta = with lib; {
+     description = "API overhaul of PyNUT, a Python library to allow communication with NUT (Network UPS Tools) servers.";
