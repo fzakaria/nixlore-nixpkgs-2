@@ -1,38 +1,57 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Artem Pelenitsyn" <a.pelenitsyn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] haskellPackages: update stackage and hackage
-Date: Wed, 19 Jan 2022 01:43:23 +0000
-Message-ID: <155548@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] haskellPackages.hs-speedscope: unbreak
+Date: Wed, 19 Jan 2022 01:43:24 +0000
+Message-ID: <155548.patch.3ac0d71f3c8e@nixpkgs.nixlore.dev>
+In-Reply-To: <155548@nixpkgs.nixlore.dev>
+References: <155548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155548/commits/3ac0d71f3c8e47ee88e68991926e48cd4073b82b
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix       | 2 ++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 1 -
+ 3 files changed, 2 insertions(+), 2 deletions(-)
 
-This is the follow-up to #154461. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/155548
-base-commit: 983a352d8fc78a5a8439a1c20e772323cf149765
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 1b765bee00b4..8d0208075138 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1745,6 +1745,8 @@ self: super: {
+   # Too strict version bounds on ghc-events
+   # https://github.com/haskell/ThreadScope/issues/118
+   threadscope = doJailbreak super.threadscope;
++  # https://github.com/mpickering/hs-speedscope/issues/16
++  hs-speedscope = doJailbreak super.hs-speedscope;
+ 
+   # Too strict version bounds on tasty
+   # Can likely be removed next week (2021-04-09) when 1.1.1.1 is released.
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 0919e1675059..3c87b2d73291 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -2402,7 +2402,6 @@ broken-packages:
+   - hsseccomp
+   - hssh
+   - hs-snowtify
+-  - hs-speedscope
+   - hsSqlite3
+   - hssqlppp
+   - HsSVN
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index ce9bfb37d34c..990917fe5111 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -142083,7 +142083,6 @@ self: {
+        description = "Convert an eventlog into the speedscope json format";
+        license = lib.licenses.bsd3;
+        hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "hs-swisstable-hashtables-class" = callPackage
