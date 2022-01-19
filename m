@@ -1,68 +1,53 @@
-From: "Will Cohen" <willcohen@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] qt5.qtwebkit: add disambiguate handle for darwin (#156809)
-Date: Wed, 19 Jan 2022 14:06:03 +0000
-Message-ID: <155643.patch.7ec99ea7cf96@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] nextcloud: use tmpfiles to create group-readable home
+Date: Wed, 19 Jan 2022 14:06:04 +0000
+Message-ID: <155643.patch.956dab36a3a8@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/7ec99ea7cf9616ef4c6e835710202623fcb846e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/956dab36a3a8691b851186e9579c7c64dd4aaed5
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/5.12/default.nix | 5 +++++
- pkgs/development/libraries/qt-5/5.14/default.nix | 5 +++++
- pkgs/development/libraries/qt-5/5.15/default.nix | 5 +++++
- 3 files changed, 15 insertions(+)
+users.users.*.createHome makes home only owner-readable.
+This breaks nginx reading static assets from nextcloud's home,
+after a nixos-rebuild that did not restart nextcloud-setup.
 
-diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-index ef053eba9cb7..d89547261880 100644
---- a/pkgs/development/libraries/qt-5/5.12/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.12/default.nix
-@@ -108,6 +108,11 @@ let
-         url = "https://github.com/qtwebkit/qtwebkit/pull/1058/commits/5b698ba3faffd4e198a45be9fe74f53307395e4b.patch";
-         sha256 = "0a3xv0h4lv8wggckgy8cg8xnpkg7n9h45312pdjdnnwy87xvzss0";
-       })
-+      (fetchpatch {
-+        name = "qtwebkit-darwin-handle.patch";
-+        url = "https://github.com/qtwebkit/qtwebkit/commit/5c272a21e621a66862821d3ae680f27edcc64c19.patch";
-+        sha256 = "9hjqLyABz372QDgoq7nXXXQ/3OXBGcYN1/92ekcC3WE=";
-+      })
-       ./qtwebkit.patch
-       ./qtwebkit-icu68.patch
+Closes #112639
+---
+ nixos/modules/services/web-apps/nextcloud.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 739ba1ea12f6..141ab98e29bf 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -599,6 +599,8 @@ in {
+         timerConfig.Unit = "nextcloud-cron.service";
+       };
  
-diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
-index 1f893fb05191..65ce74dac021 100644
---- a/pkgs/development/libraries/qt-5/5.14/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.14/default.nix
-@@ -108,6 +108,11 @@ let
-         url = "https://github.com/qtwebkit/qtwebkit/pull/1058/commits/5b698ba3faffd4e198a45be9fe74f53307395e4b.patch";
-         sha256 = "0a3xv0h4lv8wggckgy8cg8xnpkg7n9h45312pdjdnnwy87xvzss0";
-       })
-+      (fetchpatch {
-+        name = "qtwebkit-darwin-handle.patch";
-+        url = "https://github.com/qtwebkit/qtwebkit/commit/5c272a21e621a66862821d3ae680f27edcc64c19.patch";
-+        sha256 = "9hjqLyABz372QDgoq7nXXXQ/3OXBGcYN1/92ekcC3WE=";
-+      })
-       ./qtwebkit.patch
-       ./qtwebkit-icu68.patch
-     ] ++ lib.optionals stdenv.isDarwin [
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 2a76409ce4bc..5943a80a701e 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -71,6 +71,11 @@ let
-         url = "https://github.com/qtwebkit/qtwebkit/pull/1058/commits/5b698ba3faffd4e198a45be9fe74f53307395e4b.patch";
-         sha256 = "0a3xv0h4lv8wggckgy8cg8xnpkg7n9h45312pdjdnnwy87xvzss0";
-       })
-+      (fetchpatch {
-+        name = "qtwebkit-darwin-handle.patch";
-+        url = "https://github.com/qtwebkit/qtwebkit/commit/5c272a21e621a66862821d3ae680f27edcc64c19.patch";
-+        sha256 = "9hjqLyABz372QDgoq7nXXXQ/3OXBGcYN1/92ekcC3WE=";
-+      })
-       ./qtwebkit.patch
-       ./qtwebkit-icu68.patch
-     ] ++ lib.optionals stdenv.isDarwin [
++      systemd.tmpfiles.rules = ["d ${cfg.home} 0750 nextcloud nextcloud"];
++
+       systemd.services = {
+         # When upgrading the Nextcloud package, Nextcloud can report errors such as
+         # "The files of the app [all apps in /var/lib/nextcloud/apps] were not replaced correctly"
+@@ -720,8 +722,6 @@ in {
+           before = [ "phpfpm-nextcloud.service" ];
+           path = [ occ ];
+           script = ''
+-            chmod og+x ${cfg.home}
+-
+             ${optionalString (c.dbpassFile != null) ''
+               if [ ! -r "${c.dbpassFile}" ]; then
+                 echo "dbpassFile ${c.dbpassFile} is not readable by nextcloud:nextcloud! Aborting..."
+@@ -814,7 +814,6 @@ in {
+       users.users.nextcloud = {
+         home = "${cfg.home}";
+         group = "nextcloud";
+-        createHome = true;
+         isSystemUser = true;
+       };
+       users.groups.nextcloud.members = [ "nextcloud" config.services.nginx.user ];
