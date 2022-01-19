@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.glean-parser: 4.3.1 -> 4.4.0
-Date: Wed, 19 Jan 2022 22:58:34 +0000
-Message-ID: <155721.merged.1642633114@nixpkgs.nixlore.dev>
-In-Reply-To: <155721@nixpkgs.nixlore.dev>
-References: <155721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: 0.10.0 -> 0.1.0
+Date: Wed, 19 Jan 2022 22:59:35 +0000
+Message-ID: <155710.c1016948376@nixpkgs.nixlore.dev>
+In-Reply-To: <155710@nixpkgs.nixlore.dev>
+References: <155710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155721
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155710#issuecomment-1016948376
+X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc7c8dcfe6e3343d2386f342694f9c166ed7e172.
+Ah, my bad then. Sorry for that.
