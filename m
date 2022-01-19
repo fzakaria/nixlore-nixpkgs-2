@@ -1,63 +1,49 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] dpdk: split examples, wrap dpdk-devbind
-Date: Wed, 19 Jan 2022 14:07:02 +0000
-Message-ID: <155643.patch.5aa4697af410@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] bundler: 2.2.24 -> 2.3.6
+Date: Wed, 19 Jan 2022 14:07:03 +0000
+Message-ID: <155643.patch.c053bd3a4b73@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/5aa4697af41090b89a84209043e5193a681df616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/c053bd3a4b7353a2f0bf3bd7c6b3949ecbf50748
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/dpdk/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/development/ruby-modules/bundler/default.nix       | 4 ++--
+ pkgs/development/ruby-modules/gem/nix-bundle-install.rb | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index 0c44945620c4..1e4f50e42df3 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -1,9 +1,9 @@
- { stdenv, lib
- , kernel
- , fetchurl
--, pkg-config, meson, ninja
-+, pkg-config, meson, ninja, makeWrapper
- , libbsd, numactl, libbpf, zlib, libelf, jansson, openssl, libpcap, rdma-core
--, doxygen, python3
-+, doxygen, python3, pciutils
- , withExamples ? []
- , shared ? false }:
+diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
+index 330664836821..ecf98d75ce7d 100644
+--- a/pkgs/development/ruby-modules/bundler/default.nix
++++ b/pkgs/development/ruby-modules/bundler/default.nix
+@@ -4,8 +4,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "bundler";
+-  version = "2.2.24";
+-  source.sha256 = "1x3czmqhlyb593ap7mxkk47idi2jnbnrpwj8xlsjdpi7iair9y62";
++  version = "2.3.6";
++  source.sha256 = "1531z805j3gls2x0pqp2bp1vv1rf5k7ynjl4qk72h8lpm1skqk9r";
+   dontPatchShebangs = true;
  
-@@ -20,6 +20,7 @@ in stdenv.mkDerivation rec {
-   };
+   postFixup = ''
+diff --git a/pkgs/development/ruby-modules/gem/nix-bundle-install.rb b/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
+index 0d501bd9add7..b0be71102c38 100644
+--- a/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
++++ b/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
+@@ -118,9 +118,7 @@ else
+   source = Bundler::Source::Path.new(options)
+ end
+ spec = source.specs.search_all(name).first
+-Bundler.rubygems.with_build_args build_flags do
+-  source.install(spec)
+-end
++source.install(spec, :build_args => build_flags)
  
-   nativeBuildInputs = [
-+    makeWrapper
-     doxygen
-     meson
-     ninja
-@@ -71,11 +72,18 @@ in stdenv.mkDerivation rec {
-     # Remove Sphinx cache files. Not only are they not useful, but they also
-     # contain store paths causing spurious dependencies.
-     rm -rf $out/share/doc/dpdk/html/.doctrees
-+
-+    wrapProgram $out/bin/dpdk-devbind.py \
-+      --prefix PATH : "${lib.makeBinPath [ pciutils ]}"
-   '' + lib.optionalString (withExamples != []) ''
--    find examples -type f -executable -exec install {} $out/bin \;
-+    mkdir -p $examples/bin
-+    find examples -type f -executable -exec install {} $examples/bin \;
-   '';
- 
--  outputs = [ "out" "doc" ] ++ lib.optional mod "kmod";
-+  outputs =
-+    [ "out" "doc" ]
-+    ++ lib.optional mod "kmod"
-+    ++ lib.optional (withExamples != []) "examples";
- 
-   meta = with lib; {
-     description = "Set of libraries and drivers for fast packet processing";
+ msg = spec.post_install_message
+ if msg
