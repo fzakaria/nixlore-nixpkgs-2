@@ -1,40 +1,45 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] signal-desktop: 5.29.0 -> 5.29.1
-Date: Wed, 19 Jan 2022 14:06:09 +0000
-Message-ID: <155643.patch.eeb0e220cddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] linode-cli: 5.14.0 -> 5.15.0
+Date: Wed, 19 Jan 2022 14:06:10 +0000
+Message-ID: <155643.patch.13b987abce92@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/eeb0e220cddb17b00f7f84e25dbd036520c27a22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/13b987abce920e379b7bf7707fca004f485c3f91
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/virtualization/linode-cli/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 6cd0edaf53a6..5ed9c192b68a 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -24,7 +24,7 @@ let
+diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
+index b7b20996bd3b..ade2b437c5c3 100644
+--- a/pkgs/tools/virtualization/linode-cli/default.nix
++++ b/pkgs/tools/virtualization/linode-cli/default.nix
+@@ -11,10 +11,10 @@
+ }:
  
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.29.0"; # Please backport all updates to the stable channel.
-+  version = "5.29.1"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -34,7 +34,7 @@ in stdenv.mkDerivation rec {
+ let
+-  sha256 = "10mlkkprky7qqjrkv43v1lzmlgdjpkzy3729k9xxdm5mpq5bjdwj";
++  sha256 = "0vyvmfrq3jnwqqjf2rsd5qnnwvvq71165ws7smnxk5jn8lqkq6z1";
+   # specVersion taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
+-  specVersion = "4.112.3";
+-  specSha256 = "15qlk0vd6l1gkxjbmvfwwdgjv7517y0kf0s3d32r3m2xqdsw9pc6";
++  specVersion = "4.113.0";
++  specSha256 = "0r02h6a75ad2yahff62ilmlcnp3w4j4djkx187zyh9kdvf1lzqb9";
+   spec = fetchurl {
+     url = "https://raw.githubusercontent.com/linode/linode-api-docs/v${specVersion}/openapi.yaml";
+     sha256 = specSha256;
+@@ -24,7 +24,7 @@ in
  
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "01h90s238xls0c87aknd82j96ja8if06xl5imfxajgcsdjvxwb4a";
-+    sha256 = "1a56mnmv0lnizmd4dl8fya3mdsy0jy5qr5bqb72m9cipq0069alc";
-   };
+ buildPythonApplication rec {
+   pname = "linode-cli";
+-  version = "5.14.0";
++  version = "5.15.0";
  
-   nativeBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "linode";
