@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.djangoql: 0.16.0 -> 0.17.0
-Date: Wed, 19 Jan 2022 17:52:37 +0000
-Message-ID: <155684.patch.efa56657e232@nixpkgs.nixlore.dev>
-In-Reply-To: <155684@nixpkgs.nixlore.dev>
-References: <155684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sniprun: init at 1.1.2
+Date: Wed, 19 Jan 2022 17:52:41 +0000
+Message-ID: <155682.rc788001985@nixpkgs.nixlore.dev>
+In-Reply-To: <155682.patch.d8d6c4dabecd@nixpkgs.nixlore.dev>
+References: <155682@nixpkgs.nixlore.dev> <155682.patch.d8d6c4dabecd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155684/commits/efa56657e232ec3efa24eaec09173059c03ff7e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155682#discussion_r788001985
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/djangoql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -536,6 +543,43 @@ self: super: {
+> [...]
+> +
+> +        cargoSha256 = "sha256-1WbgnsjoFdvko6VRKY+IjafMNqvJvyIZCDk8I9GV3GM=";
+> +
+> +        nativeBuildInputs = [ makeWrapper ];
+> +
+> +        postInstall = ''
+> +          wrapProgram $out/bin/sniprun \
+> +            --prefix PATH ${lib.makeBinPath [ bashInteractive coreutils curl gnugrep gnused procps ]}
 
-diff --git a/pkgs/development/python-modules/djangoql/default.nix b/pkgs/development/python-modules/djangoql/default.nix
-index facfc2fafcdb..92469eb41207 100644
---- a/pkgs/development/python-modules/djangoql/default.nix
-+++ b/pkgs/development/python-modules/djangoql/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "djangoql";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "23cea52eca76e605fa2f34b13ae8d2bf60240737ee9ed3f60c667a4f64d28adf";
-+    sha256 = "e8f06f1fc3a07dfabee75a99852693537805e580f21f3d81abe9e46269503438";
-   };
- 
-   propagatedBuildInputs = [ ply ];
+`sniprun` executable runs some shell scripts internally, and some of them are not executable (just run as a script).
+
+So I add their runtime dependencies here so that the dependencies will be propagated to them.
