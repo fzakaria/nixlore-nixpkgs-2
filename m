@@ -1,10 +1,12 @@
-From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
+From: "fedx-sudo" <fedx-sudo@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitoxide: 0.10.0 -> 0.1.0
-Date: Wed, 19 Jan 2022 19:39:10 +0000
-Message-ID: <155710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitoxide: 0.10.0 -> 0.1.0
+Date: Wed, 19 Jan 2022 19:39:11 +0000
+Message-ID: <155710.patch.2dc28cff0bb6@nixpkgs.nixlore.dev>
+In-Reply-To: <155710@nixpkgs.nixlore.dev>
+References: <155710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155710/commits/2dc28cff0bb6cca251af5588586e84748b368b93
 X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,32 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 gitoxide: 0.10.0 -> 0.1.0
 
-###### Motivation for this change
-
-###### Things done
-- Updated Gitoxide to version 0.1.0 from 0.10.0 (yes, it looks like an earlier version, but apparently it was released a few hours ago).
-- Changed the $out/bin paths so it follows the Gitoxide documentation. It was outputing giop and gio when the docs say to use gix and ein.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+gitoxide: 0.10.0 -> 0.1.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155710
-base-commit: c53014a0529cc4c7b30a72ee9f29a96b0cec7e65
+ .../version-management/gitoxide/default.nix           | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitoxide/default.nix b/pkgs/applications/version-management/gitoxide/default.nix
+index 570a4c06abf9..091caf7c559b 100644
+--- a/pkgs/applications/version-management/gitoxide/default.nix
++++ b/pkgs/applications/version-management/gitoxide/default.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gitoxide";
+-  version = "0.10.0";
++  version = "0.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Byron";
+     repo = "gitoxide";
+     rev = "v${version}";
+-    sha256 = "sha256-c29gmmkIOyS+HNq2kv53yq+sdEDmQbSmcvVGcd55/hk=";
++    sha256 = "sha256-04LtnEq+GVz87RRXasZrC0Vy0BjTEgW1p6beVP/4Ab8=";
+   };
+ 
+-  cargoSha256 = "sha256-oc7XpiOZj4bfqdwrEHj/CzNtWzYWFkgMJOySJNgxAGQ=";
++  cargoSha256 = "sha256-qko4Ov0HrNr4FRdVtz5B+GMOi/z1BKG03ao/DmMDz4U=";
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs = if stdenv.isDarwin
+@@ -31,6 +31,11 @@ rustPlatform.buildRustPackage rec {
+   # Needed to get openssl-sys to use pkg-config.
+   OPENSSL_NO_VENDOR = 1;
+ 
++  postInstall =
++  ''
++  mv $out/bin/giop $out/bin/gix
++  mv $out/bin/gio $out/bin/ein
++  '';
+   meta = with lib; {
+     description = "A command-line application for interacting with git repositories";
+     homepage = "https://github.com/Byron/gitoxide";
