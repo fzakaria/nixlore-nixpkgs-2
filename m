@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: 1.49.2 -> 1.50.1
-Date: Tue, 18 Jan 2022 22:06:16 +0000
-Message-ID: <155064.merged.1642543576@nixpkgs.nixlore.dev>
-In-Reply-To: <155064@nixpkgs.nixlore.dev>
-References: <155064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: 4.5.1 -> 4.6.0-1
+Date: Wed, 19 Jan 2022 03:24:45 +0000
+Message-ID: <155078.merged.1642562685@nixpkgs.nixlore.dev>
+In-Reply-To: <155078@nixpkgs.nixlore.dev>
+References: <155078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155064
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155078
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2d3cda563b852a93114789ce9911aabd5f40bc8.
+Merged into master as c2fc40db31fc385cdc275ba079cd7a8ee0f6628a.
