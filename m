@@ -1,44 +1,61 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openjfx17: init at 17.0.0.1+1
-Date: Wed, 19 Jan 2022 22:22:14 +0000
-Message-ID: <155746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gradle: mark version 6 & 7 as only buildable on some platforms
+Date: Wed, 19 Jan 2022 22:22:15 +0000
+Message-ID: <155746.patch.f5091c6e5316@nixpkgs.nixlore.dev>
+In-Reply-To: <155746@nixpkgs.nixlore.dev>
+References: <155746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155746/commits/f5091c6e5316fafa7631f7987e37190e4be5c15d
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the OpenJFX17 to go along with OpenJDK17.
-This is required to update cryptomator to a newer version.
-
-It's currently only buildable on 64bit linux due to gradle >= 6 not supporting 32bit linux anymore.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The native-platform-*.jar is only available for the listed platforms.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155746
-base-commit: f42a9e258664bf1cabae305275143384e959ed09
+ .../tools/build-managers/gradle/default.nix            | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index b94330d658ce..4d7f78cf8de8 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -3,7 +3,7 @@
+ rec {
+   gen =
+ 
+-    { version, nativeVersion, sha256, defaultJava ? jdk8 }:
++    { version, nativeVersion, sha256, defaultJava ? jdk8, supportedPlatforms ? null }:
+ 
+     { lib, stdenv, fetchurl, makeWrapper, unzip, java ? defaultJava
+     , javaToolchains ? [ ], ncurses5, ncurses6 }:
+@@ -87,7 +87,7 @@ rec {
+         changelog = "https://docs.gradle.org/${version}/release-notes.html";
+         downloadPage = "https://gradle.org/next-steps/?version=${version}";
+         license = licenses.asl20;
+-        platforms = platforms.unix;
++        platforms = if (supportedPlatforms != null) then supportedPlatforms else platforms.unix;
+         maintainers = with maintainers; [ lorenzleutgeb liff ];
+       };
+     };
+@@ -100,6 +100,9 @@ rec {
+     nativeVersion = "0.22-milestone-21";
+     sha256 = "00h3z0vxc4hv31sc71gb88r8yabyqgz304wpr0bxhbx2d14f11mm";
+     defaultJava = jdk17;
++    # Gradle 7 ships some binaries that are only available for some platforms
++    # See https://github.com/gradle/native-platform#supported-platforms
++    supportedPlatforms =  [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-darwin" "x86_64-cygwin" "x86_64-windows" "i686-windows"  ];
+   };
+ 
+   gradle_6 = gen {
+@@ -107,6 +110,9 @@ rec {
+     nativeVersion = "0.22-milestone-20";
+     sha256 = "13qyk3f6namw27ynh6nxljxpk9r3l12vxl3f0qpglprdf3c6ydcb";
+     defaultJava = jdk11;
++    # Gradle 6 ships some binaries that are only available for some platforms
++    # See https://github.com/gradle/native-platform#supported-platforms
++    supportedPlatforms =  [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-darwin" "x86_64-cygwin" "x86_64-windows" "i686-windows"  ];
+   };
+ 
+   # NOTE: No GitHub Release for the following versions. `update.sh` will not work.
