@@ -1,15 +1,15 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] types.singleLineStr: strings that don't contain '\n'
-Date: Wed, 19 Jan 2022 18:48:21 +0000
-Message-ID: <155522.c1016764377@nixpkgs.nixlore.dev>
-In-Reply-To: <155522@nixpkgs.nixlore.dev>
-References: <155522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libreswan: 4.5 -> 4.6
+Date: Wed, 19 Jan 2022 18:55:53 +0000
+Message-ID: <155535.c1016770618@nixpkgs.nixlore.dev>
+In-Reply-To: <155535@nixpkgs.nixlore.dev>
+References: <155535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155522#issuecomment-1016764377
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155535#issuecomment-1016770618
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a good idea ! I see no downside and it makes the type work better with `readFile` and `''`-strings. I'll work on that.
+@ofborg test libreswan
