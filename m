@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.adjusttext: 0.7.3 -> 0.7.3.1
-Date: Wed, 19 Jan 2022 19:26:48 +0000
-Message-ID: <155590.merged.1642620408@nixpkgs.nixlore.dev>
-In-Reply-To: <155590@nixpkgs.nixlore.dev>
-References: <155590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flake.nix: expose forAllSystems
+Date: Wed, 19 Jan 2022 19:35:31 +0000
+Message-ID: <155709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155590
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155709
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f99714375cbf627f21533482afb6103a439b5053.
+###### Motivation for this change
+
+`forAllSystems` is a handy little function. It'd save me pulling in flake-utils just for the `eachDefaultSystem` function
+
+Any thoughts? It is a quite short and sweet function people could just copy past if we're against adding extra flake "lib" stuff
+
+cc: @edolstra @zimbatm @roberth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155709
+base-commit: a0a13138c8ba3a0b014c18eb7a145258cf43f405
