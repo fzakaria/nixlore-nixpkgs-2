@@ -1,27 +1,21 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix MTP support on KDE Plasma and Dolphin
-Date: Wed, 19 Jan 2022 10:35:52 +0000
-Message-ID: <155405.rc787606089@nixpkgs.nixlore.dev>
-In-Reply-To: <155405.patch.a2415efca6b4@nixpkgs.nixlore.dev>
-References: <155405@nixpkgs.nixlore.dev> <155405.patch.a2415efca6b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels: enable NINTENDO_FF
+Date: Wed, 19 Jan 2022 10:36:31 +0000
+Message-ID: <155387.c1016302485@nixpkgs.nixlore.dev>
+In-Reply-To: <155387@nixpkgs.nixlore.dev>
+References: <155387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155405#discussion_r787606089
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155387#issuecomment-1016302485
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
-> @@ -19,5 +19,11 @@ mkDerivation {
->      kpty syntax-highlighting libmtp libssh openexr openslp
->      phonon qtsvg samba solid gperf
->    ];
-> +
-> +  # org.kde.kmtpd5 DBUS service launches kiod5 binary from kio derivation, not from kio-extras
-> +  postInstall = ''
-> +    sed 's,Exec=.*,Exec=${kio}/libexec/kf5/kiod5,' "$out/share/dbus-1/services/org.kde.kmtpd5.service"
-
-```suggestion
-    sed -i 's,Exec=.*,Exec=${kio}/libexec/kf5/kiod5,' "$out/share/dbus-1/services/org.kde.kmtpd5.service"
-```
+Maybe since I'm here, I could also enable other HID devices force feedback?
+All of these are not set on NixOS but are enabled on both Arch and Fedora:
+CONFIG_JOYSTICK_PSXPAD_SPI_FF
+CONFIG_LOGIG940_FF
+CONFIG_NINTENDO_FF
+CONFIG_PLAYSTATION_FF
+CONFIG_GREENASIA_FF
