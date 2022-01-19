@@ -1,13 +1,13 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signalbackup-tools: init at 20220107
-Date: Tue, 18 Jan 2022 18:46:58 +0000
-Message-ID: <150763.rc787052418@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jan 2022 15:30:02 +0000
+Message-ID: <150763.rc787868799@nixpkgs.nixlore.dev>
 In-Reply-To: <150763.rc786835930@nixpkgs.nixlore.dev>
 References: <150763@nixpkgs.nixlore.dev> <150763.rc786835930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150763#discussion_r787052418
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150763#discussion_r787868799
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Remove when Apple SDK is >= 10.13
 > +  patches = lib.optional (stdenv.system == "x86_64-darwin") ./apple-sdk-missing-utimensat.patch;
 
-So the package does build on `aarch64-darwin` with the patch applied. However I think it's probably best to only apply the patch when it's needed so that, if the patch has some unintended consequence, it doesn't affect platforms that don't require the patch in the first place.
+but then it will most likely be forgotten when the package is updated from someone not being on x86_64-darwin.
