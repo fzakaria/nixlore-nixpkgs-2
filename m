@@ -1,19 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "johnk1917" <johnk1917@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: 5.0.7 -> 5.1.0
-Date: Wed, 19 Jan 2022 13:54:41 +0000
-Message-ID: <155634.r856824282@nixpkgs.nixlore.dev>
-In-Reply-To: <155634@nixpkgs.nixlore.dev>
-References: <155634@nixpkgs.nixlore.dev>
+Subject: broadcom-wl-dkms
+Date: Wed, 19 Jan 2022 13:57:12 +0000
+Message-ID: <155642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155634#pullrequestreview-856824282
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155642
+X-GitHub-Login: johnk1917
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+The broadcom-wl-dkms driver provides the wl module needed by BCM4xxx wifi chips, usually on Macbooks.
 
-:+1:
+**Metadata**
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+* homepage URL:  https://github.com/UnitedRPMs/broadcom-wl-dkms
+* source URL: https://github.com/UnitedRPMs/broadcom-wl-dkms
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155642
