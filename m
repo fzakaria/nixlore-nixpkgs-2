@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos: 1.3.3 -> 1.3.4
-Date: Wed, 19 Jan 2022 12:37:01 +0000
-Message-ID: <155623.patch.0c691d2fc65f@nixpkgs.nixlore.dev>
-In-Reply-To: <155623@nixpkgs.nixlore.dev>
-References: <155623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugrep: 3.5.0 -> 3.6.0
+Date: Wed, 19 Jan 2022 12:37:53 +0000
+Message-ID: <155585.r856736102@nixpkgs.nixlore.dev>
+In-Reply-To: <155585@nixpkgs.nixlore.dev>
+References: <155585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155623/commits/0c691d2fc65fc9c7c793e764dd202615fc85bfea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155585#pullrequestreview-856736102
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/typos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/typos/default.nix b/pkgs/development/tools/typos/default.nix
-index 666326d8c0ae..42edc0a244ba 100644
---- a/pkgs/development/tools/typos/default.nix
-+++ b/pkgs/development/tools/typos/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typos";
--  version = "1.3.3";
-+  version = "1.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-OyH+fwE6ISGVol/0i56OfGhRf5Rw6WGx55MBZUN2frg=";
-+    sha256 = "sha256-zseYcam641qln8ax9JNBoJbn4RIsgpUtTfmU/uqeGRw=";
-   };
- 
--  cargoSha256 = "sha256-PH1LpdzeBGmMDP5l2dgRWcZo+PjA5LTNLLBqnMEeOZk=";
-+  cargoSha256 = "sha256-8ZpdSjldRBrriB2yzyxYkJsjJQ1O4EWzGp52k4Prv2c=";
- 
-   meta = with lib; {
-     description = "Source code spell checker";
+Result of `nixpkgs-review pr 155585` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ugrep
+
+Runs and works
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
