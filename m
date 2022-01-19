@@ -1,17 +1,19 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnupg 2.3.x update broke smartcard (Yubikey) support on Darwin
-Date: Wed, 19 Jan 2022 16:09:53 +0000
-Message-ID: <155629.c1016622930@nixpkgs.nixlore.dev>
-In-Reply-To: <155629@nixpkgs.nixlore.dev>
-References: <155629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.15.2 -> 3.16.0
+Date: Wed, 19 Jan 2022 16:10:17 +0000
+Message-ID: <155668.c1016623343@nixpkgs.nixlore.dev>
+In-Reply-To: <155668@nixpkgs.nixlore.dev>
+References: <155668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155629#issuecomment-1016622930
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155668#issuecomment-1016623343
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `disable-ccid` to `~/.gnupg/scdaemon.conf` fixes smart card support.
+Result of `nixpkgs-review pr 155668` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://dev.gnupg.org/T5415#145864
+  1 package built:
+
+- amass
