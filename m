@@ -1,49 +1,15 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] bundler: 2.2.24 -> 2.3.6
-Date: Wed, 19 Jan 2022 14:07:03 +0000
-Message-ID: <155643.patch.c053bd3a4b73@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] Merge pull request #156967 from OPNA2608/update/ptcollab
+Date: Wed, 19 Jan 2022 14:07:04 +0000
+Message-ID: <155643.patch.317ef2ca5658@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/c053bd3a4b7353a2f0bf3bd7c6b3949ecbf50748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/317ef2ca5658db47fb863dc79599503d1c1a2408
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/bundler/default.nix       | 4 ++--
- pkgs/development/ruby-modules/gem/nix-bundle-install.rb | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index 330664836821..ecf98d75ce7d 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.2.24";
--  source.sha256 = "1x3czmqhlyb593ap7mxkk47idi2jnbnrpwj8xlsjdpi7iair9y62";
-+  version = "2.3.6";
-+  source.sha256 = "1531z805j3gls2x0pqp2bp1vv1rf5k7ynjl4qk72h8lpm1skqk9r";
-   dontPatchShebangs = true;
- 
-   postFixup = ''
-diff --git a/pkgs/development/ruby-modules/gem/nix-bundle-install.rb b/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
-index 0d501bd9add7..b0be71102c38 100644
---- a/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
-+++ b/pkgs/development/ruby-modules/gem/nix-bundle-install.rb
-@@ -118,9 +118,7 @@ else
-   source = Bundler::Source::Path.new(options)
- end
- spec = source.specs.search_all(name).first
--Bundler.rubygems.with_build_args build_flags do
--  source.install(spec)
--end
-+source.install(spec, :build_args => build_flags)
- 
- msg = spec.post_install_message
- if msg
+[nixlore: commit 317ef2ca5658db47fb863dc79599503d1c1a2408 is a merge and has no patch of its own.]
