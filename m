@@ -1,27 +1,15 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/options: Add mkPackageOption
-Date: Wed, 19 Jan 2022 16:46:44 +0000
-Message-ID: <155669.rc787944984@nixpkgs.nixlore.dev>
-In-Reply-To: <155669.rc787934617@nixpkgs.nixlore.dev>
-References: <155669@nixpkgs.nixlore.dev> <155669.rc787934617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Provide NSS modules globally, make nscd unnecessary (v2)
+Date: Wed, 19 Jan 2022 16:47:50 +0000
+Message-ID: <155655.c1016659450@nixpkgs.nixlore.dev>
+In-Reply-To: <155655@nixpkgs.nixlore.dev>
+References: <155655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155669#discussion_r787944984
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155655#issuecomment-1016659450
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -99,6 +99,20 @@ rec {
-> [...]
-> +       mkPackageOption { name = "foo"; default = pkgs.hello; }
-> +       => { _type = "option"; default = «derivation /nix/store/3r2vg51hlxj3cx5vscp0vkv60bqxkaq0-hello-2.10.drv»; description = "The foo package to use."; example = «derivation /nix/store/3r2vg51hlxj3cx5vscp0vkv60bqxkaq0-hello-2.10.drv»; type = { ... }; }
-> +     */
-> +  mkPackageOption = { name, default, example ? default }:
-> +    mkOption {
-> +      type = lib.types.package;
-> +      description = "The ${name} package to use.";
-> +      inherit default example;
-
-Is there a lib function to navigate a path in an attrset?
+What if I do `nix-shell -p` with a package from the unstable channel when unstable has advanced its glibc but the current stable release has not?
