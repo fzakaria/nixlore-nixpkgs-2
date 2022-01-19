@@ -1,40 +1,43 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] nottetris2: drop
-Date: Wed, 19 Jan 2022 21:36:45 +0000
-Message-ID: <155728.patch.b12ced5a54e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] love_0_7: drop
+Date: Wed, 19 Jan 2022 21:36:46 +0000
+Message-ID: <155728.patch.97b331a45bb6@nixpkgs.nixlore.dev>
 In-Reply-To: <155728@nixpkgs.nixlore.dev>
 References: <155728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155728/commits/b12ced5a54e3fe6e8572b8029d6472d265c8ffcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155728/commits/97b331a45bb62f580801d0a70b24d364d5575f1e
 X-GitHub-Login: florpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-crashes on startup:
-
-[ALSOFT] (EE) Failed to set real-time priority for thread: Operation not permitted (1)
-[ALSOFT] (EE) Failed to set real-time priority for thread: Operation not permitted (1)
-Error: No available video device
-stack traceback:
-        [C]: ?
-        [C]: in function 'require'
-        [string "boot.lua"]:1: in function <[string "boot.lua"]:1>
-        [C]: in function 'xpcall'
 ---
- pkgs/top-level/aliases.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 3aac579150be..abdfad566025 100644
+index abdfad566025..9e5a110aece9 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -660,7 +660,6 @@ mapAliases ({
-   nologin = shadow; # added 2018-04-25
-   nordic-polar = throw "nordic-polar was removed on 2021-05-27, now integrated in nordic"; # added 2021-05-27
-   nottetris2 = throw "nottetris2 was removed because it is unmaintained by upstream and broken"; # added 2022-01-15
--  noto-fonts-cjk = noto-fonts-cjk-sans; # added 2021-12-16
-   now-cli = throw "now-cli has been replaced with nodePackages.vercel"; # added 2021-08-05
-   nxproxy = nx-libs; # added 2019-02-15
-   nylas-mail-bin = throw "nylas-mail-bin was deprecated on 2019-09-11: abandoned by upstream";
+@@ -576,6 +576,7 @@ mapAliases ({
+   lua5_expat = luaPackages.luaexpat; # added 2017-05-02
+   lua5_sec = luaPackages.luasec; # added 2017-05-02
+   lumpy = throw "lumpy has been removed from nixpkgs, as it is stuck on python2."; # added 2022-01-12
++  love_0_7 = throw "love_0_8 was removed because it very old engine and no longer used by any package in nixpkgs"; # added 2022-01-15
+   love_0_8 = throw "love_0_8 was removed because it very old engine and no longer used by any package in nixpkgs"; # added 2022-01-15
+   lxappearance-gtk3 = throw "lxappearance-gtk3 has been removed. Use lxappearance instead, which now defaults to Gtk3";  # added 2020-06-03
+   lzma = xz; # moved from top-level 2021-03-14
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4caf0eb8f2f3..d948926d1a59 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13527,7 +13527,6 @@ with pkgs;
+ 
+   lolcode = callPackage ../development/interpreters/lolcode { };
+ 
+-  love_0_7 = callPackage ../development/interpreters/love/0.7.nix { lua=lua5_1; };
+   love_0_9 = callPackage ../development/interpreters/love/0.9.nix { };
+   love_0_10 = callPackage ../development/interpreters/love/0.10.nix { };
+   love_11 = callPackage ../development/interpreters/love/11.nix { };
