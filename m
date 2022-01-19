@@ -1,23 +1,27 @@
-From: "Gau-thier" <Gau-thier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell packages with separate bin outputs fail due to a reference cycle on aarch64-darwin
-Date: Mon, 17 Jan 2022 21:38:42 +0000
-Message-ID: <140774.c1014904145@nixpkgs.nixlore.dev>
-In-Reply-To: <140774@nixpkgs.nixlore.dev>
-References: <140774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] sage: 9.4 -> 9.5
+Date: Wed, 19 Jan 2022 15:34:39 +0000
+Message-ID: <140889.rc787873405@nixpkgs.nixlore.dev>
+In-Reply-To: <140889.patch.0a6b5115f69e@nixpkgs.nixlore.dev>
+References: <140889@nixpkgs.nixlore.dev> <140889.patch.0a6b5115f69e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-1014904145
-X-GitHub-Login: Gau-thier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140889#discussion_r787873405
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding the pull requests https://github.com/NixOS/nixpkgs/pull/147964 and https://github.com/NixOS/nixpkgs/pull/154046 this will be fixed soon.
+> diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
+> @@ -22,66 +24,25 @@
+> [...]
+> -    # the newest version of ax-prog-cc-for-build.m4 seems to trigger
+> -    # linker errors. see
+> -    # https://github.com/alsa-project/alsa-firmware/issues/3 for a
+> -    # related issue.
+> -    ./use-older-ax-prog-cc-for-build.patch
+> -
+> -    # https://github.com/Singular/Singular/issues/1086
+> -    (fetchpatch {
 
-But I am curious to understand how to implement this workaround:
-
-> > Is there any workaround?
-> 
-> https://github.com/srid/haskell-template/blob/6ecc41c90bc063a4649694533090982bfa5ca47b/flake.nix#L19-L30
-
-I have a basic `shell.nix` provided on my project, and I don't have any clue on how to do this fix... Any help/explanation would be nice.
+Please remove the unused fetchpatch from inputs.
