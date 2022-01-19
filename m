@@ -1,15 +1,19 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/options: Add mkPackageOption
-Date: Wed, 19 Jan 2022 19:00:09 +0000
-Message-ID: <155669.r857225385@nixpkgs.nixlore.dev>
-In-Reply-To: <155669@nixpkgs.nixlore.dev>
-References: <155669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dnslib: 0.9.18 -> 0.9.19
+Date: Wed, 19 Jan 2022 19:00:27 +0000
+Message-ID: <155686.r857225661@nixpkgs.nixlore.dev>
+In-Reply-To: <155686@nixpkgs.nixlore.dev>
+References: <155686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155669#pullrequestreview-857225385
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155686#pullrequestreview-857225661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like you're way overcomplicating things :D it's a convenience function, it doesn't have to do everything. a `{ name, pkgs, default /* path in pkgs */, example ? null }` signature would cover at least 90% of uses.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
