@@ -1,40 +1,106 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] keepalived: 2.2.4 -> 2.2.7
-Date: Wed, 19 Jan 2022 14:06:22 +0000
-Message-ID: <155643.patch.1387fd0fd14d@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] gnome-2048: init at 3.38.2
+Date: Wed, 19 Jan 2022 14:06:23 +0000
+Message-ID: <155643.patch.617d557d3bdd@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/1387fd0fd14d2ba0c948cd4f27e2a9366bffba3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/617d557d3bdd0d558d52ed423314ac12ead6e8e3
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-44225.
-https://www.keepalived.org/release-notes/Release-2.2.7.html
 ---
- pkgs/tools/networking/keepalived/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../services/x11/desktop-managers/gnome.nix   |  1 +
+ .../gnome/games/gnome-2048/default.nix        | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 57 insertions(+)
+ create mode 100644 pkgs/desktops/gnome/games/gnome-2048/default.nix
 
-diff --git a/pkgs/tools/networking/keepalived/default.nix b/pkgs/tools/networking/keepalived/default.nix
-index 22606ec78b69..647378f1a046 100644
---- a/pkgs/tools/networking/keepalived/default.nix
-+++ b/pkgs/tools/networking/keepalived/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+index efc9bd39b366..e2323785149a 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
+@@ -569,6 +569,7 @@ in
+         atomix
+         five-or-more
+         four-in-a-row
++        pkgs.gnome-2048
+         gnome-chess
+         gnome-klotski
+         gnome-mahjongg
+diff --git a/pkgs/desktops/gnome/games/gnome-2048/default.nix b/pkgs/desktops/gnome/games/gnome-2048/default.nix
+new file mode 100644
+index 000000000000..bba3000b7f21
+--- /dev/null
++++ b/pkgs/desktops/gnome/games/gnome-2048/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, stdenv
++, fetchurl
++, wrapGAppsHook
++, meson
++, vala
++, pkg-config
++, ninja
++, itstool
++, clutter-gtk
++, libgee
++, gnome
++, gtk3
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gnome-twenty-forty-eight";
++  version = "3.38.2";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/gnome-2048/${lib.versions.majorMinor version}/gnome-2048-${version}.tar.xz";
++    sha256 = "0s5fg4z5in1h39fcr69j1qc5ynmg7a8mfprk3mc3c0csq3snfwz2";
++  };
++
++  nativeBuildInputs = [
++    itstool
++    meson
++    ninja
++    pkg-config
++    vala
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    clutter-gtk
++    libgee
++    gnome.libgnome-games-support
++    gtk3
++  ];
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = "gnome-2048";
++    };
++  };
++
++  meta = with lib; {
++    homepage = "https://wiki.gnome.org/Apps/2048";
++    description = "Obtain the 2048 tile";
++    maintainers = teams.gnome.members;
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 54e661d6af0f..58c48237e1fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5896,6 +5896,8 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "keepalived";
--  version = "2.2.4";
-+  version = "2.2.7";
+   gnirehtet = callPackage ../tools/networking/gnirehtet { };
  
-   src = fetchFromGitHub {
-     owner = "acassen";
-     repo = "keepalived";
-     rev = "v${version}";
--    sha256 = "sha256-WXKu+cabMmXNHiLwXrQqS8GQHIWYkee7vPddyGURWic=";
-+    sha256 = "sha256-erpYC4klkgvZ9D+4qM/qIHajsyOGKRbX7lhs6lfWFTQ=";
-   };
++  gnome-2048 = callPackage ../desktops/gnome/games/gnome-2048 { };
++
+   gnome-builder = callPackage ../applications/editors/gnome-builder { };
  
-   buildInputs = [
+   gnome-feeds = callPackage ../applications/networking/feedreaders/gnome-feeds {};
