@@ -1,37 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] thunderbird-unwrapped: 91.5.0 -> 91.5.1
-Date: Wed, 19 Jan 2022 14:06:53 +0000
-Message-ID: <155643.patch.16a14fbc1342@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] vault: 1.9.2 -> 1.9.3
+Date: Wed, 19 Jan 2022 14:06:54 +0000
+Message-ID: <155643.patch.4b4f7e12cddb@nixpkgs.nixlore.dev>
 In-Reply-To: <155643@nixpkgs.nixlore.dev>
 References: <155643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/16a14fbc13425d087dd2d948ddc6df9e9c715489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155643/commits/4b4f7e12cddb80dca862bd4a1d47ddfc9edb67ec
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/vault/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index c9cc9f901a33..e373c443ea57 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -10,12 +10,12 @@ in
- rec {
-   thunderbird = common rec {
-     pname = "thunderbird";
--    version = "91.5.0";
-+    version = "91.5.1";
-     application = "comm/mail";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "e1cafbd99e67e8fef346e936890a22aeadded4aa8be604607535ae933251bc1b2a3b56c2b62045b3d37ecb09999adb746157df188d1a32dfe75685f3af959b7d";
-+      sha512 = "5939e09b143e440efa906d95cda06826bd3a73b2edde5eed86229b8a0e4d1434519059f37d319d26978d7eea9b3906c5e1c1543a2bc2465625d5ab5438855717";
-     };
-     patches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+index 67b48f9ce6d4..6f1de7b45a94 100644
+--- a/pkgs/tools/security/vault/default.nix
++++ b/pkgs/tools/security/vault/default.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "vault";
+-  version = "1.9.2";
++  version = "1.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "vault";
+     rev = "v${version}";
+-    sha256 = "sha256-vuwVPBB7zxpmJsBZ+J/vl0E49gx7CUGGi5j1Grgv2Jo=";
++    sha256 = "sha256-2pysQsJynuedqX9Yi4BjTnWuJZ5XTq11UEgkSh7eZyw=";
+   };
+ 
+-  vendorSha256 = "sha256-i7f/7BRn++m+0KAK1V9dWJykgGobzmB2OZ6ltR//kRg=";
++  vendorSha256 = "sha256-LNN0u48B6xGjrUasxGF+4sw1HxiR22hj8H2/mSyh1SI=";
+ 
+   subPackages = [ "." ];
+ 
