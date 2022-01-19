@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cachelib: 0.3.0 -> 0.6.0
-Date: Wed, 19 Jan 2022 19:12:28 +0000
-Message-ID: <155626.r857237610@nixpkgs.nixlore.dev>
-In-Reply-To: <155626@nixpkgs.nixlore.dev>
-References: <155626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feh: correct license
+Date: Wed, 19 Jan 2022 19:12:51 +0000
+Message-ID: <155707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155626#pullrequestreview-857237610
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155707
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already part of #154969.
+###### Motivation for this change
+
+Correct the feh license
+
+###### Things done
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155707
+base-commit: 75e0e62393cf07899e554b73a0ae27b3b7c36839
