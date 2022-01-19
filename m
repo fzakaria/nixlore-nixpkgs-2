@@ -1,17 +1,15 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tortoisehg: 5.9 -> 6.0
-Date: Wed, 19 Jan 2022 13:50:04 +0000
-Message-ID: <155636.r856818378@nixpkgs.nixlore.dev>
-In-Reply-To: <155636@nixpkgs.nixlore.dev>
-References: <155636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.57 -> 1.0.0-beta
+Date: Wed, 19 Jan 2022 13:52:25 +0000
+Message-ID: <155591.c1016486189@nixpkgs.nixlore.dev>
+In-Reply-To: <155591@nixpkgs.nixlore.dev>
+References: <155591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155636#pullrequestreview-856818378
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155591#issuecomment-1016486189
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gbtb <gbtb@users.noreply.github.com>
+Could this be backported to 21.11?
