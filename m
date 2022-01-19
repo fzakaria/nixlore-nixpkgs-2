@@ -1,56 +1,15 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mosquitto: add package option
-Date: Wed, 19 Jan 2022 15:02:27 +0000
-Message-ID: <155652.patch.1d3f0903a8b4@nixpkgs.nixlore.dev>
-In-Reply-To: <155652@nixpkgs.nixlore.dev>
-References: <155652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umockdev: 0.17.2 -> 0.17.5
+Date: Wed, 19 Jan 2022 15:11:37 +0000
+Message-ID: <155594.merged.1642605097@nixpkgs.nixlore.dev>
+In-Reply-To: <155594@nixpkgs.nixlore.dev>
+References: <155594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155652/commits/1d3f0903a8b4062f9207c5561b236bbc3f1ebf82
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155594
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/mosquitto.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
-index 85d3ea5bd751..b41a2fd27be2 100644
---- a/nixos/modules/services/networking/mosquitto.nix
-+++ b/nixos/modules/services/networking/mosquitto.nix
-@@ -136,7 +136,7 @@ let
-         + concatStringsSep "\n"
-           (plainLines
-            ++ optional (plainLines != []) ''
--             ${pkgs.mosquitto}/bin/mosquitto_passwd -U "$file"
-+             ${cfg.package}/bin/mosquitto_passwd -U "$file"
-            ''
-            ++ hashedLines));
- 
-@@ -444,6 +444,15 @@ let
-   globalOptions = with types; {
-     enable = mkEnableOption "the MQTT Mosquitto broker";
- 
-+    package = mkOption {
-+      type = package;
-+      default = pkgs.mosquitto;
-+      defaultText = literalExpression "pkgs.mosquitto";
-+      description = ''
-+        Mosquitto package to use.
-+      '';
-+    };
-+
-     bridges = mkOption {
-       type = attrsOf bridgeOptions;
-       default = {};
-@@ -565,7 +574,7 @@ in
-         RuntimeDirectory = "mosquitto";
-         WorkingDirectory = cfg.dataDir;
-         Restart = "on-failure";
--        ExecStart = "${pkgs.mosquitto}/bin/mosquitto -c ${configFile}";
-+        ExecStart = "${cfg.package}/bin/mosquitto -c ${configFile}";
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
- 
-         # Hardening
+Merged into master as 280422bd3dbb45f87eabf166350082cea21732a3.
