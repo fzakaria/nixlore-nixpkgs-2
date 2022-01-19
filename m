@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elgato: 2.2.0 -> 3.0.0
-Date: Wed, 19 Jan 2022 19:24:09 +0000
-Message-ID: <154922.merged.1642620249@nixpkgs.nixlore.dev>
-In-Reply-To: <154922@nixpkgs.nixlore.dev>
-References: <154922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.z3: fix build
+Date: Wed, 19 Jan 2022 20:13:30 +0000
+Message-ID: <155003.merged.1642623210@nixpkgs.nixlore.dev>
+In-Reply-To: <155003@nixpkgs.nixlore.dev>
+References: <155003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154922
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155003
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6b49b8378c7567c2535ba3d7d2a2053bb56c0bb.
+Merged into master as de2e276badfedeec231d936384cd428c58a7599e.
