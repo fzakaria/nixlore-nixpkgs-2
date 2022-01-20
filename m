@@ -1,15 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: dex-0.9.0: 1 advisory [9.8]
-Date: Thu, 20 Jan 2022 09:33:46 +0000
-Message-ID: <128351.closed.1642671226@nixpkgs.nixlore.dev>
-In-Reply-To: <128351@nixpkgs.nixlore.dev>
-References: <128351@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 103: avahi-0.7: 1 advisory [5.5]
+Date: Thu, 20 Jan 2022 09:34:29 +0000
+Message-ID: <128339.c1017282522@nixpkgs.nixlore.dev>
+In-Reply-To: <128339@nixpkgs.nixlore.dev>
+References: <128339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128339#issuecomment-1017282522
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+NixOS 20.09 is EOL, but the issue is still present in 21.11
