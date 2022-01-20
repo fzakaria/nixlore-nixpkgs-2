@@ -1,15 +1,15 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headphones: 0.5.20 -> 0.6.0-alpha.1
-Date: Thu, 20 Jan 2022 02:29:49 +0000
-Message-ID: <155466.c1017058937@nixpkgs.nixlore.dev>
-In-Reply-To: <155466@nixpkgs.nixlore.dev>
-References: <155466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] brave: 1.33.106 -> 1.34.80
+Date: Thu, 20 Jan 2022 02:47:05 +0000
+Message-ID: <155469.c1017066314@nixpkgs.nixlore.dev>
+In-Reply-To: <155469@nixpkgs.nixlore.dev>
+References: <155469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155466#issuecomment-1017058937
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155469#issuecomment-1017066314
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @NotGordias @SuperSandro2000 !
+Tested on nixos 21.11. LGTM.
