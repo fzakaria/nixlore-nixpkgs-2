@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: flatpak-1.10.2: 1 advisory [7.8]
-Date: Wed, 19 Jan 2022 20:15:36 +0000
-Message-ID: <142967.closed.1642623336@nixpkgs.nixlore.dev>
-In-Reply-To: <142967@nixpkgs.nixlore.dev>
-References: <142967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tests/k3s: add a single-node docker test, tweak the existing test
+Date: Thu, 20 Jan 2022 00:27:02 +0000
+Message-ID: <142706.c1016994204@nixpkgs.nixlore.dev>
+In-Reply-To: <142706@nixpkgs.nixlore.dev>
+References: <142706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142967
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142706#issuecomment-1016994204
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg eval
+@ofborg test k3s
