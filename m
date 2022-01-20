@@ -1,40 +1,36 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.triton: add completion
-Date: Thu, 20 Jan 2022 18:14:39 +0000
-Message-ID: <155920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.triton: add completion
+Date: Thu, 20 Jan 2022 18:14:40 +0000
+Message-ID: <155920.patch.c0134288e7a2@nixpkgs.nixlore.dev>
+In-Reply-To: <155920@nixpkgs.nixlore.dev>
+References: <155920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155920/commits/c0134288e7a25e95d0ee926aa710118d39cf639a
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-want bash completion, present in upstream https://github.com/joyent/node-triton#bash-completion
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155920
-base-commit: 2d42d654aa482de067d30285d8d5bdce5e32ec62
+ pkgs/development/node-packages/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 7944e47a140e..97bf2ca79194 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -459,6 +459,13 @@ let
+       meta = super.thelounge.meta // { maintainers = with lib.maintainers; [ winter ]; };
+     };
+ 
++    triton = super.triton.override {
++      nativeBuildInputs = [ pkgs.installShellFiles ];
++      postInstall = ''
++        installShellCompletion --cmd triton --bash <($out/bin/triton completion)
++      '';
++    };
++
+     yaml-language-server = super.yaml-language-server.override {
+       nativeBuildInputs = [ pkgs.makeWrapper ];
+       postInstall = ''
