@@ -1,52 +1,29 @@
-From: "Moritz Lumme" <46034439+m00wl@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnugrep: add myself as maintainer
-Date: Thu, 20 Jan 2022 09:16:10 +0000
-Message-ID: <155828.patch.a30df390471d@nixpkgs.nixlore.dev>
-In-Reply-To: <155828@nixpkgs.nixlore.dev>
-References: <155828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjfx17: init at 17.0.0.1+1
+Date: Thu, 20 Jan 2022 09:21:24 +0000
+Message-ID: <155746.rc788554727@nixpkgs.nixlore.dev>
+In-Reply-To: <155746.patch.f5091c6e5316@nixpkgs.nixlore.dev>
+References: <155746@nixpkgs.nixlore.dev> <155746.patch.f5091c6e5316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155828/commits/a30df390471d1e5dfd5dc82dbfa28a765f07e0b7
-X-GitHub-Login: m00wl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155746#discussion_r788554727
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix     | 6 ++++++
- pkgs/tools/text/gnugrep/default.nix | 5 ++++-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -100,13 +100,17 @@ rec {
+> [...]
+>    };
+>  
+>    gradle_6 = gen {
+>      version = "6.9.2";
+>      nativeVersion = "0.22-milestone-20";
+>      sha256 = "13qyk3f6namw27ynh6nxljxpk9r3l12vxl3f0qpglprdf3c6ydcb";
+>      defaultJava = jdk11;
+> +    # Gradle 6 ships some binaires that are only available for some platforms
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1cf7513d65e8..bdb2a2c8bb63 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7227,6 +7227,12 @@
-     email = "wheatdoge@gmail.com";
-     name = "Tim Liou";
-   };
-+  m00wl = {
-+    name = "Moritz Lumme";
-+    email = "moritz.lumme@gmail.com";
-+    github = "m00wl";
-+    githubId = 46034439;
-+  };
-   m1cr0man = {
-     email = "lucas+nix@m1cr0man.com";
-     github = "m1cr0man";
-diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
-index bb0c90197d3c..efb3be1c8fb2 100644
---- a/pkgs/tools/text/gnugrep/default.nix
-+++ b/pkgs/tools/text/gnugrep/default.nix
-@@ -58,7 +58,10 @@ stdenv.mkDerivation {
- 
-     license = licenses.gpl3Plus;
- 
--    maintainers = [ maintainers.eelco ];
-+    maintainers = [
-+      maintainers.eelco
-+      maintainers.m00wl
-+    ];
-     platforms = platforms.all;
-     mainProgram = "grep";
-   };
+```suggestion
+    # Gradle 6 ships some binaries that are only available for some platforms.
+```
