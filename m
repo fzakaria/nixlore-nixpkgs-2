@@ -1,19 +1,21 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.ms-python.python: add support for darwin platforms
-Date: Thu, 20 Jan 2022 01:22:36 +0000
-Message-ID: <154793.r857543280@nixpkgs.nixlore.dev>
-In-Reply-To: <154793@nixpkgs.nixlore.dev>
-References: <154793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ritwickdey.liveserver: init at 5.6.1
+Date: Thu, 20 Jan 2022 02:12:00 +0000
+Message-ID: <154982.c1017050164@nixpkgs.nixlore.dev>
+In-Reply-To: <154982@nixpkgs.nixlore.dev>
+References: <154982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154793#pullrequestreview-857543280
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154982#issuecomment-1017050164
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Excellent, looks even finer now ;)
+Result of `nixpkgs-review pr 154982` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+1 package built:
+
+- vscode-extensions.ritwickdey.liveserver
