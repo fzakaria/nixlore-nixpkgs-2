@@ -1,21 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modemmanager: 1.18.2 -> 1.18.4
-Date: Thu, 20 Jan 2022 05:58:19 +0000
-Message-ID: <155414.r857777118@nixpkgs.nixlore.dev>
-In-Reply-To: <155414@nixpkgs.nixlore.dev>
-References: <155414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pdfstudioviewer: init at 2021.1.2
+Date: Thu, 20 Jan 2022 06:10:04 +0000
+Message-ID: <155146.rc788376075@nixpkgs.nixlore.dev>
+In-Reply-To: <155146.rc787073090@nixpkgs.nixlore.dev>
+References: <155146@nixpkgs.nixlore.dev> <155146.rc787073090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155414#pullrequestreview-857777118
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155146#discussion_r788376075
+X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/pdfstudioviewer/default.nix b/pkgs/applications/misc/pdfstudioviewer/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    alsa-lib
+> +    libgccjit
+> +    autoPatchelfHook
+> +    makeWrapper
+> +    dpkg
+> +    copyDesktopItems
+> +    jdk11 # only for unpacking .jar.pack files
+> +  ];
 
-Thanks.
-
-TIL that `environment.etc` [supports globbing](https://github.com/NixOS/nixpkgs/blob/7e89775a9e618fd494558b2e78f510e9e4ec6b27/nixos/modules/system/etc/etc.nix#L25).
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Done
