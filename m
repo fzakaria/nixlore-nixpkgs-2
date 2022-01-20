@@ -1,21 +1,21 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.ms-python.python: add support for darwin platforms
-Date: Thu, 20 Jan 2022 00:15:22 +0000
-Message-ID: <154793.r857502284@nixpkgs.nixlore.dev>
-In-Reply-To: <154793@nixpkgs.nixlore.dev>
-References: <154793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.0.7105 -> 1.0.7168
+Date: Thu, 20 Jan 2022 00:16:14 +0000
+Message-ID: <154693.c1016989098@nixpkgs.nixlore.dev>
+In-Reply-To: <154693@nixpkgs.nixlore.dev>
+References: <154693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154793#pullrequestreview-857502284
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154693#issuecomment-1016989098
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Reminder: Please review!**
 
-Look good to me. Nice improvement. 
-Would you agree to add yourself as co-maintainer? 
-Since I won't be able to validate OSX supports (linux only here) it might be a good idea.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
 
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
