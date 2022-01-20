@@ -1,86 +1,83 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] libhwy: init at 0.15.0
-Date: Thu, 20 Jan 2022 10:59:47 +0000
-Message-ID: <155844.patch.e7239d0e8a7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] libjxl: Use own libhwy package, fix RISC-V build
+Date: Thu, 20 Jan 2022 10:59:48 +0000
+Message-ID: <155844.patch.ad7c7d632342@nixpkgs.nixlore.dev>
 In-Reply-To: <155844@nixpkgs.nixlore.dev>
 References: <155844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155844/commits/e7239d0e8a7cb1c6805eda61944e26f6c815e909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155844/commits/ad7c7d632342687a93b8e06c61f9bfd6e64bf479
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libhwy/default.nix | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/libraries/libhwy/default.nix
+ pkgs/development/libraries/libjxl/default.nix | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/libhwy/default.nix b/pkgs/development/libraries/libhwy/default.nix
-new file mode 100644
-index 000000000000..7656e063822d
---- /dev/null
-+++ b/pkgs/development/libraries/libhwy/default.nix
-@@ -0,0 +1,47 @@
-+{ lib, stdenv, cmake, ninja, gtest, fetchpatch, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libhwy";
-+  version = "0.15.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "highway";
-+    rev = version;
-+    sha256 = "sha256-v2HyyHtBydr7QiI83DW1yRv2kWjUOGxFT6mmdrN9XPo=";
-+  };
-+
-+  patches = [
-+    # Remove on next release
-+    # https://github.com/google/highway/issues/460
+diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
+index ea4d8aa93f02..081ddaf4988a 100644
+--- a/pkgs/development/libraries/libjxl/default.nix
++++ b/pkgs/development/libraries/libjxl/default.nix
+@@ -8,6 +8,7 @@
+ , giflib
+ , gperftools
+ , gtest
++, libhwy
+ , libjpeg
+ , libpng
+ , libwebp
+@@ -37,19 +38,16 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/libjxl/libjxl/commit/88fe3fff3dc70c72405f57c69feffd9823930034.patch";
+       sha256 = "1419fyiq4srpj72cynwyvqy8ldi7vn9asvkp5fsbmiqkyhb15jpk";
+     })
+-  ];
+ 
+-  postPatch = ''
+     # "robust statistics" have been removed in upstream mainline as they are
+     # conidered to cause "interoperability problems". sure enough the tests
+     # fail with precision issues on aarch64.
+-    sed -i '/robust_statistics_test.cc/d' lib/{jxl_tests.cmake,lib.gni}
+-  '' + lib.optionalString stdenv.isDarwin ''
+-    # hydra's darwin machines run into https://github.com/libjxl/libjxl/issues/408
+-    # unless we disable highway's tests
+-    substituteInPlace third_party/highway/CMakeLists.txt \
+-      --replace 'if(BUILD_TESTING)' 'if(false)'
+-  '';
 +    (fetchpatch {
-+      name = "hwy-add-missing-includes.patch";
-+      url = "https://github.com/google/highway/commit/8ccab40c2f931aca6004d175eec342cc60f6baec.patch";
-+      sha256 = "sha256-wlp5gIvK2+OlKtsZwxq/pXTbESkUtimHXaYDjcBzmQ0=";
++      name = "remove-robust-and-descriptive-statistics.patch";
++      url = "https://github.com/libjxl/libjxl/commit/204f87a5e4d684544b13900109abf040dc0b402b.patch";
++      sha256 = "sha256-DoAaYWLmQ+R9GZbHMTYGe0gBL9ZesgtB+2WhmbARna8=";
 +    })
 +  ];
-+
-+  nativeBuildInputs = [ cmake ninja ];
-+
-+  checkInputs = [ gtest ];
-+
-+  # Required for case-insensitive filesystems ("BUILD" exists)
-+  dontUseCmakeBuildDir = true;
-+
-+  cmakeFlags = [
-+    "-GNinja"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ] ++ lib.optional doCheck "-DHWY_SYSTEM_GTEST:BOOL=ON";
-+
-+  # hydra's darwin machines run into https://github.com/libjxl/libjxl/issues/408
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-+  meta = with lib; {
-+    description = "Performance-portable, length-agnostic SIMD with runtime dispatch";
-+    homepage = "https://github.com/google/highway";
-+    license = licenses.asl20;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ zhaofengli ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index efd1b056c2ca..125ff00818ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17961,6 +17961,8 @@ with pkgs;
  
-   libhugetlbfs = callPackage ../development/libraries/libhugetlbfs { };
+   nativeBuildInputs = [
+     asciidoc # for docs
+@@ -81,6 +79,7 @@ stdenv.mkDerivation rec {
+     brotli
+     giflib
+     gperftools # provides `libtcmalloc`
++    libhwy
+     libjpeg
+     libpng
+     libwebp
+@@ -96,6 +95,9 @@ stdenv.mkDerivation rec {
+     # using the vendorered ones is easier.
+     "-DJPEGXL_FORCE_SYSTEM_BROTLI=ON"
  
-+  libhwy = callPackage ../development/libraries/libhwy { };
++    # Use our version of highway, though it is still statically linked in
++    "-DJPEGXL_FORCE_SYSTEM_HWY=ON"
 +
-   libHX = callPackage ../development/libraries/libHX { };
+     # TODO: Update this package to enable this (overridably via an option):
+     # Viewer tools for evaluation.
+     # "-DJPEGXL_ENABLE_VIEWERS=ON"
+@@ -107,6 +109,8 @@ stdenv.mkDerivation rec {
+     # "-DJPEGXL_ENABLE_PLUGINS=ON"
+   ];
  
-   libibmad = callPackage ../development/libraries/libibmad { };
++  LDFLAGS = lib.optionalString stdenv.hostPlatform.isRiscV "-latomic";
++
+   doCheck = true;
+ 
+   # The test driver runs a test `LibraryCLinkageTest` which without
