@@ -1,40 +1,40 @@
-From: "ajs124" <git@ajs124.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] cacert: 3.71 -> 3.74
-Date: Thu, 20 Jan 2022 10:59:11 +0000
-Message-ID: <155844.patch.eb9b64fc3290@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.charset-normalizer: 2.0.9 -> 2.0.10
+Date: Thu, 20 Jan 2022 10:59:12 +0000
+Message-ID: <155844.patch.30f2fe6f8499@nixpkgs.nixlore.dev>
 In-Reply-To: <155844@nixpkgs.nixlore.dev>
 References: <155844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155844/commits/eb9b64fc3290e4e8ee7e2d65bbf3b690ccf7eff7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155844/commits/30f2fe6f8499fb2a8a6d5e3be0ba912eb00e133b
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/cacert/default.nix | 4 ++--
+ .../development/python-modules/charset-normalizer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
-index 49645ee80083..4e9925147a35 100644
---- a/pkgs/data/misc/cacert/default.nix
-+++ b/pkgs/data/misc/cacert/default.nix
-@@ -20,7 +20,7 @@ let
-   blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
-   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
+diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
+index c29908e64999..ba7dd1db3b9a 100644
+--- a/pkgs/development/python-modules/charset-normalizer/default.nix
++++ b/pkgs/development/python-modules/charset-normalizer/default.nix
+@@ -7,7 +7,7 @@
  
--  srcVersion = "3.71";
-+  srcVersion = "3.74";
-   version = if nssOverride != null then nssOverride.version else srcVersion;
-   meta = with lib; {
-     homepage = "https://curl.haxx.se/docs/caextract.html";
-@@ -35,7 +35,7 @@ let
+ buildPythonPackage rec {
+   pname = "charset-normalizer";
+-  version = "2.0.9";
++  version = "2.0.10";
+   format = "setuptools";
  
-     src = if nssOverride != null then nssOverride.src else fetchurl {
-       url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings ["."] ["_"] version}_RTM/src/nss-${version}.tar.gz";
--      sha256 = "0ly2l3dv6z5hlxs72h5x6796ni3x1bq60saavaf42ddgv4ax7b4r";
-+      sha256 = "0mnhdkm4galhpvfz4rv0918jwmjlwkvcvb1f5va8f3zlz48qi4l8";
-     };
+   disabled = pythonOlder "3.5";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     owner = "Ousret";
+     repo = "charset_normalizer";
+     rev = version;
+-    hash = "sha256-S+7jyCv7yfecLd+g/rXvLA2e++nwKrEk2Xs7gUnF6uA=";
++    hash = "sha256-QsUqrC2oycvyCbOzGmHahgNi40YZ0sujb3Cj8EnsGS8=";
+   };
  
-     dontBuild = true;
+   checkInputs = [
