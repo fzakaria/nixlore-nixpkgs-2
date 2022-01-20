@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gin66" <gin66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson-201401w: init at 1.0.0
-Date: Thu, 20 Jan 2022 22:27:30 +0000
-Message-ID: <155464.merged.1642717650@nixpkgs.nixlore.dev>
-In-Reply-To: <155464@nixpkgs.nixlore.dev>
-References: <155464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] wg-netmanager: init at 0.3.6
+Date: Thu, 20 Jan 2022 22:48:34 +0000
+Message-ID: <155149.c1017994838@nixpkgs.nixlore.dev>
+In-Reply-To: <155149@nixpkgs.nixlore.dev>
+References: <155149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155464
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155149#issuecomment-1017994838
+X-GitHub-Login: gin66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85a25595654ce33809eff2e3fd1703452164f4af.
+Thanks for the hint, how to build system locally. So I have added in the configuration.nix:
+```
+services.wg-netmanager.enable = true;
+```
+And yeah, it did not work. So I had to remove serviceFile with another patch. Now I am stumbled at this error:
+```
+       … while evaluating the attribute 'text' of the derivation 'unit-wg-netmanager.service'
+
+       at /home/jochen/src/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:205:7:
+
+          204|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          205|       name =
+             |       ^
+          206|         let
+```
+This error is the only reference to my module and none of the long error chain gives a tiny hint about the problem or its location.
+
+Any clue ?
