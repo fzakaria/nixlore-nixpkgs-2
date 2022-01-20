@@ -1,21 +1,57 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake.nix: expose forAllSystems
-Date: Thu, 20 Jan 2022 09:55:25 +0000
-Message-ID: <155709.c1017300495@nixpkgs.nixlore.dev>
-In-Reply-To: <155709@nixpkgs.nixlore.dev>
-References: <155709@nixpkgs.nixlore.dev>
+Subject: pcre fails to build for armv6
+Date: Thu, 20 Jan 2022 09:56:01 +0000
+Message-ID: <155837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155709#issuecomment-1017300495
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155837
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Pulling in an arbitrary list of systems like this is not a solution,
+### Describe the bug
+A clear and concise description of what the bug is.
 
-I agree, we should not expose `forAllSystems` because it's unspecified what "all" systems are (and that list can change over time).
+pcre fails to build on armv6
 
-> Less-used systems and cross compilation seem to have been ignored so far in Flakes.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `boot.binfmt.emulatedSystems = [ "armv6l-linux" ];`
+2. Build pcre for armv6
+3. pcre fails to build
 
-A common misunderstanding. Flakes "ignore" cross-compilation because there is nothing in flakes to address with respect to cross-compilation. A flake output attribute can return a cross-compiled package just fine. It's just that there is no standard flake output attribute for cross-compiled packages yet, and the new CLI has no special support for them (but neither did the old CLI).
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+pcre successfully builds
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+[Log for `9gkfna81nf7mlhndid9h57945nlw6jxq-pcre-8.45.drv`](https://hercules-ci.com/accounts/github/jyooru/derivations/%2Fnix%2Fstore%2F9gkfna81nf7mlhndid9h57945nlw6jxq-pcre-8.45.drv/log?via-job=9a68e29f-7c98-4ce3-adf8-4f54c5e8117d)
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+> If in doubt, check `git blame` for whoever last touched something.
+
+@zowoq b17d08bf5cb612620d022a53219f99c85a45974a  #149736
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.90, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.6.0pre20211217_6e6e998`
+ - channels(joel): `""`
+ - channels(root): `"nixos-21.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155837
