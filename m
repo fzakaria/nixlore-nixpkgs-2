@@ -1,17 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: Add passthru printing test
-Date: Thu, 20 Jan 2022 11:57:06 +0000
-Message-ID: <154138.r858144882@nixpkgs.nixlore.dev>
-In-Reply-To: <154138@nixpkgs.nixlore.dev>
-References: <154138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] gdal: add patch for CVE-2021-45943
+Date: Thu, 20 Jan 2022 12:29:55 +0000
+Message-ID: <154080.merged.1642681795@nixpkgs.nixlore.dev>
+In-Reply-To: <154080@nixpkgs.nixlore.dev>
+References: <154080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154138#pullrequestreview-858144882
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154080
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+Merged into release-21.11 as cab4c601a79de3ad14fd0b393568b5c66ef721e5.
