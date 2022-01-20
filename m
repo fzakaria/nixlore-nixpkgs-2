@@ -1,12 +1,12 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] purpur: init at 1.17.1r1428
-Date: Thu, 20 Jan 2022 18:48:32 +0000
-Message-ID: <150225.rc789058808@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jan 2022 18:51:46 +0000
+Message-ID: <150225.rc789061058@nixpkgs.nixlore.dev>
 In-Reply-To: <150225.patch.e54ce2616e86@nixpkgs.nixlore.dev>
 References: <150225@nixpkgs.nixlore.dev> <150225.patch.e54ce2616e86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150225#discussion_r789058808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150225#discussion_r789061058
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/games/purpur/default.nix b/pkgs/games/purpur/default.nix
 > @@ -0,0 +1,42 @@
 > [...]
-> +  version = "${version}r${build}";
+> +    cp -v $src $out/lib/minecraft/server.jar
 > +
-> +  src = fetchurl {
-> +    url = "https://api.purpurmc.org/v2/purpur/${version}/${build}/download";
-> +    sha256 = "0sjrj67bgkn7ivab36aifds337ps2jajwk9628ilyhlwm1i4l089";
-> +  };
+> +    cat > $out/bin/minecraft-server << EOF
+> +    #!/bin/sh
+> +    exec ${jre_headless}/bin/java \$@ -jar $out/lib/minecraft/server.jar nogui
+> +    EOF
 > +
-> +  preferLocalBuild = true;
+> +    chmod +x $out/bin/minecraft-server
 
-Why is this done?
+This requires `makeWrapper` in `nativeBuildInputs`, but it looks a bit cleaner:
+```suggestion
+    makeWrapper ${jre_headless}/bin/java $out/bin/minecraft-server \
+      --add-flags "-jar $out/lib/minecraft/server.jar nogui"
+```
