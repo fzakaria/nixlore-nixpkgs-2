@@ -1,17 +1,23 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "tgharib" <tgharib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: Remove webclient from default listener
-Date: Thu, 20 Jan 2022 05:36:19 +0000
-Message-ID: <155703.r857751440@nixpkgs.nixlore.dev>
-In-Reply-To: <155703@nixpkgs.nixlore.dev>
-References: <155703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bukut: init at 0.11
+Date: Thu, 20 Jan 2022 05:46:06 +0000
+Message-ID: <155783.rc788367371@nixpkgs.nixlore.dev>
+In-Reply-To: <155783.rc788345853@nixpkgs.nixlore.dev>
+References: <155783@nixpkgs.nixlore.dev> <155783.rc788345853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155703#pullrequestreview-857751440
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155783#discussion_r788367371
+X-GitHub-Login: tgharib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/bukut/default.nix b/pkgs/applications/misc/bukut/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, python3, fetchFromGitHub }:
+> +
+> +with python3.pkgs; buildPythonApplication rec {
+> +  version = "0.11";
+> +  pname = "bukut";
 
-Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
+Fixed
