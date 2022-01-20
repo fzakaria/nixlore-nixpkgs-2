@@ -1,31 +1,17 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-logging: fix pythonImportsCheck typo
-Date: Thu, 20 Jan 2022 17:59:25 +0000
-Message-ID: <155918.patch.19d9248c2751@nixpkgs.nixlore.dev>
-In-Reply-To: <155918@nixpkgs.nixlore.dev>
-References: <155918@nixpkgs.nixlore.dev>
+Subject: Re: mkShell broken when no nixpkgs flake or in NIX_PATH, and system's bash < 4.4
+Date: Thu, 20 Jan 2022 18:06:05 +0000
+Message-ID: <155706.c1017777702@nixpkgs.nixlore.dev>
+In-Reply-To: <155706@nixpkgs.nixlore.dev>
+References: <155706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155918/commits/19d9248c27515ce56b3d5643deba3cf61db9d8fa
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155706#issuecomment-1017777702
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-logging/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> something like adding `2>&1 || true`
 
-diff --git a/pkgs/development/python-modules/google-cloud-logging/default.nix b/pkgs/development/python-modules/google-cloud-logging/default.nix
-index 21add76d0ad7..467fe9542474 100644
---- a/pkgs/development/python-modules/google-cloud-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-logging/default.nix
-@@ -57,7 +57,7 @@ buildPythonPackage rec {
-     rm tests/system/test_system.py tests/unit/test__gapic.py
-   '';
- 
--  pythonImortsCheck = [
-+  pythonImportsCheck = [
-     "google.cloud.logging"
-     "google.cloud.logging_v2"
-   ];
+This seems to work indeed when I do the change locally (and it tries to rebuild the world...)
