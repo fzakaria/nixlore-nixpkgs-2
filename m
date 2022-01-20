@@ -1,17 +1,17 @@
-From: "karthikiyengar" <karthikiyengar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-qt: 3.7 -> 3.8
-Date: Thu, 20 Jan 2022 12:13:49 +0000
-Message-ID: <155824.r858161858@nixpkgs.nixlore.dev>
-In-Reply-To: <155824@nixpkgs.nixlore.dev>
-References: <155824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.co2signal: init at 0.4.2
+Date: Thu, 20 Jan 2022 12:17:03 +0000
+Message-ID: <155848.r858165297@nixpkgs.nixlore.dev>
+In-Reply-To: <155848@nixpkgs.nixlore.dev>
+References: <155848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155824#pullrequestreview-858161858
-X-GitHub-Login: karthikiyengar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155848#pullrequestreview-858165297
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: karthikiyengar <karthikiyengar@users.noreply.github.com>
+The changes look fine. Please separate the changes to home-assistant into a separate commit.
