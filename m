@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ritwickdey.liveserver: init at 5.6.1
-Date: Thu, 20 Jan 2022 02:12:10 +0000
-Message-ID: <154982.merged.1642644730@nixpkgs.nixlore.dev>
-In-Reply-To: <154982@nixpkgs.nixlore.dev>
-References: <154982@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lablgtk3:_3.1.1_=E2=86=92_3.1.2?=
+Date: Thu, 20 Jan 2022 08:05:14 +0000
+Message-ID: <154869.merged.1642665914@nixpkgs.nixlore.dev>
+In-Reply-To: <154869@nixpkgs.nixlore.dev>
+References: <154869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154982
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154869
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf89d10d6e71e64a9762949280e7bb6c575ed4d1.
+Merged into master as e3deffc3e8e3a68cd665b43228c74cd2490a4060.
