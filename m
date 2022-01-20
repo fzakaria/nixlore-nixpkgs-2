@@ -1,27 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] types.singleLineStr: strings that don't contain '\n'
-Date: Thu, 20 Jan 2022 21:19:08 +0000
-Message-ID: <155522.rc789158142@nixpkgs.nixlore.dev>
-In-Reply-To: <155522.rc789140961@nixpkgs.nixlore.dev>
-References: <155522@nixpkgs.nixlore.dev> <155522.rc789140961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pdfstudioviewer: init at 2021.1.2
+Date: Thu, 20 Jan 2022 21:22:00 +0000
+Message-ID: <155146.rc789159879@nixpkgs.nixlore.dev>
+In-Reply-To: <155146.patch.a5b5ef0d37b9@nixpkgs.nixlore.dev>
+References: <155146@nixpkgs.nixlore.dev> <155146.patch.a5b5ef0d37b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155522#discussion_r789158142
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155146#discussion_r789159879
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -300,6 +300,19 @@ rec {
+> diff --git a/pkgs/applications/misc/pdfstudioviewer/default.nix b/pkgs/applications/misc/pdfstudioviewer/default.nix
+> @@ -0,0 +1,81 @@
 > [...]
-> +    # Allow a newline character at the end and trim it in the merge function.
-> +    singleLineStr =
-> +      let
-> +        inherit (strMatching "[^\n\r]*\n?") check merge;
-> +      in
-> +      mkOptionType {
-> +        name = "singleLineStr";
-> +        description = "string that doesn't contain [\\n\\r]";
+> +, jdk11
+> +}:
+> +
+> +let year = "2021";
+> +in stdenv.mkDerivation rec {
+> +  pname = "pdfstudioviewer";
+> +  version = "${year}.1.2";
+> +  autoPatchelfIgnoreMissingDeps = false;
 
-oh heck, our suggestion was wrong. you're only checking for a `\n` terminator, not for `[\r\n]`. didn't even notice that until now, when we wrote it we thought you checked them both. :(
+See https://github.com/NixOS/nixpkgs/pull/155938#discussion_r789148543.
