@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyskyqremote: 0.2.54 -> 0.2.56
-Date: Thu, 20 Jan 2022 09:37:43 +0000
-Message-ID: <155832.patch.20e085a2e266@nixpkgs.nixlore.dev>
-In-Reply-To: <155832@nixpkgs.nixlore.dev>
-References: <155832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/test-driver: run callbacks during Machine.wait_for_console_text
+Date: Thu, 20 Jan 2022 09:42:12 +0000
+Message-ID: <155730.rc788577373@nixpkgs.nixlore.dev>
+In-Reply-To: <155730.rc788530244@nixpkgs.nixlore.dev>
+References: <155730@nixpkgs.nixlore.dev> <155730.rc788530244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155832/commits/20e085a2e2664c7492e8dc9a55fbcb5bd0a7e784
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155730#discussion_r788577373
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyskyqremote/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+> @@ -805,21 +805,22 @@ def screen_matches(last: bool) -> bool:
+> [...]
+>          with self.nested("waiting for {} to appear on console".format(regex)):
+>              # Buffer the console output, this is needed
+>              # to match multiline regexes.
+>              console = io.StringIO()
+>              while True:
+>                  try:
+> -                    console.write(self.last_lines.get())
+> +                    console.write(self.last_lines.get(timeout=1))
 
-diff --git a/pkgs/development/python-modules/pyskyqremote/default.nix b/pkgs/development/python-modules/pyskyqremote/default.nix
-index 85fc18463690..2f5b1568ead1 100644
---- a/pkgs/development/python-modules/pyskyqremote/default.nix
-+++ b/pkgs/development/python-modules/pyskyqremote/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyskyqremote";
--  version = "0.2.54";
-+  version = "0.2.56";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "RogerSelwyn";
-     repo = "skyq_remote";
-     rev = version;
--    sha256 = "sha256-Z3fcihyK8QHtdREXWt2ESqjwAwxFZFEI9OXf3Y9onmw=";
-+    sha256 = "0lbg3sh907k9q861k5739iva9fl4w067fsdsn1d5d4nay2xqdbrq";
-   };
- 
-   propagatedBuildInputs = [
+(I'm not sure how you imagine this to fail, but I personally don't see it)
