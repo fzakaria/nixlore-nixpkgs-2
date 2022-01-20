@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tgharib" <tgharib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.gnome: Revert "add autologin delay to catch GDM failures"
-Date: Thu, 20 Jan 2022 20:38:21 +0000
-Message-ID: <155862.merged.1642711101@nixpkgs.nixlore.dev>
-In-Reply-To: <155862@nixpkgs.nixlore.dev>
-References: <155862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bukut: init at 0.11
+Date: Thu, 20 Jan 2022 20:39:25 +0000
+Message-ID: <155783.rc789133491@nixpkgs.nixlore.dev>
+In-Reply-To: <155783.rc788346152@nixpkgs.nixlore.dev>
+References: <155783@nixpkgs.nixlore.dev> <155783.rc788346152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155862
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155783#discussion_r789133491
+X-GitHub-Login: tgharib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ac7a55c73fb68fec22f9733ae0fbefee29851a6.
+> diff --git a/pkgs/applications/misc/bukut/default.nix b/pkgs/applications/misc/bukut/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    pyperclip
+> +    pyxdg
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Text user interface for buku bookmark manager";
+> +    homepage = "https://github.com/peterjschroeder/bukut";
+> +    platforms = platforms.unix;
+
+Fixed
