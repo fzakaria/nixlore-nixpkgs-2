@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gin66" <gin66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] wg-netmanager: init at 0.3.6
-Date: Thu, 20 Jan 2022 23:06:01 +0000
-Message-ID: <155149.rc789218436@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jan 2022 23:20:11 +0000
+Message-ID: <155149.rc789225038@nixpkgs.nixlore.dev>
 In-Reply-To: <155149.rc788288386@nixpkgs.nixlore.dev>
 References: <155149@nixpkgs.nixlore.dev> <155149.rc788288386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155149#discussion_r789218436
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155149#discussion_r789225038
+X-GitHub-Login: gin66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
 
-Please take a look what other similar programs do - Security should be inherited in top-level.nix.
+I have copied it from another package like
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/networking/boringtun/default.nix
