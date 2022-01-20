@@ -1,39 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.pybind11: 2.8.1 -> 2.9.0 (#152525)
-Date: Thu, 20 Jan 2022 10:59:43 +0000
-Message-ID: <155844.patch.f9c2ed071329@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] xxHash: 0.8.0 -> 0.8.1 (#153001)
+Date: Thu, 20 Jan 2022 10:59:44 +0000
+Message-ID: <155844.patch.e324d9d94cfd@nixpkgs.nixlore.dev>
 In-Reply-To: <155844@nixpkgs.nixlore.dev>
 References: <155844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155844/commits/f9c2ed0713296a247bec8f142f32c479e1a2dcd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155844/commits/e324d9d94cfd1196ad7bbf74372d815bca94917b
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pybind/pybind11/releases/tag/v2.9.0
 ---
- pkgs/development/python-modules/pybind11/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/xxHash/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index d33d9ffc575d..d93bfe149cb8 100644
---- a/pkgs/development/python-modules/pybind11/default.nix
-+++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/libraries/xxHash/default.nix b/pkgs/development/libraries/xxHash/default.nix
+index fbeadc2b353a..f4fa06112814 100644
+--- a/pkgs/development/libraries/xxHash/default.nix
++++ b/pkgs/development/libraries/xxHash/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "pybind11";
--  version = "2.8.1";
-+  version = "2.9.0";
+ stdenv.mkDerivation rec {
+   pname = "xxHash";
+-  version = "0.8.0";
++  version = "0.8.1";
  
    src = fetchFromGitHub {
-     owner = "pybind";
-     repo = pname;
+     owner = "Cyan4973";
+     repo = "xxHash";
      rev = "v${version}";
--    sha256 = "sha256-Gk4ZN/g6SRWFm0ALCvyald/9zq3wBd48mGdqdGCeGYI=";
-+    hash = "sha256-zYDgXXpn8Z1Zti8Eje8qxDvbQV70/LmezG3AtxzDG+o=";
+-    sha256 = "0hpbzdd6kfki5f61g103vp7pfczqkdj0js63avl0ss552jfb8h96";
++    sha256 = "sha256-2WoYCO6QRHWrbGP2mK04/sLNTyQLOuL3urVktilAwMA=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   # Upstream Makefile does not anticipate that user may not want to
+@@ -22,6 +22,11 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "PREFIX=$(dev)" "EXEC_PREFIX=$(out)" ];
+ 
++  # pkgs/build-support/setup-hooks/compress-man-pages.sh hook fails
++  # to compress symlinked manpages. Avoid compressing manpages until
++  # it's fixed.
++  dontGzipMan = true;
++
+   meta = with lib; {
+     description = "Extremely fast hash algorithm";
+     longDescription = ''
