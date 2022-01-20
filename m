@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] wolfssl: add patch for CVE-2022-23408
-Date: Thu, 20 Jan 2022 10:25:03 +0000
-Message-ID: <155737.r858046803@nixpkgs.nixlore.dev>
-In-Reply-To: <155737@nixpkgs.nixlore.dev>
-References: <155737@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build container with init script
+Date: Thu, 20 Jan 2022 10:25:31 +0000
+Message-ID: <155839.c1017327629@nixpkgs.nixlore.dev>
+In-Reply-To: <155839@nixpkgs.nixlore.dev>
+References: <155839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155737#pullrequestreview-858046803
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155839#issuecomment-1017327629
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Maybe this should be `mkDefault`?
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/3cbb02087b4c2dfc3be664d7152cec51765e53ef/nixos/modules/virtualisation/container-config.nix#L21
