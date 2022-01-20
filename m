@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keyutils: fix build with llvm/clang
-Date: Mon, 17 Jan 2022 12:13:17 +0000
-Message-ID: <104930.c1014456171@nixpkgs.nixlore.dev>
-In-Reply-To: <104930@nixpkgs.nixlore.dev>
-References: <104930@nixpkgs.nixlore.dev>
+Subject: Re: asciidoctor: include html5s backend
+Date: Thu, 20 Jan 2022 14:58:38 +0000
+Message-ID: <104831.closed.1642690718@nixpkgs.nixlore.dev>
+In-Reply-To: <104831@nixpkgs.nixlore.dev>
+References: <104831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104930#issuecomment-1014456171
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104831
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and now that needs to go to staging...
+Closed.
