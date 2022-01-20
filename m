@@ -1,19 +1,24 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Lunarequest" <Lunarequest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] epson-201401w: init at 1.0.0
-Date: Thu, 20 Jan 2022 14:37:09 +0000
-Message-ID: <155464.r858325857@nixpkgs.nixlore.dev>
-In-Reply-To: <155464@nixpkgs.nixlore.dev>
-References: <155464@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jan 2022 14:39:09 +0000
+Message-ID: <155464.rc788827716@nixpkgs.nixlore.dev>
+In-Reply-To: <155464.rc788820385@nixpkgs.nixlore.dev>
+References: <155464@nixpkgs.nixlore.dev> <155464.rc788820385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155464#pullrequestreview-858325857
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155464#discussion_r788827716
+X-GitHub-Login: Lunarequest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/misc/drivers/epson-201401w/default.nix b/pkgs/misc/drivers/epson-201401w/default.nix
+> @@ -0,0 +1,69 @@
+> +{ lib, stdenv, fetchurl, rpmextract, autoreconfHook, file, libjpeg, cups }:
+> +
+> +let
+> +  version = "1.0.0";
+> +  filterVersion = "1.0.0";
+> +in stdenv.mkDerivation {
 
-Please squash `maintainers: fix typo in github username` and `maintainers: add lunarequest` together
-
-Also can you change `epson-201401w init at 1.0.0` (commit and title) to `epson-201401w: init at 1.0.0`
+I believe it does not, I will confirm and switch to stdenvNoCC if it does not.
