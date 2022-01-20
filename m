@@ -1,27 +1,27 @@
-From: "gin66" <gin66@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] wg-netmanager: init at 0.3.6
-Date: Thu, 20 Jan 2022 21:15:33 +0000
-Message-ID: <155149.rc789155827@nixpkgs.nixlore.dev>
-In-Reply-To: <155149.rc788288386@nixpkgs.nixlore.dev>
-References: <155149@nixpkgs.nixlore.dev> <155149.rc788288386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] types.singleLineStr: strings that don't contain '\n'
+Date: Thu, 20 Jan 2022 21:19:08 +0000
+Message-ID: <155522.rc789158142@nixpkgs.nixlore.dev>
+In-Reply-To: <155522.rc789140961@nixpkgs.nixlore.dev>
+References: <155522@nixpkgs.nixlore.dev> <155522.rc789140961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155149#discussion_r789155827
-X-GitHub-Login: gin66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155522#discussion_r789158142
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wg-netmanager/default.nix b/pkgs/tools/networking/wg-netmanager/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -300,6 +300,19 @@ rec {
 > [...]
-> +    rev = "wg_netmanager-v${version}";
-> +    sha256 = "1fbrgn1hnygfy337r52dhrq8h2lzdr0b675ys738ibiwwm6s558z";
-> +  };
-> +
-> +  # related to the Cargo.lock file
-> +  cargoSha256 = "0wj6rlj5iyzgx5xxzd4mmza2kiwfnpyi918w7gb03hqppzd2xkrr";
-> +
-> +  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
+> +    # Allow a newline character at the end and trim it in the merge function.
+> +    singleLineStr =
+> +      let
+> +        inherit (strMatching "[^\n\r]*\n?") check merge;
+> +      in
+> +      mkOptionType {
+> +        name = "singleLineStr";
+> +        description = "string that doesn't contain [\\n\\r]";
 
-doesn't compile without darwin.apple_sdk.frameworks.
+oh heck, our suggestion was wrong. you're only checking for a `\n` terminator, not for `[\r\n]`. didn't even notice that until now, when we wrote it we thought you checked them both. :(
