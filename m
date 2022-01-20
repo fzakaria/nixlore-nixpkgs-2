@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.0.7105 -> 1.0.7168
-Date: Thu, 20 Jan 2022 00:16:14 +0000
-Message-ID: <154693.c1016989098@nixpkgs.nixlore.dev>
-In-Reply-To: <154693@nixpkgs.nixlore.dev>
-References: <154693@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_far2l:_2020-12-30_=E2=86=92_2.4.0,_enable_on_da?= =?utf-8?q?rwin?=
+Date: Thu, 20 Jan 2022 00:50:57 +0000
+Message-ID: <155034.merged.1642639857@nixpkgs.nixlore.dev>
+In-Reply-To: <155034@nixpkgs.nixlore.dev>
+References: <155034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154693#issuecomment-1016989098
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155034
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Merged into master as 17452e28e47e2f6d9e4aaeb57f0dedd2e884605a.
