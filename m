@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pysnooper: 1.0.0 -> 1.1.0
-Date: Thu, 20 Jan 2022 09:43:26 +0000
-Message-ID: <155834.patch.3ccea96f1ea7@nixpkgs.nixlore.dev>
-In-Reply-To: <155834@nixpkgs.nixlore.dev>
-References: <155834@nixpkgs.nixlore.dev>
+Subject: docker-compose breaks poetry2nix's interpreter
+Date: Thu, 20 Jan 2022 09:48:58 +0000
+Message-ID: <155835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155834/commits/3ccea96f1ea783fb8ff1bd7c8eeddd6a62857b0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155835
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysnooper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pysnooper/default.nix b/pkgs/development/python-modules/pysnooper/default.nix
-index b92ba38c9d09..f5675aae8ed8 100644
---- a/pkgs/development/python-modules/pysnooper/default.nix
-+++ b/pkgs/development/python-modules/pysnooper/default.nix
-@@ -6,13 +6,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.0.0";
-+  version = "1.1.0";
-   pname = "pysnooper";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "PySnooper";
--    sha256 = "4804aed962f36db85fefdc33edbd109b96a13153e6ffed82d1e6023b4f483b64";
-+    sha256 = "0fa932ad396d2bac089d4b1f94f0ce49cde4140ee64ddd24a4065fadea10fcc9";
-   };
- 
-   # test dependency python-toolbox fails with py27
+If I add `docker-compose` to my `buildInputs` I can no longer import my Python package.
+
+### Steps To Reproduce
+
+A Minimal Runnable Example is available on https://github.com/teamniteo/big-sur-poetry-test/tree/ebdf1764f3e34d8990be15b62842172d3df98e23. But basically:
+```bash
+# Enter nix-shell
+$ nix-shell
+
+# Try to import `trivial` package
+[nix-shell:~/work/big-sur-poetry-test]$ python -m trivial
+/nix/store/hpwbhg5pm8kxd93ar1dva1ixqhbz09n9-python3-3.9.6-env/bin/python3.9: No module named trivial
+```
+### Expected behavior
+
+Importing works fine.
+```bash
+# Enter nix-shell
+$ nix-shell
+
+# Try to import `trivial` package
+[nix-shell:~/work/big-sur-poetry-test]$ python -m trivial
+Original
+```
+### Additional context
+
+This issue was first reported in https://github.com/nix-community/poetry2nix/issues/523 but it seems the problem is not poetry2nix, but rather an unfortunate side effect of how nixpkgs python infra propagates its dependencies.
+
+@adisbladis suggested on Matrix that a possible solution would be to change buildPythonApplication to not propagate python deps
+
+### Notify maintainers
+
+@Frostman, @fabaff, @SuperSandro2000
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155835
