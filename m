@@ -1,40 +1,27 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ccache doesn't work for linux kernel
-Date: Thu, 20 Jan 2022 13:57:43 +0000
-Message-ID: <153343.c1017528933@nixpkgs.nixlore.dev>
-In-Reply-To: <153343@nixpkgs.nixlore.dev>
-References: <153343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lziprecover: init at 1.22
+Date: Thu, 20 Jan 2022 15:33:08 +0000
+Message-ID: <153478.rc788882226@nixpkgs.nixlore.dev>
+In-Reply-To: <153478.rc788283896@nixpkgs.nixlore.dev>
+References: <153478@nixpkgs.nixlore.dev> <153478.rc788283896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153343#issuecomment-1017528933
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153478#discussion_r788882226
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-{
-      nixpkgs.overlays = [
-        (self: super: {
-          linuxPackages_latest.kernel = super.linuxPackages_latest.kernel.override {
-            stdenv = self.ccacheStdenv;
-          };
-        })
-      ];
-```
+> diff --git a/pkgs/tools/compression/lziprecover/default.nix b/pkgs/tools/compression/lziprecover/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  doCheck = true;
+> +  enableParallelBuilding = true;
+> +
+> +  meta = {
+> +    homepage = "https://www.nongnu.org/lzip/lziprecover.html";
+> +    description = "Data recovery tool for lzip compressed files";
+> +    license = lib.licenses.gpl2Plus;
+> +    platforms = lib.platforms.all;
 
-?
-
-you probably also need
-
-> ```nix
-> nix.sandboxPaths = [ (toString config.programs.ccache.cacheDir) ];
-> ```
-
-then you can
-
-```
-sudo watch ccache --dir /nix/var/cache/ccache --show-stats
-```
-
-(not sure about the cache path)
+See my question in the opening post. For now I set myself up as a maintainer for both packages
