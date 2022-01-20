@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.tailwindcss: 3.0.8 -> 3.0.15
-Date: Thu, 20 Jan 2022 03:04:35 +0000
-Message-ID: <155433.merged.1642647875@nixpkgs.nixlore.dev>
-In-Reply-To: <155433@nixpkgs.nixlore.dev>
-References: <155433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] brave: 1.33.106 -> 1.34.80
+Date: Thu, 20 Jan 2022 03:07:32 +0000
+Message-ID: <155469.c1017075082@nixpkgs.nixlore.dev>
+In-Reply-To: <155469@nixpkgs.nixlore.dev>
+References: <155469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155433
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155469#issuecomment-1017075082
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 551492a93497c3abd4b0d181c176ecd1f86f6f5b.
+Add the `[21.11]` prefix to the commit line though.
