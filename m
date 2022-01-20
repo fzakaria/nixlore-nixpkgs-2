@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] wireshark: 3.4.10 -> 3.6.1
-Date: Thu, 20 Jan 2022 00:59:22 +0000
-Message-ID: <153997.closed.1642640362@nixpkgs.nixlore.dev>
-In-Reply-To: <153997@nixpkgs.nixlore.dev>
-References: <153997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtrx: 7.1 -> 8.2.1 (resurrected)
+Date: Thu, 20 Jan 2022 02:24:09 +0000
+Message-ID: <153781.merged.1642645449@nixpkgs.nixlore.dev>
+In-Reply-To: <153781@nixpkgs.nixlore.dev>
+References: <153781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153997
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153781
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7137c061af82c72de1f82be320613e0c9dfc3b27.
