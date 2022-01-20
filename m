@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jfchevrette" <jfchevrette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_far2l:_2020-12-30_=E2=86=92_2.4.0,_enable_on_da?= =?utf-8?q?rwin?=
-Date: Thu, 20 Jan 2022 00:50:57 +0000
-Message-ID: <155034.merged.1642639857@nixpkgs.nixlore.dev>
-In-Reply-To: <155034@nixpkgs.nixlore.dev>
-References: <155034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.ms-python.python: add support for darwin platforms
+Date: Thu, 20 Jan 2022 01:04:57 +0000
+Message-ID: <154793.c1017015640@nixpkgs.nixlore.dev>
+In-Reply-To: <154793@nixpkgs.nixlore.dev>
+References: <154793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155034
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154793#issuecomment-1017015640
+X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17452e28e47e2f6d9e4aaeb57f0dedd2e884605a.
+@jraygauthier Thank you for the offer! I've been meaning to start contributing to nixpkgs and I appreciate the opportunity to help maintain this vscode extension.
+
+I added myself to the maintainers. Please let me know if everything looks OK
