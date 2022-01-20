@@ -1,33 +1,27 @@
-From: "Daniel Ebbert" <debbert@uni-koeln.de>
+From: "plabadens" <plabadens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.davidlday.languagetool-linter: 0.18.0 -> 0.19.0
-Date: Thu, 20 Jan 2022 17:06:41 +0000
-Message-ID: <155911.patch.7fd67a657b45@nixpkgs.nixlore.dev>
-In-Reply-To: <155911@nixpkgs.nixlore.dev>
-References: <155911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.co2signal: init at 0.4.2
+Date: Thu, 20 Jan 2022 17:10:29 +0000
+Message-ID: <155848.rc788975916@nixpkgs.nixlore.dev>
+In-Reply-To: <155848.rc788746992@nixpkgs.nixlore.dev>
+References: <155848@nixpkgs.nixlore.dev> <155848.rc788746992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155911/commits/7fd67a657b457eb3dbcb830bfec7b2857fc51607
-X-GitHub-Login: ebbertd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155848#discussion_r788975916
+X-GitHub-Login: plabadens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/co2signal/default.nix b/pkgs/development/python-modules/co2signal/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  propagatedBuildInputs = [ requests ];
+> +
+> +  pythonImportsCheck = [ "CO2Signal" ];
+> +
+> +  meta = with lib; {
+> +    description = "A package to access the co2signal API ";
+> +    homepage = "https://github.com/danielsjf/CO2Signal";
+> +    license = licenses.gpl3;
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 965d05f79002..b764af0ad74a 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -496,8 +496,8 @@ let
-         mktplcRef = {
-           name = "languagetool-linter";
-           publisher = "davidlday";
--          version = "0.18.0";
--          sha256 = "sha256-AYINgq1BMfh7p4xhwSC2Www6dQvyQAGTA45HJsmMGDg=";
-+          version = "0.19.0";
-+          sha256 = "sha256-crq6CTXpzwHJL8FPIBneAGjDgUUNdpBt6rIaMCr1F1U=";
-         };
-         meta = with lib; {
-           description = "LanguageTool integration for VS Code";
+Indeed, the `setup.py` file from the repo has version `0.4.1` and is clearly licensed under the GPLv3, while the PyPi source has version `0.4.2` and a CC license.
