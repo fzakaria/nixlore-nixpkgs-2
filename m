@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nginxModules: add auth-a2aclr
-Date: Thu, 20 Jan 2022 00:30:46 +0000
-Message-ID: <134332.rc788255952@nixpkgs.nixlore.dev>
-In-Reply-To: <134332.patch.f5bbf7c66ca6@nixpkgs.nixlore.dev>
-References: <134332@nixpkgs.nixlore.dev> <134332.patch.f5bbf7c66ca6@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jan 2022 10:27:03 +0000
+Message-ID: <134332.rc788622797@nixpkgs.nixlore.dev>
+In-Reply-To: <134332.rc788255952@nixpkgs.nixlore.dev>
+References: <134332@nixpkgs.nixlore.dev> <134332.rc788255952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134332#discussion_r788255952
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134332#discussion_r788622797
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +        (old: rec {
 > +          version = "0.7.1";
 
-That version is two years old. Can't we use a newer one?
+The homepage https://gitlab.com/arpa2/nginx-auth-a2aclr says the requirements are:
+> * source of liba2aclr 0.7.1 (ARPA2 Resource ACLs, part of libarpa2common)
+> * source of nginx >=1.17
+
+`arpa2common` has advanced quite a bit since, and I'm not sure if it's compatible anymore.
