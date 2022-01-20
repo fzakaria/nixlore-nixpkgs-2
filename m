@@ -1,27 +1,29 @@
-From: "gin66" <gin66@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] wg-netmanager: init at 0.3.6
-Date: Thu, 20 Jan 2022 21:50:02 +0000
-Message-ID: <155149.rc789176951@nixpkgs.nixlore.dev>
-In-Reply-To: <155149.rc788151872@nixpkgs.nixlore.dev>
-References: <155149@nixpkgs.nixlore.dev> <155149.rc788151872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apt-cacher-ng: 3.6.3 -> 3.7.4
+Date: Thu, 20 Jan 2022 21:54:56 +0000
+Message-ID: <155408.rc789179936@nixpkgs.nixlore.dev>
+In-Reply-To: <155408.patch.11e1c6265212@nixpkgs.nixlore.dev>
+References: <155408@nixpkgs.nixlore.dev> <155408.patch.11e1c6265212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155149#discussion_r789176951
-X-GitHub-Login: gin66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155408#discussion_r789179936
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wg-netmanager/default.nix b/pkgs/tools/networking/wg-netmanager/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/servers/http/apt-cacher-ng/default.nix b/pkgs/servers/http/apt-cacher-ng/default.nix
+> @@ -11,19 +11,20 @@
 > [...]
-> +
-> +  # related to the Cargo.lock file
-> +  cargoSha256 = "0wj6rlj5iyzgx5xxzd4mmza2kiwfnpyi918w7gb03hqppzd2xkrr";
-> +
-> +  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
-> +
-> +  # Test 01 tries to create a wireguard interface, which requires sudo.
-> +  doCheck = false;
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "apt-cacher-ng";
+> -  version = "3.6.3";
+> +  version = "3.7.4";
+>  
+>    src = fetchurl {
+>      url = "http://ftp.debian.org/debian/pool/main/a/apt-cacher-ng/apt-cacher-ng_${version}.orig.tar.xz";
 
-have set doCheck to true
+```suggestion
+    url = "https://ftp.debian.org/debian/pool/main/a/apt-cacher-ng/apt-cacher-ng_${version}.orig.tar.xz";
+```
