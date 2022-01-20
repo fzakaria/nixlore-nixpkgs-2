@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.awsiotpythonsdk: 1.4.9 -> 1.5.0
-Date: Thu, 20 Jan 2022 01:55:51 +0000
-Message-ID: <155611.merged.1642643751@nixpkgs.nixlore.dev>
-In-Reply-To: <155611@nixpkgs.nixlore.dev>
-References: <155611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: 469 -> 470b
+Date: Thu, 20 Jan 2022 01:56:36 +0000
+Message-ID: <155739.merged.1642643796@nixpkgs.nixlore.dev>
+In-Reply-To: <155739@nixpkgs.nixlore.dev>
+References: <155739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155611
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155739
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f47da1f16c76ac25cf11cdee5a1cfa1bafba023a.
+Merged into master as f4d452b5ae70569d867a48f80b07806137979447.
