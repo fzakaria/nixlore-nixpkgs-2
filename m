@@ -1,59 +1,63 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tests/systemd-networkd-ipv6-prefix-delegation: fix
-Date: Thu, 20 Jan 2022 15:17:51 +0000
-Message-ID: <155895.patch.1c1ade5062e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] docs/release-notes: document dhcpd hardening
+Date: Thu, 20 Jan 2022 15:17:52 +0000
+Message-ID: <155895.patch.79b4b7eaa1a0@nixpkgs.nixlore.dev>
 In-Reply-To: <155895@nixpkgs.nixlore.dev>
 References: <155895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155895/commits/1c1ade5062e5d1b2aaadb591c426a82cb5033e7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155895/commits/79b4b7eaa1a00424cbf63305516e92c8dd055c94
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since dhcpd has been hardened (DynamicUser → NoNewPrivileges) it can't
-use a setcap wrapper. Instead, we add the net_admin capability to it's
-ambient set and run `ip route` directly. This is also safer that giving
-everyone permisison to change the routing table.
 ---
- ...ystemd-networkd-ipv6-prefix-delegation.nix | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+ .../from_md/release-notes/rl-2205.section.xml   | 17 +++++++++++++++++
+ .../doc/manual/release-notes/rl-2205.section.md |  5 +++++
+ 2 files changed, 22 insertions(+)
 
-diff --git a/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix b/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
-index 68836c730729..37a89fc21e44 100644
---- a/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
-+++ b/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
-@@ -36,19 +36,10 @@ import ./make-test-python.nix ({pkgs, ...}: {
-       };
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index ce45b0d79775..a98204cae08f 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -220,6 +220,23 @@
+           removed due to it being an outdated version.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The DHCP server (<literal>services.dhcpd4</literal>,
++          <literal>services.dhcpd6</literal>) has been hardened. The
++          service is now using the systemd’s
++          <literal>DynamicUser</literal> mechanism to run as an
++          unprivileged dynamically-allocated user with limited
++          capabilities. The dhcpd state files are now always stored in
++          <literal>/var/lib/dhcpd{4,6}</literal> and the
++          <literal>services.dhcpd4.stateDir</literal> and
++          <literal>service.dhcpd6.stateDir</literal> options have been
++          removed. If you were depending on root privileges or
++          set{uid,gid,cap} binaries in dhcpd shell hooks, you may give
++          dhcpd more capabilities with e.g.
++          <literal>systemd.services.dhcpd6.serviceConfig.AmbientCapabilities</literal>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The <literal>mailpile</literal> email webclient
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 25b3ada2c563..88e0ff874551 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -76,6 +76,11 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-       # Since we want to program the routes that we delegate to the "customer"
--      # into our routing table we must have a way to gain the required privs.
--      # This security wrapper will do in our test setup.
--      #
--      # DO NOT COPY THIS TO PRODUCTION AS IS. Think about it at least twice.
--      # Everyone on the "isp" machine will be able to add routes to the kernel.
--      security.wrappers.add-dhcpd-lease = {
--        owner = "root";
--        group = "root";
--        source = pkgs.writeShellScript "add-dhcpd-lease" ''
--          exec ${pkgs.iproute2}/bin/ip -6 route replace "$1" via "$2"
--        '';
--        capabilities = "cap_net_admin+ep";
--      };
-+      # into our routing table we must give dhcpd the required privs.
-+      systemd.services.dhcpd6.serviceConfig.AmbientCapabilities =
-+        [ "CAP_NET_ADMIN" ];
+ - `services.kubernetes.addons.dashboard` was removed due to it being an outdated version.
+ 
++- The DHCP server (`services.dhcpd4`, `services.dhcpd6`) has been hardened.
++  The service is now using the systemd's `DynamicUser` mechanism to run as an unprivileged dynamically-allocated user with limited capabilities.
++  The dhcpd state files are now always stored in `/var/lib/dhcpd{4,6}` and the `services.dhcpd4.stateDir` and `service.dhcpd6.stateDir` options have been removed.
++  If you were depending on root privileges or set{uid,gid,cap} binaries in dhcpd shell hooks, you may give dhcpd more capabilities with e.g. `systemd.services.dhcpd6.serviceConfig.AmbientCapabilities`.
 +
-       services = {
-         # Configure the DHCPv6 server
-         #
-@@ -80,7 +71,7 @@ import ./make-test-python.nix ({pkgs, ...}: {
-               set Prefix = pick-first-value(binary-to-ascii(16, 16, ":", suffix(option dhcp6.ia-pd, 16)), "n/a");
-               set PrefixLength = pick-first-value(binary-to-ascii(10, 8, ":", substring(suffix(option dhcp6.ia-pd, 17), 0, 1)), "n/a");
-               log(concat(IP, " ", Prefix, " ", PrefixLength));
--              execute("/run/wrappers/bin/add-dhcpd-lease", concat(Prefix,"/",PrefixLength), IP);
-+              execute("${pkgs.iproute2}/bin/ip", "-6", "route", "replace", concat(Prefix,"/",PrefixLength), "via", IP);
-             }
-           '';
-         };
+ - The `mailpile` email webclient (`services.mailpile`) has been removed due to its reliance on python2.
+ 
+ - The MoinMoin wiki engine (`services.moinmoin`) has been removed, because Python 2 is being retired from nixpkgs.
