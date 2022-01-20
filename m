@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchis-theme: add withWallpapers option
-Date: Thu, 20 Jan 2022 19:09:32 +0000
-Message-ID: <155908.r858693004@nixpkgs.nixlore.dev>
-In-Reply-To: <155908@nixpkgs.nixlore.dev>
-References: <155908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.s3transfer: ignore test_compat on darwin
+Date: Thu, 20 Jan 2022 19:11:20 +0000
+Message-ID: <155896.c1017835695@nixpkgs.nixlore.dev>
+In-Reply-To: <155896@nixpkgs.nixlore.dev>
+References: <155896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155908#pullrequestreview-858693004
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155896#issuecomment-1017835695
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+We usually try to open upstream issues in cases like this (_as well as_ simply skipping them for the time being)
