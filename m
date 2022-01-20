@@ -1,15 +1,15 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumi-bin: make ld_library_path editing optional
-Date: Wed, 19 Jan 2022 21:57:33 +0000
-Message-ID: <136304.closed.1642629453@nixpkgs.nixlore.dev>
-In-Reply-To: <136304@nixpkgs.nixlore.dev>
-References: <136304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
+Date: Thu, 20 Jan 2022 03:01:06 +0000
+Message-ID: <136166.c1017072177@nixpkgs.nixlore.dev>
+In-Reply-To: <136166@nixpkgs.nixlore.dev>
+References: <136166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136304
-X-GitHub-Login: t0yv0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#issuecomment-1017072177
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Built successfully in `x86_64-linux`, rebased and bumped version to 2.0.20.
