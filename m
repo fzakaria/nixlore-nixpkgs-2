@@ -1,36 +1,148 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/dhcpd: switch to DynamicUser [v2]
-Date: Thu, 20 Jan 2022 15:17:49 +0000
-Message-ID: <155895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "Revert "nixos/dhcpd: switch to DynamicUser""
+Date: Thu, 20 Jan 2022 15:17:50 +0000
+Message-ID: <155895.patch.59e51f359bb8@nixpkgs.nixlore.dev>
+In-Reply-To: <155895@nixpkgs.nixlore.dev>
+References: <155895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155895/commits/59e51f359bb8819343fa1159af1ccddf70c7f87d
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Retrying PR #139873
-
-###### Things done
-
-- Tested via:
-  - [x] `networking.networkd`
-  - [x] `networking.scripted`
-  - [x] `ipv6`
-  - [x] `systemd-networkd`
-  - [x] `systemd-networkd-ipv6-prefix-delegation`
-  - [x] `systemd-networkd-dhcpserver`
-  - [x] `systemd-networkd-dhcpserver-static-leases`
-  - [x] `systemd-networkd-vrf`
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 0e5dab9db7d183e762310478fc1da46a7db58778,
+thus bringing back dd9883b2fbd2b9ea01d53654d383b29b4d68d05a.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155895
-base-commit: e541cd5abeba6db42e5cf5798cf59a381b537442
+ nixos/modules/services/networking/dhcpd.nix | 95 ++++++++++-----------
+ 1 file changed, 45 insertions(+), 50 deletions(-)
+
+diff --git a/nixos/modules/services/networking/dhcpd.nix b/nixos/modules/services/networking/dhcpd.nix
+index 54e4f9002859..3c4c0069dfd0 100644
+--- a/nixos/modules/services/networking/dhcpd.nix
++++ b/nixos/modules/services/networking/dhcpd.nix
+@@ -28,38 +28,45 @@ let
+       }
+     '';
+ 
+-  dhcpdService = postfix: cfg: optionalAttrs cfg.enable {
+-    "dhcpd${postfix}" = {
+-      description = "DHCPv${postfix} server";
+-      wantedBy = [ "multi-user.target" ];
+-      after = [ "network.target" ];
+-
+-      preStart = ''
+-        mkdir -m 755 -p ${cfg.stateDir}
+-        chown dhcpd:nogroup ${cfg.stateDir}
+-        touch ${cfg.stateDir}/dhcpd.leases
+-      '';
+-
+-      serviceConfig =
+-        let
+-          configFile = if cfg.configFile != null then cfg.configFile else writeConfig cfg;
+-          args = [ "@${pkgs.dhcp}/sbin/dhcpd" "dhcpd${postfix}" "-${postfix}"
+-                   "-pf" "/run/dhcpd${postfix}/dhcpd.pid"
+-                   "-cf" "${configFile}"
+-                   "-lf" "${cfg.stateDir}/dhcpd.leases"
+-                   "-user" "dhcpd" "-group" "nogroup"
+-                 ] ++ cfg.extraFlags
+-                   ++ cfg.interfaces;
+-
+-        in {
+-          ExecStart = concatMapStringsSep " " escapeShellArg args;
+-          Type = "forking";
+-          Restart = "always";
+-          RuntimeDirectory = [ "dhcpd${postfix}" ];
+-          PIDFile = "/run/dhcpd${postfix}/dhcpd.pid";
++  dhcpdService = postfix: cfg:
++    let
++      configFile =
++        if cfg.configFile != null
++          then cfg.configFile
++          else writeConfig cfg;
++      leaseFile = "/var/lib/dhcpd${postfix}/dhcpd.leases";
++      args = [
++        "@${pkgs.dhcp}/sbin/dhcpd" "dhcpd${postfix}" "-${postfix}"
++        "-pf" "/run/dhcpd${postfix}/dhcpd.pid"
++        "-cf" configFile
++        "-lf" leaseFile
++      ] ++ cfg.extraFlags
++        ++ cfg.interfaces;
++    in
++      optionalAttrs cfg.enable {
++        "dhcpd${postfix}" = {
++          description = "DHCPv${postfix} server";
++          wantedBy = [ "multi-user.target" ];
++          after = [ "network.target" ];
++
++          preStart = "touch ${leaseFile}";
++          serviceConfig = {
++            ExecStart = concatMapStringsSep " " escapeShellArg args;
++            Type = "forking";
++            Restart = "always";
++            DynamicUser = true;
++            User = "dhcpd";
++            Group = "dhcpd";
++            AmbientCapabilities = [
++              "CAP_NET_RAW"          # to send ICMP messages
++              "CAP_NET_BIND_SERVICE" # to bind on DHCP port (67)
++            ];
++            StateDirectory   = "dhcpd${postfix}";
++            RuntimeDirectory = "dhcpd${postfix}";
++            PIDFile = "/run/dhcpd${postfix}/dhcpd.pid";
++          };
+         };
+-    };
+-  };
++      };
+ 
+   machineOpts = { ... }: {
+ 
+@@ -102,15 +109,6 @@ let
+       '';
+     };
+ 
+-    stateDir = mkOption {
+-      type = types.path;
+-      # We use /var/lib/dhcp for DHCPv4 to save backwards compatibility.
+-      default = "/var/lib/dhcp${if postfix == "4" then "" else postfix}";
+-      description = ''
+-        State directory for the DHCP server.
+-      '';
+-    };
+-
+     extraConfig = mkOption {
+       type = types.lines;
+       default = "";
+@@ -194,7 +192,13 @@ in
+ 
+   imports = [
+     (mkRenamedOptionModule [ "services" "dhcpd" ] [ "services" "dhcpd4" ])
+-  ];
++  ] ++ flip map [ "4" "6" ] (postfix:
++    mkRemovedOptionModule [ "services" "dhcpd${postfix}" "stateDir" ] ''
++      The DHCP server state directory is now managed with the systemd's DynamicUser mechanism.
++      This means the directory is named after the service (dhcpd${postfix}), created under
++      /var/lib/private/ and symlinked to /var/lib/.
++    ''
++  );
+ 
+   ###### interface
+ 
+@@ -210,15 +214,6 @@ in
+ 
+   config = mkIf (cfg4.enable || cfg6.enable) {
+ 
+-    users = {
+-      users.dhcpd = {
+-        isSystemUser = true;
+-        group = "dhcpd";
+-        description = "DHCP daemon user";
+-      };
+-      groups.dhcpd = {};
+-    };
+-
+     systemd.services = dhcpdService "4" cfg4 // dhcpdService "6" cfg6;
+ 
+   };
