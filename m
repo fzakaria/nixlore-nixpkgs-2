@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pulsectl: 21.10.5 -> 22.1.0
-Date: Thu, 20 Jan 2022 12:07:46 +0000
-Message-ID: <155795.c1017431592@nixpkgs.nixlore.dev>
-In-Reply-To: <155795@nixpkgs.nixlore.dev>
-References: <155795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.gnome: Revert "add autologin delay to catch GDM failures"
+Date: Thu, 20 Jan 2022 12:08:14 +0000
+Message-ID: <155862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155795#issuecomment-1017431592
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155862
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already in #154969
+Reverts NixOS/nixpkgs#150980
+
+Unfortunately, because of a [bug](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/2116) in gnome-shell this causes more [failures](https://hydra.nixos.org/build/164881244/nixlog/23) than it catches at the moment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155862
+base-commit: dd2dcbbfe893b6511a6b9fbfa610dd29531bfbc4
