@@ -1,17 +1,15 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] rustc: add patch for CVE-2022-21658
-Date: Thu, 20 Jan 2022 21:57:04 +0000
-Message-ID: <155880.c1017962119@nixpkgs.nixlore.dev>
-In-Reply-To: <155880@nixpkgs.nixlore.dev>
-References: <155880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.teleport: remove
+Date: Thu, 20 Jan 2022 21:57:41 +0000
+Message-ID: <155959.c1017962481@nixpkgs.nixlore.dev>
+In-Reply-To: <155959@nixpkgs.nixlore.dev>
+References: <155959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155880#issuecomment-1017962119
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155959#issuecomment-1017962481
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build fd
-
-Added patch 0005.
+Waiting on @justinas who submitted the provider.
