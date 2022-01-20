@@ -1,38 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.django_3: 3.2.9 -> 3.2.11
-Date: Thu, 20 Jan 2022 10:58:44 +0000
-Message-ID: <155844.patch.ade38fcf21c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] Merge staging-next into staging
+Date: Thu, 20 Jan 2022 10:58:45 +0000
+Message-ID: <155844.patch.48d1133b0456@nixpkgs.nixlore.dev>
 In-Reply-To: <155844@nixpkgs.nixlore.dev>
 References: <155844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155844/commits/ade38fcf21c702a2bbaade528201ace363dc2cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155844/commits/48d1133b0456885a73a922359198af5d8c431244
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index fdcb8129f27d..a7bafcfb2707 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "3.2.10";
-+  version = "3.2.11";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-B06IGLS0Cs3CNp5n3NZVXVWDKXhUCNzSU0DumPHx1cQ=";
-+    sha256 = "sha256-aclKvl1rGwiL9HXgm3t0QD+UPjTaEH55hGXSBF2ifnU=";
-   };
- 
-   patches = lib.optional withGdal
+[nixlore: commit 48d1133b0456885a73a922359198af5d8c431244 is a merge and has no patch of its own.]
