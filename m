@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass2csv: 0.3.1 -> 0.3.2
-Date: Thu, 20 Jan 2022 21:07:20 +0000
-Message-ID: <155571.merged.1642712840@nixpkgs.nixlore.dev>
-In-Reply-To: <155571@nixpkgs.nixlore.dev>
-References: <155571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pdfstudio change java
+Date: Thu, 20 Jan 2022 21:07:55 +0000
+Message-ID: <155938.r858799858@nixpkgs.nixlore.dev>
+In-Reply-To: <155938@nixpkgs.nixlore.dev>
+References: <155938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155571
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155938#pullrequestreview-858799858
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e517fc7eabdd78d950db8504991bc7ad5dbda64.
+Changes requested.
+
+Since this derivation and `pdfstudioviewer`'s are pretty much the same, you could build them with a generic builder. Much like [`yuzu` does](https://github.com/NixOS/nixpkgs/tree/52d78ef6db9bbd6dd840cd1b67d28759728c1c56/pkgs/misc/emulators/yuzu), although that seems a bit out of scope for this PR.
