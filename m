@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: 0.20.7 -> 0.21.2
-Date: Thu, 20 Jan 2022 23:46:56 +0000
-Message-ID: <155454.c1018026214@nixpkgs.nixlore.dev>
-In-Reply-To: <155454@nixpkgs.nixlore.dev>
-References: <155454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_5: init at 5.0
+Date: Thu, 20 Jan 2022 23:52:37 +0000
+Message-ID: <155484.rc789238198@nixpkgs.nixlore.dev>
+In-Reply-To: <155484.patch.874e4567172f@nixpkgs.nixlore.dev>
+References: <155484@nixpkgs.nixlore.dev> <155484.patch.874e4567172f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155454#issuecomment-1018026214
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155484#discussion_r789238198
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI there's now [0.21.2](https://github.com/greshake/i3status-rust/releases/tag/v0.21.2).
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -121,7 +123,7 @@ stdenv.mkDerivation rec {
+>        (ifMinVer "0.6" "--enable-avdevice")
+>        "--enable-avfilter"
+>        (ifMinVer "0.6" "--enable-avformat")
+> -      (ifMinVer "1.0" "--enable-avresample")
+> +      (ifMinVer "1.0" (ifMaxVer "4.4" "--enable-avresample"))
+
+I think because of that we need to target staging.
