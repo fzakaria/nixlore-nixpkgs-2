@@ -1,19 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.11] Backport phoronix-test-suite to fix CVE
-Date: Thu, 20 Jan 2022 08:08:21 +0000
-Message-ID: <155812.c1017214484@nixpkgs.nixlore.dev>
-In-Reply-To: <155812@nixpkgs.nixlore.dev>
-References: <155812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pydelijn: 0.6.1 -> 1.0.0
+Date: Thu, 20 Jan 2022 08:09:15 +0000
+Message-ID: <155803.r857890704@nixpkgs.nixlore.dev>
+In-Reply-To: <155803@nixpkgs.nixlore.dev>
+References: <155803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155812#issuecomment-1017214484
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155803#pullrequestreview-857890704
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155812` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- phoronix-test-suite
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
