@@ -1,41 +1,89 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.vpsadmin: 0.1.0 -> 0.2.0
-Date: Thu, 20 Jan 2022 18:41:07 +0000
-Message-ID: <155926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.vpsadmin: 0.1.0 -> 0.2.0
+Date: Thu, 20 Jan 2022 18:41:08 +0000
+Message-ID: <155926.patch.c0d7585ef60b@nixpkgs.nixlore.dev>
+In-Reply-To: <155926@nixpkgs.nixlore.dev>
+References: <155926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155926/commits/c0d7585ef60b6c7efb9c96405ad242c2fe8abb1b
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This also moves the provider to using the registry as everybody else.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155926
-base-commit: d6229c2d86fa95bda24730d5ef666e966ac3c2d1
+ .../cluster/terraform-providers/default.nix   |  1 -
+ .../terraform-providers/providers.json        |  9 ++++++
+ .../terraform-providers/vpsadmin/default.nix  | 29 -------------------
+ 3 files changed, 9 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index b25e956b184c..086b926dad27 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -54,7 +54,6 @@ let
+       # and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
+       libvirt = automated-providers.libvirt.overrideAttrs (_: { propagatedBuildInputs = [ cdrtools ]; });
+       teleport = callPackage ./teleport { };
+-      vpsadmin = callPackage ./vpsadmin { };
+     };
+ 
+   # Put all the providers we not longer support in this list.
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index cb980ca6f05f..6d8a96a10fb4 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1161,6 +1161,15 @@
+     "vendorSha256": "0s0kf1v2217q9hfmc7r2yybcfk33k566dfvs2jiq63kyjnadhb0k",
+     "version": "2.1.0"
+   },
++  "vpsadmin": {
++    "owner": "vpsfreecz",
++    "provider-source-address": "registry.terraform.io/vpsfreecz/vpsadmin",
++    "repo": "terraform-provider-vpsadmin",
++    "rev": "v0.2.0",
++    "sha256": "1jb5s8lv8az1az9an8kj8bi0hh71zcaw5mpa4zyba5xk1vqig0kv",
++    "vendorSha256": "1xnscd7yir736y913r7nvn3a78h8cwc7m206h0vcc0hrl1jvf45i",
++    "version": "0.2.0"
++  },
+   "vra7": {
+     "owner": "vmware",
+     "provider-source-address": "registry.terraform.io/vmware/vra7",
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix b/pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix
+deleted file mode 100644
+index 93401dfc635b..000000000000
+--- a/pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ lib, fetchFromGitHub, buildGoModule }:
+-buildGoModule rec {
+-  pname = "terraform-provider-vpsadmin";
+-  version = "0.1.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "vpsfreecz";
+-    repo = "terraform-provider-vpsadmin";
+-    rev = "v${version}";
+-    sha256 = "1vny6w9arbbra04bjjafisaswinm93ic1phy59l0g78sqf6x3a7v";
+-  };
+-
+-  vendorSha256 = "0j90fnzba23mwf9bzf9w5h0hszkl3h61p5i780s9v9c0hbzhbqsh";
+-
+-  doCheck = false;
+-
+-  subPackages = [ "." ];
+-
+-  # Terraform allow checking the provider versions, but this breaks
+-  # if the versions are not provided via file paths.
+-  postInstall = "mv $out/bin/${pname}{,_v${version}}";
+-
+-  meta = with lib; {
+-    description = "Terraform provider for vpsAdmin";
+-    homepage = "https://github.com/vpsfreecz/terraform-provider-vpsadmin";
+-    license = licenses.mpl20;
+-    maintainers = with maintainers; [ zimbatm ];
+-  };
+-}
