@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "x3rAx" <x3rAx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btrfs-progs: 5.14.1 -> 5.15.1
-Date: Mon, 17 Jan 2022 15:46:58 +0000
-Message-ID: <149458.closed.1642434418@nixpkgs.nixlore.dev>
-In-Reply-To: <149458@nixpkgs.nixlore.dev>
-References: <149458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-router: 0.6.2 -> 0.6.6
+Date: Thu, 20 Jan 2022 22:11:12 +0000
+Message-ID: <149348.c1017971610@nixpkgs.nixlore.dev>
+In-Reply-To: <149348@nixpkgs.nixlore.dev>
+References: <149348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149458
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149348#issuecomment-1017971610
+X-GitHub-Login: x3rAx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I can confirm that it's working, at least for what I'm using it for, which is to create a WiFi hotspot.
