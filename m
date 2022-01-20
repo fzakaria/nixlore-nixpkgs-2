@@ -1,15 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyathena: 2.3.2 -> 2.4.1
-Date: Thu, 20 Jan 2022 10:29:44 +0000
-Message-ID: <155801.merged.1642674584@nixpkgs.nixlore.dev>
-In-Reply-To: <155801@nixpkgs.nixlore.dev>
-References: <155801@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build container with init script
+Date: Thu, 20 Jan 2022 10:29:50 +0000
+Message-ID: <155839.c1017331196@nixpkgs.nixlore.dev>
+In-Reply-To: <155839@nixpkgs.nixlore.dev>
+References: <155839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155801
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155839#issuecomment-1017331196
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a8f26c2c18d11557e830b12d1fd53f03c6cc5c8.
+This is great! Those were always in conflict, but one of them won, by luck of the `imports` order. You really don't want to have anything important depend on that, so I'm glad this was caught, although I wish the experience of catching it would be nicer.
+
+> Maybe this should be mkDefault?
+
+That line does feel like a default.
