@@ -1,28 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson-201401w: init at 1.0.0
-Date: Thu, 20 Jan 2022 14:31:33 +0000
-Message-ID: <155464.rc788820385@nixpkgs.nixlore.dev>
-In-Reply-To: <155464.patch.39b3e3fa2b3a@nixpkgs.nixlore.dev>
-References: <155464@nixpkgs.nixlore.dev> <155464.patch.39b3e3fa2b3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] XMonad: enable configured recompile
+Date: Thu, 20 Jan 2022 14:36:17 +0000
+Message-ID: <155478.c1017573651@nixpkgs.nixlore.dev>
+In-Reply-To: <155478@nixpkgs.nixlore.dev>
+References: <155478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155464#discussion_r788820385
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155478#issuecomment-1017573651
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/epson-201401w/default.nix b/pkgs/misc/drivers/epson-201401w/default.nix
-> @@ -0,0 +1,69 @@
-> +{ lib, stdenv, fetchurl, rpmextract, autoreconfHook, file, libjpeg, cups }:
-> +
-> +let
-> +  version = "1.0.0";
-> +  filterVersion = "1.0.0";
-> +in stdenv.mkDerivation {
+> I hope these `sleeps` aren't too strict on really congested build machines, if this starts failing we could do `machine.wait_until_succeeds`/-`fails`,
 
-```suggestion
-in stdenvNoCC.mkDerivation {
-```
-
-Does this work with `stdenvNoCC`? If it doesn't just leave it as is :)
+@Synthetica9 Good point. I'll make a followup PR to clean these `sleep`s up.
