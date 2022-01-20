@@ -1,27 +1,19 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "TilCreator" <TilCreator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] types.singleLineStr: strings that don't contain '\n'
-Date: Thu, 20 Jan 2022 21:45:36 +0000
-Message-ID: <155522.rc789174324@nixpkgs.nixlore.dev>
-In-Reply-To: <155522.rc789140961@nixpkgs.nixlore.dev>
-References: <155522@nixpkgs.nixlore.dev> <155522.rc789140961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan: 1.2.189.1 -> 1.2.198.0
+Date: Thu, 20 Jan 2022 21:49:51 +0000
+Message-ID: <155163.r858839903@nixpkgs.nixlore.dev>
+In-Reply-To: <155163@nixpkgs.nixlore.dev>
+References: <155163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155522#discussion_r789174324
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155163#pullrequestreview-858839903
+X-GitHub-Login: TilCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -300,6 +300,19 @@ rec {
-> [...]
-> +    # Allow a newline character at the end and trim it in the merge function.
-> +    singleLineStr =
-> +      let
-> +        inherit (strMatching "[^\n\r]*\n?") check merge;
-> +      in
-> +      mkOptionType {
-> +        name = "singleLineStr";
-> +        description = "string that doesn't contain [\\n\\r]";
+Approved.
 
-yeah, expecting an `\n` at the end is totally fine. should've just written `newline-terminated` instead of `[\r\n]-terminated` :D
+This change looks good too me, everything is much cleaner now. I also tested the new Glslang / Vulkan version with #152474 and it compiles and works just as expected.
+
+Reviewed-by: TilCreator <TilCreator@users.noreply.github.com>
