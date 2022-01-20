@@ -1,15 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lablgtk3:_3.1.1_=E2=86=92_3.1.2?=
-Date: Thu, 20 Jan 2022 12:29:39 +0000
-Message-ID: <154869.c1017448082@nixpkgs.nixlore.dev>
-In-Reply-To: <154869@nixpkgs.nixlore.dev>
-References: <154869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.33-62 -> 2.33-71
+Date: Thu, 20 Jan 2022 12:36:39 +0000
+Message-ID: <154984.r858186187@nixpkgs.nixlore.dev>
+In-Reply-To: <154984@nixpkgs.nixlore.dev>
+References: <154984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154869#issuecomment-1017448082
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154984#pullrequestreview-858186187
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this is about the Nix package. I guess we can adapt the fix from the opam package.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
