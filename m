@@ -1,17 +1,22 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass2csv: 0.3.1 -> 0.3.2
-Date: Thu, 20 Jan 2022 14:26:15 +0000
-Message-ID: <155571.r858318940@nixpkgs.nixlore.dev>
-In-Reply-To: <155571@nixpkgs.nixlore.dev>
-References: <155571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shodan: 1.26.0 -> 1.26.1
+Date: Thu, 20 Jan 2022 14:28:13 +0000
+Message-ID: <155882.c1017564618@nixpkgs.nixlore.dev>
+In-Reply-To: <155882@nixpkgs.nixlore.dev>
+References: <155882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155571#pullrequestreview-858318940
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155882#issuecomment-1017564618
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 155882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+  4 packages built:
+
+- ioccheck
+- python310Packages.shodan
+- python39Packages.shodan
+- theharvester
