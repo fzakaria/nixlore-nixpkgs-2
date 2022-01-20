@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pyvlx: 0.2.19 -> 0.2.20
-Date: Thu, 20 Jan 2022 11:34:34 +0000
-Message-ID: <155856.patch.61aa5d293b47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pyvlx: disable on older Python releases
+Date: Thu, 20 Jan 2022 11:34:35 +0000
+Message-ID: <155856.patch.40eb988c7e56@nixpkgs.nixlore.dev>
 In-Reply-To: <155856@nixpkgs.nixlore.dev>
 References: <155856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155856/commits/61aa5d293b474733dda8a749a3e31ce635f40707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155856/commits/40eb988c7e56263dafab9456cedf7a5f0974adcd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvlx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/pyvlx/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyvlx/default.nix b/pkgs/development/python-modules/pyvlx/default.nix
-index 1a78aefa6daf..b63fd1521736 100644
+index b63fd1521736..10e07f4e22ab 100644
 --- a/pkgs/development/python-modules/pyvlx/default.nix
 +++ b/pkgs/development/python-modules/pyvlx/default.nix
-@@ -7,13 +7,13 @@
+@@ -2,12 +2,16 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
++, pythonOlder
+ , pyyaml
+ }:
  
  buildPythonPackage rec {
    pname = "pyvlx";
--  version = "0.2.19";
-+  version = "0.2.20";
+   version = "0.2.20";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
      owner = "Julius2342";
-     repo = pname;
-     rev = version;
--    sha256 = "031gp3sjagvmgdhfpdqlawva425ja1n3bmxk6jyn4zx54szj9zwf";
-+    sha256 = "1irjix9kr6qih84gii7k1a9c67n8133gpnmwfd09550jsqdmg006";
+@@ -16,11 +20,17 @@ buildPythonPackage rec {
+     sha256 = "1irjix9kr6qih84gii7k1a9c67n8133gpnmwfd09550jsqdmg006";
    };
  
-   propagatedBuildInputs = [ pyyaml ];
+-  propagatedBuildInputs = [ pyyaml ];
++  propagatedBuildInputs = [
++    pyyaml
++  ];
+ 
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  pythonImportsCheck = [ "pyvlx" ];
++  pythonImportsCheck = [
++    "pyvlx"
++  ];
+ 
+   meta = with lib; {
+     description = "Python client to work with Velux units";
