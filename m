@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.growattserver: 1.1.0 -> 1.2.0
-Date: Thu, 20 Jan 2022 02:24:33 +0000
-Message-ID: <155751.c1017056253@nixpkgs.nixlore.dev>
-In-Reply-To: <155751@nixpkgs.nixlore.dev>
-References: <155751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-docs: 1.5.0 -> 1.7.0
+Date: Thu, 20 Jan 2022 02:24:49 +0000
+Message-ID: <155750.c1017056402@nixpkgs.nixlore.dev>
+In-Reply-To: <155750@nixpkgs.nixlore.dev>
+References: <155750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155751#issuecomment-1017056253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155750#issuecomment-1017056402
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
