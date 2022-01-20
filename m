@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi-widevine: 4.10.1582.1 -> 4.10.2391.0
-Date: Thu, 20 Jan 2022 01:01:08 +0000
-Message-ID: <155597.merged.1642640468@nixpkgs.nixlore.dev>
-In-Reply-To: <155597@nixpkgs.nixlore.dev>
-References: <155597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyradio: 0.8.9.9 -> 0.8.9.10
+Date: Thu, 20 Jan 2022 01:01:50 +0000
+Message-ID: <155600.rc788268755@nixpkgs.nixlore.dev>
+In-Reply-To: <155600.patch.af992ad62b31@nixpkgs.nixlore.dev>
+References: <155600@nixpkgs.nixlore.dev> <155600.patch.af992ad62b31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155600#discussion_r788268755
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f5adbaead44586e5965fd3ee1e1036f6c4b0c49.
+> diff --git a/pkgs/applications/audio/pyradio/default.nix b/pkgs/applications/audio/pyradio/default.nix
+> @@ -2,13 +2,19 @@
+> [...]
+>      owner = "coderholic";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "04asw5alkkf2q5iixswarj6ddb0y4a6ixm7cckl6204jiyxpv6kc";
+> +    sha256 = "1cvrvy5ll97yyrzakxr8lb25qxmzk9fvcabsgc98jf89ikxgax4w";
+>    };
+>  
+>    checkPhase = ''
+
+Can you update the homepage to ``https://www.coderholic.com/pyradio/``?
