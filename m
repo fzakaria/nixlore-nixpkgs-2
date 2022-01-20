@@ -1,31 +1,17 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] coqPackages.reglang: mark as compatible with Coq 8.15
-Date: Thu, 20 Jan 2022 11:36:56 +0000
-Message-ID: <155858.patch.446ea30573a0@nixpkgs.nixlore.dev>
-In-Reply-To: <155858@nixpkgs.nixlore.dev>
-References: <155858@nixpkgs.nixlore.dev>
+Subject: Re: Proposing another implementation of lisp-modules
+Date: Thu, 20 Jan 2022 11:38:01 +0000
+Message-ID: <155851.c1017410060@nixpkgs.nixlore.dev>
+In-Reply-To: <155851@nixpkgs.nixlore.dev>
+References: <155851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155858/commits/446ea30573a039737bafacffd6950db36a46bbad
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155851#issuecomment-1017410060
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/reglang/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I have nothing against some special-case workarounds; I somewhat like the idea of binary cache compatibility, though.
 
-diff --git a/pkgs/development/coq-modules/reglang/default.nix b/pkgs/development/coq-modules/reglang/default.nix
-index 1908c755cd3a..847ebb7808be 100644
---- a/pkgs/development/coq-modules/reglang/default.nix
-+++ b/pkgs/development/coq-modules/reglang/default.nix
-@@ -10,7 +10,7 @@ mkCoqDerivation {
- 
-   inherit version;
-   defaultVersion = with versions; switch coq.coq-version [
--    { case = range "8.10" "8.14"; out = "1.1.2"; }
-+    { case = range "8.10" "8.15"; out = "1.1.2"; }
-   ] null;
- 
- 
+About copying: it's trivial, but it needs some integration with mass updates for manual packages with tons of dependencies.
