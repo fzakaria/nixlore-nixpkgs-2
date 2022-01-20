@@ -1,46 +1,40 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] wireshark: 3.4.10 -> 3.4.11
-Date: Thu, 20 Jan 2022 00:59:04 +0000
-Message-ID: <155765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireshark: 3.4.10 -> 3.4.11
+Date: Thu, 20 Jan 2022 00:59:05 +0000
+Message-ID: <155765.patch.32e5604fbcbf@nixpkgs.nixlore.dev>
+In-Reply-To: <155765@nixpkgs.nixlore.dev>
+References: <155765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155765/commits/32e5604fbcbf3f14ab70c8f94e51ec1c5497ec08
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-CVE-2021-4186
-CVE-2021-4185
-CVE-2021-4184
-CVE-2021-4182
-CVE-2021-4181
-
-Replaces #153997
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155765
-base-commit: 73dd4dd33474b441dfb4d3a079f6bbad8ef7a66a
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index c5dc39c69d70..d733f6148664 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -10,7 +10,7 @@ assert withQt  -> qt5  != null;
+ with lib;
+ 
+ let
+-  version = "3.4.10";
++  version = "3.4.11";
+   variant = if withQt then "qt" else "cli";
+ 
+ in stdenv.mkDerivation {
+@@ -20,7 +20,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
+-    sha256 = "sha256-iqfvSkSuYruNtGPPdh4swDuXMF4Od+1b5T+oNykYfO8=";
++    sha256 = "0yajwz26jbz3ls28mdir5asr06938c11m2816gpm2fncway2gqm0";
+   };
+ 
+   cmakeFlags = [
