@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pymsteams: 0.1.16 -> 0.2.0
-Date: Thu, 20 Jan 2022 09:01:36 +0000
-Message-ID: <155820.r857947287@nixpkgs.nixlore.dev>
-In-Reply-To: <155820@nixpkgs.nixlore.dev>
-References: <155820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2022-01-14 -> 2022-01-20
+Date: Thu, 20 Jan 2022 09:02:25 +0000
+Message-ID: <155818.c1017254439@nixpkgs.nixlore.dev>
+In-Reply-To: <155818@nixpkgs.nixlore.dev>
+References: <155818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155820#pullrequestreview-857947287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155818#issuecomment-1017254439
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 155818` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- exploitdb
