@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.xmonad: avoid sleep()
-Date: Thu, 20 Jan 2022 15:59:17 +0000
-Message-ID: <155894.c1017656000@nixpkgs.nixlore.dev>
-In-Reply-To: <155894@nixpkgs.nixlore.dev>
-References: <155894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ecr-credential-helper: 0.5.0 -> 0.6.0
+Date: Thu, 20 Jan 2022 16:10:08 +0000
+Message-ID: <155840.merged.1642695008@nixpkgs.nixlore.dev>
+In-Reply-To: <155840@nixpkgs.nixlore.dev>
+References: <155840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155894#issuecomment-1017656000
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155840
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe you want to add yourself to the test maintainers?
+Merged into master as 8bfa76f8a3389e61cee4522b459da632d95801e7.
