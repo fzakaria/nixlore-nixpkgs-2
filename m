@@ -1,15 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Override parallel build of raaz due to backpack issues
-Date: Thu, 20 Jan 2022 18:33:31 +0000
-Message-ID: <155361.c1017802096@nixpkgs.nixlore.dev>
-In-Reply-To: <155361@nixpkgs.nixlore.dev>
-References: <155361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gay: init at 1.2.8
+Date: Thu, 20 Jan 2022 18:40:09 +0000
+Message-ID: <155541.rc789052826@nixpkgs.nixlore.dev>
+In-Reply-To: <155541.patch.e33910576f08@nixpkgs.nixlore.dev>
+References: <155541@nixpkgs.nixlore.dev> <155541.patch.e33910576f08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155361#issuecomment-1017802096
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155541#discussion_r789052826
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build haskellPackages.raaz
+> diff --git a/pkgs/tools/misc/gay/default.nix b/pkgs/tools/misc/gay/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, python39Packages, fetchFromGitHub, runCommand, callPackage }:
+
+`runCommand` doesn't seem to be used:
+```suggestion
+{ lib, python39Packages, fetchFromGitHub, callPackage }:
+```
