@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] sbt: 1.5.7 -> 1.5.8 [security]
-Date: Thu, 20 Jan 2022 01:58:51 +0000
-Message-ID: <153079.merged.1642643931@nixpkgs.nixlore.dev>
-In-Reply-To: <153079@nixpkgs.nixlore.dev>
-References: <153079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bind: configurable "forward" setting
+Date: Thu, 20 Jan 2022 02:04:48 +0000
+Message-ID: <153075.merged.1642644288@nixpkgs.nixlore.dev>
+In-Reply-To: <153075@nixpkgs.nixlore.dev>
+References: <153075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153079
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153075
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as e442e6dc383c8a02ffdb6fb2ebe27a16a33c5de9.
+Merged into master as ecebce40310f87ce59b20620e860b9ec2f5a7b62.
