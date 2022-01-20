@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.atlassian-python-api: 3.8.0 -> 3.18.0
-Date: Thu, 20 Jan 2022 02:11:15 +0000
-Message-ID: <155609.merged.1642644675@nixpkgs.nixlore.dev>
-In-Reply-To: <155609@nixpkgs.nixlore.dev>
-References: <155609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drush: 6.1.0 -> 8.4.10
+Date: Thu, 20 Jan 2022 02:14:37 +0000
+Message-ID: <155691.r857567544@nixpkgs.nixlore.dev>
+In-Reply-To: <155691@nixpkgs.nixlore.dev>
+References: <155691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155609
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155691#pullrequestreview-857567544
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abc9b24d1c1c8f84996b88ac75e2070a19fe6342.
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
