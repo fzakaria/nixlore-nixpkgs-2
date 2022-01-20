@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scs: 3.0.0 -> 3.1.0
-Date: Thu, 20 Jan 2022 11:36:07 +0000
-Message-ID: <155857.patch.4f08efa6adb6@nixpkgs.nixlore.dev>
-In-Reply-To: <155857@nixpkgs.nixlore.dev>
-References: <155857@nixpkgs.nixlore.dev>
+Subject: Re: Proposing another implementation of lisp-modules
+Date: Thu, 20 Jan 2022 11:36:51 +0000
+Message-ID: <155851.c1017409262@nixpkgs.nixlore.dev>
+In-Reply-To: <155851@nixpkgs.nixlore.dev>
+References: <155851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155857/commits/4f08efa6adb6953690eb245fccf8a41c096a7c7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155851#issuecomment-1017409262
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/scs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I haven't had problems with copying generated definitions. They are almost the same as the manually specified ones, with the exception that when building a system like `cl-async-util` which definition of is in `cl-async.asd`, a file `cl-async-util.asd` is created first. `asd`'s other than the name of the system being built are removed to prevent runtime references to uncompiled sytems, so without such a hack systems like this `cl-async-util`  were unloadable. 
 
-diff --git a/pkgs/development/libraries/science/math/scs/default.nix b/pkgs/development/libraries/science/math/scs/default.nix
-index 10ea82f93d26..a945e99ec9cb 100644
---- a/pkgs/development/libraries/science/math/scs/default.nix
-+++ b/pkgs/development/libraries/science/math/scs/default.nix
-@@ -4,13 +4,13 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
- stdenv.mkDerivation rec {
-   pname = "scs";
--  version = "3.0.0";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "cvxgrp";
-     repo = "scs";
-     rev = version;
--    sha256 = "sha256-Lly28KDDZ5hJyiMOhiX/3VaKs0iPcSqizOurZevhfCo=";
-+    sha256 = "sha256-yoh25DmvY7fohAvABCiSLkvr7TskGd0ED2K3rIa/IeM=";
-   };
- 
-   # Actually link and add libgfortran to the rpath
+Now that  I think about it it would have to be the same for the manual package, but I haven't had such a package yet. So in that case the ql imported things is just a way to save a lot of typing.
