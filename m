@@ -1,17 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build container with init script
-Date: Thu, 20 Jan 2022 10:33:56 +0000
-Message-ID: <155839.c1017335320@nixpkgs.nixlore.dev>
-In-Reply-To: <155839@nixpkgs.nixlore.dev>
-References: <155839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sharedown: 3.0.1 -> 3.1.0
+Date: Thu, 20 Jan 2022 10:37:30 +0000
+Message-ID: <155841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155839#issuecomment-1017335320
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155841
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's kind of the wrong way around, `imports`-ing stuff you don't need and then disabling it, but it's the best we can do without RFC22  / Minimal module list.
+Adds support for storing secrets in keychain.
 
-I've opened https://github.com/NixOS/nixpkgs/pull/148456 and #153211 to work towards those goals with minimal impact on regular NixOS.
+- [Release on GitHub](https://github.com/kylon/Sharedown/releases/tag/3.1.0)
+- [Compare changes on GitHub](https://github.com/kylon/Sharedown/compare/3.0.1...3.1.0)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155841
+base-commit: 710b1d9c2f3bee0307bc42fc866bb6bb909168cc
