@@ -1,10 +1,12 @@
-From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
+From: "David Houston" <houstdav000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixosTest.quorum: Patch test to not run indefinitely
-Date: Thu, 20 Jan 2022 16:42:41 +0000
-Message-ID: <155904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/quorum: Patch test to not run indefinitely
+Date: Thu, 20 Jan 2022 16:42:42 +0000
+Message-ID: <155904.patch.1bbd4180131d@nixpkgs.nixlore.dev>
+In-Reply-To: <155904@nixpkgs.nixlore.dev>
+References: <155904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155904/commits/1bbd4180131dbb45c59c441c14ce596a9037e0a0
 X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +16,21 @@ As written, the nixos/quorum module will simply run forever, and has
 been timing out in Hydra. Implement a fix for such by changing the final
 statement from a wait_until_succeeds to simply succeed, forcing the test
 to succeed or fail instead of run indefinitely.
-
-###### Motivation for this change
-
-This one has been waiting indefinitely on hydra. I'm not sure how it succeeded as written previously.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155904
-base-commit: 8bfa76f8a3389e61cee4522b459da632d95801e7
+ nixos/tests/quorum.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/nixos/tests/quorum.nix b/nixos/tests/quorum.nix
+index 498b55ace7af..ed659f54bf48 100644
+--- a/nixos/tests/quorum.nix
++++ b/nixos/tests/quorum.nix
+@@ -72,8 +72,6 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     machine.wait_until_succeeds("systemctl restart quorum")
+     machine.wait_for_unit("quorum.service")
+     machine.sleep(15)
+-    machine.wait_until_succeeds(
+-        'geth attach /var/lib/quorum/geth.ipc --exec "eth.accounts" | grep 0x9377bc3936de934c497e22917b81aa8774ac3bb0'
+-    )
++    machine.succeed('geth attach /var/lib/quorum/geth.ipc --exec "eth.accounts" | grep 0x9377bc3936de934c497e22917b81aa8774ac3bb0')
+   '';
+ })
