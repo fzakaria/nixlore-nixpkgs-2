@@ -1,41 +1,54 @@
 From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.dressing-nvim: init at 2022-01-18
-Date: Thu, 20 Jan 2022 04:58:23 +0000
-Message-ID: <155787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.dressing-nvim: init at 2022-01-18
+Date: Thu, 20 Jan 2022 04:58:24 +0000
+Message-ID: <155787.patch.debab5c551ed@nixpkgs.nixlore.dev>
+In-Reply-To: <155787@nixpkgs.nixlore.dev>
+References: <155787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155787/commits/debab5c551edf6991912805f8ed6d75a8cdbff74
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR just adds [stevearc/dressing.nvim](https://github.com/stevearc/dressing.nvim)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155787
-base-commit: 7e89775a9e618fd494558b2e78f510e9e4ec6b27
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 5807f7756cef..ca62f458bb6d 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -1710,6 +1710,18 @@ final: prev:
+     meta.homepage = "https://github.com/dracula/vim/";
+   };
+ 
++  dressing-nvim = buildVimPluginFrom2Nix {
++    pname = "dressing.nvim";
++    version = "2022-01-18";
++    src = fetchFromGitHub {
++      owner = "stevearc";
++      repo = "dressing.nvim";
++      rev = "3f23266f0c623415ab8051c6e05c35e0981025b5";
++      sha256 = "0khdg2wn204f0rrh5m26iaymf4ic73lk5h5z0zkc1ahdhfy3alsv";
++    };
++    meta.homepage = "https://github.com/stevearc/dressing.nvim/";
++  };
++
+   echodoc-vim = buildVimPluginFrom2Nix {
+     pname = "echodoc.vim";
+     version = "2021-11-26";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index fb55aff7812a..ecca651f7c29 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -754,6 +754,7 @@ steelsojka/pears.nvim
+ stefandtw/quickfix-reflector.vim
+ stephpy/vim-yaml
+ stevearc/aerial.nvim
++stevearc/dressing.nvim
+ stsewd/fzf-checkout.vim
+ sudormrfbin/cheatsheet.nvim
+ sunaku/vim-dasht
