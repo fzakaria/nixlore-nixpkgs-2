@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "lamdor" <lamdor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable FORTIFY_SOURCE
-Date: Thu, 20 Jan 2022 15:26:25 +0000
-Message-ID: <154370.r858407852@nixpkgs.nixlore.dev>
-In-Reply-To: <154370@nixpkgs.nixlore.dev>
-References: <154370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.s3transfer: enable tests
+Date: Thu, 20 Jan 2022 15:28:32 +0000
+Message-ID: <154280.c1017624214@nixpkgs.nixlore.dev>
+In-Reply-To: <154280@nixpkgs.nixlore.dev>
+References: <154280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154370#pullrequestreview-858407852
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154280#issuecomment-1017624214
+X-GitHub-Login: lamdor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+I submitted a PR which ignores that test_compat on darwin. I've verified that then it is able to build s3transfer without any issue: https://github.com/NixOS/nixpkgs/pull/155896
