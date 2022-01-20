@@ -1,46 +1,34 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.html5lib: update to latest pytest (#153108)
-Date: Thu, 20 Jan 2022 10:59:45 +0000
-Message-ID: <155844.patch.77f02854488a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_067/100]_vala:_0.54.5_=E2=86=92_0.54.6?=
+Date: Thu, 20 Jan 2022 10:59:46 +0000
+Message-ID: <155844.patch.bec452064c3d@nixpkgs.nixlore.dev>
 In-Reply-To: <155844@nixpkgs.nixlore.dev>
 References: <155844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155844/commits/77f02854488a9bf8ef7db1a28d57e616d3424bcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155844/commits/bec452064c3df1bb8634958069085e12e708ae87
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/vala/raw/0.54.6/NEWS
 ---
- pkgs/development/python-modules/html5lib/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/compilers/vala/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/html5lib/default.nix b/pkgs/development/python-modules/html5lib/default.nix
-index 08ea5a2b3e98..58da63d02edd 100644
---- a/pkgs/development/python-modules/html5lib/default.nix
-+++ b/pkgs/development/python-modules/html5lib/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , six
- , webencodings
- , mock
-@@ -17,6 +18,15 @@ buildPythonPackage rec {
-     sha256 = "b2e5b40261e20f354d198eae92afc10d750afb487ed5e50f9c4eaf07c184146f";
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index 4e21c100eccf..b9401b816ca1 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -114,8 +114,8 @@ in rec {
    };
  
-+  patches = [
-+    # Fix compatibility with pytest 6.
-+    # Will be included in the next release after 1.1.
-+    (fetchpatch {
-+      url = "https://github.com/html5lib/html5lib-python/commit/2c19b9899ab3a3e8bd0ca35e5d78544334204169.patch";
-+      sha256 = "sha256-VGCeB6o2QO/skeCZs8XLPfgEYVOSRL8cCpG7ajbZWEs=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     six
-     webencodings
+   vala_0_54 = generic {
+-    version = "0.54.5";
+-    sha256 = "ACjaFoXe3KmTeSv7X0YNtbpUjJqkQyOxiZ9zOokSFYc=";
++    version = "0.54.6";
++    sha256 = "SdYNlqP99sQoc5dEK8bW2Vv0CqffZ47kkSjEsRum5Gk=";
+   };
+ 
+   vala = vala_0_54;
