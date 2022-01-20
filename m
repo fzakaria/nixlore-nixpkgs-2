@@ -1,41 +1,45 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "Fernando Ayats" <ayatsfer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caffeine-ng: 3.4.2 -> 3.5.1
-Date: Thu, 20 Jan 2022 11:15:14 +0000
-Message-ID: <155852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caffeine-ng: 3.4.2 -> 3.5.1
+Date: Thu, 20 Jan 2022 11:15:15 +0000
+Message-ID: <155852.patch.84127a719f1f@nixpkgs.nixlore.dev>
+In-Reply-To: <155852@nixpkgs.nixlore.dev>
+References: <155852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155852/commits/84127a719f1f1f73fbe632a288090002a47adc37
 X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/caffeine-ng/caffeine-ng/releases/tag/v3.5.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155852
-base-commit: 949e4bedcc21f8878a7d28a6954c007186d25f64
+ pkgs/tools/X11/caffeine-ng/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/X11/caffeine-ng/default.nix b/pkgs/tools/X11/caffeine-ng/default.nix
+index cadfa2c99973..36d43ea75d4d 100644
+--- a/pkgs/tools/X11/caffeine-ng/default.nix
++++ b/pkgs/tools/X11/caffeine-ng/default.nix
+@@ -4,11 +4,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "caffeine-ng";
+-  version = "3.4.2";
++  version = "3.5.1";
+ 
+   src = python3Packages.fetchPypi{
+     inherit pname version;
+-    sha256="05k8smjlfjcccgmp8qi04l7106k46fs4p8fl5bdqqjwv6pwl7y4w";
++    sha256="0akzldqvxnqngpj1s6y2phgj7ch8wfm02j6z2drqvsbvaadw0jbm";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook glib ];
+@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication rec {
+   ];
+   pythonPath = with python3Packages; [
+     dbus-python docopt ewmh pygobject3 pyxdg
+-    setproctitle
++    setproctitle pulsectl
+   ];
+ 
+   doCheck = false; # There are no tests.
