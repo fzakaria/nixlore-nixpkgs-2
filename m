@@ -1,17 +1,19 @@
-From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] XMonad: enable configured recompile
-Date: Thu, 20 Jan 2022 14:36:17 +0000
-Message-ID: <155478.c1017573651@nixpkgs.nixlore.dev>
-In-Reply-To: <155478@nixpkgs.nixlore.dev>
-References: <155478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epson-201401w: init at 1.0.0
+Date: Thu, 20 Jan 2022 14:37:09 +0000
+Message-ID: <155464.r858325857@nixpkgs.nixlore.dev>
+In-Reply-To: <155464@nixpkgs.nixlore.dev>
+References: <155464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155478#issuecomment-1017573651
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155464#pullrequestreview-858325857
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I hope these `sleeps` aren't too strict on really congested build machines, if this starts failing we could do `machine.wait_until_succeeds`/-`fails`,
+Changes requested.
 
-@Synthetica9 Good point. I'll make a followup PR to clean these `sleep`s up.
+Please squash `maintainers: fix typo in github username` and `maintainers: add lunarequest` together
+
+Also can you change `epson-201401w init at 1.0.0` (commit and title) to `epson-201401w: init at 1.0.0`
