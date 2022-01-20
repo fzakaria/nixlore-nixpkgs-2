@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bind: configurable "forward" setting
-Date: Thu, 20 Jan 2022 02:04:48 +0000
-Message-ID: <153075.merged.1642644288@nixpkgs.nixlore.dev>
-In-Reply-To: <153075@nixpkgs.nixlore.dev>
-References: <153075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add minimal NixOS entrypoint
+Date: Thu, 20 Jan 2022 13:42:41 +0000
+Message-ID: <153211.c1017516674@nixpkgs.nixlore.dev>
+In-Reply-To: <153211@nixpkgs.nixlore.dev>
+References: <153211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153075
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153211#issuecomment-1017516674
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecebce40310f87ce59b20620e860b9ec2f5a7b62.
+I don't like to self-merge, but this is blocking other work. It's marked as experimental, so we can change it after merging anyway.
