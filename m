@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shodan: 1.26.0 -> 1.26.1
-Date: Thu, 20 Jan 2022 14:18:42 +0000
-Message-ID: <155882.c1017548781@nixpkgs.nixlore.dev>
-In-Reply-To: <155882@nixpkgs.nixlore.dev>
-References: <155882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: 0.10.0 -> 0.1.0
+Date: Thu, 20 Jan 2022 14:19:03 +0000
+Message-ID: <155710.c1017549415@nixpkgs.nixlore.dev>
+In-Reply-To: <155710@nixpkgs.nixlore.dev>
+References: <155710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155882#issuecomment-1017548781
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155710#issuecomment-1017549415
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- ioccheck
-- python310Packages.shodan
-- python39Packages.shodan
-- theharvester
+I've also got gitoxide releases watched so get spammed too :sweat_smile:
