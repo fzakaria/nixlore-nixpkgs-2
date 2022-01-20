@@ -1,10 +1,12 @@
-From: "reedriley" <reedriley@users.noreply.github.com>
+From: "Reed Riley" <reed@riley.engineer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix Spotify and misc Electron apps under firejail
-Date: Thu, 20 Jan 2022 16:22:56 +0000
-Message-ID: <155900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix Spotify and misc Electron apps under firejail
+Date: Thu, 20 Jan 2022 16:22:57 +0000
+Message-ID: <155900.patch.4154ef427055@nixpkgs.nixlore.dev>
+In-Reply-To: <155900@nixpkgs.nixlore.dev>
+References: <155900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155900/commits/4154ef427055bca71e2a29ffc46bbc934e62d55c
 X-GitHub-Login: reedriley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,26 @@ Content-Transfer-Encoding: 8bit
 I believe this fixes #153430 and other related issues.
 
 I haven't confirmed if this is a complete fix for `discord` - but I have confirmed that it fixes at least `spotify` and `signal-desktop`.
-
-###### Motivation for this change
-
-See #153430; something about how firejail sets up the `private-etc` mount requires a workaround for a large number of applications.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155900
-base-commit: 8bfa76f8a3389e61cee4522b459da632d95801e7
+ nixos/modules/programs/firejail.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/nixos/modules/programs/firejail.nix b/nixos/modules/programs/firejail.nix
+index 8c10d7c4df39..c7742eaae1e4 100644
+--- a/nixos/modules/programs/firejail.nix
++++ b/nixos/modules/programs/firejail.nix
+@@ -91,6 +91,14 @@ in {
+       };
+ 
+     environment.systemPackages = [ pkgs.firejail ] ++ [ wrappedBins ];
++
++    environment.etc."firejail/globals.local" = {
++      text = ''
++        # Fix Spotify, Electron apps, possibly other things.
++        env FONTCONFIG_PATH=/etc/fonts/fonts
++      '';
++      mode = "0644";
++    };
+   };
+ 
+   meta.maintainers = with maintainers; [ peterhoeg ];
