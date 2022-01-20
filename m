@@ -1,39 +1,24 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "torgeirsh" <torgeirsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux: 5.4.172 -> 5.4.173
-Date: Thu, 20 Jan 2022 19:39:40 +0000
-Message-ID: <155929.patch.89cc4c1ee669@nixpkgs.nixlore.dev>
-In-Reply-To: <155929@nixpkgs.nixlore.dev>
-References: <155929@nixpkgs.nixlore.dev>
+Subject: Re: Unexpected dependencies when building docker image
+Date: Thu, 20 Jan 2022 19:43:00 +0000
+Message-ID: <155924.c1017859265@nixpkgs.nixlore.dev>
+In-Reply-To: <155924@nixpkgs.nixlore.dev>
+References: <155924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155929/commits/89cc4c1ee66927cf1a4ed84184884be672450e38
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155924#issuecomment-1017859265
+X-GitHub-Login: torgeirsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index d546d91f5957..bdfa568ba25d 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.4.172";
-+  version = "5.4.173";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1r3ci123dmijk0n3z91xqri89rbvnk51hd9d4q430ag8cw5qk7mi";
-+    sha256 = "0ff2jvwxj55547wvwp94a8bsd610s72906d4nsyhiirrn9sy5s4r";
-   };
- } // (args.argsOverride or {}))
+That's a great explanation, and I could verify that deleting the library is the only necessary change to default.nix:
+```
+let
+    nixpkgs = import (fetchTarball https://github.com/nixos/nixpkgs/archive/21.11.tar.gz) { };
+in
+    nixpkgs.haskell.lib.overrideCabal (nixpkgs.haskellPackages.callCabal2nix "test" ./. { }) (drv: {
+        postFixup = drv.postFixup or "" + "rm -rf $out/lib";
+    })
+```
+It makes me wonder if there's a way to not include the library to begin with. Libraries in cabal files are [internal](https://cabal.readthedocs.io/en/latest/cabal-package.html#sublibs) if they're named, but using the name "lib" in my example didn't prevent it from being included. Is that perhaps a bug in how Nix builds cabal projects?
