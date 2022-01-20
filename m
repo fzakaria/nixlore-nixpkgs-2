@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-qt: 3.7 -> 3.8
-Date: Thu, 20 Jan 2022 13:12:44 +0000
-Message-ID: <155824.merged.1642684364@nixpkgs.nixlore.dev>
-In-Reply-To: <155824@nixpkgs.nixlore.dev>
-References: <155824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.co2signal: init at 0.4.2
+Date: Thu, 20 Jan 2022 13:15:13 +0000
+Message-ID: <155848.r858219421@nixpkgs.nixlore.dev>
+In-Reply-To: <155848@nixpkgs.nixlore.dev>
+References: <155848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155824
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155848#pullrequestreview-858219421
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 937e2472e89a5c501346c75f46991432b2abb6d3.
+Just a side notes:
+This module still uses [`distutils`](https://github.com/danielsjf/CO2Signal/blob/master/setup.py#L1) which are marked as [deprecated](https://www.python.org/dev/peps/pep-0632/) and will be removed with Python 3.12.
