@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.zstandard: 0.16.0 -> 0.17.0
-Date: Thu, 20 Jan 2022 21:30:43 +0000
-Message-ID: <155953.patch.f02f48ad463d@nixpkgs.nixlore.dev>
-In-Reply-To: <155953@nixpkgs.nixlore.dev>
-References: <155953@nixpkgs.nixlore.dev>
+Subject: Re: Rebuilding NixOS on Raspberry Pi 4 fails after commit 4014fb6
+Date: Thu, 20 Jan 2022 21:32:14 +0000
+Message-ID: <155925.c1017946339@nixpkgs.nixlore.dev>
+In-Reply-To: <155925@nixpkgs.nixlore.dev>
+References: <155925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155953/commits/f02f48ad463ded168ea4ac5668d65fc12ba007d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155925#issuecomment-1017946339
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zstandard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I think the problem is that the new type causes multiple definitions to be merged (concatenated as strings), and since you're probably generating an SD image your config has `boot.loader.generic-extlinux-compatible.enable = true` which results in two definitions for `system.build.installBootLoader`, one from [`raspberrypi.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix) and one from [`generic-extlinux-compatible`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix) (notice the `-g` there in `builderArgs`), so the resulting builder is nonsense.
+> 
+> Now I wonder why this succeeded before this commit.
 
-diff --git a/pkgs/development/python-modules/zstandard/default.nix b/pkgs/development/python-modules/zstandard/default.nix
-index 5d2066f45f21..856ca0ee0249 100755
---- a/pkgs/development/python-modules/zstandard/default.nix
-+++ b/pkgs/development/python-modules/zstandard/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "zstandard";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "eaae2d3e8fdf8bfe269628385087e4b648beef85bb0c187644e7df4fb0fe9046";
-+    sha256 = "fa9194cb91441df7242aa3ddc4cb184be38876cb10dd973674887f334bafbfb6";
-   };
- 
-   propagatedNativeBuildInputs = [ cffi ];
+Correct, my configuration.nix has:
+`boot.loader.generic-extlinux-compatible.enable = true`
