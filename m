@@ -1,26 +1,23 @@
-From: "torgeirsh" <torgeirsh@users.noreply.github.com>
+From: "KyleOndy" <KyleOndy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unexpected dependencies when building docker image
-Date: Thu, 20 Jan 2022 19:05:10 +0000
-Message-ID: <155924.c1017830807@nixpkgs.nixlore.dev>
-In-Reply-To: <155924@nixpkgs.nixlore.dev>
-References: <155924@nixpkgs.nixlore.dev>
+Subject: Re: gnupg 2.3.x update broke smartcard (Yubikey) support on Darwin
+Date: Thu, 20 Jan 2022 19:07:48 +0000
+Message-ID: <155629.c1017832958@nixpkgs.nixlore.dev>
+In-Reply-To: <155629@nixpkgs.nixlore.dev>
+References: <155629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155924#issuecomment-1017830807
-X-GitHub-Login: torgeirsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155629#issuecomment-1017832958
+X-GitHub-Login: KyleOndy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! If you don't mind, I would like to get a better understanding of why static linking is necessary. Using the following cabal file, the result doesn't depend on ghc, even though I don't use justStaticExecutables:
-```
-cabal-version: 1.12
+> Adding `disable-ccid` to `~/.gnupg/scdaemon.conf` fixes smart card support.
+> 
+> https://dev.gnupg.org/T5415#145864
 
-name: test
-version: 0.1.0.0
+Had to do this too. For anyone else finding this:
 
-executable test
-    main-is: Main.hs
-    build-depends: base
+```nix
+programs.gpg.scdaemonSettings = { disable-ccid = truel };
 ```
-You mention that base is bundled with ghc, but here I'm able to link to base without incurring a dependency on ghc. I'm confused about why this situation changes when a library is added to the cabal file, and why static linking is the issue.
