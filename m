@@ -1,15 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-dynamodb-lock: init at 0.9.3
-Date: Sun, 09 Jan 2022 16:50:38 +0000
-Message-ID: <117862.closed.1641747038@nixpkgs.nixlore.dev>
-In-Reply-To: <117862@nixpkgs.nixlore.dev>
-References: <117862@nixpkgs.nixlore.dev>
+Subject: Re: python2.7-pluggy not buildable
+Date: Thu, 20 Jan 2022 10:16:11 +0000
+Message-ID: <117718.c1017319668@nixpkgs.nixlore.dev>
+In-Reply-To: <117718@nixpkgs.nixlore.dev>
+References: <117718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117862
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117718#issuecomment-1017319668
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Build works on 21.11 and most likely current master.
