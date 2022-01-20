@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python39Packages.opensfm: init at 0.5.2
-Date: Thu, 20 Jan 2022 00:34:17 +0000
-Message-ID: <152957.rc788257379@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jan 2022 00:54:31 +0000
+Message-ID: <152957.rc788265066@nixpkgs.nixlore.dev>
 In-Reply-To: <152957.rc787040449@nixpkgs.nixlore.dev>
 References: <152957@nixpkgs.nixlore.dev> <152957.rc787040449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957#discussion_r788257379
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957#discussion_r788265066
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    ./fix-scripts.patch
 > +    ./fix-report-generation.patch
 
-You can also fetch the patch from the PR. Than everyone knows it is already being upstreamed.
+> You can also fetch the patch from the PR. 
 
-We have the latest and greated fpdf version https://repology.org/project/python:fpdf/versions
+Sounds reasonable. ~~Done~~ Done for the fpdf part. I guess I could open a draft PR for cmake changes and do the same
+
+> We have the latest
+
+I thought to check if they use an old one, but in fact they use an alternative package, `fpdf2` =\ Maybe will add it tomorrow
