@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "noisersup" <noisersup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: Fix Blu-ray ISO playback
-Date: Sun, 09 Jan 2022 16:39:36 +0000
-Message-ID: <122597.closed.1641746376@nixpkgs.nixlore.dev>
-In-Reply-To: <122597@nixpkgs.nixlore.dev>
-References: <122597@nixpkgs.nixlore.dev>
+Subject: Re: xmind: crash
+Date: Thu, 20 Jan 2022 05:22:34 +0000
+Message-ID: <122916.c1017131160@nixpkgs.nixlore.dev>
+In-Reply-To: <122916@nixpkgs.nixlore.dev>
+References: <122916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122597
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122916#issuecomment-1017131160
+X-GitHub-Login: noisersup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Same issue with using 2 versions of GTK here :disappointed:
