@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unexpected dependencies when building docker image
-Date: Thu, 20 Jan 2022 18:31:46 +0000
-Message-ID: <155924.c1017800848@nixpkgs.nixlore.dev>
-In-Reply-To: <155924@nixpkgs.nixlore.dev>
-References: <155924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysnooper: 1.0.0 -> 1.1.0
+Date: Thu, 20 Jan 2022 18:32:23 +0000
+Message-ID: <155834.merged.1642703543@nixpkgs.nixlore.dev>
+In-Reply-To: <155834@nixpkgs.nixlore.dev>
+References: <155834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155924#issuecomment-1017800848
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155834
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use `haskell.lib.compose.justStaticExecutables` to achieve this which will discard everything except the binary which links against all Haskell dependencies statically.
-
-The library needs to reference e. g. GHC as you need all libraries the library when linking against the library and `base` is bundled with GHC.
+Merged into master as ec1316642cae3cf9fe7731e2bb899421a70c771b.
