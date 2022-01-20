@@ -1,44 +1,59 @@
-From: "lamdor" <lamdor@users.noreply.github.com>
+From: "Luke Amdor" <luke.amdor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.s3transfer: ignore test_compat on darwin
-Date: Thu, 20 Jan 2022 15:27:19 +0000
-Message-ID: <155896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.s3transfer: ignore test_compat on darwin
+Date: Thu, 20 Jan 2022 15:27:20 +0000
+Message-ID: <155896.patch.8a18354a3247@nixpkgs.nixlore.dev>
+In-Reply-To: <155896@nixpkgs.nixlore.dev>
+References: <155896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155896/commits/8a18354a3247a714d99275c20243e492525a647d
 X-GitHub-Login: lamdor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This tests fails on darwin due to a switch on python 3.8 on MacOS from
-fork to spawn. See https://github.com/NixOS/nixpkgs/pull/154280 for more information.
-
-cc @fabaff
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fork to spawn. See
+https://github.com/NixOS/nixpkgs/pull/154280 for more information.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155896
-base-commit: e541cd5abeba6db42e5cf5798cf59a381b537442
+ .../python-modules/s3transfer/default.nix     | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
+index d1d428bcba47..3b4610da2c31 100644
+--- a/pkgs/development/python-modules/s3transfer/default.nix
++++ b/pkgs/development/python-modules/s3transfer/default.nix
+@@ -1,13 +1,5 @@
+-{ lib
+-, botocore
+-, buildPythonPackage
+-, docutils
+-, fetchFromGitHub
+-, mock
+-, pytestCheckHook
+-, pythonOlder
+-, wheel
+-}:
++{ lib, botocore, buildPythonPackage, docutils, fetchFromGitHub, mock
++, pytestCheckHook, pythonOlder, stdenv, wheel }:
+ 
+ buildPythonPackage rec {
+   pname = "s3transfer";
+@@ -42,11 +34,13 @@ buildPythonPackage rec {
+     "tests/integration/test_processpool.py"
+     "tests/integration/test_s3transfer.py"
+     "tests/integration/test_upload.py"
+-  ];
++  ] ++
++    # There was a change in python 3.8 that defaults multiprocessing to spawn instead of fork on macOS
++    # See https://bugs.python.org/issue33725 and https://github.com/python/cpython/pull/13603.
++    # I suspect the underlying issue here is that upstream tests aren't compatible with spawn multiprocessing, and pass on linux where the default is still fork
++    lib.optionals stdenv.isDarwin [ "tests/unit/test_compat.py" ];
+ 
+-  pythonImportsCheck = [
+-    "s3transfer"
+-  ];
++  pythonImportsCheck = [ "s3transfer" ];
+ 
+   meta = with lib; {
+     description = "Library for managing Amazon S3 transfers";
