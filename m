@@ -1,42 +1,40 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fakeroot: Add tests.nixos-etc
-Date: Thu, 20 Jan 2022 14:46:06 +0000
-Message-ID: <155892.patch.7de8ea8ddde9@nixpkgs.nixlore.dev>
-In-Reply-To: <155892@nixpkgs.nixlore.dev>
-References: <155892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] molden: fix download URL
+Date: Thu, 20 Jan 2022 14:49:09 +0000
+Message-ID: <155893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155892/commits/7de8ea8ddde93cdbd8e292be45bd1c5c4b76b2be
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155893
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/fakeroot/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Motivation for this change
+The download location has changed.
 
-diff --git a/pkgs/tools/system/fakeroot/default.nix b/pkgs/tools/system/fakeroot/default.nix
-index c4d3845df803..ad75374e3093 100644
---- a/pkgs/tools/system/fakeroot/default.nix
-+++ b/pkgs/tools/system/fakeroot/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, getopt, libcap, gnused }:
-+{ lib, stdenv, fetchurl, fetchpatch, getopt, libcap, gnused, nixosTests }:
- 
- stdenv.mkDerivation rec {
-   version = "1.23";
-@@ -65,6 +65,13 @@ stdenv.mkDerivation rec {
-     patch -p1 < ${patch-wraptmpf}
-   '';
- 
-+  passthru = {
-+    tests = {
-+      # A lightweight *unit* test that exercises fakeroot and fakechroot together:
-+      nixos-etc = nixosTests.etc.test-etc-fakeroot;
-+    };
-+  };
-+
-   meta = {
-     homepage = "https://salsa.debian.org/clint/fakeroot";
-     description = "Give a fake root environment through LD_PRELOAD";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155893
+base-commit: e7d2f4f8dd9e31c6d6d232dfcc049248886d3ea0
