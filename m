@@ -1,27 +1,22 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pdfstudioviewer: init at 2021.1.2
-Date: Thu, 20 Jan 2022 06:10:04 +0000
-Message-ID: <155146.rc788376075@nixpkgs.nixlore.dev>
-In-Reply-To: <155146.rc787073090@nixpkgs.nixlore.dev>
-References: <155146@nixpkgs.nixlore.dev> <155146.rc787073090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_5: init at 5.0
+Date: Thu, 20 Jan 2022 06:18:19 +0000
+Message-ID: <155484.rc788379899@nixpkgs.nixlore.dev>
+In-Reply-To: <155484.rc788248846@nixpkgs.nixlore.dev>
+References: <155484@nixpkgs.nixlore.dev> <155484.rc788248846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155146#discussion_r788376075
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155484#discussion_r788379899
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pdfstudioviewer/default.nix b/pkgs/applications/misc/pdfstudioviewer/default.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +    alsa-lib
-> +    libgccjit
-> +    autoPatchelfHook
-> +    makeWrapper
-> +    dpkg
-> +    copyDesktopItems
-> +    jdk11 # only for unpacking .jar.pack files
-> +  ];
+> diff --git a/pkgs/development/libraries/ffmpeg/5.nix b/pkgs/development/libraries/ffmpeg/5.nix
+> @@ -0,0 +1,15 @@
+> +{ callPackage
+> +# Darwin frameworks
+> +, Cocoa, CoreMedia, VideoToolbox
+> +, stdenv, lib
 
 Done
