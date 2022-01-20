@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune.cr: init at unstable-2021-04-30
-Date: Sun, 09 Jan 2022 07:06:56 +0000
-Message-ID: <115011.c1008242749@nixpkgs.nixlore.dev>
-In-Reply-To: <115011@nixpkgs.nixlore.dev>
-References: <115011@nixpkgs.nixlore.dev>
+Subject: Re: ecasound fails to compile
+Date: Thu, 20 Jan 2022 10:23:12 +0000
+Message-ID: <114987.c1017325628@nixpkgs.nixlore.dev>
+In-Reply-To: <114987@nixpkgs.nixlore.dev>
+References: <114987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115011#issuecomment-1008242749
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114987#issuecomment-1017325628
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Build works on 21.11.
