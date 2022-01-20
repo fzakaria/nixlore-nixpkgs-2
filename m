@@ -1,10 +1,12 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.teleport: remove
-Date: Thu, 20 Jan 2022 21:56:27 +0000
-Message-ID: <155959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.teleport: remove
+Date: Thu, 20 Jan 2022 21:56:28 +0000
+Message-ID: <155959.patch.84408a237ed1@nixpkgs.nixlore.dev>
+In-Reply-To: <155959@nixpkgs.nixlore.dev>
+References: <155959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155959/commits/84408a237ed16f4a4e17d6681735ca3e958fd20a
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,68 @@ Content-Transfer-Encoding: 8bit
 Remove the last provider that is not published to the registry. They
 publish the provider on their own website but it's not API-compatible
 with the Hashicorp registry so the update script doesn't work with it.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155959
-base-commit: 02c86b798cbea74f7f38bec0c26987d5cd25a246
+ .../cluster/terraform-providers/default.nix   |  2 +-
+ .../terraform-providers/teleport/default.nix  | 33 -------------------
+ 2 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/terraform-providers/teleport/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index 086b926dad27..47bd402a2240 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -53,7 +53,6 @@ let
+       # mkisofs needed to create ISOs holding cloud-init data,
+       # and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
+       libvirt = automated-providers.libvirt.overrideAttrs (_: { propagatedBuildInputs = [ cdrtools ]; });
+-      teleport = callPackage ./teleport { };
+     };
+ 
+   # Put all the providers we not longer support in this list.
+@@ -94,6 +93,7 @@ let
+       segment = removed "2022/01";
+       softlayer = archived "2022/01";
+       telefonicaopencloud = archived "2022/01";
++      teleport = removed "2022/01";
+       terraform = archived "2022/01";
+       ultradns = archived "2022/01";
+       vthunder = throw "provider was renamed to thunder on 2022/01";
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/teleport/default.nix b/pkgs/applications/networking/cluster/terraform-providers/teleport/default.nix
+deleted file mode 100644
+index 8544ac260bfd..000000000000
+--- a/pkgs/applications/networking/cluster/terraform-providers/teleport/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib, fetchFromGitHub, buildGoModule, teleport }:
+-
+-buildGoModule rec {
+-  pname = "terraform-provider-teleport";
+-  version = "8.0.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "gravitational";
+-    repo = "teleport-plugins";
+-    rev = "v${version}";
+-    sha256 = "1rhvpbw4dga256dp2cr5f912d2j7rh8pd1v88dlgq3mmw8n5c7vy";
+-  };
+-  vendorSha256 = null;
+-
+-  checkInputs = [ teleport ];
+-
+-  sourceRoot = "source/terraform";
+-
+-  # Terraform allow checking the provider versions, but this breaks
+-  # if the versions are not provided via file paths.
+-  postBuild = ''
+-    mv $NIX_BUILD_TOP/go/bin/{terraform,terraform-provider-teleport_v${version}}
+-  '';
+-
+-  passthru.provider-source-address = "gravitational.com/teleport/teleport";
+-
+-  meta = with lib; {
+-    description = "Provider for managing resources in Teleport access plane";
+-    homepage = "https://github.com/gravitational/teleport-plugins";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ justinas ];
+-  };
+-}
