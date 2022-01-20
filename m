@@ -1,148 +1,59 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "Revert "nixos/dhcpd: switch to DynamicUser""
-Date: Thu, 20 Jan 2022 15:17:50 +0000
-Message-ID: <155895.patch.59e51f359bb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/systemd-networkd-ipv6-prefix-delegation: fix
+Date: Thu, 20 Jan 2022 15:17:51 +0000
+Message-ID: <155895.patch.1c1ade5062e5@nixpkgs.nixlore.dev>
 In-Reply-To: <155895@nixpkgs.nixlore.dev>
 References: <155895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155895/commits/59e51f359bb8819343fa1159af1ccddf70c7f87d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155895/commits/1c1ade5062e5d1b2aaadb591c426a82cb5033e7e
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0e5dab9db7d183e762310478fc1da46a7db58778,
-thus bringing back dd9883b2fbd2b9ea01d53654d383b29b4d68d05a.
+Since dhcpd has been hardened (DynamicUser → NoNewPrivileges) it can't
+use a setcap wrapper. Instead, we add the net_admin capability to it's
+ambient set and run `ip route` directly. This is also safer that giving
+everyone permisison to change the routing table.
 ---
- nixos/modules/services/networking/dhcpd.nix | 95 ++++++++++-----------
- 1 file changed, 45 insertions(+), 50 deletions(-)
+ ...ystemd-networkd-ipv6-prefix-delegation.nix | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/networking/dhcpd.nix b/nixos/modules/services/networking/dhcpd.nix
-index 54e4f9002859..3c4c0069dfd0 100644
---- a/nixos/modules/services/networking/dhcpd.nix
-+++ b/nixos/modules/services/networking/dhcpd.nix
-@@ -28,38 +28,45 @@ let
-       }
-     '';
+diff --git a/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix b/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
+index 68836c730729..37a89fc21e44 100644
+--- a/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
++++ b/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
+@@ -36,19 +36,10 @@ import ./make-test-python.nix ({pkgs, ...}: {
+       };
  
--  dhcpdService = postfix: cfg: optionalAttrs cfg.enable {
--    "dhcpd${postfix}" = {
--      description = "DHCPv${postfix} server";
--      wantedBy = [ "multi-user.target" ];
--      after = [ "network.target" ];
--
--      preStart = ''
--        mkdir -m 755 -p ${cfg.stateDir}
--        chown dhcpd:nogroup ${cfg.stateDir}
--        touch ${cfg.stateDir}/dhcpd.leases
--      '';
--
--      serviceConfig =
--        let
--          configFile = if cfg.configFile != null then cfg.configFile else writeConfig cfg;
--          args = [ "@${pkgs.dhcp}/sbin/dhcpd" "dhcpd${postfix}" "-${postfix}"
--                   "-pf" "/run/dhcpd${postfix}/dhcpd.pid"
--                   "-cf" "${configFile}"
--                   "-lf" "${cfg.stateDir}/dhcpd.leases"
--                   "-user" "dhcpd" "-group" "nogroup"
--                 ] ++ cfg.extraFlags
--                   ++ cfg.interfaces;
--
--        in {
--          ExecStart = concatMapStringsSep " " escapeShellArg args;
--          Type = "forking";
--          Restart = "always";
--          RuntimeDirectory = [ "dhcpd${postfix}" ];
--          PIDFile = "/run/dhcpd${postfix}/dhcpd.pid";
-+  dhcpdService = postfix: cfg:
-+    let
-+      configFile =
-+        if cfg.configFile != null
-+          then cfg.configFile
-+          else writeConfig cfg;
-+      leaseFile = "/var/lib/dhcpd${postfix}/dhcpd.leases";
-+      args = [
-+        "@${pkgs.dhcp}/sbin/dhcpd" "dhcpd${postfix}" "-${postfix}"
-+        "-pf" "/run/dhcpd${postfix}/dhcpd.pid"
-+        "-cf" configFile
-+        "-lf" leaseFile
-+      ] ++ cfg.extraFlags
-+        ++ cfg.interfaces;
-+    in
-+      optionalAttrs cfg.enable {
-+        "dhcpd${postfix}" = {
-+          description = "DHCPv${postfix} server";
-+          wantedBy = [ "multi-user.target" ];
-+          after = [ "network.target" ];
-+
-+          preStart = "touch ${leaseFile}";
-+          serviceConfig = {
-+            ExecStart = concatMapStringsSep " " escapeShellArg args;
-+            Type = "forking";
-+            Restart = "always";
-+            DynamicUser = true;
-+            User = "dhcpd";
-+            Group = "dhcpd";
-+            AmbientCapabilities = [
-+              "CAP_NET_RAW"          # to send ICMP messages
-+              "CAP_NET_BIND_SERVICE" # to bind on DHCP port (67)
-+            ];
-+            StateDirectory   = "dhcpd${postfix}";
-+            RuntimeDirectory = "dhcpd${postfix}";
-+            PIDFile = "/run/dhcpd${postfix}/dhcpd.pid";
-+          };
-         };
--    };
--  };
-+      };
- 
-   machineOpts = { ... }: {
- 
-@@ -102,15 +109,6 @@ let
-       '';
-     };
- 
--    stateDir = mkOption {
--      type = types.path;
--      # We use /var/lib/dhcp for DHCPv4 to save backwards compatibility.
--      default = "/var/lib/dhcp${if postfix == "4" then "" else postfix}";
--      description = ''
--        State directory for the DHCP server.
--      '';
--    };
--
-     extraConfig = mkOption {
-       type = types.lines;
-       default = "";
-@@ -194,7 +192,13 @@ in
- 
-   imports = [
-     (mkRenamedOptionModule [ "services" "dhcpd" ] [ "services" "dhcpd4" ])
--  ];
-+  ] ++ flip map [ "4" "6" ] (postfix:
-+    mkRemovedOptionModule [ "services" "dhcpd${postfix}" "stateDir" ] ''
-+      The DHCP server state directory is now managed with the systemd's DynamicUser mechanism.
-+      This means the directory is named after the service (dhcpd${postfix}), created under
-+      /var/lib/private/ and symlinked to /var/lib/.
-+    ''
-+  );
- 
-   ###### interface
- 
-@@ -210,15 +214,6 @@ in
- 
-   config = mkIf (cfg4.enable || cfg6.enable) {
- 
--    users = {
--      users.dhcpd = {
--        isSystemUser = true;
--        group = "dhcpd";
--        description = "DHCP daemon user";
+       # Since we want to program the routes that we delegate to the "customer"
+-      # into our routing table we must have a way to gain the required privs.
+-      # This security wrapper will do in our test setup.
+-      #
+-      # DO NOT COPY THIS TO PRODUCTION AS IS. Think about it at least twice.
+-      # Everyone on the "isp" machine will be able to add routes to the kernel.
+-      security.wrappers.add-dhcpd-lease = {
+-        owner = "root";
+-        group = "root";
+-        source = pkgs.writeShellScript "add-dhcpd-lease" ''
+-          exec ${pkgs.iproute2}/bin/ip -6 route replace "$1" via "$2"
+-        '';
+-        capabilities = "cap_net_admin+ep";
 -      };
--      groups.dhcpd = {};
--    };
--
-     systemd.services = dhcpdService "4" cfg4 // dhcpdService "6" cfg6;
- 
-   };
++      # into our routing table we must give dhcpd the required privs.
++      systemd.services.dhcpd6.serviceConfig.AmbientCapabilities =
++        [ "CAP_NET_ADMIN" ];
++
+       services = {
+         # Configure the DHCPv6 server
+         #
+@@ -80,7 +71,7 @@ import ./make-test-python.nix ({pkgs, ...}: {
+               set Prefix = pick-first-value(binary-to-ascii(16, 16, ":", suffix(option dhcp6.ia-pd, 16)), "n/a");
+               set PrefixLength = pick-first-value(binary-to-ascii(10, 8, ":", substring(suffix(option dhcp6.ia-pd, 17), 0, 1)), "n/a");
+               log(concat(IP, " ", Prefix, " ", PrefixLength));
+-              execute("/run/wrappers/bin/add-dhcpd-lease", concat(Prefix,"/",PrefixLength), IP);
++              execute("${pkgs.iproute2}/bin/ip", "-6", "route", "replace", concat(Prefix,"/",PrefixLength), "via", IP);
+             }
+           '';
+         };
