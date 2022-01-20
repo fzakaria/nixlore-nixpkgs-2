@@ -1,37 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.intensity-normalization: 2.1.2 -> 2.1.4
-Date: Thu, 20 Jan 2022 00:01:15 +0000
-Message-ID: <155759.patch.9326d408cb3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.intensity-normalization: add format
+Date: Thu, 20 Jan 2022 00:01:16 +0000
+Message-ID: <155759.patch.1fddaa2d7f40@nixpkgs.nixlore.dev>
 In-Reply-To: <155759@nixpkgs.nixlore.dev>
 References: <155759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155759/commits/9326d408cb3b8fcbe7fe67e3fe1a874fe05e5e3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155759/commits/1fddaa2d7f40391cc1049203f282feea802863fa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/intensity-normalization/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../intensity-normalization/default.nix       | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/python-modules/intensity-normalization/default.nix b/pkgs/development/python-modules/intensity-normalization/default.nix
-index ec16470ef11d..816af9ac1c29 100644
+index 816af9ac1c29..48260398f490 100644
 --- a/pkgs/development/python-modules/intensity-normalization/default.nix
 +++ b/pkgs/development/python-modules/intensity-normalization/default.nix
-@@ -15,12 +15,12 @@
- 
+@@ -16,6 +16,8 @@
  buildPythonPackage rec {
    pname = "intensity-normalization";
--  version = "2.1.2";
-+  version = "2.1.4";
+   version = "2.1.4";
++  format = "setuptools";
++
    disabled = pythonOlder "3.6";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-92STD5sOc9TLf3Ooaoi3afWkXiGjVgUUFvSVTeP8MaA=";
-+    sha256 = "e7b46039311bcbba40224d85eb07eefe1488bd8a6faa893a180e15e65c48b7f5";
+@@ -23,17 +25,6 @@ buildPythonPackage rec {
+     sha256 = "e7b46039311bcbba40224d85eb07eefe1488bd8a6faa893a180e15e65c48b7f5";
    };
  
-   postPatch = ''
+-  postPatch = ''
+-    substituteInPlace setup.cfg --replace "pytest-runner" ""
+-  '';
+-
+-  checkInputs = [ pytestCheckHook ];
+-  pythonImportsCheck = [
+-    "intensity_normalization"
+-    "intensity_normalization.normalize"
+-    "intensity_normalization.plot"
+-    "intensity_normalization.util"
+-  ];
+   propagatedBuildInputs = [
+     matplotlib
+     nibabel
+@@ -45,6 +36,22 @@ buildPythonPackage rec {
+     statsmodels
+   ];
+ 
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "pytest-runner" ""
++  '';
++
++  pythonImportsCheck = [
++    "intensity_normalization"
++    "intensity_normalization.normalize"
++    "intensity_normalization.plot"
++    "intensity_normalization.util"
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/jcreinhold/intensity-normalization";
+     description = "MRI intensity normalization tools";
