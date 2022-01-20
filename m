@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ibis-framework: 1.3.0 -> 2.1.1
-Date: Thu, 20 Jan 2022 23:00:00 +0000
-Message-ID: <155850.c1018001089@nixpkgs.nixlore.dev>
-In-Reply-To: <155850@nixpkgs.nixlore.dev>
-References: <155850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.teleport: remove
+Date: Thu, 20 Jan 2022 23:08:26 +0000
+Message-ID: <155959.r858897522@nixpkgs.nixlore.dev>
+In-Reply-To: <155959@nixpkgs.nixlore.dev>
+References: <155959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155850#issuecomment-1018001089
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155959#pullrequestreview-858897522
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All three commits should be prefixed with the same `python3Packages.ibis-framework:` as they're all related to that package. "chore" probably doesn't mean anything to anyone other than you.
+Approved.
+
+Reviewed-by: justinas <justinas@users.noreply.github.com>
