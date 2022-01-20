@@ -1,30 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/science/biology/sambamba/default.nix
-Date: Thu, 20 Jan 2022 23:32:01 +0000
-Message-ID: <155972.patch.cc88016245a3@nixpkgs.nixlore.dev>
-In-Reply-To: <155972@nixpkgs.nixlore.dev>
-References: <155972@nixpkgs.nixlore.dev>
+Subject: Re: docker-compose breaks poetry2nix's interpreter
+Date: Thu, 20 Jan 2022 23:35:00 +0000
+Message-ID: <155835.c1018020993@nixpkgs.nixlore.dev>
+In-Reply-To: <155835@nixpkgs.nixlore.dev>
+References: <155835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155972/commits/cc88016245a32bcef0a7b359e2d4809de6c0666b
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155835#issuecomment-1018020993
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/sambamba/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/applications/science/biology/sambamba/default.nix b/pkgs/applications/science/biology/sambamba/default.nix
-index d0047de66770..36e950a18121 100644
---- a/pkgs/applications/science/biology/sambamba/default.nix
-+++ b/pkgs/applications/science/biology/sambamba/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , python3
- , which
- , ldc
+Nothing related to docker-compose but a general thing that combing a program which uses buildPythonApplication and a pythonEnv don't work in nix-shell. Try adding docker-compose to poetry2nix.
