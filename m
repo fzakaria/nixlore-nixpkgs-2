@@ -1,41 +1,40 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Some Coq 8.15 package updates
-Date: Thu, 20 Jan 2022 11:36:51 +0000
-Message-ID: <155858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] coqPackages.coq-ext-lib: 0.11.4 -> 0.11.6
+Date: Thu, 20 Jan 2022 11:36:52 +0000
+Message-ID: <155858.patch.ec9f88f8c774@nixpkgs.nixlore.dev>
+In-Reply-To: <155858@nixpkgs.nixlore.dev>
+References: <155858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155858/commits/ec9f88f8c774dc2a80778f39d656540514776ace
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Mostly based on recent similar updates to the opam-coq-archive.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Compatibility with Coq 8.15.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/155858
-base-commit: 8072fdf5ca1f31546f5dbf3a1888eeba8ca4ae28
+ pkgs/development/coq-modules/coq-ext-lib/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/coq-modules/coq-ext-lib/default.nix b/pkgs/development/coq-modules/coq-ext-lib/default.nix
+index 410e585dce8e..a6e535e01d86 100644
+--- a/pkgs/development/coq-modules/coq-ext-lib/default.nix
++++ b/pkgs/development/coq-modules/coq-ext-lib/default.nix
+@@ -5,13 +5,15 @@ with lib; mkCoqDerivation rec {
+   owner = "coq-ext-lib";
+   inherit version;
+   defaultVersion = with versions; switch coq.coq-version [
++    { case = range "8.8" "8.15"; out = "0.11.6"; }
+     { case = range "8.8" "8.14"; out = "0.11.4"; }
+     { case = range "8.8" "8.13"; out = "0.11.3"; }
+     { case = "8.7";              out = "0.9.7"; }
+     { case = "8.6";              out = "0.9.5"; }
+     { case = "8.5";              out = "0.9.4"; }
+   ] null;
+-  release."0.11.4".sha256 = "sha256:0yp8mhrhkc498nblvhq1x4j6i9aiidkjza4wzvrkp9p8rgx5g5y3";
++  release."0.11.6".sha256 = "0w6iyrdszz7zc8kaybhy3mwjain2d2f83q79xfd5di0hgdayh7q7";
++  release."0.11.4".sha256 = "0yp8mhrhkc498nblvhq1x4j6i9aiidkjza4wzvrkp9p8rgx5g5y3";
+   release."0.11.3".sha256 = "1w99nzpk72lffxis97k235axss5lmzhy5z3lga2i0si95mbpil42";
+   release."0.11.2".sha256 = "0iyka81g26x5n99xic7kqn8vxqjw8rz7vw9rs27iw04lf137vzv6";
+   release."0.10.3".sha256 = "0795gs2dlr663z826mp63c8h2zfadn541dr8q0fvnvi2z7kfyslb";
