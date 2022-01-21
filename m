@@ -1,17 +1,19 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/options: Add mkPackageOption
-Date: Fri, 21 Jan 2022 19:11:23 +0000
-Message-ID: <155669.c1018785882@nixpkgs.nixlore.dev>
-In-Reply-To: <155669@nixpkgs.nixlore.dev>
-References: <155669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bukut: init at 0.11
+Date: Fri, 21 Jan 2022 19:11:35 +0000
+Message-ID: <155783.c1018786123@nixpkgs.nixlore.dev>
+In-Reply-To: <155783@nixpkgs.nixlore.dev>
+References: <155783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155669#issuecomment-1018785882
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155783#issuecomment-1018786123
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the docs texts looks good! :+1: 
+Result of `nixpkgs-review pr 155783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-you can regenerate the xml files with `nixos/doc/manual/md-to-db.sh`. after that you can build the manual as you had tried, or build it as part of a full system.
+  1 package built:
+
+- bukut
