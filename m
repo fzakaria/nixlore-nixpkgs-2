@@ -1,30 +1,34 @@
 From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bukut: init at 0.11
-Date: Fri, 21 Jan 2022 13:33:52 +0000
-Message-ID: <155783.rc789660932@nixpkgs.nixlore.dev>
-In-Reply-To: <155783.patch.7e1ed18419f1@nixpkgs.nixlore.dev>
-References: <155783@nixpkgs.nixlore.dev> <155783.patch.7e1ed18419f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcluster: init at 0.5.3
+Date: Fri, 21 Jan 2022 13:45:17 +0000
+Message-ID: <156054.rc789669010@nixpkgs.nixlore.dev>
+In-Reply-To: <156054.patch.4ddb05e51a84@nixpkgs.nixlore.dev>
+References: <156054@nixpkgs.nixlore.dev> <156054.patch.4ddb05e51a84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155783#discussion_r789660932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156054#discussion_r789669010
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bukut/default.nix b/pkgs/applications/misc/bukut/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/applications/networking/cluster/vcluster/default.nix b/pkgs/applications/networking/cluster/vcluster/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +    natsort
-> +    pyperclip
-> +    pyxdg
-> +  ];
+> +  pname = "vcluster";
+> +  version = "0.5.3";
+> +  tag = "v${version}";
 > +
-> +  meta = with lib; {
-> +    description = "Text user interface for buku bookmark manager";
-> +    homepage = "https://github.com/peterjschroeder/bukut";
+> +  src = fetchFromGitHub {
+> +    owner = "loft-sh";
+> +    repo = pname;
+> +    rev = tag;
 
 ```suggestion
-    homepage = "https://github.com/peterjschroeder/bukut";
-    license = licenses.gpl3Only;
+
+  src = fetchFromGitHub {
+    owner = "loft-sh";
+    repo = pname;
+    rev = "v${version}";
 ```
+Tag also isn't used outside the fetcher, and this is rarely done - better to avoid it
