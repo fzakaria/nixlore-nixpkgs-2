@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: make GIO_EXTRA_MODULES a session variable, take two
-Date: Fri, 21 Jan 2022 02:59:40 +0000
-Message-ID: <151105.rc789313886@nixpkgs.nixlore.dev>
-In-Reply-To: <151105.patch.a298b23c10d7@nixpkgs.nixlore.dev>
-References: <151105@nixpkgs.nixlore.dev> <151105.patch.a298b23c10d7@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jan 2022 03:00:34 +0000
+Message-ID: <151105.rc789314296@nixpkgs.nixlore.dev>
+In-Reply-To: <151105.rc789313886@nixpkgs.nixlore.dev>
+References: <151105@nixpkgs.nixlore.dev> <151105.rc789313886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151105#discussion_r789313886
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151105#discussion_r789314296
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      # Don't clobber the console with duplicate systemd messages.
 > +      ShowStatus=no
 
-Won’t this make it harder to see the process status from logs?
+No idea, I just copied the config above for the system manager. Would things be different for the user manager?
