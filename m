@@ -1,27 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_passerine:_0.9.2_=E2=86=92_0.9.3?=
-Date: Fri, 21 Jan 2022 04:09:41 +0000
-Message-ID: <147821.rc789347117@nixpkgs.nixlore.dev>
-In-Reply-To: <147821.rc768410222@nixpkgs.nixlore.dev>
-References: <147821@nixpkgs.nixlore.dev> <147821.rc768410222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: enable ozone via $NIXOS_OZONE_WL
+Date: Fri, 21 Jan 2022 07:52:38 +0000
+Message-ID: <147557.c1018264189@nixpkgs.nixlore.dev>
+In-Reply-To: <147557@nixpkgs.nixlore.dev>
+References: <147557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147821#discussion_r789347117
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147557#issuecomment-1018264189
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/passerine/default.nix b/pkgs/development/compilers/passerine/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
-> +  version = "0.9.3";
->  
->    src = fetchFromGitHub {
->      owner = "vrtbl";
->      repo = "passerine";
-> -    rev = "dd8a6f5efc5dcb03d45b102f61cc8a50d46e8e98";
-> -    sha256 = "sha256-/QzqKLkxAVqvTY4Uft1qk7nJat6nozykB/4X1YGqu/I=";
-> +    rev = "30757a528c1656c15ed3403d355d2b9dee028991";
+> > This means the user needs to be able to set it somewhere. Where?
+> 
+> Users could set it via the NixOS configuration, in their profile, maybe via the Wayland compositor (e.g. possible with Sway), etc.
+> 
+> > I think that's kind of out-of-scope for this PR?
+> 
+> I agree. We can document it but I'd say that part is up to the user. Plus I'd say the situation is the _same with `NIXOS_OZONE=1` as we should not set that by default either.
 
-sha256 should remain the same so I don't think this will break something...
+Actually, I disagree here. Unless there's an easy way to set different ozone values for different platforms, I'd rather keep it to wayland-specific. I sometimes switch between Wayland and X11 and I have no interest in testing ozone in X11 - and I could always do it manually if I wanted.
+
+This is mostly a workaround to get hidpi working on Wayland.
+
+So I'd like to restore the `=1` but maybe rename the env var to `NIXOS_OZONE_WAYLAND`?
