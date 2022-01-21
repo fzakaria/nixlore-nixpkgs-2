@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "brenix" <brenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_5: init at 5.0
-Date: Fri, 21 Jan 2022 00:19:14 +0000
-Message-ID: <155484.rc789248222@nixpkgs.nixlore.dev>
-In-Reply-To: <155484.rc789238198@nixpkgs.nixlore.dev>
-References: <155484@nixpkgs.nixlore.dev> <155484.rc789238198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: Add a few (n)vim plugins
+Date: Fri, 21 Jan 2022 00:23:30 +0000
+Message-ID: <155432.c1018044417@nixpkgs.nixlore.dev>
+In-Reply-To: <155432@nixpkgs.nixlore.dev>
+References: <155432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155484#discussion_r789248222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155432#issuecomment-1018044417
+X-GitHub-Login: brenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -121,7 +123,7 @@ stdenv.mkDerivation rec {
->        (ifMinVer "0.6" "--enable-avdevice")
->        "--enable-avfilter"
->        (ifMinVer "0.6" "--enable-avformat")
-> -      (ifMinVer "1.0" "--enable-avresample")
-> +      (ifMinVer "1.0" (ifMaxVer "4.4" "--enable-avresample"))
-
-If ofborg reports less rebuilds back when switch back to master and then squash merge.
+cc @jonringer @softinio - Can I get a review on this?
