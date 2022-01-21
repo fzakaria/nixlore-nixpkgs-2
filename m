@@ -1,15 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "ReplayCoding" <ReplayCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redis: fix port option
-Date: Fri, 21 Jan 2022 21:53:15 +0000
-Message-ID: <156004.c1018891640@nixpkgs.nixlore.dev>
-In-Reply-To: <156004@nixpkgs.nixlore.dev>
-References: <156004@nixpkgs.nixlore.dev>
+Subject: Re: broadcom-wl-dkms
+Date: Fri, 21 Jan 2022 21:54:28 +0000
+Message-ID: <155642.c1018892243@nixpkgs.nixlore.dev>
+In-Reply-To: <155642@nixpkgs.nixlore.dev>
+References: <155642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156004#issuecomment-1018891640
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155642#issuecomment-1018892243
+X-GitHub-Login: ReplayCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the brain-dead typo (evolving in a degraded work environment for a few months..)
+Is this not already provided by the broadcom-sta package?
