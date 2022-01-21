@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Add/fix darwin support for various virt-manager dependencies
-Date: Fri, 21 Jan 2022 08:48:16 +0000
-Message-ID: <152348.c1018300719@nixpkgs.nixlore.dev>
-In-Reply-To: <152348@nixpkgs.nixlore.dev>
-References: <152348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: Keep files when store path has not changed
+Date: Fri, 21 Jan 2022 21:53:11 +0000
+Message-ID: <152463.c1018891598@nixpkgs.nixlore.dev>
+In-Reply-To: <152463@nixpkgs.nixlore.dev>
+References: <152463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152348#issuecomment-1018300719
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152463#issuecomment-1018891598
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think if you disable the checks for darwin you can merge it, it's ok if it's broken on `aarch64-darwin` since these packages aren't currently building there anyway, and the change makes progress on `x86_64-darwin`. Once it's merged it will make testing and iterating over the changes easier since most of them will be cached.
+@offlinehacker Do you think this change qualifies for backporting into nixos-21.11?
