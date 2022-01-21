@@ -1,15 +1,31 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libagent: 0.14.1 -> 0.14.4
-Date: Fri, 21 Jan 2022 02:32:28 +0000
-Message-ID: <154780.c1018109181@nixpkgs.nixlore.dev>
-In-Reply-To: <154780@nixpkgs.nixlore.dev>
-References: <154780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gprojector: init at 3.0.2
+Date: Fri, 21 Jan 2022 10:01:24 +0000
+Message-ID: <154932.rc789517705@nixpkgs.nixlore.dev>
+In-Reply-To: <154932.patch.77dfa90e1d66@nixpkgs.nixlore.dev>
+References: <154932@nixpkgs.nixlore.dev> <154932.patch.77dfa90e1d66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154780#issuecomment-1018109181
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154932#discussion_r789517705
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@np you seem to be the maintainer of this package; could you please give a look into this PR? Should be fairly trivial
+> diff --git a/pkgs/applications/science/astronomy/gprojector/default.nix b/pkgs/applications/science/astronomy/gprojector/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +, jre
+> +, makeDesktopItem
+> +, copyDesktopItems
+> +, makeWrapper
+> +, extraJavaArgs ? "-Xms512M -Xmx2000M"
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenvNoCC.mkDerivation rec {
+```
+
+If this is just wrapping gprojector can this use `stdenvNoCC`?
