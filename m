@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jax: 0.2.26 -> 0.2.27
-Date: Fri, 21 Jan 2022 00:05:41 +0000
-Message-ID: <155547.merged.1642723541@nixpkgs.nixlore.dev>
-In-Reply-To: <155547@nixpkgs.nixlore.dev>
-References: <155547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_5: init at 5.0
+Date: Fri, 21 Jan 2022 00:11:17 +0000
+Message-ID: <155484.rc789245215@nixpkgs.nixlore.dev>
+In-Reply-To: <155484.rc789238198@nixpkgs.nixlore.dev>
+References: <155484@nixpkgs.nixlore.dev> <155484.rc789238198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155547
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155484#discussion_r789245215
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d69a8c54f92e0df2c6e357a62a7e8f3f2f167f13.
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -121,7 +123,7 @@ stdenv.mkDerivation rec {
+>        (ifMinVer "0.6" "--enable-avdevice")
+>        "--enable-avfilter"
+>        (ifMinVer "0.6" "--enable-avformat")
+> -      (ifMinVer "1.0" "--enable-avresample")
+> +      (ifMinVer "1.0" (ifMaxVer "4.4" "--enable-avresample"))
+
+Ah, did I mess that up? 5.0 doesn't have avresample anymore.
