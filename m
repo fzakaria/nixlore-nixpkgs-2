@@ -1,19 +1,19 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] systemd v250
-Date: Fri, 21 Jan 2022 19:55:07 +0000
-Message-ID: <150491.c1018814814@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jan 2022 20:48:49 +0000
+Message-ID: <150491.c1018848804@nixpkgs.nixlore.dev>
 In-Reply-To: <150491@nixpkgs.nixlore.dev>
 References: <150491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150491#issuecomment-1018814814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150491#issuecomment-1018848804
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IMHO, a 3 months blocking/freeze phase is probably a bit too much for a project with a 6 months release cycle.
+If I offended someone, I apologize. Just wanted to avoid a situation where April comes around, and we have to say "No, this is too much risk for stabilization".
 
-I must have had poor wording, theres 3 months UNTIL it freezes. The freeze period is 4 weeks long for release critical packages. For the 22.05 release, this will be from mid-April to mid-May.
+@andir I really appreciate all the work you have done for nixpkgs.
 
-However, additional time before then is also welcome; as it allows for more issues to be discovered on unstable before ZHF.
+I can take up this PR if you're discouraged from continuing it.
