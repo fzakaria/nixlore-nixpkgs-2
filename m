@@ -1,25 +1,20 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redis: fix port option
-Date: Fri, 21 Jan 2022 08:28:09 +0000
-Message-ID: <156004.rc789448825@nixpkgs.nixlore.dev>
-In-Reply-To: <156004.rc789436227@nixpkgs.nixlore.dev>
-References: <156004@nixpkgs.nixlore.dev> <156004.rc789436227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nixos/networking: fix assertion on IPMasquerade
+Date: Fri, 21 Jan 2022 08:29:17 +0000
+Message-ID: <156031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156004#discussion_r789448825
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156031
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-> @@ -87,8 +87,12 @@ in {
->  
->              port = mkOption {
->                type = types.port;
-> -              default = 6379;
-> -              description = "The port for Redis to listen to.";
-> +              default = if name == "" then 6379 else 0;
-> +              defaultText = "6379 or 0 if name != \"\"";
+Bot-based backport to `release-21.11`, triggered by a label in #155854.
 
-thanks, I've improved the message
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156031
+base-commit: 0900f4777bc6a7cb1a2fc63506e78b682972c1a4
