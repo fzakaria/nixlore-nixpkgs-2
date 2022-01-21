@@ -1,23 +1,22 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghc8107: fix seperate bin outputs on aarch64-darwin
-Date: Fri, 21 Jan 2022 14:25:45 +0000
-Message-ID: <154046.r859522304@nixpkgs.nixlore.dev>
-In-Reply-To: <154046@nixpkgs.nixlore.dev>
-References: <154046@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jan 2022 14:26:57 +0000
+Message-ID: <154046.rc789701815@nixpkgs.nixlore.dev>
+In-Reply-To: <154046.rc781430010@nixpkgs.nixlore.dev>
+References: <154046@nixpkgs.nixlore.dev> <154046.rc781430010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154046#pullrequestreview-859522304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154046#discussion_r789701815
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, a couple of things, though:
+> diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+> @@ -212,6 +212,14 @@ stdenv.mkDerivation (rec {
+>        url = "https://gitlab.haskell.org/ghc/ghc/-/commit/97d0b0a367e4c6a52a17c3299439ac7de129da24.patch";
+>        sha256 = "0r4zjj0bv1x1m2dgxp3adsf2xkr94fjnyj1igsivd9ilbs5ja0b5";
+>      })
+> +  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
 
-Commit message should start with `haskell.compiler.ghc8107: `
-
-I obviously haven't tested this, can someone build the following packages on `aarch64-darwin` to test:
-
-* only separate data output (e.g. `gopher-proxy`)
-* separate bin and data output (e.g. `niv`)
-* separate bin output only (e.g. `ghcid`)
+Since this has suboptimal error messages (just warnings in a different place from where the compilation happens, unnecessary warnings if the symbols are unused) and doesn't fix anything for non `aarch64-darwin`, I would like to keep this conditional.
