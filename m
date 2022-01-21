@@ -1,15 +1,17 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add flutter support to nixpkgs
-Date: Mon, 17 Jan 2022 13:07:41 +0000
-Message-ID: <147107.c1014512629@nixpkgs.nixlore.dev>
-In-Reply-To: <147107@nixpkgs.nixlore.dev>
-References: <147107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] synology-drive-client: merge with "synology-drive"
+Date: Fri, 21 Jan 2022 02:16:38 +0000
+Message-ID: <147099.r859042927@nixpkgs.nixlore.dev>
+In-Reply-To: <147099@nixpkgs.nixlore.dev>
+References: <147099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147107#issuecomment-1014512629
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147099#pullrequestreview-859042927
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, i'm interested in building flutter web apps at my job using Nix. Could this work for web target too? If not, could you point at how you packaged the SDK stuff flutter downloads at runtime?
+Approved.
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
