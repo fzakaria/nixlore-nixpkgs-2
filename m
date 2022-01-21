@@ -1,39 +1,39 @@
 From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] raspberrypifw: 1.20210805 -> 1.20211118
-Date: Fri, 21 Jan 2022 04:05:28 +0000
-Message-ID: <156005.patch.2164279a0465@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] raspberrypi-armstubs: 2021-07-05 -> 2021-11-01
+Date: Fri, 21 Jan 2022 04:05:29 +0000
+Message-ID: <156005.patch.10afc59e3a50@nixpkgs.nixlore.dev>
 In-Reply-To: <156005@nixpkgs.nixlore.dev>
 References: <156005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156005/commits/2164279a0465bd4960bb38fa7888bd882549454c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156005/commits/10afc59e3a50731b390bc03220b71c5ddc6e9c9a
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Zhaofeng Li <hello@zhaofeng.li>
 ---
- pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-index 29c1859121e0..0959419b636e 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-@@ -3,13 +3,13 @@
- stdenvNoCC.mkDerivation rec {
-   # NOTE: this should be updated with linux_rpi
-   pname = "raspberrypi-firmware";
--  version = "1.20210805";
-+  version = "1.20220118";
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
+index 9934f51487d1..7143d0b55a27 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
+@@ -5,13 +5,13 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "raspberrypi-armstubs";
+-  version = "2021-07-05";
++  version = "2021-11-01";
  
    src = fetchFromGitHub {
      owner = "raspberrypi";
-     repo = "firmware";
-     rev = version;
--    sha256 = "1nndhjv4il42yw3pq8ni3r4nlp1m0r229fadrf4f9v51mgcg11i1";
-+    sha256 = "sha256-q8xlDnnvkaQ2R/KH2Ojd11IAP1sWjoyAJZiVdAfYKkQ=";
+     repo = "tools";
+-    rev = "2e59fc67d465510179155973d2b959e50a440e47";
+-    sha256 = "1ysdl4qldy6ldf8cm1igxjisi14xl3s2pi6cnqzpxb38sgihb1vy";
++    rev = "13474ee775d0c5ec8a7da4fb0a9fa84187abfc87";
++    sha256 = "s/RPMIpQSznoQfchAP9gpO7I2uuTsOV0Ep4vVz7i2o4=";
    };
  
-   installPhase = ''
+   NIX_CFLAGS_COMPILE = [
