@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgnomeplatform: 0.8.3 -> 0.8.4
-Date: Fri, 21 Jan 2022 01:36:02 +0000
-Message-ID: <155989.patch.5acd851f3941@nixpkgs.nixlore.dev>
-In-Reply-To: <155989@nixpkgs.nixlore.dev>
-References: <155989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-connector-c: remove broken src url
+Date: Fri, 21 Jan 2022 01:36:21 +0000
+Message-ID: <155915.c1018082447@nixpkgs.nixlore.dev>
+In-Reply-To: <155915@nixpkgs.nixlore.dev>
+References: <155915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155989/commits/5acd851f394122a15cf32185571517f29a213d4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155915#issuecomment-1018082447
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qgnomeplatform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+How did we even get to those urls? How many different download pages for mariadb things are there, I found at least two…
 
-diff --git a/pkgs/development/libraries/qgnomeplatform/default.nix b/pkgs/development/libraries/qgnomeplatform/default.nix
-index b8115331be77..cc8ddf43c021 100644
---- a/pkgs/development/libraries/qgnomeplatform/default.nix
-+++ b/pkgs/development/libraries/qgnomeplatform/default.nix
-@@ -15,13 +15,13 @@
- 
- mkDerivation rec {
-   pname = "qgnomeplatform";
--  version = "0.8.3";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "FedoraQt";
-     repo = "QGnomePlatform";
-     rev = version;
--    sha256 = "sha256-950VEcxhJeBPSQToC8KpBx/KSneARN6Y8X7CAuFyRjo=";
-+    sha256 = "sha256-DaIBtWmce+58OOhqFG5802c3EprBAtDXhjiSPIImoOM=";
-   };
- 
-   patches = [
+https://archive.mariadb.org/connector-c-3.2.5/mariadb-connector-c-3.2.5-src.tar.gz and a bunch of mirrors is what I get from one of them, but what you have here also seems to work.
+
+Edit: also, we've missed some patch releases, I opened #155991 for those and cherry-picked this into that.
