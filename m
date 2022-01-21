@@ -1,17 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bukut: init at 0.11
-Date: Fri, 21 Jan 2022 20:01:52 +0000
-Message-ID: <155783.c1018819346@nixpkgs.nixlore.dev>
-In-Reply-To: <155783@nixpkgs.nixlore.dev>
-References: <155783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 8.3.3 -> 8.3.4
+Date: Fri, 21 Jan 2022 20:06:07 +0000
+Message-ID: <156038.merged.1642795567@nixpkgs.nixlore.dev>
+In-Reply-To: <156038@nixpkgs.nixlore.dev>
+References: <156038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155783#issuecomment-1018819346
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156038
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah happens, if you could open a new PR that would be great.
-
-I assumed the tag would point to the same revision as before, so it didn't occur to me to check.
+Merged into master as 8ef408765d83e9787cf9166214956ad68759bda2.
