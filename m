@@ -1,17 +1,29 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rure: init at 0.2.1; jacinda: init at 0.2.0.0
-Date: Fri, 21 Jan 2022 13:25:08 +0000
-Message-ID: <156055.r859538306@nixpkgs.nixlore.dev>
-In-Reply-To: <156055@nixpkgs.nixlore.dev>
-References: <156055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bukut: init at 0.11
+Date: Fri, 21 Jan 2022 13:33:25 +0000
+Message-ID: <155783.rc789660643@nixpkgs.nixlore.dev>
+In-Reply-To: <155783.patch.7e1ed18419f1@nixpkgs.nixlore.dev>
+References: <155783@nixpkgs.nixlore.dev> <155783.patch.7e1ed18419f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156055#pullrequestreview-859538306
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155783#discussion_r789660643
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Haskell stuff in this PR looks good to me.
+> diff --git a/pkgs/applications/misc/bukut/default.nix b/pkgs/applications/misc/bukut/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  pname = "bukut";
+> +  version = "0.11";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "peterjschroeder";
+> +    repo = "bukut";
+> +    # project doesn't have tags
+> +    rev = "9d735490dae9f657a74f33f2eb68656b31a5c5d8";
 
-It would be nice to get a review from someone else for the rust stuff.
+```suggestion
+    rev = "v${version}";
+```
