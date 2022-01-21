@@ -1,34 +1,33 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mariadb-connector-c: remove broken src url
-Date: Fri, 21 Jan 2022 01:41:09 +0000
-Message-ID: <155991.patch.87e4cf09dcc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mariadb-connector-c: 3.2.3 -> 3.2.5
+Date: Fri, 21 Jan 2022 01:41:10 +0000
+Message-ID: <155991.patch.db051013edf1@nixpkgs.nixlore.dev>
 In-Reply-To: <155991@nixpkgs.nixlore.dev>
 References: <155991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155991/commits/87e4cf09dcc972ee78af4e1d388214c1ee267af5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155991/commits/db051013edf143dd6cc37422e9e01ab069424561
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://mariadb.com/kb/en/mariadb-connector-c-324-release-notes/
+https://kb-mirror.mariadb.com/kb/en/mariadb-connector-c-325-release-notes/
 ---
- pkgs/servers/sql/mariadb/connector-c/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/servers/sql/mariadb/connector-c/3_2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
-index 3f0697bd2cc2..dbf8e36e9e7d 100644
---- a/pkgs/servers/sql/mariadb/connector-c/default.nix
-+++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
-@@ -11,10 +11,7 @@ stdenv.mkDerivation {
-   inherit version;
+diff --git a/pkgs/servers/sql/mariadb/connector-c/3_2.nix b/pkgs/servers/sql/mariadb/connector-c/3_2.nix
+index 8b1c8b04bdce..1e9884eb7333 100644
+--- a/pkgs/servers/sql/mariadb/connector-c/3_2.nix
++++ b/pkgs/servers/sql/mariadb/connector-c/3_2.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... } @ args:
  
-   src = fetchurl {
--    urls = [
--      "https://downloads.mariadb.org/f/connector-c-${version}/mariadb-connector-c-${version}-src.tar.gz"
--      "https://downloads.mariadb.com/Connectors/c/connector-c-${version}/mariadb-connector-c-${version}-src.tar.gz"
--    ];
-+    url = "https://downloads.mariadb.com/Connectors/c/connector-c-${version}/mariadb-connector-c-${version}-src.tar.gz";
-     inherit sha256;
-   };
- 
+ callPackage ./. (args // {
+-  version = "3.2.3";
+-  sha256 = "1x1i4ck4c3sgkw083v02zk3rbkm5h0x1vl4m58j95q1qcijkiamn";
++  version = "3.2.5";
++  sha256 = "0w0fimdiiqrrm012iflz8l4rnafryq7y0qqijzxn7nwzxhm9jsr9";
+ })
