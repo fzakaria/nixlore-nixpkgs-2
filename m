@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hannom: init at 2005
-Date: Fri, 21 Jan 2022 15:28:54 +0000
-Message-ID: <153737.merged.1642778934@nixpkgs.nixlore.dev>
-In-Reply-To: <153737@nixpkgs.nixlore.dev>
-References: <153737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8107: fix seperate bin outputs on aarch64-darwin
+Date: Fri, 21 Jan 2022 17:09:31 +0000
+Message-ID: <154046.rc789848358@nixpkgs.nixlore.dev>
+In-Reply-To: <154046.rc789666104@nixpkgs.nixlore.dev>
+References: <154046@nixpkgs.nixlore.dev> <154046.rc789666104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153737
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154046#discussion_r789848358
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85459d00024e67e76c02dee392064e4da2bc3631.
+> diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+> @@ -212,6 +212,14 @@ stdenv.mkDerivation (rec {
+> [...]
+>      })
+> +  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+> +
+> +    # Prevent the paths module from emitting symbols that we don't use
+> +    # when building with separate outputs.
+> +    #
+> +    # These cause problems as they're not eliminated by GHC's dead code
+> +    # elimination on aarch64-darwin. (see #140774 for details).
+
+Done.
