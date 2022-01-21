@@ -1,27 +1,21 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrio-desktop: init at 8.0.0
-Date: Fri, 21 Jan 2022 00:54:08 +0000
-Message-ID: <146940.rc789260757@nixpkgs.nixlore.dev>
-In-Reply-To: <146940.rc759589903@nixpkgs.nixlore.dev>
-References: <146940@nixpkgs.nixlore.dev> <146940.rc759589903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gost: init at 2.11.1
+Date: Fri, 21 Jan 2022 02:35:43 +0000
+Message-ID: <146956.rc789301674@nixpkgs.nixlore.dev>
+In-Reply-To: <146956.patch.58b3a92eb31c@nixpkgs.nixlore.dev>
+References: <146956@nixpkgs.nixlore.dev> <146956.patch.58b3a92eb31c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146940#discussion_r789260757
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146956#discussion_r789301674
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/tetrio-desktop/default.nix b/pkgs/games/tetrio-desktop/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    nss
-> +    systemd
-> +  ];
-> +
-> +  unpackPhase = ''
-> +    mkdir -p $TMP/${pname} $out/bin
-> +    cp $src $TMP/${pname}.deb
-> +    ar vx $TMP/${pname}.deb
+> diff --git a/pkgs/tools/networking/gost/default.nix b/pkgs/tools/networking/gost/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, stdenv, fetchFromGitHub, buildGoModule }:
 
-alright, changed
+```suggestion
+{ lib, fetchFromGitHub, buildGoModule }:
+```
