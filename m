@@ -1,17 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manual: document deprecated `minimumOCamlVersion`
-Date: Fri, 21 Jan 2022 09:35:46 +0000
-Message-ID: <155628.r859304211@nixpkgs.nixlore.dev>
-In-Reply-To: <155628@nixpkgs.nixlore.dev>
-References: <155628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.tensorflow-probability: 0.8.0 -> 0.15.0
+Date: Fri, 21 Jan 2022 09:53:30 +0000
+Message-ID: <156027.rc789511218@nixpkgs.nixlore.dev>
+In-Reply-To: <156027.patch.38aba237ad5f@nixpkgs.nixlore.dev>
+References: <156027@nixpkgs.nixlore.dev> <156027.patch.38aba237ad5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155628#pullrequestreview-859304211
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156027#discussion_r789511218
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
+> @@ -11,47 +10,33 @@
+> [...]
+> -  version = "0.8.0";
+> +  version = "0.15.0";
+>    pname = "tensorflow_probability";
+>  
+>    # first build all binaries and generate setup.py using bazel
+>    bazel-wheel = buildBazelPackage {
+> -    bazel = bazel_0_26;
+> +    bazel = bazel;
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+[nitpick] you can probably remove this line given that it's the default
