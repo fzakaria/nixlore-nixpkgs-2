@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antennas: unstable-2021-01-21 -> 4.1.0
-Date: Fri, 21 Jan 2022 16:02:21 +0000
-Message-ID: <155560.merged.1642780941@nixpkgs.nixlore.dev>
-In-Reply-To: <155560@nixpkgs.nixlore.dev>
-References: <155560@nixpkgs.nixlore.dev>
+Subject: Re: Proposing another implementation of lisp-modules
+Date: Fri, 21 Jan 2022 16:05:40 +0000
+Message-ID: <155851.c1018644422@nixpkgs.nixlore.dev>
+In-Reply-To: <155851@nixpkgs.nixlore.dev>
+References: <155851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155560
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155851#issuecomment-1018644422
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2be8dd990833dc07e338bc27489a211347bf94b9.
+OK, I'll build the systems in `quicklisp-to-nix-systems.txt` using `nix-cl` and post an update.
