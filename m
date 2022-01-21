@@ -1,17 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/options: Add mkPackageOption
-Date: Fri, 21 Jan 2022 18:09:28 +0000
-Message-ID: <155669.c1018744166@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jan 2022 18:24:28 +0000
+Message-ID: <155669.c1018755068@nixpkgs.nixlore.dev>
 In-Reply-To: <155669@nixpkgs.nixlore.dev>
 References: <155669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155669#issuecomment-1018744166
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155669#issuecomment-1018755068
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos/doc/manual/development/option-declarations.section.md` is probably a good place to put docs for this. if you're up to `mkEnableOption` would fit in there too :) the xml files are generated from md with `md-to-db.sh`, and from there you can build the manual as usual.
-
-nixpkgs does not currently recommend any formatter (or even format). as long as new code roughly matches what surrounds it things are pretty much fine.
+Also, it seems to me that the docs for the nixpkgs library itself in ^/doc/functions/… are auto-generated (at least the part containing the `lib.options` functions), and I’ve tried to rebuild them by doing `nix-shell` and then `make all`, but the built docs (which include `mkEnableOption`) never change. Do I need to format my comment specially? (I’m pretty sure the comment is the source of the text, no-where else is it to be found)
