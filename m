@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-unwrapped: 96.0.1 -> 96.0.2
-Date: Fri, 21 Jan 2022 10:43:12 +0000
-Message-ID: <156020.c1018390600@nixpkgs.nixlore.dev>
-In-Reply-To: <156020@nixpkgs.nixlore.dev>
-References: <156020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] key: 2.6.3 -> 2.10.0
+Date: Fri, 21 Jan 2022 10:44:15 +0000
+Message-ID: <155897.r859387597@nixpkgs.nixlore.dev>
+In-Reply-To: <155897@nixpkgs.nixlore.dev>
+References: <155897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156020#issuecomment-1018390600
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155897#pullrequestreview-859387597
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #156044 for `release-21.11`.
+Changes requested.
+
+Thank you for doing this! I had given up on updating this package to the new gradle build...
+
+Since the darwin failure is new, could you try to fix it or report it upstream and/or add `meta.broken = stdenv.isDarwin`?
