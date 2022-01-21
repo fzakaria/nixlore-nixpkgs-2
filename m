@@ -1,29 +1,19 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purpur: init at 1.17.1r1428
-Date: Fri, 21 Jan 2022 09:48:45 +0000
-Message-ID: <150225.rc789507601@nixpkgs.nixlore.dev>
-In-Reply-To: <150225.rc789058808@nixpkgs.nixlore.dev>
-References: <150225@nixpkgs.nixlore.dev> <150225.rc789058808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] systemd v250
+Date: Fri, 21 Jan 2022 15:24:11 +0000
+Message-ID: <150491.c1018607690@nixpkgs.nixlore.dev>
+In-Reply-To: <150491@nixpkgs.nixlore.dev>
+References: <150491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150225#discussion_r789507601
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150491#issuecomment-1018607690
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/purpur/default.nix b/pkgs/games/purpur/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  version = "${version}r${build}";
-> +
-> +  src = fetchurl {
-> +    url = "https://api.purpurmc.org/v2/purpur/${version}/${build}/download";
-> +    sha256 = "0sjrj67bgkn7ivab36aifds337ps2jajwk9628ilyhlwm1i4l089";
-> +  };
-> +
-> +  preferLocalBuild = true;
+@NickCao see above, this needs to be updated to the latest 250.x point release, and tested again.
 
-I set this because both papermc and minecraft-server also have this set.
+With @andir dropping this effort, there needs to be someone else taking this over, reviewing the upstream change since `v250` and properly making sure there's no new regressions.
 
-Looks like it was originally added to minecraft-server in 5d04dcf4f50fc9cdf6581f0dd555acf99ab086a4
+Running all these VM tests in a jobset is also pretty hefty on compute requirements.
