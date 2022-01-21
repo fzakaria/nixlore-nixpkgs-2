@@ -1,19 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: Use `fetchFromGitHub` instead of `fetchurl`.
-Date: Fri, 21 Jan 2022 16:57:55 +0000
-Message-ID: <155012.c1018688280@nixpkgs.nixlore.dev>
-In-Reply-To: <155012@nixpkgs.nixlore.dev>
-References: <155012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] ocamlPackages.ppxlib: 0.23.0 -> 0.24.0
+Date: Fri, 21 Jan 2022 17:48:55 +0000
+Message-ID: <154901.rc789876227@nixpkgs.nixlore.dev>
+In-Reply-To: <154901.rc789739010@nixpkgs.nixlore.dev>
+References: <154901@nixpkgs.nixlore.dev> <154901.rc789739010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155012#issuecomment-1018688280
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901#discussion_r789876227
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bots should conform to Nixpkgs "api", not the reverse. It looks easier to update ryantm bot instead of butchering Nixpkgs.
+> diff --git a/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix b/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "qQHvAPNQBbsvlQRh19sz9BtfhhMOp3uPthVozc1fpw8=";
+> +  };
+> +
+> +  buildInputs = [
+> +    fix
+> +    menhirLib
+> +    menhirSdk
 
-Also, the bots are our helpers. They should make our lives easier, not us making their lives easier.
-
-After all, without Nixpkgs none of those bots has a reason to exist.
+Done.
