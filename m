@@ -1,22 +1,17 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mouse support in nixos/test-driver
-Date: Fri, 21 Jan 2022 16:06:42 +0000
-Message-ID: <156067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networkd: Revert "Add routes from interfaces to [Route] section of .network file"
+Date: Fri, 21 Jan 2022 16:07:07 +0000
+Message-ID: <156068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156067
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156068
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, there is no good way to simulate mouse clicks in the NixOS test driver. Would be nice to have at least the following methods:
-
-| Proposed name | Intended function | 
-| --- | --- |
-| Machine.move_mouse(x, y)  | Move the mouse to coordinates |
-| Machine.click_mouse(buttons) | 
-| Machine.click_text(str) | Use tesseract to identify text, for buttons and such |
+Unfortunately NixOS/nixpkgs#144590 broke the `networking.networkd.static` test which blocks nixos-unstable. As a solution does not seem immediately obvious, revert it in the meantime.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/156067
+GitHub: https://github.com/NixOS/nixpkgs/pull/156068
+base-commit: 2be8dd990833dc07e338bc27489a211347bf94b9
