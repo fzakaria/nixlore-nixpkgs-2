@@ -1,48 +1,21 @@
-From: "fps" <fps@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] blop-plugins: init at 0.2.8
-Date: Fri, 21 Jan 2022 09:07:28 +0000
-Message-ID: <152820.c1018315050@nixpkgs.nixlore.dev>
-In-Reply-To: <152820@nixpkgs.nixlore.dev>
-References: <152820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS modules: Add mkSuperOptionAlias and mkForEachSubModule.
+Date: Fri, 21 Jan 2022 12:56:46 +0000
+Message-ID: <152785.c1018481554@nixpkgs.nixlore.dev>
+In-Reply-To: <152785@nixpkgs.nixlore.dev>
+References: <152785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152820#issuecomment-1018315050
-X-GitHub-Login: fps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152785#issuecomment-1018481554
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually I think it's really GPLv2. I'll update the PR
+> Breaking PoLP gives us the ability to add abstractions and integrations. And today, these 2 are lacking:
+> 
+>     * Integration is completely left behind in NixOS. One will provide a module, but not plug it into other components, the minimal set you will find is that it will register a systemd service. Great⸮ This is what every over distribution provide out there! While for example, each module could provide an nginx/apache backend for all services which are requiring a website to work. No …, let's document that on a website a redo the same mistakes which motivated me to create the module system in the first place … what a shame!
+> 
+>     * Abstraction is also left out of NixOS, the only level of abstractions we have today is to provide installation devices. Great⸮ These already existed a decade ago! In the mean time the community is creating additional forks of NixOS, to provide curated version of it such as [Musnix](https://github.com/musnix/musnix), [Simple NixOS Mailserver](https://gitlab.com/simple-nixos-mailserver/nixos-mailserver) or [SelfPrivacy](https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config).
 
-Jan 20, 2022 18:54:32 Ivv ***@***.***>:
-
-> ***@***.**** requested changes on this pull request.
-> 
-> ----------------------------------------
-> 
-> In pkgs/applications/audio/blop-plugins/default.nix[https://github.com/NixOS/nixpkgs/pull/152820#discussion_r789011798]:
-> 
->> +    "--with-ladspa-plugin-dir=$(out)/lib/ladspa"
-> +    "--with-ladspa-prefix=${ladspa-sdk}"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "BLOP LADSPA plugins";
-> +    longDescription = ''
-> +        BLOP comprises a set of LADSPA plugins that generate bandlimited sawtooth, square,
-> +        variable pulse and slope-variable triangle waves, principally for use with one of
-> +        the many modular software synthesisers available. They are wavetable based, and
-> +        are designed to produce output with harmonic content as high as possible over a
-> +        wide pitch range. Additionally, there are a few extra plugins to assist in
-> +        building synthesis networks.
-> +    '';
-> +    homepage = "http://blop.sourceforge.net/index.html";
-> +    license = licenses.gpl3;
-> 
-> is this *gpl3Only* or *gpl3Plus*?
-> 
-> —
-> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/152820#pullrequestreview-858607607], or unsubscribe[https://github.com/notifications/unsubscribe-auth/AAAUX2FJTAD42OPKWO3ARBTUXBD5NANCNFSM5LAND3KQ].
-> Triage notifications on the go with GitHub Mobile for iOS[https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675] or Android[https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub].
-> You are receiving this because you authored the thread. [data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEEAAABBCAYAAACO98lFAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAAnSURBVHic7cEBDQAAAMKg909tDjegAAAAAAAAAAAAAAAAAAAAALg3QkUAAR85m+QAAAAASUVORK5CYII=###24x24:true###][Tracking image][https://github.com/notifications/beacon/AAAUX2ANXUGPCB7M5V26G4LUXBD5NA5CNFSM5LAND3K2YY3PNVWWK3TUL52HS4DFWFIHK3DMKJSXC5LFON2FEZLWNFSXPKTDN5WW2ZLOORPWSZGOGMWU75Y.gif]
->
+Thanks for writing that @nbp! Especially +1 to the above quoted points. :heart:
