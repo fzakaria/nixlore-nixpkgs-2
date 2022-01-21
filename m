@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mautrix: 0.14.4 -> 0.14.5
-Date: Fri, 21 Jan 2022 21:07:55 +0000
-Message-ID: <155773.closed.1642799275@nixpkgs.nixlore.dev>
-In-Reply-To: <155773@nixpkgs.nixlore.dev>
-References: <155773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.dateutil: 2.8.1+matrix.1 -> 2.8.2
+Date: Fri, 21 Jan 2022 21:14:46 +0000
+Message-ID: <156037.merged.1642799686@nixpkgs.nixlore.dev>
+In-Reply-To: <156037@nixpkgs.nixlore.dev>
+References: <156037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155773
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156037
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7f7d950309a1431c23e7271c9115a1f75317735f.
