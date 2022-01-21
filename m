@@ -1,38 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] systemd: drop -Defi-ld=gold
-Date: Fri, 21 Jan 2022 20:52:01 +0000
-Message-ID: <156096.patch.f5c243d6c291@nixpkgs.nixlore.dev>
-In-Reply-To: <156096@nixpkgs.nixlore.dev>
-References: <156096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] grafana: 8.3.3 -> 8.3.4
+Date: Fri, 21 Jan 2022 21:00:45 +0000
+Message-ID: <156092.merged.1642798845@nixpkgs.nixlore.dev>
+In-Reply-To: <156092@nixpkgs.nixlore.dev>
+References: <156092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156096/commits/f5c243d6c291671d256ec12a4c6805e9cb049565
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156092
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As reported in
-https://github.com/NixOS/nixpkgs/pull/156096#pullrequestreview-900986176,
-this fails to build on EFI enabled RISC-V because the requested EFI
-linker (efi-ld=gold) is unsupported. According to Wikipedia gold only
-supports x86, x86-64, ARM, PowerPC, TileGX.
-
-Removing this option alltogether will cause meson to figure out the
-default linker by itself.
----
- pkgs/os-specific/linux/systemd/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 8ae68d180843..eb92224e30d5 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -460,7 +460,6 @@ stdenv.mkDerivation {
-     "-Dsmack=true"
-     "-Db_pie=true"
-     "-Dinstall-sysconfdir=false"
--    "-Defi-ld=gold"
-     "-Dsbat-distro=nixos"
-     "-Dsbat-distro-summary=NixOS"
-     "-Dsbat-distro-url=https://nixos.org/"
+Merged into release-21.11 as e84444b14cc75a4be17b58fd2c344f47dddf084e.
