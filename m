@@ -1,15 +1,27 @@
-From: "schlichtanders" <schlichtanders@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-fhs: Cannot open links from vscode-fhs under KDE Plasma 5
-Date: Fri, 21 Jan 2022 12:57:09 +0000
-Message-ID: <145354.c1018481804@nixpkgs.nixlore.dev>
-In-Reply-To: <145354@nixpkgs.nixlore.dev>
-References: <145354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdat2img: init at unstable-2021-11-9
+Date: Fri, 21 Jan 2022 16:20:05 +0000
+Message-ID: <145206.rc789798004@nixpkgs.nixlore.dev>
+In-Reply-To: <145206.rc784143322@nixpkgs.nixlore.dev>
+References: <145206@nixpkgs.nixlore.dev> <145206.rc784143322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145354#issuecomment-1018481804
-X-GitHub-Login: schlichtanders
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145206#discussion_r789798004
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff Can you take a look and in case ping someone who may know what is going on?
+> diff --git a/pkgs/tools/filesystems/sdat2img/default.nix b/pkgs/tools/filesystems/sdat2img/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    sha256 = "sha256-NCbf9H0hoJgeDtP6cQY0H280BQqgKXv3ConZ87QixVY=";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  buildCommand = ''
+> +    install -D $src/sdat2img.py $out/bin/sdat2img
+> +    wrapProgram $out/bin/sdat2img --prefix PATH : ${lib.makeBinPath [ python3 ]}
+
+Ah, you might need to use buildPythonApplication.
