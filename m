@@ -1,17 +1,19 @@
-From: "KyleOndy" <KyleOndy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-markdown: replace ikatyang parser with MDeiml parser, tree-sitter-*: update all
-Date: Fri, 21 Jan 2022 16:08:26 +0000
-Message-ID: <154767.c1018647831@nixpkgs.nixlore.dev>
-In-Reply-To: <154767@nixpkgs.nixlore.dev>
-References: <154767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: Use `fetchFromGitHub` instead of `fetchurl`.
+Date: Fri, 21 Jan 2022 16:57:55 +0000
+Message-ID: <155012.c1018688280@nixpkgs.nixlore.dev>
+In-Reply-To: <155012@nixpkgs.nixlore.dev>
+References: <155012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154767#issuecomment-1018647831
-X-GitHub-Login: KyleOndy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155012#issuecomment-1018688280
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I too am having a buggy experience, I am running this this patch today to see if things improve.
+The bots should conform to Nixpkgs "api", not the reverse. It looks easier to update ryantm bot instead of butchering Nixpkgs.
 
-https://github.com/KyleOndy/dotfiles/commit/265b68eb517238f8c1c8a7d30eeca7b516f16507
+Also, the bots are our helpers. They should make our lives easier, not us making their lives easier.
+
+After all, without Nixpkgs none of those bots has a reason to exist.
