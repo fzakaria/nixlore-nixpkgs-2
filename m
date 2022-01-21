@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.11] glibc: 2.33-62 -> 2.33-71
-Date: Fri, 21 Jan 2022 22:50:26 +0000
-Message-ID: <155866.merged.1642805426@nixpkgs.nixlore.dev>
-In-Reply-To: <155866@nixpkgs.nixlore.dev>
-References: <155866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catcli: 0.7.4 -> 0.8.0
+Date: Fri, 21 Jan 2022 23:28:56 +0000
+Message-ID: <156009.merged.1642807736@nixpkgs.nixlore.dev>
+In-Reply-To: <156009@nixpkgs.nixlore.dev>
+References: <156009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155866
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156009
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as 0c4c30c9147bfcc385f04a5dfa37e56139006c3e.
+Merged into master as 7fcddf2b22d19a9f9ac339c1b190e9ec6f4a6883.
