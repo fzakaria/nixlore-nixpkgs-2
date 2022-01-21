@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goffice: 0.10.50 -> 0.10.51
-Date: Fri, 21 Jan 2022 08:40:45 +0000
-Message-ID: <156032.patch.478a8fefa981@nixpkgs.nixlore.dev>
-In-Reply-To: <156032@nixpkgs.nixlore.dev>
-References: <156032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.davidlday.languagetool-linter: 0.18.0 -> 0.19.0
+Date: Fri, 21 Jan 2022 08:43:59 +0000
+Message-ID: <155911.merged.1642754639@nixpkgs.nixlore.dev>
+In-Reply-To: <155911@nixpkgs.nixlore.dev>
+References: <155911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156032/commits/478a8fefa9815ba81409fc4532c3036ca8bad861
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155911
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/goffice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/goffice/default.nix b/pkgs/development/libraries/goffice/default.nix
-index 85c9b77c6bdc..0617eaa1a260 100644
---- a/pkgs/development/libraries/goffice/default.nix
-+++ b/pkgs/development/libraries/goffice/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "goffice";
--  version = "0.10.50";
-+  version = "0.10.51";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "LFw93HsIs0UkCMgbEhxfASpzSYHXXkRN68yxxY5cv9w=";
-+    sha256 = "LoQQiE1qUa4AyUIJKKv6c/elUsGqIiNx308txazDzSM=";
-   };
- 
-   nativeBuildInputs = [ pkg-config intltool ];
+Merged into master as 21478c69fc2ca32096aff50bd01ffe37c20b1713.
