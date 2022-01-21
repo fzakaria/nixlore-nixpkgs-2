@@ -1,15 +1,27 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apio: 0.7.6 -> 0.8.0
-Date: Fri, 21 Jan 2022 13:08:48 +0000
-Message-ID: <154017.merged.1642770528@nixpkgs.nixlore.dev>
-In-Reply-To: <154017@nixpkgs.nixlore.dev>
-References: <154017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8107: fix seperate bin outputs on aarch64-darwin
+Date: Fri, 21 Jan 2022 13:09:31 +0000
+Message-ID: <154046.rc789644389@nixpkgs.nixlore.dev>
+In-Reply-To: <154046.patch.b0dcd7fa3437@nixpkgs.nixlore.dev>
+References: <154046@nixpkgs.nixlore.dev> <154046.patch.b0dcd7fa3437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154017
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154046#discussion_r789644389
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc586b913b26efab436f01aecf68d45ed413b1b8.
+> diff --git a/pkgs/development/compilers/ghc/cabal-paths.patch b/pkgs/development/compilers/ghc/cabal-paths.patch
+> @@ -0,0 +1,99 @@
+> [...]
+> ++              "\n" ++ fnName ++ " = " ++ mkGetEnvOr varName ("return " ++ varName)++"\n"
+> ++            else ""
+> ++
+> ++       absBody = intercalate "\n" $ nixEmitPathFn <$> dirs
+> ++
+> ++       warnPragma = case filter (not . shouldEmitPath . fst) dirs of
+> ++         [] -> ""
+> ++	 omittedDirs -> "{-# WARNING \"The functions: "++omittedFns++" Have been omitted by the Nix build system.\" #-}"
+
+Indentation fail?
