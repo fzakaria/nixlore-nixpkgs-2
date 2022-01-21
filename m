@@ -1,40 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python39Packages.mat2: mime-types -> mailcap
-Date: Fri, 21 Jan 2022 18:23:50 +0000
-Message-ID: <156082.patch.75af9a5598ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gmnisrv: mime-types -> mailcap
+Date: Fri, 21 Jan 2022 18:23:51 +0000
+Message-ID: <156082.patch.213b094bca4e@nixpkgs.nixlore.dev>
 In-Reply-To: <156082@nixpkgs.nixlore.dev>
 References: <156082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156082/commits/75af9a5598ad4e37d98a2521a5e9dc0d97caba70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156082/commits/213b094bca4e85e01e143037bf70800ae4c5962d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mat2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/gemini/gmnisrv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-index 0d54656c1586..3a5eac16141a 100644
---- a/pkgs/development/python-modules/mat2/default.nix
-+++ b/pkgs/development/python-modules/mat2/default.nix
-@@ -7,7 +7,7 @@
- , bubblewrap
- , exiftool
- , ffmpeg
--, mime-types
-+, mailcap
- , wrapGAppsHook
- , gdk-pixbuf
- , gobject-introspection
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-       exiftool = "${exiftool}/bin/exiftool";
-       ffmpeg = "${ffmpeg}/bin/ffmpeg";
-       # remove once faf0f8a8a4134edbeec0a73de7f938453444186d is in master
--      mimetypes = "${mime-types}/etc/mime.types";
-+      mimetypes = "${mailcap}/etc/mime.types";
-     } // lib.optionalAttrs dolphinIntegration {
-       kdialog = "${plasma5Packages.kdialog}/bin/kdialog";
-     }))
+diff --git a/pkgs/servers/gemini/gmnisrv/default.nix b/pkgs/servers/gemini/gmnisrv/default.nix
+index 8d8ad16e7849..81e1c17467cc 100644
+--- a/pkgs/servers/gemini/gmnisrv/default.nix
++++ b/pkgs/servers/gemini/gmnisrv/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromSourcehut, pkg-config, openssl, mime-types, scdoc }:
++{ stdenv, lib, fetchFromSourcehut, pkg-config, openssl, mailcap, scdoc }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gmnisrv";
+@@ -16,9 +16,9 @@ stdenv.mkDerivation rec {
+       --replace "pkg-config" "${stdenv.cc.targetPrefix}pkg-config"
+   '';
+ 
+-  MIMEDB = "${mime-types}/etc/mime.types";
++  MIMEDB = "${mailcap}/etc/mime.types";
+   nativeBuildInputs = [ pkg-config scdoc ];
+-  buildInputs = [ openssl mime-types ];
++  buildInputs = [ openssl mailcap ];
+ 
+   meta = with lib; {
+     description = "A simple Gemini protocol server";
