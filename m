@@ -1,17 +1,21 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] types.singleLineStr: strings that don't contain '\n'
-Date: Fri, 21 Jan 2022 12:06:31 +0000
-Message-ID: <155522.r859463450@nixpkgs.nixlore.dev>
-In-Reply-To: <155522@nixpkgs.nixlore.dev>
-References: <155522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] h2: 1.4.199 -> 2.1.210
+Date: Fri, 21 Jan 2022 12:16:51 +0000
+Message-ID: <155436.c1018455825@nixpkgs.nixlore.dev>
+In-Reply-To: <155436@nixpkgs.nixlore.dev>
+References: <155436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155522#pullrequestreview-859463450
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155436#issuecomment-1018455825
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Reminder: Please review!**
 
-Reviewed-by: pennae <pennae@users.noreply.github.com>
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
