@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cozy: 1.1.2 -> 1.2.0
-Date: Fri, 21 Jan 2022 05:04:51 +0000
-Message-ID: <156010.patch.066d78afb133@nixpkgs.nixlore.dev>
-In-Reply-To: <156010@nixpkgs.nixlore.dev>
-References: <156010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 0.11.0 -> 0.11.1
+Date: Fri, 21 Jan 2022 05:07:50 +0000
+Message-ID: <155919.c1018185153@nixpkgs.nixlore.dev>
+In-Reply-To: <155919@nixpkgs.nixlore.dev>
+References: <155919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156010/commits/066d78afb13337ff0b2e6eaafa3a1140596125f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155919#issuecomment-1018185153
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/cozy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/applications/audio/cozy/default.nix b/pkgs/applications/audio/cozy/default.nix
-index afceca2a54ba..9fe86550f0da 100644
---- a/pkgs/applications/audio/cozy/default.nix
-+++ b/pkgs/applications/audio/cozy/default.nix
-@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication rec {
-   format = "other"; # no setup.py
- 
-   pname = "cozy";
--  version = "1.1.2";
-+  version = "1.2.0";
- 
-   # Temporary fix
-   # See https://github.com/NixOS/nixpkgs/issues/57029
-@@ -33,7 +33,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "geigi";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-QENn8mFMk06/Uj8QJo0mJQ7frJNcv5RVNJwDB+H/LkI=";
-+    sha256 = "0igqf9b77i13sxlk4ziw549h379hmz1slrb3vvf8irk94gxabsaw";
-   };
- 
-   nativeBuildInputs = [
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-155919-to-release-21.11 origin/release-21.11
+cd .worktree/backport-155919-to-release-21.11
+git checkout -b backport-155919-to-release-21.11
+ancref=$(git merge-base 8262062c575abd40ab7eb3dd9e1b4cb7a417bfc8 fdb290acbc01850ab124676f35d3d860b1b78982)
+git cherry-pick -x $ancref..fdb290acbc01850ab124676f35d3d860b1b78982
+```
