@@ -1,17 +1,25 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos: turn vmWithBootLoader into option (`nixos-rebuild build-vm`)
-Date: Fri, 21 Jan 2022 16:53:20 +0000
-Message-ID: <151082.c1018684894@nixpkgs.nixlore.dev>
-In-Reply-To: <151082@nixpkgs.nixlore.dev>
-References: <151082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable FSL_MC_UAPI_SUPPORT
+Date: Fri, 21 Jan 2022 22:52:05 +0000
+Message-ID: <151140.c1018921798@nixpkgs.nixlore.dev>
+In-Reply-To: <151140@nixpkgs.nixlore.dev>
+References: <151140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151082#issuecomment-1018684894
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151140#issuecomment-1018921798
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also very non-trivial/near impossible to work around as `if then else` doesn't play well with the module system and an ugly `mkMerge` of `mkIf`s still fails because `virtualisation.vmVariant` (guarded behind a false `mkIf` statement!) doesn't exist in older Nixpkgs and the module system still complains.   
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-I finally found a workaround (`_module.check = false;` and `virtualisation.vmVariant = lib.mkIf ...`) but that took quite a while to debug.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-151140-to-release-21.11 origin/release-21.11
+cd .worktree/backport-151140-to-release-21.11
+git checkout -b backport-151140-to-release-21.11
+ancref=$(git merge-base 7cb82ec6149236f3655bd0fb269c41b55e4892fc 588db2a72006c620e337a8dda75033b0e873e831)
+git cherry-pick -x $ancref..588db2a72006c620e337a8dda75033b0e873e831
+```
