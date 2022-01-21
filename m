@@ -1,40 +1,40 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux: 5.4.172 -> 5.4.173
-Date: Fri, 21 Jan 2022 07:41:53 +0000
-Message-ID: <156023.patch.9120690f7ceb@nixpkgs.nixlore.dev>
-In-Reply-To: <156023@nixpkgs.nixlore.dev>
-References: <156023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nmapthon2: 0.1.2 -> 0.1.3
+Date: Fri, 21 Jan 2022 07:49:52 +0000
+Message-ID: <156024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156023/commits/9120690f7cebb457e5b6c2e88d76a6117734ff43
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156024
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 89cc4c1ee66927cf1a4ed84184884be672450e38)
----
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.1.3
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index d546d91f5957..bdfa568ba25d 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.4.172";
-+  version = "5.4.173";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1r3ci123dmijk0n3z91xqri89rbvnk51hd9d4q430ag8cw5qk7mi";
-+    sha256 = "0ff2jvwxj55547wvwp94a8bsd610s72906d4nsyhiirrn9sy5s4r";
-   };
- } // (args.argsOverride or {}))
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156024
+base-commit: b6c9ddd7f9891ed20ed90d0bd728be8962fcee13
