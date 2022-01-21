@@ -1,37 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.wazeroutecalculator: 0.13 -> 0.15
-Date: Fri, 21 Jan 2022 01:10:23 +0000
-Message-ID: <155986.patch.97c507625665@nixpkgs.nixlore.dev>
-In-Reply-To: <155986@nixpkgs.nixlore.dev>
-References: <155986@nixpkgs.nixlore.dev>
+Subject: Package Request: Fantomas
+Date: Fri, 21 Jan 2022 01:19:53 +0000
+Message-ID: <155987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155986/commits/97c5076256652a6c7b6736abc65261786dcd845f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155987
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/wazeroutecalculator/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+FSharp source code formatter. It's the last piece needed to use Ionide on VSCode.
 
-diff --git a/pkgs/development/python-modules/wazeroutecalculator/default.nix b/pkgs/development/python-modules/wazeroutecalculator/default.nix
-index dd8409624648..65d1a47aff42 100644
---- a/pkgs/development/python-modules/wazeroutecalculator/default.nix
-+++ b/pkgs/development/python-modules/wazeroutecalculator/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "wazeroutecalculator";
--  version = "0.13";
-+  version = "0.15";
- 
-   src = fetchPypi {
-     pname = "WazeRouteCalculator";
-     inherit version;
--    sha256 = "sha256-Ex9yglaJkk0+Uo3Y+xpimb5boXz+4QdbJS2O75U6dUg=";
-+    sha256 = "0c1e685ad8563706a6146de437103f926501395a20a128392c8d8aac8dfdb383";
-   };
- 
-   propagatedBuildInputs = [
+---
+
+I already tried to package it, however I'm facing an error:
+
+```
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/zsfnm3a90nyi3vzaj5nn1dallh2myfz6-source
+source root is source
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+  Determining projects to restore...
+  Restored /build/source/src/Fantomas/Fantomas.fsproj (in 334 ms).
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+/build/source/src/Fantomas/Fantomas.fsproj(43,3): error MSB4019: The imported proj>
+
+Build FAILED.
+
+/build/source/src/Fantomas/Fantomas.fsproj(43,3): error MSB4019: The imported proj>
+    0 Warning(s)
+    1 Error(s)
+```
+
+This is the code I've been trying to run:
+
+```nix
+# default.nix
+buildDotnetModule rec {
+  pname = "fantomas";
+  version = "4.6.0";
+
+  src = fetchFromGitHub {
+    owner = "fsprojects";
+    repo = pname;
+    rev = "v${version}";
+    sha256 = "sha256-TFX5a4tgSnbPAirXaClezvC4+6uLrgVkiWk+O+TTlpw=";
+  };
+
+  projectFile = "src/Fantomas/Fantomas.fsproj";
+  nugetDeps = ./deps.nix;
+
+  meta = with lib; {
+    description = "FSharp source code formatter.";
+    homepage = "https://fsprojects.github.io/fantomas-tools/";
+    license = licenses.asl20;
+    maintainers = with maintainers; [ ratsclub ];
+  };
+}
+
+---
+# deps.nix
+{ fetchNuGet }: [
+  (fetchNuGet { pname = "FSharp.Core"; version = "5.0.0"; sha256 = "10qjk9rc950prnf7m8lndcr1qxihz4jcwzfrz8q7m5997h3zx28x"; })
+  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "1.1.0"; sha256 = "08vh1r12g6ykjygq5d3vq09zylgb84l63k49jc4v8faw9g93iqqm"; })
+  (fetchNuGet { pname = "NETStandard.Library"; version = "2.0.3"; sha256 = "1fn9fxppfcg4jgypp2pmrpr6awl3qz1xmnri0cygpkwvyx27df1y"; })
+]
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/155987
