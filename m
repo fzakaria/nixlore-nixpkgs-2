@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: Add routes from interfaces to [Route] section of .network file
-Date: Thu, 20 Jan 2022 23:33:50 +0000
-Message-ID: <144590.merged.1642721630@nixpkgs.nixlore.dev>
-In-Reply-To: <144590@nixpkgs.nixlore.dev>
-References: <144590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update Raspberry Pi packages
+Date: Fri, 21 Jan 2022 04:06:45 +0000
+Message-ID: <144649.c1018155300@nixpkgs.nixlore.dev>
+In-Reply-To: <144649@nixpkgs.nixlore.dev>
+References: <144649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144590
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144649#issuecomment-1018155300
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e5848ef15c4b370d946959919f9f9b3551e9fe6.
+> Could you maybe make your own PR, @zhaofengli? It would be great to have support for this in master.
+
+Sure, I opened #156005.
