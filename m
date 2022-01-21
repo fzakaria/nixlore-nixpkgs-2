@@ -1,39 +1,16 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pop-shell features missing
-Date: Fri, 21 Jan 2022 09:07:43 +0000
-Message-ID: <156033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/options: Add mkPackageOption
+Date: Fri, 21 Jan 2022 09:09:03 +0000
+Message-ID: <155669.c1018316274@nixpkgs.nixlore.dev>
+In-Reply-To: <155669@nixpkgs.nixlore.dev>
+References: <155669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156033
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155669#issuecomment-1018316274
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In `pop-shell`'s tray menu the options "Floating Window Exceptions" & "Active Hint Color" don't work.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install & enable pop-shell in GNOME (Wayland).
-2. open pop-shell's tray menu and try clicking the mentioned options.
-
-### Expected behavior
-Further dialogs should open for the respective features.
-
-### Notify maintainers
-@genofire
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
-- host os: `Linux 5.16.0, NixOS, 22.05 (Quokka)`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.6.0pre20211217_6e6e998`
-- nixpkgs: `/nix/store/1q3bx2vjp4afq1wglhxgva9rhs69k8ri-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/156033
+1) No, I haven’t found precisely where I should put this in the docs
+2) Does nixpkgs recommend a nix formatter? I have nixfmt setup to auto-format on save usually and it messes up all the files…
