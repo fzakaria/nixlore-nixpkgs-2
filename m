@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnupg-pkcs11-scd: 0.9.2 -> 0.10.0
-Date: Fri, 21 Jan 2022 13:20:13 +0000
-Message-ID: <156058.c1018499083@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jan 2022 13:20:18 +0000
+Message-ID: <156058.merged.1642771218@nixpkgs.nixlore.dev>
 In-Reply-To: <156058@nixpkgs.nixlore.dev>
 References: <156058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156058#issuecomment-1018499083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156058
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg is happy in #154518 so I believe it will also be happy here :smile:
+Merged into master as 6ada2bdbd1d6a8d20bae570ed9b982212199f52d.
