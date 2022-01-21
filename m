@@ -1,12 +1,12 @@
 From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: make GIO_EXTRA_MODULES a session variable, take two
-Date: Fri, 21 Jan 2022 01:36:36 +0000
-Message-ID: <151105.c1018082557@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jan 2022 02:44:51 +0000
+Message-ID: <151105.c1018115170@nixpkgs.nixlore.dev>
 In-Reply-To: <151105@nixpkgs.nixlore.dev>
 References: <151105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151105#issuecomment-1018082557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151105#issuecomment-1018115170
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
