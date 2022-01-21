@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] grafana: 8.3.3 -> 8.3.4
-Date: Fri, 21 Jan 2022 21:00:45 +0000
-Message-ID: <156092.merged.1642798845@nixpkgs.nixlore.dev>
-In-Reply-To: <156092@nixpkgs.nixlore.dev>
-References: <156092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canon-cups-ufr2: fix library patching and use proot to enable cnsetuputil2
+Date: Fri, 21 Jan 2022 21:01:58 +0000
+Message-ID: <156090.rc789991846@nixpkgs.nixlore.dev>
+In-Reply-To: <156090.patch.fc484bb18fca@nixpkgs.nixlore.dev>
+References: <156090@nixpkgs.nixlore.dev> <156090.patch.fc484bb18fca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156092
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156090#discussion_r789991846
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as e84444b14cc75a4be17b58fd2c344f47dddf084e.
+> diff --git a/pkgs/misc/cups/drivers/canon/default.nix b/pkgs/misc/cups/drivers/canon/default.nix
+> @@ -123,27 +133,44 @@ stdenv.mkDerivation {
+> [...]
+>        ln -sf libcanon_slimufr2.so.1.0.0 libcanon_slimufr2.so
+>        ln -sf libcanon_slimufr2.so.1.0.0 libcanon_slimufr2.so.1
+>        ln -sf libufr2filterr.so.1.0.0 libufr2filterr.so
+>        ln -sf libufr2filterr.so.1.0.0 libufr2filterr.so.1
+> +
+> +      patchelf --set-rpath "$(cat ${i686_NIX_GCC}/nix-support/orig-cc)/lib:${lib.makeLibraryPath buildInputs}:${stdenv.cc.cc.lib}/lib64:${stdenv.glibc.out}/lib64:$out/lib" libcanonufr2r.so.1.0.0
+> +      patchelf --set-rpath "$(cat ${i686_NIX_GCC}/nix-support/orig-cc)/lib:${lib.makeLibraryPath buildInputs}:${stdenv.cc.cc.lib}/lib64:${stdenv.glibc.out}/lib64" libcaepcmufr2.so.1.0
+> +      patchelf --set-rpath "$(cat ${i686_NIX_GCC}/nix-support/orig-cc)/lib:${lib.makeLibraryPath buildInputs}:${stdenv.cc.cc.lib}/lib64:${stdenv.glibc.out}/lib64" libColorGearCufr2.so.2.0.0
+
+So the 32-bit libraries consume almost the same paths as 64-bit ones?
