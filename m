@@ -1,27 +1,24 @@
-From: "lamdor" <lamdor@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.s3transfer: ignore test_compat on darwin
-Date: Fri, 21 Jan 2022 13:08:43 +0000
-Message-ID: <155896.rc789643845@nixpkgs.nixlore.dev>
-In-Reply-To: <155896.rc789187949@nixpkgs.nixlore.dev>
-References: <155896@nixpkgs.nixlore.dev> <155896.rc789187949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcluster: init at 0.5.3
+Date: Fri, 21 Jan 2022 13:09:03 +0000
+Message-ID: <156054.rc789644083@nixpkgs.nixlore.dev>
+In-Reply-To: <156054.patch.4ddb05e51a84@nixpkgs.nixlore.dev>
+References: <156054@nixpkgs.nixlore.dev> <156054.patch.4ddb05e51a84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155896#discussion_r789643845
-X-GitHub-Login: lamdor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156054#discussion_r789644083
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
-> @@ -1,13 +1,5 @@
-> [...]
-> -, fetchFromGitHub
-> -, mock
-> -, pytestCheckHook
-> -, pythonOlder
-> -, wheel
-> -}:
-> +{ lib, botocore, buildPythonPackage, docutils, fetchFromGitHub, mock
-> +, pytestCheckHook, pythonOlder, stdenv, wheel }:
+> diff --git a/pkgs/applications/networking/cluster/vcluster/default.nix b/pkgs/applications/networking/cluster/vcluster/default.nix
+> @@ -0,0 +1,47 @@
+> +{ lib, buildGo117Module, fetchFromGitHub, installShellFiles }:
+> +
+> +buildGo117Module rec {
+> +  pname = "vcluster";
+> +  version = "0.5.3";
+> +  commit = "e86061ec411aecb034fb2350b92ed6d283d00e86";
 
-I can undo that. I think `nixfmt` might've done that.
+Not used
