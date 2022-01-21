@@ -1,80 +1,80 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] systemd: introduce withTests flag
-Date: Fri, 21 Jan 2022 20:51:57 +0000
-Message-ID: <156096.patch.e6280a639759@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] nixos/timesyncd: initialize clock file with current time
+Date: Fri, 21 Jan 2022 20:51:58 +0000
+Message-ID: <156096.patch.d67caf3c894e@nixpkgs.nixlore.dev>
 In-Reply-To: <156096@nixpkgs.nixlore.dev>
 References: <156096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156096/commits/e6280a639759ff6343a9d63e83c0466f17281a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156096/commits/d67caf3c894ed5424ba73b6d39db2eddf25bc128
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows us to make test-only dependencies optional in builds that
-aren't running tests (sadly all of our builds).
----
- pkgs/os-specific/linux/systemd/default.nix | 8 ++++++--
- pkgs/top-level/all-packages.nix            | 1 -
- 2 files changed, 6 insertions(+), 3 deletions(-)
+When initializing a system (e.g. first boot / livecd) we have no good
+reference source for time. systemd-timesyncd however would revert back
+to its configured fallback time (in our case 01.01.1980). Since we
+probably don't want to hardcode a specific date as fallback we are now
+using the current system time (wherever that might have come from) to
+initialize the reference clock file.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 471ecf8683a4..6b075a29f6f0 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -15,6 +15,8 @@
- , gperf
- , getent
- , glibcLocales
-+
-+  # glib is only used during tests (test-bus-gvariant, test-bus-marshal)
- , glib
- , substituteAll
- , gettext
-@@ -98,6 +100,8 @@
- , withTimesyncd ? true
- , withTpm2Tss ? !stdenv.hostPlatform.isMusl
- , withUserDb ? !stdenv.hostPlatform.isMusl
-+  # tests assume too much system access for them to be feasible for us right now
-+, withTests ? false
+The only systems that might be remotely affected by this change are
+machines that have highly unreliable RTCs or those where the battery
+that backs the RTC is running empty.
+
+Historically these systems always had a tough time with anything time
+related and likely required manual intervention.
+
+For stateless systems (those that wipe / between reboots or our
+installer CDs) this has the consequence that time will always be reset
+to whatever the system comes up with on boot. This is likely the correct
+time coming from an RTC. No harm done here the situation is likely
+unchanged for them.
+
+For stateful systems (those that retain the / partition across reboots)
+there shouldn't be a change at all. They'll provide an initial clock
+value once on their lifetime (during first boot / after installation).
+From then onwards systemd-timesyncd will update the file with the newer
+fallback time (that will be picked up on the next boot).
+---
+ nixos/modules/system/boot/timesyncd.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
+index 5f35a1547696..6279957fcd63 100644
+--- a/nixos/modules/system/boot/timesyncd.nix
++++ b/nixos/modules/system/boot/timesyncd.nix
+@@ -60,15 +60,27 @@ with lib;
+     };
+     users.groups.systemd-timesync.gid = config.ids.gids.systemd-timesync;
  
-   # name argument
- , pname ? "systemd"
-@@ -369,7 +373,6 @@ stdenv.mkDerivation {
-     [
-       acl
-       audit
--      glib
-       kmod
-       libcap
-       libidn2
-@@ -379,6 +382,7 @@ stdenv.mkDerivation {
-     ]
- 
-     ++ lib.optional wantGcrypt libgcrypt
-+    ++ lib.optional withTests glib
-     ++ lib.optional withApparmor libapparmor
-     ++ lib.optional wantCurl (lib.getDev curl)
-     ++ lib.optionals withCompression [ bzip2 lz4 xz zstd ]
-@@ -413,7 +417,7 @@ stdenv.mkDerivation {
-     "-Dsetfont-path=${kbd}/bin/setfont"
-     "-Dtty-gid=3" # tty in NixOS has gid 3
-     "-Ddebug-shell=${bashInteractive}/bin/bash"
--    "-Dglib=${lib.boolToString (glib != null)}"
-+    "-Dglib=${lib.boolToString withTests}"
-     # while we do not run tests we should also not build them. Removes about 600 targets
-     "-Dtests=false"
-     "-Danalyze=${lib.boolToString withAnalyze}"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 66ed930f0c9f..976abf520c73 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23232,7 +23232,6 @@ with pkgs;
-     withTimesyncd = false;
-     withTpm2Tss = false;
-     withUserDb = false;
--    glib = null;
+-    system.activationScripts.systemd-timesyncd-migration = mkIf (versionOlder config.system.stateVersion "19.09") ''
++    system.activationScripts.systemd-timesyncd-migration =
+       # workaround an issue of systemd-timesyncd not starting due to upstream systemd reverting their dynamic users changes
+       #  - https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-492423742
+       #  - https://github.com/systemd/systemd/issues/12131
+-      if [ -L /var/lib/systemd/timesync ]; then
+-        rm /var/lib/systemd/timesync
+-        mv /var/lib/private/systemd/timesync /var/lib/systemd/timesync
++      mkIf (versionOlder config.system.stateVersion "19.09") ''
++        if [ -L /var/lib/systemd/timesync ]; then
++          rm /var/lib/systemd/timesync
++          mv /var/lib/private/systemd/timesync /var/lib/systemd/timesync
++        fi
++      '';
++    system.activationScripts.systemd-timesyncd-init-clock =
++      # Ensure that we have some stored time to prevent systemd-timesyncd to
++      # resort back to the fallback time.
++      # If the file doesn't exist we assume that our current system clock is
++      # good enough to provide an initial value.
++      ''
++      if ! [ -f /var/lib/systemd/timesync/clock ]; then
++        test -d /var/lib/systemd/timesync || mkdir -p /var/lib/systemd/timesync
++        touch /var/lib/systemd/timesync/clock
+       fi
+-    '';
++      '';
    };
  
- 
+ }
