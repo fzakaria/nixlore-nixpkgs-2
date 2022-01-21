@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.proton-client: 0.7.0 -> 0.7.1
-Date: Fri, 21 Jan 2022 08:27:43 +0000
-Message-ID: <156030.patch.30a6fecbc70e@nixpkgs.nixlore.dev>
-In-Reply-To: <156030@nixpkgs.nixlore.dev>
-References: <156030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: fix port option
+Date: Fri, 21 Jan 2022 08:28:09 +0000
+Message-ID: <156004.rc789448825@nixpkgs.nixlore.dev>
+In-Reply-To: <156004.rc789436227@nixpkgs.nixlore.dev>
+References: <156004@nixpkgs.nixlore.dev> <156004.rc789436227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156030/commits/30a6fecbc70e1bf0908b41d0a8caaffd51bd2094
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156004#discussion_r789448825
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/proton-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+> @@ -87,8 +87,12 @@ in {
+>  
+>              port = mkOption {
+>                type = types.port;
+> -              default = 6379;
+> -              description = "The port for Redis to listen to.";
+> +              default = if name == "" then 6379 else 0;
+> +              defaultText = "6379 or 0 if name != \"\"";
 
-diff --git a/pkgs/development/python-modules/proton-client/default.nix b/pkgs/development/python-modules/proton-client/default.nix
-index c5560b3ef97c..df99cdef757d 100644
---- a/pkgs/development/python-modules/proton-client/default.nix
-+++ b/pkgs/development/python-modules/proton-client/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "proton-client";
--  version = "0.7.0";
-+  version = "0.7.1";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "ProtonMail";
-     repo = "proton-python-client";
-     rev = version;
--    sha256 = "sha256-98tEL3DUYtx27JcI6pPFS2iDJXS8K3yyvCU9UVrg1EM=";
-+    sha256 = "164b6451nakyfcjqq11xn32iv3xccsi9bjjq2gzfs2nbxzsfl4ws";
-   };
- 
-   propagatedBuildInputs = [
+thanks, I've improved the message
