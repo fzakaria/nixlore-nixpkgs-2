@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] live555: 2019.11.22 -> 2022.01.21
-Date: Fri, 21 Jan 2022 16:54:51 +0000
-Message-ID: <155725.c1018686042@nixpkgs.nixlore.dev>
-In-Reply-To: <155725@nixpkgs.nixlore.dev>
-References: <155725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/networking: fix assertion on IPMasquerade
+Date: Fri, 21 Jan 2022 17:04:38 +0000
+Message-ID: <156031.merged.1642784678@nixpkgs.nixlore.dev>
+In-Reply-To: <156031@nixpkgs.nixlore.dev>
+References: <156031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155725#issuecomment-1018686042
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156031
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the hint, let's hope it builds now..
+Merged into release-21.11 as de287abdd11c3c20af0877a729ed1d2b8f311e26.
