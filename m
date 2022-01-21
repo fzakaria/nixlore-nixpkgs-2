@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] steam: fix `/etc/resolv.conf` reference in FHS env
-Date: Fri, 21 Jan 2022 22:25:50 +0000
-Message-ID: <155526.merged.1642803950@nixpkgs.nixlore.dev>
-In-Reply-To: <155526@nixpkgs.nixlore.dev>
-References: <155526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udisks: move util-linux to buildInputs
+Date: Fri, 21 Jan 2022 22:43:43 +0000
+Message-ID: <155261.c1018917985@nixpkgs.nixlore.dev>
+In-Reply-To: <155261@nixpkgs.nixlore.dev>
+References: <155261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155526
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155261#issuecomment-1018917985
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as aa0e5e461c47688723a615c416934420055c244d.
+@ofborg eval
