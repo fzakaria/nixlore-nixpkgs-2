@@ -1,39 +1,240 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rure: init at 0.2.1; jacinda: init at 0.2.0.0
-Date: Fri, 21 Jan 2022 12:50:35 +0000
-Message-ID: <156055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rure: init at 0.2.1
+Date: Fri, 21 Jan 2022 12:50:36 +0000
+Message-ID: <156055.patch.c1cefecf7cc4@nixpkgs.nixlore.dev>
+In-Reply-To: <156055@nixpkgs.nixlore.dev>
+References: <156055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156055/commits/c1cefecf7cc48261a01d1dbd17b4a78920b38ad9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also regenerate hackage-packages.nix so it picks up on the newly added
+library and remove the broken flag no haskell.packages.ghc921.regex-rure
+which builds fine now (earlier GHC versions bundle incompatible
+bytestring versions).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156055
-base-commit: 861175871e7f7bb337dd56dd8fd06a6214becff5
+ .../configuration-ghc-9.2.x.nix               |  3 ++
+ .../haskell-modules/hackage-packages.nix      |  2 +-
+ pkgs/development/libraries/rure/Cargo.lock    | 49 ++++++++++++++++++
+ pkgs/development/libraries/rure/default.nix   | 41 +++++++++++++++
+ pkgs/development/libraries/rure/pin.json      |  5 ++
+ pkgs/development/libraries/rure/update.sh     | 51 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 7 files changed, 152 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/rure/Cargo.lock
+ create mode 100644 pkgs/development/libraries/rure/default.nix
+ create mode 100644 pkgs/development/libraries/rure/pin.json
+ create mode 100755 pkgs/development/libraries/rure/update.sh
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index 1a0589ce740d..e1f6dfa3a8b9 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -241,4 +241,7 @@ self: super: {
+ 
+   # https://github.com/sjakobi/bsb-http-chunked/issues/38
+   bsb-http-chunked = dontCheck super.bsb-http-chunked;
++
++  # need bytestring >= 0.11 which is only bundled with GHC >= 9.2
++  regex-rure = doDistribute (markUnbroken super.regex-rure);
+ }
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 10f2f447a06d..f71c8cf1f8b5 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -231925,7 +231925,7 @@ self: {
+        license = lib.licenses.agpl3Only;
+        hydraPlatforms = lib.platforms.none;
+        broken = true;
+-     }) {rure = null;};
++     }) {inherit (pkgs) rure;};
+ 
+   "regex-tdfa" = callPackage
+     ({ mkDerivation, array, base, bytestring, containers, directory
+diff --git a/pkgs/development/libraries/rure/Cargo.lock b/pkgs/development/libraries/rure/Cargo.lock
+new file mode 100644
+index 000000000000..ce760ae23315
+--- /dev/null
++++ b/pkgs/development/libraries/rure/Cargo.lock
+@@ -0,0 +1,49 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 3
++
++[[package]]
++name = "aho-corasick"
++version = "0.7.18"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1e37cfd5e7657ada45f742d6e99ca5788580b5c529dc78faf11ece6dc702656f"
++dependencies = [
++ "memchr",
++]
++
++[[package]]
++name = "libc"
++version = "0.2.113"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "eef78b64d87775463c549fbd80e19249ef436ea3bf1de2a1eb7e717ec7fab1e9"
++
++[[package]]
++name = "memchr"
++version = "2.4.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "308cc39be01b73d0d18f82a0e7b2a3df85245f84af96fdddc5d202d27e47b86a"
++
++[[package]]
++name = "regex"
++version = "1.5.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d07a8629359eb56f1e2fb1652bb04212c072a87ba68546a04065d525673ac461"
++dependencies = [
++ "aho-corasick",
++ "memchr",
++ "regex-syntax",
++]
++
++[[package]]
++name = "regex-syntax"
++version = "0.6.25"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f497285884f3fcff424ffc933e56d7cbca511def0c9831a7f9b5f6153e3cc89b"
++
++[[package]]
++name = "rure"
++version = "0.2.1"
++dependencies = [
++ "libc",
++ "regex",
++]
+diff --git a/pkgs/development/libraries/rure/default.nix b/pkgs/development/libraries/rure/default.nix
+new file mode 100644
+index 000000000000..aef8b9c8f3e2
+--- /dev/null
++++ b/pkgs/development/libraries/rure/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchCrate
++}:
++
++let
++  pin = lib.importJSON ./pin.json;
++in
++
++rustPlatform.buildRustPackage {
++  inherit (pin) pname version;
++
++  src = fetchCrate pin;
++
++  # upstream doesn't ship a Cargo.lock, is generated by the update script
++  postPatch = ''
++    cp ${./Cargo.lock} Cargo.lock
++  '';
++
++  cargoLock.lockFile = ./Cargo.lock;
++
++  outputs = [ "out" "dev" ];
++
++  # Headers are not handled by cargo nor buildRustPackage
++  postInstall = ''
++    install -Dm644 include/rure.h -t "$dev/include"
++  '';
++
++  passthru.updateScript = ./update.sh;
++
++  meta = {
++    description = "A C API for Rust's regular expression library";
++    homepage = "https://crates.io/crates/rure";
++    license = [
++      lib.licenses.mit
++      lib.licenses.asl20
++    ];
++    maintainers = [ lib.maintainers.sternenseemann ];
++  };
++}
+diff --git a/pkgs/development/libraries/rure/pin.json b/pkgs/development/libraries/rure/pin.json
+new file mode 100644
+index 000000000000..234631d07c6e
+--- /dev/null
++++ b/pkgs/development/libraries/rure/pin.json
+@@ -0,0 +1,5 @@
++{
++  "pname": "rure",
++  "version": "0.2.1",
++  "sha256": "18sd1dfagf2338mp32kfjbqpc3n0agm61p044jl7yhy299ws21r8"
++}
+diff --git a/pkgs/development/libraries/rure/update.sh b/pkgs/development/libraries/rure/update.sh
+new file mode 100755
+index 000000000000..6e85d7cf03a7
+--- /dev/null
++++ b/pkgs/development/libraries/rure/update.sh
+@@ -0,0 +1,51 @@
++#!/usr/bin/env nix-shell
++#! nix-shell -p nix jq curl cargo rsync
++#! nix-shell -i bash
++
++set -eu
++
++cd "$(dirname "$0")"
++
++crate=rure
++
++echo "Getting latest version from crates.io API" >&2
++
++curlOpts=(
++  -H "Accept: application/json"
++  -H "User-Agent: $crate update script (https://github.com/nixos/nixpkgs/)"
++)
++
++version="$(curl "${curlOpts[@]}" "https://crates.io/api/v1/crates/$crate" \
++  | jq -r .crate.max_stable_version)"
++
++echo "Prefetching latest tarball from crates.io" >&2
++
++url="https://crates.io/api/v1/crates/$crate/$version/download"
++prefetch="$(nix-prefetch-url --print-path --type sha256 --unpack "$url")"
++
++cat > pin.json <<EOF
++{
++  "pname": "$crate",
++  "version": "$version",
++  "sha256": "$(printf '%s' "$prefetch" | head -n1)"
++}
++EOF
++
++echo "Generating updated Cargo.lock" >&2
++
++tmp="$(mktemp -d)"
++
++cleanup() {
++  echo "Removing $tmp" >&2
++  rm -rf "$tmp"
++}
++
++trap cleanup EXIT
++
++rsync -a --chmod=ugo=rwX "$(printf '%s' "$prefetch" | tail -n1)/" "$tmp"
++
++pushd "$tmp"
++cargo update
++popd
++
++cp "$tmp/Cargo.lock" ./Cargo.lock
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6aca7a5032f1..e02b1eb53b6d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19649,6 +19649,8 @@ with pkgs;
+ 
+   rubberband = callPackage ../development/libraries/rubberband { };
+ 
++  rure = callPackage ../development/libraries/rure { };
++
+   rustc-demangle = callPackage ../development/libraries/rustc-demangle { };
+ 
+   s2geometry = callPackage ../development/libraries/s2geometry { };
