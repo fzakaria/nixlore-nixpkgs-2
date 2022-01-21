@@ -1,15 +1,27 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proposing another implementation of lisp-modules
-Date: Fri, 21 Jan 2022 14:58:32 +0000
-Message-ID: <155851.c1018585686@nixpkgs.nixlore.dev>
-In-Reply-To: <155851@nixpkgs.nixlore.dev>
-References: <155851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: fix port option
+Date: Fri, 21 Jan 2022 15:07:15 +0000
+Message-ID: <156004.rc789735957@nixpkgs.nixlore.dev>
+In-Reply-To: <156004.patch.32368f32d164@nixpkgs.nixlore.dev>
+References: <156004@nixpkgs.nixlore.dev> <156004.patch.32368f32d164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155851#issuecomment-1018585686
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156004#discussion_r789735957
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My current workaround for slashy systems is to add them to the `systems` list of the thing that is being depended on. So, `nyxt` depends on `iolib/pathname` then I set `iolib.systems` to ` [ "iolib" "iolib/pathname" ]`
+> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+> @@ -87,8 +87,12 @@ in {
+>  
+>              port = mkOption {
+>                type = types.port;
+> -              default = 6379;
+> -              description = "The port for Redis to listen to.";
+> +              default = if name == "" then 6379 else 0;
+> +              defaultText = "6379 if name == "", 0 otherwise";
+
+```suggestion
+              defaultText = literalExpression ''if name == "" then 6379 else 0'';
+```
