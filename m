@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ffmpeg_5: init at 5.0
-Date: Fri, 21 Jan 2022 00:16:00 +0000
-Message-ID: <155484.rc789247024@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jan 2022 00:19:14 +0000
+Message-ID: <155484.rc789248222@nixpkgs.nixlore.dev>
 In-Reply-To: <155484.rc789238198@nixpkgs.nixlore.dev>
 References: <155484@nixpkgs.nixlore.dev> <155484.rc789238198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155484#discussion_r789247024
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155484#discussion_r789248222
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      (ifMinVer "1.0" "--enable-avresample")
 > +      (ifMinVer "1.0" (ifMaxVer "4.4" "--enable-avresample"))
 
-if this an exclusive bounds check, then you probably want 
-```suggestion
-      (ifMinVer "1.0" (ifMaxVer "5.0" "--enable-avresample"))
-```
+If ofborg reports less rebuilds back when switch back to master and then squash merge.
