@@ -1,29 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "KyleOndy" <KyleOndy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] ocamlPackages.ppxlib: 0.23.0 -> 0.24.0
-Date: Fri, 21 Jan 2022 15:10:57 +0000
-Message-ID: <154901.rc789739010@nixpkgs.nixlore.dev>
-In-Reply-To: <154901.patch.d44ba14495f3@nixpkgs.nixlore.dev>
-References: <154901@nixpkgs.nixlore.dev> <154901.patch.d44ba14495f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-markdown: replace ikatyang parser with MDeiml parser, tree-sitter-*: update all
+Date: Fri, 21 Jan 2022 16:08:26 +0000
+Message-ID: <154767.c1018647831@nixpkgs.nixlore.dev>
+In-Reply-To: <154767@nixpkgs.nixlore.dev>
+References: <154767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901#discussion_r789739010
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154767#issuecomment-1018647831
+X-GitHub-Login: KyleOndy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix b/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "qQHvAPNQBbsvlQRh19sz9BtfhhMOp3uPthVozc1fpw8=";
-> +  };
-> +
-> +  buildInputs = [
-> +    fix
-> +    menhirLib
-> +    menhirSdk
+I too am having a buggy experience, I am running this this patch today to see if things improve.
 
-Should these libraries be propagated?
-
-Also, this package won’t build with OCaml < 4.08 (please set `minimalOCamlVersion`).
+https://github.com/KyleOndy/dotfiles/commit/265b68eb517238f8c1c8a7d30eeca7b516f16507
