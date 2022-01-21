@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] types.singleLineStr: strings that don't contain '\n'
-Date: Fri, 21 Jan 2022 16:44:09 +0000
-Message-ID: <155522.c1018677473@nixpkgs.nixlore.dev>
-In-Reply-To: <155522@nixpkgs.nixlore.dev>
-References: <155522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npush: init at 0.7
+Date: Fri, 21 Jan 2022 19:48:37 +0000
+Message-ID: <155501.merged.1642794517@nixpkgs.nixlore.dev>
+In-Reply-To: <155501@nixpkgs.nixlore.dev>
+References: <155501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155522#issuecomment-1018677473
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155501
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #156073 for `release-21.11`.
+Merged into master as 7a3e0dd775a986069a0e6a36b4ff68d32bdbf37a.
