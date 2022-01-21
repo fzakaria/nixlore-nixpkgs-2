@@ -1,47 +1,73 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grype: 0.31.1 -> 0.32.0
-Date: Fri, 21 Jan 2022 12:51:45 +0000
-Message-ID: <156056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grype: 0.31.1 -> 0.32.0
+Date: Fri, 21 Jan 2022 12:51:46 +0000
+Message-ID: <156056.patch.454f054c5dd6@nixpkgs.nixlore.dev>
+In-Reply-To: <156056@nixpkgs.nixlore.dev>
+References: <156056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156056/commits/454f054c5dd6f5f6ffd20cb016160d39a75a44ea
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump grype to `0.32.0`
-
-Also fill out the version info
-
-build date is reproducable since it's just the commit date SOURCE_EPOCH style
-
-![image](https://user-images.githubusercontent.com/9866621/150530120-b0bbac61-3911-42eb-bae5-2d937c16758d.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fill out the version info
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156056
-base-commit: f722043578fc8947934d1e9390b53b2c10ff615f
+ pkgs/tools/security/grype/default.nix | 31 ++++++++++++++++++++++-----
+ 1 file changed, 26 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
+index d0f085ba9247..49dc002133d3 100644
+--- a/pkgs/tools/security/grype/default.nix
++++ b/pkgs/tools/security/grype/default.nix
+@@ -2,23 +2,44 @@
+ 
+ buildGoModule rec {
+   pname = "grype";
+-  version = "0.31.1";
++  version = "0.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "anchore";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-3V8qBgRIogZNisUshhs9Va9cbZ5D2hBJwqXPvqSmEWw=";
++    sha256 = "sha256-jn28IusHgHHFFrvqZLIvbqCFMhMQ5K/gqC4hVQLffY0=";
++    # populate values that require us to use git. By doing this in postFetch we
++    # can delete .git afterwards and maintain better reproducibility of the src.
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      commit="$(git rev-parse HEAD)"
++      source_date_epoch=$(git log --date=format:'%Y-%m-%dT%H:%M:%SZ' -1 --pretty=%ad)
++      substituteInPlace "$out/internal/version/build.go" \
++        --replace 'gitCommit = valueNotProvided' "gitCommit = \"$commit\"" \
++        --replace 'buildDate = valueNotProvided' "buildDate = \"$source_date_epoch\""
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
+   };
+-
+-  vendorSha256 = "sha256-/Z0tRzd7v84h8TSfbT4EqwyHWpAb30VNr4EDrNlHyd4=";
++  vendorSha256 = "sha256-05/xFjgiqbXy7Y2LTGHcXtvusGgfZ/TwLQHaO8rIjvc=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   ldflags = [
+-    "-s" "-w" "-X github.com/anchore/grype/internal/version.version=${version}"
++    "-s"
++    "-w"
++    "-X github.com/anchore/grype/internal/version.version=${version}"
++    "-X github.com/anchore/grype/internal/version.gitTreeState=clean"
+   ];
+ 
++  preBuild = ''
++    # grype version also displays the version of the syft library used
++    # we need to grab it from the go.sum and add an ldflag for it
++    SYFTVERSION="$(grep "github.com/anchore/syft" go.sum -m 1 | awk '{print $2}')"
++    ldflags+=" -X github.com/anchore/grype/internal/version.syftVersion=$SYFTVERSION"
++  '';
++
+   # Tests require a running Docker instance
+   doCheck = false;
+ 
