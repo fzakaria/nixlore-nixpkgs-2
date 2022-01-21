@@ -1,36 +1,50 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] retroarchFull: remove cores not supported on platform
-Date: Fri, 21 Jan 2022 22:09:25 +0000
-Message-ID: <156101.patch.1b79b5bb0aba@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] retroarch: add changelog
+Date: Fri, 21 Jan 2022 22:09:26 +0000
+Message-ID: <156101.patch.d32ccbc6da43@nixpkgs.nixlore.dev>
 In-Reply-To: <156101@nixpkgs.nixlore.dev>
 References: <156101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156101/commits/1b79b5bb0aba9f012671fb1d8628490ea87218f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156101/commits/d32ccbc6da437cfd582254d055209126769a72fa
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should allow building retroarchFull in more platforms (e.g.:
-aarch64-linux).
 ---
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/misc/emulators/retroarch/default.nix | 1 +
+ pkgs/misc/emulators/retroarch/wrapper.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c387d041fdf..e80d74a7113c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33426,7 +33426,10 @@ with pkgs;
-   retroarch = wrapRetroArch { retroarch = retroarchBare; };
+diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
+index 86e9ff3a8e53..f0dba9058d10 100644
+--- a/pkgs/misc/emulators/retroarch/default.nix
++++ b/pkgs/misc/emulators/retroarch/default.nix
+@@ -113,6 +113,7 @@ stdenv.mkDerivation rec {
+     description = "Multi-platform emulator frontend for libretro cores";
+     license = licenses.gpl3Plus;
+     platforms = platforms.unix;
++    changelog = "https://github.com/libretro/RetroArch/blob/v${version}/CHANGES.md";
+     maintainers = with maintainers; [ MP2E edwtjo matthewbauer kolbycrouch thiagokokada ];
+     # FIXME: exits with error on macOS:
+     # No Info.plist file in application bundle or no NSPrincipalClass in the Info.plist file, exiting
+diff --git a/pkgs/misc/emulators/retroarch/wrapper.nix b/pkgs/misc/emulators/retroarch/wrapper.nix
+index b8fbd70ecc46..e667afdf079c 100644
+--- a/pkgs/misc/emulators/retroarch/wrapper.nix
++++ b/pkgs/misc/emulators/retroarch/wrapper.nix
+@@ -28,10 +28,10 @@ stdenv.mkDerivation {
+   preferLocalBuild = true;
  
-   retroarchFull = retroarch.override {
--    cores = builtins.filter (c: c ? libretroCore) (builtins.attrValues libretro);
-+    cores = builtins.filter
-+      # Remove cores not supported on platform
-+      (c: c ? libretroCore && (builtins.elem stdenv.hostPlatform.system c.meta.platforms))
-+      (builtins.attrValues libretro);
+   meta = with retroarch.meta; {
+-    inherit license homepage platforms maintainers;
++    inherit changelog license homepage platforms maintainers;
+     description = description
+-                  + " (with cores: "
+-                  + lib.concatStringsSep ", " (map (x: ""+x.name) cores)
+-                  + ")";
++      + " (with cores: "
++      + lib.concatStringsSep ", " (map (x: "${x.name}") cores)
++      + ")";
    };
- 
-   libretro = recurseIntoAttrs (callPackage ../misc/emulators/retroarch/cores.nix {
+ }
