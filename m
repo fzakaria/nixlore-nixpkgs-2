@@ -1,43 +1,33 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mediatomb: wait for network-online.target + fix test
-Date: Sat, 22 Jan 2022 23:50:09 +0000
-Message-ID: <156232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/mediatomb: wait for network-online.target
+Date: Sat, 22 Jan 2022 23:50:10 +0000
+Message-ID: <156232.patch.f3e08ac0b1a1@nixpkgs.nixlore.dev>
+In-Reply-To: <156232@nixpkgs.nixlore.dev>
+References: <156232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156232/commits/f3e08ac0b1a191856c03e5e89cdd712fc7485f05
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Gerbera might fail if the network interface is not available on startup, so wait for `network-online.target`.
-
-This also fixes the test for Mediatomb/Gerbera and splits the two test cases into two separate tests for more clarity.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156232
-base-commit: 07dc8ecd7893b1b3b08b6b96ccd29e11b925fd23
+ nixos/modules/services/misc/mediatomb.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
+index 8cac87f53266..3f0bd585371f 100644
+--- a/nixos/modules/services/misc/mediatomb.nix
++++ b/nixos/modules/services/misc/mediatomb.nix
+@@ -362,7 +362,9 @@ in {
+     in mkIf cfg.enable {
+     systemd.services.mediatomb = {
+       description = "${cfg.serverName} media Server";
+-      after = [ "network.target" ];
++      # Gerbera might fail if the network interface is not available on startup
++      # https://github.com/gerbera/gerbera/issues/1324
++      after = [ "network.target" "network-online.target" ];
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig.ExecStart = "${binaryCommand} --port ${toString cfg.port} ${interfaceFlag} ${configFlag} --home ${cfg.dataDir}";
+       serviceConfig.User = cfg.user;
