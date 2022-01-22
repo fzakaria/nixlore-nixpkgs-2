@@ -1,15 +1,27 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Noto Fonts CJK fails to build
-Date: Sat, 22 Jan 2022 19:24:55 +0000
-Message-ID: <156180.c1019343256@nixpkgs.nixlore.dev>
-In-Reply-To: <156180@nixpkgs.nixlore.dev>
-References: <156180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
+Date: Sat, 22 Jan 2022 19:26:30 +0000
+Message-ID: <156192.rc790176786@nixpkgs.nixlore.dev>
+In-Reply-To: <156192.rc790176330@nixpkgs.nixlore.dev>
+References: <156192@nixpkgs.nixlore.dev> <156192.rc790176330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156180#issuecomment-1019343256
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790176786
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schuelermine I too believe you're having problems with the download. The size of download indicated by your initial log output is 413MB, while in the next screenshot, it goes down to 274MB. Both are far too small considering that the total size of the unpacked archive is around 4GB. For reference, [Hydra downloaded around 2.9GB](https://hydra.nixos.org/build/165169526/nixlog/1).
+> diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
+> @@ -15,12 +15,17 @@ in stdenv.mkDerivation rec {
+> [...]
+> +    # Fixes build with vala >=0.42
+>      (fetchpatch {
+>        url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/commit/6da08ef1ade9ea267cecf14dd5cb2c3e6e5e50cb.patch";
+>        sha256 = "1nwjlh8iqgjayccwdh0fbpq2g1h8bg1k1g9i324f2bhhvyhmpq8f";
+>      })
+> +    # fix build with meson 0.60
+> +    (fetchpatch {
+> +      url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/-/merge_requests/1.patch";
+
+Ok, sounds better to have the commit then.
