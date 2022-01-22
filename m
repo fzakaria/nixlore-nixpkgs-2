@@ -1,15 +1,15 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] PHP should be compiled with ZTS or not ?
-Date: Sat, 22 Jan 2022 11:52:47 +0000
-Message-ID: <154774.c1019211580@nixpkgs.nixlore.dev>
-In-Reply-To: <154774@nixpkgs.nixlore.dev>
-References: <154774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next 2022-01-12
+Date: Sat, 22 Jan 2022 12:03:40 +0000
+Message-ID: <154708.c1019218085@nixpkgs.nixlore.dev>
+In-Reply-To: <154708@nixpkgs.nixlore.dev>
+References: <154708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154774#issuecomment-1019211580
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708#issuecomment-1019218085
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like you say, it would be great to be able to have the CLI `php` binary using NTS by default, if apxs is the only thing that's blocking this, a separate package for that sounds good to me.
+The update to meson 0.60 causes all builds with unknown options to fail instead of warn (see https://github.com/NixOS/nixpkgs/pull/156160 for example). Is there a way to detect all such builds automatically, for example by searching for `meson.*ERROR` in all the logs of a given evaluation?
