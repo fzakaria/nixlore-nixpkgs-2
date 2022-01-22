@@ -1,36 +1,25 @@
-From: "xfnw" <xfnw@riseup.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catgirl: 2.0 -> 2.0a
-Date: Sat, 22 Jan 2022 19:12:01 +0000
-Message-ID: <156194.patch.db3d4f7812a7@nixpkgs.nixlore.dev>
-In-Reply-To: <156194@nixpkgs.nixlore.dev>
-References: <156194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flask-{wtf,admin} fixes
+Date: Sat, 22 Jan 2022 19:12:02 +0000
+Message-ID: <156188.rc790175563@nixpkgs.nixlore.dev>
+In-Reply-To: <156188.rc790174479@nixpkgs.nixlore.dev>
+References: <156188@nixpkgs.nixlore.dev> <156188.rc790174479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156194/commits/db3d4f7812a788c902b479a69bf5d4b4bbdd463c
-X-GitHub-Login: xfnw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156188#discussion_r790175563
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/catgirl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/flask-wtf/default.nix b/pkgs/development/python-modules/flask-wtf/default.nix
+> @@ -19,4 +19,8 @@ buildPythonPackage rec {
+>      maintainers = [ maintainers.mic92 ];
+>      homepage = "https://github.com/lepture/flask-wtf/";
+>    };
+> +
+> +  passthru.wtforms2 = flask_wtf.override {
+> +    wtforms = wtforms.wtforms2;
+> +  };
 
-diff --git a/pkgs/applications/networking/irc/catgirl/default.nix b/pkgs/applications/networking/irc/catgirl/default.nix
-index 68ada703f8d6..9f979781857d 100644
---- a/pkgs/applications/networking/irc/catgirl/default.nix
-+++ b/pkgs/applications/networking/irc/catgirl/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "catgirl";
--  version = "2.0";
-+  version = "2.0a";
- 
-   src = fetchurl {
-     url = "https://git.causal.agency/catgirl/snapshot/${pname}-${version}.tar.gz";
--    sha256 = "sha256-rk6nvfyaFxJ/7JN92L5tDraTngffVb6u/U7dbNjK9jI=";
-+    sha256 = "sha256-AbzzTqaulPDplntwRYw4fVxZXUIJ2L0MKZvyWq4lvro=";
-   };
- 
-   # catgirl's configure script uses pkg-config --variable exec_prefix openssl
+You want to use something like that https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/privacyidea/default.nix#L6-L39 in the final package.
