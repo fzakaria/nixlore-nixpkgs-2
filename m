@@ -1,15 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `reanimate-svg` Haskell package is broken due to failing tests
-Date: Fri, 21 Jan 2022 16:13:33 +0000
-Message-ID: <153078.c1018652457@nixpkgs.nixlore.dev>
-In-Reply-To: <153078@nixpkgs.nixlore.dev>
-References: <153078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgsf: 1.14.47 -> 1.14.48
+Date: Sat, 22 Jan 2022 03:02:56 +0000
+Message-ID: <153214.r860160178@nixpkgs.nixlore.dev>
+In-Reply-To: <153214@nixpkgs.nixlore.dev>
+References: <153214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153078#issuecomment-1018652457
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153214#pullrequestreview-860160178
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since upstream has a green CI and a successful run 2 months ago (whereas the version tag is from nearly a year ago), I'd suspect that the test setup doesn't work with NixOS for some reason I don't fully understand. So probably disable the tests...?
+Approved.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
