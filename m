@@ -1,26 +1,29 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
-Date: Sat, 22 Jan 2022 19:18:44 +0000
-Message-ID: <156192.rc790176151@nixpkgs.nixlore.dev>
-In-Reply-To: <156192.rc790174827@nixpkgs.nixlore.dev>
-References: <156192@nixpkgs.nixlore.dev> <156192.rc790174827@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jan 2022 19:21:04 +0000
+Message-ID: <156192.rc790176330@nixpkgs.nixlore.dev>
+In-Reply-To: <156192.patch.7d97b7dcf545@nixpkgs.nixlore.dev>
+References: <156192@nixpkgs.nixlore.dev> <156192.patch.7d97b7dcf545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790176151
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790176330
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mpc/default.nix b/pkgs/applications/audio/mpc/default.nix
-> @@ -20,6 +21,14 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-2FjYBfak0IjibuU+CNQ0y9Ei8hTZhynS/BK2DNerhVw=";
->    };
->  
-> +  patches = [
-> +    # fix the build with meson 0.60 (https://github.com/MusicPlayerDaemon/mpc/pull/76)
+> diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
+> @@ -15,12 +15,17 @@ in stdenv.mkDerivation rec {
+> [...]
+> +    # Fixes build with vala >=0.42
+>      (fetchpatch {
+>        url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/commit/6da08ef1ade9ea267cecf14dd5cb2c3e6e5e50cb.patch";
+>        sha256 = "1nwjlh8iqgjayccwdh0fbpq2g1h8bg1k1g9i324f2bhhvyhmpq8f";
+>      })
+> +    # fix build with meson 0.60
 > +    (fetchpatch {
-> +      url = "https://github.com/MusicPlayerDaemon/mpc/commit/b656ca4b6c2a0d5b6cebd7f7daa679352f664e0e.patch";
-> +      sha256 = "1wi6lb5j06413l90w744gv3k1kv2w74ywswzfj1d5m1m268iqamy";
+> +      url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/-/merge_requests/1.patch";
 
-All done
+```suggestion
+      url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/-/commit/4c38b2ca25802c464f3204a62815201d8cf549fd.patch";
+```
