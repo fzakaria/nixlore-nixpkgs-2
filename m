@@ -1,15 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.27.0 -> 5.27.1
-Date: Sat, 22 Jan 2022 12:53:37 +0000
-Message-ID: <156156.c1019246215@nixpkgs.nixlore.dev>
-In-Reply-To: <156156@nixpkgs.nixlore.dev>
-References: <156156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fwupd: fix aarch64 build
+Date: Sat, 22 Jan 2022 13:00:36 +0000
+Message-ID: <156167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156156#issuecomment-1019246215
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156167
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #156166 for `release-21.11`.
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/154708#issuecomment-1019218085
+https://hydra.nixos.org/job/nixpkgs/staging-next/fwupd.aarch64-linux
+
+The following changes are introduced in 1.5.6 and the plugin_synaptics option no longer exist:
+
+https://github.com/fwupd/fwupd/pull/2753/files
+
+With meson 0.60 the build will fail.
+
+###### Things done
+
+Use `meson_0_60` and build it on x86_64-linux with `-Dplugin_dell=false -Dplugin_synaptics_mst=false -Dplugin_synaptics_rmi=false -Dplugin_redfish=false -Dplugin_flashrom=true -Dplugin_msr=false`
+
+(Feel free to change the merge base to master)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156167
+base-commit: c09da2061b000fb33a706697e05d204e2d3a8723
