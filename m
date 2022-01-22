@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 200 -> 201
-Date: Sat, 22 Jan 2022 18:49:34 +0000
-Message-ID: <156182.merged.1642877374@nixpkgs.nixlore.dev>
-In-Reply-To: <156182@nixpkgs.nixlore.dev>
-References: <156182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flask-{wtf,admin} fixes
+Date: Sat, 22 Jan 2022 18:51:34 +0000
+Message-ID: <156188.rc790173766@nixpkgs.nixlore.dev>
+In-Reply-To: <156188.r860232322@nixpkgs.nixlore.dev>
+References: <156188@nixpkgs.nixlore.dev> <156188.r860232322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156188#discussion_r790173766
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0f83fdab6c25c26c90c88855ea01951ab092ecf.
+> diff --git a/pkgs/development/python-modules/flask-wtf/default.nix b/pkgs/development/python-modules/flask-wtf/default.nix
+> @@ -19,4 +19,8 @@ buildPythonPackage rec {
+>      maintainers = [ maintainers.mic92 ];
+>      homepage = "https://github.com/lepture/flask-wtf/";
+>    };
+> +
+
+meta should be last.
