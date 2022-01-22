@@ -1,27 +1,26 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmfakecloud: init package and module
-Date: Sat, 22 Jan 2022 19:08:05 +0000
-Message-ID: <156113.rc790175201@nixpkgs.nixlore.dev>
-In-Reply-To: <156113.rc790108846@nixpkgs.nixlore.dev>
-References: <156113@nixpkgs.nixlore.dev> <156113.rc790108846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
+Date: Sat, 22 Jan 2022 19:09:44 +0000
+Message-ID: <156192.rc790175379@nixpkgs.nixlore.dev>
+In-Reply-To: <156192.rc790174827@nixpkgs.nixlore.dev>
+References: <156192@nixpkgs.nixlore.dev> <156192.rc790174827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156113#discussion_r790175201
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790175379
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/rmfakecloud.nix b/nixos/modules/services/misc/rmfakecloud.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +      '';
-> +
-> +      script = ''
-> +        if [[ ! -v JWT_SECRET_KEY ]]; then
-> +          export JWT_SECRET_KEY=$(cat jwt_secret_key)
-> +        fi
-> +
-> +        ${pkgs.rmfakecloud}/bin/rmfakecloud
+> diff --git a/pkgs/applications/audio/mpc/default.nix b/pkgs/applications/audio/mpc/default.nix
+> @@ -20,6 +21,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-2FjYBfak0IjibuU+CNQ0y9Ei8hTZhynS/BK2DNerhVw=";
+>    };
+>  
+> +  patches = [
+> +    # fix the build with meson 0.60 (https://github.com/MusicPlayerDaemon/mpc/pull/76)
+> +    (fetchpatch {
+> +      url = "https://github.com/MusicPlayerDaemon/mpc/commit/b656ca4b6c2a0d5b6cebd7f7daa679352f664e0e.patch";
+> +      sha256 = "1wi6lb5j06413l90w744gv3k1kv2w74ywswzfj1d5m1m268iqamy";
 
-The `rmfakecloud` package should eventually be completed to include the web UI as well. I do not think that there is any reason to propose different variants of the package, so I do not think that a `package` option in the module would be useful.
+Sorry, how do I get the hash then?
