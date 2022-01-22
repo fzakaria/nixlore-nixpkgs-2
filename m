@@ -1,15 +1,15 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts-cjk: fix rendering issues
-Date: Sat, 22 Jan 2022 01:03:22 +0000
-Message-ID: <156080.c1018999884@nixpkgs.nixlore.dev>
-In-Reply-To: <156080@nixpkgs.nixlore.dev>
-References: <156080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: fix networking.networkd.static test
+Date: Sat, 22 Jan 2022 01:04:43 +0000
+Message-ID: <156083.c1019000309@nixpkgs.nixlore.dev>
+In-Reply-To: <156083@nixpkgs.nixlore.dev>
+References: <156083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156080#issuecomment-1018999884
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156083#issuecomment-1019000309
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They mention "legacy applications", but yeah. Maybe the non-CJK variable fonts don't have the problems the CJK ones do. Or maybe it's time to get some popcorn and watch Fedora run into the same problems. :popcorn:
+not 100% sure this is the perfect solution, but the scripted setup sets default gateways even harder and other link types also set their search domains with higher priority than standard option definitions. might be better to give `genericNetwork` an override argument for *just* the routes, but that's a larger problem.
