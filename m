@@ -1,107 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.appthreat-vulnerability-db: init at 2.0.1
-Date: Sat, 22 Jan 2022 11:51:25 +0000
-Message-ID: <156159.patch.f52b89b5c23d@nixpkgs.nixlore.dev>
-In-Reply-To: <156159@nixpkgs.nixlore.dev>
-References: <156159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpd: remove unknown build options
+Date: Sat, 22 Jan 2022 11:55:47 +0000
+Message-ID: <156160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156159/commits/f52b89b5c23d3838256df06face112e9ae16cd7f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156160
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../appthreat-vulnerability-db/default.nix    | 68 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
+Fixes the build after the update to meson 0.60, which treats unknown options as [errors instead of warnings](https://mesonbuild.com/Release-notes-for-0-60-0.html#unknown-options-are-now-always-fatal).
 
-diff --git a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-new file mode 100644
-index 000000000000..9fc959126b37
---- /dev/null
-+++ b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-@@ -0,0 +1,68 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, requests
-+, appdirs
-+, tabulate
-+, msgpack
-+, orjson
-+, semver
-+, packageurl-python
-+, pythonOlder
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "appthreat-vulnerability-db";
-+  version = "2.0.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "AppThreat";
-+    repo = "vulnerability-db";
-+    rev = "v${version}";
-+    sha256 = "sha256-fqpBnxcRBBXsjJepxDuoDbT3hk5rXAvky11sIvQS9XI=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    requests
-+    appdirs
-+    tabulate
-+    msgpack
-+    orjson
-+    semver
-+    packageurl-python
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pytest.ini \
-+      --replace " --cov-append --cov-report term --cov vdb" ""
-+  '';
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d);
-+  '';
-+
-+  disabledTests = [
-+    # Tests require network access
-+    "test_bulk_search"
-+    "test_download_recent"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "vdb"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Vulnerability database and package search for sources such as OSV, NVD, GitHub and npm";
-+    homepage = "https://github.com/appthreat/vulnerability-db";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index beb14495df4b..1329dda2652f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -566,6 +566,8 @@ in {
- 
-   apptools = callPackage ../development/python-modules/apptools { };
- 
-+  appthreat-vulnerability-db = callPackage ../development/python-modules/appthreat-vulnerability-db { };
-+
-   aprslib = callPackage ../development/python-modules/aprslib { };
- 
-   APScheduler = callPackage ../development/python-modules/APScheduler { };
+Example failed build: https://hydra.nixos.org/build/164626873/nixlog/2
+Example successful build: https://hydra.nixos.org/build/164511453/log (note the WARNING)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156160
+base-commit: f4974560e2e75e88ce45335eadbb5759fd989a66
