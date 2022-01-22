@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] rustc: add patch for CVE-2022-21658
-Date: Sat, 22 Jan 2022 13:21:00 +0000
-Message-ID: <155880.r860205735@nixpkgs.nixlore.dev>
-In-Reply-To: <155880@nixpkgs.nixlore.dev>
-References: <155880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] key: 2.6.3 -> 2.10.0
+Date: Sat, 22 Jan 2022 13:41:03 +0000
+Message-ID: <155897.c1019270222@nixpkgs.nixlore.dev>
+In-Reply-To: <155897@nixpkgs.nixlore.dev>
+References: <155897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155880#pullrequestreview-860205735
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155897#issuecomment-1019270222
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Another attempt: one of the developers told me that the user's home directory has to be writable for the tests to work..
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Edit: it'll be much simpler to just disable tests on darwin..
