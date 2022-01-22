@@ -1,15 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: 1.49.2 -> 1.50.1
-Date: Fri, 21 Jan 2022 22:34:41 +0000
-Message-ID: <155064.c1018913571@nixpkgs.nixlore.dev>
-In-Reply-To: <155064@nixpkgs.nixlore.dev>
-References: <155064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notmuch: install ruby bindings
+Date: Sat, 22 Jan 2022 16:32:17 +0000
+Message-ID: <155056.c1019303913@nixpkgs.nixlore.dev>
+In-Reply-To: <155056@nixpkgs.nixlore.dev>
+References: <155056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155064#issuecomment-1018913571
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155056#issuecomment-1019303913
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #156103 for `release-21.11`.
+> Multiple outputs sound nice
+
+That seems reasonable yeah.
+
+> I'd personally also be fine if we'd do the same with the python bindings.
+
+despite the package bringing in python/cffi as build inputs, AFAICT the python bindings are actually built separately and aren't part of the package $out anyway. There are two variants:
+- the "classic" `pythonPackages.notmuch` from $src/bindings/python
+- [notmuch2 cffi bindings](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/mailreaders/alot/notmuch.nix) from $src/bindings/python-cffi, which strangely aren't in pythonPackages (why??)
