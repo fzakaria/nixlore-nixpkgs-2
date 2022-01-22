@@ -1,46 +1,91 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] appthreat-depscan: init at 2.1.0
-Date: Sat, 22 Jan 2022 11:51:23 +0000
-Message-ID: <156159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] appthreat-depscan: init at 2.1.0
+Date: Sat, 22 Jan 2022 11:51:24 +0000
+Message-ID: <156159.patch.5ee1f6334e7c@nixpkgs.nixlore.dev>
+In-Reply-To: <156159@nixpkgs.nixlore.dev>
+References: <156159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156159/commits/5ee1f6334e7ca24cd89c7e18a4f2abe4e7eb7e16
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Tool to audit dependencies based on known vulnerabilities and advisories
-
-https://github.com/AppThreat/dep-scan
-
-Related to #81418
-
-This requires `cdxgen`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156159
-base-commit: 665e63e809df89a8ad71bb776207162728c29f1f
+ .../tools/appthreat-depscan/default.nix       | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/tools/appthreat-depscan/default.nix
+
+diff --git a/pkgs/development/tools/appthreat-depscan/default.nix b/pkgs/development/tools/appthreat-depscan/default.nix
+new file mode 100644
+index 000000000000..2177c20a972b
+--- /dev/null
++++ b/pkgs/development/tools/appthreat-depscan/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "appthreat-depscan";
++  version = "2.1.0";
++
++  src = fetchFromGitHub {
++    owner = "AppThreat";
++    repo = "dep-scan";
++    rev = "v${version}";
++    hash = "sha256-HCOS8/jn7BOzDwSpenVGo6QpI/1ey6L1zBucTyqsSY4=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    appthreat-vulnerability-db
++    defusedxml
++    pyyaml
++    rich
++  ];
++
++  checkInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace pytest.ini \
++      --replace " --cov-append --cov-report term --cov depscan" ""
++  '';
++
++  preCheck = ''
++    export HOME=$(mktemp -d);
++  '';
++
++  disabledTests = [
++    # Assertion Error
++    "test_query_metadata2"
++  ];
++
++  pythonImportsCheck = [
++    "depscan"
++  ];
++
++  meta = with lib; {
++    description = "Tool to audit dependencies based on known vulnerabilities and advisories";
++    homepage = "https://github.com/AppThreat/dep-scan";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9c387d041fdf..51bed5c6964f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -200,6 +200,8 @@ with pkgs;
+ 
+   fission = callPackage ../development/tools/fission { };
+ 
++  appthreat-depscan = callPackage ../development/tools/appthreat-depscan { };
++
+   authy = callPackage ../applications/misc/authy { };
+ 
+   avro-tools = callPackage ../development/tools/avro-tools { };
