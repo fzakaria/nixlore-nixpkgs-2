@@ -1,19 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] systemd v250
-Date: Fri, 21 Jan 2022 20:48:49 +0000
-Message-ID: <150491.c1018848804@nixpkgs.nixlore.dev>
-In-Reply-To: <150491@nixpkgs.nixlore.dev>
-References: <150491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purpur: init at 1.17.1r1428
+Date: Sat, 22 Jan 2022 12:56:29 +0000
+Message-ID: <150225.rc790140198@nixpkgs.nixlore.dev>
+In-Reply-To: <150225.rc789058808@nixpkgs.nixlore.dev>
+References: <150225@nixpkgs.nixlore.dev> <150225.rc789058808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150491#issuecomment-1018848804
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150225#discussion_r790140198
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I offended someone, I apologize. Just wanted to avoid a situation where April comes around, and we have to say "No, this is too much risk for stabilization".
+> diff --git a/pkgs/games/purpur/default.nix b/pkgs/games/purpur/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  version = "${version}r${build}";
+> +
+> +  src = fetchurl {
+> +    url = "https://api.purpurmc.org/v2/purpur/${version}/${build}/download";
+> +    sha256 = "0sjrj67bgkn7ivab36aifds337ps2jajwk9628ilyhlwm1i4l089";
+> +  };
+> +
+> +  preferLocalBuild = true;
 
-@andir I really appreciate all the work you have done for nixpkgs.
-
-I can take up this PR if you're discouraged from continuing it.
+Ah, alright. Best to stay consistent i suppose.
