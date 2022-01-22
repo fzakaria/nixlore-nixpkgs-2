@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.11] libredirect: build fat library for x86_64, arm64, arm64e on darwin
-Date: Sat, 22 Jan 2022 08:03:13 +0000
-Message-ID: <153917.merged.1642838593@nixpkgs.nixlore.dev>
-In-Reply-To: <153917@nixpkgs.nixlore.dev>
-References: <153917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8107: fix seperate bin outputs on aarch64-darwin
+Date: Sat, 22 Jan 2022 08:29:37 +0000
+Message-ID: <154046.c1019101941@nixpkgs.nixlore.dev>
+In-Reply-To: <154046@nixpkgs.nixlore.dev>
+References: <154046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153917
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154046#issuecomment-1019101941
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as ce13897b3e75dfd10095dbf720805bbcecd16503.
+Ah. Makes sense. I thought this was an aarch64 issue, not specific to Darwin
