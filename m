@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbe: unstable-2021-11-22 -> unstable-2021-12-05
-Date: Sat, 22 Jan 2022 10:54:03 +0000
-Message-ID: <155988.c1019179772@nixpkgs.nixlore.dev>
-In-Reply-To: <155988@nixpkgs.nixlore.dev>
-References: <155988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.2.8 -> 3.2.11
+Date: Sat, 22 Jan 2022 10:56:38 +0000
+Message-ID: <156021.merged.1642848998@nixpkgs.nixlore.dev>
+In-Reply-To: <156021@nixpkgs.nixlore.dev>
+References: <156021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155988#issuecomment-1019179772
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156021
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build qbe.tests
+Merged into master as cd29f0f386e3349d329f1a2ec20ce391af6de235.
