@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: fix aarch64 build
-Date: Sat, 22 Jan 2022 13:51:53 +0000
-Message-ID: <156167.r860207945@nixpkgs.nixlore.dev>
-In-Reply-To: <156167@nixpkgs.nixlore.dev>
-References: <156167@nixpkgs.nixlore.dev>
+Subject: Re: accelerated video playback not working - firefox nightly + libva-mesa driver
+Date: Sat, 22 Jan 2022 14:10:04 +0000
+Message-ID: <156126.c1019277261@nixpkgs.nixlore.dev>
+In-Reply-To: <156126@nixpkgs.nixlore.dev>
+References: <156126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156167#pullrequestreview-860207945
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156126#issuecomment-1019277261
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm not quite sure about the bundling with `!haveDell`, but I can confirm this fixes the build on aarch64-linux.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Accelerated video playback doesn't work for me either with firefox-beta-bin from the mozilla overlay.
