@@ -1,45 +1,16 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buku: remove problematic test dependencies
-Date: Sat, 22 Jan 2022 18:30:11 +0000
-Message-ID: <156190.patch.555111f1a90a@nixpkgs.nixlore.dev>
-In-Reply-To: <156190@nixpkgs.nixlore.dev>
-References: <156190@nixpkgs.nixlore.dev>
+Subject: Re: Noto Fonts CJK fails to build
+Date: Sat, 22 Jan 2022 18:41:17 +0000
+Message-ID: <156180.c1019331528@nixpkgs.nixlore.dev>
+In-Reply-To: <156180@nixpkgs.nixlore.dev>
+References: <156180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156190/commits/555111f1a90a3519856aaf6403a0118d6ae55dee
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156180#issuecomment-1019331528
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/buku/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-index 1be8bc76ba63..5227f0e6f474 100644
---- a/pkgs/applications/misc/buku/default.nix
-+++ b/pkgs/applications/misc/buku/default.nix
-@@ -47,12 +47,9 @@ with python3'.pkgs; buildPythonApplication rec {
-   };
- 
-   checkInputs = [
--    pytest-cov
-     hypothesis
-     pytest
-     pytest-vcr
--    pylint
--    flake8
-     pyyaml
-     mypy-extensions
-     click
-@@ -70,6 +67,9 @@ with python3'.pkgs; buildPythonApplication rec {
-     # Jailbreak problematic dependencies
-     sed -i \
-       -e "s,'PyYAML.*','PyYAML',g" \
-+      -e "/'pytest-cov/d" \
-+      -e "/'pylint/d" \
-+      -e "/'flake8/d" \
-       setup.py
-   '';
- 
+Hm. It’s still erroring out…
+![Screenshot from 2022-01-22 19-38-32](https://user-images.githubusercontent.com/48802534/150651323-e8f4631c-0dba-4f94-93b3-ea06130b4219.png)
