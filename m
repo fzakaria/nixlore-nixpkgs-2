@@ -1,16 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feh: correct license
-Date: Sat, 22 Jan 2022 13:05:58 +0000
-Message-ID: <155707.c1019252766@nixpkgs.nixlore.dev>
-In-Reply-To: <155707@nixpkgs.nixlore.dev>
-References: <155707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pdfstudio change java
+Date: Sat, 22 Jan 2022 13:12:51 +0000
+Message-ID: <155938.r860205168@nixpkgs.nixlore.dev>
+In-Reply-To: <155938@nixpkgs.nixlore.dev>
+References: <155938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155707#issuecomment-1019252766
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155938#pullrequestreview-860205168
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be better to add it into `lib.licenses` (in a separate commit).
-Maybe some other project might reuse the license...
+Approved.
+
+Looks good to me, hope you get around combining the two packages soon :)
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
