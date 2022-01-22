@@ -1,37 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pymazda: 0.3.0 -> 0.3.1
-Date: Sat, 22 Jan 2022 15:53:51 +0000
-Message-ID: <156171.patch.ae6513b613f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pymazda: add format
+Date: Sat, 22 Jan 2022 15:53:52 +0000
+Message-ID: <156171.patch.4ea4a8ba3232@nixpkgs.nixlore.dev>
 In-Reply-To: <156171@nixpkgs.nixlore.dev>
 References: <156171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156171/commits/ae6513b613f1cf5652602982b4dadf9f19bda91c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156171/commits/4ea4a8ba32320848d52fd154b012dd8e75a1c7aa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymazda/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pymazda/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pymazda/default.nix b/pkgs/development/python-modules/pymazda/default.nix
-index f6fdd60a3872..0f5facab96f4 100644
+index 0f5facab96f4..b153b14c5f3b 100644
 --- a/pkgs/development/python-modules/pymazda/default.nix
 +++ b/pkgs/development/python-modules/pymazda/default.nix
-@@ -8,12 +8,12 @@
- 
+@@ -9,6 +9,8 @@
  buildPythonPackage rec {
    pname = "pymazda";
--  version = "0.3.0";
-+  version = "0.3.1";
+   version = "0.3.1";
++  format = "setuptools";
++
    disabled = pythonOlder "3.6";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-D0odz4GkKvjuafhEGlHtRnO8lk4rV9y3imaHl7jXqJw=";
-+    sha256 = "eb4b275bcdfbf947e00b27c20dfc8ebcedfc1fb1252449141eccb5c39d782440";
-   };
+@@ -23,7 +25,10 @@ buildPythonPackage rec {
  
-   propagatedBuildInputs = [
+   # Project has no tests
+   doCheck = false;
+-  pythonImportsCheck = [ "pymazda" ];
++
++  pythonImportsCheck = [
++    "pymazda"
++  ];
+ 
+   meta = with lib; {
+     description = "Python client for interacting with the MyMazda API";
