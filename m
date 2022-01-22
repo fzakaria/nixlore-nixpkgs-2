@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-productivity: 7.9.2 -> 7.10.0
-Date: Sat, 22 Jan 2022 08:32:49 +0000
-Message-ID: <156142.patch.1954d712dc2c@nixpkgs.nixlore.dev>
-In-Reply-To: <156142@nixpkgs.nixlore.dev>
-References: <156142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] firefox-bin: 96.0 -> 96.0.2
+Date: Sat, 22 Jan 2022 08:34:48 +0000
+Message-ID: <156143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156142/commits/1954d712dc2c67dc028dc4a9726a560daec43a37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156143
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/super-productivity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #156120.
 
-diff --git a/pkgs/applications/office/super-productivity/default.nix b/pkgs/applications/office/super-productivity/default.nix
-index 6b06dcf43702..d9f77cb560f1 100644
---- a/pkgs/applications/office/super-productivity/default.nix
-+++ b/pkgs/applications/office/super-productivity/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "super-productivity";
--  version = "7.9.2";
-+  version = "7.10.0";
- 
-   src = fetchurl {
-     url = "https://github.com/johannesjo/super-productivity/releases/download/v${version}/superProductivity-${version}.AppImage";
--    sha256 = "sha256-qeHFFG1Y8qZwFvo3CFIs1+BKQo287HJfOnKKguUOlu8=";
-+    sha256 = "sha256-Aa0orJpsin7XntUVpW6VLcbGiTSeyySDCGNFOERtgvg=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156143
+base-commit: 329db841ba3338aee15f5343b86ebe22e4a6f928
