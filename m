@@ -1,54 +1,31 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] zrythm: fix build with meson 0.60
-Date: Sat, 22 Jan 2022 18:45:58 +0000
-Message-ID: <156192.patch.1a6f79a47e8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] maintainers: add github handle for algorith
+Date: Sat, 22 Jan 2022 18:45:59 +0000
+Message-ID: <156192.patch.44d160059b01@nixpkgs.nixlore.dev>
 In-Reply-To: <156192@nixpkgs.nixlore.dev>
 References: <156192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192/commits/1a6f79a47e8ff16af7bcdbf8767b557c77a00522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192/commits/44d160059b012cf148a86a1e5309bca2d83f62cd
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feature flags were renamed in https://github.com/zrythm/zrythm/commit/2f6ca072f09d14993d60e29f4d5c3fbf5a08be02
-and the ffmpeg dependency was dropped in https://github.com/zrythm/zrythm/commit/116b9553913a4616599d259fbe22bc30ffe1ed43
 ---
- pkgs/applications/audio/zrythm/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ maintainers/maintainer-list.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
-index 8963cff4d12a..70b7fbb745f3 100644
---- a/pkgs/applications/audio/zrythm/default.nix
-+++ b/pkgs/applications/audio/zrythm/default.nix
-@@ -13,7 +13,6 @@
- , curl
- , dconf
- , libepoxy
--, ffmpeg
- , fftw
- , fftwFloat
- , flex
-@@ -95,7 +94,6 @@ stdenv.mkDerivation rec {
-     curl
-     dconf
-     libepoxy
--    ffmpeg
-     fftw
-     fftwFloat
-     flex
-@@ -133,10 +131,9 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
--    "-Denable_ffmpeg=true"
--    "-Denable_rtmidi=true"
--    "-Denable_rtaudio=true"
--    "-Denable_sdl=true"
-+    "-Drtmidi=enabled"
-+    "-Drtaudio=enabled"
-+    "-Dsdl=enabled"
-     "-Dcarla=enabled"
-     "-Dmanpage=true"
-     # "-Duser_manual=true" # needs sphinx-intl
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index db182861c7ba..911acbeb4768 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -515,6 +515,8 @@
+   };
+   algorith = {
+     email = "dries_van_daele@telenet.be";
++    github = "DriesVanDaele";
++    githubId = 1141488;
+     name = "Dries Van Daele";
+   };
+   alibabzo = {
