@@ -1,59 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] appthreat-depscan: init at 2.1.0
-Date: Sat, 22 Jan 2022 11:51:24 +0000
-Message-ID: <156159.patch.5ee1f6334e7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.appthreat-vulnerability-db: init at 2.0.1
+Date: Sat, 22 Jan 2022 11:51:25 +0000
+Message-ID: <156159.patch.f52b89b5c23d@nixpkgs.nixlore.dev>
 In-Reply-To: <156159@nixpkgs.nixlore.dev>
 References: <156159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156159/commits/5ee1f6334e7ca24cd89c7e18a4f2abe4e7eb7e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156159/commits/f52b89b5c23d3838256df06face112e9ae16cd7f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/appthreat-depscan/default.nix       | 52 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/tools/appthreat-depscan/default.nix
+ .../appthreat-vulnerability-db/default.nix    | 68 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
 
-diff --git a/pkgs/development/tools/appthreat-depscan/default.nix b/pkgs/development/tools/appthreat-depscan/default.nix
+diff --git a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
 new file mode 100644
-index 000000000000..2177c20a972b
+index 000000000000..9fc959126b37
 --- /dev/null
-+++ b/pkgs/development/tools/appthreat-depscan/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
+@@ -0,0 +1,68 @@
 +{ lib
++, buildPythonPackage
 +, fetchFromGitHub
-+, python3
++, requests
++, appdirs
++, tabulate
++, msgpack
++, orjson
++, semver
++, packageurl-python
++, pythonOlder
++, pytestCheckHook
 +}:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "appthreat-depscan";
-+  version = "2.1.0";
++buildPythonPackage rec {
++  pname = "appthreat-vulnerability-db";
++  version = "2.0.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "AppThreat";
-+    repo = "dep-scan";
++    repo = "vulnerability-db";
 +    rev = "v${version}";
-+    hash = "sha256-HCOS8/jn7BOzDwSpenVGo6QpI/1ey6L1zBucTyqsSY4=";
++    sha256 = "sha256-fqpBnxcRBBXsjJepxDuoDbT3hk5rXAvky11sIvQS9XI=";
 +  };
 +
-+  propagatedBuildInputs = with python3.pkgs; [
-+    appthreat-vulnerability-db
-+    defusedxml
-+    pyyaml
-+    rich
++  propagatedBuildInputs = [
++    requests
++    appdirs
++    tabulate
++    msgpack
++    orjson
++    semver
++    packageurl-python
 +  ];
 +
-+  checkInputs = with python3.pkgs; [
++  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
 +  postPatch = ''
 +    substituteInPlace pytest.ini \
-+      --replace " --cov-append --cov-report term --cov depscan" ""
++      --replace " --cov-append --cov-report term --cov vdb" ""
 +  '';
 +
 +  preCheck = ''
@@ -61,31 +76,32 @@ index 000000000000..2177c20a972b
 +  '';
 +
 +  disabledTests = [
-+    # Assertion Error
-+    "test_query_metadata2"
++    # Tests require network access
++    "test_bulk_search"
++    "test_download_recent"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "depscan"
++    "vdb"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Tool to audit dependencies based on known vulnerabilities and advisories";
-+    homepage = "https://github.com/AppThreat/dep-scan";
++    description = "Vulnerability database and package search for sources such as OSV, NVD, GitHub and npm";
++    homepage = "https://github.com/appthreat/vulnerability-db";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c387d041fdf..51bed5c6964f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -200,6 +200,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index beb14495df4b..1329dda2652f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -566,6 +566,8 @@ in {
  
-   fission = callPackage ../development/tools/fission { };
+   apptools = callPackage ../development/python-modules/apptools { };
  
-+  appthreat-depscan = callPackage ../development/tools/appthreat-depscan { };
++  appthreat-vulnerability-db = callPackage ../development/python-modules/appthreat-vulnerability-db { };
 +
-   authy = callPackage ../applications/misc/authy { };
+   aprslib = callPackage ../development/python-modules/aprslib { };
  
-   avro-tools = callPackage ../development/tools/avro-tools { };
+   APScheduler = callPackage ../development/python-modules/APScheduler { };
