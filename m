@@ -1,15 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform.withPlugins: load providers from libexec
-Date: Sat, 22 Jan 2022 09:41:03 +0000
-Message-ID: <155477.c1019133821@nixpkgs.nixlore.dev>
-In-Reply-To: <155477@nixpkgs.nixlore.dev>
-References: <155477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: add /run/opengl-driver/share/vulkan/icd.d/ to path
+Date: Sat, 22 Jan 2022 10:33:00 +0000
+Message-ID: <155452.r860193427@nixpkgs.nixlore.dev>
+In-Reply-To: <155452@nixpkgs.nixlore.dev>
+References: <155452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155477#issuecomment-1019133821
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155452#pullrequestreview-860193427
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, this is ready.
+Approved.
+
+LGTM then. Thanks a lot!
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
