@@ -1,89 +1,39 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.orjson: 3.6.5 -> 3.6.6
-Date: Sat, 22 Jan 2022 17:36:10 +0000
-Message-ID: <156175.c1019315701@nixpkgs.nixlore.dev>
-In-Reply-To: <156175@nixpkgs.nixlore.dev>
-References: <156175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xpra: 4.2 -> 4.3.1
+Date: Sat, 22 Jan 2022 17:37:02 +0000
+Message-ID: <156183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156175#issuecomment-1019315701
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156183
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 156175` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- python310Packages.hug
-- python39Packages.hug
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  24 packages failed to build:
-
-- moz-phab
-- python310Packages.apache-beam
-- python310Packages.django-rq
-- python310Packages.falcon
-- python310Packages.jupyterlab
-- python310Packages.jupyterlab-git
-- python310Packages.jupyterlab_server
-- python310Packages.jupytext
-- python310Packages.mailman
-- python310Packages.mailman-hyperkitty
-- python310Packages.openapi-core
-- python310Packages.ormar
-- python310Packages.sentry-sdk
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-transformers
-- python310Packages.tensorflow-datasets
-- python310Packages.textacy
-- python310Packages.wandb
-- python310Packages.webargs
-- python39Packages.ormar
-- python39Packages.spacy
-- python39Packages.spacy-transformers
-- python39Packages.textacy
-
-  32 packages built:
-
-- alerta-server
-- cura
-- gns3-gui
-- gns3-server
-- home-assistant-component-tests.sentry
-- mailman
-- moodle-dl
-- octoprint
-- pylode
-- python310Packages.bitcoinrpc
-- python310Packages.orjson
-- python310Packages.typical
-- python39Packages.apache-beam
-- python39Packages.bitcoinrpc
-- python39Packages.django-rq
-- python39Packages.falcon
-- python39Packages.jupyterlab
-- python39Packages.jupyterlab-git
-- python39Packages.jupyterlab_server
-- python39Packages.jupytext
-- python39Packages.mailman
-- python39Packages.mailman-hyperkitty
-- python39Packages.openapi-core
-- python39Packages.orjson
-- python39Packages.sentry-sdk
-- python39Packages.spacy-loggers
-- python39Packages.tensorflow-datasets
-- python39Packages.typical
-- python39Packages.wandb
-- python39Packages.webargs
-- theharvester
-- tribler
-
-> Commit message should be:
->
-> ```shell
-> python3Packages.orjson: 3.6.5 -> 3.6.6
-> ```
-Fixed!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156183
+base-commit: b2e8712632cfe13ed26a6515f786bbebc3747e41
