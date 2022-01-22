@@ -1,26 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
-Date: Sat, 22 Jan 2022 19:05:11 +0000
-Message-ID: <156192.rc790174926@nixpkgs.nixlore.dev>
-In-Reply-To: <156192.rc790174827@nixpkgs.nixlore.dev>
-References: <156192@nixpkgs.nixlore.dev> <156192.rc790174827@nixpkgs.nixlore.dev>
+Subject: Re: Noto Fonts CJK fails to build
+Date: Sat, 22 Jan 2022 19:05:53 +0000
+Message-ID: <156180.c1019339945@nixpkgs.nixlore.dev>
+In-Reply-To: <156180@nixpkgs.nixlore.dev>
+References: <156180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790174926
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156180#issuecomment-1019339945
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mpc/default.nix b/pkgs/applications/audio/mpc/default.nix
-> @@ -20,6 +21,14 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-2FjYBfak0IjibuU+CNQ0y9Ei8hTZhynS/BK2DNerhVw=";
->    };
->  
-> +  patches = [
-> +    # fix the build with meson 0.60 (https://github.com/MusicPlayerDaemon/mpc/pull/76)
-> +    (fetchpatch {
-> +      url = "https://github.com/MusicPlayerDaemon/mpc/commit/b656ca4b6c2a0d5b6cebd7f7daa679352f664e0e.patch";
-> +      sha256 = "1wi6lb5j06413l90w744gv3k1kv2w74ywswzfj1d5m1m268iqamy";
-
-(I'm sorry, for the first time I wrote my sentence with reversed meaning. It's fixed now.)
+The font package itself is the same in `nixos-unstable` and `nixpkgs`
+![Screenshot from 2022-01-22 20-05-26](https://user-images.githubusercontent.com/48802534/150652037-9da9f76c-262c-4571-94b6-16a5db9e015a.png)
