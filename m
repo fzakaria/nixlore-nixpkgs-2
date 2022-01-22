@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gt: init at 2021-09-30
-Date: Sat, 22 Jan 2022 19:24:09 +0000
-Message-ID: <151919.rc790176584@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jan 2022 23:40:53 +0000
+Message-ID: <151919.rc790196209@nixpkgs.nixlore.dev>
 In-Reply-To: <151919.rc775006994@nixpkgs.nixlore.dev>
 References: <151919@nixpkgs.nixlore.dev> <151919.rc775006994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151919#discussion_r790176584
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151919#discussion_r790196209
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = lib.platforms.linux;
 > +  };
 
-> Is this an agreed-upon standard, or your personal preference?
+```
+[linus@ordnungsamd:~/nixpkgs/master]$ rg 'licenses? = (with )?lib' | wc -l
+20143
 
-That is the defacto standard.
-
-> I prefer limiting the scope of withs as much as possible
-
-That scope is really narrow. That applies to for example modules where it is often used over 100s of lines.
+[linus@ordnungsamd:~/nixpkgs/master]$ rg 'licenses? = (with )?licen' | wc -l
+15400
+```
+doesn't look very de facto to me. If preferring `with lib;` on all of meta is _documented_ somewhere though, I'm happy to change this.
