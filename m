@@ -1,15 +1,15 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-markdown: replace ikatyang parser with MDeiml parser, tree-sitter-*: update all
-Date: Sat, 22 Jan 2022 19:46:00 +0000
-Message-ID: <154767.c1019346591@nixpkgs.nixlore.dev>
-In-Reply-To: <154767@nixpkgs.nixlore.dev>
-References: <154767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python unstable 2022-01-13
+Date: Sat, 22 Jan 2022 23:16:32 +0000
+Message-ID: <154969.c1019375051@nixpkgs.nixlore.dev>
+In-Reply-To: <154969@nixpkgs.nixlore.dev>
+References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154767#issuecomment-1019346591
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969#issuecomment-1019375051
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good :+1:
+#156228 #156229 to unbreak electrum*
