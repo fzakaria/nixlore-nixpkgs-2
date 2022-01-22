@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x265: 3.4 -> 3.5
-Date: Fri, 21 Jan 2022 09:37:08 +0000
-Message-ID: <149817.closed.1642757828@nixpkgs.nixlore.dev>
-In-Reply-To: <149817@nixpkgs.nixlore.dev>
-References: <149817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] poppler: 21.06.1 -> 22.01.0
+Date: Sat, 22 Jan 2022 14:44:13 +0000
+Message-ID: <149570.c1019283869@nixpkgs.nixlore.dev>
+In-Reply-To: <149570@nixpkgs.nixlore.dev>
+References: <149570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149817
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149570#issuecomment-1019283869
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/699
