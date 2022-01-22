@@ -1,132 +1,41 @@
-From: "gbtb" <goodbetterthebeast3@gmail.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tortoisehg: format default.nix with nixpkgs-fmt
-Date: Sat, 22 Jan 2022 08:57:33 +0000
-Message-ID: <156146.patch.fdf77f31bba0@nixpkgs.nixlore.dev>
-In-Reply-To: <156146@nixpkgs.nixlore.dev>
-References: <156146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ipwhl: init at 1.0.0
+Date: Sat, 22 Jan 2022 09:01:02 +0000
+Message-ID: <156147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156146/commits/fdf77f31bba01cdf5240607862bd524b68d748fc
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156147
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/tortoisehg/default.nix | 105 +++++++++---------
- 1 file changed, 55 insertions(+), 50 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/tortoisehg/default.nix b/pkgs/applications/version-management/tortoisehg/default.nix
-index 2b7e9b0328ca..097a5cd65dda 100644
---- a/pkgs/applications/version-management/tortoisehg/default.nix
-+++ b/pkgs/applications/version-management/tortoisehg/default.nix
-@@ -1,54 +1,59 @@
--{ lib, fetchurl, python3Packages
--, mercurial, qt5
-+{ lib
-+, fetchurl
-+, python3Packages
-+, mercurial
-+, qt5
- }:
- 
- python3Packages.buildPythonApplication rec {
--    pname = "tortoisehg";
--    version = "5.9";
--
--    src = fetchurl {
--      url = "https://www.mercurial-scm.org/release/tortoisehg/targz/tortoisehg-${version}.tar.gz";
--      sha256 = "1y8nb2b9j9qx11k1wrb9hydc94dgbsqx4yf2bv8y878hqmk1z57a";
--    };
--
--    # Extension point for when thg's mercurial is lagging behind mainline.
--    tortoiseMercurial = mercurial;
--
--    propagatedBuildInputs = with python3Packages; [
--      tortoiseMercurial qscintilla-qt5 iniparse
--    ];
--    nativeBuildInputs = [ qt5.wrapQtAppsHook ];
--
--    doCheck = true;
--    postInstall = ''
--      mkdir -p $out/share/doc/tortoisehg
--      cp COPYING.txt $out/share/doc/tortoisehg/Copying.txt
--      # convenient alias
--      ln -s $out/bin/thg $out/bin/tortoisehg
--      wrapQtApp $out/bin/thg
--    '';
--
--    checkPhase = ''
--      export QT_QPA_PLATFORM=offscreen
--      echo "test: thg smoke test"
--      $out/bin/thg -h > help.txt &
--      sleep 1s
--      if grep "list of commands" help.txt; then
--        echo "thg help output was captured. Seems like package in a working state."
--        exit 0
--      else
--        echo "thg help output was not captured. Seems like package is broken."
--        exit 1
--      fi
--    '';
--
--    passthru.mercurial = tortoiseMercurial;
--
--    meta = {
--      description = "Qt based graphical tool for working with Mercurial";
--      homepage = "https://tortoisehg.bitbucket.io/";
--      license = lib.licenses.gpl2Only;
--      platforms = lib.platforms.linux;
--      maintainers = with lib.maintainers; [ danbst ];
--    };
-+  pname = "tortoisehg";
-+  version = "5.9";
-+
-+  src = fetchurl {
-+    url = "https://www.mercurial-scm.org/release/tortoisehg/targz/tortoisehg-${version}.tar.gz";
-+    sha256 = "1y8nb2b9j9qx11k1wrb9hydc94dgbsqx4yf2bv8y878hqmk1z57a";
-+  };
-+
-+  # Extension point for when thg's mercurial is lagging behind mainline.
-+  tortoiseMercurial = mercurial;
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    tortoiseMercurial
-+    qscintilla-qt5
-+    iniparse
-+  ];
-+  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
-+
-+  doCheck = true;
-+  postInstall = ''
-+    mkdir -p $out/share/doc/tortoisehg
-+    cp COPYING.txt $out/share/doc/tortoisehg/Copying.txt
-+    # convenient alias
-+    ln -s $out/bin/thg $out/bin/tortoisehg
-+    wrapQtApp $out/bin/thg
-+  '';
-+
-+  checkPhase = ''
-+    export QT_QPA_PLATFORM=offscreen
-+    echo "test: thg smoke test"
-+    $out/bin/thg -h > help.txt &
-+    sleep 1s
-+    if grep "list of commands" help.txt; then
-+      echo "thg help output was captured. Seems like package in a working state."
-+      exit 0
-+    else
-+      echo "thg help output was not captured. Seems like package is broken."
-+      exit 1
-+    fi
-+  '';
-+
-+  passthru.mercurial = tortoiseMercurial;
-+
-+  meta = {
-+    description = "Qt based graphical tool for working with Mercurial";
-+    homepage = "https://tortoisehg.bitbucket.io/";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ danbst ];
-+  };
- }
+These are utilities for working with [IPWHL, a Python downstream distribution](https://man.sr.ht/~cnx/ipwhl).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156147
+base-commit: db32554265faabe0d0433275c9f1f4a453593e1a
