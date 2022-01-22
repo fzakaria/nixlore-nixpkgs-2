@@ -1,45 +1,34 @@
-From: "r2r-dev" <dev@r2r.sh>
+From: "r2r-dev" <39031033+r2r-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] bazel_5: Build xcode-locator selectively for x86_64 (on "x86_64-darwin") or arm64 (on "aarch64-darwin")
-Date: Sat, 22 Jan 2022 00:09:58 +0000
-Message-ID: <156110.patch.e1a28002a3a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] bazel_5: Explicitly add a dependency on bazel-rc
+Date: Sat, 22 Jan 2022 00:09:59 +0000
+Message-ID: <156110.patch.ed55d1f607dd@nixpkgs.nixlore.dev>
 In-Reply-To: <156110@nixpkgs.nixlore.dev>
 References: <156110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156110/commits/e1a28002a3a0f0ebbdcf24cc350d20551be517f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156110/commits/ed55d1f607ddc5e35a24b8dbf90283f0c6f1240d
 X-GitHub-Login: r2r-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Uri Baghin <uri@canva.com>
 ---
- pkgs/development/tools/build-managers/bazel/bazel_5/default.nix | 2 +-
- .../development/tools/build-managers/bazel/bazel_5/no-arc.patch | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../tools/build-managers/bazel/bazel_5/default.nix            | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
-index f3435169bce8..3148c24c5b0a 100644
+index 3148c24c5b0a..8770174ab26c 100644
 --- a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
 +++ b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
-@@ -177,7 +177,7 @@ stdenv.mkDerivation rec {
-     # we accept this fact because xcode_locator is only a short-lived process used during the build.
-     (substituteAll {
-       src = ./no-arc.patch;
--      multiBinPatch = if stdenv.hostPlatform.system == "aarch64-darwin" then "-arch arm64 -Wl,-no_adhoc_codesign" else "";
-+      multiBinPatch = if stdenv.hostPlatform.system == "aarch64-darwin" then "arm64" else "x86_64";
-     })
- 
-     # --experimental_strict_action_env (which may one day become the default
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_5/no-arc.patch b/pkgs/development/tools/build-managers/bazel/bazel_5/no-arc.patch
-index b41e193876dc..95d70a9db38e 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_5/no-arc.patch
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_5/no-arc.patch
-@@ -9,7 +9,7 @@ index 990afe3e8c..cd5b7b1b7a 100644
- -  /usr/bin/xcrun --sdk macosx clang -mmacosx-version-min=10.9 -fobjc-arc -framework CoreServices \
- -      -framework Foundation -arch arm64 -arch x86_64 -Wl,-no_adhoc_codesign -Wl,-no_uuid -o $@ $< && \
- +  /usr/bin/xcrun --sdk macosx clang -mmacosx-version-min=10.9 -framework CoreServices \
--+      -framework Foundation -arch x86_64 @multiBinPatch@ -Wl,-no_uuid -o $@ $< && \
-++      -framework Foundation -arch @multiBinPatch@ -Wl,-no_uuid -o $@ $< && \
-    env -i codesign --identifier $@ --force --sign - $@
-  """
-  
+@@ -655,6 +655,10 @@ stdenv.mkDerivation rec {
+   postFixup = ''
+     mkdir -p $out/nix-support
+     echo "${defaultShellPath}" >> $out/nix-support/depends
++    # The string literal specifying the path to the bazel-rc file is sometimes
++    # stored non-contiguously in the binary due to gcc optimisations, which leads
++    # Nix to miss the hash when scanning for dependencies
++    echo "${bazelRC}" >> $out/nix-support/depends
+   '' + lib.optionalString stdenv.isDarwin ''
+     echo "${cctools}" >> $out/nix-support/depends
+   '';
