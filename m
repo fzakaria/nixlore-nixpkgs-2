@@ -1,15 +1,15 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canon-cups-ufr2: fix library patching and use proot to enable cnsetuputil2
-Date: Sat, 22 Jan 2022 01:32:49 +0000
-Message-ID: <156090.c1019007694@nixpkgs.nixlore.dev>
-In-Reply-To: <156090@nixpkgs.nixlore.dev>
-References: <156090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: 0.1.0 -> 0.1.2
+Date: Sat, 22 Jan 2022 01:33:42 +0000
+Message-ID: <156086.c1019007916@nixpkgs.nixlore.dev>
+In-Reply-To: <156086@nixpkgs.nixlore.dev>
+References: <156086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156090#issuecomment-1019007694
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156086#issuecomment-1019007916
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kazcw I don't know if you still have a canon printer, or if you've just decided to use your fork permanently, but this is an update that should do similar things without requiring a custom strace wrapper, it just uses proot instead
+It looks like it. I hadn't searched first. Sorry about that! Feel free to close this one if it would be better to use that one.
