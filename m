@@ -1,39 +1,41 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd: remove unknown build options
-Date: Sat, 22 Jan 2022 11:55:48 +0000
-Message-ID: <156160.patch.a3a799ca59ee@nixpkgs.nixlore.dev>
-In-Reply-To: <156160@nixpkgs.nixlore.dev>
-References: <156160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] internetarchive: 2.2.0 -> 2.3.0
+Date: Sat, 22 Jan 2022 11:56:21 +0000
+Message-ID: <156161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156160/commits/a3a799ca59ee223b8349f80b1bed39c61590f035
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156161
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mpd/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index 8f1a407bf56d..0833ede1bb46 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -71,7 +71,6 @@ let
-     # Commercial services
-     qobuz         = [ curl libgcrypt yajl ];
-     soundcloud    = [ curl yajl ];
--    tidal         = [ curl yajl ];
-     # Client support
-     libmpdclient  = [ libmpdclient ];
-     # Tag support
-@@ -196,7 +195,7 @@ in
-     "lame" "libsamplerate" "shout"
-     "libmpdclient" "id3tag" "expat" "pcre"
-     "yajl" "sqlite"
--    "soundcloud" "qobuz" "tidal"
-+    "soundcloud" "qobuz"
-   ] ++ lib.optionals stdenv.isLinux [
-     "alsa" "systemd" "syslog" "io_uring"
-   ] ++ lib.optionals (!stdenv.isDarwin) [
+###### Motivation for this change
+https://github.com/jjjake/internetarchive/releases/tag/v2.3.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156161
+base-commit: 32c6b10b0121aa5e5fa071db90de0393c1f04819
