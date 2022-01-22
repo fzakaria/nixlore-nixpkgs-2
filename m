@@ -1,62 +1,39 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/wine: fix gecko check and diskSize type
-Date: Sat, 22 Jan 2022 20:03:36 +0000
-Message-ID: <156200.patch.8ae82554c915@nixpkgs.nixlore.dev>
-In-Reply-To: <156200@nixpkgs.nixlore.dev>
-References: <156200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] src: python3 instead of python2
+Date: Sat, 22 Jan 2022 20:03:43 +0000
+Message-ID: <156201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156200/commits/8ae82554c915e8d1f0af53c4588e65e01d76f97d
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156201
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/wine.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/wine.nix b/nixos/tests/wine.nix
-index c46c7d338b2e..4d285df52fa6 100644
---- a/nixos/tests/wine.nix
-+++ b/nixos/tests/wine.nix
-@@ -3,7 +3,7 @@
- }:
- 
- let
--  inherit (pkgs.lib) concatMapStrings listToAttrs;
-+  inherit (pkgs.lib) concatMapStrings listToAttrs optionals optionalString;
-   inherit (import ../lib/testing-python.nix { inherit system pkgs; }) makeTest;
- 
-   hello32 = "${pkgs.pkgsCross.mingw32.hello}/bin/hello.exe";
-@@ -17,7 +17,7 @@ let
- 
-       machine = { pkgs, ... }: {
-         environment.systemPackages = [ pkgs."${packageSet}"."${variant}" ];
--        virtualisation.diskSize = "800";
-+        virtualisation.diskSize = 800;
-       };
- 
-       testScript = ''
-@@ -27,6 +27,9 @@ let
-               "bash -c 'wine ${exe} 2> >(tee wine-stderr >&2)'"
-           )
-           assert 'Hello, world!' in greeting
-+        ''
-+        # only the full version contains Gecko, but the error is not printed reliably in other variants
-+        + optionalString (variant == "full") ''
-           machine.fail(
-               "fgrep 'Could not find Wine Gecko. HTML rendering will be disabled.' wine-stderr"
-           )
-@@ -37,5 +40,9 @@ let
- 
-   variants = [ "base" "full" "minimal" "staging" "unstable" ];
- 
--in listToAttrs (map (makeWineTest "winePackages" [ hello32 ]) variants
--  ++ map (makeWineTest "wineWowPackages" [ hello32 hello64 ]) variants)
-+in
-+listToAttrs (
-+  map (makeWineTest "winePackages" [ hello32 ]) variants
-+  ++ optionals pkgs.stdenv.is64bit
-+    (map (makeWineTest "wineWowPackages" [ hello32 hello64 ]) variants)
-+)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156201
+base-commit: 30daa988f107bc4c910c398a77b2b89864049932
