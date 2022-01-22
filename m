@@ -1,15 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.34.3 -> 2.34.4
-Date: Sat, 22 Jan 2022 02:56:21 +0000
-Message-ID: <156107.c1019025655@nixpkgs.nixlore.dev>
-In-Reply-To: <156107@nixpkgs.nixlore.dev>
-References: <156107@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot not installing on unstable
+Date: Sat, 22 Jan 2022 03:01:02 +0000
+Message-ID: <156121.c1019026454@nixpkgs.nixlore.dev>
+In-Reply-To: <156121@nixpkgs.nixlore.dev>
+References: <156121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156107#issuecomment-1019025655
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156121#issuecomment-1019026454
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #156128 for `release-21.11`.
+Observation, it says:
+`could not find any previously installed systemd-boot, installing.`
+
+but then runs `bootctl update` instead of `bootctl install` (not sure if update is meant to be idempotent and usable as install or not.... ?)
