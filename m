@@ -1,49 +1,35 @@
-From: "nialov" <nialov@users.noreply.github.com>
+From: "nialov" <nikolasovaskainen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Package python3Packages.pygeos
-Date: Sat, 22 Jan 2022 22:14:48 +0000
-Message-ID: <156221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add nialov
+Date: Sat, 22 Jan 2022 22:14:49 +0000
+Message-ID: <156221.patch.2f4574a21346@nixpkgs.nixlore.dev>
+In-Reply-To: <156221@nixpkgs.nixlore.dev>
+References: <156221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156221/commits/2f4574a21346f257b1f5864ef95878f5dcef22d2
 X-GitHub-Login: nialov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`pygeos` is a Python package that vectorizes spatial operations between geometries such as points and lines. It is a vectorized version of `shapely` i.e. faster and is used by e.g. `geopandas` to speed up operations.
-
-Both `shapely` and `geopandas` are already packaged so `pygeos` is a natural addition.
-
-However I would note that there is currently an ongoing effort to merge `pygeos` to `shapely` completely: https://github.com/shapely/shapely/issues/962
-
-However such a merge is a long process and having `pygeos` in `nixpkgs` might help people (such as me) to use it in Python projects without waiting for the merge.
-
-Tested on x86_64-linux. If checking the `shapely` recipe on `nixpkgs` is an indicator (https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/shapely/default.nix) darwin might require some additional config.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156221
-base-commit: c07b988286ebf1d10a1d42e8b0ddb8b076bedc21
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 12c684640bbb..84e890278135 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8564,6 +8564,12 @@
+     githubId = 7845120;
+     name = "Alex Martens";
+   };
++  nialov = {
++    email = "nikolasovaskainen@gmail.com";
++    github = "nialov";
++    githubId = 47318483;
++    name = "Nikolas Ovaskainen";
++  };
+   nikitavoloboev = {
+     email = "nikita.voloboev@gmail.com";
+     github = "nikitavoloboev";
