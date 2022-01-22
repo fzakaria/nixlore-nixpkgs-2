@@ -1,43 +1,32 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] retro-gtk: fix build with meson 0.60
-Date: Sat, 22 Jan 2022 18:45:55 +0000
-Message-ID: <156192.patch.915e4a0fd074@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] scrcpy: remove unknown override_server_path option
+Date: Sat, 22 Jan 2022 18:45:56 +0000
+Message-ID: <156192.patch.d251bc57bc98@nixpkgs.nixlore.dev>
 In-Reply-To: <156192@nixpkgs.nixlore.dev>
 References: <156192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192/commits/915e4a0fd07484333ef27b832ae85eee7b92da38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192/commits/d251bc57bc989e1728391ad1e76b6ba8647194ca
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds upstream patch from https://gitlab.gnome.org/GNOME/retro-gtk/-/merge_requests/167
+Fixes the build with meson 0.60. The option was removed in
+https://github.com/Genymobile/scrcpy/commit/eb34098add981aebd0c9aaed89ea9fa04d9ce798
 ---
- pkgs/development/libraries/retro-gtk/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/misc/scrcpy/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/retro-gtk/default.nix b/pkgs/development/libraries/retro-gtk/default.nix
-index e1385f7a3ef0..113143311edf 100644
---- a/pkgs/development/libraries/retro-gtk/default.nix
-+++ b/pkgs/development/libraries/retro-gtk/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch
- , cmake
- , meson
- , ninja
-@@ -27,6 +28,11 @@ stdenv.mkDerivation rec {
-   patches = [
-     # https://gitlab.gnome.org/GNOME/retro-gtk/-/merge_requests/150
-     ./gio-unix.patch
-+    # fix build with meson 0.60 (https://gitlab.gnome.org/GNOME/retro-gtk/-/merge_requests/167)
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/retro-gtk/-/commit/8016c10e7216394bc66281f2d9be740140b6fad6.patch";
-+      sha256 = "sha256-HcQnqadK5sJM5mMqi4KERkJM3H+MUl8AJAorpFDsJ68=";
-+    })
-   ];
+diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
+index 871e5bff6c94..594561593e5a 100644
+--- a/pkgs/misc/scrcpy/default.nix
++++ b/pkgs/misc/scrcpy/default.nix
+@@ -47,7 +47,6 @@ stdenv.mkDerivation rec {
+     echo -n > server/meson.build
+   '';
  
-   nativeBuildInputs = [
+-  mesonFlags = [ "-Doverride_server_path=${prebuilt_server}" ];
+   postInstall = ''
+     mkdir -p "$out/share/scrcpy"
+     ln -s "${prebuilt_server}" "$out/share/scrcpy/scrcpy-server"
