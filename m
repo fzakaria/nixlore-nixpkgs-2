@@ -1,15 +1,20 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuptime: pass through nixosTests.tuptime
-Date: Sat, 22 Jan 2022 12:50:03 +0000
-Message-ID: <156136.merged.1642855803@nixpkgs.nixlore.dev>
-In-Reply-To: <156136@nixpkgs.nixlore.dev>
-References: <156136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] signal-desktop: 5.27.0 -> 5.27.1
+Date: Sat, 22 Jan 2022 12:53:35 +0000
+Message-ID: <156166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156136
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156166
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb6cc73cd107321a3db3a830d3612cf96c25594a.
+Bot-based backport to `release-21.11`, triggered by a label in #156156.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156166
+base-commit: 1e1bfff7af2fb167382e28f9c262704330961060
