@@ -1,22 +1,19 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buku: make bukuserver optional
-Date: Sat, 22 Jan 2022 20:02:31 +0000
-Message-ID: <156190.rc790179740@nixpkgs.nixlore.dev>
-In-Reply-To: <156190.rc790174908@nixpkgs.nixlore.dev>
-References: <156190@nixpkgs.nixlore.dev> <156190.rc790174908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
+Date: Sat, 22 Jan 2022 20:03:30 +0000
+Message-ID: <156192.c1019349055@nixpkgs.nixlore.dev>
+In-Reply-To: <156192@nixpkgs.nixlore.dev>
+References: <156192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156190#discussion_r790179740
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#issuecomment-1019349055
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-> @@ -40,27 +55,16 @@ with python3'.pkgs; buildPythonApplication rec {
->      flake8
->      pyyaml
->      mypy-extensions
-> +    click
-
-555111f1a90a3519856aaf6403a0118d6ae55dee
+What's up with ofborg?
+```
+Ignorable calculation error:
+DeserializeError(Error("EOF while parsing a value", line: 1, column: 0))
+```
