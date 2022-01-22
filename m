@@ -1,27 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
-Date: Sat, 22 Jan 2022 19:26:30 +0000
-Message-ID: <156192.rc790176786@nixpkgs.nixlore.dev>
-In-Reply-To: <156192.rc790176330@nixpkgs.nixlore.dev>
-References: <156192@nixpkgs.nixlore.dev> <156192.rc790176330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mblock-mlink: init at 1.2.0
+Date: Sat, 22 Jan 2022 19:31:01 +0000
+Message-ID: <156189.rc790177115@nixpkgs.nixlore.dev>
+In-Reply-To: <156189.rc790175660@nixpkgs.nixlore.dev>
+References: <156189@nixpkgs.nixlore.dev> <156189.rc790175660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790176786
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156189#discussion_r790177115
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
-> @@ -15,12 +15,17 @@ in stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/mblock-mlink/default.nix b/pkgs/development/tools/mblock-mlink/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +    # Fixes build with vala >=0.42
->      (fetchpatch {
->        url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/commit/6da08ef1ade9ea267cecf14dd5cb2c3e6e5e50cb.patch";
->        sha256 = "1nwjlh8iqgjayccwdh0fbpq2g1h8bg1k1g9i324f2bhhvyhmpq8f";
->      })
-> +    # fix build with meson 0.60
-> +    (fetchpatch {
-> +      url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/-/merge_requests/1.patch";
+> +
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    echo $out/usr/local/makeblock/mLink/mnode $out/usr/local/makeblock/mLink/app.js > $out/bin/mlink
 
-Ok, sounds better to have the commit then.
+Done in 84fe9e42ff55f9905e27df62ee12ecb1c843267d
