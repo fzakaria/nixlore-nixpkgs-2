@@ -1,58 +1,54 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vimPlugins: resolve github repository redirects
-Date: Sat, 22 Jan 2022 02:10:39 +0000
-Message-ID: <156123.patch.ab24f53ea5eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vimPlugins.catppuccin-nvim: init at 2022-01-21
+Date: Sat, 22 Jan 2022 02:10:40 +0000
+Message-ID: <156123.patch.2667ef3b7360@nixpkgs.nixlore.dev>
 In-Reply-To: <156123@nixpkgs.nixlore.dev>
 References: <156123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156123/commits/ab24f53ea5eb98d02dfda05e8aaf3da936645106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156123/commits/2667ef3b7360979b8b4f5f40fff76aa86addd1df
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 4 ++--
- pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 8457b2544981..7d4f905ab6a0 100644
+index 7d4f905ab6a0..3773494eeccc 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -9214,12 +9214,12 @@ final: prev:
-     pname = "vim-markdown";
-     version = "2020-07-14";
-     src = fetchFromGitHub {
--      owner = "plasticboy";
-+      owner = "preservim";
-       repo = "vim-markdown";
-       rev = "8e5d86f7b85234d3d1b4207dceebc43a768ed5d4";
-       sha256 = "013vh2rnfifm5j56imar03rvchz68ll4lbgy9y8fbw7s9a0k6yaa";
-     };
--    meta.homepage = "https://github.com/plasticboy/vim-markdown/";
-+    meta.homepage = "https://github.com/preservim/vim-markdown/";
+@@ -4257,6 +4257,18 @@ final: prev:
+     meta.homepage = "https://github.com/ChristianChiarulli/nvcode-color-schemes.vim/";
    };
  
-   vim-markdown-composer = buildVimPluginFrom2Nix {
++  catppuccin-nvim = buildVimPluginFrom2Nix {
++    pname = "catppuccin-nvim";
++    version = "2022-01-21";
++    src = fetchFromGitHub {
++      owner = "catppuccin";
++      repo = "nvim";
++      rev = "baf9a2c5d81f4336b0504e35c148482535dc2ac9";
++      sha256 = "00nma5a4jybncm3dj388p03nd4kkpj11l1cmd1dfmnzd41iaia99";
++    };
++    meta.homepage = "https://github.com/catppuccin/nvim/";
++  };
++
+   nvim-ale-diagnostic = buildVimPluginFrom2Nix {
+     pname = "nvim-ale-diagnostic";
+     version = "2021-11-06";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 34b281229bc5..ebf824ba7052 100644
+index ebf824ba7052..3286fbc779d3 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -617,7 +617,6 @@ PeterRincker/vim-argumentative
- petRUShka/vim-opencl
- phaazon/hop.nvim
- phanviet/vim-monokai-pro
--plasticboy/vim-markdown
- Pocco81/TrueZen.nvim
- ponko2/deoplete-fish
- posva/vim-vue
-@@ -629,6 +628,7 @@ prabirshrestha/vim-lsp
- preservim/nerdcommenter
- preservim/nerdtree
- preservim/tagbar
-+preservim/vim-markdown
- preservim/vim-pencil
- preservim/vim-wordy
- preservim/vimux
+@@ -63,6 +63,7 @@ buoto/gotests-vim
+ camspiers/lens.vim
+ camspiers/snap
+ carlitux/deoplete-ternjs
++catppuccin/nvim as catppuccin-nvim
+ ccarpita/rtorrent-syntax-file
+ cespare/vim-toml
+ chaoren/vim-wordmotion
