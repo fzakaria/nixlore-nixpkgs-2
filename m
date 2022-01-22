@@ -1,25 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flask-{wtf,admin} fixes
-Date: Sat, 22 Jan 2022 19:12:02 +0000
-Message-ID: <156188.rc790175563@nixpkgs.nixlore.dev>
-In-Reply-To: <156188.rc790174479@nixpkgs.nixlore.dev>
-References: <156188@nixpkgs.nixlore.dev> <156188.rc790174479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
+Date: Sat, 22 Jan 2022 19:12:17 +0000
+Message-ID: <156192.rc790175572@nixpkgs.nixlore.dev>
+In-Reply-To: <156192.rc790174827@nixpkgs.nixlore.dev>
+References: <156192@nixpkgs.nixlore.dev> <156192.rc790174827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156188#discussion_r790175563
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790175572
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-wtf/default.nix b/pkgs/development/python-modules/flask-wtf/default.nix
-> @@ -19,4 +19,8 @@ buildPythonPackage rec {
->      maintainers = [ maintainers.mic92 ];
->      homepage = "https://github.com/lepture/flask-wtf/";
+> diff --git a/pkgs/applications/audio/mpc/default.nix b/pkgs/applications/audio/mpc/default.nix
+> @@ -20,6 +21,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-2FjYBfak0IjibuU+CNQ0y9Ei8hTZhynS/BK2DNerhVw=";
 >    };
-> +
-> +  passthru.wtforms2 = flask_wtf.override {
-> +    wtforms = wtforms.wtforms2;
-> +  };
+>  
+> +  patches = [
+> +    # fix the build with meson 0.60 (https://github.com/MusicPlayerDaemon/mpc/pull/76)
+> +    (fetchpatch {
+> +      url = "https://github.com/MusicPlayerDaemon/mpc/commit/b656ca4b6c2a0d5b6cebd7f7daa679352f664e0e.patch";
+> +      sha256 = "1wi6lb5j06413l90w744gv3k1kv2w74ywswzfj1d5m1m268iqamy";
 
-You want to use something like that https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/privacyidea/default.nix#L6-L39 in the final package.
+Figured it out, `fakeSha256`
