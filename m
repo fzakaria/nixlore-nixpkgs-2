@@ -1,17 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: update musl patches
-Date: Thu, 13 Jan 2022 20:00:16 +0000
-Message-ID: <141970.c1012462934@nixpkgs.nixlore.dev>
-In-Reply-To: <141970@nixpkgs.nixlore.dev>
-References: <141970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snis: init at 20211017
+Date: Sat, 22 Jan 2022 06:03:39 +0000
+Message-ID: <142034.c1019071090@nixpkgs.nixlore.dev>
+In-Reply-To: <142034@nixpkgs.nixlore.dev>
+References: <142034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141970#issuecomment-1012462934
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142034#issuecomment-1019071090
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was too slow to review this. musl support is fine but I wasn't too keen on this change as I don't know if anyone even tries to upstream those patches. With the latest Mesa update (https://github.com/NixOS/nixpkgs/pull/154926) the first patch started to break and my motivation of maintaining out-of-tree patches is rather low.
-
-@yu-re-ka could you have a look if anyone is upstreaming those patches and contact the authors if necessary? Otherwise I might (have to) resort to dropping them at some point.
+I don't seem to be able to get SNIS to run via the launcher. Any minimal way to test? I attempted: https://smcameron.github.io/space-nerds-in-space/#singlemachineinstructions
