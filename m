@@ -1,49 +1,73 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rmfakecloud: init package and module
-Date: Sat, 22 Jan 2022 01:15:02 +0000
-Message-ID: <156113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rmfakecloud: init at 0.0.7
+Date: Sat, 22 Jan 2022 01:15:03 +0000
+Message-ID: <156113.patch.82994c7808d6@nixpkgs.nixlore.dev>
+In-Reply-To: <156113@nixpkgs.nixlore.dev>
+References: <156113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156113/commits/82994c7808d6697bfdd93c341098eb991553b192
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds a package and a module for [rmfakecloud], an open-source
-implementation of the cloud synchronisation server for the Remarkable e-ink
-tablets.
-
-[rmfakecloud]: https://ddvk.github.io/rmfakecloud/
-
-The package only includes the server itself, without the JS web UI, because the
-latter is hard to build on NixOS. The server remains nevertheless perfectly
-usable without it thanks to its command-line interface.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The package only includes the server software. It does not include the
+optional JavaScript web user interface, which is relatively hard to
+build on NixOS.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156113
-base-commit: 3c1cbb4fb1a84bde5eaddd13fc2758b91ff726dc
+ pkgs/servers/rmfakecloud/default.nix | 31 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/servers/rmfakecloud/default.nix
+
+diff --git a/pkgs/servers/rmfakecloud/default.nix b/pkgs/servers/rmfakecloud/default.nix
+new file mode 100644
+index 000000000000..b3055cf566c0
+--- /dev/null
++++ b/pkgs/servers/rmfakecloud/default.nix
+@@ -0,0 +1,31 @@
++{ lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule rec {
++  pname = "rmfakecloud";
++  version = "0.0.7";
++
++  src = fetchFromGitHub {
++    owner = "ddvk";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-Ax+eozbAIE3425ndT4z4fVBMwzLN7iR5fTz8rz60zWg=";
++  };
++
++  vendorSha256 = "sha256-NwDaPpjkQogXE37RGS3zEALlp3NuXP9RW//vbwM6y0A=";
++
++  postPatch = ''
++    # skip including the JS SPA, which is difficult to build
++    sed -i '/go:/d' ui/assets.go
++  '';
++
++  ldflags = [
++    "-s" "-w" "-X main.version=v${version}"
++  ];
++
++  meta = with lib; {
++    description = "Host your own cloud for the Remarkable";
++    homepage = "https://ddvk.github.io/rmfakecloud/";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ pacien martinetd ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee1c4e5d5128..0b5cb1c76fb7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33793,6 +33793,8 @@ with pkgs;
+ 
+   ricty = callPackage ../data/fonts/ricty { };
+ 
++  rmfakecloud = callPackage ../servers/rmfakecloud { };
++
+   rmfuse = callPackage ../tools/filesystems/rmfuse {};
+ 
+   rmount = callPackage ../tools/filesystems/rmount {};
