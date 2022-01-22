@@ -1,31 +1,41 @@
-From: "r2r-dev" <r2r-dev@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bazel_5: init at 5.0.0
-Date: Sat, 22 Jan 2022 16:58:36 +0000
-Message-ID: <156110.rc790161374@nixpkgs.nixlore.dev>
-In-Reply-To: <156110.rc790127789@nixpkgs.nixlore.dev>
-References: <156110@nixpkgs.nixlore.dev> <156110.rc790127789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.orjson: 3.6.5 -> 3.6.6
+Date: Sat, 22 Jan 2022 16:59:31 +0000
+Message-ID: <156175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156110#discussion_r790161374
-X-GitHub-Login: r2r-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156175
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
-> @@ -0,0 +1,648 @@
-> [...]
-> +      # https://github.com/NixOS/nixpkgs/pull/41589
-> +      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getDev libcxx}/include/c++/v1"
-> +
-> +      # don't use system installed Xcode to run clang, use Nix clang instead
-> +      sed -i -E "s;/usr/bin/xcrun (--sdk macosx )?clang;${stdenv.cc}/bin/clang $NIX_CFLAGS_COMPILE $(bazelLinkFlags) -framework CoreFoundation;g" \
-> +        scripts/bootstrap/compile.sh \
-> +        src/tools/xcode/realpath/BUILD \
-> +        src/tools/xcode/stdredirect/BUILD \
+###### Motivation for this change
+https://github.com/ijl/orjson/releases/tag/3.6.6
+https://github.com/ijl/orjson/compare/3.6.5...3.6.6
 
-Regarding build failures. I suspect it might be caused by one of the following changes:
-https://github.com/bazelbuild/bazel/pull/14351
-https://github.com/bazelbuild/bazel/pull/14181
+###### Things done
 
-I prepared a fix for these on a separate branch. Testing it now...
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156175
+base-commit: 06a70d2e08325d6d34ac5b15de4954f95f3e5c5e
