@@ -1,76 +1,90 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] scrot: 1.5 -> 1.7
-Date: Sat, 22 Jan 2022 18:01:53 +0000
-Message-ID: <156187.patch.27314e17beb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] giblib: remove
+Date: Sat, 22 Jan 2022 18:01:54 +0000
+Message-ID: <156187.patch.c182a39498e3@nixpkgs.nixlore.dev>
 In-Reply-To: <156187@nixpkgs.nixlore.dev>
 References: <156187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156187/commits/27314e17beb0bae912ae25918402f213e2b7f4b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156187/commits/c182a39498e3b4c9c9a6442a627446f102836be6
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream says it's licensed under MIT-advertising
+There is no upstream anymore and scrot now uses imlib2 directly
 ---
- pkgs/tools/graphics/scrot/default.nix | 34 +++++++++++++++++++++------
- 1 file changed, 27 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/giblib/default.nix | 37 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 39 deletions(-)
+ delete mode 100644 pkgs/development/libraries/giblib/default.nix
 
-diff --git a/pkgs/tools/graphics/scrot/default.nix b/pkgs/tools/graphics/scrot/default.nix
-index aa525abacb07..bb721ded43a3 100644
---- a/pkgs/tools/graphics/scrot/default.nix
-+++ b/pkgs/tools/graphics/scrot/default.nix
-@@ -1,25 +1,45 @@
--{ lib, stdenv, fetchFromGitHub, giblib, xlibsWrapper, autoreconfHook
--, autoconf-archive, libXfixes, libXcursor, libXcomposite }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, autoconf-archive
-+, pkg-config
-+, imlib2
-+, libbsd
-+, libXcomposite
-+, libXfixes
-+, xlibsWrapper
-+}:
+diff --git a/pkgs/development/libraries/giblib/default.nix b/pkgs/development/libraries/giblib/default.nix
+deleted file mode 100644
+index ca4a3c98e0a6..000000000000
+--- a/pkgs/development/libraries/giblib/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib, stdenv, fetchurl, xlibsWrapper, imlib2 }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "giblib";
+-  version = "1.2.4";
+-
+-  src = fetchurl {
+-    url = "http://linuxbrit.co.uk/downloads/giblib-${version}.tar.gz";
+-    sha256 = "1b4bmbmj52glq0s898lppkpzxlprq9aav49r06j2wx4dv3212rhp";
+-  };
+-
+-  outputs = [ "out" "dev" ];
+-  setOutputFlags = false;
+-
+-  preConfigure = ''
+-    configureFlagsArray+=(
+-      --includedir=$dev/include
+-    )
+-  '';
+-
+-  buildInputs = [ xlibsWrapper ];
+-  propagatedBuildInputs = [ imlib2 ];
+-
+-  postFixup = ''
+-    moveToOutput bin/giblib-config "$dev"
+-
+-    # Doesn't contain useful stuff
+-    rm -rf $out/share/doc
+-  '';
+-
+-  meta = {
+-    homepage = "http://linuxbrit.co.uk/giblib/";
+-    description = "wrapper library for imlib2, and other stuff";
+-    platforms = lib.platforms.unix;
+-    license = lib.licenses.mit;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 7ae975c5cbe7..c51aa2c48074 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -312,6 +312,7 @@ mapAliases ({
+   gdk_pixbuf = gdk-pixbuf; # added 2019-05-22
+   gettextWithExpat = gettext; # 2016-02-19
+   getmail = throw "getmail has been removed from nixpkgs, migrate to getmail6."; # added 2022-01-12
++  giblib = throw " giblib has been removed from nixpkgs because upstream is gone."; # added 2022-01-23
+   giflib_4_1 = throw "giflib_4_1 has been removed; use giflib instead"; # 2020-02-12
+   git-bz = throw "giz-bz has been removed from nixpkgs as it is stuck on python2."; # added 2022-01-01
+   gitAndTools = self // { # added 2021-01-14
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2b926da829ab..b00958d34a45 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16579,8 +16579,6 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "scrot";
--  version = "1.5";
-+  version = "1.7";
+   ggz_base_libs = callPackage ../development/libraries/ggz_base_libs {};
  
-   src = fetchFromGitHub {
-     owner = "resurrecting-open-source-projects";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-4vguodLnCj0sOBLM4oJXTfX1p8hIo3WTwIuViPtZxHQ=";
-+    hash = "sha256-oVmEPkEK1xDcIRUQjCp6CKf+aKnnVe3L7aRTdSsCmmY=";
-   };
+-  giblib = callPackage ../development/libraries/giblib { };
+-
+   gifticlib = callPackage ../development/libraries/science/biology/gifticlib { };
  
--  nativeBuildInputs = [ autoreconfHook autoconf-archive ];
--  buildInputs = [ giblib xlibsWrapper libXfixes libXcursor libXcomposite ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    autoconf-archive
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    imlib2
-+    libbsd
-+    libXcomposite
-+    libXfixes
-+    xlibsWrapper
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/resurrecting-open-source-projects/scrot";
-     description = "A command-line screen capture utility";
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ globin ];
--    license = licenses.mit;
-+    license = licenses.mitAdvertising;
-   };
- }
+   gio-sharp = callPackage ../development/libraries/gio-sharp { };
