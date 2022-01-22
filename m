@@ -1,28 +1,25 @@
-From: "ElXreno" <ElXreno@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix MTP support on KDE Plasma and Dolphin
-Date: Sat, 22 Jan 2022 12:49:59 +0000
-Message-ID: <155405.rc790139651@nixpkgs.nixlore.dev>
-In-Reply-To: <155405.patch.a2415efca6b4@nixpkgs.nixlore.dev>
-References: <155405@nixpkgs.nixlore.dev> <155405.patch.a2415efca6b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optifinePackages: init
+Date: Sat, 22 Jan 2022 12:53:40 +0000
+Message-ID: <155442.rc790139922@nixpkgs.nixlore.dev>
+In-Reply-To: <155442.rc789673846@nixpkgs.nixlore.dev>
+References: <155442@nixpkgs.nixlore.dev> <155442.rc789673846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155405#discussion_r790139651
-X-GitHub-Login: ElXreno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155442#discussion_r790139922
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
-> @@ -19,5 +19,11 @@ mkDerivation {
->      kpty syntax-highlighting libmtp libssh openexr openslp
->      phonon qtsvg samba solid gperf
->    ];
-> +
-> +  # org.kde.kmtpd5 DBUS service launches kiod5 binary from kio derivation, not from kio-extras
-> +  postInstall = ''
-> +    sed 's,Exec=.*,Exec=${kio}/libexec/kf5/kiod5,' "$out/share/dbus-1/services/org.kde.kmtpd5.service"
+> diff --git a/pkgs/tools/games/minecraft/optifine/generic.nix b/pkgs/tools/games/minecraft/optifine/generic.nix
+> @@ -0,0 +1,43 @@
+> +{ version
+> +, sha256
+> +, lib
+> +, runCommand
+> +, fetchurl
+> +, makeWrapper
+> +, jre }:
 
-```suggestion
-    substituteInPlace $out/share/dbus-1/services/org.kde.kmtpd5.service \
-      --replace Exec=$out Exec=${kio}
-```
+Done :+1:
