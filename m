@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 2.5.6 -> 2.5.7
-Date: Sat, 22 Jan 2022 12:07:51 +0000
-Message-ID: <156137.merged.1642853271@nixpkgs.nixlore.dev>
-In-Reply-To: <156137@nixpkgs.nixlore.dev>
-References: <156137@nixpkgs.nixlore.dev>
+Subject: Re: How to use Bamf in python
+Date: Sat, 22 Jan 2022 12:08:37 +0000
+Message-ID: <156133.c1019220980@nixpkgs.nixlore.dev>
+In-Reply-To: <156133@nixpkgs.nixlore.dev>
+References: <156133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156137
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156133#issuecomment-1019220980
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa8e7eb2a7cca98a1c84123007b46c053aa25afb.
+how do you run the python code? have you created a nix package or run it in nix shell?
+
+this might help https://nixos.org/manual/nixpkgs/stable/#python
