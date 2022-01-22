@@ -1,46 +1,42 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.flask-admin: 1.5.8 -> 1.6.0
-Date: Sat, 22 Jan 2022 18:17:11 +0000
-Message-ID: <156188.patch.39b2cf97a499@nixpkgs.nixlore.dev>
-In-Reply-To: <156188@nixpkgs.nixlore.dev>
-References: <156188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mblock-mlink: init at 1.2.0
+Date: Sat, 22 Jan 2022 18:21:21 +0000
+Message-ID: <156189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156188/commits/39b2cf97a499d5587f66065f6b6ccbf3314b8620
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156189
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-admin/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/flask-admin/default.nix b/pkgs/development/python-modules/flask-admin/default.nix
-index bfdf0e46ea58..7187e8790529 100644
---- a/pkgs/development/python-modules/flask-admin/default.nix
-+++ b/pkgs/development/python-modules/flask-admin/default.nix
-@@ -26,13 +26,13 @@
- 
- buildPythonPackage rec {
-   pname = "flask-admin";
--  version = "1.5.8";
-+  version = "1.6.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "Flask-Admin";
-     inherit version;
--    sha256 = "sha256-6wah8xuYiB3uU6VcZPrr0ZkNaqw4gmNksoDfCyZ5/3Q=";
-+    sha256 = "1209qhm51d4z66mbw55cmkzqvr465shnws2m2l2zzpxhnxwzqks2";
-   };
- 
-   propagatedBuildInputs = [
-@@ -69,6 +69,7 @@ buildPythonPackage rec {
-     "flask_admin/tests/pymongo/test_basic.py"
-     "flask_admin/tests/sqla/test_basic.py"
-     "flask_admin/tests/sqla/test_form_rules.py"
-+    "flask_admin/tests/sqla/test_inlineform.py"
-     "flask_admin/tests/sqla/test_postgres.py"
-     "flask_admin/tests/sqla/test_translation.py"
-   ];
+https://mblock.makeblock.com/en-us/download/
+Allows using [mBlock](https://mblock.makeblock.com/en-us/) on Chrome.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156189
+base-commit: 7749ab496aa58a2bf75aed471edc1b4e4b297cfe
