@@ -1,90 +1,67 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] asciidoctor-with-extensions: 2.0.16 -> 2.0.17
-Date: Sat, 22 Jan 2022 21:11:20 +0000
-Message-ID: <156210.patch.9d8634565af7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] asciidoctor: 2.0.16 -> 2.0.17
+Date: Sat, 22 Jan 2022 21:11:21 +0000
+Message-ID: <156210.patch.30d52c1d9bb4@nixpkgs.nixlore.dev>
 In-Reply-To: <156210@nixpkgs.nixlore.dev>
 References: <156210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156210/commits/9d8634565af71a15e4412687d4dda82d98ef74e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156210/commits/30d52c1d9bb49f4be63c5e6937866f61559ed4d3
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../asciidoctor-with-extensions/Gemfile.lock  | 20 +++++------
- .../asciidoctor-with-extensions/gemset.nix    | 36 +++++++++----------
- 2 files changed, 28 insertions(+), 28 deletions(-)
+ .../typesetting/asciidoctor/Gemfile.lock      | 12 +++++-----
+ pkgs/tools/typesetting/asciidoctor/gemset.nix | 24 +++++++++----------
+ 2 files changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
-index a68c76ece59c..5b0e79aa2bd5 100644
---- a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
-+++ b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
-@@ -5,7 +5,7 @@ GEM
+diff --git a/pkgs/tools/typesetting/asciidoctor/Gemfile.lock b/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
+index 5c607d269b22..7652239b998d 100644
+--- a/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
++++ b/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
+@@ -5,8 +5,8 @@ GEM
      addressable (2.8.0)
        public_suffix (>= 2.0.2, < 5.0)
      afm (0.2.2)
 -    asciidoctor (2.0.16)
-+    asciidoctor (2.0.17)
-     asciidoctor-bibtex (0.8.0)
-       asciidoctor (~> 2.0)
-       bibtex-ruby (~> 5.1)
-@@ -32,7 +32,7 @@ GEM
-       mathematical (~> 1.6.0)
-     asciidoctor-multipage (0.0.15)
-       asciidoctor (>= 2.0.11, < 2.1)
 -    asciidoctor-pdf (1.6.1)
++    asciidoctor (2.0.17)
 +    asciidoctor-pdf (1.6.2)
        asciidoctor (~> 2.0)
        concurrent-ruby (~> 1.1)
        prawn (~> 2.4.0)
-@@ -64,7 +64,7 @@ GEM
-       rexml
-     csl-styles (1.0.1.11)
-       csl (~> 1.0)
+@@ -18,11 +18,11 @@ GEM
+       treetop (~> 1.6.0)
+     coderay (1.1.3)
+     concurrent-ruby (1.1.9)
 -    css_parser (1.10.0)
 +    css_parser (1.11.0)
        addressable
-     gepub (1.0.15)
-       nokogiri (>= 1.8.2, < 2.0)
-@@ -77,14 +77,14 @@ GEM
-       ruby-enum (~> 0.4)
-     mime-types (3.4.1)
-       mime-types-data (~> 3.2015)
--    mime-types-data (3.2021.1115)
--    mini_portile2 (2.6.1)
-+    mime-types-data (3.2022.0105)
-+    mini_portile2 (2.7.1)
-     namae (1.1.1)
--    nokogiri (1.12.5)
--      mini_portile2 (~> 2.6.1)
-+    nokogiri (1.13.1)
-+      mini_portile2 (~> 2.7.0)
-       racc (~> 1.4)
+     hashery (2.1.2)
      pdf-core (0.9.0)
 -    pdf-reader (2.6.0)
 +    pdf-reader (2.8.0)
        Ascii85 (~> 1.0)
        afm (~> 0.2.1)
        hashery (~> 2.0)
-@@ -106,10 +106,10 @@ GEM
+@@ -44,9 +44,9 @@ GEM
        pdf-reader (~> 2.0)
        prawn (~> 2.2)
      public_suffix (4.0.6)
 -    pygments.rb (2.2.0)
 +    pygments.rb (2.3.0)
-     racc (1.6.0)
      rexml (3.2.5)
 -    rouge (3.26.1)
 +    rouge (3.27.0)
-     ruby-enum (0.9.0)
-       i18n
      ruby-rc4 (0.1.5)
-diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix b/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
-index b07c0eff90a4..498653c12f2e 100644
---- a/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
-+++ b/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
+     safe_yaml (1.0.5)
+     treetop (1.6.11)
+diff --git a/pkgs/tools/typesetting/asciidoctor/gemset.nix b/pkgs/tools/typesetting/asciidoctor/gemset.nix
+index b57d1e5ac4ad..d87c6c1fa995 100644
+--- a/pkgs/tools/typesetting/asciidoctor/gemset.nix
++++ b/pkgs/tools/typesetting/asciidoctor/gemset.nix
 @@ -35,10 +35,10 @@
      platforms = [];
      source = {
@@ -96,9 +73,9 @@ index b07c0eff90a4..498653c12f2e 100644
 -    version = "2.0.16";
 +    version = "2.0.17";
    };
-   asciidoctor-bibtex = {
-     dependencies = ["asciidoctor" "bibtex-ruby" "citeproc-ruby" "csl-styles" "latex-decode"];
-@@ -132,10 +132,10 @@
+   asciidoctor-pdf = {
+     dependencies = ["asciidoctor" "concurrent-ruby" "prawn" "prawn-icon" "prawn-svg" "prawn-table" "prawn-templates" "safe_yaml" "treetop"];
+@@ -46,10 +46,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -109,9 +86,9 @@ index b07c0eff90a4..498653c12f2e 100644
 -    version = "1.6.1";
 +    version = "1.6.2";
    };
-   asciidoctor-revealjs = {
-     dependencies = ["asciidoctor" "concurrent-ruby" "thread_safe"];
-@@ -250,10 +250,10 @@
+   coderay = {
+     groups = ["default"];
+@@ -77,10 +77,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -122,47 +99,9 @@ index b07c0eff90a4..498653c12f2e 100644
 -    version = "1.10.0";
 +    version = "1.11.0";
    };
-   gepub = {
-     dependencies = ["nokogiri" "rubyzip"];
-@@ -324,20 +324,20 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "03m3fkix2haah20kvh1jgv262yg9jlzn6wq0y31kafxk8fysfy27";
-+      sha256 = "003gd7mcay800k2q4pb2zn8lwwgci4bhi42v2jvlidm8ksx03i6q";
-       type = "gem";
-     };
--    version = "3.2021.1115";
-+    version = "3.2022.0105";
-   };
-   mini_portile2 = {
+   hashery = {
      groups = ["default"];
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1lvxm91hi0pabnkkg47wh1siv56s6slm2mdq1idfm86dyfidfprq";
-+      sha256 = "0d3ga166pahsxavzwj19yjj4lr13rw1vsb36s2qs8blcxigrdp6z";
-       type = "gem";
-     };
--    version = "2.6.1";
-+    version = "2.7.1";
-   };
-   namae = {
-     groups = ["default"];
-@@ -355,10 +355,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1v02g7k7cxiwdcahvlxrmizn3avj2q6nsjccgilq1idc89cr081b";
-+      sha256 = "1zqzawia52cdcmi55lp7v8jmiqyw7pcpwsksqlnirwfm3f7bnf11";
-       type = "gem";
-     };
--    version = "1.12.5";
-+    version = "1.13.1";
-   };
-   pdf-core = {
-     groups = ["default"];
-@@ -376,10 +376,10 @@
+@@ -108,10 +108,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -175,7 +114,7 @@ index b07c0eff90a4..498653c12f2e 100644
    };
    polyglot = {
      groups = ["default"];
-@@ -461,10 +461,10 @@
+@@ -193,10 +193,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -186,9 +125,9 @@ index b07c0eff90a4..498653c12f2e 100644
 -    version = "2.2.0";
 +    version = "2.3.0";
    };
-   racc = {
+   rexml = {
      groups = ["default"];
-@@ -491,10 +491,10 @@
+@@ -213,10 +213,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -199,5 +138,5 @@ index b07c0eff90a4..498653c12f2e 100644
 -    version = "3.26.1";
 +    version = "3.27.0";
    };
-   ruby-enum = {
-     dependencies = ["i18n"];
+   ruby-rc4 = {
+     groups = ["default"];
