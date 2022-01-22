@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ddosify: 0.7.1 -> 0.7.2
-Date: Sat, 22 Jan 2022 23:07:16 +0000
-Message-ID: <156225.r860249068@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jan 2022 23:07:20 +0000
+Message-ID: <156225.merged.1642892840@nixpkgs.nixlore.dev>
 In-Reply-To: <156225@nixpkgs.nixlore.dev>
 References: <156225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156225#pullrequestreview-860249068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156225
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as 894951dbc05b250566638c577123c43903f4a9a0.
