@@ -1,17 +1,15 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `reanimate-svg` Haskell package is broken due to failing tests
-Date: Sat, 22 Jan 2022 03:10:40 +0000
-Message-ID: <153078.c1019028349@nixpkgs.nixlore.dev>
-In-Reply-To: <153078@nixpkgs.nixlore.dev>
-References: <153078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgsf: 1.14.47 -> 1.14.48
+Date: Sat, 22 Jan 2022 04:39:27 +0000
+Message-ID: <153214.merged.1642826367@nixpkgs.nixlore.dev>
+In-Reply-To: <153214@nixpkgs.nixlore.dev>
+References: <153214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153078#issuecomment-1019028349
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153214
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a tangential note, if anyone is looking to volunteer for a fix, we also need to build `ffmpeg` with librsvg support. 
-
-https://github.com/srid/anima/blob/c9e11557ed269f250f3bef2449f106384d7e0103/flake.nix#L32-L42
+Merged into master as fc6511e3c38955d93aab4def776a718477f02668.
