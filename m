@@ -1,59 +1,76 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] imlibsetroot: adapt to Imlib2 v1.7.5
-Date: Sat, 22 Jan 2022 18:01:52 +0000
-Message-ID: <156187.patch.ff517c4db755@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] scrot: 1.5 -> 1.7
+Date: Sat, 22 Jan 2022 18:01:53 +0000
+Message-ID: <156187.patch.27314e17beb0@nixpkgs.nixlore.dev>
 In-Reply-To: <156187@nixpkgs.nixlore.dev>
 References: <156187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156187/commits/ff517c4db75510b978d3d4cbcad2a700ce680af6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156187/commits/27314e17beb0bae912ae25918402f213e2b7f4b1
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-imlib2-config is gone
-
-imlibsetroot.c license header is actually MIT-advertising
+Upstream says it's licensed under MIT-advertising
 ---
- .../graphics/imlibsetroot/default.nix         | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/tools/graphics/scrot/default.nix | 34 +++++++++++++++++++++------
+ 1 file changed, 27 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/graphics/imlibsetroot/default.nix b/pkgs/applications/graphics/imlibsetroot/default.nix
-index d3640a656f13..110a7e513e32 100644
---- a/pkgs/applications/graphics/imlibsetroot/default.nix
-+++ b/pkgs/applications/graphics/imlibsetroot/default.nix
-@@ -9,20 +9,27 @@ stdenv.mkDerivation {
+diff --git a/pkgs/tools/graphics/scrot/default.nix b/pkgs/tools/graphics/scrot/default.nix
+index aa525abacb07..bb721ded43a3 100644
+--- a/pkgs/tools/graphics/scrot/default.nix
++++ b/pkgs/tools/graphics/scrot/default.nix
+@@ -1,25 +1,45 @@
+-{ lib, stdenv, fetchFromGitHub, giblib, xlibsWrapper, autoreconfHook
+-, autoconf-archive, libXfixes, libXcursor, libXcomposite }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, autoconf-archive
++, pkg-config
++, imlib2
++, libbsd
++, libXcomposite
++, libXfixes
++, xlibsWrapper
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "scrot";
+-  version = "1.5";
++  version = "1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "resurrecting-open-source-projects";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-4vguodLnCj0sOBLM4oJXTfX1p8hIo3WTwIuViPtZxHQ=";
++    hash = "sha256-oVmEPkEK1xDcIRUQjCp6CKf+aKnnVe3L7aRTdSsCmmY=";
    };
  
-   buildInputs = [ libX11 imlib2 libXinerama ];
-+
-   buildPhase = ''
--    gcc -g imlibsetroot.c -o imlibsetroot             \
--      `imlib2-config --cflags` `imlib2-config --libs` \
--      -I/include/X11/extensions -lXinerama -lX11
-+    runHook preBuild
-+
-+    gcc -g imlibsetroot.c -o imlibsetroot              \
-+      -I${imlib2.dev}/include -L${imlib2}/lib -lImlib2 \
-+      -I${libX11.dev}/include -lXinerama -lX11
-+
-+    runHook postBuild
-   '';
-+
-   installPhase = ''
--    mkdir -p $out/bin
--    install -m 755 imlibsetroot $out/bin
-+    runHook preInstall
-+    install -D -m 0755 imlibsetroot -t $out/bin
-+    runHook postInstall
-   '';
+-  nativeBuildInputs = [ autoreconfHook autoconf-archive ];
+-  buildInputs = [ giblib xlibsWrapper libXfixes libXcursor libXcomposite ];
++  nativeBuildInputs = [
++    autoreconfHook
++    autoconf-archive
++    pkg-config
++  ];
++  buildInputs = [
++    imlib2
++    libbsd
++    libXcomposite
++    libXfixes
++    xlibsWrapper
++  ];
  
    meta = with lib; {
-     description = "A Xinerama Aware Background Changer";
-     homepage = "http://robotmonkeys.net/2010/03/30/imlibsetroot/";
--    license = licenses.gpl2;
-+    license = licenses.mitAdvertising;
+     homepage = "https://github.com/resurrecting-open-source-projects/scrot";
+     description = "A command-line screen capture utility";
      platforms = platforms.linux;
-     maintainers = with maintainers; [ dwarfmaster ];
+     maintainers = with maintainers; [ globin ];
+-    license = licenses.mit;
++    license = licenses.mitAdvertising;
    };
+ }
