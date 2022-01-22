@@ -1,73 +1,186 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rmfakecloud: init at 0.0.7
-Date: Sat, 22 Jan 2022 01:15:03 +0000
-Message-ID: <156113.patch.82994c7808d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/rmfakecloud: init module
+Date: Sat, 22 Jan 2022 01:15:04 +0000
+Message-ID: <156113.patch.187f9cc6f627@nixpkgs.nixlore.dev>
 In-Reply-To: <156113@nixpkgs.nixlore.dev>
 References: <156113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156113/commits/82994c7808d6697bfdd93c341098eb991553b192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156113/commits/187f9cc6f627fd2e6adbb7c7644da43a929fa72e
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package only includes the server software. It does not include the
-optional JavaScript web user interface, which is relatively hard to
-build on NixOS.
+Co-authored-by: Roosemberth Palacios
 ---
- pkgs/servers/rmfakecloud/default.nix | 31 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/servers/rmfakecloud/default.nix
+ nixos/modules/module-list.nix               |   1 +
+ nixos/modules/services/misc/rmfakecloud.nix | 147 ++++++++++++++++++++
+ 2 files changed, 148 insertions(+)
+ create mode 100644 nixos/modules/services/misc/rmfakecloud.nix
 
-diff --git a/pkgs/servers/rmfakecloud/default.nix b/pkgs/servers/rmfakecloud/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c8b45724b3c1..81689a1e94fa 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -595,6 +595,7 @@
+   ./services/misc/redmine.nix
+   ./services/misc/rippled.nix
+   ./services/misc/ripple-data-api.nix
++  ./services/misc/rmfakecloud.nix
+   ./services/misc/serviio.nix
+   ./services/misc/safeeyes.nix
+   ./services/misc/sdrplay.nix
+diff --git a/nixos/modules/services/misc/rmfakecloud.nix b/nixos/modules/services/misc/rmfakecloud.nix
 new file mode 100644
-index 000000000000..b3055cf566c0
+index 000000000000..fe522653c216
 --- /dev/null
-+++ b/pkgs/servers/rmfakecloud/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, fetchFromGitHub, buildGoModule }:
++++ b/nixos/modules/services/misc/rmfakecloud.nix
+@@ -0,0 +1,147 @@
++{ config, lib, pkgs, ... }:
 +
-+buildGoModule rec {
-+  pname = "rmfakecloud";
-+  version = "0.0.7";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "ddvk";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-Ax+eozbAIE3425ndT4z4fVBMwzLN7iR5fTz8rz60zWg=";
++let
++  cfg = config.services.rmfakecloud;
++  serviceDataDir = "/var/lib/rmfakecloud";
++
++in {
++  options = {
++    services.rmfakecloud = {
++      enable = mkEnableOption "rmfakecloud remarkable self-hosted cloud";
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.rmfakecloud;
++        defaultText = literalExpression "pkgs.rmfakecloud";
++        description = ''
++          rmfakecloud package to use.
++
++          The default does not include the web user interface.
++        '';
++      };
++
++      storageUrl = mkOption {
++        type = types.str;
++        example = "https://local.appspot.com";
++        description = ''
++          URL used by the tablet to access the rmfakecloud service.
++        '';
++      };
++
++      port = mkOption {
++        type = types.port;
++        default = 3000;
++        description = ''
++          Listening port number.
++        '';
++      };
++
++      logLevel = mkOption {
++        type = types.enum [ "info" "debug" "warn" "error" ];
++        default = "info";
++        description = ''
++          Logging level.
++        '';
++      };
++
++      extraSettings = mkOption {
++        type = with types; attrsOf str;
++        default = { };
++        example = { DATADIR = "/custom/path/for/rmfakecloud/data"; };
++        description = ''
++          Extra settings in the form of a set of key-value pairs.
++          For tokens and secrets, use `environmentFile` instead.
++
++          Available settings are listed on
++          https://ddvk.github.io/rmfakecloud/install/configuration/.
++        '';
++      };
++
++      environmentFile = mkOption {
++        type = with types; nullOr path;
++        default = null;
++        example = "/etc/secrets/rmfakecloud.env";
++        description = ''
++          Path to an environment file loaded for the rmfakecloud service.
++
++          This can be used to securely store tokens and secrets outside of the
++          world-readable Nix store. Since this file is read by systemd, it may
++          have permission 0400 and be owned by root.
++        '';
++      };
++    };
 +  };
 +
-+  vendorSha256 = "sha256-NwDaPpjkQogXE37RGS3zEALlp3NuXP9RW//vbwM6y0A=";
++  config = mkIf cfg.enable {
++    systemd.services.rmfakecloud = {
++      description = "rmfakecloud remarkable self-hosted cloud";
 +
-+  postPatch = ''
-+    # skip including the JS SPA, which is difficult to build
-+    sed -i '/go:/d' ui/assets.go
-+  '';
++      environment = {
++        STORAGE_URL = cfg.storageUrl;
++        PORT = toString cfg.port;
++        LOGLEVEL = cfg.logLevel;
++      } // cfg.extraSettings;
 +
-+  ldflags = [
-+    "-s" "-w" "-X main.version=v${version}"
-+  ];
++      preStart = ''
++        # Generate the secret key used to sign client session tokens.
++        # Replacing it invalidates the previously established sessions.
++        if [ -z "$JWT_SECRET_KEY" ] && [ ! -f jwt_secret_key ]; then
++          (umask 077; touch jwt_secret_key)
++          cat /dev/urandom | tr -cd '[:alnum:]' | head -c 48 >> jwt_secret_key
++        fi
++      '';
 +
-+  meta = with lib; {
-+    description = "Host your own cloud for the Remarkable";
-+    homepage = "https://ddvk.github.io/rmfakecloud/";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ pacien martinetd ];
++      script = ''
++        if [ -z "$JWT_SECRET_KEY" ]; then
++          export JWT_SECRET_KEY="$(cat jwt_secret_key)"
++        fi
++
++        ${cfg.package}/bin/rmfakecloud
++      '';
++
++      wantedBy = [ "multi-user.target" ];
++      wants = [ "network-online.target" ];
++      after = [ "network-online.target" ];
++
++      serviceConfig = {
++        Type = "simple";
++        Restart = "always";
++
++        EnvironmentFile =
++          mkIf (cfg.environmentFile != null) cfg.environmentFile;
++
++        AmbientCapabilities =
++          mkIf (cfg.port < 1024) [ "CAP_NET_BIND_SERVICE" ];
++
++        DynamicUser = true;
++        PrivateDevices = true;
++        ProtectHome = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectControlGroups = true;
++        CapabilityBoundingSet = [ "" ];
++        DevicePolicy = "closed";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        ProtectClock = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectProc = "invisible";
++        ProcSubset = "pid";
++        RemoveIPC = true;
++        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        WorkingDirectory = serviceDataDir;
++        StateDirectory = baseNameOf serviceDataDir;
++        UMask = 0027;
++      };
++    };
 +  };
++
++  meta.maintainers = with maintainers; [ pacien ];
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee1c4e5d5128..0b5cb1c76fb7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33793,6 +33793,8 @@ with pkgs;
- 
-   ricty = callPackage ../data/fonts/ricty { };
- 
-+  rmfakecloud = callPackage ../servers/rmfakecloud { };
-+
-   rmfuse = callPackage ../tools/filesystems/rmfuse {};
- 
-   rmount = callPackage ../tools/filesystems/rmount {};
