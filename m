@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-21.11] types.singleLineStr: strings that don't contain '\n'
-Date: Sat, 22 Jan 2022 14:10:57 +0000
-Message-ID: <156073.merged.1642860657@nixpkgs.nixlore.dev>
-In-Reply-To: <156073@nixpkgs.nixlore.dev>
-References: <156073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: fix aarch64 build
+Date: Sat, 22 Jan 2022 14:29:09 +0000
+Message-ID: <156167.c1019281195@nixpkgs.nixlore.dev>
+In-Reply-To: <156167@nixpkgs.nixlore.dev>
+References: <156167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156073
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156167#issuecomment-1019281195
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 6005756c8f52d6d79f74c485365e1b9ee022b958.
+Seems that we don't need to disable plugin_synaptics_rmi, just checked https://src.fedoraproject.org/rpms/fwupd/blob/rawhide/f/fwupd.spec#_233
