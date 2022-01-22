@@ -1,42 +1,35 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] libhttpseverywhere: fix build with meson 0.60
-Date: Sat, 22 Jan 2022 18:45:53 +0000
-Message-ID: <156192.patch.7d97b7dcf545@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] parlatype: remove libreoffice build option
+Date: Sat, 22 Jan 2022 18:45:54 +0000
+Message-ID: <156192.patch.5276d5f62bb1@nixpkgs.nixlore.dev>
 In-Reply-To: <156192@nixpkgs.nixlore.dev>
 References: <156192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192/commits/7d97b7dcf545650d9e34073905dcdb5d4326f439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192/commits/5276d5f62bb18c463d724447e9ad685b5cf85807
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds patch from https://gitlab.gnome.org/GNOME/libhttpseverywhere/-/merge_requests/1
+Fixes build with meson 0.60.
+The libreoffice extension was moved to its own repository in
+https://github.com/gkarsay/parlatype/commit/14386d24e50276fb91157301f3b4ab86214288ad
+so there's no need to disable it.
 ---
- pkgs/development/libraries/libhttpseverywhere/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/parlatype/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
-index 975ad2258131..80bc73e9a043 100644
---- a/pkgs/development/libraries/libhttpseverywhere/default.nix
-+++ b/pkgs/development/libraries/libhttpseverywhere/default.nix
-@@ -15,12 +15,17 @@ in stdenv.mkDerivation rec {
-   nativeBuildInputs = [ vala gobject-introspection meson ninja pkg-config ];
-   buildInputs = [ glib libgee json-glib libsoup libarchive ];
- 
--  # Fixes build with vala >=0.42
-   patches = [
-+    # Fixes build with vala >=0.42
-     (fetchpatch {
-       url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/commit/6da08ef1ade9ea267cecf14dd5cb2c3e6e5e50cb.patch";
-       sha256 = "1nwjlh8iqgjayccwdh0fbpq2g1h8bg1k1g9i324f2bhhvyhmpq8f";
-     })
-+    # fix build with meson 0.60
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/-/commit/4c38b2ca25802c464f3204a62815201d8cf549fd.patch";
-+      sha256 = "sha256-1+fmR0bpvJ9ISN2Hr+BTIQz+Bf6VfY1RdVZ/OohUlWU=";
-+    })
+diff --git a/pkgs/applications/audio/parlatype/default.nix b/pkgs/applications/audio/parlatype/default.nix
+index 7b448cc69af7..c1bb1102bf1b 100644
+--- a/pkgs/applications/audio/parlatype/default.nix
++++ b/pkgs/applications/audio/parlatype/default.nix
+@@ -40,8 +40,6 @@ stdenv.mkDerivation rec {
+     hicolor-icon-theme
    ];
  
-   mesonFlags = [ "-Denable_valadoc=true" ];
+-  mesonFlags = [ "-Dlibreoffice=false" ];
+-
+   postPatch = ''
+     chmod +x data/meson_post_install.py
+     patchShebangs data/meson_post_install.py
