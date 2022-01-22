@@ -1,41 +1,91 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] asciidoctor: 2.0.16 -> 2.0.17, add multipage to extensions
-Date: Sat, 22 Jan 2022 21:11:18 +0000
-Message-ID: <156210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] asciidoctor-with-extensions: add multipage
+Date: Sat, 22 Jan 2022 21:11:19 +0000
+Message-ID: <156210.patch.ad859da39076@nixpkgs.nixlore.dev>
+In-Reply-To: <156210@nixpkgs.nixlore.dev>
+References: <156210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156210/commits/ad859da39076cfeb23d7dd303c10fe61f61268d3
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This update `asciidoctor` and `asciidoctor-with-extensions` from 2.0.16 to 2.0.17 as well as adding `asciidoctor-multipages` to `asciidoctor-with-extensions`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156210
-base-commit: 151717b818f932f0e4ac71c5be9eba3ebf85d4db
+ .../typesetting/asciidoctor-with-extensions/Gemfile   |  1 +
+ .../asciidoctor-with-extensions/Gemfile.lock          |  3 +++
+ .../asciidoctor-with-extensions/default.nix           |  3 ++-
+ .../asciidoctor-with-extensions/gemset.nix            | 11 +++++++++++
+ 4 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile
+index 9e65ac43afa1..cfeefff2f0a3 100644
+--- a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile
++++ b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile
+@@ -5,6 +5,7 @@ gem 'asciidoctor-diagram'
+ gem 'asciidoctor-epub3'
+ gem 'asciidoctor-html5s'
+ gem 'asciidoctor-mathematical'
++gem 'asciidoctor-multipage'
+ gem 'asciidoctor-pdf'
+ gem 'asciidoctor-revealjs'
+ gem 'asciidoctor-rouge'
+diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
+index 98418e183d45..a68c76ece59c 100644
+--- a/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
++++ b/pkgs/tools/typesetting/asciidoctor-with-extensions/Gemfile.lock
+@@ -30,6 +30,8 @@ GEM
+       asciidoctor (~> 2.0)
+       asciimath (~> 2.0)
+       mathematical (~> 1.6.0)
++    asciidoctor-multipage (0.0.15)
++      asciidoctor (>= 2.0.11, < 2.1)
+     asciidoctor-pdf (1.6.1)
+       asciidoctor (~> 2.0)
+       concurrent-ruby (~> 1.1)
+@@ -128,6 +130,7 @@ DEPENDENCIES
+   asciidoctor-epub3
+   asciidoctor-html5s
+   asciidoctor-mathematical
++  asciidoctor-multipage
+   asciidoctor-pdf
+   asciidoctor-revealjs
+   asciidoctor-rouge
+diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/default.nix b/pkgs/tools/typesetting/asciidoctor-with-extensions/default.nix
+index 6bb0eac62f12..c4aa7fa4a271 100644
+--- a/pkgs/tools/typesetting/asciidoctor-with-extensions/default.nix
++++ b/pkgs/tools/typesetting/asciidoctor-with-extensions/default.nix
+@@ -10,8 +10,9 @@ bundlerApp {
+ 
+   exes = [
+     "asciidoctor"
+-    "asciidoctor-pdf"
+     "asciidoctor-epub3"
++    "asciidoctor-multipage"
++    "asciidoctor-pdf"
+     "asciidoctor-revealjs"
+   ];
+ 
+diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix b/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
+index e88f9701d0d3..b07c0eff90a4 100644
+--- a/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
++++ b/pkgs/tools/typesetting/asciidoctor-with-extensions/gemset.nix
+@@ -115,6 +115,17 @@
+     };
+     version = "0.3.5";
+   };
++  asciidoctor-multipage = {
++    dependencies = ["asciidoctor"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1372213kxw1b9k120dmyackafzsk80h1y2n0r1hmfrri26kczgfb";
++      type = "gem";
++    };
++    version = "0.0.15";
++  };
+   asciidoctor-pdf = {
+     dependencies = ["asciidoctor" "concurrent-ruby" "prawn" "prawn-icon" "prawn-svg" "prawn-table" "prawn-templates" "safe_yaml" "treetop"];
+     groups = ["default"];
