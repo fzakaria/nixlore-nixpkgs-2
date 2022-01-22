@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
-Date: Sat, 22 Jan 2022 19:21:04 +0000
-Message-ID: <156192.rc790176330@nixpkgs.nixlore.dev>
-In-Reply-To: <156192.patch.7d97b7dcf545@nixpkgs.nixlore.dev>
-References: <156192@nixpkgs.nixlore.dev> <156192.patch.7d97b7dcf545@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jan 2022 19:22:35 +0000
+Message-ID: <156192.rc790176439@nixpkgs.nixlore.dev>
+In-Reply-To: <156192.rc790176330@nixpkgs.nixlore.dev>
+References: <156192@nixpkgs.nixlore.dev> <156192.rc790176330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790176330
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790176439
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/-/merge_requests/1.patch";
 
-```suggestion
-      url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/-/commit/4c38b2ca25802c464f3204a62815201d8cf549fd.patch";
-```
+Why?
