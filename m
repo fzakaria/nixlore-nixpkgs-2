@@ -1,13 +1,13 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
-Date: Sat, 22 Jan 2022 19:22:35 +0000
-Message-ID: <156192.rc790176439@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jan 2022 19:24:49 +0000
+Message-ID: <156192.rc790176650@nixpkgs.nixlore.dev>
 In-Reply-To: <156192.rc790176330@nixpkgs.nixlore.dev>
 References: <156192@nixpkgs.nixlore.dev> <156192.rc790176330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790176439
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790176650
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://gitlab.gnome.org/GNOME/libhttpseverywhere/-/merge_requests/1.patch";
 
-Why?
+Perhaps in case you'll need to change the contents of the MR?  But then I suspect that the commit hash will also get unreachable eventually.
