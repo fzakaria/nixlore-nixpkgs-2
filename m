@@ -1,25 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optifinePackages: init
-Date: Sat, 22 Jan 2022 12:53:40 +0000
-Message-ID: <155442.rc790139922@nixpkgs.nixlore.dev>
-In-Reply-To: <155442.rc789673846@nixpkgs.nixlore.dev>
-References: <155442@nixpkgs.nixlore.dev> <155442.rc789673846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi.packages.arteplussept: fix dependencies
+Date: Sat, 22 Jan 2022 15:27:05 +0000
+Message-ID: <155300.c1019291926@nixpkgs.nixlore.dev>
+In-Reply-To: <155300@nixpkgs.nixlore.dev>
+References: <155300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155442#discussion_r790139922
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155300#issuecomment-1019291926
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/minecraft/optifine/generic.nix b/pkgs/tools/games/minecraft/optifine/generic.nix
-> @@ -0,0 +1,43 @@
-> +{ version
-> +, sha256
-> +, lib
-> +, runCommand
-> +, fetchurl
-> +, makeWrapper
-> +, jre }:
-
-Done :+1:
+I tested the plugin with the new dependency and it is still working :). @aanderse
