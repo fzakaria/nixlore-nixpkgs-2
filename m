@@ -1,39 +1,44 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_miniflux:_2.0.34_=E2=86=92_2.0.35?=
-Date: Sat, 22 Jan 2022 08:38:32 +0000
-Message-ID: <156144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_miniflux:_2.0.34_=E2=86=92_2.0.35?=
+Date: Sat, 22 Jan 2022 08:38:33 +0000
+Message-ID: <156144.patch.76cbe7fe31f3@nixpkgs.nixlore.dev>
+In-Reply-To: <156144@nixpkgs.nixlore.dev>
+References: <156144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156144/commits/76cbe7fe31f3c7c4e54bda44eb036cb2d19b72f0
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://github.com/miniflux/v2/releases/tag/2.0.35)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156144
-base-commit: db32554265faabe0d0433275c9f1f4a453593e1a
+ pkgs/servers/miniflux/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
+index 71f3e532da5c..57a554ff5813 100644
+--- a/pkgs/servers/miniflux/default.nix
++++ b/pkgs/servers/miniflux/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "miniflux";
+-  version = "2.0.34";
++  version = "2.0.35";
+ 
+ in buildGoModule {
+   inherit pname version;
+@@ -11,10 +11,10 @@ in buildGoModule {
+     owner = pname;
+     repo = "v2";
+     rev = version;
+-    sha256 = "sha256-6fXmi0q6J1XyxEtOuKO8efkwLrfkMiqeKTHZPuoKYAs=";
++    sha256 = "sha256-tOainlvEB0O6yMzIm0df4r8D68swtjXBFUDsPcNc3uA=";
+   };
+ 
+-  vendorSha256 = "sha256-P8ukjBrkPZ0n8HtfyEf2pG3DAXl7D10Ib+dmtwI4KqI=";
++  vendorSha256 = "sha256-dxtQAGlNOVO9NtuGbF6Nifa4QhnFGyHKhlDS3+V5HuM=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
