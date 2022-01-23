@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Update Raspberry Pi packages
-Date: Sun, 23 Jan 2022 10:35:21 +0000
-Message-ID: <156005.c1019456324@nixpkgs.nixlore.dev>
-In-Reply-To: <156005@nixpkgs.nixlore.dev>
-References: <156005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.intensity-normalization: 2.1.2 -> 2.1.4
+Date: Sun, 23 Jan 2022 10:36:31 +0000
+Message-ID: <155759.r860304391@nixpkgs.nixlore.dev>
+In-Reply-To: <155759@nixpkgs.nixlore.dev>
+References: <155759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156005#issuecomment-1019456324
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155759#pullrequestreview-860304391
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly a dupe of #154389? Also, it might be worth adding `arm_boost=1` to the default `config.txt` so newer Pis get a free overclock.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
