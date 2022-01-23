@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remake: 4.3+dbg-1.5 -> 4.3+dbg-1.6
-Date: Sun, 23 Jan 2022 18:24:17 +0000
-Message-ID: <156290.merged.1642962257@nixpkgs.nixlore.dev>
-In-Reply-To: <156290@nixpkgs.nixlore.dev>
-References: <156290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] systemd: 249 -> 250
+Date: Sun, 23 Jan 2022 18:25:46 +0000
+Message-ID: <156096.rc790313019@nixpkgs.nixlore.dev>
+In-Reply-To: <156096.rc790301959@nixpkgs.nixlore.dev>
+References: <156096@nixpkgs.nixlore.dev> <156096.rc790301959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156290
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156096#discussion_r790313019
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31e8ff776acc7d7e87ecbec4ef9f4504070a7ba7.
+> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+> @@ -59,6 +61,21 @@ In addition to numerous new and upgraded packages, this release has the followin
+> [...]
+> +  the `WireGuard` section within each of your netdev definitions.
+> +  For example like this:
+> +  ```nix
+> +  {
+> +    systemd.network.netdev.my-wireguard-interface = {
+> +      wireguardConfig.RouteTable = "off";
+> +    };
+> +  }
+
+I will revert the release notes
