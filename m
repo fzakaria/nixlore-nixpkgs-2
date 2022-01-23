@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.gradient: 1.9.1 -> 1.10.0
-Date: Sun, 23 Jan 2022 06:30:55 +0000
-Message-ID: <156271.patch.88e9324cc109@nixpkgs.nixlore.dev>
-In-Reply-To: <156271@nixpkgs.nixlore.dev>
-References: <156271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC] prometheus: 2.30.3 -> 2.33.3
+Date: Sun, 23 Jan 2022 06:41:48 +0000
+Message-ID: <156078.rc790234347@nixpkgs.nixlore.dev>
+In-Reply-To: <156078.rc790208189@nixpkgs.nixlore.dev>
+References: <156078@nixpkgs.nixlore.dev> <156078.rc790208189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156271/commits/88e9324cc109c09ae2d988973d275b6174dc4864
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156078#discussion_r790234347
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gradient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+> @@ -1,97 +1,68 @@
+> [...]
+> -    inherit (stdenv.hostPlatform) system;
+> -  };
+> -  webuiNode = import ./webui/webui {
+> -    inherit pkgs;
+> -    nodejs = nodejs-14_x;
+> -    inherit (stdenv.hostPlatform) system;
+> -  };
+> +  webuiWorkspace = yarn2nix-moretea.mkYarnWorkspace {
 
-diff --git a/pkgs/development/python-modules/gradient/default.nix b/pkgs/development/python-modules/gradient/default.nix
-index 026c61fc6157..8daa95c53b86 100644
---- a/pkgs/development/python-modules/gradient/default.nix
-+++ b/pkgs/development/python-modules/gradient/default.nix
-@@ -23,12 +23,12 @@
- 
- buildPythonPackage rec {
-   pname = "gradient";
--  version = "1.9.1";
-+  version = "1.10.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zimOh4bc9EQGpqMky/etwnAF04onJ2m/KAl29IaAeAY=";
-+    hash = "sha256-wLdxU+PSREmTlX51scazmTC+U/mE95sSpfaUgHb8/Oc=";
-   };
- 
-   postPatch = ''
+It does, but I'm not sure why... I'll look into it some more when I run out of other ideas on how to build this.
