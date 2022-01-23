@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mariadb: support multiple versions
-Date: Sun, 23 Jan 2022 00:34:49 +0000
-Message-ID: <149684.c1019384452@nixpkgs.nixlore.dev>
-In-Reply-To: <149684@nixpkgs.nixlore.dev>
-References: <149684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpsm2: 11.2.185 -> 11.2.203
+Date: Sun, 23 Jan 2022 12:21:17 +0000
+Message-ID: <149893.merged.1642940477@nixpkgs.nixlore.dev>
+In-Reply-To: <149893@nixpkgs.nixlore.dev>
+References: <149893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149684#issuecomment-1019384452
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149893
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🎉 
-
-Thanks everyone!
+Merged into staging as c6d51e27603d84680119e6bc9bcd27a5d6c9af45.
