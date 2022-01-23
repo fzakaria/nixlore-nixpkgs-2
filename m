@@ -1,37 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.webargs: 8.0.1 -> 8.1.0
-Date: Sun, 23 Jan 2022 03:15:39 +0000
-Message-ID: <156254.patch.e00e4f541a77@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.websocket-client: 1.2.2 -> 1.2.3
+Date: Sun, 23 Jan 2022 03:15:40 +0000
+Message-ID: <156254.patch.9c22c21b074a@nixpkgs.nixlore.dev>
 In-Reply-To: <156254@nixpkgs.nixlore.dev>
 References: <156254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/e00e4f541a77a53ad58da5384d6b86fcbe880498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/9c22c21b074a0fc8218fac628e1ca93639311410
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/webargs/default.nix | 4 ++--
+ pkgs/development/python-modules/websocket-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/webargs/default.nix b/pkgs/development/python-modules/webargs/default.nix
-index e92b47d20933..31cedc7b4032 100644
---- a/pkgs/development/python-modules/webargs/default.nix
-+++ b/pkgs/development/python-modules/webargs/default.nix
-@@ -4,12 +4,12 @@
+diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
+index 9622f10168f1..116f45f16dd3 100644
+--- a/pkgs/development/python-modules/websocket-client/default.nix
++++ b/pkgs/development/python-modules/websocket-client/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "webargs";
--  version = "8.0.1";
-+  version = "8.1.0";
-   disabled = isPy27;
+   pname = "websocket-client";
+-  version = "1.2.2";
++  version = "1.2.3";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "bcce022250ee97cfbb0ad07b02388ac90a226ef4b479ec84317152345a565614";
-+    sha256 = "f1f0b7f054a22263cf750529fc0926709ca47da9a2c417d423ad88d9fa6a5d33";
+-    sha256 = "21861f8645eb5725d1becfe86d7e7ae1a31d98b72556f9d44fcc5100976353cf";
++    sha256 = "1315816c0acc508997eb3ae03b9d3ff619c9d12d544c9a9b553704b1cc4f6af5";
    };
  
-   pythonImportsCheck = [
+   propagatedBuildInputs = [
