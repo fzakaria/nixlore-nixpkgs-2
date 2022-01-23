@@ -1,41 +1,37 @@
-From: "neirenoir" <neirenoir@users.noreply.github.com>
+From: "neirenoir" <blacktaypngs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Bumped ledger-live-desktop version to 2.37.1
-Date: Sun, 23 Jan 2022 03:25:07 +0000
-Message-ID: <156257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Bumped ledger-live-desktop version to 2.37.1
+Date: Sun, 23 Jan 2022 03:25:08 +0000
+Message-ID: <156257.patch.6ccb43bc6764@nixpkgs.nixlore.dev>
+In-Reply-To: <156257@nixpkgs.nixlore.dev>
+References: <156257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156257/commits/6ccb43bc6764ce9626b864a9bbe41d15bb8919d3
 X-GitHub-Login: neirenoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It keeps prompting me to update Ledger Live, but it won't let me update the Ledger's firmware until I do so.
-
-###### Things done
-Bumped version to 2.37.1
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156257
-base-commit: d5fada644cba5033c2a7303da56969076374c3c0
+ pkgs/applications/blockchains/ledger-live-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+index 908ace89db55..0263c8569219 100644
+--- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
++++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+@@ -2,12 +2,12 @@
+ 
+ let
+   pname = "ledger-live-desktop";
+-  version = "2.36.3";
++  version = "2.37.1";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/LedgerHQ/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
+-    hash = "sha256:1sxsr70nm86fyx2m3wf694x1p6kvmkwxw6fqnslpbyjpyi9x73cd";
++    hash = "sha256:4a36a06d926e93ba0f29c7693ad4c76c78241e1d2d1fb582c365e94ffd8e896a";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
