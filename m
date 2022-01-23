@@ -1,63 +1,32 @@
-From: "Philipp Woelfel" <woelfel@ucalgary.ca>
+From: "Philipp Woelfel" <philipp.woelfel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] Added longDescription
-Date: Sun, 23 Jan 2022 08:00:26 +0000
-Message-ID: <156274.patch.4a1809708e27@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] Update pkgs/applications/misc/pdfstudio/common.nix
+Date: Sun, 23 Jan 2022 08:00:27 +0000
+Message-ID: <156274.patch.c944500f4e77@nixpkgs.nixlore.dev>
 In-Reply-To: <156274@nixpkgs.nixlore.dev>
 References: <156274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156274/commits/4a1809708e27229f1aa70b18481a8252403adfa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156274/commits/c944500f4e7726a20078fa038def8e11dbad7094
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Ivv <41924494+IvarWithoutBones@users.noreply.github.com>
 ---
- pkgs/applications/misc/pdfstudio/common.nix  | 2 ++
- pkgs/applications/misc/pdfstudio/default.nix | 6 ++++++
- 2 files changed, 8 insertions(+)
+ pkgs/applications/misc/pdfstudio/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/pdfstudio/common.nix b/pkgs/applications/misc/pdfstudio/common.nix
-index c4c4436e7ad4..aa68e9a331d6 100644
+index aa68e9a331d6..943e1ce8b6b0 100644
 --- a/pkgs/applications/misc/pdfstudio/common.nix
 +++ b/pkgs/applications/misc/pdfstudio/common.nix
-@@ -3,6 +3,7 @@
- , year
- , version
- , desktopName
-+, longDescription
- , buildFHSUserEnv
- , extraBuildInputs ? []
- , stdenv
-@@ -90,6 +91,7 @@ buildFHSUserEnv {
-   meta = with lib; {
-     homepage = "https://www.qoppa.com/${pname}/";
-     description = "An easy to use, full-featured PDF editing software";
-+    longDescription = longDescription;
-     license = licenses.unfree;
-     platforms = platforms.linux;
-     mainProgram = pname;
-diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
-index b56fb9129512..2836f119088a 100644
---- a/pkgs/applications/misc/pdfstudio/default.nix
-+++ b/pkgs/applications/misc/pdfstudio/default.nix
-@@ -10,6 +10,9 @@
-     year = "2021";
-     version = "${year}.1.2";
-     desktopName = "PDF Studio";
-+    longDescription = ''
-+    PDF Studio is an easy to use, full-featured PDF editing software. This is the standard/pro edition, which requires a license. For the free PDF Studio Viewer see the package pdfstudioviewer.
-+    '';
-     extraBuildInputs = [
-       libgccjit #for libstdc++.so.6 and libgomp.so.1
+@@ -47,7 +47,7 @@ let
+       })
      ];
-@@ -26,6 +29,9 @@
-     year = "2021";
-     version = "${year}.1.2";
-     desktopName = "PDF Studio Viewer";
-+    longDescription = ''
-+    PDF Studio Viewer is an easy to use, full-featured PDF editing software. This is the free edition. For the standard/pro edition, see the package pdfstudio.
-+    '';
-     src = fetchurl {
-       url = "https://download.qoppa.com/${pname}/v${year}/PDFStudioViewer_v${
-           builtins.replaceStrings [ "." ] [ "_" ] version
+ 
+-    unpackPhase = "dpkg-deb -x $src .";
++    unpackCmd = "dpkg-deb -x $src ./${pname}-${version}";
+     dontBuild = true;
+ 
+     postPatch = ''
