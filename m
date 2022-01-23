@@ -1,18 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
-Date: Sun, 23 Jan 2022 01:55:13 +0000
-Message-ID: <156192.c1019394398@nixpkgs.nixlore.dev>
-In-Reply-To: <156192@nixpkgs.nixlore.dev>
-References: <156192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hqplayerd: 4.28.2-76 -> 4.29.1-80
+Date: Sun, 23 Jan 2022 02:04:34 +0000
+Message-ID: <156204.merged.1642903474@nixpkgs.nixlore.dev>
+In-Reply-To: <156204@nixpkgs.nixlore.dev>
+References: <156204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#issuecomment-1019394398
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156204
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed `The following builds were skipped because they don't evaluate on x86_64-linux: lipfprint-tod`. Not sure why, builds fine locally.
-
-...ah, that would be because I typed `lip` instead of `lip` (EDIT: oh my god fingers come on) 🙃
-@ofborg build libfprint-tod
+Merged into master as 1e7b9cb2e068690928f93168a12f81b8b9ecf1bc.
