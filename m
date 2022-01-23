@@ -1,15 +1,23 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optifinePackages: init
-Date: Sun, 23 Jan 2022 13:36:47 +0000
-Message-ID: <155442.merged.1642945007@nixpkgs.nixlore.dev>
-In-Reply-To: <155442@nixpkgs.nixlore.dev>
-References: <155442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onionshare: 2.4 -> 2.5
+Date: Sun, 23 Jan 2022 13:42:47 +0000
+Message-ID: <155457.c1019488329@nixpkgs.nixlore.dev>
+In-Reply-To: <155457@nixpkgs.nixlore.dev>
+References: <155457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155442
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155457#issuecomment-1019488329
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c07b988286ebf1d10a1d42e8b0ddb8b076bedc21.
+https://nvd.nist.gov/vuln/detail/CVE-2022-21688
+https://nvd.nist.gov/vuln/detail/CVE-2022-21689
+https://nvd.nist.gov/vuln/detail/CVE-2022-21690
+https://nvd.nist.gov/vuln/detail/CVE-2022-21691
+https://nvd.nist.gov/vuln/detail/CVE-2022-21692
+https://nvd.nist.gov/vuln/detail/CVE-2022-21693
+https://nvd.nist.gov/vuln/detail/CVE-2022-21694
+https://nvd.nist.gov/vuln/detail/CVE-2022-21695
+https://nvd.nist.gov/vuln/detail/CVE-2022-21696
