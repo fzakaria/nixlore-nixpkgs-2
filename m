@@ -1,33 +1,52 @@
-From: "Lara" <lara@uwu.is>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/gitlab: Add additional paths to systemd.tmpfiles.rules
-Date: Sun, 23 Jan 2022 11:23:15 +0000
-Message-ID: <156299.patch.b4826ddfb46d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 14.6.3 -> 14.7.0
+Date: Sun, 23 Jan 2022 11:24:37 +0000
+Message-ID: <156299.c1019464002@nixpkgs.nixlore.dev>
 In-Reply-To: <156299@nixpkgs.nixlore.dev>
 References: <156299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156299/commits/b4826ddfb46d0226143580f3139bd3754b61fd96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156299#issuecomment-1019464002
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the NixOS gitlab test failure since gitlab 14.7.0.
----
- nixos/modules/services/misc/gitlab.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Fails to build: 
+```
+ar: /nix/store/p1i590rgfbcflyafb1zimg7jcaa9dfr8-ruby2.7.5-grpc-1.42.0/lib/ruby/gems/2.7.0/gems/grpc-1.42.0/src/ruby/ext/grpc/libs/opt/libaddress_
+sorting.a: No such file or directory
+make: *** [Makefile:875: /nix/store/p1i590rgfbcflyafb1zimg7jcaa9dfr8-ruby2.7.5-grpc-1.42.0/lib/ruby/gems/2.7.0/gems/grpc-1.42.0/src/ruby/ext/grpc
+/libs/opt/libaddress_sorting.a] Error 1
+ar: /nix/store/p1i590rgfbcflyafb1zimg7jcaa9dfr8-ruby2.7.5-grpc-1.42.0/lib/ruby/gems/2.7.0/gems/grpc-1.42.0/src/ruby/ext/grpc/libs/opt/libre2.a: No such file or directory
+make: *** [Makefile:2408: /nix/store/p1i590rgfbcflyafb1zimg7jcaa9dfr8-ruby2.7.5-grpc-1.42.0/lib/ruby/gems/2.7.0/gems/grpc-1.42.0/src/ruby/ext/grpc/libs/opt/libre2.a] Error 1
+make: Leaving directory '/nix/store/p1i590rgfbcflyafb1zimg7jcaa9dfr8-ruby2.7.5-grpc-1.42.0/lib/ruby/gems/2.7.0/gems/grpc-1.42.0'
+*** extconf.rb failed ***
+Could not create Makefile due to some reason, probably lack of necessary
+libraries and/or headers.  Check the mkmf.log file for more details.  You may
+need configuration options.
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 219155777db9..6f6a9e3110ad 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -1099,7 +1099,9 @@ in {
-       "d ${gitlabConfig.production.shared.path} 0750 ${cfg.user} ${cfg.group} -"
-       "d ${gitlabConfig.production.shared.path}/artifacts 0750 ${cfg.user} ${cfg.group} -"
-       "d ${gitlabConfig.production.shared.path}/lfs-objects 0750 ${cfg.user} ${cfg.group} -"
-+      "d ${gitlabConfig.production.shared.path}/packages 0750 ${cfg.user} ${cfg.group} -"
-       "d ${gitlabConfig.production.shared.path}/pages 0750 ${cfg.user} ${cfg.group} -"
-+      "d ${gitlabConfig.production.shared.path}/terraform_state 0750 ${cfg.user} ${cfg.group} -"
-       "L+ /run/gitlab/config - - - - ${cfg.statePath}/config"
-       "L+ /run/gitlab/log - - - - ${cfg.statePath}/log"
-       "L+ /run/gitlab/tmp - - - - ${cfg.statePath}/tmp"
+Provided configuration options:
+        --with-opt-dir
+        --without-opt-dir
+        --with-opt-include
+        --without-opt-include=${opt-dir}/include
+        --with-opt-lib
+        --without-opt-lib=${opt-dir}/lib
+        --with-make-prog
+        --without-make-prog
+        --srcdir=.
+        --curdir
+        --ruby=/nix/store/f51yp2p28akc8677zlyrwrn35g5j3yg8-ruby-2.7.5/bin/$(RUBY_BASE_NAME)
+
+extconf failed, exit code 1
+
+Gem files will remain installed in /nix/store/p1i590rgfbcflyafb1zimg7jcaa9dfr8-ruby2.7.5-grpc-1.42.0/lib/ruby/gems/2.7.0/gems/grpc-1.42.0 for inspection.
+Results logged to /nix/store/p1i590rgfbcflyafb1zimg7jcaa9dfr8-ruby2.7.5-grpc-1.42.0/lib/ruby/gems/2.7.0/extensions/x86_64-linux/2.7.0/grpc-1.42.0/gem_make.out
+builder for '/nix/store/1mi1719as6p82df3gr5g081m8i2w4ksv-ruby2.7.5-grpc-1.42.0.drv' failed with exit code 1
+cannot build derivation '/nix/store/c6yd6fvc54nlpkgw8xcyks19mnihs58j-gitlab-env-14.7.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ayvy2n5k6gnjm0nlnhy7bs9jiq5hr2sw-gitlab-14.7.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/ayvy2n5k6gnjm0nlnhy7bs9jiq5hr2sw-gitlab-14.7.0.drv' failed
+```
+
+Will need to dig deeper to find the cause for the build failure.
