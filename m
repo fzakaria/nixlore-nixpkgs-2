@@ -1,17 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "gruve-p" <gruve-p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] svt-av1: 0.8.7 -> 0.9.0
-Date: Sun, 23 Jan 2022 17:11:34 +0000
-Message-ID: <156215.r860349117@nixpkgs.nixlore.dev>
-In-Reply-To: <156215@nixpkgs.nixlore.dev>
-References: <156215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Groestlcoin: init at 22.0
+Date: Sun, 23 Jan 2022 17:13:12 +0000
+Message-ID: <156184.rc790305127@nixpkgs.nixlore.dev>
+In-Reply-To: <156184.rc790213990@nixpkgs.nixlore.dev>
+References: <156184@nixpkgs.nixlore.dev> <156184.rc790213990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156215#pullrequestreview-860349117
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184#discussion_r790305127
+X-GitHub-Login: gruve-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/blockchains/groestlcoin/default.nix b/pkgs/applications/blockchains/groestlcoin/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +, zlib
+> +, db53
+> +, sqlite
+> +, qrencode
+> +, qtbase ? null
+> +, qttools ? null
+> +, python3
+> +, withGui
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Done
