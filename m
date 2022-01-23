@@ -1,31 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81: 8.1.1 -> 8.1.2
-Date: Sun, 23 Jan 2022 15:26:11 +0000
-Message-ID: <156179.rc790291996@nixpkgs.nixlore.dev>
-In-Reply-To: <156179.rc790268608@nixpkgs.nixlore.dev>
-References: <156179@nixpkgs.nixlore.dev> <156179.rc790268608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nixos/systemd-boot: fix error output
+Date: Sun, 23 Jan 2022 15:27:57 +0000
+Message-ID: <156331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156179#discussion_r790291996
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156331
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -540,7 +540,15 @@ lib.makeScope pkgs.newScope (self: with self; {
-> [...]
->          }
-> -        { name = "sockets"; doCheck = false; }
-> +        {
-> +          name = "sockets";
-> +          doCheck = false;
-> +          patches = lib.optional (php.version == "8.1.2")
-> +            (fetchpatch {
-> +              url = "https://patch-diff.githubusercontent.com/raw/php/php-src/pull/7981.patch";
+Bot-based backport to `release-21.11`, triggered by a label in #155054.
 
-True.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-However, there is a SHA on the patch, if it changes, we'll get noticed instantely.
-
-But I'm going to follow your advice and update the patch with something better.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156331
+base-commit: a38b4530fc5cc2745c55f620114aab6f7ed47ce2
