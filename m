@@ -1,13 +1,13 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] giara: 0.3 -> 1.0
-Date: Sun, 23 Jan 2022 06:13:24 +0000
-Message-ID: <155137.rc790232479@nixpkgs.nixlore.dev>
-In-Reply-To: <155137.patch.a59d23e2b2ec@nixpkgs.nixlore.dev>
-References: <155137@nixpkgs.nixlore.dev> <155137.patch.a59d23e2b2ec@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jan 2022 07:21:07 +0000
+Message-ID: <155137.rc790237355@nixpkgs.nixlore.dev>
+In-Reply-To: <155137.rc790232479@nixpkgs.nixlore.dev>
+References: <155137@nixpkgs.nixlore.dev> <155137.rc790232479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155137#discussion_r790232479
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155137#discussion_r790237355
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    gtk3
 > +    appstream
 
-Maybe appstream can move to nativeBuildInputs, I guess it is only used to validate metainfo file.
+Ok, thanks ... moved to nativeBuildInputs. Can you explain shortly how can you tell which Inputs to use? or point to documentation. Thanks
