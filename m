@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plocate: add SuperSandro2000 to maintainers
-Date: Sun, 23 Jan 2022 20:37:18 +0000
-Message-ID: <156256.merged.1642970238@nixpkgs.nixlore.dev>
-In-Reply-To: <156256@nixpkgs.nixlore.dev>
-References: <156256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flask-{wtf,admin} fixes
+Date: Sun, 23 Jan 2022 20:40:18 +0000
+Message-ID: <156188.rc790328423@nixpkgs.nixlore.dev>
+In-Reply-To: <156188.patch.39b2cf97a499@nixpkgs.nixlore.dev>
+References: <156188@nixpkgs.nixlore.dev> <156188.patch.39b2cf97a499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156188#discussion_r790328423
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dffbd15cb77617ae1b7dea3088fae555f772049.
+> diff --git a/pkgs/development/python-modules/flask-admin/default.nix b/pkgs/development/python-modules/flask-admin/default.nix
+> @@ -22,9 +23,16 @@
+> [...]
+> +  wtforms2 = wtforms.overridePythonAttrs (old: rec {
+> +    version = "2.3.3";
+> +    src = old.src.override {
+> +      inherit version;
+> +      sha256 = "81195de0ac94fbc8368abbaf9197b88c4f3ffd6c2719b5bf5fc9da744f3d829c";
+> +    };
+> +    doCheck = false;
+> +  });
+
+We shouldn't do this. It will cause issues which will be hard to debug.
