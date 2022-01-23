@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.bsblan: 0.4.1 -> 0.5.0
-Date: Sun, 23 Jan 2022 01:46:46 +0000
-Message-ID: <156246.patch.db3cc2d36ec1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.bsblan: disable on older Python releases
+Date: Sun, 23 Jan 2022 01:46:47 +0000
+Message-ID: <156246.patch.c43ee47d81f2@nixpkgs.nixlore.dev>
 In-Reply-To: <156246@nixpkgs.nixlore.dev>
 References: <156246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156246/commits/db3cc2d36ec1b4023abf1e742a69daa0115ff83e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156246/commits/c43ee47d81f2a7129c8c1576bcdb322622f8a700
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bsblan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bsblan/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/bsblan/default.nix b/pkgs/development/python-modules/bsblan/default.nix
-index f670bebc8ed3..58a3382c18b7 100644
+index 58a3382c18b7..6db952347752 100644
 --- a/pkgs/development/python-modules/bsblan/default.nix
 +++ b/pkgs/development/python-modules/bsblan/default.nix
-@@ -16,13 +16,13 @@
- 
+@@ -8,6 +8,7 @@
+ , pytest-asyncio
+ , pytest-cov
+ , pytest-mock
++, pythonOlder
+ , aiohttp
+ , attrs
+ , cattrs
+@@ -17,6 +18,9 @@
  buildPythonPackage rec {
    pname = "bsblan";
--  version = "0.4.1";
-+  version = "0.5.0";
+   version = "0.5.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
      owner = "liudger";
-     repo = "python-bsblan";
-     rev = "v.${version}";
--    sha256 = "0vyg9vsrs34jahlav83qp2djv81p3ks31qz4qh46zdij2nx7l1fv";
-+    sha256 = "1j41y2njnalcsp1vjqwl508yp3ki82lv8108ijz52hprhrq4fffb";
-   };
+@@ -42,7 +46,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-   propagatedBuildInputs = [
+-  pythonImportsCheck = [ "bsblan" ];
++  pythonImportsCheck = [
++    "bsblan"
++  ];
+ 
+   meta = with lib; {
+     description = "Python client for BSB-Lan";
