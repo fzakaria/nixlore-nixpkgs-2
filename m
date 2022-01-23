@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jira: 3.0.1 -> 3.1.1
-Date: Sun, 23 Jan 2022 10:30:40 +0000
-Message-ID: <155762.r860303828@nixpkgs.nixlore.dev>
-In-Reply-To: <155762@nixpkgs.nixlore.dev>
-References: <155762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Update Raspberry Pi packages
+Date: Sun, 23 Jan 2022 10:35:21 +0000
+Message-ID: <156005.c1019456324@nixpkgs.nixlore.dev>
+In-Reply-To: <156005@nixpkgs.nixlore.dev>
+References: <156005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155762#pullrequestreview-860303828
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156005#issuecomment-1019456324
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already part of #154969.
+Possibly a dupe of #154389? Also, it might be worth adding `arm_boost=1` to the default `config.txt` so newer Pis get a free overclock.
