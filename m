@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] air: 1.27.8 -> 1.27.9
-Date: Sun, 23 Jan 2022 21:09:55 +0000
-Message-ID: <156367.patch.6c1f8ff495b6@nixpkgs.nixlore.dev>
-In-Reply-To: <156367@nixpkgs.nixlore.dev>
-References: <156367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.youtube-search-python: 1.6.0 -> 1.6.1
+Date: Sun, 23 Jan 2022 21:14:56 +0000
+Message-ID: <156359.merged.1642972496@nixpkgs.nixlore.dev>
+In-Reply-To: <156359@nixpkgs.nixlore.dev>
+References: <156359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156367/commits/6c1f8ff495b64efc08f272e56edf87b3224423bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156359
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/air/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/air/default.nix b/pkgs/development/tools/air/default.nix
-index 712f7ad1ca09..66f6bdb37a24 100644
---- a/pkgs/development/tools/air/default.nix
-+++ b/pkgs/development/tools/air/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "air";
--  version = "1.27.8";
-+  version = "1.27.9";
- 
-   src = fetchFromGitHub {
-     owner = "cosmtrek";
-     repo = "air";
-     rev = "v${version}";
--    sha256 = "sha256-CVx4TDDAVIrJ3lnD2AIuxhmTV+/sIA0viX20zFkznNc=";
-+    sha256 = "sha256-8VuCZoAV54TG8MiF6n5O8ZStGujfJ/7w95BYhe5/7dE=";
-   };
- 
--  vendorSha256 = "sha256-dloXz1hiKAQUmSQv1rLbE5vYrZpKAcwakC71AFXWZqM=";
-+  vendorSha256 = "sha256-gUZPX1ymyzf0IuCpK8Nsq2UKPV5f9SAReJ6YxgpxpqE=";
- 
-   subPackages = [ "." ];
- 
+Merged into master as e4d0392a6d44c67a7a84131e37cb078db47e2691.
