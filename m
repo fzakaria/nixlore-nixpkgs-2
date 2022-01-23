@@ -1,12 +1,12 @@
 From: "gruve-p" <gruve-p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Groestlcoin: init at 22.0
-Date: Sun, 23 Jan 2022 21:58:45 +0000
-Message-ID: <156184.rc790336379@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jan 2022 21:59:29 +0000
+Message-ID: <156184.rc790336458@nixpkgs.nixlore.dev>
 In-Reply-To: <156184.rc790311643@nixpkgs.nixlore.dev>
 References: <156184@nixpkgs.nixlore.dev> <156184.rc790311643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184#discussion_r790336379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184#discussion_r790336458
 X-GitHub-Login: gruve-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # See also https://github.com/NixOS/nixpkgs/issues/24256
 > +    ++ optional withGui "QT_PLUGIN_PATH=${qtbase}/${qtbase.qtPluginPrefix}";
 
-Thanks. `optionalString` needed to be changed as well to `lib.optionalString`
+applied
