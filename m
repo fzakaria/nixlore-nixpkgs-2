@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gt: init at 2021-09-30
-Date: Sun, 23 Jan 2022 21:16:11 +0000
-Message-ID: <151919.c1019569150@nixpkgs.nixlore.dev>
-In-Reply-To: <151919@nixpkgs.nixlore.dev>
-References: <151919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: 1.6.1 -> 1.7
+Date: Sun, 23 Jan 2022 22:11:10 +0000
+Message-ID: <151902.c1019577555@nixpkgs.nixlore.dev>
+In-Reply-To: <151902@nixpkgs.nixlore.dev>
+References: <151902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151919#issuecomment-1019569150
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151902#issuecomment-1019577555
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not willing to make stylistic changes not documented in [nixos.org/manual/nixpkgs/stable/#chap-conventions](https://nixos.org/manual/nixpkgs/stable/#chap-conventions) or implemented by an autoformatting tool. Any further material suggestions are welcome :)
+![pre](https://user-images.githubusercontent.com/7075751/150699386-11a8a631-ce95-4ea3-aae0-3138186e327a.png)
 
-That is the stable doc. For contributions we use the unstable doc because we never backport changes to the docs.
-
-Also if you take a look at the lower examples in https://github.com/NixOS/nixpkgs/blob/master/doc/contributing/coding-conventions.chapter.md you will notice that they all have some spacing between the inputs and attributes like your second package has, not the first one. Other than that please squash the commits together to one per package then we can merge.
+Weird glitch I encountered in testing, and I have no idea if it's something that could pop up in the future. Just wanted to share it here, but assuming it was a weird one-of, can't reproduce it now.
