@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-hunter: 0.6.3 -> 0.6.4
-Date: Sun, 23 Jan 2022 20:27:07 +0000
-Message-ID: <156336.c1019560612@nixpkgs.nixlore.dev>
-In-Reply-To: <156336@nixpkgs.nixlore.dev>
-References: <156336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/locate Add support for plocate
+Date: Sun, 23 Jan 2022 20:30:18 +0000
+Message-ID: <156185.rc790327368@nixpkgs.nixlore.dev>
+In-Reply-To: <156185.rc790210248@nixpkgs.nixlore.dev>
+References: <156185@nixpkgs.nixlore.dev> <156185.rc790210248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156336#issuecomment-1019560612
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156185#discussion_r790327368
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
+> @@ -188,24 +190,25 @@ in {
+> [...]
+>      nixpkgs.config = { locate.dbfile = cfg.output; };
+>  
+>      environment.systemPackages = [ cfg.locate ];
+>  
+> -    environment.variables = mkIf (!isMLocate)
+> +    environment.variables = mkIf (!isMorPLocate)
+>        { LOCATE_PATH = cfg.output;
+>        };
+
+> I ended up running nixfmt on the entire file.
+
+Please use nixpkgs-fmt since nixfmt has stupid ideas about line lengths.
