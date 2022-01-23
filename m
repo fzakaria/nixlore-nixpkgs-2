@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.findlib: don't wait configurePhase to set OCAMLFIND_DESTDIR
-Date: Sun, 23 Jan 2022 17:37:57 +0000
-Message-ID: <152276.merged.1642959477@nixpkgs.nixlore.dev>
-In-Reply-To: <152276@nixpkgs.nixlore.dev>
-References: <152276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediathekview: 13.8.0 -> 13.9.1
+Date: Sun, 23 Jan 2022 17:43:11 +0000
+Message-ID: <152116.c1019532817@nixpkgs.nixlore.dev>
+In-Reply-To: <152116@nixpkgs.nixlore.dev>
+References: <152116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152276
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152116#issuecomment-1019532817
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8c347589626168102549b8748844cd5c54346253.
+Are we still waiting for https://github.com/NixOS/nixpkgs/pull/140364 or can this be merged?
