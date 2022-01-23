@@ -1,41 +1,99 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Charlotte_=F0=9F=A6=9D_Delenk?= <lotte@chir.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio-*: 1.1.50->1.1.53
-Date: Sun, 23 Jan 2022 08:29:32 +0000
-Message-ID: <156277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] factorio-*: 1.1.50->1.1.53
+Date: Sun, 23 Jan 2022 08:29:33 +0000
+Message-ID: <156277.patch.5cfcd0b5b28d@nixpkgs.nixlore.dev>
+In-Reply-To: <156277@nixpkgs.nixlore.dev>
+References: <156277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156277/commits/5cfcd0b5b28d3f62c0e6a0a59878613b9f03c4dc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[The game has been updated](https://wiki.factorio.com/Version_history/1.1.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156277
-base-commit: 63db2abf0dad8b1db92985db30328f9b12a1437c
+ pkgs/games/factorio/versions.json | 48 ++++++++++++++++++-------------
+ 1 file changed, 28 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
+index 37dc97d5597b..663dffe24982 100644
+--- a/pkgs/games/factorio/versions.json
++++ b/pkgs/games/factorio/versions.json
+@@ -2,48 +2,56 @@
+   "x86_64-linux": {
+     "alpha": {
+       "experimental": {
+-        "name": "factorio_alpha_x64-1.1.50.tar.xz",
++        "name": "factorio_alpha_x64-1.1.53.tar.xz",
+         "needsAuth": true,
+-        "sha256": "1sb3kvpj3kikr1bvm4si4f3dmj7873dhbz6zj57kin6d5mbmhq4p",
++        "sha256": "1l5sk9rhf4pq9l87w5sv4a1ikqx8rpby5hf4xn7sdsm9mshd3wyw",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.50/alpha/linux64",
+-        "version": "1.1.50"
++        "url": "https://factorio.com/get-download/1.1.53/alpha/linux64",
++        "version": "1.1.53"
+       },
+       "stable": {
+-        "name": "factorio_alpha_x64-1.1.50.tar.xz",
++        "name": "factorio_alpha_x64-1.1.53.tar.xz",
+         "needsAuth": true,
+-        "sha256": "1sb3kvpj3kikr1bvm4si4f3dmj7873dhbz6zj57kin6d5mbmhq4p",
++        "sha256": "1l5sk9rhf4pq9l87w5sv4a1ikqx8rpby5hf4xn7sdsm9mshd3wyw",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.50/alpha/linux64",
+-        "version": "1.1.50"
++        "url": "https://factorio.com/get-download/1.1.53/alpha/linux64",
++        "version": "1.1.53"
+       }
+     },
+     "demo": {
++      "experimental": {
++        "name": "factorio_demo_x64-1.1.53.tar.xz",
++        "needsAuth": false,
++        "sha256": "0m3mk296w4azma2v5z6pay1caqql2jfnlcyyd120laxl4rdg2k76",
++        "tarDirectory": "x64",
++        "url": "https://factorio.com/get-download/1.1.53/demo/linux64",
++        "version": "1.1.53"
++      },
+       "stable": {
+-        "name": "factorio_demo_x64-1.1.50.tar.xz",
++        "name": "factorio_demo_x64-1.1.53.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0i3r21i7s4yzjfqrwf82x87pfjg7d3bhkz3zqi0x398j9bykpw43",
++        "sha256": "0m3mk296w4azma2v5z6pay1caqql2jfnlcyyd120laxl4rdg2k76",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.50/demo/linux64",
+-        "version": "1.1.50"
++        "url": "https://factorio.com/get-download/1.1.53/demo/linux64",
++        "version": "1.1.53"
+       }
+     },
+     "headless": {
+       "experimental": {
+-        "name": "factorio_headless_x64-1.1.50.tar.xz",
++        "name": "factorio_headless_x64-1.1.53.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0j75wbnszhlmyk655b2h8jd1lvmnplq44blixl959hh3lxvqn50m",
++        "sha256": "18ra52h32nhdqxz6vagp9nw3an5pgamariy0ny050xr2xpidw3v1",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.50/headless/linux64",
+-        "version": "1.1.50"
++        "url": "https://factorio.com/get-download/1.1.53/headless/linux64",
++        "version": "1.1.53"
+       },
+       "stable": {
+-        "name": "factorio_headless_x64-1.1.50.tar.xz",
++        "name": "factorio_headless_x64-1.1.53.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0j75wbnszhlmyk655b2h8jd1lvmnplq44blixl959hh3lxvqn50m",
++        "sha256": "18ra52h32nhdqxz6vagp9nw3an5pgamariy0ny050xr2xpidw3v1",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.50/headless/linux64",
+-        "version": "1.1.50"
++        "url": "https://factorio.com/get-download/1.1.53/headless/linux64",
++        "version": "1.1.53"
+       }
+     }
+   }
