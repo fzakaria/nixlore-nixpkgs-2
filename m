@@ -1,80 +1,66 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] staticjinja: add minimal template test
-Date: Sun, 23 Jan 2022 04:29:52 +0000
-Message-ID: <156260.patch.bb6a6bb2a6be@nixpkgs.nixlore.dev>
-In-Reply-To: <156260@nixpkgs.nixlore.dev>
-References: <156260@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_yabridge,_yabridgectl:_3.7.0_=E2=86=92_3.8.0?=
+Date: Sun, 23 Jan 2022 04:32:47 +0000
+Message-ID: <156261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156260/commits/bb6a6bb2a6befd4eab542e48039576f29de12344
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156261
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 937b599abef6af8bbd537297826e75cea37834d5)
----
- .../python-modules/staticjinja/default.nix            |  6 ++++--
- .../staticjinja/test-minimal-template/default.nix     | 11 +++++++++++
- .../test-minimal-template/templates/include           |  1 +
- .../staticjinja/test-minimal-template/templates/index |  1 +
- 4 files changed, 17 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/staticjinja/test-minimal-template/default.nix
- create mode 100644 pkgs/development/python-modules/staticjinja/test-minimal-template/templates/include
- create mode 100644 pkgs/development/python-modules/staticjinja/test-minimal-template/templates/index
+###### Motivation for this change
+Update to the latest version: https://github.com/robbert-vdh/yabridge/releases/tag/3.8.0
 
-diff --git a/pkgs/development/python-modules/staticjinja/default.nix b/pkgs/development/python-modules/staticjinja/default.nix
-index 42a69a5ae707..44cd64821d9d 100644
---- a/pkgs/development/python-modules/staticjinja/default.nix
-+++ b/pkgs/development/python-modules/staticjinja/default.nix
-@@ -12,6 +12,7 @@
- , testVersion
- , tomlkit
- , staticjinja
-+, callPackage
- }:
- 
- buildPythonPackage rec {
-@@ -51,8 +52,9 @@ buildPythonPackage rec {
-     export PATH="$PATH:$out/bin";
-   '';
- 
--  passthru.tests.version = testVersion {
--    package = staticjinja;
-+  passthru.tests = {
-+    version = testVersion { package = staticjinja; };
-+    minimal-template = callPackage ./test-minimal-template {};
-   };
- 
-   meta = with lib; {
-diff --git a/pkgs/development/python-modules/staticjinja/test-minimal-template/default.nix b/pkgs/development/python-modules/staticjinja/test-minimal-template/default.nix
-new file mode 100644
-index 000000000000..e51a619c9e90
---- /dev/null
-+++ b/pkgs/development/python-modules/staticjinja/test-minimal-template/default.nix
-@@ -0,0 +1,11 @@
-+{ stdenv, staticjinja }:
-+
-+stdenv.mkDerivation {
-+  name = "staticjinja-test-minimal-template";
-+  meta.timeout = 30;
-+  buildCommand = ''
-+    ${staticjinja}/bin/staticjinja build --srcpath ${./templates}
-+    grep 'Hello World!' index
-+    touch $out
-+  '';
-+}
-diff --git a/pkgs/development/python-modules/staticjinja/test-minimal-template/templates/include b/pkgs/development/python-modules/staticjinja/test-minimal-template/templates/include
-new file mode 100644
-index 000000000000..216e97ce0822
---- /dev/null
-+++ b/pkgs/development/python-modules/staticjinja/test-minimal-template/templates/include
-@@ -0,0 +1 @@
-+World
-diff --git a/pkgs/development/python-modules/staticjinja/test-minimal-template/templates/index b/pkgs/development/python-modules/staticjinja/test-minimal-template/templates/index
-new file mode 100644
-index 000000000000..03e1043180d8
---- /dev/null
-+++ b/pkgs/development/python-modules/staticjinja/test-minimal-template/templates/index
-@@ -0,0 +1 @@
-+Hello {% include './include' %}!
+This also fixes `libyabridge-from-nix-profiles.patch` to iterate `NIX_PROFILES` in reverse. It ensures that the `libyabridge` in your user profile takes priority over the one in your system profile.
+
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  Tested 64bit VST2 & VST3 versions of [Upright Piano](https://99sounds.sellfy.store/p/8vh6xs) in REAPER.
+
+  Requires configuring an unlimited memlock limit (See https://github.com/robbert-vdh/yabridge/tree/3.7.0#troubleshooting-common-issues)
+
+  For example:
+  ```nix
+  {
+    users.groups.audio = {};
+
+    security.pam.loginLimits = [
+      {
+        domain = "@audio";
+        type = "-";
+        item = "memlock";
+        value = "unlimited";
+      }
+    ];
+
+    users.users.kira = {
+      isNormalUser = true;
+      description = "Kira Bruneau";
+      extraGroups = [ "wheel" "audio" ];
+    };
+  }
+  ```
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156261
+base-commit: 37eb35d1e0dfe5a115e566600332aeffdf018f6a
