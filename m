@@ -1,42 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dune_2: 2.9.1 -> 2.9.2
-Date: Sun, 23 Jan 2022 15:11:29 +0000
-Message-ID: <156329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dune_2: 2.9.1 -> 2.9.2
+Date: Sun, 23 Jan 2022 15:11:30 +0000
+Message-ID: <156329.patch.b9e8c84d9efc@nixpkgs.nixlore.dev>
+In-Reply-To: <156329@nixpkgs.nixlore.dev>
+References: <156329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156329/commits/b9e8c84d9efc0ded12cb292b1aad56ec61674097
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 https://github.com/ocaml/dune/releases/tag/2.9.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156329
-base-commit: fbe1ed2f8a5dbd36a93545a3bbbd0f3964d7ac33
+ pkgs/development/tools/ocaml/dune/2.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/dune/2.nix b/pkgs/development/tools/ocaml/dune/2.nix
+index f80fabedebe4..c55aae7878ef 100644
+--- a/pkgs/development/tools/ocaml/dune/2.nix
++++ b/pkgs/development/tools/ocaml/dune/2.nix
+@@ -6,11 +6,11 @@ else
+ 
+ stdenv.mkDerivation rec {
+   pname = "dune";
+-  version = "2.9.1";
++  version = "2.9.2";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
+-    sha256 = "09lzq04b642iy0ljp59p32lgk3q8iphjh8fkdp69q29l5frgwx5k";
++    url = "https://github.com/ocaml/dune/releases/download/${version}/dune-site-${version}.tbz";
++    sha256 = "sha256-uOfMUH+5eLRfb9yDnysyAdLB5hHkqOlyyMjP2FIudEc=";
+   };
+ 
+   nativeBuildInputs = [ ocaml findlib ];
