@@ -1,15 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] stdenv: move overriden stdenv in closure
-Date: Sat, 22 Jan 2022 15:43:21 +0000
-Message-ID: <154652.merged.1642866201@nixpkgs.nixlore.dev>
-In-Reply-To: <154652@nixpkgs.nixlore.dev>
-References: <154652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.grapheme: init at 0.6.0
+Date: Sun, 23 Jan 2022 11:12:09 +0000
+Message-ID: <154570.rc790261304@nixpkgs.nixlore.dev>
+In-Reply-To: <154570.rc782356450@nixpkgs.nixlore.dev>
+References: <154570@nixpkgs.nixlore.dev> <154570.rc782356450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154652
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154570#discussion_r790261304
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as b2d0283ab12dea492cd1453b9a99e0580c29318a.
+> diff --git a/pkgs/development/python-modules/grapheme/default.nix b/pkgs/development/python-modules/grapheme/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  version = "0.6.0";
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1jiwc3w05c8kh22s3zk7a8km8na3plqc5zimb2qcyxxy3grbkhj4";
+> +  };
+
+Perhaps we get tags.
+
+https://github.com/alvinlindstam/grapheme/issues/18
