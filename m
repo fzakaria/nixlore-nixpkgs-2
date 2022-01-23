@@ -1,29 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] systemd: 249 -> 250
-Date: Sun, 23 Jan 2022 18:08:51 +0000
-Message-ID: <156096.rc790311246@nixpkgs.nixlore.dev>
-In-Reply-To: <156096.rc790301959@nixpkgs.nixlore.dev>
-References: <156096@nixpkgs.nixlore.dev> <156096.rc790301959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] imlib2: 1.7.3 -> 1.7.5
+Date: Sun, 23 Jan 2022 18:11:48 +0000
+Message-ID: <156187.c1019538081@nixpkgs.nixlore.dev>
+In-Reply-To: <156187@nixpkgs.nixlore.dev>
+References: <156187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156096#discussion_r790311246
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156187#issuecomment-1019538081
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-> @@ -59,6 +61,21 @@ In addition to numerous new and upgraded packages, this release has the followin
-> [...]
-> +  the `WireGuard` section within each of your netdev definitions.
-> +  For example like this:
-> +  ```nix
-> +  {
-> +    systemd.network.netdev.my-wireguard-interface = {
-> +      wireguardConfig.RouteTable = "off";
-> +    };
-> +  }
+So `giblib` is a dead project (no more website, no sources) and the only thing depending on it (`scrot`) was updated upstream to use `imlib2` directly and drop the dependency.
 
-it does contain 250.3
-
-I squashed all of the bumps together
+So `scrot` is updated and `giblib` is removed from nixpkgs.
