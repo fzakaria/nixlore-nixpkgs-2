@@ -1,35 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.smmap: 4.0.0 -> 5.0.0
-Date: Sun, 23 Jan 2022 03:15:04 +0000
-Message-ID: <156254.patch.fa08ea6a19a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.sphinx-jinja: 1.1.1 -> 1.4.0
+Date: Sun, 23 Jan 2022 03:15:05 +0000
+Message-ID: <156254.patch.4362f8c3abf8@nixpkgs.nixlore.dev>
 In-Reply-To: <156254@nixpkgs.nixlore.dev>
 References: <156254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/fa08ea6a19a2cee42aa8bdf85ea9e17a84bc1a32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/4362f8c3abf89ca518d0588a6022058fb1c936b0
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/smmap/default.nix | 4 ++--
+ pkgs/development/python-modules/sphinx-jinja/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smmap/default.nix b/pkgs/development/python-modules/smmap/default.nix
-index 800cf0842582..5e8344e3d637 100644
---- a/pkgs/development/python-modules/smmap/default.nix
-+++ b/pkgs/development/python-modules/smmap/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/development/python-modules/sphinx-jinja/default.nix b/pkgs/development/python-modules/sphinx-jinja/default.nix
+index 6f721ad1a8f6..7f5ea8c4241a 100644
+--- a/pkgs/development/python-modules/sphinx-jinja/default.nix
++++ b/pkgs/development/python-modules/sphinx-jinja/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "smmap";
--  version = "4.0.0";
-+  version = "5.0.0";
+   pname = "sphinx-jinja";
+-  version = "1.1.1";
++  version = "1.4.0";
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7e65386bd122d45405ddf795637b7f7d2b532e7e401d46bbe3fb49b9986d5182";
-+    sha256 = "c840e62059cd3be204b0c9c9f74be2c09d5648eddd4580d9314c3ecde0b30936";
+-    sha256 = "0hz13vc65zi4zmay40nz8wzxickv1q9zzl6x03qc7rvvapz0c91p";
++    sha256 = "e6614d986c0289cb85b016c25eb8cb9781ceb841e70bee639c5123f39ad90b38";
    };
  
-   checkInputs = [ nosexcover ];
+   buildInputs = [ pbr ];
