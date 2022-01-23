@@ -1,27 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gt: init at 2021-09-30
-Date: Sun, 23 Jan 2022 21:09:50 +0000
-Message-ID: <151919.rc790331433@nixpkgs.nixlore.dev>
-In-Reply-To: <151919.rc775007629@nixpkgs.nixlore.dev>
-References: <151919@nixpkgs.nixlore.dev> <151919.rc775007629@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jan 2022 21:16:11 +0000
+Message-ID: <151919.c1019569150@nixpkgs.nixlore.dev>
+In-Reply-To: <151919@nixpkgs.nixlore.dev>
+References: <151919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151919#discussion_r790331433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151919#issuecomment-1019569150
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/gt/default.nix b/pkgs/os-specific/linux/gt/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +};
-> +in stdenv.mkDerivation {
-> +  pname = "gt";
-> +  version = "2021-09-30";
-> +  src = repo + "/source";
-> +  preConfigure = ''
-> +    cmakeFlagsArray+=("-DBASH_COMPLETION_COMPLETIONSDIR=$out/share/bash-completions/completions")
-> +  '';
+> I'm not willing to make stylistic changes not documented in [nixos.org/manual/nixpkgs/stable/#chap-conventions](https://nixos.org/manual/nixpkgs/stable/#chap-conventions) or implemented by an autoformatting tool. Any further material suggestions are welcome :)
 
-The string has no quoting issues and bash arrays should only be used if it can't be done with nix.
+That is the stable doc. For contributions we use the unstable doc because we never backport changes to the docs.
+
+Also if you take a look at the lower examples in https://github.com/NixOS/nixpkgs/blob/master/doc/contributing/coding-conventions.chapter.md you will notice that they all have some spacing between the inputs and attributes like your second package has, not the first one. Other than that please squash the commits together to one per package then we can merge.
