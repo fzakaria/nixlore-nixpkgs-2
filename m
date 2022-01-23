@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydrive2: init at 1.10.0
-Date: Sun, 23 Jan 2022 19:33:45 +0000
-Message-ID: <156195.merged.1642966425@nixpkgs.nixlore.dev>
-In-Reply-To: <156195@nixpkgs.nixlore.dev>
-References: <156195@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.mingw32.stdenv.cc provides slightly incomplete linking environment: `cannot find -lmcfgthread`
+Date: Sun, 23 Jan 2022 19:35:15 +0000
+Message-ID: <156343.c1019552436@nixpkgs.nixlore.dev>
+In-Reply-To: <156343@nixpkgs.nixlore.dev>
+References: <156343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156195
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156343#issuecomment-1019552436
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 005fba8a0e4b3304b766afda1dd5324a25e48ae7.
+The following workaround seems to be enough to get working `cc`:
+
+```nix
+pkgsCross.mingw32.stdenv.cc.override ({
+  extraBuildCommands = ''printf '%s' '-L${pkgsCross.mingw32.windows.mcfgthreads}/lib' >> $out/nix-support/cc-ldflags'';
+})
+```
