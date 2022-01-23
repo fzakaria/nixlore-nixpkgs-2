@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snarkos: init at 2021-01-21
-Date: Sun, 23 Jan 2022 15:21:03 +0000
-Message-ID: <156209.merged.1642951263@nixpkgs.nixlore.dev>
-In-Reply-To: <156209@nixpkgs.nixlore.dev>
-References: <156209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.afsapi: 0.2.0 -> 0.2.1
+Date: Sun, 23 Jan 2022 15:21:19 +0000
+Message-ID: <156247.merged.1642951279@nixpkgs.nixlore.dev>
+In-Reply-To: <156247@nixpkgs.nixlore.dev>
+References: <156247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156209
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156247
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deaf36f4c68b4d9537d071e821706480d31a12e5.
+Merged into master as ecc09898a070af3d07c7da6dd2ef647dfa7b9f63.
