@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] h2: 1.4.199 -> 2.1.210
-Date: Sun, 23 Jan 2022 04:49:43 +0000
-Message-ID: <155436.rc790220696@nixpkgs.nixlore.dev>
-In-Reply-To: <155436.rc786341620@nixpkgs.nixlore.dev>
-References: <155436@nixpkgs.nixlore.dev> <155436.rc786341620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giara: 0.3 -> 1.0
+Date: Sun, 23 Jan 2022 06:13:24 +0000
+Message-ID: <155137.rc790232479@nixpkgs.nixlore.dev>
+In-Reply-To: <155137.patch.a59d23e2b2ec@nixpkgs.nixlore.dev>
+References: <155137@nixpkgs.nixlore.dev> <155137.patch.a59d23e2b2ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155436#discussion_r790220696
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155137#discussion_r790232479
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/h2/default.nix b/pkgs/servers/h2/default.nix
-> @@ -2,13 +2,15 @@
+> diff --git a/pkgs/applications/networking/giara/default.nix b/pkgs/applications/networking/giara/default.nix
+> @@ -25,24 +27,25 @@ python3.pkgs.buildPythonApplication rec {
 > [...]
+>      ninja
+> -    wrapGAppsHook
+> +    wrapGAppsHook4
+>    ];
 >  
-> -  version = "1.4.199";
-> +  version = "2.1.210";
->  
->    src = fetchzip {
-> -    url = "https://h2database.com/h2-2019-03-13.zip";
-> -    sha256 = "0pdvbnx7nqfqs7x1zkwz2q34331l55jknpk6arf6dksvnd71hinj";
-> +    url = "https://github.com/h2database/h2database/releases/download/version-2.1.210/h2-2022-01-17.zip";
+>    buildInputs = [
+> -    gtk3
+> +    appstream
 
-```suggestion
-    url = "https://github.com/h2database/h2database/releases/download/version-${version}/h2-2022-01-17.zip";
-```
+Maybe appstream can move to nativeBuildInputs, I guess it is only used to validate metainfo file.
