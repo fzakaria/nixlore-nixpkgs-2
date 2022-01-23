@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] prometheus: 2.30.3 -> 2.33.3
-Date: Sun, 23 Jan 2022 03:07:02 +0000
-Message-ID: <156078.rc790208189@nixpkgs.nixlore.dev>
-In-Reply-To: <156078.patch.8c60c4e69bc6@nixpkgs.nixlore.dev>
-References: <156078@nixpkgs.nixlore.dev> <156078.patch.8c60c4e69bc6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: drop awscli build dependency
+Date: Sun, 23 Jan 2022 03:07:20 +0000
+Message-ID: <156076.merged.1642907240@nixpkgs.nixlore.dev>
+In-Reply-To: <156076@nixpkgs.nixlore.dev>
+References: <156076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156078#discussion_r790208189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156076
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-> @@ -1,97 +1,68 @@
-> [...]
-> -    inherit (stdenv.hostPlatform) system;
-> -  };
-> -  webuiNode = import ./webui/webui {
-> -    inherit pkgs;
-> -    nodejs = nodejs-14_x;
-> -    inherit (stdenv.hostPlatform) system;
-> -  };
-> +  webuiWorkspace = yarn2nix-moretea.mkYarnWorkspace {
-
-I think that breaks eval.
+Merged into master as dc98fa6bd9508747445e1f32e98e9442c3c98c49.
