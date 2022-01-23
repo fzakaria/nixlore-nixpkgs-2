@@ -1,17 +1,15 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wluma: 4.0.0 -> 4.1.0
-Date: Sun, 23 Jan 2022 22:41:17 +0000
-Message-ID: <156112.c1019582590@nixpkgs.nixlore.dev>
-In-Reply-To: <156112@nixpkgs.nixlore.dev>
-References: <156112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] samba 4.15.1 -> 4.15.3
+Date: Sun, 23 Jan 2022 22:42:21 +0000
+Message-ID: <156219.c1019582761@nixpkgs.nixlore.dev>
+In-Reply-To: <156219@nixpkgs.nixlore.dev>
+References: <156219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156112#issuecomment-1019582590
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156219#issuecomment-1019582761
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just a status update: I am still working on packaging `marked-man` (having encountered some issues along the way). Once it's done, I was thinking of opening a new PR to correct this issue, would that be the best way of handling this situation?
-
-Sounds good
+Channel doesn't advance until the full rebuild finishes and critical jobs pass; that holds regardless of where we merge.
