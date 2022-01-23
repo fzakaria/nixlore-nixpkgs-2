@@ -1,37 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.pytest-httpbin: fix src
-Date: Sun, 23 Jan 2022 03:16:15 +0000
-Message-ID: <156254.patch.93acc1fd8d1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.josepy: cleanup
+Date: Sun, 23 Jan 2022 03:16:16 +0000
+Message-ID: <156254.patch.46eef09d3ca6@nixpkgs.nixlore.dev>
 In-Reply-To: <156254@nixpkgs.nixlore.dev>
 References: <156254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/93acc1fd8d1bea800e3df4918475ef0e0b85a030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/46eef09d3ca6ca0cba4a4888c0a67c951b7aaa83
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pytest-httpbin/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/josepy/default.nix         | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-httpbin/default.nix b/pkgs/development/python-modules/pytest-httpbin/default.nix
-index 4b356c672587..0069eb6f179e 100644
---- a/pkgs/development/python-modules/pytest-httpbin/default.nix
-+++ b/pkgs/development/python-modules/pytest-httpbin/default.nix
-@@ -12,9 +12,11 @@ buildPythonPackage rec {
-   pname = "pytest-httpbin";
-   version = "1.0.1";
+diff --git a/pkgs/development/python-modules/josepy/default.nix b/pkgs/development/python-modules/josepy/default.nix
+index 2cd81d4cba01..140b65c73772 100644
+--- a/pkgs/development/python-modules/josepy/default.nix
++++ b/pkgs/development/python-modules/josepy/default.nix
+@@ -1,28 +1,25 @@
+ { lib
+-, fetchPypi
+ , buildPythonPackage
+ , cryptography
++, fetchPypi
+ , pyopenssl
+-, setuptools
+-, mock
+ , pytestCheckHook
++, pythonOlder
++, setuptools
+ }:
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "9f73320f97d33cc20bc8a08cb945372948de51402559e87e74e92c56b48da0d7";
-+  src = fetchFromGitHub {
-+    owner = "kevin1024";
-+    repo = "pytest-httpbin";
-+    rev = "v${version}";
-+    hash = "sha256-Vngd8Vum96+rdG8Nz1+aHrO6WZjiAz+0CeIovaH8N+s=";
+ buildPythonPackage rec {
+   pname = "josepy";
+   version = "1.12.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "267004a64f08c016cd54b7aaf7c323fa3ef3679fb62f4b086cd56448d0fecb25";
    };
  
-   buildInputs = [
+-  postPatch = ''
+-    # remove coverage flags
+-    sed -i '/addopts/d' pytest.ini
+-    sed -i '/flake8-ignore/d' pytest.ini
+-  '';
+-
+   propagatedBuildInputs = [
+     pyopenssl
+     cryptography
+@@ -30,15 +27,22 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    mock
+     pytestCheckHook
+   ];
+ 
++  postPatch = ''
++    substituteInPlace pytest.ini \
++      --replace " --flake8 --cov-report xml --cov-report=term-missing --cov=josepy --cov-config .coveragerc" ""
++  '';
++
++  pythonImportsCheck = [
++    "josepy"
++  ];
++
+   meta = with lib; {
+     description = "JOSE protocol implementation in Python";
+     homepage = "https://github.com/jezdez/josepy";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [  ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+-
