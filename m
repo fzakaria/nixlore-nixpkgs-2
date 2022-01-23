@@ -1,27 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sigrok: init at 0.5.1
-Date: Sun, 23 Jan 2022 12:54:33 +0000
-Message-ID: <155625.rc790272621@nixpkgs.nixlore.dev>
-In-Reply-To: <155625.patch.b876a7e5493c@nixpkgs.nixlore.dev>
-References: <155625@nixpkgs.nixlore.dev> <155625.patch.b876a7e5493c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.58 -> 0.0.59
+Date: Sun, 23 Jan 2022 12:55:11 +0000
+Message-ID: <155798.r860319005@nixpkgs.nixlore.dev>
+In-Reply-To: <155798@nixpkgs.nixlore.dev>
+References: <155798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155625#discussion_r790272621
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155798#pullrequestreview-860319005
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sigrok/default.nix b/pkgs/development/python-modules/sigrok/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +, pythonCatchConflictsHook
-> +, swig
-> +, setuptools
-> +, numpy
-> +, pygobject3
-> +}:
-> +
-> +# build libsgirok plus its Python bindings. Unfortunately it does not appear
+Approved.
 
-> libsgirok
+I am unable to test the changes as I don't have access to an Apple machine, but this looks fine to me.
+
+Reviewed-by: ldesgoui <ldesgoui@users.noreply.github.com>
