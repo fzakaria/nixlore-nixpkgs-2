@@ -1,37 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.ipympl: 0.8.5 -> 0.8.7
-Date: Sun, 23 Jan 2022 03:15:49 +0000
-Message-ID: <156255.patch.d8f4d44f1a69@nixpkgs.nixlore.dev>
-In-Reply-To: <156255@nixpkgs.nixlore.dev>
-References: <156255@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.zipp: 3.6.0 -> 3.7.0
+Date: Sun, 23 Jan 2022 03:15:50 +0000
+Message-ID: <156254.patch.b1129e74e13a@nixpkgs.nixlore.dev>
+In-Reply-To: <156254@nixpkgs.nixlore.dev>
+References: <156254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156255/commits/d8f4d44f1a6934609e14b690f9ba16260188d1db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/b1129e74e13a7b11e00d3e43cce1207cdc3c1e48
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipympl/default.nix | 4 ++--
+ pkgs/development/python-modules/zipp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipympl/default.nix b/pkgs/development/python-modules/ipympl/default.nix
-index 050abc4ea25b..3644442f7ada 100644
---- a/pkgs/development/python-modules/ipympl/default.nix
-+++ b/pkgs/development/python-modules/ipympl/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
+index dc30128c9ead..8d03083446cf 100644
+--- a/pkgs/development/python-modules/zipp/default.nix
++++ b/pkgs/development/python-modules/zipp/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "ipympl";
--  version = "0.8.5";
-+  version = "0.8.7";
-   format = "wheel";
+   pname = "zipp";
+-  version = "3.6.0";
++  version = "3.7.0";
  
    src = fetchPypi {
-     inherit pname version format;
--    sha256 = "120a084d84e6a6a00fc39c73e10345dcd9855efb3fa6e774f3e72057a866715c";
-+    sha256 = "11c3d01f0555f855c51a960964e3ab4dff38e6ccd1a4695205fe250341a9eb99";
+     inherit pname version;
+-    sha256 = "71c644c5369f4a6e07636f0aa966270449561fcea2e3d6747b8d23efaa9d7832";
++    sha256 = "9f50f446828eb9d45b267433fd3e9da8d801f614129124863f9c51ebceafb87d";
    };
  
- 
+   nativeBuildInputs = [ setuptools-scm ];
