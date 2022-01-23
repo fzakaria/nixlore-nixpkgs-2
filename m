@@ -1,33 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] systemd: 249 -> 250
+Subject: Re: [PATCH 0/1] mblock-mlink: init at 1.2.0
 Date: Sun, 23 Jan 2022 21:19:37 +0000
-Message-ID: <156096.rc790332372@nixpkgs.nixlore.dev>
-In-Reply-To: <156096.rc790302093@nixpkgs.nixlore.dev>
-References: <156096@nixpkgs.nixlore.dev> <156096.rc790302093@nixpkgs.nixlore.dev>
+Message-ID: <156189.merged.1642972777@nixpkgs.nixlore.dev>
+In-Reply-To: <156189@nixpkgs.nixlore.dev>
+References: <156189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156096#discussion_r790332372
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156189
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -123,7 +126,14 @@ assert withHomed -> withCryptsetup;
-> [...]
-> +  wantGcrypt = withResolved || withImportd;
-> +  version = "250.3";
-> +
-> +  # Bump this variable on every (major) version change. See below (in the meson options list) for why.
-> +  # command:
-> +  #  $ curl -s https://api.github.com/repos/systemd/systemd/releases/latest | \
-> +  #     jq '.created_at|strptime("%Y-%m-%dT%H:%M:%SZ")|mktime'
-> +  releaseTimestamp = "1640290180";
-
-Let's remove the commented-out
-
-```
-# "-Dtime-epoch=1"
-```
-
-from L480 though.
+Merged into master as 4412afa17273d83aa25a5dc0277d63b6e0006352.
