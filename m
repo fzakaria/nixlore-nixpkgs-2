@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "klausagnoletti" <klausagnoletti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: 2.52.4 -> 2.52.5
-Date: Sun, 23 Jan 2022 07:05:22 +0000
-Message-ID: <156043.c1019428216@nixpkgs.nixlore.dev>
-In-Reply-To: <156043@nixpkgs.nixlore.dev>
-References: <156043@nixpkgs.nixlore.dev>
+Subject: Re: add crowdsec packages (agents and bouncer)
+Date: Sun, 23 Jan 2022 08:06:15 +0000
+Message-ID: <155822.c1019434840@nixpkgs.nixlore.dev>
+In-Reply-To: <155822@nixpkgs.nixlore.dev>
+References: <155822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156043#issuecomment-1019428216
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155822#issuecomment-1019434840
+X-GitHub-Login: klausagnoletti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(builds happily for me, macos 10.15)
+No problem. Feel free to join our [Discord](https://discord.gg/wGN7ShmEE8) to ask for help from our community.
