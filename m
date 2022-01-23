@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: The unique option `system.build.installBootLoader' is defined multiple times.
-Date: Sun, 23 Jan 2022 22:27:41 +0000
-Message-ID: <156373.c1019580477@nixpkgs.nixlore.dev>
-In-Reply-To: <156373@nixpkgs.nixlore.dev>
-References: <156373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wluma: 4.0.0 -> 4.1.0
+Date: Sun, 23 Jan 2022 22:31:38 +0000
+Message-ID: <156112.c1019581122@nixpkgs.nixlore.dev>
+In-Reply-To: <156112@nixpkgs.nixlore.dev>
+References: <156112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156373#issuecomment-1019580477
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156112#issuecomment-1019581122
+X-GitHub-Login: jmc-figueira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I never said it was clear!
+Just a status update: I am still working on packaging `marked-man` (having encountered some issues along the way). Once it's done, I was thinking of opening a new PR to correct this issue, would that be the best way of handling this situation?
