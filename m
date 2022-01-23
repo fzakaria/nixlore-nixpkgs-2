@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pymsteams: 0.2.0 -> 0.2.1
-Date: Sun, 23 Jan 2022 08:36:42 +0000
-Message-ID: <156262.r860292078@nixpkgs.nixlore.dev>
-In-Reply-To: <156262@nixpkgs.nixlore.dev>
-References: <156262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
+Date: Sun, 23 Jan 2022 08:36:48 +0000
+Message-ID: <156192.rc790244343@nixpkgs.nixlore.dev>
+In-Reply-To: <156192.rc790217536@nixpkgs.nixlore.dev>
+References: <156192@nixpkgs.nixlore.dev> <156192.rc790217536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156262#pullrequestreview-860292078
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#discussion_r790244343
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
+> @@ -47,7 +47,6 @@ stdenv.mkDerivation rec {
+>      echo -n > server/meson.build
+>    '';
+>  
+> -  mesonFlags = [ "-Doverride_server_path=${prebuilt_server}" ];
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+The symlink is still required. The `scrcpy` package works correctly with this branch's changes.
