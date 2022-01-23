@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] retroarch: 1.9.14 -> 1.10.0; libretro: unstable-2021-12-06 -> unstable-2022-01-21; libretro.citra-canary: init at unstable-2022-01-21
-Date: Sun, 23 Jan 2022 14:58:56 +0000
-Message-ID: <156101.c1019502315@nixpkgs.nixlore.dev>
-In-Reply-To: <156101@nixpkgs.nixlore.dev>
-References: <156101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxc: 5.1.7 -> 5.2.0
+Date: Sun, 23 Jan 2022 14:59:42 +0000
+Message-ID: <156308.c1019502442@nixpkgs.nixlore.dev>
+In-Reply-To: <156308@nixpkgs.nixlore.dev>
+References: <156308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156101#issuecomment-1019502315
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156308#issuecomment-1019502442
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gently ping @aanderse.
+@ofborg eval
