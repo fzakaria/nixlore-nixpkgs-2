@@ -1,36 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.tempora: 4.1.2 -> 5.0.0
-Date: Sun, 23 Jan 2022 03:15:16 +0000
-Message-ID: <156254.patch.3d67933dfb2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.terminaltables: 3.1.7 -> 3.1.10
+Date: Sun, 23 Jan 2022 03:15:17 +0000
+Message-ID: <156254.patch.470cf783936e@nixpkgs.nixlore.dev>
 In-Reply-To: <156254@nixpkgs.nixlore.dev>
 References: <156254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/3d67933dfb2c1c1cbecc228785e240bcbf1bc9c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/470cf783936ec9376025f327afb84471f1725ebf
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tempora/default.nix | 4 ++--
+ pkgs/development/python-modules/terminaltables/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
-index e9cd3e84fee5..6999655c5dc5 100644
---- a/pkgs/development/python-modules/tempora/default.nix
-+++ b/pkgs/development/python-modules/tempora/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/terminaltables/default.nix b/pkgs/development/python-modules/terminaltables/default.nix
+index cb528b5b4e9a..7b548b763fdf 100644
+--- a/pkgs/development/python-modules/terminaltables/default.nix
++++ b/pkgs/development/python-modules/terminaltables/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "tempora";
--  version = "4.1.2";
-+  version = "5.0.0";
+   pname = "terminaltables";
+-  version = "3.1.7";
++  version = "3.1.10";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fd6cafd66b01390d53a760349cf0b3123844ec6ae3d1043d7190473ea9459138";
-+    sha256 = "aa21dd1956e29559ecb2f2f2e14fcdb950085222fbbf86e6c946b5e1a8c36b26";
+-    sha256 = "5dab2f33927c0a020b8011c81b92830ff9fd4ba701657da5d7bfdc41048360a6";
++    sha256 = "ba6eca5cb5ba02bba4c9f4f985af80c54ec3dccf94cfcd190154386255e47543";
    };
  
-   disabled = pythonOlder "3.2";
+   meta = with lib; {
