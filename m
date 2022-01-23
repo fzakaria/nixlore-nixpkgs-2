@@ -1,12 +1,12 @@
 From: "gruve-p" <gruve-p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Groestlcoin: init at 22.0
-Date: Sun, 23 Jan 2022 18:44:57 +0000
-Message-ID: <156184.rc790315224@nixpkgs.nixlore.dev>
-In-Reply-To: <156184.patch.667ff184351c@nixpkgs.nixlore.dev>
-References: <156184@nixpkgs.nixlore.dev> <156184.patch.667ff184351c@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jan 2022 18:48:35 +0000
+Message-ID: <156184.rc790315681@nixpkgs.nixlore.dev>
+In-Reply-To: <156184.rc790315224@nixpkgs.nixlore.dev>
+References: <156184@nixpkgs.nixlore.dev> <156184.rc790315224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184#discussion_r790315224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184#discussion_r790315681
 X-GitHub-Login: gruve-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = {
 
-```suggestion
-  meta = with lib; {
-```
+This would be needed also to apply your suggested change (https://github.com/NixOS/nixpkgs/pull/156184#discussion_r790214532).
