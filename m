@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next 2022-01-12
-Date: Sun, 23 Jan 2022 10:32:21 +0000
-Message-ID: <154708.c1019455821@nixpkgs.nixlore.dev>
-In-Reply-To: <154708@nixpkgs.nixlore.dev>
-References: <154708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python unstable 2022-01-13
+Date: Sun, 23 Jan 2022 10:44:42 +0000
+Message-ID: <154969.c1019457656@nixpkgs.nixlore.dev>
+In-Reply-To: <154969@nixpkgs.nixlore.dev>
+References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708#issuecomment-1019455821
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969#issuecomment-1019457656
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] [darwin.text_cmds.x86_64-darwin](https://hydra.nixos.org/build/164602799), transitively breaking some other builds as well
+Bisec says c84b744d79a8c9fd8a844cbe9f4f9661549ed562 `python3Packages.pyparsing: 2.4.7 -> 3.0.6` broke `spice` build:
+
+```
+$ nix build -f. spice -L
+...
+spice> spice-common| Message: Checking for python module six
+spice> spice-common| Message: Checking for python module pyparsing
+spice> subprojects/spice-common/meson.build:137:8: ERROR: Problem encountered: Python module pyparsing not found
+spice> A full log can be found at /build/spice-0.15.0/build/meson-logs/meson-log.txt
+```
