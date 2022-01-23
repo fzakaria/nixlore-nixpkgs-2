@@ -1,38 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.tap.py: 3.0 -> 3.1
-Date: Sun, 23 Jan 2022 03:15:15 +0000
-Message-ID: <156254.patch.8fc591b2aa32@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.tempora: 4.1.2 -> 5.0.0
+Date: Sun, 23 Jan 2022 03:15:16 +0000
+Message-ID: <156254.patch.3d67933dfb2c@nixpkgs.nixlore.dev>
 In-Reply-To: <156254@nixpkgs.nixlore.dev>
 References: <156254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/8fc591b2aa328891bf9fdf3e9c9c81a92a1c2e95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/3d67933dfb2c1c1cbecc228785e240bcbf1bc9c6
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tappy/default.nix | 4 ++--
+ pkgs/development/python-modules/tempora/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tappy/default.nix b/pkgs/development/python-modules/tappy/default.nix
-index 9e0b83bc925d..abbf70df62fb 100644
---- a/pkgs/development/python-modules/tappy/default.nix
-+++ b/pkgs/development/python-modules/tappy/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
+index e9cd3e84fee5..6999655c5dc5 100644
+--- a/pkgs/development/python-modules/tempora/default.nix
++++ b/pkgs/development/python-modules/tempora/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "tap.py";
--  version = "3.0";
-+  version = "3.1";
- 
-   disabled = pythonOlder "3.5";
+   pname = "tempora";
+-  version = "4.1.2";
++  version = "5.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-9e7u6/1k5T0yZhdSu0wohYmjuru5bbPzkaTsKfE1nHA=";
-+    sha256 = "3c0cd45212ad5a25b35445964e2517efa000a118a1bfc3437dae828892eaf1e1";
+-    sha256 = "fd6cafd66b01390d53a760349cf0b3123844ec6ae3d1043d7190473ea9459138";
++    sha256 = "aa21dd1956e29559ecb2f2f2e14fcdb950085222fbbf86e6c946b5e1a8c36b26";
    };
  
-   checkInputs = [ pytestCheckHook ];
+   disabled = pythonOlder "3.2";
