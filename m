@@ -1,27 +1,19 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "yvesf" <yvesf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/options: Add mkPackageOption
-Date: Sun, 23 Jan 2022 18:41:18 +0000
-Message-ID: <155669.rc790314820@nixpkgs.nixlore.dev>
-In-Reply-To: <155669.rc790179008@nixpkgs.nixlore.dev>
-References: <155669@nixpkgs.nixlore.dev> <155669.rc790179008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcad: 3.27.1.0 -> 3.27.1.3
+Date: Sun, 23 Jan 2022 18:45:40 +0000
+Message-ID: <155941.r860358366@nixpkgs.nixlore.dev>
+In-Reply-To: <155941@nixpkgs.nixlore.dev>
+References: <155941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155669#discussion_r790314820
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155941#pullrequestreview-860358366
+X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/option-declarations.section.md b/nixos/doc/manual/development/option-declarations.section.md
-> @@ -57,6 +57,80 @@ The function `mkOption` accepts the following arguments.
-> [...]
-> +
-> +Usage:
-> +
-> +```nix
-> +mkPackageOption pkgs "name" { default = [ "path" "in" "pkgs" ]; example = "literal example"; }
-> +```
-> +
-> +Creaties an Option attribute set for an option that specifies the package a module should use for some purpose.
+Approved.
 
-I re-applied this
+tested basic functionality on nixos/x86_64-linux
+
+Reviewed-by: yvesf <yvesf@users.noreply.github.com>
