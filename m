@@ -1,30 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add `drupol` to the list of PHP maintainers.
-Date: Sun, 23 Jan 2022 11:06:22 +0000
-Message-ID: <156295.patch.51f40c792bdf@nixpkgs.nixlore.dev>
-In-Reply-To: <156295@nixpkgs.nixlore.dev>
-References: <156295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiohomekit: 0.6.10 -> 0.6.11
+Date: Sun, 23 Jan 2022 11:09:03 +0000
+Message-ID: <156283.merged.1642936143@nixpkgs.nixlore.dev>
+In-Reply-To: <156283@nixpkgs.nixlore.dev>
+References: <156283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156295/commits/51f40c792bdf57c6859e11a8077cbf6e76503b70
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156283
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 0743c80ec4f6..6f21c990b509 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -229,6 +229,7 @@ with lib.maintainers; {
-   php = {
-     members = [
-       aanderse
-+      drupol
-       etu
-       globin
-       ma27
+Merged into master as 8f3c7d0ae3cd8e0590cdde598a3cb4d062d62812.
