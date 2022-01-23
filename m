@@ -1,96 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.jsonschema: cleanup
-Date: Sun, 23 Jan 2022 03:16:12 +0000
-Message-ID: <156254.patch.46cf897eb152@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.httpbin: enable tests
+Date: Sun, 23 Jan 2022 03:16:13 +0000
+Message-ID: <156254.patch.b4852980bd37@nixpkgs.nixlore.dev>
 In-Reply-To: <156254@nixpkgs.nixlore.dev>
 References: <156254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/46cf897eb152f9d82d8718b8fe987a07d9d727e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/b4852980bd37ba95a737b660c5132d7c84de834a
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jsonschema/default.nix     | 48 +++++++++++++------
- 1 file changed, 34 insertions(+), 14 deletions(-)
+ .../python-modules/httpbin/default.nix        | 48 +++++++++++++++----
+ 1 file changed, 40 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
-index a01bfb6806ef..dd2a47f1bcb6 100644
---- a/pkgs/development/python-modules/jsonschema/default.nix
-+++ b/pkgs/development/python-modules/jsonschema/default.nix
-@@ -1,14 +1,16 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27
-+{ lib
- , attrs
--, functools32
-+, buildPythonPackage
-+, fetchPypi
- , importlib-metadata
--, mock
--, nose
-+, importlib-resources
- , pyperf
- , pyrsistent
+diff --git a/pkgs/development/python-modules/httpbin/default.nix b/pkgs/development/python-modules/httpbin/default.nix
+index ace9a7041e3f..8359fcf0a096 100644
+--- a/pkgs/development/python-modules/httpbin/default.nix
++++ b/pkgs/development/python-modules/httpbin/default.nix
+@@ -1,33 +1,65 @@
+ { lib
++, brotlipy
+ , buildPythonPackage
++, decorator
+ , fetchPypi
+ , flask
+ , flask-limiter
+-, markupsafe
+-, decorator
+ , itsdangerous
++, markupsafe
+ , raven
+ , six
+-, brotlipy
 +, pytestCheckHook
-+, pythonOlder
- , setuptools-scm
- , twisted
--, vcversioner
-+, typing-extensions
  }:
  
  buildPythonPackage rec {
-@@ -16,24 +18,42 @@ buildPythonPackage rec {
-   version = "4.4.0";
-   format = "pyproject";
+   pname = "httpbin";
+   version = "0.7.0";
++  format = "setuptools";
  
-+  disabled = pythonOlder "3.7";
-+
    src = fetchPypi {
      inherit pname version;
-     sha256 = "636694eb41b3535ed608fe04129f26542b59ed99808b4f688aa32dcf55317a83";
+-    sha256 = "1yldvf3585zcwj4vxvfm4yr9wwlz3pa2mx2pazqz8x8mr687gcyb";
++    hash = "sha256-y7N3kMkVdfTxV1f0KtQdn3KesifV7b6J5OwXVIbbjfo=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [ attrs importlib-metadata functools32 pyrsistent ];
--  checkInputs = [ nose mock pyperf twisted vcversioner ];
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
+-  propagatedBuildInputs = [ brotlipy flask flask-limiter markupsafe decorator itsdangerous raven six ];
++  propagatedBuildInputs = [
++    brotlipy
++    flask
++    flask-limiter
++    markupsafe
++    decorator
++    itsdangerous
++    raven
++    six
 +  ];
 +
-+  propagatedBuildInputs = [
-+    attrs
-+    pyrsistent
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
-+    typing-extensions
-+  ] ++ lib.optionals (pythonOlder "3.9") [
-+    importlib-resources
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [
++    "test_httpbin.py"
++  ];
++
++  disabledTests = [
++    # Tests seems to be outdated
++    "test_anything"
++    "test_get"
++    "test_redirect_n_equals_to_1"
++    "test_redirect_n_higher_than_1"
++    "test_redirect_to_post"
++    "test_relative_redirect_n_equals_to_1"
++    "test_relative_redirect_n_higher_than_1"
 +  ];
  
--  # zope namespace collides on py27
--  doCheck = !isPy27;
--  checkPhase = ''
--    nosetests
--  '';
-+  checkInputs = [
-+    pyperf
-+    pytestCheckHook
-+    twisted
-+  ];
-+
+-  # No tests
+-  doCheck = false;
 +  pythonImportsCheck = [
-+    "jsonschema"
++    "httpbin"
 +  ];
  
    meta = with lib; {
--    homepage = "https://github.com/Julian/jsonschema";
-     description = "An implementation of JSON Schema validation for Python";
-+    homepage = "https://github.com/Julian/jsonschema";
++    description = "HTTP Request and Response Service";
+     homepage = "https://github.com/kennethreitz/httpbin";
+-    description = "HTTP Request & Response Service";
      license = licenses.mit;
-     maintainers = with maintainers; [ domenkozar ];
++    maintainers = with maintainers; [ ];
    };
+ }
