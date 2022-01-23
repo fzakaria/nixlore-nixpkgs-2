@@ -1,39 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.tiledb: 0.6.6 -> 0.12.0
-Date: Sun, 23 Jan 2022 03:15:19 +0000
-Message-ID: <156254.patch.72935cbbf54f@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.tomlkit: 0.7.2 -> 0.8.0
+Date: Sun, 23 Jan 2022 03:15:20 +0000
+Message-ID: <156254.patch.86cf470d7eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <156254@nixpkgs.nixlore.dev>
 References: <156254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/72935cbbf54f2b2ab20fb2d341fb66da5fbd8e31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/86cf470d7eaf5e4d433a450348b726442287300d
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tiledb/default.nix | 4 ++--
+ pkgs/development/python-modules/tomlkit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tiledb/default.nix b/pkgs/development/python-modules/tiledb/default.nix
-index bdd6ad241158..b310defa45d1 100644
---- a/pkgs/development/python-modules/tiledb/default.nix
-+++ b/pkgs/development/python-modules/tiledb/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
+index fd6cec70f060..6c8455f060ec 100644
+--- a/pkgs/development/python-modules/tomlkit/default.nix
++++ b/pkgs/development/python-modules/tomlkit/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "tiledb";
--  version = "0.6.6";
-+  version = "0.12.0";
-   format = "setuptools";
+   pname = "tomlkit";
+-  version = "0.7.2";
++  version = "0.8.0";
  
-   src = fetchFromGitHub {
-     owner = "TileDB-Inc";
-     repo = "TileDB-Py";
-     rev = version;
--    sha256 = "0b2kn1xyf7d994kz29dpqiaf8yzvx0axw4yqi854c54pl22ddgzl";
-+    sha256 = "0iz16sgr5dpwc1jvb6brcmgvvg0npjdd98q4wgkqmvg7qif92zls";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d7a454f319a7e9bd2e249f239168729327e4dd2d27b17dc68be264ad1ce36754";
++    sha256 = "29e84a855712dfe0e88a48f6d05c21118dbafb283bb2eed614d46f80deb8e9a1";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs =
