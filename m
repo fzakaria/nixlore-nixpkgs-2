@@ -1,45 +1,88 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rehex: 0.3.92 -> 0.4.1
-Date: Sun, 23 Jan 2022 00:09:56 +0000
-Message-ID: <156235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rehex: 0.3.92 -> 0.4.1
+Date: Sun, 23 Jan 2022 00:09:57 +0000
+Message-ID: <156235.patch.f2ed702e7eed@nixpkgs.nixlore.dev>
+In-Reply-To: <156235@nixpkgs.nixlore.dev>
+References: <156235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156235/commits/f2ed702e7eed6c8973e9b93628dd41b38b1615ec
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tool update +
 * enable parallel building
 * use SPDX 3.0 license identifier
 * fix Darwin build
 * add meta.changelog
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156235
-base-commit: 2d42d654aa482de067d30285d8d5bdce5e32ec62
+ pkgs/applications/editors/rehex/default.nix | 22 +++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/editors/rehex/default.nix b/pkgs/applications/editors/rehex/default.nix
+index 6a52c7efc27f..3b169bf4e533 100644
+--- a/pkgs/applications/editors/rehex/default.nix
++++ b/pkgs/applications/editors/rehex/default.nix
+@@ -2,8 +2,10 @@
+ , stdenv
+ , fetchFromGitHub
+ , pkg-config
++, which
+ , capstone
+ , jansson
++, libunistring
+ , lua5_3
+ , wxGTK31
+ , Carbon
+@@ -15,30 +17,33 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rehex";
+-  version = "0.3.92";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "solemnwarning";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-yZvJlomUpJwDJOBVSl49lU+JE1YMMs/BSzHepXoFlIY=";
++    hash = "sha256-NuWWaYABQDaS9wkwmXkBJWHzLFJbUUCiePNQNo4yZrk=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace Makefile.osx --replace 'iconutil -c icns -o $@ $(ICONSET)' \
+-      'png2icns $@ $(ICONSET)/icon_16x16.png $(ICONSET)/icon_32x32.png $(ICONSET)/icon_128x128.png $(ICONSET)/icon_256x256.png $(ICONSET)/icon_512x512.png'
++    # See https://github.com/solemnwarning/rehex/pull/148
++    substituteInPlace Makefile.osx \
++      --replace '$(filter-out %@2x.png,$(wildcard $(ICONSET)/*.png))' 'res/icon{16,32,128,256,512}.png'
+   '';
+ 
+-  nativeBuildInputs = [ pkg-config ]
++  nativeBuildInputs = [ pkg-config which ]
+     ++ lib.optionals stdenv.isDarwin [ libicns ];
+ 
+-  buildInputs = [ capstone jansson lua5_3 ]
++  buildInputs = [ capstone jansson libunistring lua5_3 ]
+     ++ lib.optionals (!stdenv.isDarwin) [ wxGTK31 ]
+     ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa IOKit wxmac ];
+ 
+-  makeFlags = [ "prefix=$(out)" ]
++  makeFlags = [ "prefix=${placeholder "out"}" ]
+     ++ lib.optionals stdenv.isDarwin [ "-f Makefile.osx" ];
+ 
++  enableParallelBuilding = true;
++
+   meta = with lib; {
+     description = "Reverse Engineers' Hex Editor";
+     longDescription = ''
+@@ -46,7 +51,8 @@ stdenv.mkDerivation rec {
+       engineering, and everything else.
+     '';
+     homepage = "https://github.com/solemnwarning/rehex";
+-    license = licenses.gpl2;
++    changelog = "https://github.com/solemnwarning/rehex/raw/${version}/CHANGES.txt";
++    license = licenses.gpl2Only;
+     maintainers = with maintainers; [ markus1189 SuperSandro2000 ];
+     platforms = platforms.all;
+   };
