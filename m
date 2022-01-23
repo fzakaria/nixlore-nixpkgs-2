@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.afsapi: 0.2.0 -> 0.2.1
-Date: Sun, 23 Jan 2022 15:21:19 +0000
-Message-ID: <156247.merged.1642951279@nixpkgs.nixlore.dev>
-In-Reply-To: <156247@nixpkgs.nixlore.dev>
-References: <156247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.1.0 -> 5.2.1
+Date: Sun, 23 Jan 2022 15:22:59 +0000
+Message-ID: <156320.r860336431@nixpkgs.nixlore.dev>
+In-Reply-To: <156320@nixpkgs.nixlore.dev>
+References: <156320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156247
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156320#pullrequestreview-860336431
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecc09898a070af3d07c7da6dd2ef647dfa7b9f63.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
