@@ -1,23 +1,27 @@
-From: "novmar" <novmar@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-meet and prosody Added ownerallowkick patch and all_owners module
-Date: Sun, 23 Jan 2022 18:35:18 +0000
-Message-ID: <155755.rc790314144@nixpkgs.nixlore.dev>
-In-Reply-To: <155755.rc789283553@nixpkgs.nixlore.dev>
-References: <155755@nixpkgs.nixlore.dev> <155755.rc789283553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/options: Add mkPackageOption
+Date: Sun, 23 Jan 2022 18:41:18 +0000
+Message-ID: <155669.rc790314820@nixpkgs.nixlore.dev>
+In-Reply-To: <155669.rc790179008@nixpkgs.nixlore.dev>
+References: <155669@nixpkgs.nixlore.dev> <155669.rc790179008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155755#discussion_r790314144
-X-GitHub-Login: novmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155669#discussion_r790314820
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
-> @@ -80,6 +82,10 @@ stdenv.mkDerivation rec {
->        wrapProgram $out/bin/prosody-migrator \
->          --prefix LUA_PATH ';' "$LUA_PATH" \
->          --prefix LUA_CPATH ';' "$LUA_CPATH"
-> +      ${lib.optionalString withOwnerAllowKickPatch ''
-> +        cat ${pkgs.jitsi-meet-prosody}/share/prosody-plugins/muc_owner_allow_kick.patch > $out/lib/prosody/modules/test
+> diff --git a/nixos/doc/manual/development/option-declarations.section.md b/nixos/doc/manual/development/option-declarations.section.md
+> @@ -57,6 +57,80 @@ The function `mkOption` accepts the following arguments.
+> [...]
+> +
+> +Usage:
+> +
+> +```nix
+> +mkPackageOption pkgs "name" { default = [ "path" "in" "pkgs" ]; example = "literal example"; }
+> +```
+> +
+> +Creaties an Option attribute set for an option that specifies the package a module should use for some purpose.
 
-now it is removed at all. it was just test, when i was learning how it works :-)
+I re-applied this
