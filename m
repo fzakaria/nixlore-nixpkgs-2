@@ -1,46 +1,34 @@
-From: "rasmus-kirk" <rasmus-kirk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't build with raspberry pi with flakes
-Date: Sun, 23 Jan 2022 20:14:36 +0000
-Message-ID: <156356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-hunter: 0.6.3 -> 0.6.4
+Date: Sun, 23 Jan 2022 20:19:00 +0000
+Message-ID: <156336.r860367269@nixpkgs.nixlore.dev>
+In-Reply-To: <156336@nixpkgs.nixlore.dev>
+References: <156336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156356
-X-GitHub-Login: rasmus-kirk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156336#pullrequestreview-860367269
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I can't rebuild on raspberry pi 4 using flakes.
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install nixos image and install with the configuration from the wiki:
-https://nixos.wiki/wiki/NixOS_on_ARM/Raspberry_Pi_4
-2. Update channel to nixos-unstable
-3. Try rebuilding with a flake
-4. It gives the following output:
-```
-sudo nixos-rebuild switch --flake .#     
-[sudo] password for user: 
-building the system configuration...
-/nix/store/1n4s07415748vn60n3i631sk5njm0061-raspberrypi-builder.sh: illegal option -- g
-usage: /nix/store/1n4s07415748vn60n3i631sk5njm0061-raspberrypi-builder.sh -c <path-to-default-configuration> [-d <boot-dir>]
-warning: error(s) occurred while switching to the new configuration
-```
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-nix-shell -p nix-info --run "nix-info -m" 
- - system: `"aarch64-linux"`
- - host os: `Linux 5.10.52, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.6.0pre20211217_6e6e998`
- - channels(root): `"nixos"`
- - channels(user): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/156336#issuecomment-1019558326)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-156336]$ ./results/kube-hunter/bin/kube-hunter 
+Choose one of the options below:
+1. Remote scanning      (scans one or more specific IPs or DNS names)
+2. Interface scanning   (scans subnets on all local network interfaces)
+3. IP range scanning    (scans a given IP range)
+Your choice: 
+
+[...]
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/156356
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
