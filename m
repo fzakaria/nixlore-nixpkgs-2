@@ -1,15 +1,21 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] raspberry pi 4 updates - eeprom, fw, armstubs, linux-rpi
-Date: Sun, 23 Jan 2022 21:48:48 +0000
-Message-ID: <154389.c1019574113@nixpkgs.nixlore.dev>
-In-Reply-To: <154389@nixpkgs.nixlore.dev>
-References: <154389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-image-riscv64: Add an -installer variant like others
+Date: Sun, 23 Jan 2022 22:37:46 +0000
+Message-ID: <154372.r860381181@nixpkgs.nixlore.dev>
+In-Reply-To: <154372@nixpkgs.nixlore.dev>
+References: <154372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154389#issuecomment-1019574113
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154372#pullrequestreview-860381181
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'd prefer to merge yours and then rebase mine, especially since I'm toying with the idea of trying to write a script to update these similar to how I do updates in nixpkgs-wayland.
+Approved.
+
+Built using `binfmt` on top of 63525691f22f121b1689241342b2fbfc4131cf5e & RISC-V patches from staging.
+
+Tested by booting it in qemu.
+
+Reviewed-by: ius <ius@users.noreply.github.com>
