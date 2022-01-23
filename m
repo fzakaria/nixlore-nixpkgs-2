@@ -1,15 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] blackmagic decklink: init pkg and module at 12.2
-Date: Sat, 22 Jan 2022 16:49:25 +0000
-Message-ID: <102512.c1019307265@nixpkgs.nixlore.dev>
-In-Reply-To: <102512@nixpkgs.nixlore.dev>
-References: <102512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
+Date: Sun, 23 Jan 2022 03:52:56 +0000
+Message-ID: <102341.r860268489@nixpkgs.nixlore.dev>
+In-Reply-To: <102341@nixpkgs.nixlore.dev>
+References: <102341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102512#issuecomment-1019307265
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#pullrequestreview-860268489
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hexchen do you remember to check this?
+Approved.
+
+Reviewed-by: VergeDX <VergeDX@users.noreply.github.com>
