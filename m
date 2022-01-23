@@ -1,12 +1,12 @@
 From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add a link to cntr docs in breakpointHook
-Date: Sun, 23 Jan 2022 10:00:22 +0000
-Message-ID: <156287.rc790253373@nixpkgs.nixlore.dev>
-In-Reply-To: <156287.patch.9f54d00fe2a3@nixpkgs.nixlore.dev>
-References: <156287@nixpkgs.nixlore.dev> <156287.patch.9f54d00fe2a3@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jan 2022 10:00:31 +0000
+Message-ID: <156287.rc790253382@nixpkgs.nixlore.dev>
+In-Reply-To: <156287.rc790253373@nixpkgs.nixlore.dev>
+References: <156287@nixpkgs.nixlore.dev> <156287.rc790253373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156287#discussion_r790253373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156287#discussion_r790253382
 X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    sh -c "echo '   cntr attach -t command cntr-${out}'; while true; do sleep 99999999; done"
 > +    echo '   cntr attach -t command cntr-${out}'
 
-```suggestion
-    echo "   cntr attach -t command cntr-${out}"
-```
+may be needed to
