@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] systemd: 249 -> 250
-Date: Sun, 23 Jan 2022 16:48:42 +0000
-Message-ID: <156096.rc790302093@nixpkgs.nixlore.dev>
-In-Reply-To: <156096.patch.f5c243d6c291@nixpkgs.nixlore.dev>
-References: <156096@nixpkgs.nixlore.dev> <156096.patch.f5c243d6c291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] @antfu/ni: init at 0.12.0
+Date: Sun, 23 Jan 2022 16:52:48 +0000
+Message-ID: <156345.c1019523950@nixpkgs.nixlore.dev>
+In-Reply-To: <156345@nixpkgs.nixlore.dev>
+References: <156345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156096#discussion_r790302093
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156345#issuecomment-1019523950
+X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -123,7 +126,14 @@ assert withHomed -> withCryptsetup;
-> [...]
-> +  wantGcrypt = withResolved || withImportd;
-> +  version = "250.3";
-> +
-> +  # Bump this variable on every (major) version change. See below (in the meson options list) for why.
-> +  # command:
-> +  #  $ curl -s https://api.github.com/repos/systemd/systemd/releases/latest | \
-> +  #     jq '.created_at|strptime("%Y-%m-%dT%H:%M:%SZ")|mktime'
-> +  releaseTimestamp = "1640290180";
-
-Can we use `$SOURCE_DATE_EPOCH` instead?
+It seems I forgot to check for changes in nodePackages before generating the new one. I will rebuild and resubmit with proper changes.
