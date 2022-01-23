@@ -1,12 +1,12 @@
 From: "gruve-p" <gruve-p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Groestlcoin: init at 22.0
-Date: Sun, 23 Jan 2022 17:13:30 +0000
-Message-ID: <156184.rc790305149@nixpkgs.nixlore.dev>
-In-Reply-To: <156184.rc790213893@nixpkgs.nixlore.dev>
-References: <156184@nixpkgs.nixlore.dev> <156184.rc790213893@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jan 2022 17:13:42 +0000
+Message-ID: <156184.rc790305161@nixpkgs.nixlore.dev>
+In-Reply-To: <156184.rc790214159@nixpkgs.nixlore.dev>
+References: <156184@nixpkgs.nixlore.dev> <156184.rc790214159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184#discussion_r790305149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184#discussion_r790305161
 X-GitHub-Login: gruve-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/blockchains/groestlcoin/default.nix b/pkgs/applications/blockchains/groestlcoin/default.nix
 > @@ -0,0 +1,101 @@
 > [...]
-> +, pkg-config
-> +, util-linux
-> +, hexdump
-> +, autoSignDarwinBinariesHook
-> +, wrapQtAppsHook ? null
-> +, boost
-> +, libevent
-> +, miniupnpc
+> +  ];
+> +
+> +  checkInputs = [ python3 ];
+> +
+> +  doCheck = false;
+> +
+> +  checkFlags =
+> +    [ "LC_ALL=en_US.UTF-8" ]
 
 Done
