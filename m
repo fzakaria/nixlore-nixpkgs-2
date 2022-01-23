@@ -1,15 +1,15 @@
-From: "Eken-beep" <Eken-beep@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Noto Fonts CJK fails to build
-Date: Sun, 23 Jan 2022 15:46:38 +0000
-Message-ID: <156180.c1019511282@nixpkgs.nixlore.dev>
-In-Reply-To: <156180@nixpkgs.nixlore.dev>
-References: <156180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 14.6.2 -> 14.6.3
+Date: Sun, 23 Jan 2022 15:49:30 +0000
+Message-ID: <156296.c1019511748@nixpkgs.nixlore.dev>
+In-Reply-To: <156296@nixpkgs.nixlore.dev>
+References: <156296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156180#issuecomment-1019511282
-X-GitHub-Login: Eken-beep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156296#issuecomment-1019511748
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am currently having the same issue with the same packages not downloading correctly.
+Please re-run the update script with `./update.py update-all --rev v14.6.3-ee` instead of the commit hash.
