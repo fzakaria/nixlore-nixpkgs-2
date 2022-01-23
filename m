@@ -1,15 +1,21 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wordpress: Drop old deprecated interface
-Date: Sun, 23 Jan 2022 14:17:01 +0000
-Message-ID: <152674.merged.1642947421@nixpkgs.nixlore.dev>
-In-Reply-To: <152674@nixpkgs.nixlore.dev>
-References: <152674@nixpkgs.nixlore.dev>
+Subject: Re: libredirect fails to build on aarch64-darwin
+Date: Sun, 23 Jan 2022 16:07:41 +0000
+Message-ID: <152667.c1019515843@nixpkgs.nixlore.dev>
+In-Reply-To: <152667@nixpkgs.nixlore.dev>
+References: <152667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152674
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152667#issuecomment-1019515843
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c95e816c655a1032e25ddcd81d1b4b02f7b69757.
+Actually, "somewhere around" merging that PR, libredirect builds regressed on Hydra for aarch64-darwin.  Links: https://github.com/NixOS/nixpkgs/pull/154708#issuecomment-1019514934
+
+In particular, it seems OK on master and 21.11 recently (those don't contain that PR yet):
+- https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/libredirect.aarch64-darwin
+- https://hydra.nixos.org/job/nixpkgs/nixpkgs-21.11-darwin/libredirect.aarch64-darwin
+
+(I'm just pinging people; I know too little about the platform and can't work on this.)
