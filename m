@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.easy-thumbnails: 2.8 -> 2.8.1
-Date: Sun, 23 Jan 2022 03:30:41 +0000
-Message-ID: <156258.patch.0ab07de35cb6@nixpkgs.nixlore.dev>
-In-Reply-To: <156258@nixpkgs.nixlore.dev>
-References: <156258@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_krane:_2.3.4_=E2=86=92_2.4.0?=
+Date: Sun, 23 Jan 2022 03:33:56 +0000
+Message-ID: <156172.merged.1642908836@nixpkgs.nixlore.dev>
+In-Reply-To: <156172@nixpkgs.nixlore.dev>
+References: <156172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156258/commits/0ab07de35cb65ec7933849145c625271eb2d082f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156172
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/easy-thumbnails/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/easy-thumbnails/default.nix b/pkgs/development/python-modules/easy-thumbnails/default.nix
-index e896e79908b6..275d9aa6ef2c 100644
---- a/pkgs/development/python-modules/easy-thumbnails/default.nix
-+++ b/pkgs/development/python-modules/easy-thumbnails/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "easy-thumbnails";
--  version = "2.8";
-+  version = "2.8.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fd2249d936671847fc54a2d6c8c87bcca8f803001967dd03bab6b8bcb7590825";
-+    sha256 = "1a283fe8a3569c3feab4605e8279929d75c85c1151b2fd627f95b1863b5fc6c2";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 5dde61be7840877fe40510a903cb855ca720cf18.
