@@ -1,51 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.ipython: fix deps
-Date: Sun, 23 Jan 2022 03:16:05 +0000
-Message-ID: <156254.patch.7adbab7fb288@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] awscli: 1.22.21 -> 1.22.35
+Date: Sun, 23 Jan 2022 03:16:06 +0000
+Message-ID: <156254.patch.487cea691fad@nixpkgs.nixlore.dev>
 In-Reply-To: <156254@nixpkgs.nixlore.dev>
 References: <156254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/7adbab7fb28810f94010c9104d00da3ef468881c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156254/commits/487cea691fadb2d6e9629682271900df44c2ee43
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipython/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/admin/awscli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index 3ead79dbaf14..d1f6f4f3c301 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -9,6 +9,7 @@
- , nose
- , pygments
- # Runtime dependencies
-+, black
- , jedi
- , decorator
- , matplotlib-inline
-@@ -18,6 +19,7 @@
- , pexpect
- , appnope
- , backcall
-+, stack-data
- }:
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index 49762e3278c8..11cf6c53076c 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -35,11 +35,11 @@ let
+ in
+ with py.pkgs; buildPythonApplication rec {
+   pname = "awscli";
+-  version = "1.22.21"; # N.B: if you change this, change botocore and boto3 to a matching version too
++  version = "1.22.35"; # N.B: if you change this, change botocore and boto3 to a matching version too
  
- buildPythonPackage rec {
-@@ -39,10 +41,12 @@ buildPythonPackage rec {
-   checkInputs = [ nose pygments ];
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-yzfy6MjXC6LeydLNVXQvcK4UmpVQP/jJ+W2jMgpNMgw=";
++    hash = "sha256-GsMclLh/VtPaNjD+XDKqTYeSX29R2aRS7If9G918OWY=";
+   };
  
-   propagatedBuildInputs = [
-+    black
-     jedi
-     decorator
-     matplotlib-inline
-     pickleshare
-+    stack-data
-     traitlets
-     prompt-toolkit
-     pygments
+   # https://github.com/aws/aws-cli/issues/4837
