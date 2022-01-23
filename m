@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] hydrus: 469 -> 470b
-Date: Sun, 23 Jan 2022 12:25:48 +0000
-Message-ID: <155767.merged.1642940748@nixpkgs.nixlore.dev>
-In-Reply-To: <155767@nixpkgs.nixlore.dev>
-References: <155767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sigrok: init at 0.5.1
+Date: Sun, 23 Jan 2022 12:54:33 +0000
+Message-ID: <155625.rc790272621@nixpkgs.nixlore.dev>
+In-Reply-To: <155625.patch.b876a7e5493c@nixpkgs.nixlore.dev>
+References: <155625@nixpkgs.nixlore.dev> <155625.patch.b876a7e5493c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155767
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155625#discussion_r790272621
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 399c76c4faa1c05eb82a1eb13dff21e4deda4ee6.
+> diff --git a/pkgs/development/python-modules/sigrok/default.nix b/pkgs/development/python-modules/sigrok/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +, pythonCatchConflictsHook
+> +, swig
+> +, setuptools
+> +, numpy
+> +, pygobject3
+> +}:
+> +
+> +# build libsgirok plus its Python bindings. Unfortunately it does not appear
+
+> libsgirok
