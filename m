@@ -1,40 +1,53 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] impressive: remove
-Date: Sun, 23 Jan 2022 15:01:29 +0000
-Message-ID: <156327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] impressive: 0.12.1 -> 0.13.0-beta2
+Date: Sun, 23 Jan 2022 15:01:30 +0000
+Message-ID: <156327.patch.0f09fb54d0de@nixpkgs.nixlore.dev>
+In-Reply-To: <156327@nixpkgs.nixlore.dev>
+References: <156327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156327/commits/0f09fb54d0dec50d3dd9f79bf5762c1b37a8b273
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream seems fairly dead, and I don't want to maintain the package anymore.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156327
-base-commit: 81cd4faec2e9857364aed877b01801c82eec1495
+ pkgs/applications/office/impressive/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/office/impressive/default.nix b/pkgs/applications/office/impressive/default.nix
+index f46d893d8948..09251ff3c9b6 100644
+--- a/pkgs/applications/office/impressive/default.nix
++++ b/pkgs/applications/office/impressive/default.nix
+@@ -1,9 +1,9 @@
+-{ fetchurl, stdenv, python2, makeWrapper, lib
++{ fetchurl, stdenv, python3, makeWrapper, lib
+ , SDL, ghostscript, pdftk, dejavu_fonts }:
+ 
+ let
+-  version = "0.12.1";
+-  pythonEnv = python2.withPackages (ps: with ps; [pyopengl pygame pillow]);
++  version = "0.13.0-beta2";
++  pythonEnv = python3.withPackages (ps: with ps; [pyopengl pygame pillow]);
+ in stdenv.mkDerivation {
+     # This project was formerly known as KeyJNote.
+     # See http://keyj.emphy.de/apple-lawsuit/ for details.
+@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
+ 
+     src = fetchurl {
+       url = "mirror://sourceforge/impressive/Impressive-${version}.tar.gz";
+-      sha256 = "1r7ihv41awnlnlry1kymb8fka053wdhzibfwcarn78rr3vs338vl";
++      sha256 = "042a84yl1pfk7dmac4rgf5dlgbdvhv3i5zq5fqayg2yb278lb91q";
+     };
+ 
+     nativeBuildInputs = [ makeWrapper ];
+@@ -31,7 +31,7 @@ in stdenv.mkDerivation {
+ 
+     installPhase = ''
+       mkdir -p "$out/bin" "$out/share/doc/impressive" "$out/share/man/man1"
+-      mv impressive.py "$out/bin/impressive"
++      install -m 0755 impressive.py "$out/bin/impressive"
+       mv impressive.1 "$out/share/man/man1"
+       mv changelog.txt impressive.html license.txt "$out/share/doc/impressive"
+ 
