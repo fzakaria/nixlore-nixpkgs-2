@@ -1,38 +1,44 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dune_2: 2.9.1 -> 2.9.2
-Date: Sun, 23 Jan 2022 15:11:30 +0000
-Message-ID: <156329.patch.b9e8c84d9efc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bigarray-compat, jsoo-ocamlbuild: set minimalOCamlVersion
+Date: Sun, 23 Jan 2022 15:11:31 +0000
+Message-ID: <156329.patch.a9891262cf3d@nixpkgs.nixlore.dev>
 In-Reply-To: <156329@nixpkgs.nixlore.dev>
 References: <156329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156329/commits/b9e8c84d9efc0ded12cb292b1aad56ec61674097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156329/commits/a9891262cf3d06d77cbf04e7e4ce39c6bcc02d3c
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ocaml/dune/releases/tag/2.9.2
 ---
- pkgs/development/tools/ocaml/dune/2.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/bigarray-compat/default.nix | 2 ++
+ pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix    | 2 ++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/pkgs/development/tools/ocaml/dune/2.nix b/pkgs/development/tools/ocaml/dune/2.nix
-index f80fabedebe4..c55aae7878ef 100644
---- a/pkgs/development/tools/ocaml/dune/2.nix
-+++ b/pkgs/development/tools/ocaml/dune/2.nix
-@@ -6,11 +6,11 @@ else
+diff --git a/pkgs/development/ocaml-modules/bigarray-compat/default.nix b/pkgs/development/ocaml-modules/bigarray-compat/default.nix
+index 487249ce5ae5..83c35edcc41d 100644
+--- a/pkgs/development/ocaml-modules/bigarray-compat/default.nix
++++ b/pkgs/development/ocaml-modules/bigarray-compat/default.nix
+@@ -6,6 +6,8 @@ buildDunePackage rec {
  
- stdenv.mkDerivation rec {
-   pname = "dune";
--  version = "2.9.1";
-+  version = "2.9.2";
+   useDune2 = true;
  
-   src = fetchurl {
--    url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
--    sha256 = "09lzq04b642iy0ljp59p32lgk3q8iphjh8fkdp69q29l5frgwx5k";
-+    url = "https://github.com/ocaml/dune/releases/download/${version}/dune-site-${version}.tbz";
-+    sha256 = "sha256-uOfMUH+5eLRfb9yDnysyAdLB5hHkqOlyyMjP2FIudEc=";
-   };
++  minimalOCamlVersion = "4.03";
++
+   src = fetchFromGitHub {
+     owner = "mirage";
+     repo = pname;
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix b/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix
+index 6abb1ac1b3ae..3375e5ac5a0f 100644
+--- a/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix
++++ b/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix
+@@ -7,5 +7,7 @@ buildDunePackage {
  
-   nativeBuildInputs = [ ocaml findlib ];
+   inherit (js_of_ocaml-compiler) version src meta useDune2;
+ 
++  minimalOCamlVersion = "4.03";
++
+   propagatedBuildInputs = [ ocamlbuild ];
+ }
