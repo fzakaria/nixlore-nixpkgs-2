@@ -1,27 +1,34 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flask-{wtf,admin} fixes
-Date: Sun, 23 Jan 2022 20:40:18 +0000
-Message-ID: <156188.rc790328423@nixpkgs.nixlore.dev>
-In-Reply-To: <156188.patch.39b2cf97a499@nixpkgs.nixlore.dev>
-References: <156188@nixpkgs.nixlore.dev> <156188.patch.39b2cf97a499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ihatemoney: fix build
+Date: Sun, 23 Jan 2022 20:41:55 +0000
+Message-ID: <156350.rc790328624@nixpkgs.nixlore.dev>
+In-Reply-To: <156350.patch.177f8cac9bd9@nixpkgs.nixlore.dev>
+References: <156350@nixpkgs.nixlore.dev> <156350.patch.177f8cac9bd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156188#discussion_r790328423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156350#discussion_r790328624
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-admin/default.nix b/pkgs/development/python-modules/flask-admin/default.nix
-> @@ -22,9 +23,16 @@
+> diff --git a/pkgs/development/python-modules/ihatemoney/default.nix b/pkgs/development/python-modules/ihatemoney/default.nix
+> @@ -103,47 +78,41 @@ buildPythonPackage rec {
 > [...]
-> +  wtforms2 = wtforms.overridePythonAttrs (old: rec {
-> +    version = "2.3.3";
-> +    src = old.src.override {
-> +      inherit version;
-> +      sha256 = "81195de0ac94fbc8368abbaf9197b88c4f3ffd6c2719b5bf5fc9da744f3d829c";
-> +    };
-> +    doCheck = false;
-> +  });
+> +    # https://github.com/spiral-project/ihatemoney/pull/912
+>      substituteInPlace setup.cfg --replace "Flask-WTF>=0.14.3,<1" "Flask-WTF>=0.14.3,<2"
+> +    # https://github.com/spiral-project/ihatemoney/pull/986
+> +    substituteInPlace setup.cfg --replace "SQLAlchemy>=1.3.0,<1.4" "SQLAlchemy>=1.3.0,<1.5"
+> +    # enabled by the patch above, remove on next release
+> +    substituteInPlace setup.cfg --replace "WTForms>=2.3.1,<2.4" "WTForms"
+> +
+>    '';
 
-We shouldn't do this. It will cause issues which will be hard to debug.
+```suggestion
+    substituteInPlace setup.cfg \
+      --replace "Flask-WTF>=0.14.3,<1" "Flask-WTF>=0.14.3,<2" \
+      --replace "SQLAlchemy>=1.3.0,<1.4" "SQLAlchemy>=1.3.0,<1.5" \
+      --replace "WTForms>=2.3.1,<2.4" "WTForms"
+  '';
+```
+super common to do in python and doing it with patches is discouraged because they easily break.
