@@ -1,15 +1,19 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wluma: 4.0.0 -> 4.1.0
-Date: Sun, 23 Jan 2022 21:28:45 +0000
-Message-ID: <156112.c1019571114@nixpkgs.nixlore.dev>
-In-Reply-To: <156112@nixpkgs.nixlore.dev>
-References: <156112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxc: 5.1.7 -> 5.2.0
+Date: Sun, 23 Jan 2022 21:30:46 +0000
+Message-ID: <156308.r860374206@nixpkgs.nixlore.dev>
+In-Reply-To: <156308@nixpkgs.nixlore.dev>
+References: <156308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156112#issuecomment-1019571114
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156308#pullrequestreview-860374206
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Why was this PR merged? Check previous comments
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
