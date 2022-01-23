@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.jc: 1.17.6 -> 1.18.1
-Date: Sun, 23 Jan 2022 05:44:17 +0000
-Message-ID: <156269.patch.2984fbf4ac79@nixpkgs.nixlore.dev>
-In-Reply-To: <156269@nixpkgs.nixlore.dev>
-References: <156269@nixpkgs.nixlore.dev>
+Subject: feature request: use Fedora's pre-signed UEFI shim to support Secure Boot systems
+Date: Sun, 23 Jan 2022 06:21:54 +0000
+Message-ID: <156270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156269/commits/2984fbf4ac79fe766c146ad481a72b9e548ecd86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156270
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
-index 9546225dabca..c44bfda13313 100644
---- a/pkgs/development/python-modules/jc/default.nix
-+++ b/pkgs/development/python-modules/jc/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "jc";
--  version = "1.17.6";
-+  version = "1.18.1";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "kellyjonbrazil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-JWipvhMsVI/AX7Pj4iHJh5GIgfwGLc7s1hZZJnsYGIw=";
-+    sha256 = "0xzx32fnm39w916z8wm387ry480rbf7n9qppc18bjdv4jjwgf2rw";
-   };
- 
-   propagatedBuildInputs = [ ruamel-yaml xmltodict pygments ];
+My gaming PC really wanted to upgrade to Windows 11 and now it has Secure Boot enabled and I'd prefer not to disable it.
+
+While I'm a bit skeptical of (what I understand of) rhboot/shim, it seems it will allow enrolling any other extra binary at boot time. This is useful for us, since we should presumably be able to just drop in the pre-built shim and then allow users to as-needed add signatures for their next stage bootloader.
+
+(now that I think about it, since the shim is already signed and will already boot anywhere the default UEFI Secure Boot signing keys are enrolled, then it doesn't really represent any risk for us to have a module to optionally deploy this and poke an EFI entry with `efibootmgr`. A would-be attacker would generally be able to side-load the shim into the ESP or boot-from-media into the shim anyway.)
+
+I'm not really sure how the shim finds it's next stage to attempt to boot though.
+
+Also, I'm curious if you considered this @grahamc when evaluating nixos + secure boot.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/156270
