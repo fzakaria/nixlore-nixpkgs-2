@@ -1,15 +1,23 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mill-local: 0.1.0 -> 0.1.1
-Date: Sun, 23 Jan 2022 10:26:50 +0000
-Message-ID: <155775.r860303406@nixpkgs.nixlore.dev>
-In-Reply-To: <155775@nixpkgs.nixlore.dev>
-References: <155775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.precis-i18n: 1.0.3 -> 1.0.4
+Date: Sun, 23 Jan 2022 10:27:13 +0000
+Message-ID: <155792.c1019455104@nixpkgs.nixlore.dev>
+In-Reply-To: <155792@nixpkgs.nixlore.dev>
+References: <155792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155775#pullrequestreview-860303406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155792#issuecomment-1019455104
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already part of #154969.
+Result of `nixpkgs-review pr 155792` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- gajim
+- python310Packages.nbxmpp
+- python310Packages.precis-i18n
+- python39Packages.nbxmpp
+- python39Packages.precis-i18n
