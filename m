@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiohomekit: 0.6.10 -> 0.6.11
-Date: Sun, 23 Jan 2022 09:16:59 +0000
-Message-ID: <156283.r860296218@nixpkgs.nixlore.dev>
-In-Reply-To: <156283@nixpkgs.nixlore.dev>
-References: <156283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: make libpulseaudio a dependency by default
+Date: Sun, 23 Jan 2022 09:26:37 +0000
+Message-ID: <156243.c1019445778@nixpkgs.nixlore.dev>
+In-Reply-To: <156243@nixpkgs.nixlore.dev>
+References: <156243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156283#pullrequestreview-860296218
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156243#issuecomment-1019445778
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Shouldn't `master.nix` also change?
