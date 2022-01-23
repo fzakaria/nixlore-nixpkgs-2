@@ -1,27 +1,15 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Groestlcoin: init at 22.0
-Date: Sun, 23 Jan 2022 21:56:54 +0000
-Message-ID: <156184.rc790336154@nixpkgs.nixlore.dev>
-In-Reply-To: <156184.rc790315224@nixpkgs.nixlore.dev>
-References: <156184@nixpkgs.nixlore.dev> <156184.rc790315224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: fix cross compilation
+Date: Sun, 23 Jan 2022 21:57:20 +0000
+Message-ID: <156303.c1019575353@nixpkgs.nixlore.dev>
+In-Reply-To: <156303@nixpkgs.nixlore.dev>
+References: <156303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184#discussion_r790336154
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156303#issuecomment-1019575353
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/groestlcoin/default.nix b/pkgs/applications/blockchains/groestlcoin/default.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +  checkFlags = [ "LC_ALL=en_US.UTF-8" ]
-> +    # QT_PLUGIN_PATH needs to be set when executing QT, which is needed when testing Groestlcoin's GUI.
-> +    # See also https://github.com/NixOS/nixpkgs/issues/24256
-> +    ++ optional withGui "QT_PLUGIN_PATH=${qtbase}/${qtbase.qtPluginPrefix}";
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = {
-
-applied
+Builds for me on a nixos x86_64 machine.
