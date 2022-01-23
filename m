@@ -1,56 +1,30 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ony" <ony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wine-wayland: added derivation for building the experimental Wayland driver for Wine
-Date: Sun, 23 Jan 2022 11:43:11 +0000
-Message-ID: <153932.c1019467014@nixpkgs.nixlore.dev>
-In-Reply-To: <153932@nixpkgs.nixlore.dev>
-References: <153932@nixpkgs.nixlore.dev>
+Subject: Re: licenses.sspl cannot be used in allowlistedLicenses/blocklistedLicenses or shortName should link to lib.licenses atrrset
+Date: Sun, 23 Jan 2022 11:55:42 +0000
+Message-ID: <154031.c1019469016@nixpkgs.nixlore.dev>
+In-Reply-To: <154031@nixpkgs.nixlore.dev>
+References: <154031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153932#issuecomment-1019467014
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154031#issuecomment-1019469016
+X-GitHub-Login: ony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 153932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Why do we even have this restriction in a first place?
 
-  3 packages marked as broken and skipped:
+https://github.com/NixOS/nixpkgs/blob/c4bb9084aa159f029ae9e35edb580d22f0ed5fdb/pkgs/stdenv/generic/check-meta.nix#L22-L27
 
-- lutris
-- lutris-free
-- lutris-unwrapped
+I'm not sure what it solves.
 
-  22 packages failed to build:
+And [documentation](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license) is silent about side-effect of using in-place license which is that it is not usable in [`allowlistedLicenses`/`blocklistedLicenses`](https://nixos.org/manual/nixpkgs/stable/#sec-allow-unfree).
 
-- bottles
-- grapejuice
-- pipelight
-- playonlinux
-- q4wine
-- winbox
-- wine (winePackages.full ,winePackages.stableFull ,winePackages.unstableFull)
-- wine64Packages.base (wine64Packages.stable ,wine64Packages.unstable)
-- wine64Packages.minimal
-- wine64Packages.stagingFull
-- wine64Packages.wayland
-- wine64Packages.waylandFull
-- winePackages.minimal
-- winePackages.staging
-- wineWowPackages.base (wineWowPackages.stable ,wineWowPackages.unstable)
-- wineWowPackages.minimal
-- wineWowPackages.staging
-- wineWowPackages.stagingFull
-- wineWowPackages.wayland
-- wineWowPackages.waylandFull
-- yabridge
-- yabridgectl
+Tracing back to when it was introduced led me to [commit from 2015 with sole description "stdenv: take license parameter checks out of mkDerivation path"](https://github.com/NixOS/nixpkgs/commit/0feb19b6b498c7d494055c0c97fc38c052f595a3). But original code had no such restrictions:
 
-  7 packages built:
+https://github.com/NixOS/nixpkgs/blob/aca361fa4960b51e5bcdf13fc826ebdbcb534302/pkgs/stdenv/generic/default.nix#L91-L113
 
-- wine-staging (winePackages.stagingFull)
-- wine-wayland (winePackages.waylandFull)
-- wine64 (wine64Packages.full ,wine64Packages.stableFull ,wine64Packages.unstableFull)
-- wine64Packages.staging
-- winePackages.base (winePackages.stable ,winePackages.unstable)
-- winePackages.wayland
-- wineWowPackages.full (wineWowPackages.stableFull ,wineWowPackages.unstableFull)
+*(this is roughly what I expected when I tried to use `blocklistedLicenses`)*
+
+Can we remove this restriction?  
+This will allow to use licenses out of `nixpkgs` (my attempt to patch `lib.licenses` with overlay was no successful).
