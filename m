@@ -1,40 +1,42 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zola: 0.15.2 -> 0.15.3
-Date: Sun, 23 Jan 2022 16:10:20 +0000
-Message-ID: <156340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zola: 0.15.2 -> 0.15.3
+Date: Sun, 23 Jan 2022 16:10:21 +0000
+Message-ID: <156340.patch.6e66a0771965@nixpkgs.nixlore.dev>
+In-Reply-To: <156340@nixpkgs.nixlore.dev>
+References: <156340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156340/commits/6e66a07719650782617d47caac06e2069c027c50
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to [0.15.3](https://github.com/getzola/zola/releases/tag/v0.15.3) incorporating these [changes](https://github.com/getzola/zola/compare/v0.15.2...v0.15.3).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156340
-base-commit: 2d42d654aa482de067d30285d8d5bdce5e32ec62
+ pkgs/applications/misc/zola/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/zola/default.nix b/pkgs/applications/misc/zola/default.nix
+index 2c205424fe4e..f6ed2daf8ec7 100644
+--- a/pkgs/applications/misc/zola/default.nix
++++ b/pkgs/applications/misc/zola/default.nix
+@@ -15,16 +15,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "zola";
+-  version = "0.15.2";
++  version = "0.15.3";
+ 
+   src = fetchFromGitHub {
+     owner = "getzola";
+     repo = "zola";
+     rev = "v${version}";
+-    sha256 = "sha256-X4J3T/ob0NfCFxddadBtsPsDhfvesg6/sBJybWeubMM=";
++    sha256 = "sha256-LK8twqWaS+SQ3oqvMGE7oP/IJNLvQ45Pu92pkbSKzDs=";
+   };
+ 
+-  cargoSha256 = "sha256-0tynm/DTX2oiqZOdWjRBGPk8IPIN07x2+FCXQmQ4Fzo=";
++  cargoSha256 = "sha256-7W0vjbAWZl/eKBZvUWWWolEOh8aQeKegt823EebcKMQ=";
+ 
+   nativeBuildInputs = [
+     cmake
