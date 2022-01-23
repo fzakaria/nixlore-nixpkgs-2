@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] go, buildGoModule, buildGoPackage: default to 1.17
-Date: Sun, 23 Jan 2022 23:02:23 +0000
-Message-ID: <154059.c1019585902@nixpkgs.nixlore.dev>
-In-Reply-To: <154059@nixpkgs.nixlore.dev>
-References: <154059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-image-riscv64: Add an -installer variant like others
+Date: Sun, 23 Jan 2022 23:46:12 +0000
+Message-ID: <154372.r860389803@nixpkgs.nixlore.dev>
+In-Reply-To: <154372@nixpkgs.nixlore.dev>
+References: <154372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154059#issuecomment-1019585902
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154372#pullrequestreview-860389803
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still working on this, just been very busy. Should hopefully get this done in the next couple of weeks.
+Approved.
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
