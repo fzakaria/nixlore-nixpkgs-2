@@ -1,21 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: restore bash options -e/-u to the values they where before
-Date: Sun, 23 Jan 2022 03:52:22 +0000
-Message-ID: <156252.r860268456@nixpkgs.nixlore.dev>
-In-Reply-To: <156252@nixpkgs.nixlore.dev>
-References: <156252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: remove config indiscriminately
+Date: Sun, 23 Jan 2022 03:52:34 +0000
+Message-ID: <156196.rc790217458@nixpkgs.nixlore.dev>
+In-Reply-To: <156196.patch.7ad577f72a70@nixpkgs.nixlore.dev>
+References: <156196@nixpkgs.nixlore.dev> <156196.patch.7ad577f72a70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156252#pullrequestreview-860268456
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156196#discussion_r790217458
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+> @@ -203,12 +203,13 @@ let
+> [...]
+> -          sed -i '/^  CONFIG\["\(BASERUBY\|SHELL\|GREP\|EGREP\|MKDIR_P\|MAKEDIRS\|INSTALL\)"\]/d' $rbConfig
+>          '' + opString useBaseRuby ''
+>            # Prevent the baseruby from being included in the closure.
+>            ${removeReferencesTo}/bin/remove-references-to \
+>              -t ${baseRuby} \
+>              $rbConfig $out/lib/libruby*
+> +        '' + ''
+> +          sed -i '/^  CONFIG\["\(BASERUBY\|SHELL\|GREP\|EGREP\|MKDIR_P\|MAKEDIRS\|INSTALL\)"\]/d' $rbConfig
 
-Great idea!
-
-Long term, I would like derivations to have to `set +eu` manually, and the `nix-shell` thing moved to a `shellHook` or similar, but this is a good stepping stone.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Why not move this after L197?
