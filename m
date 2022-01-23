@@ -1,15 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
-Date: Sun, 23 Jan 2022 14:55:19 +0000
-Message-ID: <156192.merged.1642949719@nixpkgs.nixlore.dev>
-In-Reply-To: <156192@nixpkgs.nixlore.dev>
-References: <156192@nixpkgs.nixlore.dev>
+Subject: Update scons to 4.3.0
+Date: Sun, 23 Jan 2022 14:58:45 +0000
+Message-ID: <156326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156326
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 98870a6bfaec60414c931604b8702bbdb5bbaf66.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: scons
+
+current version: 4.1.0
+desired version: 4.3.0
+
+###### Notify maintainers
+
+maintainers: @andir
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/156326
