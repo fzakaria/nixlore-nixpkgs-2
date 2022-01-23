@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.PyChromecast: 10.2.2 -> 10.2.3
-Date: Sun, 23 Jan 2022 10:52:22 +0000
-Message-ID: <155586.r860306050@nixpkgs.nixlore.dev>
-In-Reply-To: <155586@nixpkgs.nixlore.dev>
-References: <155586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Update Raspberry Pi packages
+Date: Sun, 23 Jan 2022 10:55:01 +0000
+Message-ID: <156005.c1019459138@nixpkgs.nixlore.dev>
+In-Reply-To: <156005@nixpkgs.nixlore.dev>
+References: <156005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155586#pullrequestreview-860306050
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156005#issuecomment-1019459138
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already part of #154969.
+Well, this is what happens when things take too long to merge. Either way, the last two commits need to be cherry-picked for Pi Zero 2 W support.
