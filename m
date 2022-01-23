@@ -1,39 +1,54 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "Zenithal" <i@zenithal.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proxychains-ng: 4.15 -> 4.16
-Date: Sun, 23 Jan 2022 15:58:42 +0000
-Message-ID: <156338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proxychains-ng: 4.15 -> 4.16
+Date: Sun, 23 Jan 2022 15:58:43 +0000
+Message-ID: <156338.patch.acd695f90171@nixpkgs.nixlore.dev>
+In-Reply-To: <156338@nixpkgs.nixlore.dev>
+References: <156338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156338/commits/acd695f9017120c155bb700b66685ba03627b8d7
 X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156338
-base-commit: ba2c8ffe947d73447b5c40c45e500281124e398b
+ pkgs/tools/networking/proxychains-ng/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/networking/proxychains-ng/default.nix b/pkgs/tools/networking/proxychains-ng/default.nix
+index 6a131af03117..35a6c7d7f875 100644
+--- a/pkgs/tools/networking/proxychains-ng/default.nix
++++ b/pkgs/tools/networking/proxychains-ng/default.nix
+@@ -1,29 +1,19 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "proxychains-ng";
+-  version = "4.15";
++  version = "4.16";
+ 
+   src = fetchFromGitHub {
+     owner = "rofl0r";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "128d502y8pn7q2ls6glx9bvibwzfh321sah5r5li6b6iywh2zqlc";
++    sha256 = "sha256-uu/zN6W0ue526/3a9QeYg6J4HLaovZJVOYXksjouYok=";
+   };
+ 
+-  patches = [
+-    # Fix build on aarch64-darwin, should be removed in v4.16
+-    # https://github.com/rofl0r/proxychains-ng/issues/400
+-    (fetchpatch {
+-      url = "https://github.com/rofl0r/proxychains-ng/commit/7de7dd0de1ff387a627620ac3482b4cd9b3fba95.patch?full_index=1";
+-      sha256 = "sha256-m3a4Jal8L7w+xA0OJTPU68ILTaKgiITgsM1WVxuMce0=";
+-    })
+-  ];
+-
+   meta = with lib; {
+     description = "A preloader which hooks calls to sockets in dynamically linked programs and redirects it through one or more socks/http proxies";
+     homepage = "https://github.com/rofl0r/proxychains-ng";
