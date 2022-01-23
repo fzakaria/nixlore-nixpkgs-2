@@ -1,15 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitlab: 14.6.2 -> 14.6.3
-Date: Sun, 23 Jan 2022 16:03:26 +0000
-Message-ID: <156296.c1019514985@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jan 2022 16:08:47 +0000
+Message-ID: <156296.c1019516023@nixpkgs.nixlore.dev>
 In-Reply-To: <156296@nixpkgs.nixlore.dev>
 References: <156296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156296#issuecomment-1019514985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156296#issuecomment-1019516023
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #156339 for `release-21.11`.
+The process '/usr/bin/git' failed with exit code 1
