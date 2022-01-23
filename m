@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: make libpulseaudio a dependency by default
-Date: Sun, 23 Jan 2022 09:26:37 +0000
-Message-ID: <156243.c1019445778@nixpkgs.nixlore.dev>
-In-Reply-To: <156243@nixpkgs.nixlore.dev>
-References: <156243@nixpkgs.nixlore.dev>
+Subject: Re: Can't build raspberry pi
+Date: Sun, 23 Jan 2022 09:27:10 +0000
+Message-ID: <156275.c1019445849@nixpkgs.nixlore.dev>
+In-Reply-To: <156275@nixpkgs.nixlore.dev>
+References: <156275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156243#issuecomment-1019445778
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156275#issuecomment-1019445849
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't `master.nix` also change?
+Duplicate of #155925
