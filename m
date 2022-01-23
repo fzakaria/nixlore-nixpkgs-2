@@ -1,65 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pynuki: 1.4.1 -> 1.5.2
-Date: Sun, 23 Jan 2022 20:55:35 +0000
-Message-ID: <156364.patch.90be9924f8fc@nixpkgs.nixlore.dev>
-In-Reply-To: <156364@nixpkgs.nixlore.dev>
-References: <156364@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: Electron: Ozone/Wayland broken with wlroots 0.15
+Date: Sun, 23 Jan 2022 20:56:21 +0000
+Message-ID: <156352.c1019565427@nixpkgs.nixlore.dev>
+In-Reply-To: <156352@nixpkgs.nixlore.dev>
+References: <156352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156364/commits/90be9924f8fc2b21bda96332a28f12545ed43d70
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156352#issuecomment-1019565427
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pynuki/default.nix         | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+Thanks @Synthetica9 for tracking this via an issue.
 
-diff --git a/pkgs/development/python-modules/pynuki/default.nix b/pkgs/development/python-modules/pynuki/default.nix
-index 9c3dc394cc04..292d07d4e774 100644
---- a/pkgs/development/python-modules/pynuki/default.nix
-+++ b/pkgs/development/python-modules/pynuki/default.nix
-@@ -3,27 +3,37 @@
- , fetchFromGitHub
- , poetry-core
- , requests
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "pynuki";
--  version = "1.4.1";
-+  version = "1.5.2";
-   format = "pyproject";
- 
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchFromGitHub {
-     owner = "pschmitt";
-     repo = pname;
-     rev = version;
--    sha256 = "1nymlrf0j430851plp355697p55asfxjmavdh2zr96b16d41dnn4";
-+    hash = "sha256-Uqw1Xa0pBQmQsFEBv/l1gtsPy+owYcTZITOYUmMvT5Y=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
- 
--  propagatedBuildInputs = [ requests ];
-+  propagatedBuildInputs = [
-+    requests
-+  ];
- 
-   # Project has no tests
-   doCheck = false;
--  pythonImportsCheck = [ "pynuki" ];
-+
-+  pythonImportsCheck = [
-+    "pynuki"
-+  ];
- 
-   meta = with lib; {
-     description = "Python bindings for nuki.io bridges";
+Electron 17 should be fine (at least once it's released at the beginning of next month) and we've requested a backport of the fixes to Electron version 16 here: https://github.com/electron/electron/issues/32487
+I've helped cherry-picking the patches but I cannot test the result: https://github.com/electron/electron/issues/32487#issuecomment-1018848455
+If someone has time and motivation that should be the best place to address this (since we cannot easily patch Electron in Nixpkgs, AFAIK - if we even have an Electron package built from source).
+
+Also: There's also another Electron regression to look out for: https://github.com/NixOS/nixpkgs/pull/154003/commits/e06082eda06ee586de17e0a060e8cd0eddd20c69 (hopefully it won't affect Electron 17 as well... :o - this time it's really a regression in Electron but it only seems to affect packages of Linux distribution so it might/should be fixable on our side)
