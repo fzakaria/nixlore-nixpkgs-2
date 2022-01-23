@@ -1,12 +1,12 @@
 From: "Philipp Woelfel" <philipp.woelfel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] Update pkgs/applications/misc/pdfstudio/default.nix
-Date: Sun, 23 Jan 2022 08:00:23 +0000
-Message-ID: <156274.patch.eacb8eed7081@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] Update pkgs/applications/misc/pdfstudio/default.nix
+Date: Sun, 23 Jan 2022 08:00:24 +0000
+Message-ID: <156274.patch.cd2f0c5f785b@nixpkgs.nixlore.dev>
 In-Reply-To: <156274@nixpkgs.nixlore.dev>
 References: <156274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156274/commits/eacb8eed7081a0e2f8a28d862d3766401385c549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156274/commits/cd2f0c5f785b454554e47eb3c8b8ba00084f0556
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Co-authored-by: Ivv <41924494+IvarWithoutBones@users.noreply.github.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
-index 412029ffd358..567ab63ab5dc 100644
+index 567ab63ab5dc..b56fb9129512 100644
 --- a/pkgs/applications/misc/pdfstudio/default.nix
 +++ b/pkgs/applications/misc/pdfstudio/default.nix
-@@ -21,7 +21,7 @@
-     };
-   };
- 
--  pdfstudioviewer = pkgs.callPackage ./common.nix rec {
-+  pdfstudioviewer = callPackage ./common.nix rec {
-     pname = program;
-     year = "2021";
+@@ -11,7 +11,7 @@
      version = "${year}.1.2";
+     desktopName = "PDF Studio";
+     extraBuildInputs = [
+-      pkgs.libgccjit #for libstdc++.so.6 and libgomp.so.1
++      libgccjit #for libstdc++.so.6 and libgomp.so.1
+     ];
+     src = fetchurl {
+       url = "https://download.qoppa.com/${pname}/v${year}/PDFStudio_v${
