@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde/frameworks: 5.89 -> 5.90
-Date: Sun, 23 Jan 2022 03:50:20 +0000
-Message-ID: <154285.merged.1642909820@nixpkgs.nixlore.dev>
-In-Reply-To: <154285@nixpkgs.nixlore.dev>
-References: <154285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] raspberry pi 4 updates - eeprom, fw, armstubs, linux-rpi
+Date: Sun, 23 Jan 2022 10:57:54 +0000
+Message-ID: <154389.c1019459619@nixpkgs.nixlore.dev>
+In-Reply-To: <154389@nixpkgs.nixlore.dev>
+References: <154389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154285
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154389#issuecomment-1019459619
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 91a430df93a9f7347deee2faf7a8de3a2f21e0c1.
+Could you cherry-pick the missing updates and Pi Zero 2 W-related commits from #156005, or should I do the opposite from my PR?
