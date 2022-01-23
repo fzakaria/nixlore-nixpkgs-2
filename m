@@ -1,27 +1,77 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "darbsh" <darbsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] prometheus: 2.30.3 -> 2.33.3
-Date: Sun, 23 Jan 2022 06:41:48 +0000
-Message-ID: <156078.rc790234347@nixpkgs.nixlore.dev>
-In-Reply-To: <156078.rc790208189@nixpkgs.nixlore.dev>
-References: <156078@nixpkgs.nixlore.dev> <156078.rc790208189@nixpkgs.nixlore.dev>
+Subject: vulkan-tools errors on installation with an assertion error from vulkan-headers
+Date: Sun, 23 Jan 2022 07:05:57 +0000
+Message-ID: <156272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156078#discussion_r790234347
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156272
+X-GitHub-Login: darbsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-> @@ -1,97 +1,68 @@
-> [...]
-> -    inherit (stdenv.hostPlatform) system;
-> -  };
-> -  webuiNode = import ./webui/webui {
-> -    inherit pkgs;
-> -    nodejs = nodejs-14_x;
-> -    inherit (stdenv.hostPlatform) system;
-> -  };
-> +  webuiWorkspace = yarn2nix-moretea.mkYarnWorkspace {
+### Describe the bug
+vulkan-tools fails with an assertion error from vulkan-headers 
 
-It does, but I'm not sure why... I'll look into it some more when I run out of other ideas on how to build this.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add the nixos-unstable-small channel
+2. Run `# nix-shell -p vulkan-tools --show-trace`
+
+### Expected behavior
+vulkan-tools being installed
+
+
+### Screenshots
+    # nix-shell -p vulkan-tools --show-trace
+    error: assertion '(version == (vulkan-headers).version)' failed
+
+       at /nix/store/cqbcz8k1wq604f8b8nc8khamyh2cl6dl-nixos-22.05pre348006.aec48ffcb12/nixos/pkgs/tools/graphics/vulkan-tools/default.nix:11:10:
+
+           10|   # the rest of nixpkgs.
+           11|   src = (assert version == vulkan-headers.version;
+             |          ^
+           12|     fetchFromGitHub {
+
+       … while evaluating the attribute 'src' of the derivation 'vulkan-tools-1.2.189.1'
+
+       at /nix/store/cqbcz8k1wq604f8b8nc8khamyh2cl6dl-nixos-22.05pre348006.aec48ffcb12/nixos/pkgs/stdenv/generic/make-derivation.nix:205:7:
+
+          204|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          205|       name =
+             |       ^
+          206|         let
+
+       … while evaluating the attribute 'buildInputs' of the derivation 'shell'
+
+       at /nix/store/cqbcz8k1wq604f8b8nc8khamyh2cl6dl-nixos-22.05pre348006.aec48ffcb12/nixos/pkgs/stdenv/generic/make-derivation.nix:205:7:
+
+          204|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          205|       name =
+             |       ^
+          206|         let    
+  
+
+
+
+### Notify maintainers
+@SuperSandro2000 @Ralith 
+
+
+### Metadata
+
+
+```console
+# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.16, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.1`
+ - channels(root): `"nixos-22.05pre348006.aec48ffcb12"`
+ - channels(darb): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/156272
