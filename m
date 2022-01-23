@@ -1,21 +1,29 @@
-From: "remexre" <remexre@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lispPackages: Just use CL_SOURCE_REGISTRY, not both CL_SOURCE_REGISTRY and asdf:initialize-source-registry
-Date: Sun, 23 Jan 2022 18:31:48 +0000
-Message-ID: <154939.c1019541428@nixpkgs.nixlore.dev>
-In-Reply-To: <154939@nixpkgs.nixlore.dev>
-References: <154939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libagent: 0.14.1 -> 0.14.4
+Date: Sun, 23 Jan 2022 18:35:05 +0000
+Message-ID: <154780.c1019541901@nixpkgs.nixlore.dev>
+In-Reply-To: <154780@nixpkgs.nixlore.dev>
+References: <154780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154939#issuecomment-1019541428
-X-GitHub-Login: remexre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154780#issuecomment-1019541901
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm, I think the other discussion #155851 includes succesfully building entire lispPackages.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Oh, excellent, I hadn't seen #155851; I wish there were a nice way to "watch on keywords" for new issues...
+Result of `nixpkgs-review pr 154780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> `cl-async-base` unfortunately exists in `cl-async.asd`, so probably in your case ASDF tries to load `cl-async-base` without first loading `cl-async` in order to discover the definitions from `cl-async.asd` - something like that. There aren't many systems like that in QL (156 out of 4308, mostly `${foo}-test`), but ASDF permits it.
+9 packages built:
 
-Ah, yep, I already have a few overrides for other systems mostly test systems that do that; with that, looks like I can build all the nixpkgs Quicklisp systems now.
+- keepkey_agent (python39Packages.keepkey_agent)
+- ledger_agent (python39Packages.ledger_agent)
+- onlykey-agent
+- python310Packages.keepkey_agent
+- python310Packages.ledger_agent
+- python310Packages.libagent
+- python310Packages.trezor_agent
+- python39Packages.libagent
+- trezor_agent (python39Packages.trezor_agent)
