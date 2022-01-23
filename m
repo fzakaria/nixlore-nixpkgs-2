@@ -1,16 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next 2022-01-12
-Date: Sun, 23 Jan 2022 16:03:12 +0000
-Message-ID: <154708.c1019514934@nixpkgs.nixlore.dev>
-In-Reply-To: <154708@nixpkgs.nixlore.dev>
-References: <154708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] ocamlPackages.ppxlib: 0.23.0 -> 0.24.0
+Date: Sun, 23 Jan 2022 17:45:49 +0000
+Message-ID: <154901.c1019533198@nixpkgs.nixlore.dev>
+In-Reply-To: <154901@nixpkgs.nixlore.dev>
+References: <154901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708#issuecomment-1019514934
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154901#issuecomment-1019533198
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64-darwin [is still](https://hydra.nixos.org/eval/1739880?compare=nixpkgs-unstable-aarch64-darwin#tabs-now-fail) a disaster; on a quick glance because of
-- [x] failing [libredirect build](https://hydra.nixos.org/build/164632819)
+> It seems that `tezos-protocol-environment-sigs` requires OCaml ≥ 4.12; can you please set its `minimalOCamlVersion`? Thanks.
+
+Done.
