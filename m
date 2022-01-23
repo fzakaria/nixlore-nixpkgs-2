@@ -1,41 +1,30 @@
-From: "CodeLongAndProsper90" <CodeLongAndProsper90@users.noreply.github.com>
+From: "Scott Little" <jupiter@m.rdis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gay: fix python packaging
-Date: Sun, 23 Jan 2022 19:51:24 +0000
-Message-ID: <156354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gay: refactor python packaging method
+Date: Sun, 23 Jan 2022 19:51:25 +0000
+Message-ID: <156354.patch.8718a35c5f57@nixpkgs.nixlore.dev>
+In-Reply-To: <156354@nixpkgs.nixlore.dev>
+References: <156354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156354/commits/8718a35c5f57f29bbd889677cd898ff458cfec40
 X-GitHub-Login: CodeLongAndProsper90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-After pulling the latest version of nixos-unstable, I realized that `gay` didn't run via `nix run nixpkgs#legacyPackages.x86_64-linux.gay`: `error: unable to execute '/nix/store/h2a0zypansc2z7mfcd5ih08anxfqxbzp-python3.9-gay/bin/python3.9-gay': No such file or directory`
-I did a little research, and I suspect that the problem is caused by my use of buildPythonPackage instead of buildPythonApplication. This PR changes gay to now use buildPythonApplication.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156354
-base-commit: 9ea6af42ad6c881359cf561a9d9cdb993543655f
+ pkgs/tools/misc/gay/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/gay/default.nix b/pkgs/tools/misc/gay/default.nix
+index f2ab2ce6d9e3..3c034e43a8e9 100644
+--- a/pkgs/tools/misc/gay/default.nix
++++ b/pkgs/tools/misc/gay/default.nix
+@@ -1,6 +1,6 @@
+ { lib, python39Packages, fetchFromGitHub }:
+ 
+-python39Packages.buildPythonPackage rec {
++python39Packages.buildPythonApplication rec {
+   name = "gay";
+   version = "1.2.8";
+ 
