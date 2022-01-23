@@ -1,27 +1,15 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Groestlcoin: init at 22.0
-Date: Sun, 23 Jan 2022 17:14:56 +0000
-Message-ID: <156184.rc790305260@nixpkgs.nixlore.dev>
-In-Reply-To: <156184.rc790214532@nixpkgs.nixlore.dev>
-References: <156184@nixpkgs.nixlore.dev> <156184.rc790214532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asciidoctor: 2.0.16 -> 2.0.17, add multipage to extensions
+Date: Sun, 23 Jan 2022 17:16:17 +0000
+Message-ID: <156210.c1019528507@nixpkgs.nixlore.dev>
+In-Reply-To: <156210@nixpkgs.nixlore.dev>
+References: <156210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184#discussion_r790305260
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156210#issuecomment-1019528507
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/groestlcoin/default.nix b/pkgs/applications/blockchains/groestlcoin/default.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +, qtbase ? null
-> +, qttools ? null
-> +, python3
-> +, withGui
-> +, withWallet ? true
-> +}:
-> +
-> +with lib;
-
-with lib is almost used on all scopes.
+We need some kind of an extension system for asciidoctor.. I see more and more PRs like this that add extensions since `asciidoctor-with-extensions` was introduced. Could you separate the update commits to a different PR?
