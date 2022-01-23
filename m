@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python unstable 2022-01-13
-Date: Sun, 23 Jan 2022 03:51:00 +0000
-Message-ID: <154969.c1019408626@nixpkgs.nixlore.dev>
-In-Reply-To: <154969@nixpkgs.nixlore.dev>
-References: <154969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libagent: 0.14.1 -> 0.14.4
+Date: Sun, 23 Jan 2022 03:52:21 +0000
+Message-ID: <154780.rc790217447@nixpkgs.nixlore.dev>
+In-Reply-To: <154780.patch.d7a3b7efd498@nixpkgs.nixlore.dev>
+References: <154780@nixpkgs.nixlore.dev> <154780.patch.d7a3b7efd498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969#issuecomment-1019408626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154780#discussion_r790217447
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer can you protect the branch so that it does not get deleted by accident?
+> diff --git a/pkgs/development/python-modules/libagent/default.nix b/pkgs/development/python-modules/libagent/default.nix
+> @@ -1,22 +1,22 @@
+>  { lib, fetchFromGitHub, buildPythonPackage, ed25519, ecdsa , semver, mnemonic,
+>    unidecode, mock, pytest , backports-shutil-which, configargparse,
+> -  python-daemon, pymsgbox }:
+> +  python-daemon, pymsgbox, pynacl }:
+
+```suggestion
+, python-daemon, pymsgbox, pynacl }:
+```
