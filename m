@@ -1,35 +1,31 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] promtail: add package
-Date: Sun, 23 Jan 2022 13:08:15 +0000
-Message-ID: <156315.patch.a01bb4e8ce57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/promtail: use promtail package
+Date: Sun, 23 Jan 2022 13:08:16 +0000
+Message-ID: <156315.patch.3e4ce974302e@nixpkgs.nixlore.dev>
 In-Reply-To: <156315@nixpkgs.nixlore.dev>
 References: <156315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156315/commits/a01bb4e8ce573a2aae7ad87f0c617e3154c4cbfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156315/commits/3e4ce974302e58b7d5ef90c41239cea3712d6160
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/logging/promtail.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c387d041fdf..9a9e48049d5c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21016,6 +21016,12 @@ with pkgs;
-     buildGoModule = buildGo116Module;
-   };
+diff --git a/nixos/modules/services/logging/promtail.nix b/nixos/modules/services/logging/promtail.nix
+index 95c83796ece6..a34bc07b6ab2 100644
+--- a/nixos/modules/services/logging/promtail.nix
++++ b/nixos/modules/services/logging/promtail.nix
+@@ -45,7 +45,7 @@ in {
+         Restart = "on-failure";
+         TimeoutStopSec = 10;
  
-+  promtail = grafana-loki.overrideAttrs (o: {
-+    pname = "promtail";
-+    subPackages = ["clients/cmd/promtail"];
-+    CGO_ENABLED = 1;
-+  });
-+
-   grafana_reporter = callPackage ../servers/monitoring/grafana-reporter { };
+-        ExecStart = "${pkgs.grafana-loki}/bin/promtail -config.file=${prettyJSON cfg.configuration} ${escapeShellArgs cfg.extraFlags}";
++        ExecStart = "${pkgs.promtail}/bin/promtail -config.file=${prettyJSON cfg.configuration} ${escapeShellArgs cfg.extraFlags}";
  
-   grafana-image-renderer = callPackage ../servers/monitoring/grafana-image-renderer { };
+         ProtectSystem = "strict";
+         ProtectHome = true;
