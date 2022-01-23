@@ -1,68 +1,40 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixui depends on out of life node 10
-Date: Sun, 23 Jan 2022 12:37:50 +0000
-Message-ID: <156310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpich: 3.4.3 -> 4.0
+Date: Sun, 23 Jan 2022 12:40:11 +0000
+Message-ID: <156311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156310
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156311
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-; nix build github:NixOS/nixpkgs/nixos-unstable#nixui
-def-matcher: command not found
-error: Package ‘nodejs-10.24.1’ in /nix/store/77y898gmsx12v68zng6r00qrpxxq8fqj-source/pkgs/development/web/nodejs/v10.nix:11 is marked as insecure, refusing to evaluate.
+###### Motivation for this change
+Changelog: https://github.com/pmodels/mpich/blob/v4.0/CHANGES
 
+###### Things done
 
-       Known issues:
-        - This NodeJS release has reached its end of life. See https://nodejs.org/en/about/releases/.
-
-       You can install it anyway by allowing this package, using the
-       following methods:
-
-       a) To temporarily allow all insecure packages, you can use an environment
-          variable for a single invocation of the nix tools:
-
-            $ export NIXPKGS_ALLOW_INSECURE=1
-
-       b) for `nixos-rebuild` you can add ‘nodejs-10.24.1’ to
-          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-          like so:
-
-            {
-              nixpkgs.config.permittedInsecurePackages = [
-                "nodejs-10.24.1"
-              ];
-            }
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-          ‘nodejs-10.24.1’ to `permittedInsecurePackages` in
-          ~/.config/nixpkgs/config.nix, like so:
-
-            {
-              permittedInsecurePackages = [
-                "nodejs-10.24.1"
-              ];
-            }
-(use '--show-trace' to show detailed location information)
-```
-
-### Expected behavior
-`nixui` would install without problems
-
-### Notify maintainers
-@matejc 
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.4, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - nixpkgs: `/nix/store/3c249himjn7sh3cwnapmh5qgrnmd42xg-source`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/156310
+GitHub: https://github.com/NixOS/nixpkgs/pull/156311
+base-commit: 8ca77a63599ed951d6a2d244c1d62092776a3fe1
