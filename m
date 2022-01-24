@@ -1,27 +1,27 @@
 From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] sage: 9.4 -> 9.5
-Date: Mon, 24 Jan 2022 23:56:38 +0000
-Message-ID: <140889.rc791246833@nixpkgs.nixlore.dev>
-In-Reply-To: <140889.rc787873942@nixpkgs.nixlore.dev>
-References: <140889@nixpkgs.nixlore.dev> <140889.rc787873942@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jan 2022 23:57:16 +0000
+Message-ID: <140889.rc791247090@nixpkgs.nixlore.dev>
+In-Reply-To: <140889.rc787874731@nixpkgs.nixlore.dev>
+References: <140889@nixpkgs.nixlore.dev> <140889.rc787874731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140889#discussion_r791246833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140889#discussion_r791247090
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/lcalc/default.nix b/pkgs/development/libraries/science/math/lcalc/default.nix
-> @@ -1,94 +1,37 @@
+> diff --git a/pkgs/development/python-modules/pari-jupyter/default.nix b/pkgs/development/python-modules/pari-jupyter/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
->    pname = "lcalc";
->  
->    src = fetchurl {
-> -    # original at http://oto.math.uwaterloo.ca/~mrubinst/L_function_public/CODE/L-${version}.tar.gz, no longer available
-> -    # "newer" version at google code https://code.google.com/archive/p/l-calc/source/default/source
-> -    url = "mirror://sageupstream/lcalc/lcalc-${version}.tar.bz2";
-> -    sha256 = "1c6dsdshgxhqppjxvxhp8yhpxaqvnz3d1mlh26r571gkq8z2bm43";
-> +    url = "https://gitlab.com/sagemath/lcalc/-/archive/${version}/lcalc-${version}.tar.bz2";
+> +  buildInputs = [ readline pari ];
+> +
+> +  propagatedBuildInputs = [
+> +    ipykernel
+> +    cython
+> +  ];
+> +
+> +  doCheck = false;
 
-Done, thanks!
+I just dropped this commit. We can re-add it later if needed.
