@@ -1,77 +1,41 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rpcs3: update script fixes
-Date: Mon, 24 Jan 2022 15:43:46 +0000
-Message-ID: <156544.patch.e00cda8dc0ae@nixpkgs.nixlore.dev>
-In-Reply-To: <156544@nixpkgs.nixlore.dev>
-References: <156544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.cyclonedx-python-lib: 1.2.0 -> 1.3.0
+Date: Mon, 24 Jan 2022 15:43:54 +0000
+Message-ID: <156545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156544/commits/e00cda8dc0ae8e370bdf4b71f151f567afc631d7
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156545
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the update script to handle the new ittapi stuff, and to work
-with nixpkgs-update (needs the old version to be a literal string in
-the file). Also throw some general cleanups in there for good measure.
----
- pkgs/misc/emulators/rpcs3/update.sh | 31 ++++++++++++++++-------------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+###### Motivation for this change
+https://github.com/CycloneDX/cyclonedx-python-lib/releases/tag/v1.3.0
+https://github.com/CycloneDX/cyclonedx-python-lib/releases/tag/v1.2.0
 
-diff --git a/pkgs/misc/emulators/rpcs3/update.sh b/pkgs/misc/emulators/rpcs3/update.sh
-index 05be4dfeda1d..0c8477c5282b 100755
---- a/pkgs/misc/emulators/rpcs3/update.sh
-+++ b/pkgs/misc/emulators/rpcs3/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p gnused jq nix-prefetch-git curl
-+#!nix-shell -i bash --pure --keep GITHUB_TOKEN -p gnused jq nix-prefetch-git curl cacert
- 
- set -eou pipefail
- 
-@@ -14,7 +14,7 @@ if [[ ! -v GITHUB_TOKEN ]]; then
-     exit 1
- fi
- 
--PAYLOAD=$(jq -cn --rawfile query /dev/stdin '{"query": $query}' <<EOF | curl -s -H "Authorization: bearer $GITHUB_TOKEN" -d '@-' https://api.github.com/graphql
-+payload=$(jq -cn --rawfile query /dev/stdin '{"query": $query}' <<EOF | curl -s -H "Authorization: bearer $GITHUB_TOKEN" -d '@-' https://api.github.com/graphql
- {
-   repository(owner: "RPCS3", name: "rpcs3") {
-     branch: ref(qualifiedName: "refs/heads/master") {
-@@ -37,20 +37,23 @@ PAYLOAD=$(jq -cn --rawfile query /dev/stdin '{"query": $query}' <<EOF | curl -s
- }
- EOF
- )
--RPCS3_COMMIT=$(jq -r .data.repository.branch.target.oid <<< "$PAYLOAD")
--RPCS3_MAJORVER=$(jq -r .data.repository.tag.nodes[0].name <<< "$PAYLOAD" | sed 's/^v//g')
--RPCS3_COUNT=$(jq -r .data.repository.branch.target.history.totalCount <<< "$PAYLOAD")
- 
--RPCS3_GITVER="$RPCS3_COUNT-${RPCS3_COMMIT::9}"
--echo "INFO: Latest commit is $RPCS3_COMMIT"
--echo "INFO: Latest version is $RPCS3_MAJORVER-$RPCS3_GITVER"
-+commit_sha=$(jq -r .data.repository.branch.target.oid <<< "$payload")
-+major_ver=$(jq -r .data.repository.tag.nodes[0].name <<< "$payload" | sed 's/^v//g')
-+commit_count=$(jq -r .data.repository.branch.target.history.totalCount <<< "$payload")
-+git_ver="$commit_count-${commit_sha::9}"
-+final_ver="$major_ver-$git_ver"
- 
--RPCS3_SHA256=$(nix-prefetch-git --quiet --fetch-submodules https://github.com/RPCS3/rpcs3.git "$RPCS3_COMMIT" | jq -r .sha256)
--echo "INFO: SHA256 is $RPCS3_SHA256"
-+
-+echo "INFO: Latest commit is $commit_sha"
-+echo "INFO: Latest version is $final_ver"
-+
-+nix_sha256=$(nix-prefetch-git --quiet --fetch-submodules https://github.com/RPCS3/rpcs3.git "$commit_sha" | jq -r .sha256)
-+echo "INFO: SHA256 is $nix_sha256"
- 
- sed -i -E \
--    -e "s/majorVersion\s+.+$/majorVersion = \"${RPCS3_MAJORVER}\";/g" \
--    -e "s/gitVersion\s+.+$/gitVersion = \"${RPCS3_GITVER}\";/g" \
--    -e "s/rev\s*=\s*\"[a-z0-9]+\";$/rev = \"${RPCS3_COMMIT}\";/g" \
--    -e "s/sha256\s*=\s*\"[a-z0-9]+\";$/sha256 = \"${RPCS3_SHA256}\";/g" \
-+    -e "s/rpcs3GitVersion\s*=\s*\"[\.a-z0-9-]+\";$/rpcs3GitVersion = \"${git_ver}\";/g" \
-+    -e "s/rpcs3Version\s*=\s*\"[\.a-z0-9-]+\";$/rpcs3Version = \"${final_ver}\";/g" \
-+    -e "s/rpcs3Revision\s*=\s*\"[a-z0-9]+\";$/rpcs3Revision = \"${commit_sha}\";/g" \
-+    -e "s/rpcs3Sha256\s*=\s*\"[a-z0-9]+\";$/rpcs3Sha256 = \"${nix_sha256}\";/g" \
-     "$ROOT/default.nix"
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156545
+base-commit: 6e71fca817a58b8ed50e2c52aa8c83d0221e07ed
