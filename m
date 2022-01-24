@@ -1,45 +1,28 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] e2fsprogs: Add test
-Date: Mon, 24 Jan 2022 20:55:36 +0000
-Message-ID: <156605.patch.ca20993e76da@nixpkgs.nixlore.dev>
-In-Reply-To: <156605@nixpkgs.nixlore.dev>
-References: <156605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btrfs-progs: fix musl build
+Date: Mon, 24 Jan 2022 21:01:44 +0000
+Message-ID: <156602.rc791147910@nixpkgs.nixlore.dev>
+In-Reply-To: <156602.patch.de07108f8e0c@nixpkgs.nixlore.dev>
+References: <156602@nixpkgs.nixlore.dev> <156602.patch.de07108f8e0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156605/commits/ca20993e76da9d1b8b45752ccdc0ccbfa56eebee
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156602#discussion_r791147910
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/e2fsprogs/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+> @@ -31,12 +32,21 @@ stdenv.mkDerivation rec {
+> [...]
+>    enableParallelBuilding = true;
+>  
+> +  passthru.tests = {
+> +    simple-filesystem = runCommand "btrfs-progs-create-fs" {} ''
+> +      mkdir -p $out
+> +      truncate -s110M $out/disc
+> +      ${btrfsProgs}/bin/mkfs.btrfs $out/disc | tee $out/success
+> +      ${btrfsProgs}/bin/fsck.btrfs $out/disc | tee $out/success
 
-diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-index 5f1775e77e09..0ca9dd3e8177 100644
---- a/pkgs/tools/filesystems/e2fsprogs/default.nix
-+++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, buildPackages, fetchurl, fetchpatch, pkg-config, libuuid, gettext, texinfo
- , shared ? !stdenv.hostPlatform.isStatic
-+, e2fsprogs, runCommand
- }:
- 
- stdenv.mkDerivation rec {
-@@ -65,6 +66,15 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  passthru.tests = {
-+    simple-filesystem = runCommand "e2fsprogs-create-fs" {} ''
-+      mkdir -p $out
-+      truncate -s10M $out/disc
-+      ${e2fsprogs}/bin/mkfs.ext4 $out/disc | tee $out/success
-+      ${e2fsprogs}/bin/e2fsck -n $out/disc | tee $out/success
-+      [ -e $out/success ]
-+    '';
-+  };
-   meta = with lib; {
-     homepage = "http://e2fsprogs.sourceforge.net/";
-     description = "Tools for creating and checking ext2/ext3/ext4 filesystems";
+fsck.btrfs is a noop, see the manpage
+better trying btrfs check maybe ?
