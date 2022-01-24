@@ -1,25 +1,25 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg-portals: add portals to systemPackages
-Date: Mon, 24 Jan 2022 12:33:49 +0000
-Message-ID: <148344.c1020053119@nixpkgs.nixlore.dev>
-In-Reply-To: <148344@nixpkgs.nixlore.dev>
-References: <148344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abricotine: init at 1.0.0
+Date: Mon, 24 Jan 2022 13:27:31 +0000
+Message-ID: <148175.rc790740240@nixpkgs.nixlore.dev>
+In-Reply-To: <148175.rc790141132@nixpkgs.nixlore.dev>
+References: <148175@nixpkgs.nixlore.dev> <148175.rc790141132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#issuecomment-1020053119
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148175#discussion_r790740240
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 24/01/22 13:00, jansol ***@***.***> wrote:
-> This latest iteration does not seem to work? The joinedPortals env is 
-> listed in |XDG_DATA_DIRS| and contains exactly the expected files, but 
-> OBS wayland capture does not work. It's probably worth noting 
-> joinedPortals is not linked to |/var/run/current-system/sw| whereas the 
-> previous solutions were (obviously since they modified 
-> |environment.systemPackages|).
-> 
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1166,6 +1166,10 @@ with pkgs;
+>  
+>    yaft = callPackage ../applications/terminal-emulators/yaft { };
+>  
+> +  abricotine = callPackage ../applications/editors/abricotine {
+> +    electron = electron_6;
 
-Weird,I am trying it staight from the branch and obs works perfectly
-https://gitlab.com/pasqui23/my-nixos-conf/-/blob/main/flake.nix#L70
+No, that was the version that made it work. Further versions didn't show anything on the interface.
+
+I will close the PR, because the application hasn't brought up new versions.
