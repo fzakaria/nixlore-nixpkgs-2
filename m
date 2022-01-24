@@ -1,19 +1,15 @@
-From: "nixinator" <nixinator@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: conftest inside of a 'nix builld' is coredumping.
-Date: Mon, 24 Jan 2022 22:54:52 +0000
-Message-ID: <154938.c1020631320@nixpkgs.nixlore.dev>
-In-Reply-To: <154938@nixpkgs.nixlore.dev>
-References: <154938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse: 2.8.0.beta10 -> 2.8.0.beta11
+Date: Mon, 24 Jan 2022 22:59:36 +0000
+Message-ID: <154951.c1020634089@nixpkgs.nixlore.dev>
+In-Reply-To: <154951@nixpkgs.nixlore.dev>
+References: <154951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154938#issuecomment-1020631320
-X-GitHub-Login: nixinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154951#issuecomment-1020634089
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amazing debug, thanks for taking the time to get to the bottom of this.  However maybe my idea of fine and the developers idea of fine maybe different. I wonder if it's down to a memory layout to recreate it, i.e. when you add  NIX_CC_WRAPPER_TARGET_HOST , the memory layout is slightly different that triggers it? 
-
-Seems minor, but annoying especially add noise to the logs... 
-
-https://tenor.com/view/everything-is-fine-dont-look-up-gif-24325668
+Looks good, thanks! Updated my test system from 2.8.0.beta10 and NixOS Discourse staging is running it, both NixOS 21.11. Tested basic posting functionality, backups and the following plugins: discourse-assign, discourse-canned-replies, discourse-docs, discourse-spoiler-alert, discourse-voting.
