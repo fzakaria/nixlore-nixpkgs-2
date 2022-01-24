@@ -1,15 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yquake2: 8.00 -> 8.01
-Date: Mon, 24 Jan 2022 14:22:53 +0000
-Message-ID: <156280.closed.1643034173@nixpkgs.nixlore.dev>
-In-Reply-To: <156280@nixpkgs.nixlore.dev>
-References: <156280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkdocs: move to python3Packages.mkdocs and 1.2.1 -> 1.2.3
+Date: Mon, 24 Jan 2022 14:23:24 +0000
+Message-ID: <156347.rc790791825@nixpkgs.nixlore.dev>
+In-Reply-To: <156347.rc790755730@nixpkgs.nixlore.dev>
+References: <156347@nixpkgs.nixlore.dev> <156347.rc790755730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156280
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#discussion_r790791825
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +, importlib-metadata
+> +, watchdog
+> +, packaging
+> +, Babel
+> +, mock
+> +, pytestCheckHook
+> +, pythonOlder
+> +}:
+
+Roger that.
