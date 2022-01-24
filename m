@@ -1,17 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib and pkgs.lib loose sync when trying to overlay lib
-Date: Mon, 24 Jan 2022 14:19:17 +0000
-Message-ID: <156312.c1020149167@nixpkgs.nixlore.dev>
-In-Reply-To: <156312@nixpkgs.nixlore.dev>
-References: <156312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkdocs: move to python3Packages.mkdocs and 1.2.1 -> 1.2.3
+Date: Mon, 24 Jan 2022 14:21:20 +0000
+Message-ID: <156347.rc790789872@nixpkgs.nixlore.dev>
+In-Reply-To: <156347.rc790761492@nixpkgs.nixlore.dev>
+References: <156347@nixpkgs.nixlore.dev> <156347.rc790761492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156312#issuecomment-1020149167
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#discussion_r790789872
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cc @ncfavier If we do make `nixosSystem` use the final lib, we can recommend `let lib = nixpkgs.lib.extend foo; in lib.nixosSystem`. Working with only one `lib` like that is perhaps easier.
+> diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  };
+> +
+> +  patches = [
+> +    # TODO: remove this patch on the next release
+> +    # the upstream patch https://github.com/mkdocs/mkdocs/commit/c93fc91e4dc0ef33e2ea418aaa32b0584a8d354a.patch
+> +    # should work, but doesn't because tox.ini doesn't apply cleanly
+> +    # and fetchpatch with excludes doesn't seem to have any effect
+> +    ./fix-tests-no-tox-ini.patch
 
-Yes, that's exactly the use case I had in mind (see my [config](https://github.com/ncfavier/config/blob/main/flake.nix#L44) for example)
+Ah, I was using this incorrectly and using the fixed-output from _before_ adding `excludes` 🤦🏻 . Glad this works!
