@@ -1,34 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib and pkgs.lib loose sync when trying to overlay lib
-Date: Mon, 24 Jan 2022 14:26:08 +0000
-Message-ID: <156312.c1020155836@nixpkgs.nixlore.dev>
-In-Reply-To: <156312@nixpkgs.nixlore.dev>
-References: <156312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkdocs: move to python3Packages.mkdocs and 1.2.1 -> 1.2.3
+Date: Mon, 24 Jan 2022 14:27:03 +0000
+Message-ID: <156347.rc790795281@nixpkgs.nixlore.dev>
+In-Reply-To: <156347.rc790747786@nixpkgs.nixlore.dev>
+References: <156347@nixpkgs.nixlore.dev> <156347.rc790747786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156312#issuecomment-1020155836
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#discussion_r790795281
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ony so in your case, something like this should work:
+> diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pytestFlagsArray = [ "mkdocs/tests/*.py" ];
+> +
+> +  disabledTests = [
+> +    # Don't start a test server
+> +    "testing_server"
 
-```nix
-{
-  outputs = { nixpkgs, ... }@inputs: with inputs; let
-    lib = nixpkgs.lib.extend (final: prev: {
-      licenses = prev.licenses // {
-        sspl = prev.licenses.sspl // { shortName = "sspl"; };
-      };
-    });
-  in {
-    nixosConfigurations.ony = lib.nixosSystem {
-      inherit lib; # might become unnecessary in the future
-      system = "x86_64-linux";
-      modules = [ ({ lib, ... }: ... lib.licenses.sspl ...) ];
-    };
-    defaultPackage.x86_64-linux = self.nixosConfigurations.ony.config.system.build.toplevel;
-  };
-}
-```
+We can't use `pytestCheckHook` it seems, since test discovery assumes that any function with a `test_` prefix is a test, and any arguments therein a fixture.
