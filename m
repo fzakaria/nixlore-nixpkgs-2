@@ -1,23 +1,54 @@
-From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] wine-wayland: added derivation for building the experimental Wayland driver for Wine
-Date: Mon, 24 Jan 2022 02:46:27 +0000
-Message-ID: <153932.c1019662833@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jan 2022 05:03:27 +0000
+Message-ID: <153932.c1019722320@nixpkgs.nixlore.dev>
 In-Reply-To: <153932@nixpkgs.nixlore.dev>
 References: <153932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153932#issuecomment-1019662833
-X-GitHub-Login: jmc-figueira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153932#issuecomment-1019722320
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Those build failures are rather strange; could you share the reason for them?
-> 
-> If I had to guess my machine OOM'd :P
+Result of `nixpkgs-review pr 153932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Something similar happens to me with `nixpkgs-review`, where I run out of "disk space" (due to having a tmpfs root, most likely, which means it's actually OOMing). However, building the packages individually works and I can confirmed I have overridden Lutris to use `wineWowPackages.waylandFull` and it works as intended.
+  1 package failed to build:
 
-As for Lutris being listed as broken, all I could find was this: https://github.com/NixOS/nixpkgs/pull/155529#issuecomment-1019567947
+- airwave
 
-which suggests it's an unrelated issue to Wine.
+  32 packages built:
+
+- bottles
+- grapejuice
+- lutris
+- lutris-free
+- lutris-unwrapped
+- pipelight
+- playonlinux
+- q4wine
+- winbox
+- wine (winePackages.stableFull ,winePackages.unstableFull)
+- wine-staging (winePackages.stagingFull)
+- wine-wayland (winePackages.waylandFull)
+- wine64 (wine64Packages.stableFull ,wine64Packages.unstableFull)
+- wine64Packages.base (wine64Packages.stable ,wine64Packages.unstable)
+- wine64Packages.minimal
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.wayland
+- wine64Packages.waylandFull
+- winePackages.base (winePackages.stable ,winePackages.unstable)
+- winePackages.minimal
+- winePackages.staging
+- winePackages.wayland
+- wineWowPackages.base (wineWowPackages.stable ,wineWowPackages.unstable)
+- wineWowPackages.full (wineWowPackages.stableFull ,wineWowPackages.unstableFull)
+- wineWowPackages.minimal
+- wineWowPackages.staging
+- wineWowPackages.stagingFull
+- wineWowPackages.wayland
+- wineWowPackages.waylandFull
+- yabridge
+- yabridgectl
