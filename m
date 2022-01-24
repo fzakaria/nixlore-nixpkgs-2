@@ -1,41 +1,74 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.ppx_import: 1.8.0 -> 1.9.1
-Date: Mon, 24 Jan 2022 00:14:45 +0000
-Message-ID: <156399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.ppx_import: 1.8.0 -> 1.9.1
+Date: Mon, 24 Jan 2022 00:14:46 +0000
+Message-ID: <156399.patch.d2d5506c25f4@nixpkgs.nixlore.dev>
+In-Reply-To: <156399@nixpkgs.nixlore.dev>
+References: <156399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156399/commits/d2d5506c25f4375d1551279c576fe8adc7eb4f2b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.9.1](https://github.com/ocaml-ppx/ppx_import/releases)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156399
-base-commit: 6050831fbb48ec350f30dcb6db22176de1492e2f
+ .../ocaml-modules/ppx_import/default.nix      | 33 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ppx_import/default.nix b/pkgs/development/ocaml-modules/ppx_import/default.nix
+index 6588d6db7f45..192e7258c4c5 100644
+--- a/pkgs/development/ocaml-modules/ppx_import/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_import/default.nix
+@@ -1,27 +1,42 @@
+-{ lib, fetchurl, buildDunePackage
+-, ppx_tools_versioned
+-, ocaml-migrate-parsetree
++{ lib
++, fetchurl
++, buildDunePackage
++, ounit
++, ppx_deriving
++, ppx_sexp_conv
++, ppxlib
+ }:
+ 
++lib.throwIfNot (lib.versionAtLeast ppxlib.version "0.24.0")
++  "ppx_import is not available with ppxlib-${ppxlib.version}"
++
+ buildDunePackage rec {
+   pname = "ppx_import";
+-  version = "1.8.0";
++  version = "1.9.1";
+ 
+   useDune2 = true;
+ 
+-  minimumOCamlVersion = "4.04";
++  minimalOCamlVersion = "4.05";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ocaml-ppx/ppx_import/releases/download/v${version}/ppx_import-${version}.tbz";
+-    sha256 = "0zqcj70yyp4ik4jc6jz3qs2xhb94vxc6yq9ij0d5cyak28klc3gv";
++    url = "https://github.com/ocaml-ppx/ppx_import/releases/download/${version}/ppx_import-${version}.tbz";
++    sha256 = "1li1f9b1i0yhjy655k74hgzhd05palz726zjbhwcy3iqxvi9id6i";
+   };
+ 
+   propagatedBuildInputs = [
+-    ppx_tools_versioned ocaml-migrate-parsetree
++    ppxlib
++  ];
++
++  checkInputs = [
++    ounit
++    ppx_deriving
++    ppx_sexp_conv
+   ];
+ 
++  doCheck = true;
++
+   meta = {
+-    description = "A syntax extension that allows to pull in types or signatures from other compiled interface files";
++    description = "A syntax extension for importing declarations from interface files";
+     license = lib.licenses.mit;
+     homepage = "https://github.com/ocaml-ppx/ppx_import";
+   };
