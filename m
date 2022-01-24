@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Groestlcoin: init at 22.0
-Date: Mon, 24 Jan 2022 01:35:58 +0000
-Message-ID: <156184.c1019634425@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jan 2022 01:36:02 +0000
+Message-ID: <156184.merged.1642988162@nixpkgs.nixlore.dev>
 In-Reply-To: <156184@nixpkgs.nixlore.dev>
 References: <156184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184#issuecomment-1019634425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-
-Result of `nixpkgs-review pr 156184` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- groestlcoin
-- groestlcoind
+Merged into master as 10af00330cecd2a8b05538409e69bdfcc0b5d839.
