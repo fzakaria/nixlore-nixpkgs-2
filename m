@@ -1,20 +1,25 @@
-From: "tyleroconnell" <tyleroconnell@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urlwatch: add jq
-Date: Mon, 24 Jan 2022 18:09:49 +0000
-Message-ID: <156569.c1020392620@nixpkgs.nixlore.dev>
-In-Reply-To: <156569@nixpkgs.nixlore.dev>
-References: <156569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchpatch: improve error message when sha256 isnt set
+Date: Mon, 24 Jan 2022 18:10:15 +0000
+Message-ID: <156561.c1020393067@nixpkgs.nixlore.dev>
+In-Reply-To: <156561@nixpkgs.nixlore.dev>
+References: <156561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156569#issuecomment-1020392620
-X-GitHub-Login: tyleroconnell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156561#issuecomment-1020393067
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 156569` run on x86_64-linux
+This seems to suggest the hash of the raw patch before `fetchpatch` preprocessing, which is inappropriate in non-trivial cases.
 
+For instance, try
+```nix
+fetchpatch {
+url = "https://dwm.suckless.org/patches/cyclelayouts/dwm-cyclelayouts-20180524-6.2.diff";
+#sha256 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+}
 ```
-1 package built:
-urlwatch
-```
+with and without the sha256 line.
+with an empty sha256 it recommends `mKidkx6/ffTYaShV4Sf/RLfMJFK5KVgq2fbX6hanWsY=` which is the raw patch (just like `nix-prefetch-url`. with a zero sha256 it recommends `iAoOIrK6knnJ3bdTGovjYiX0zjiyauxXY/6/5vhzB/k=` which is after `fetchpatch` cleanup.
