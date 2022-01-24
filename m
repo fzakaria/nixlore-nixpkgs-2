@@ -1,27 +1,46 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkdocs: move to python3Packages.mkdocs and 1.2.1 -> 1.2.3
-Date: Mon, 24 Jan 2022 14:27:03 +0000
-Message-ID: <156347.rc790795281@nixpkgs.nixlore.dev>
-In-Reply-To: <156347.rc790747786@nixpkgs.nixlore.dev>
-References: <156347@nixpkgs.nixlore.dev> <156347.rc790747786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] citra: refactor & update
+Date: Mon, 24 Jan 2022 14:29:49 +0000
+Message-ID: <156525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#discussion_r790795281
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156525
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pytestFlagsArray = [ "mkdocs/tests/*.py" ];
-> +
-> +  disabledTests = [
-> +    # Don't start a test server
-> +    "testing_server"
+###### Motivation for this change
+This was mainly written by @JoshuaFern, they asked me to continue their PR (#152936) as they don't have access to a linux machine right now. Review happened there as well.
 
-We can't use `pytestCheckHook` it seems, since test discovery assumes that any function with a `test_` prefix is a test, and any arguments therein a fixture.
+I've adressed CR comments, and made some small formatting changes.
+
+The only thing broken right now is the title bar, and the about section. They currently don't display version information, though that's not a regression. I think it should be fine for now.
+
+cc @SuperSandro2000 you reviewed the previous PR as well.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156525
+base-commit: cad3bc9b8eae8230bd9edeb63f19490e7d6132e2
