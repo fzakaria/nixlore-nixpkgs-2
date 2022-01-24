@@ -1,15 +1,16 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update
-Date: Mon, 24 Jan 2022 16:41:15 +0000
-Message-ID: <153586.closed.1643042475@nixpkgs.nixlore.dev>
-In-Reply-To: <153586@nixpkgs.nixlore.dev>
-References: <153586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/test-driver: fix #153766
+Date: Mon, 24 Jan 2022 17:30:56 +0000
+Message-ID: <153866.c1020357527@nixpkgs.nixlore.dev>
+In-Reply-To: <153866@nixpkgs.nixlore.dev>
+References: <153866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153586
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153866#issuecomment-1020357527
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can we get rid of all accesses to environment variables, I already did that in https://github.com/NixOS/nixpkgs/pull/153854/files
+And you will also need @tfc s approval as he's the code owner
