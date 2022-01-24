@@ -1,25 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.qcoro: 0.3.0 -> 0.4.0
-Date: Mon, 24 Jan 2022 20:30:27 +0000
-Message-ID: <155990.r861484538@nixpkgs.nixlore.dev>
-In-Reply-To: <155990@nixpkgs.nixlore.dev>
-References: <155990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stunnel: 5.61 -> 5.62
+Date: Mon, 24 Jan 2022 20:36:08 +0000
+Message-ID: <155644.merged.1643056568@nixpkgs.nixlore.dev>
+In-Reply-To: <155644@nixpkgs.nixlore.dev>
+References: <155644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155990#pullrequestreview-861484538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155644
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 155990` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- libsForQt5.qcoro
-- libsForQt512.qcoro
-- libsForQt514.qcoro
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Merged into master as 493d141d065d29afa731de27e284eb768c71b329.
