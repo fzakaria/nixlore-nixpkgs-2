@@ -1,39 +1,69 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <1758075541@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] viper4linux-gui: init at unstable-2022-04-23
-Date: Mon, 24 Jan 2022 08:39:10 +0000
-Message-ID: <156461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libviperfx: init at unstable-2018-01-15
+Date: Mon, 24 Jan 2022 08:39:11 +0000
+Message-ID: <156461.patch.021000482b9e@nixpkgs.nixlore.dev>
+In-Reply-To: <156461@nixpkgs.nixlore.dev>
+References: <156461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156461/commits/021000482b9e4e25c468faf160536508dd8a72ab
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156461
-base-commit: 0fe250c8f35d6ac1210ac2696754f37a336d7f82
+ .../libraries/libviperfx/default.nix          | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/libviperfx/default.nix
+
+diff --git a/pkgs/development/libraries/libviperfx/default.nix b/pkgs/development/libraries/libviperfx/default.nix
+new file mode 100644
+index 000000000000..3c980823f410
+--- /dev/null
++++ b/pkgs/development/libraries/libviperfx/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "libviperfx";
++  version = "unstable-2018-01-15";
++
++  src = fetchFromGitHub {
++    owner = "vipersaudio";
++    repo = "viperfx_core_binary";
++    rev = "6f7d0da725affe854f083baf5d90c70e172e4488";
++    sha256 = "sha256-hfX46Kk91eQgiO3uhew91I6eEHxazhdGwSkhfNZ+HvQ=";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -D libviperfx_x64_linux.so $out/lib/libviperfx.so
++    install -D README.md $out/share/licenses/libviperfx/LICENSE
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/vipersaudio/viperfx_core_binary";
++    description = "The ViPER FX core";
++    license = licenses.unfreeRedistributable;
++    maintainers = with maintainers; [ rewine ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index db85ec622476..65a5904a58f0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19266,6 +19266,8 @@ with pkgs;
+ 
+   libviper = callPackage ../development/libraries/libviper { };
+ 
++  libviperfx = callPackage ../development/libraries/libviperfx { };
++
+   libvpx = callPackage ../development/libraries/libvpx { };
+   libvpx_1_8 = callPackage ../development/libraries/libvpx/1_8.nix { };
+ 
