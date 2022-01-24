@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Citra: Refactor & Update
-Date: Mon, 24 Jan 2022 21:08:10 +0000
-Message-ID: <152936.c1020547864@nixpkgs.nixlore.dev>
-In-Reply-To: <152936@nixpkgs.nixlore.dev>
-References: <152936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.datafusion: init at 0.4.0
+Date: Mon, 24 Jan 2022 21:12:25 +0000
+Message-ID: <152763.c1020551394@nixpkgs.nixlore.dev>
+In-Reply-To: <152763@nixpkgs.nixlore.dev>
+References: <152763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152936#issuecomment-1020547864
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152763#issuecomment-1020551394
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passing the torch to @IvarWithoutBones while I sort out my computer's hardware issues.
+@GrahamcOfBorg build python3Packages.datafusion
