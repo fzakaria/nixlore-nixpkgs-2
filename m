@@ -1,34 +1,27 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irods: Don't use builtins.nixVersion
-Date: Mon, 24 Jan 2022 14:38:06 +0000
-Message-ID: <156527.patch.5762b8c8a5bf@nixpkgs.nixlore.dev>
-In-Reply-To: <156527@nixpkgs.nixlore.dev>
-References: <156527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkdocs: move to python3Packages.mkdocs and 1.2.1 -> 1.2.3
+Date: Mon, 24 Jan 2022 14:39:20 +0000
+Message-ID: <156347.rc790806902@nixpkgs.nixlore.dev>
+In-Reply-To: <156347.rc790747786@nixpkgs.nixlore.dev>
+References: <156347@nixpkgs.nixlore.dev> <156347.rc790747786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156527/commits/5762b8c8a5bfd7fdc7a8e8eaf95d41f687882b08
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#discussion_r790806902
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The value of builtins.nixVersion should never be used except to bail
-out if it's too old. It causes the evaluation result to depend on the
-version of Nix, so e.g. the binary cache doesn't work.
----
- pkgs/tools/filesystems/irods/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pytestFlagsArray = [ "mkdocs/tests/*.py" ];
+> +
+> +  disabledTests = [
+> +    # Don't start a test server
+> +    "testing_server"
 
-diff --git a/pkgs/tools/filesystems/irods/common.nix b/pkgs/tools/filesystems/irods/common.nix
-index 87bb2b9051ce..fa80e024e3db 100644
---- a/pkgs/tools/filesystems/irods/common.nix
-+++ b/pkgs/tools/filesystems/irods/common.nix
-@@ -17,7 +17,7 @@
-     "-DIRODS_EXTERNALS_FULLPATH_CPPZMQ=${cppzmq}"
-     "-DIRODS_EXTERNALS_FULLPATH_CATCH2=${catch2}"
-     "-DIRODS_LINUX_DISTRIBUTION_NAME=nix"
--    "-DIRODS_LINUX_DISTRIBUTION_VERSION_MAJOR=${builtins.nixVersion}"
-+    "-DIRODS_LINUX_DISTRIBUTION_VERSION_MAJOR=1.0"
-     "-DCPACK_GENERATOR=TGZ"
-     "-DCMAKE_CXX_FLAGS=-I${lib.getDev libcxx}/include/c++/v1"
-   ];
+The upstream uses `python -m unittest discover`, though I could reproduce that missing fixture with unittest as well iirc.
