@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [vulkan] Out-of-date: 1.2.189.1 -> 1.2.200.
-Date: Sun, 23 Jan 2022 03:46:37 +0000
-Message-ID: <147667.closed.1642909597@nixpkgs.nixlore.dev>
-In-Reply-To: <147667@nixpkgs.nixlore.dev>
-References: <147667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: add libstdc++.so.6 dep for tree-sitter
+Date: Mon, 24 Jan 2022 23:33:52 +0000
+Message-ID: <147658.c1020658282@nixpkgs.nixlore.dev>
+In-Reply-To: <147658@nixpkgs.nixlore.dev>
+References: <147658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147667
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147658#issuecomment-1020658282
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+changes applied in #155688
