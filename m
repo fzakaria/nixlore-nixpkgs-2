@@ -1,16 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-test-driver: use python-tesseract rather than calling tesseract from shell
-Date: Mon, 24 Jan 2022 16:38:16 +0000
-Message-ID: <156555@nixpkgs.nixlore.dev>
+Subject: Re: fail2ban cannot send mail
+Date: Mon, 24 Jan 2022 16:40:09 +0000
+Message-ID: <156480.c1020298730@nixpkgs.nixlore.dev>
+In-Reply-To: <156480@nixpkgs.nixlore.dev>
+References: <156480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156555
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156480#issuecomment-1020298730
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We currently call the `tesseract` program directly and parse the results, but there is a nice python wrapper around this. This gives us a lot more features (like identifying _where_ text is rather than just _which_ text it is) for a lot less work.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/156555
+I think we should really try to harden fail2ban as much as possible as attacks against it could be quite catastrophic. As overriding is relatively easy (see the code above) I don't think it's worth it to add an option for this specific use case.
