@@ -1,30 +1,28 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.sanic: relax multidict constraint
-Date: Mon, 24 Jan 2022 22:11:14 +0000
-Message-ID: <156624.patch.4e07931f50c4@nixpkgs.nixlore.dev>
-In-Reply-To: <156624@nixpkgs.nixlore.dev>
-References: <156624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cfripper: init at 1.3.1
+Date: Mon, 24 Jan 2022 22:11:18 +0000
+Message-ID: <156609.c1020598885@nixpkgs.nixlore.dev>
+In-Reply-To: <156609@nixpkgs.nixlore.dev>
+References: <156609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156624/commits/4e07931f50c4674c51fd742c862d797636fb9271
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156609#issuecomment-1020598885
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sanic/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 156609` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-index 2fab2a3df889..e7e69aba6e19 100644
---- a/pkgs/development/python-modules/sanic/default.nix
-+++ b/pkgs/development/python-modules/sanic/default.nix
-@@ -41,6 +41,7 @@ buildPythonPackage rec {
-       --replace '"pytest==6.2.5"' '"pytest"' \
-       --replace '"gunicorn==20.0.4"' '"gunicorn"' \
-       --replace '"pytest-sanic",' "" \
-+      --replace '"multidict>=5.0,<6.0"' '"multidict>=5.0"' \
-     # Patch a request headers test to allow brotli encoding
-     # (we build httpx with brotli support, upstream doesn't).
-     substituteInPlace tests/test_headers.py \
+  10 packages built:
+
+- cfripper
+- privacyidea
+- python310Packages.cfn-flip
+- python310Packages.pycfmodel
+- python310Packages.pydash
+- python310Packages.sphinx-markdown-parser
+- python39Packages.cfn-flip
+- python39Packages.pycfmodel
+- python39Packages.pydash
+- python39Packages.sphinx-markdown-parser
