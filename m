@@ -1,15 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymdown-extensions: init at 9.1
-Date: Mon, 24 Jan 2022 13:58:54 +0000
-Message-ID: <156328.c1020128481@nixpkgs.nixlore.dev>
-In-Reply-To: <156328@nixpkgs.nixlore.dev>
-References: <156328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clight: 4.7 -> 4.8
+Date: Mon, 24 Jan 2022 13:59:11 +0000
+Message-ID: <156411.merged.1643032751@nixpkgs.nixlore.dev>
+In-Reply-To: <156411@nixpkgs.nixlore.dev>
+References: <156411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156328#issuecomment-1020128481
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156411
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Thanks for the review! I addressed the nit.
+Merged into master as 6777bcfae697ddb5948d51aaed7b02f05baa707a.
