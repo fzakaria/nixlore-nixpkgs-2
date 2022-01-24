@@ -1,22 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos: Add `system.build.`{`toplevel`,`installBootLoader`}, improve error message
-Date: Mon, 24 Jan 2022 13:45:20 +0000
-Message-ID: <156503.rc790757064@nixpkgs.nixlore.dev>
-In-Reply-To: <156503.patch.8691ab3d47f1@nixpkgs.nixlore.dev>
-References: <156503@nixpkgs.nixlore.dev> <156503.patch.8691ab3d47f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binance: 1.29.0 -> 1.30.1
+Date: Mon, 24 Jan 2022 13:47:00 +0000
+Message-ID: <156379.r860980494@nixpkgs.nixlore.dev>
+In-Reply-To: <156379@nixpkgs.nixlore.dev>
+References: <156379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156503#discussion_r790757064
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156379#pullrequestreview-860980494
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -134,6 +134,12 @@ rec {
->        throw "The unique option `${showOption loc}' is defined multiple times. Definition values:${showDefs defs}"
->      else (head defs).value;
->  
-> +  mergeUniqueOption = { message }: loc: defs:
+Approved.
 
-Shouldn't this replace `mergeOneOption`, with `{ message ? "" }`?
+Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
