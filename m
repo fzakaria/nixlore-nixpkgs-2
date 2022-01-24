@@ -1,21 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gruve-p" <gruve-p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypck: 0.7.12 -> 0.7.13
-Date: Mon, 24 Jan 2022 15:33:04 +0000
-Message-ID: <156537.c1020226449@nixpkgs.nixlore.dev>
-In-Reply-To: <156537@nixpkgs.nixlore.dev>
-References: <156537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groestlcoin_hash: init at 1.0.1
+Date: Mon, 24 Jan 2022 15:33:31 +0000
+Message-ID: <156497.rc790861315@nixpkgs.nixlore.dev>
+In-Reply-To: <156497.rc790848342@nixpkgs.nixlore.dev>
+References: <156497@nixpkgs.nixlore.dev> <156497.rc790848342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156537#issuecomment-1020226449
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156497#discussion_r790861315
+X-GitHub-Login: gruve-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 156537` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/groestlcoin_hash/default.nix b/pkgs/development/python-modules/groestlcoin_hash/default.nix
+> @@ -0,0 +1,22 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchPypi
+> +, stdenv
 
-  3 packages built:
-
-- home-assistant-component-tests.lcn
-- python310Packages.pypck
-- python39Packages.pypck
+Removed
