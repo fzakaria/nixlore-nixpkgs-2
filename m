@@ -1,32 +1,20 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groestlcoin_hash: init at 1.0.1
-Date: Mon, 24 Jan 2022 16:14:11 +0000
-Message-ID: <156497.c1020270262@nixpkgs.nixlore.dev>
-In-Reply-To: <156497@nixpkgs.nixlore.dev>
-References: <156497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nixos/nginx: Add defaultListenAddresses option
+Date: Mon, 24 Jan 2022 16:14:39 +0000
+Message-ID: <156549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156497#issuecomment-1020270262
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156549
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `release-21.11`, triggered by a label in #156408.
 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-
-> When running `nixpkgs-review pr 156497`:
-> 
-> ```
-> error: hash mismatch in fixed-output derivation '/nix/store/xspchm5hfm592nvrlv7hlyjz61xi525a-groestlcoin_hash-1.0.1.tar.gz.drv':
->          specified: sha256-qVkjviwsKaDMBrf9VwwCzzz1/xPcUdpYd0eAeckiAqY=
->             got:    sha256-Nkco8ZA0rJaT9Mx4NIcptMvzd4h0BsRn2+gomdesirg=
-> ```
-
-Its asking for the SRI hash it seems. After reading on https://nixos.wiki/wiki/Nix_Hash im unsure what is the correct syntax:
-
-`sha256 = "sha256-Nkco8ZA0rJaT9Mx4NIcptMvzd4h0BsRn2+gomdesirg=";`
-
-or
-
-`hash = "sha256-Nkco8ZA0rJaT9Mx4NIcptMvzd4h0BsRn2+gomdesirg=";`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156549
+base-commit: e929d2f7a19593537bd16a412cc4fa858091e89b
