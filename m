@@ -1,15 +1,20 @@
-From: "tboerger" <tboerger@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mysides: new package for darwin
-Date: Mon, 24 Jan 2022 10:46:12 +0000
-Message-ID: <155053.c1019961362@nixpkgs.nixlore.dev>
-In-Reply-To: <155053@nixpkgs.nixlore.dev>
-References: <155053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next 2022-01-12
+Date: Mon, 24 Jan 2022 11:51:59 +0000
+Message-ID: <154708.c1020017957@nixpkgs.nixlore.dev>
+In-Reply-To: <154708@nixpkgs.nixlore.dev>
+References: <154708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155053#issuecomment-1019961362
-X-GitHub-Login: tboerger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708#issuecomment-1020017957
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All comments should be resolved.
+Other than that I can't see any large problems.  The smallish remains are often python stuff, usually with
+```
+ERROR: No matching distribution found for typing-extensions...
+```
+
+I expect we'll want to wait a bit for aarch64-darwin to progress, too.
