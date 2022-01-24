@@ -1,19 +1,29 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htpdate: 1.3.1 -> 1.3.3
-Date: Mon, 24 Jan 2022 13:54:01 +0000
-Message-ID: <156513.c1020124363@nixpkgs.nixlore.dev>
-In-Reply-To: <156513@nixpkgs.nixlore.dev>
-References: <156513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymdown-extensions: init at 9.1
+Date: Mon, 24 Jan 2022 13:54:05 +0000
+Message-ID: <156328.rc790764430@nixpkgs.nixlore.dev>
+In-Reply-To: <156328.patch.d54a7e72a68d@nixpkgs.nixlore.dev>
+References: <156328@nixpkgs.nixlore.dev> <156328.patch.d54a7e72a68d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156513#issuecomment-1020124363
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156328#discussion_r790764430
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 156513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/pymdown-extensions/default.nix b/pkgs/development/python-modules/pymdown-extensions/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    pytestCheckHook
+> +    pyyaml
+> +  ];
+> +
+> +  pythonImportsCheck = map (ext: "pymdownx.${ext}") extensions;
+> +
+> +  meta = with lib; {
+> +    description = "Extensions for Python Markdown.";
 
-  1 package built:
-
-- htpdate
+```suggestion
+    description = "Extensions for Python Markdown";
+```
