@@ -1,43 +1,47 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "Seong Yong-ju" <sei40kr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todoist-electron: 1.0.1 -> 1.0.3
-Date: Mon, 24 Jan 2022 15:37:50 +0000
-Message-ID: <156540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todoist-electron: 1.0.1 -> 1.0.3
+Date: Mon, 24 Jan 2022 15:37:51 +0000
+Message-ID: <156540.patch.914b4e3eee94@nixpkgs.nixlore.dev>
+In-Reply-To: <156540@nixpkgs.nixlore.dev>
+References: <156540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156540/commits/914b4e3eee94dcfebf08ec12da0f0e897c7da7f2
 X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update todoist-electron: 1.0.1 -> 1.0.3.
-
-Also downgrade electron to 15 because 16 fails to start in my environment. See #147319.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156540
-base-commit: ebc494b197d2ec86a9ff2423a32a305d1e9498b5
+ pkgs/applications/misc/todoist-electron/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/todoist-electron/default.nix b/pkgs/applications/misc/todoist-electron/default.nix
+index bcd277cad4aa..fa77f3b52993 100644
+--- a/pkgs/applications/misc/todoist-electron/default.nix
++++ b/pkgs/applications/misc/todoist-electron/default.nix
+@@ -1,12 +1,12 @@
+-{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron, libsecret }:
++{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron_15, libsecret }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "todoist-electron";
+-  version = "1.0.1";
++  version = "1.0.3";
+ 
+   src = fetchurl {
+     url = "https://electron-dl.todoist.com/linux/Todoist-${version}.AppImage";
+-    sha256 = "1c4qmfyfi4hm3fs5bkxjbq1hxs5sgyp531xi5z5vpnzzi5z7dw0k";
++    sha256 = "sha256-bHX/RWDfe+ht66U7xg4HBZxeWlNBu4gYlIVd+9OuMNU=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
+-    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
++    makeWrapper ${electron_15}/bin/electron $out/bin/${pname} \
+       --add-flags $out/share/${pname}/resources/app.asar \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc libsecret ]}"
+   '';
