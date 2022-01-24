@@ -1,15 +1,28 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.13 -> 1.0.14
-Date: Mon, 24 Jan 2022 11:16:00 +0000
-Message-ID: <156382.merged.1643022960@nixpkgs.nixlore.dev>
-In-Reply-To: <156382@nixpkgs.nixlore.dev>
-References: <156382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] pdfstudio: merge with package pdfstudioviewer
+Date: Mon, 24 Jan 2022 11:19:17 +0000
+Message-ID: <156274.rc790646159@nixpkgs.nixlore.dev>
+In-Reply-To: <156274.patch.44dc7f94f58c@nixpkgs.nixlore.dev>
+References: <156274@nixpkgs.nixlore.dev> <156274.patch.44dc7f94f58c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156382
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156274#discussion_r790646159
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c00aa5bb083a773bd24ce16c80db18172abba2ac.
+> diff --git a/pkgs/applications/misc/pdfstudio/common.nix b/pkgs/applications/misc/pdfstudio/common.nix
+> @@ -0,0 +1,98 @@
+> +{ pname
+> +, src
+> +, year
+> +, version
+> +, desktopName
+> +, pkgs
+> +, extraBuildInputs
+
+This way you don't always have to provide the argument:
+```suggestion
+, extraBuildInputs ? []
+```
