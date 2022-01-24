@@ -1,47 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcfly: 0.5.11 -> 0.5.12
-Date: Mon, 24 Jan 2022 18:49:26 +0000
-Message-ID: <156579.patch.78561d2f6bba@nixpkgs.nixlore.dev>
-In-Reply-To: <156579@nixpkgs.nixlore.dev>
-References: <156579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchpatch: improve error message when sha256 isnt set
+Date: Mon, 24 Jan 2022 18:51:48 +0000
+Message-ID: <156561.c1020430371@nixpkgs.nixlore.dev>
+In-Reply-To: <156561@nixpkgs.nixlore.dev>
+References: <156561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156579/commits/78561d2f6bbab7a20055eca717ccdf1bc67cc952
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156561#issuecomment-1020430371
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mcfly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> This seems to suggest the hash of the raw patch before `fetchpatch` preprocessing, which is inappropriate in non-trivial cases.
+> 
+> For instance, try
+> 
+> ```nix
+> fetchpatch {
+> url = "https://dwm.suckless.org/patches/cyclelayouts/dwm-cyclelayouts-20180524-6.2.diff";
+> #sha256 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+> }
+> ```
+> 
+> with and without the sha256 line. with an empty sha256 it recommends `mKidkx6/ffTYaShV4Sf/RLfMJFK5KVgq2fbX6hanWsY=` which is the raw patch (just like `nix-prefetch-url`. with a zero sha256 it recommends `iAoOIrK6knnJ3bdTGovjYiX0zjiyauxXY/6/5vhzB/k=` which is after `fetchpatch` cleanup.
 
-diff --git a/pkgs/tools/misc/mcfly/default.nix b/pkgs/tools/misc/mcfly/default.nix
-index 612d35ffeb38..9046685b2782 100644
---- a/pkgs/tools/misc/mcfly/default.nix
-+++ b/pkgs/tools/misc/mcfly/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mcfly";
--  version = "0.5.11";
-+  version = "0.5.12";
- 
-   src = fetchFromGitHub {
-     owner = "cantino";
-     repo = "mcfly";
-     rev = "v${version}";
--    sha256 = "sha256-JyNrEIgvL4TQHpAEefDnLirXplGjJcUqsmALKY44VuM=";
-+    sha256 = "sha256-VguUuQacjdcgrtIHmDdyqh6TuyJxvZCLrn4nxbEtqJc=";
-   };
- 
-   postPatch = ''
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
-     substituteInPlace mcfly.fish --replace '(command which mcfly)'  '${placeholder "out"}/bin/mcfly'
-   '';
- 
--  cargoSha256 = "sha256-7wyRHViPL+Hb9Rwrb1dAmmz+faOl9ddNlTdQ/XvTWE8=";
-+  cargoSha256 = "sha256-Lz8uwBsgY9ORRTbEOEB6hh1r/Yb0nAgnYUayLRG4QyI=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/cantino/mcfly";
+Ah, good catch! Should be fixed now.
