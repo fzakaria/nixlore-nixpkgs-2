@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] earthly: 0.6.2 -> 0.6.4
-Date: Mon, 24 Jan 2022 08:26:35 +0000
-Message-ID: <156455.patch.843e849e0b62@nixpkgs.nixlore.dev>
-In-Reply-To: <156455@nixpkgs.nixlore.dev>
-References: <156455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Replace transfig with fig2dev
+Date: Mon, 24 Jan 2022 08:26:42 +0000
+Message-ID: <156420.r860610695@nixpkgs.nixlore.dev>
+In-Reply-To: <156420@nixpkgs.nixlore.dev>
+References: <156420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156455/commits/843e849e0b6297aba5b11288ff42eb519add97cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156420#pullrequestreview-860610695
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/earthly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
-index c6cc57e14c5c..a18b3b67fdc1 100644
---- a/pkgs/development/tools/earthly/default.nix
-+++ b/pkgs/development/tools/earthly/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "earthly";
--  version = "0.6.2";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "earthly";
-     repo = "earthly";
-     rev = "v${version}";
--    sha256 = "sha256-a2NNpQvbhMY66nbk4RAXFb/o1qR5OXPm93ujzS2cxp4=";
-+    sha256 = "sha256-QrlxH9ihWAVzf9lh3CcVCqFPLmn7bM2pNZUqxnHD2WA=";
-   };
- 
--  vendorSha256 = "sha256-0wyefhY/KR79K9DDI4/8EaA/DFI1rf6wxsBIAZo+rUI=";
-+  vendorSha256 = "sha256-pI5aBBUJoAmeJ2Kr0eqP9O/tGhgHCBjINL3406LQ9Dc=";
- 
-   ldflags = [
-     "-s" "-w"
+Change looks good to me and it builds fine:
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  26 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- btrbk
+- chemtool
+- clevis
+- collectd
+- collectd-data
+- dblatexFull
+- disorderfs
+- fig2dev
+- fped
+- kakounePlugins.rep
+- libvmi
+- luksmeta
+- qemu_xen (qemu_xen_4_10)
+- qemu_xen-light (qemu_xen_4_10-light)
+- qubes-core-vchan-xen
+- skribilo
+- spring
+- springLobby
+- tang
+- udiskie
+- xen
+- xen-light
+- xen-slim
+- xfig
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
