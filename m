@@ -1,73 +1,41 @@
-From: "astrojhgu" <astrojhgu@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pantheon not appear in the lightdm's login session list
-Date: Mon, 24 Jan 2022 08:30:43 +0000
-Message-ID: <156457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python39Packages.shtab: fix tests
+Date: Mon, 24 Jan 2022 08:32:11 +0000
+Message-ID: <156458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156457
-X-GitHub-Login: astrojhgu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156458
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
-After enabled the `pantheon` with
-```
-xserver = {
-      enable = true;
-      displayManager = {
-        lightdm={
-          enable = true;
-        };
-        defaultSession = "plasma";
-      };
+###### Motivation for this change
 
-      desktopManager = {
-        plasma5 = { enable = true; };
-        xfce={enable = true;};
-        pantheon = {enable = true;}; # <---THIS LINE!
-      };
-    };
-```,
-and reboot the computer, I failed to choose the pantheon session in the `lightdm`'s login screen.
+No need to disable the tests. See https://github.com/NixOS/nixpkgs/pull/145481.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable `pantheon` as above.
-2. `sudo nixos-rebuild boot`
-3. reboot the computer
-4. Try to choose `pantheon` in the `lightdm` greeter screen.
-5. Only `xfce` and `plasma` (X11 and wayland) are available, and `pantheon` is absent.
-### Expected behavior
-A clear and concise description of what you expected to happen.
+###### Things done
 
-The `pantheon` sesson should be available in the session select combo box.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.06 MiB download, 0.30 MiB unpacked):
-  /nix/store/jaa5l5g36aj1wwlmk9lqhslclmdqms3x-bash-interactive-5.1-p12-dev
-copying path '/nix/store/jaa5l5g36aj1wwlmk9lqhslclmdqms3x-bash-interactive-5.1-p12-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.93, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.1`
- - channels(root): `"nixos-22.05pre347947.689b76bcf36"`
- - channels(astrojhgu): `"android, nixos-21.11pre329341.9e70e9f732f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/156457
+GitHub: https://github.com/NixOS/nixpkgs/pull/156458
+base-commit: 5f9052b82b1f1463a2b66bda410c2c59784337cf
