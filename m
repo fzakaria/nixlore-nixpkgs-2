@@ -1,37 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgproxy: 3.1.3 -> 3.2.1
-Date: Mon, 24 Jan 2022 13:44:25 +0000
-Message-ID: <156518.patch.37596fe4a9dc@nixpkgs.nixlore.dev>
-In-Reply-To: <156518@nixpkgs.nixlore.dev>
-References: <156518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos: Add `system.build.`{`toplevel`,`installBootLoader`}, improve error message
+Date: Mon, 24 Jan 2022 13:45:20 +0000
+Message-ID: <156503.rc790757064@nixpkgs.nixlore.dev>
+In-Reply-To: <156503.patch.8691ab3d47f1@nixpkgs.nixlore.dev>
+References: <156503@nixpkgs.nixlore.dev> <156503.patch.8691ab3d47f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156518/commits/37596fe4a9dc2832fde6e6de335c5114dda88efc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156503#discussion_r790757064
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/imgproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -134,6 +134,12 @@ rec {
+>        throw "The unique option `${showOption loc}' is defined multiple times. Definition values:${showDefs defs}"
+>      else (head defs).value;
+>  
+> +  mergeUniqueOption = { message }: loc: defs:
 
-diff --git a/pkgs/servers/imgproxy/default.nix b/pkgs/servers/imgproxy/default.nix
-index 8b1011069e92..f4ef0636b02b 100644
---- a/pkgs/servers/imgproxy/default.nix
-+++ b/pkgs/servers/imgproxy/default.nix
-@@ -3,12 +3,12 @@
- 
- buildGoModule rec {
-   pname = "imgproxy";
--  version = "3.1.3";
-+  version = "3.2.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    sha256 = "sha256-aQ+EKUsqmsdCvEeKNNoF2Sj5+BN8yuhJAbL4BnYWINM=";
-+    sha256 = "sha256-89LBpENzDIvlRfNeigSvzBrprw8MRsdRZMQ5qUs0wI8=";
-     rev = "v${version}";
-   };
- 
+Shouldn't this replace `mergeOneOption`, with `{ message ? "" }`?
