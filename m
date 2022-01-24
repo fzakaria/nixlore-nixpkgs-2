@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 8.2.3877 -> 8.2.4186
-Date: Mon, 24 Jan 2022 08:45:29 +0000
-Message-ID: <155587.c1019851238@nixpkgs.nixlore.dev>
-In-Reply-To: <155587@nixpkgs.nixlore.dev>
-References: <155587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Some Coq 8.15 package updates
+Date: Mon, 24 Jan 2022 08:46:35 +0000
+Message-ID: <155858.c1019852036@nixpkgs.nixlore.dev>
+In-Reply-To: <155858@nixpkgs.nixlore.dev>
+References: <155858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155587#issuecomment-1019851238
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155858#issuecomment-1019852036
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport: #156452
+cc @vbgl or @siraben
