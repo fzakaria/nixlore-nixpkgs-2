@@ -1,43 +1,46 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] btrfs-progs: fix musl build
-Date: Mon, 24 Jan 2022 20:48:48 +0000
-Message-ID: <156602.patch.a3d54dece708@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] btrfs-progs: Add test
+Date: Mon, 24 Jan 2022 20:48:49 +0000
+Message-ID: <156602.patch.de07108f8e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <156602@nixpkgs.nixlore.dev>
 References: <156602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156602/commits/a3d54dece70888e851a00a28a1895ea6b1928fdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156602/commits/de07108f8e0ce9f4734e5193137605554cbe0daf
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/btrfs-progs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
-index 9ad343f60a8c..d960a9d3d990 100644
+index d960a9d3d990..936555f93a4d 100644
 --- a/pkgs/tools/filesystems/btrfs-progs/default.nix
 +++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     python3 python3.pkgs.setuptools
-   ];
+@@ -2,6 +2,7 @@
+ , asciidoc, docbook_xml_dtd_45, docbook_xsl, libxslt, pkg-config, python3, xmlto
+ , zstd
+ , acl, attr, e2fsprogs, libuuid, lzo, systemd, zlib
++, runCommand, btrfs-progs
+ }:
  
--  buildInputs = [ acl attr e2fsprogs libuuid lzo python3 systemd zlib zstd ];
-+  buildInputs = [ acl attr e2fsprogs libuuid lzo python3 zlib zstd ] ++ lib.optionals stdenv.hostPlatform.isGnu [ systemd ];
- 
-   # for python cross-compiling
-   _PYTHON_HOST_PLATFORM = stdenv.hostPlatform.config;
-@@ -31,9 +31,9 @@ stdenv.mkDerivation rec {
-     install -v -m 444 -D btrfs-completion $out/share/bash-completion/completions/btrfs
-   '';
- 
--  configureFlags = lib.optional stdenv.hostPlatform.isMusl "--disable-backtrace";
-+  configureFlags = lib.optional stdenv.hostPlatform.isMusl "--disable-backtrace --disable-libudev";
- 
--  makeFlags = [ "udevruledir=$(out)/lib/udev/rules.d" ];
-+  makeFlags = lib.optionals stdenv.hostPlatform.isGnu [ "udevruledir=$(out)/lib/udev/rules.d" ];
+ stdenv.mkDerivation rec {
+@@ -37,6 +38,15 @@ stdenv.mkDerivation rec {
  
    enableParallelBuilding = true;
  
++  passthru.tests = {
++    simple-filesystem = runCommand "btrfs-progs-create-fs" {} ''
++      mkdir -p $out
++      truncate -s110M $out/disc
++      ${btrfs-progs}/bin/mkfs.btrfs $out/disc | tee $out/success
++      ${btrfs-progs}/bin/btrfs check $out/disc | tee $out/success
++      [ -e $out/success ]
++    '';
++  };
+   meta = with lib; {
+     description = "Utilities for the btrfs filesystem";
+     homepage = "https://btrfs.wiki.kernel.org/";
