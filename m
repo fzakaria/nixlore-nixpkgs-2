@@ -1,23 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strongswan: 5.9.4 -> 5.9.5
-Date: Mon, 24 Jan 2022 17:52:56 +0000
-Message-ID: <156567.rc791011814@nixpkgs.nixlore.dev>
-In-Reply-To: <156567.patch.6c76d36a3b6a@nixpkgs.nixlore.dev>
-References: <156567@nixpkgs.nixlore.dev> <156567.patch.6c76d36a3b6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.31.4 -> 0.32.2
+Date: Mon, 24 Jan 2022 17:54:06 +0000
+Message-ID: <156558.c1020377868@nixpkgs.nixlore.dev>
+In-Reply-To: <156558@nixpkgs.nixlore.dev>
+References: <156558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156567#discussion_r791011814
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156558#issuecomment-1020377868
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
-> @@ -17,13 +17,13 @@ with lib;
-> 
->  stdenv.mkDerivation rec {
->    pname = "strongswan";
-> -  version = "5.9.4"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
-> +  version = "5.9.5"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
+Result of `nixpkgs-review pr 156558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No changes to swanctl.opt!
+  1 package built:
+
+- lazygit
