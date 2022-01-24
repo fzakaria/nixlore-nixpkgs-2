@@ -1,72 +1,48 @@
 From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: format
-Date: Mon, 24 Jan 2022 21:48:30 +0000
-Message-ID: <156617.patch.32d086c4bb68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: update samuelgrf's email and keys
+Date: Mon, 24 Jan 2022 21:48:31 +0000
+Message-ID: <156617.patch.61982fb66adc@nixpkgs.nixlore.dev>
 In-Reply-To: <156617@nixpkgs.nixlore.dev>
 References: <156617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156617/commits/32d086c4bb6838a7dd2a9cf2d67dd03fb7b887ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156617/commits/61982fb66adc7902488942749479d970f04bc837
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ maintainers/maintainer-list.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 459b84817c2e..d6652aaecf18 100644
+index d6652aaecf18..9d1d35f01c4c 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -1918,12 +1918,10 @@
-     github = "cburstedde";
-     githubId = 109908;
-     name = "Carsten Burstedde";
--    keys = [
--      {
--        longkeyid = "rsa2048/0x0704CD9E550A6BCD";
--        fingerprint = "1127 A432 6524 BF02 737B  544E 0704 CD9E 550A 6BCD";
--      }
--    ];
-+    keys = [{
-+      longkeyid = "rsa2048/0x0704CD9E550A6BCD";
-+      fingerprint = "1127 A432 6524 BF02 737B  544E 0704 CD9E 550A 6BCD";
-+    }];
+@@ -10622,14 +10622,20 @@
+     name = "Samuel Dionne-Riel";
    };
-   cdepillabout = {
-     email = "cdep.illabout@gmail.com";
-@@ -6371,7 +6369,7 @@
-     keys = [{
-       longkeyid = "rsa4096/0x7248991EFA8EFBEE";
-       fingerprint = "01F5 0A29 D4AA 9117 5A11  BDB1 7248 991E FA8E FBEE";
--     }];
-+    }];
+   samuelgrf = {
+-    email = "git@samuelgrf.com";
++    email = "s@muel.gr";
+     github = "samuelgrf";
+     githubId = 67663538;
+     name = "Samuel Gräfenstein";
+-    keys = [{
+-      longkeyid = "rsa4096/0xEF76A063F15C63C8";
+-      fingerprint = "FF24 5832 8FAF 4660 18C6  186E EF76 A063 F15C 63C8";
+-    }];
++    keys = [
++      {
++        longkeyid = "rsa4096/0xDE75F92E318123F0";
++        fingerprint = "6F2E 2A90 423C 8111 BFF2  895E DE75 F92E 3181 23F0";
++      }
++      {
++        longkeyid = "rsa4096/0xEF76A063F15C63C8";
++        fingerprint = "FF24 5832 8FAF 4660 18C6  186E EF76 A063 F15C 63C8";
++      }
++    ];
    };
-   kiwi = {
-     email = "envy1988@gmail.com";
-@@ -7026,7 +7024,7 @@
-     email = "nullarequest@vivlaid.net";
-     github = "Lunarequest";
-     githubId = 30698906;
--    name = "Advaith Madhukar"; #this is my legal name, I prefer Luna; please keep that in mind!
-+    name = "Advaith Madhukar"; # this is my legal name, I prefer Luna; please keep that in mind!
-   };
-   lionello = {
-     email = "lio@lunesu.com";
-@@ -11512,10 +11510,10 @@
-     name = "Justus K";
-   };
-   SubhrajyotiSen = {
--      email = "subhrajyoti12@gmail.com";
--      github = "SubhrajyotiSen";
--      githubId = 12984845;
--      name = "Subhrajyoti Sen";
-+    email = "subhrajyoti12@gmail.com";
-+    github = "SubhrajyotiSen";
-+    githubId = 12984845;
-+    name = "Subhrajyoti Sen";
-   };
-   suhr = {
-     email = "suhr@i2pmail.org";
+   samuelrivas = {
+     email = "samuelrivas@gmail.com";
