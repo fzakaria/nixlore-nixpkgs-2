@@ -1,22 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos: Add `system.build.`{`toplevel`,`installBootLoader`}, improve error message
-Date: Mon, 24 Jan 2022 14:00:46 +0000
-Message-ID: <156503.rc790770272@nixpkgs.nixlore.dev>
-In-Reply-To: <156503.patch.ba3e91ed43c0@nixpkgs.nixlore.dev>
-References: <156503@nixpkgs.nixlore.dev> <156503.patch.ba3e91ed43c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimer: 3.1.0 -> 3.2.0
+Date: Mon, 24 Jan 2022 14:02:20 +0000
+Message-ID: <156507.c1020131838@nixpkgs.nixlore.dev>
+In-Reply-To: <156507@nixpkgs.nixlore.dev>
+References: <156507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156503#discussion_r790770272
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156507#issuecomment-1020131838
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -470,6 +470,18 @@ rec {
->        nestedTypes.elemType = elemType;
->      };
->  
-> +    unique = { message }: type: mkOptionType rec {
+Result of `nixpkgs-review pr 156507` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Same question: shouldn't this replace `uniq`?
+  1 package built:
+
+- heimer
