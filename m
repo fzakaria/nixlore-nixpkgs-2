@@ -1,28 +1,38 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg-portals: add portals to systemPackages
-Date: Mon, 24 Jan 2022 21:17:42 +0000
-Message-ID: <148344.c1020555770@nixpkgs.nixlore.dev>
-In-Reply-To: <148344@nixpkgs.nixlore.dev>
-References: <148344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: init at 2.4.3
+Date: Mon, 24 Jan 2022 22:09:22 +0000
+Message-ID: <148154.rc791191156@nixpkgs.nixlore.dev>
+In-Reply-To: <148154.rc791103741@nixpkgs.nixlore.dev>
+References: <148154@nixpkgs.nixlore.dev> <148154.rc791103741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#issuecomment-1020555770
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148154#discussion_r791191156
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, disregard that, looks like a problem with the plasma 5.24 beta:
-```console
-xdp-kde-screencast: Start called with parameters:
-xdp-kde-screencast:     handle:  "/org/freedesktop/portal/desktop/request/1_59/obs6"
-xdp-kde-screencast:     session_handle:  "/org/freedesktop/portal/desktop/session/1_59/obs2"
-xdp-kde-screencast:     app_id:  ""
-xdp-kde-screencast:     parent_window:  ""
-xdp-kde-screencast:     options:  QMap()
-QQmlApplicationEngine failed to load component qrc:/ScreenChooserDialog.qml:13:1: Type PWD.SystemDialog unavailable file:///nix/store/bfs2vvwnlxmarqwgwxp42vnpam8glp3w-plasma-workspace-5.23.90/lib/qt-5.15.3/qml/org/kde/plasma/workspace/dialogs/SystemDialog.qml:132:9: MobileSystemDialog is not a type
-QObject::connect: Cannot connect (nullptr)::accept() to ScreenChooserDialog::accept()
-QObject::connect: Cannot connect (nullptr)::reject() to ScreenChooserDialog::reject()
-QObject::connect: Cannot connect (nullptr)::clearSelection() to ScreenChooserDialog::clearSelection()
-Failed to load dialog, cannot exec
+> diff --git a/pkgs/applications/office/morgen/default.nix b/pkgs/applications/office/morgen/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  buildInputs = [ alsa-lib gtk3 libxshmfence mesa nss ];
+> +
+> +  dontBuild = true;
+> +  dontConfigure = true;
+> +
+> +  unpackPhase = ''
+> +    dpkg-deb -x ${src} ./
+> +  '';
+
+> Now, the question is, what is the main benefit of using unpackCmd? Just curious, because I generally use unpackPhase and never used unpackCmd before.
+
+I think it appends to `unpackPhase` instead over overriding it entirely, so the `preUnpack` and `postUnpack` hooks get  ran automatically without you having to type it all out. Realistically not running those won't really influence anything, but dependencies could potentially use them. Not a very important thing, but I think it's good practice to use.
+
+My suggestion was a bit wrong though, it should've been something like:
+```nix
+  unpackCmd = ''
+    dpkg-deb -x ${src} ./morgen-${version}
+  '';
 ```
+
+`sourceRoot` gets set automatically if there's any subdirectory, instead of extracting it to `.`
