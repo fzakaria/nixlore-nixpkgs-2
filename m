@@ -1,18 +1,31 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] online-judge-tools: init at 11.5.1
-Date: Sun, 23 Jan 2022 13:05:27 +0000
-Message-ID: <146267.c1019481449@nixpkgs.nixlore.dev>
-In-Reply-To: <146267@nixpkgs.nixlore.dev>
-References: <146267@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jan 2022 00:11:02 +0000
+Message-ID: <146267.rc790352153@nixpkgs.nixlore.dev>
+In-Reply-To: <146267.patch.49156e2d1817@nixpkgs.nixlore.dev>
+References: <146267@nixpkgs.nixlore.dev> <146267.patch.49156e2d1817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146267#issuecomment-1019481449
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146267#discussion_r790352153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 
-I've fixed all the parts where you reviewed.
+> diff --git a/pkgs/development/python-modules/online-judge-api-client/default.nix b/pkgs/development/python-modules/online-judge-api-client/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    jsonschema
+> +    lxml
+> +    requests
+> +    toml
+> +  ];
+> +
+> +  # Requires internet access
+> +  doCheck = false;
 
-Could you review again, please? Thank you.
+```suggestion
+  doCheck = false;
+
+  pythonImportsCheck = [ "onlinejudge" "onlinejudge_api" ];
+```
