@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gqrx:_2.15.4_=E2=86=92_2.15.7?=
-Date: Mon, 24 Jan 2022 13:59:47 +0000
-Message-ID: <156341.merged.1643032787@nixpkgs.nixlore.dev>
-In-Reply-To: <156341@nixpkgs.nixlore.dev>
-References: <156341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 1.11.1 -> 1.11.2
+Date: Mon, 24 Jan 2022 13:59:53 +0000
+Message-ID: <156435.c1020129426@nixpkgs.nixlore.dev>
+In-Reply-To: <156435@nixpkgs.nixlore.dev>
+References: <156435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156341
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156435#issuecomment-1020129426
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91f0cffa82bc05ecb28a3a1b4199ead6fc824a54.
+Github doesn't show it, but the VM tests pass:
+
+https://logs.nix.ci/?attempt_id=07b02f6b-ea17-4937-9bb0-b8078ab2adb0&key=nixos%2Fnixpkgs.156435
+
+Changelog looks good, merging.
