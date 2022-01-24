@@ -1,31 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disfetch: 3.2 -> 3.3
-Date: Mon, 24 Jan 2022 07:55:14 +0000
-Message-ID: <156441.r860578584@nixpkgs.nixlore.dev>
-In-Reply-To: <156441@nixpkgs.nixlore.dev>
-References: <156441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meshtastic: 1.2.58 -> 1.2.75
+Date: Mon, 24 Jan 2022 07:55:34 +0000
+Message-ID: <156445.c1019811316@nixpkgs.nixlore.dev>
+In-Reply-To: <156445@nixpkgs.nixlore.dev>
+References: <156445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156441#pullrequestreview-860578584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156445#issuecomment-1019811316
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 156445` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/156441#issuecomment-1019807749)
-- [ ] all depending packages build
-- [x] tested on x86_64
+  2 packages built:
 
-```bash
-...ew/pr-156441]$ ./results/disfetch/bin/disfetch 
-       \\    \\  //      WE | fab @ nixpkg-builder
-        \\    \\//       RD | OS:        nixos 22.05 (quokka)
-    ::::://====\\  //    GN | KERNEL:    5.10.89
-[...]
-```
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- python310Packages.meshtastic
+- python39Packages.meshtastic
