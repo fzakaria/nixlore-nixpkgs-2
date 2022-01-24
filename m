@@ -1,31 +1,33 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixos/modules/services/hardware/triggerhappy.nix: mpc_cli -> mpc-cli
-Date: Mon, 24 Jan 2022 18:11:06 +0000
-Message-ID: <156571.patch.7fb017e37932@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] maintainers/maintainer-list.nix: remove algorith
+Date: Mon, 24 Jan 2022 18:11:07 +0000
+Message-ID: <156571.patch.2050d991c483@nixpkgs.nixlore.dev>
 In-Reply-To: <156571@nixpkgs.nixlore.dev>
 References: <156571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156571/commits/7fb017e379323920330054165b95412058cd1afb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156571/commits/2050d991c48398cbbdb9644cfa9c63458c75d8bd
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/triggerhappy.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/triggerhappy.nix b/nixos/modules/services/hardware/triggerhappy.nix
-index 4e979c4d8fa1..c2fa87875e11 100644
---- a/nixos/modules/services/hardware/triggerhappy.nix
-+++ b/nixos/modules/services/hardware/triggerhappy.nix
-@@ -70,7 +70,7 @@ in
-         type = types.listOf (types.submodule bindingCfg);
-         default = [];
-         example = lib.literalExpression ''
--          [ { keys = ["PLAYPAUSE"];  cmd = "''${pkgs.mpc_cli}/bin/mpc -q toggle"; } ]
-+          [ { keys = ["PLAYPAUSE"];  cmd = "''${pkgs.mpc-cli}/bin/mpc -q toggle"; } ]
-         '';
-         description = ''
-           Key bindings for <command>triggerhappy</command>.
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9d1d35f01c4c..0d1a986426a7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -513,10 +513,6 @@
+     githubId = 38869148;
+     name = "Alex Eyre";
+   };
+-  algorith = {
+-    email = "dries_van_daele@telenet.be";
+-    name = "Dries Van Daele";
+-  };
+   alibabzo = {
+     email = "alistair.bill@gmail.com";
+     github = "alibabzo";
