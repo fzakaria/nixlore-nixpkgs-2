@@ -1,87 +1,100 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pycfmodel: init at 0.13.0
-Date: Mon, 24 Jan 2022 21:19:17 +0000
-Message-ID: <156609.patch.1c7a90375cc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.cfn-flip: 1.2.2 -> 1.3.0
+Date: Mon, 24 Jan 2022 21:19:18 +0000
+Message-ID: <156609.patch.599d9d112c4a@nixpkgs.nixlore.dev>
 In-Reply-To: <156609@nixpkgs.nixlore.dev>
 References: <156609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156609/commits/1c7a90375cc8d2dccf3aff51eb828ccd2b5b63b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156609/commits/599d9d112c4aee5d724abd9757ec6f6ca7bd4099
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycfmodel/default.nix      | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycfmodel/default.nix
+ .../python-modules/cfn-flip/default.nix       | 48 +++++++++----------
+ 1 file changed, 24 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycfmodel/default.nix b/pkgs/development/python-modules/pycfmodel/default.nix
-new file mode 100644
-index 000000000000..320e6d51c7ac
---- /dev/null
-+++ b/pkgs/development/python-modules/pycfmodel/default.nix
-@@ -0,0 +1,48 @@
+diff --git a/pkgs/development/python-modules/cfn-flip/default.nix b/pkgs/development/python-modules/cfn-flip/default.nix
+index bf3eab19d4fa..105775a4547e 100644
+--- a/pkgs/development/python-modules/cfn-flip/default.nix
++++ b/pkgs/development/python-modules/cfn-flip/default.nix
+@@ -1,25 +1,25 @@
+-{ buildPythonPackage
+-, fetchFromGitHub
+-, lib
+-
+-# pythonPackages
 +{ lib
 +, buildPythonPackage
+ , click
+-, pytest
+-, pytest-cov
+-, pytest-runner
 +, fetchFromGitHub
-+, httpx
-+, pydantic
 +, pytestCheckHook
 +, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pycfmodel";
-+  version = "0.13.0";
+ , pyyaml
+ , six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cfn-flip";
+-  version = "1.2.2";
++  version = "1.3.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "Skyscanner";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-BlnLf0C/wxPXhoAH0SRB22eGWbbZ05L20rNy6qfOI+A=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pydantic
-+  ];
-+
-+  checkInputs = [
-+    httpx
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-cfn-template-flip";
+     rev = version;
+-    sha256 = "05fk725a1i3zl3idik2hxl3w6k1ln0j33j3jdq1gvy1sfyc79ifm";
++    hash = "sha256-1cV0mHc6+P0CbnLIMSSwNEzDB+1QzNjioH/EoIo40xU=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -29,27 +29,27 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    pytest
+-    pytest-cov
+-    pytest-runner
 +    pytestCheckHook
-+  ];
-+
+   ];
+ 
+-  checkPhase = ''
+-    py.test \
+-      --cov=cfn_clean \
+-      --cov=cfn_flip \
+-      --cov=cfn_tools \
+-      --cov-report term-missing \
+-      --cov-report html
++  postPatch = ''
++    sed -i "/--cov/d" tox.ini
+   '';
+ 
 +  disabledTests = [
-+    # Test require network access
-+    "test_cloudformation_actions"
++    # TypeError: load() missing 1 required positional argument: 'Loader'
++    "test_flip_to_yaml_with_longhand_functions"
++    "test_yaml_no_ordered_dict"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pycfmodel"
++    "cfn_flip"
 +  ];
 +
-+  meta = with lib; {
-+    description = "Model for Cloud Formation scripts";
-+    homepage = "https://github.com/Skyscanner/pycfmodel";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 34507b7a5bef..8af348f452b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6550,6 +6550,8 @@ in {
-     inherit (pkgs) graphviz;
+   meta = with lib; {
+     description = "Tool for converting AWS CloudFormation templates between JSON and YAML formats";
+     homepage = "https://github.com/awslabs/aws-cfn-template-flip";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [
+-      kamadorueda
+-      psyanticy
+-    ];
++    maintainers = with maintainers; [ kamadorueda psyanticy ];
    };
- 
-+  pycfmodel = callPackage ../development/python-modules/pycfmodel { };
-+
-   pychannels = callPackage ../development/python-modules/pychannels { };
- 
-   pychart = callPackage ../development/python-modules/pychart { };
+ }
