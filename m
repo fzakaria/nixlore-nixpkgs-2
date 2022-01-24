@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] mkdocs: move to python3Packages.mkdocs and 1.2.1 -> 1.2.3
-Date: Mon, 24 Jan 2022 14:39:20 +0000
-Message-ID: <156347.rc790806902@nixpkgs.nixlore.dev>
-In-Reply-To: <156347.rc790747786@nixpkgs.nixlore.dev>
-References: <156347@nixpkgs.nixlore.dev> <156347.rc790747786@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jan 2022 14:40:39 +0000
+Message-ID: <156347.rc790808208@nixpkgs.nixlore.dev>
+In-Reply-To: <156347.rc790761492@nixpkgs.nixlore.dev>
+References: <156347@nixpkgs.nixlore.dev> <156347.rc790761492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#discussion_r790806902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#discussion_r790808208
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
 > @@ -0,0 +1,84 @@
 > [...]
-> +    pytestCheckHook
-> +  ];
+> +  };
 > +
-> +  pytestFlagsArray = [ "mkdocs/tests/*.py" ];
-> +
-> +  disabledTests = [
-> +    # Don't start a test server
-> +    "testing_server"
+> +  patches = [
+> +    # TODO: remove this patch on the next release
+> +    # the upstream patch https://github.com/mkdocs/mkdocs/commit/c93fc91e4dc0ef33e2ea418aaa32b0584a8d354a.patch
+> +    # should work, but doesn't because tox.ini doesn't apply cleanly
+> +    # and fetchpatch with excludes doesn't seem to have any effect
+> +    ./fix-tests-no-tox-ini.patch
 
-The upstream uses `python -m unittest discover`, though I could reproduce that missing fixture with unittest as well iirc.
+Yeah, that's a bit tricky. Silly me missed your comment regarding the excludes.
