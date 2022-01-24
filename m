@@ -1,25 +1,37 @@
-From: "X9VoiD" <X9VoiD@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Distrobox
-Date: Mon, 24 Jan 2022 13:33:36 +0000
-Message-ID: <156514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkdocs: move to python3Packages.mkdocs and 1.2.1 -> 1.2.3
+Date: Mon, 24 Jan 2022 13:36:12 +0000
+Message-ID: <156347.rc790747786@nixpkgs.nixlore.dev>
+In-Reply-To: <156347.patch.ba480d77224a@nixpkgs.nixlore.dev>
+References: <156347@nixpkgs.nixlore.dev> <156347.patch.ba480d77224a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156514
-X-GitHub-Login: X9VoiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#discussion_r790747786
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pytestFlagsArray = [ "mkdocs/tests/*.py" ];
+> +
+> +  disabledTests = [
+> +    # Don't start a test server
+> +    "testing_server"
 
-Use any Linux distribution inside your terminal. Distrobox uses `podman` or `docker` to create containers using the Linux distribution of your choice. The created container will be tightly integrated with the host, allowing sharing of the HOME directory of the user, external storage, external USB devices and graphical apps (X11/Wayland), and audio.
+```
+_______________________ ERROR at setup of testing_server _______________________
+file /build/source/mkdocs/tests/livereload_tests.py, line 31
+  @contextlib.contextmanager
+  def testing_server(root, builder=lambda: None, mount_path="/"):
+E       fixture 'root' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+```
 
-**Metadata**
-
-* homepage URL: https://distrobox.privatedns.org
-* source URL: https://github.com/89luca89/distrobox
-* license: GPL-3.0-only
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/156514
+Please check where the fixture is supposed to come from.
