@@ -1,131 +1,42 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tree-sitter: 0.20.2 -> 0.20.4 and updater script fixes
-Date: Mon, 24 Jan 2022 15:23:44 +0000
-Message-ID: <156488.c1020215877@nixpkgs.nixlore.dev>
-In-Reply-To: <156488@nixpkgs.nixlore.dev>
-References: <156488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pypck: 0.7.12 -> 0.7.13
+Date: Mon, 24 Jan 2022 15:29:51 +0000
+Message-ID: <156537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156488#issuecomment-1020215877
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156537
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @rvolosatovs curious that this seems to fix that for you, as you should still be on the old lua parser. I would have expected #156535 to at least be required.
+###### Motivation for this change
+https://github.com/alengwenus/pypck/releases/tag/0.7.13
 
-I only really tested with Rust (highlighter was broken), everything is handled via Nix.
+Has to go to `staging`.
 
-Edit: Added `nvim-treesitter` `checkhealth`
-```
-nvim-treesitter: require("nvim-treesitter.health").check()
-========================================================================
-## Installation
-  - WARNING: `tree-sitter` executable not found (parser generator, only needed for :TSInstallFromGrammar, not required for :TSInstall)
-  - WARNING: `node` executable not found (only needed for :TSInstallFromGrammar, not required for :TSInstall)
-  - OK: `git` executable found.
-  - OK: `gcc` executable found. Selected from { "gcc", "cc", "gcc", "clang", "cl", "zig" }
-    Version: gcc (GCC) 10.3.0
-  - OK: Neovim was compiled with tree-sitter runtime ABI version 14 (required >=13). Parsers must be compatible with runtime ABI.
+###### Things done
 
-## Parser/Features H L F I J
-  - c_sharp        ✓ ✓ ✓ . ✓ 
-  - typescript     ✓ ✓ ✓ ✓ ✓ 
-  - tsx            ✓ ✓ ✓ ✓ ✓ 
-  - javascript     ✓ ✓ ✓ ✓ ✓ 
-  - lua            x x x x x 
-  - scala          ✓ . ✓ . ✓ 
-  - supercollider  ✓ ✓ ✓ ✓ ✓ 
-  - haskell        ✓ . . . ✓ 
-  - clojure        ✓ ✓ ✓ . ✓ 
-  - commonlisp     ✓ ✓ ✓ . . 
-  - go             ✓ ✓ ✓ ✓ ✓ 
-  - glimmer        ✓ . . . . 
-  - cuda           ✓ ✓ ✓ ✓ ✓ 
-  - pug            ✓ . . . ✓ 
-  - dockerfile     ✓ . . . ✓ 
-  - vue            ✓ . ✓ ✓ ✓ 
-  - elm            ✓ . . . ✓ 
-  - rust           ✓ ✓ ✓ ✓ ✓ 
-  - yaml           ✓ ✓ ✓ ✓ ✓ 
-  - yang           ✓ . ✓ . . 
-  - ledger         ✓ . ✓ ✓ ✓ 
-  - r              ✓ ✓ . . . 
-  - nix            ✓ ✓ ✓ . ✓ 
-  - python         ✓ ✓ ✓ ✓ ✓ 
-  - dart           ✓ ✓ . ✓ ✓ 
-  - toml           ✓ ✓ ✓ ✓ ✓ 
-  - gomod          ✓ . . . ✓ 
-  - rst            ✓ ✓ . . ✓ 
-  - dot            ✓ . . . ✓ 
-  - graphql        ✓ . . ✓ ✓ 
-  - ql             ✓ ✓ . ✓ ✓ 
-  - ruby           ✓ ✓ ✓ ✓ ✓ 
-  - make           ✓ . . . ✓ 
-  - verilog        x x x . x 
-  - perl           ✓ . . . . 
-  - jsdoc          ✓ . . . . 
-  - gdscript       ✓ ✓ . . ✓ 
-  - bash           ✓ ✓ ✓ . ✓ 
-  - beancount      ✓ . ✓ . . 
-  - bibtex         ✓ . ✓ ✓ . 
-  - fish           ✓ ✓ ✓ ✓ ✓ 
-  - comment        ✓ . . . . 
-  - zig            ✓ . ✓ ✓ ✓ 
-  - php            ✓ ✓ ✓ ✓ ✓ 
-  - latex          ✓ . ✓ . ✓ 
-  - fortran        ✓ . ✓ ✓ . 
-  - sparql         ✓ ✓ ✓ ✓ ✓ 
-  - hjson          ✓ ✓ ✓ ✓ ✓ 
-  - java           ✓ ✓ . ✓ ✓ 
-  - vim            ✓ ✓ . . ✓ 
-  - json5          ✓ . . . ✓ 
-  - kotlin         x ✓ x . ✓ 
-  - pioasm         ✓ . . . ✓ 
-  - html           ✓ ✓ ✓ ✓ ✓ 
-  - cmake          ✓ . ✓ . . 
-  - turtle         ✓ ✓ ✓ ✓ ✓ 
-  - c              ✓ ✓ ✓ ✓ ✓ 
-  - css            ✓ . ✓ ✓ ✓ 
-  - llvm           ✓ . . . . 
-  - scss           ✓ . . ✓ . 
-  - svelte         ✓ . ✓ ✓ ✓ 
-  - http           ✓ . . . ✓ 
-  - erlang         . . . . . 
-  - query          ✓ ✓ ✓ ✓ ✓ 
-  - prisma         ✓ . . . . 
-  - elixir         ✓ ✓ ✓ ✓ ✓ 
-  - regex          ✓ . . . . 
-  - surface        ✓ . ✓ ✓ ✓ 
-  - glsl           ✓ ✓ ✓ ✓ ✓ 
-  - ocaml_interface✓ ✓ ✓ . ✓ 
-  - heex           ✓ ✓ ✓ ✓ ✓ 
-  - julia          ✓ ✓ ✓ ✓ ✓ 
-  - ocaml          ✓ ✓ ✓ . ✓ 
-  - tlaplus        ✓ . ✓ . ✓ 
-  - norg           . . . . . 
-  - cpp            ✓ ✓ ✓ ✓ ✓ 
-  - markdown       x . x . x 
-  - fennel         ✓ ✓ . . ✓ 
-  - json           ✓ ✓ ✓ ✓ . 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  Legend: H[ighlight], L[ocals], F[olds], I[ndents], In[j]ections
-         +) multiple parsers found, only one will be used
-         x) errors found in the query, try to run :TSUpdate {lang}
-
-## The following errors have been detected:
-  - ERROR: lua(highlights): ...ed-0.6.1/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid node type at position 503
-  - ERROR: lua(locals): ...ed-0.6.1/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid node type at position 15
-  - ERROR: lua(folds): ...ed-0.6.1/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid node type at position 92
-  - ERROR: lua(indents): ...ed-0.6.1/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid node type at position 29
-  - ERROR: lua(injections): ...ed-0.6.1/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid field at position 18
-  - ERROR: verilog(highlights): ...0.6.1/share/nvim/runtime/lua/vim/treesitter/language.lua:33: ABI version mismatch for /nix/store/0xsav7hsdbkgaqpwb44q17k62dsa47ha-vim-pack-dir/pack/plugins/start/nvim-treesitter/parser/verilog.so: supported between 13 and 14, found 12
-  - ERROR: verilog(locals): ...0.6.1/share/nvim/runtime/lua/vim/treesitter/language.lua:33: ABI version mismatch for /nix/store/0xsav7hsdbkgaqpwb44q17k62dsa47ha-vim-pack-dir/pack/plugins/start/nvim-treesitter/parser/verilog.so: supported between 13 and 14, found 12
-  - ERROR: verilog(folds): ...0.6.1/share/nvim/runtime/lua/vim/treesitter/language.lua:33: ABI version mismatch for /nix/store/0xsav7hsdbkgaqpwb44q17k62dsa47ha-vim-pack-dir/pack/plugins/start/nvim-treesitter/parser/verilog.so: supported between 13 and 14, found 12
-  - ERROR: verilog(injections): ...0.6.1/share/nvim/runtime/lua/vim/treesitter/language.lua:33: ABI version mismatch for /nix/store/0xsav7hsdbkgaqpwb44q17k62dsa47ha-vim-pack-dir/pack/plugins/start/nvim-treesitter/parser/verilog.so: supported between 13 and 14, found 12
-  - ERROR: kotlin(highlights): ...ed-0.6.1/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid node type at position 4400
-  - ERROR: kotlin(folds): ...ed-0.6.1/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid node type at position 4
-  - ERROR: markdown(highlights): ...ed-0.6.1/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid node type at position 409
-  - ERROR: markdown(folds): ...ed-0.6.1/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid node type at position 51
-  - ERROR: markdown(injections): ...ed-0.6.1/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid node type at position 39
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156537
+base-commit: c0398d7617c0dee8fc7fde2101f3b3c8cef4e1c2
