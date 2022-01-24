@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heimer: 3.1.0 -> 3.2.0
-Date: Mon, 24 Jan 2022 13:02:35 +0000
-Message-ID: <156507.patch.f547487c918c@nixpkgs.nixlore.dev>
-In-Reply-To: <156507@nixpkgs.nixlore.dev>
-References: <156507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lbry: 0.50.2 -> 0.52.0
+Date: Mon, 24 Jan 2022 13:04:49 +0000
+Message-ID: <156508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156507/commits/f547487c918cccbd9b6ea1830692890cfdfa727e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156508
+X-GitHub-Login: MarekPasnikowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/heimer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Long time waiting for the update. Took the matter into own hands.
 
-diff --git a/pkgs/applications/misc/heimer/default.nix b/pkgs/applications/misc/heimer/default.nix
-index 1510c992f354..74b50db5b8da 100644
---- a/pkgs/applications/misc/heimer/default.nix
-+++ b/pkgs/applications/misc/heimer/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "heimer";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "juzzlin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-F0Pl6Wk+sGfOegy7iljQH63kAMYlRYv7G9nBAAtDEkg=";
-+    sha256 = "sha256-aAFhShsC3FLGgtF/8XJbWIMBEO3/gcGeDZei69Luz+s=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Things done
+Incremented the version number to the latest stable release.
+Changed the sha512 value.
+
+Opened the application and used it for a while.
+
+PS: This is my very first contribution ever. I hope this fullfills the requirements.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156508
+base-commit: 1b1fe46bb1f2d86cd47353c8d921f6c09677b294
