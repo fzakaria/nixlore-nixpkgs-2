@@ -1,18 +1,111 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darwin.diskdev_cmds: fix build on m1 by bumping xnu version
-Date: Mon, 24 Jan 2022 14:47:16 +0000
-Message-ID: <155077.r861062157@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jan 2022 22:53:31 +0000
+Message-ID: <155077.c1020630503@nixpkgs.nixlore.dev>
 In-Reply-To: <155077@nixpkgs.nixlore.dev>
 References: <155077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155077#pullrequestreview-861062157
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155077#issuecomment-1020630503
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes look good to me now.
-Does this actually build the macOS 11 version of diskdev_cmds on aarch64-darwin though, since all the source releases are merged with the 10.12 (or older) versions set?
+Result of `nixpkgs-review pr 155077` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The source releases weren't made available for M1 at the time indeed. @thefloweringash went with the SDK instead for the stdenv so there wasn't great need and it's a lot of work getting them to even build. I'm not sure how to move forward on that. Making them accessible at all seems like a pretty important step and then trying to get them to build. Eventually we could switch back to an open-source based stdenv.
+  50 packages marked as broken and skipped:
+
+- alpine-make-vm-image
+- bitcoin-unlimited
+- bitcoind-unlimited
+- litecoin
+- litecoind
+- ocamlPackages.torch
+- ori
+- pivx
+- python310Packages.einops
+- python310Packages.elegy
+- python310Packages.ignite
+- python310Packages.pyro-ppl
+- python310Packages.pytorch
+- python310Packages.pytorch-lightning
+- python310Packages.pytorch-metric-learning
+- python310Packages.pytorchWithoutCuda
+- python310Packages.pywick
+- python310Packages.rising
+- python310Packages.skorch
+- python310Packages.slicer
+- python310Packages.stanza
+- python310Packages.tensorboardx
+- python310Packages.test-tube
+- python310Packages.torchgpipe
+- python310Packages.torchinfo
+- python310Packages.torchvision
+- python310Packages.treex
+- python39Packages.einops
+- python39Packages.elegy
+- python39Packages.ignite
+- python39Packages.pyro-ppl
+- python39Packages.pytorch
+- python39Packages.pytorch-lightning
+- python39Packages.pytorch-metric-learning
+- python39Packages.pytorchWithoutCuda
+- python39Packages.pywick
+- python39Packages.qiskit
+- python39Packages.qiskit-machine-learning
+- python39Packages.rising
+- python39Packages.shap
+- python39Packages.skorch
+- python39Packages.slicer
+- python39Packages.stanza
+- python39Packages.tensorboardx
+- python39Packages.test-tube
+- python39Packages.torchgpipe
+- python39Packages.torchinfo
+- python39Packages.torchvision
+- python39Packages.treex
+- rpi-imager
+
+  7 packages failed to build:
+
+- dashpay
+- eject
+- elasticsearch
+- halfempty
+- logger
+- pivxd
+- unixtools.wall
+
+  30 packages built:
+
+- atinout
+- calc
+- elasticsearch-oss
+- elasticsearchPlugins.analysis-icu
+- elasticsearchPlugins.analysis-lemmagen
+- elasticsearchPlugins.analysis-phonetic
+- elasticsearchPlugins.discovery-ec2
+- elasticsearchPlugins.ingest-attachment
+- elasticsearchPlugins.repository-gcs
+- elasticsearchPlugins.repository-s3
+- elasticsearchPlugins.search-guard
+- fishPlugins.fzf-fish
+- git-quick-stats
+- git-recent
+- imag
+- mount
+- ntfs3g
+- openvpn_learnaddress
+- python310Packages.git-annex-adapter
+- python39Packages.git-annex-adapter
+- quota
+- rmlint
+- solanum
+- transcrypt
+- umount
+- unixtools.fdisk
+- unixtools.fsck
+- unixtools.util-linux
+- unnethack
+- vifm
