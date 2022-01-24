@@ -1,47 +1,26 @@
-From: "Andrea Scarpino" <andrea@scarpino.dev>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Run pytest
-Date: Mon, 24 Jan 2022 21:36:40 +0000
-Message-ID: <156612.patch.37b0af5e6ccb@nixpkgs.nixlore.dev>
-In-Reply-To: <156612@nixpkgs.nixlore.dev>
-References: <156612@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] testers.testGraphical: add
+Date: Mon, 24 Jan 2022 21:38:14 +0000
+Message-ID: <156613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156612/commits/37b0af5e6ccbb7ad6d07df6fb53a9836d9265a09
-X-GitHub-Login: ilpianista
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156613
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/molecule/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
-index 1861a4e4e4c2..94eabd0954cc 100644
---- a/pkgs/development/python-modules/molecule/default.nix
-+++ b/pkgs/development/python-modules/molecule/default.nix
-@@ -11,6 +11,7 @@
- , cookiecutter
- , pluggy
- , pyyaml
-+, pytestCheckHook
- , selinux-python
- , subprocess-tee
- }:
-@@ -18,6 +19,7 @@
- buildPythonPackage rec {
-   pname = "molecule";
-   version = "3.5.2";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -48,6 +50,8 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
- 
-+  checkInputs = [ pytestCheckHook ];
-+
-   pythonImportsCheck = [ "molecule" ];
- 
-   meta = with lib; {
+Allows package maintainers to really quickly add basic tests that graphical programs that don't have/need a full NixOS test to verify that the package runs and gets to whatever its "intro screen" is. A few basic examples are provided.
+
+Currently still a bit rough around the edges, gonna wait at least for #119942 to merge before undrafting this.
+
+###### TODO
+
+- [ ] Documentation
+- [x] Rework with #119942 merged
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156613
+base-commit: 746eb1d341025bde0e7ac87e5a9e8e6acf855cb8
