@@ -1,173 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.woob: disable doctest and coverage
-Date: Mon, 24 Jan 2022 22:39:53 +0000
-Message-ID: <156630.patch.cd0e58e56195@nixpkgs.nixlore.dev>
-In-Reply-To: <156630@nixpkgs.nixlore.dev>
-References: <156630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] micropython: 1.17 -> 1.18
+Date: Mon, 24 Jan 2022 22:48:38 +0000
+Message-ID: <156631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156630/commits/cd0e58e56195aa2fdd9be1495c6444d71fbc7dba
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156631
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/woob/default.nix           | 49 ++++++++++-------
- .../woob/no-test-requiring-network.patch      | 54 -------------------
- 2 files changed, 31 insertions(+), 72 deletions(-)
- delete mode 100644 pkgs/development/python-modules/woob/no-test-requiring-network.patch
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/woob/default.nix b/pkgs/development/python-modules/woob/default.nix
-index fc5e6e9dc65b..3c9529c2644b 100644
---- a/pkgs/development/python-modules/woob/default.nix
-+++ b/pkgs/development/python-modules/woob/default.nix
-@@ -1,12 +1,10 @@
- { lib
--, buildPythonPackage
--, fetchPypi
--, isPy27
- , Babel
-+, buildPythonPackage
- , colorama
- , cssselect
--, python-dateutil
- , feedparser
-+, fetchFromGitLab
- , gdata
- , gnupg
- , google-api-python-client
-@@ -19,6 +17,8 @@
- , pillow
- , prettytable
- , pyqt5
-+, python-dateutil
-+, pythonOlder
- , pyyaml
- , requests
- , simplejson
-@@ -29,22 +29,21 @@
- buildPythonPackage rec {
-   pname = "woob";
-   version = "3.0";
--  disabled = isPy27;
-+  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "09hpxy5zhn2b8li0xjf3zd7s46lawb0315p5mdcsci3bj3s4v1j7";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitLab {
-+    owner = "woob";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-XLcHNidclORbxVXgcsHY6Ja/dak+EVSKTaVQmg1f/rw=";
-   };
- 
--  patches = [
--    # Disable doctests that require networking:
--    ./no-test-requiring-network.patch
-+  nativeBuildInputs = [
-+    pyqt5
-   ];
- 
--  checkInputs = [ nose ];
--
--  nativeBuildInputs = [ pyqt5 ];
--
-   propagatedBuildInputs = [
-     Babel
-     colorama
-@@ -69,14 +68,28 @@ buildPythonPackage rec {
-     unidecode
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "with-doctest = 1" "" \
-+      --replace "with-coverage = 1" ""
-+  '';
-+
-+  checkInputs = [
-+    nose
-+  ];
-+
-   checkPhase = ''
-     nosetests
-   '';
- 
-+  pythonImportsCheck = [
-+    "woob"
-+  ];
-+
-   meta = with lib; {
-+    description = "Collection of applications and APIs to interact with websites";
-     homepage = "https://woob.tech";
--    description = "Collection of applications and APIs to interact with websites without requiring the user to open a browser";
-     license = licenses.lgpl3Plus;
--    maintainers = [ maintainers.DamienCassou ];
-- };
-+    maintainers = with maintainers; [ DamienCassou ];
-+  };
- }
-diff --git a/pkgs/development/python-modules/woob/no-test-requiring-network.patch b/pkgs/development/python-modules/woob/no-test-requiring-network.patch
-deleted file mode 100644
-index 7095019d0541..000000000000
---- a/pkgs/development/python-modules/woob/no-test-requiring-network.patch
-+++ /dev/null
-@@ -1,54 +0,0 @@
----- a/woob/browser/browsers.py
--+++ b/woob/browser/browsers.py
--@@ -930,23 +930,6 @@
--
--         :class:`NextPage` constructor can take an url or a Request object.
--
---        >>> from .pages import HTMLPage
---        >>> class Page(HTMLPage):
---        ...     def iter_values(self):
---        ...         for el in self.doc.xpath('//li'):
---        ...             yield el.text
---        ...         for next in self.doc.xpath('//a'):
---        ...             raise NextPage(next.attrib['href'])
---        ...
---        >>> class Browser(PagesBrowser):
---        ...     BASEURL = 'https://woob.tech'
---        ...     list = URL('/tests/list-(?P<pagenum>\d+).html', Page)
---        ...
---        >>> b = Browser()
---        >>> b.list.go(pagenum=1) # doctest: +ELLIPSIS
---        <woob.browser.browsers.Page object at 0x...>
---        >>> list(b.pagination(lambda: b.page.iter_values()))
---        ['One', 'Two', 'Three', 'Four']
--         """
--         while True:
--             try:
----- a/woob/browser/pages.py
--+++ b/woob/browser/pages.py
--@@ -49,25 +49,6 @@
--
--     :class:`NextPage` constructor can take an url or a Request object.
--
---    >>> class Page(HTMLPage):
---    ...     @pagination
---    ...     def iter_values(self):
---    ...         for el in self.doc.xpath('//li'):
---    ...             yield el.text
---    ...         for next in self.doc.xpath('//a'):
---    ...             raise NextPage(next.attrib['href'])
---    ...
---    >>> from .browsers import PagesBrowser
---    >>> from .url import URL
---    >>> class Browser(PagesBrowser):
---    ...     BASEURL = 'https://woob.tech'
---    ...     list = URL('/tests/list-(?P<pagenum>\d+).html', Page)
---    ...
---    >>> b = Browser()
---    >>> b.list.go(pagenum=1) # doctest: +ELLIPSIS
---    <woob.browser.pages.Page object at 0x...>
---    >>> list(b.page.iter_values())
---    ['One', 'Two', 'Three', 'Four']
--     """
--
--     @wraps(func)
+- version update
+- supersedes https://github.com/NixOS/nixpkgs/pull/156586
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156631
+base-commit: b780c9f0990b15d53137a656c6de41481bbe6eab
