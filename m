@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lego: 4.5.3 -> 4.6.0
-Date: Mon, 24 Jan 2022 17:12:01 +0000
-Message-ID: <156562.patch.2a82cd67b545@nixpkgs.nixlore.dev>
-In-Reply-To: <156562@nixpkgs.nixlore.dev>
-References: <156562@nixpkgs.nixlore.dev>
+Subject: nixos/test-driver: allow easier sharing between expression and driver script
+Date: Mon, 24 Jan 2022 17:15:35 +0000
+Message-ID: <156563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156562/commits/2a82cd67b5453c126db511243defbe13d18f2d9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156563
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/lego/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Currently, we use a lot of string interpolation to get information from the nix expression defining the test to the script running the driver. It would be nice to have a more principled way of doing this. My thought is to have a field in the driver that is written by Nix, converted to JSON, and then read by the driver script. 
 
-diff --git a/pkgs/tools/admin/lego/default.nix b/pkgs/tools/admin/lego/default.nix
-index cec4f2981298..00566f174cfc 100644
---- a/pkgs/tools/admin/lego/default.nix
-+++ b/pkgs/tools/admin/lego/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "lego";
--  version = "4.5.3";
-+  version = "4.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "go-acme";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xvTV6jZmQWs6g8Oq+IrwPZVS3fzY1/adg7IWh189ftU=";
-+    sha256 = "sha256-FisQS/qbl7f4aszc2Ft6nmuHNrDreOQdN0jrWMOvaAk=";
-   };
- 
--  vendorSha256 = "sha256-EK2E2YWdk2X1awdUhMOJh+qr+jnnftnKuPPpiHzXZHk=";
-+  vendorSha256 = "sha256-cLM4YGguQf7lO5PUPmd/at1Aqrp9m8zFG6GWqcduJmw=";
- 
-   doCheck = false;
- 
+A minimal example of how this would work:
+
+```nix
+import ./make-test-python.nix ({ ... } : {
+  machine = { ... }: { };
+
+  shared = {
+    foo = 3;
+  };
+
+  testScript =
+    ''
+      assert shared.foo == 3
+    '';
+})
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/156563
