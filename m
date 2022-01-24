@@ -1,36 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clj-kondo: 2021.12.19 -> 2022.01.15
-Date: Mon, 24 Jan 2022 02:42:22 +0000
-Message-ID: <156419.patch.978211bedf2c@nixpkgs.nixlore.dev>
-In-Reply-To: <156419@nixpkgs.nixlore.dev>
-References: <156419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Replace transfig with fig2dev
+Date: Mon, 24 Jan 2022 02:47:15 +0000
+Message-ID: <156420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156419/commits/978211bedf2cd1f502cb174e1489fd3a62719039
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156420
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/clj-kondo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/clj-kondo/default.nix b/pkgs/development/tools/clj-kondo/default.nix
-index 8a71939f2c11..554488ecea9f 100644
---- a/pkgs/development/tools/clj-kondo/default.nix
-+++ b/pkgs/development/tools/clj-kondo/default.nix
-@@ -2,11 +2,11 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "clj-kondo";
--  version = "2021.12.19";
-+  version = "2022.01.15";
- 
-   src = fetchurl {
-     url = "https://github.com/clj-kondo/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
--    sha256 = "sha256-CjqzsYT3Hc2Ej7ALHkuKwBPHMAQkQQilUZhuC3hcZQg=";
-+    sha256 = "sha256-s1SdCy4GaxFL9M3Fp/WGu1C6qY2Kst5PXFShrGCizUE=";
-   };
- 
-   extraNativeImageBuildArgs = [
+Reasons:
+
+- transfig never get upstream update since it was added to nixpkgs 2006,
+  according to [fig2dev Debian changelog][1], upstream maintainership
+  was taken over at 2016, and renamed to fig2dev.
+
+- [Debian][2], [ArchLinux][3], [HomeBrew][4] all use fig2dev to replace
+  transfig.
+
+- transfig builds [failed][5] on aarch64-darwin, fig2dev builds fine.
+
+- One less package to maintain.
+
+[1]: https://salsa.debian.org/debian/fig2dev/-/blob/debian/1%253.2.6_beta-1/debian/changelog
+[2]: https://packages.debian.org/bullseye/transfig
+[3]: https://archlinux.org/packages/community/x86_64/fig2dev/
+[4]: https://formulae.brew.sh/formula/fig2dev
+[5]: https://hydra.nixos.org/build/163404782/nixlog/2
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156420
+base-commit: 76bbae8262049bc86252d8785318298445b18675
