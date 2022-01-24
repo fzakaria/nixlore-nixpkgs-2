@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: 0.7.4 -> 0.7.5
-Date: Mon, 24 Jan 2022 02:53:36 +0000
-Message-ID: <156414.merged.1642992816@nixpkgs.nixlore.dev>
-In-Reply-To: <156414@nixpkgs.nixlore.dev>
-References: <156414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.google-cloud-core: 2.2.1 -> 2.2.2
+Date: Mon, 24 Jan 2022 02:53:40 +0000
+Message-ID: <156415.c1019665008@nixpkgs.nixlore.dev>
+In-Reply-To: <156415@nixpkgs.nixlore.dev>
+References: <156415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156414
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156415#issuecomment-1019665008
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ff394fc2af205cd07703fa608bf4a0c087dca10.
+@ofborg eval
