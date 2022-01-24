@@ -1,69 +1,80 @@
 From: "rewine" <1758075541@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libviperfx: init at unstable-2018-01-15
-Date: Mon, 24 Jan 2022 08:39:11 +0000
-Message-ID: <156461.patch.021000482b9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gst-plugins-viperfx: init at unstable-2020-09-20
+Date: Mon, 24 Jan 2022 08:39:12 +0000
+Message-ID: <156461.patch.a91c02d3752d@nixpkgs.nixlore.dev>
 In-Reply-To: <156461@nixpkgs.nixlore.dev>
 References: <156461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156461/commits/021000482b9e4e25c468faf160536508dd8a72ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156461/commits/a91c02d3752dc9110ee75fe7dfba26708d561745
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libviperfx/default.nix          | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/libviperfx/default.nix
+ .../libraries/gstreamer/default.nix           |  2 +
+ .../libraries/gstreamer/viperfx/default.nix   | 41 +++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/libraries/gstreamer/viperfx/default.nix
 
-diff --git a/pkgs/development/libraries/libviperfx/default.nix b/pkgs/development/libraries/libviperfx/default.nix
-new file mode 100644
-index 000000000000..3c980823f410
---- /dev/null
-+++ b/pkgs/development/libraries/libviperfx/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, stdenv, fetchFromGitHub }:
+diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+index d1c7233f0d48..9b67dd49c82b 100644
+--- a/pkgs/development/libraries/gstreamer/default.nix
++++ b/pkgs/development/libraries/gstreamer/default.nix
+@@ -13,6 +13,8 @@
+ 
+   gst-plugins-ugly = callPackage ./ugly { inherit CoreFoundation DiskArbitration IOKit; };
+ 
++  gst-plugins-viperfx = callPackage ./viperfx { };
 +
+   gst-rtsp-server = callPackage ./rtsp-server { };
+ 
+   gst-libav = callPackage ./libav { };
+diff --git a/pkgs/development/libraries/gstreamer/viperfx/default.nix b/pkgs/development/libraries/gstreamer/viperfx/default.nix
+new file mode 100644
+index 000000000000..83c7d75e98c1
+--- /dev/null
++++ b/pkgs/development/libraries/gstreamer/viperfx/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, wrapGAppsHook
++, gst_all_1
++, cmake
++}:
 +stdenv.mkDerivation rec {
-+  pname = "libviperfx";
-+  version = "unstable-2018-01-15";
++  pname = "gst-plugins-viperfx";
++  version = "unstable-2020-9-20";
 +
 +  src = fetchFromGitHub {
-+    owner = "vipersaudio";
-+    repo = "viperfx_core_binary";
-+    rev = "6f7d0da725affe854f083baf5d90c70e172e4488";
-+    sha256 = "sha256-hfX46Kk91eQgiO3uhew91I6eEHxazhdGwSkhfNZ+HvQ=";
++    owner = "Audio4Linux";
++    repo = "gst-plugin-viperfx";
++    rev = "a5c1b03dfe1ab0822b717a5f9392e9f1237fdba0";
++    sha256 = "sha256-0so4jV56nl3tZHuZpvtyMrpOZ4tNJ59Pyj6zbV5bJ5Y=";
 +  };
 +
-+  dontBuild = true;
++  nativeBuildInputs = [ cmake pkg-config wrapGAppsHook ];
++
++  propagatedBuildInputs = [
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++  ];
 +
 +  installPhase = ''
 +    runHook preInstall
-+    install -D libviperfx_x64_linux.so $out/lib/libviperfx.so
-+    install -D README.md $out/share/licenses/libviperfx/LICENSE
++    install -D libgstviperfx.so $out/lib/gstreamer-1.0/libgstviperfx.so
++    install -D $src/COPYING $out/share/licenses/gst-plugins-viperfx/LICENSE
 +    runHook postInstall
 +  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/vipersaudio/viperfx_core_binary";
-+    description = "The ViPER FX core";
++    description = "ViPER FX core wrapper plug-in for GStreamer1";
++    homepage = "https://github.com/Audio4Linux/gst-plugin-viperfx";
 +    license = licenses.unfreeRedistributable;
-+    maintainers = with maintainers; [ rewine ];
 +    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ rewine ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db85ec622476..65a5904a58f0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19266,6 +19266,8 @@ with pkgs;
- 
-   libviper = callPackage ../development/libraries/libviper { };
- 
-+  libviperfx = callPackage ../development/libraries/libviperfx { };
-+
-   libvpx = callPackage ../development/libraries/libvpx { };
-   libvpx_1_8 = callPackage ../development/libraries/libvpx/1_8.nix { };
- 
