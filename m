@@ -1,27 +1,25 @@
-From: "simeoncarstens" <simeoncarstens@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.tensorflow-probability: 0.8.0 -> 0.15.0
-Date: Mon, 24 Jan 2022 09:31:38 +0000
-Message-ID: <156027.rc790554788@nixpkgs.nixlore.dev>
-In-Reply-To: <156027.rc790207950@nixpkgs.nixlore.dev>
-References: <156027@nixpkgs.nixlore.dev> <156027.rc790207950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rssguard: 4.0.4 -> 4.1.2
+Date: Mon, 24 Jan 2022 11:19:32 +0000
+Message-ID: <155873.r860816111@nixpkgs.nixlore.dev>
+In-Reply-To: <155873@nixpkgs.nixlore.dev>
+References: <155873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156027#discussion_r790554788
-X-GitHub-Login: simeoncarstens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155873#pullrequestreview-860816111
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
-> @@ -11,47 +9,31 @@
-> [...]
->      name = "${pname}-${version}-py2.py3-none-any.whl";
-> -
-> -    src = fetchFromGitHub {
-> -      owner = "tensorflow";
-> -      repo = "probability";
-> -      rev = version;
-> -      sha256 = "07cm8zba8n0ihzdm3k4a4rsg5v62xxsfvcw4h0niz91c0parqjqy";
-> +    src = builtins.fetchurl {
+Approved.
 
-Definitely, thanks. I can't even remember why I used `fetchurl` in the first place.
+Result of `nixpkgs-review pr 155873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rssguard
+
+Runs ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
