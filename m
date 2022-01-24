@@ -1,44 +1,43 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] btrfs-progs: fix musl build
-Date: Mon, 24 Jan 2022 20:48:47 +0000
-Message-ID: <156602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] btrfs-progs: fix musl build
+Date: Mon, 24 Jan 2022 20:48:48 +0000
+Message-ID: <156602.patch.a3d54dece708@nixpkgs.nixlore.dev>
+In-Reply-To: <156602@nixpkgs.nixlore.dev>
+References: <156602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156602/commits/a3d54dece70888e851a00a28a1895ea6b1928fdf
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Building with `musl` fails because `systemd` cannot be built with anything but `glibc` / GNU.
-Reproducible with
-```
-nix build nixpkgs#pkgsMusl.btrfsProgs
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156602
-base-commit: 6ea0d68c4da8a61f8ff41eb046a7c8f9c9b1c2fe
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+index 9ad343f60a8c..d960a9d3d990 100644
+--- a/pkgs/tools/filesystems/btrfs-progs/default.nix
++++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     python3 python3.pkgs.setuptools
+   ];
+ 
+-  buildInputs = [ acl attr e2fsprogs libuuid lzo python3 systemd zlib zstd ];
++  buildInputs = [ acl attr e2fsprogs libuuid lzo python3 zlib zstd ] ++ lib.optionals stdenv.hostPlatform.isGnu [ systemd ];
+ 
+   # for python cross-compiling
+   _PYTHON_HOST_PLATFORM = stdenv.hostPlatform.config;
+@@ -31,9 +31,9 @@ stdenv.mkDerivation rec {
+     install -v -m 444 -D btrfs-completion $out/share/bash-completion/completions/btrfs
+   '';
+ 
+-  configureFlags = lib.optional stdenv.hostPlatform.isMusl "--disable-backtrace";
++  configureFlags = lib.optional stdenv.hostPlatform.isMusl "--disable-backtrace --disable-libudev";
+ 
+-  makeFlags = [ "udevruledir=$(out)/lib/udev/rules.d" ];
++  makeFlags = lib.optionals stdenv.hostPlatform.isGnu [ "udevruledir=$(out)/lib/udev/rules.d" ];
+ 
+   enableParallelBuilding = true;
+ 
