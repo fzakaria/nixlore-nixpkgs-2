@@ -1,27 +1,19 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkdocs: move to python3Packages.mkdocs and 1.2.1 -> 1.2.3
-Date: Mon, 24 Jan 2022 13:53:54 +0000
-Message-ID: <156347.rc790764280@nixpkgs.nixlore.dev>
-In-Reply-To: <156347.rc790753834@nixpkgs.nixlore.dev>
-References: <156347@nixpkgs.nixlore.dev> <156347.rc790753834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htpdate: 1.3.1 -> 1.3.3
+Date: Mon, 24 Jan 2022 13:54:01 +0000
+Message-ID: <156513.c1020124363@nixpkgs.nixlore.dev>
+In-Reply-To: <156513@nixpkgs.nixlore.dev>
+References: <156513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#discussion_r790764280
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156513#issuecomment-1020124363
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +
-> +  checkInputs = [
-> +    Babel
-> +    mock
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pytestFlagsArray = [ "mkdocs/tests/*.py" ];
+Result of `nixpkgs-review pr 156513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's not though, because the tests do not start with `test_*.py`. All the test in mkdocs are named `*_tests.py`
+  1 package built:
+
+- htpdate
