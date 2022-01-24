@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chezmoi: 2.9.5 -> 2.10.1
-Date: Mon, 24 Jan 2022 01:01:39 +0000
-Message-ID: <156405.patch.a316ed0c205d@nixpkgs.nixlore.dev>
-In-Reply-To: <156405@nixpkgs.nixlore.dev>
-References: <156405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxychains-ng: 4.15 -> 4.16
+Date: Mon, 24 Jan 2022 01:02:37 +0000
+Message-ID: <156338.rc790360061@nixpkgs.nixlore.dev>
+In-Reply-To: <156338.patch.acd695f90171@nixpkgs.nixlore.dev>
+References: <156338@nixpkgs.nixlore.dev> <156338.patch.acd695f90171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156405/commits/a316ed0c205d43f93b3f857735dabb934e002119
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156338#discussion_r790360061
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/chezmoi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/networking/proxychains-ng/default.nix b/pkgs/tools/networking/proxychains-ng/default.nix
+> @@ -6,29 +6,20 @@
+> [...]
+> -    sha256 = "128d502y8pn7q2ls6glx9bvibwzfh321sah5r5li6b6iywh2zqlc";
+> +    sha256 = "sha256-uu/zN6W0ue526/3a9QeYg6J4HLaovZJVOYXksjouYok=";
+>    };
+>  
+> -  patches = [
+> -    # Fix build on aarch64-darwin, should be removed in v4.16
+> -    # https://github.com/rofl0r/proxychains-ng/issues/400
+> -    (fetchpatch {
 
-diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
-index 135522e73612..d09d4216b070 100644
---- a/pkgs/tools/misc/chezmoi/default.nix
-+++ b/pkgs/tools/misc/chezmoi/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "chezmoi";
--  version = "2.9.5";
-+  version = "2.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "twpayne";
-     repo = "chezmoi";
-     rev = "v${version}";
--    sha256 = "sha256-do4Vn/+tjklvhE0MdNN4PEDKFAN2pizg9owGIyesWtI=";
-+    sha256 = "sha256-DW4IqnpvhdX+RDxPHPyAezjB1BeMaiopC6UzVrodqLo=";
-   };
- 
--  vendorSha256 = "sha256-94h02DvhtXIoAC4ZJHm6LysFQKj8ceWuV01Dmiy6Yb8=";
-+  vendorSha256 = "sha256-RQQeIKegZBCceXBahX78CYH00xFWEH38O5iFUQyXOLc=";
- 
-   doCheck = false;
- 
+Please remove the unused `fetchpatch` from args (line 4).
