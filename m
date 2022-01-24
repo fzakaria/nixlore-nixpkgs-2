@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.watchdog: use older version on x86_64-darwin to fix build
-Date: Mon, 24 Jan 2022 21:54:34 +0000
-Message-ID: <156597.c1020586070@nixpkgs.nixlore.dev>
-In-Reply-To: <156597@nixpkgs.nixlore.dev>
-References: <156597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alot: disable failing test
+Date: Mon, 24 Jan 2022 21:57:57 +0000
+Message-ID: <156619.c1020588511@nixpkgs.nixlore.dev>
+In-Reply-To: <156619@nixpkgs.nixlore.dev>
+References: <156619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156597#issuecomment-1020586070
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156619#issuecomment-1020588511
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 156597` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 156619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- alot
