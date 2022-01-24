@@ -1,80 +1,53 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/timesyncd: initialize clock file with current time
-Date: Mon, 24 Jan 2022 06:47:58 +0000
-Message-ID: <156438.patch.e36c6a3544d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] systemd: add the release timestamp into the build
+Date: Mon, 24 Jan 2022 06:47:59 +0000
+Message-ID: <156438.patch.fc7990ed45a5@nixpkgs.nixlore.dev>
 In-Reply-To: <156438@nixpkgs.nixlore.dev>
 References: <156438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156438/commits/e36c6a3544d515ddaa70ebd3f87be3007e7ba643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156438/commits/fc7990ed45a50a3168c811f5814f7d4918268780
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When initializing a system (e.g. first boot / livecd) we have no good
-reference source for time. systemd-timesyncd however would revert back
-to its configured fallback time (in our case 01.01.1980). Since we
-probably don't want to hardcode a specific date as fallback we are now
-using the current system time (wherever that might have come from) to
-initialize the reference clock file.
-
-The only systems that might be remotely affected by this change are
-machines that have highly unreliable RTCs or those where the battery
-that backs the RTC is running empty.
-
-Historically these systems always had a tough time with anything time
-related and likely required manual intervention.
-
-For stateless systems (those that wipe / between reboots or our
-installer CDs) this has the consequence that time will always be reset
-to whatever the system comes up with on boot. This is likely the correct
-time coming from an RTC. No harm done here the situation is likely
-unchanged for them.
-
-For stateful systems (those that retain the / partition across reboots)
-there shouldn't be a change at all. They'll provide an initial clock
-value once on their lifetime (during first boot / after installation).
-From then onwards systemd-timesyncd will update the file with the newer
-fallback time (that will be picked up on the next boot).
+This helps systemd during runtime to make decisions about the sanity of
+the system clock. See the references news article for more details on
+the matter.
 ---
- nixos/modules/system/boot/timesyncd.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
-index 5f35a1547696..6279957fcd63 100644
---- a/nixos/modules/system/boot/timesyncd.nix
-+++ b/nixos/modules/system/boot/timesyncd.nix
-@@ -60,15 +60,27 @@ with lib;
-     };
-     users.groups.systemd-timesync.gid = config.ids.gids.systemd-timesync;
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index a6442e52121e..990740220c1c 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -128,6 +128,12 @@ let
+   wantCurl = withRemote || withImportd;
+   wantGcrypt = withResolved || withImportd;
+   version = "250.3";
++
++  # Bump this variable on every (major) version change. See below (in the meson options list) for why.
++  # command:
++  #  $ curl -s https://api.github.com/repos/systemd/systemd/releases/latest | \
++  #     jq '.created_at|strptime("%Y-%m-%dT%H:%M:%SZ")|mktime'
++  releaseTimestamp = "1640290180";
+ in
+ stdenv.mkDerivation {
+   inherit pname version;
+@@ -399,6 +405,14 @@ stdenv.mkDerivation {
  
--    system.activationScripts.systemd-timesyncd-migration = mkIf (versionOlder config.system.stateVersion "19.09") ''
-+    system.activationScripts.systemd-timesyncd-migration =
-       # workaround an issue of systemd-timesyncd not starting due to upstream systemd reverting their dynamic users changes
-       #  - https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-492423742
-       #  - https://github.com/systemd/systemd/issues/12131
--      if [ -L /var/lib/systemd/timesync ]; then
--        rm /var/lib/systemd/timesync
--        mv /var/lib/private/systemd/timesync /var/lib/systemd/timesync
-+      mkIf (versionOlder config.system.stateVersion "19.09") ''
-+        if [ -L /var/lib/systemd/timesync ]; then
-+          rm /var/lib/systemd/timesync
-+          mv /var/lib/private/systemd/timesync /var/lib/systemd/timesync
-+        fi
-+      '';
-+    system.activationScripts.systemd-timesyncd-init-clock =
-+      # Ensure that we have some stored time to prevent systemd-timesyncd to
-+      # resort back to the fallback time.
-+      # If the file doesn't exist we assume that our current system clock is
-+      # good enough to provide an initial value.
-+      ''
-+      if ! [ -f /var/lib/systemd/timesync/clock ]; then
-+        test -d /var/lib/systemd/timesync || mkdir -p /var/lib/systemd/timesync
-+        touch /var/lib/systemd/timesync/clock
-       fi
--    '';
-+      '';
-   };
- 
- }
+   mesonFlags = [
+     "-Dversion-tag=${version}"
++    # We bump this variable on every (major) version change to ensure
++    # that we have known-good value for a timestamp that is in the (not so distant) past.
++    # This serves as a lower bound for valid system timestamps during startup. Systemd will
++    # reset the system timestamp if this date is +- 15 years from the system time.
++    # See the systemd v250 release notes for further details:
++    # https://github.com/systemd/systemd/blob/60e930fc3e6eb8a36fbc184773119eb8d2f30364/NEWS#L258-L266
++    "-Dtime-epoch=${releaseTimestamp}"
++
+     "-Ddbuspolicydir=${placeholder "out"}/share/dbus-1/system.d"
+     "-Ddbussessionservicedir=${placeholder "out"}/share/dbus-1/services"
+     "-Ddbussystemservicedir=${placeholder "out"}/share/dbus-1/system-services"
