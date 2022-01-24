@@ -1,19 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "CodeLongAndProsper90" <CodeLongAndProsper90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binance: 1.29.0 -> 1.30.1
-Date: Mon, 24 Jan 2022 13:47:13 +0000
-Message-ID: <156379.c1020118432@nixpkgs.nixlore.dev>
-In-Reply-To: <156379@nixpkgs.nixlore.dev>
-References: <156379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gay: fix package
+Date: Mon, 24 Jan 2022 13:48:04 +0000
+Message-ID: <156426.r860981724@nixpkgs.nixlore.dev>
+In-Reply-To: <156426@nixpkgs.nixlore.dev>
+References: <156426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156379#issuecomment-1020118432
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156426#pullrequestreview-860981724
+X-GitHub-Login: CodeLongAndProsper90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 156379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- binance
+Reviewed-by: CodeLongAndProsper90 <CodeLongAndProsper90@users.noreply.github.com>
