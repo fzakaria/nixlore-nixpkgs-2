@@ -1,15 +1,22 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gay: fix python packaging
-Date: Mon, 24 Jan 2022 01:32:28 +0000
-Message-ID: <156354.merged.1642987948@nixpkgs.nixlore.dev>
-In-Reply-To: <156354@nixpkgs.nixlore.dev>
-References: <156354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Groestlcoin: init at 22.0
+Date: Mon, 24 Jan 2022 01:35:58 +0000
+Message-ID: <156184.c1019634425@nixpkgs.nixlore.dev>
+In-Reply-To: <156184@nixpkgs.nixlore.dev>
+References: <156184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156354
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156184#issuecomment-1019634425
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c277d579ee5b091e426e039d2fdfb38570c7443a.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 156184` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- groestlcoin
+- groestlcoind
