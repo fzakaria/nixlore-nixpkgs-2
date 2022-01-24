@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: stop static binaries referencing libs
-Date: Mon, 24 Jan 2022 18:18:27 +0000
-Message-ID: <156510.rc791031315@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jan 2022 18:20:00 +0000
+Message-ID: <156510.rc791032519@nixpkgs.nixlore.dev>
 In-Reply-To: <156510.rc790786553@nixpkgs.nixlore.dev>
 References: <156510@nixpkgs.nixlore.dev> <156510.rc790786553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156510#discussion_r791031315
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156510#discussion_r791032519
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    installFlags = lib.optionals static [
 
-Another  thing that would be possible would be to `rm` the normal engines directory and use `remove-references`, but whatever you prefer works.
+I'm more comfortable with this, because it's limited in scope.  remove-references is a big hammer, and it would be very difficult to accidentally affect things I hadn't accounted for with it.
