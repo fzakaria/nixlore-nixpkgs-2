@@ -1,39 +1,72 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update my (samuelgrf) maintainer info
-Date: Mon, 24 Jan 2022 21:48:29 +0000
-Message-ID: <156617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: format
+Date: Mon, 24 Jan 2022 21:48:30 +0000
+Message-ID: <156617.patch.32d086c4bb68@nixpkgs.nixlore.dev>
+In-Reply-To: <156617@nixpkgs.nixlore.dev>
+References: <156617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156617/commits/32d086c4bb6838a7dd2a9cf2d67dd03fb7b887ea
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156617
-base-commit: 68eafd0937d33eda3a88389345da6bb32f2a6d3b
+ maintainers/maintainer-list.nix | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 459b84817c2e..d6652aaecf18 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1918,12 +1918,10 @@
+     github = "cburstedde";
+     githubId = 109908;
+     name = "Carsten Burstedde";
+-    keys = [
+-      {
+-        longkeyid = "rsa2048/0x0704CD9E550A6BCD";
+-        fingerprint = "1127 A432 6524 BF02 737B  544E 0704 CD9E 550A 6BCD";
+-      }
+-    ];
++    keys = [{
++      longkeyid = "rsa2048/0x0704CD9E550A6BCD";
++      fingerprint = "1127 A432 6524 BF02 737B  544E 0704 CD9E 550A 6BCD";
++    }];
+   };
+   cdepillabout = {
+     email = "cdep.illabout@gmail.com";
+@@ -6371,7 +6369,7 @@
+     keys = [{
+       longkeyid = "rsa4096/0x7248991EFA8EFBEE";
+       fingerprint = "01F5 0A29 D4AA 9117 5A11  BDB1 7248 991E FA8E FBEE";
+-     }];
++    }];
+   };
+   kiwi = {
+     email = "envy1988@gmail.com";
+@@ -7026,7 +7024,7 @@
+     email = "nullarequest@vivlaid.net";
+     github = "Lunarequest";
+     githubId = 30698906;
+-    name = "Advaith Madhukar"; #this is my legal name, I prefer Luna; please keep that in mind!
++    name = "Advaith Madhukar"; # this is my legal name, I prefer Luna; please keep that in mind!
+   };
+   lionello = {
+     email = "lio@lunesu.com";
+@@ -11512,10 +11510,10 @@
+     name = "Justus K";
+   };
+   SubhrajyotiSen = {
+-      email = "subhrajyoti12@gmail.com";
+-      github = "SubhrajyotiSen";
+-      githubId = 12984845;
+-      name = "Subhrajyoti Sen";
++    email = "subhrajyoti12@gmail.com";
++    github = "SubhrajyotiSen";
++    githubId = 12984845;
++    name = "Subhrajyoti Sen";
+   };
+   suhr = {
+     email = "suhr@i2pmail.org";
