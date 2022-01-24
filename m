@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] pdfstudio: merge with package pdfstudioviewer
-Date: Mon, 24 Jan 2022 23:30:39 +0000
-Message-ID: <156274.merged.1643067039@nixpkgs.nixlore.dev>
-In-Reply-To: <156274@nixpkgs.nixlore.dev>
-References: <156274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkdocs: move to python3Packages.mkdocs and 1.2.1 -> 1.2.3
+Date: Mon, 24 Jan 2022 23:31:23 +0000
+Message-ID: <156347.c1020657015@nixpkgs.nixlore.dev>
+In-Reply-To: <156347@nixpkgs.nixlore.dev>
+References: <156347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156274
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#issuecomment-1020657015
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e79bb564af849cab074452a9ed24208e0002c716.
+Unclear to me why the `x86_64-darwin` build is never finishing.
