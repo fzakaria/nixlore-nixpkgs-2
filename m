@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: add Olimex A64 OLinuXino
-Date: Mon, 24 Jan 2022 13:21:42 +0000
-Message-ID: <156034.c1020095315@nixpkgs.nixlore.dev>
-In-Reply-To: <156034@nixpkgs.nixlore.dev>
-References: <156034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: Refactor to allow `etc` unit test
+Date: Mon, 24 Jan 2022 13:25:10 +0000
+Message-ID: <155892.c1020098647@nixpkgs.nixlore.dev>
+In-Reply-To: <155892@nixpkgs.nixlore.dev>
+References: <155892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156034#issuecomment-1020095315
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155892#issuecomment-1020098647
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/arm-olimex-a64-olinuxino/17205/3
+Will rebase after https://github.com/NixOS/nixpkgs/pull/156503
