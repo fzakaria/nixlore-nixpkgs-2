@@ -1,40 +1,168 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "gruve-p" <groestlcoin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Electrum-grs: init at 4.1.5
-Date: Mon, 24 Jan 2022 17:20:05 +0000
-Message-ID: <156565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Electrum-grs: init at 4.1.5
+Date: Mon, 24 Jan 2022 17:20:06 +0000
+Message-ID: <156565.patch.b10399bf398a@nixpkgs.nixlore.dev>
+In-Reply-To: <156565@nixpkgs.nixlore.dev>
+References: <156565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156565/commits/b10399bf398aaa20e2b1968131e358e33ee256d7
 X-GitHub-Login: gruve-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Electrum-grs: init at 4.1.5
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156565
-base-commit: b43e0ae859c18e3b54766f79dff58736dbb6ac00
+ .../misc/electrum-grs/default.nix             | 129 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 131 insertions(+)
+ create mode 100644 pkgs/applications/misc/electrum-grs/default.nix
+
+diff --git a/pkgs/applications/misc/electrum-grs/default.nix b/pkgs/applications/misc/electrum-grs/default.nix
+new file mode 100644
+index 000000000000..412aec97ae58
+--- /dev/null
++++ b/pkgs/applications/misc/electrum-grs/default.nix
+@@ -0,0 +1,129 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, wrapQtAppsHook
++, python3
++, zbar
++, secp256k1
++, enableQt ? true
++}:
++
++let
++  version = "4.1.5";
++
++  libsecp256k1_name =
++    if stdenv.isLinux then "libsecp256k1.so.0"
++    else if stdenv.isDarwin then "libsecp256k1.0.dylib"
++    else "libsecp256k1${stdenv.hostPlatform.extensions.sharedLibrary}";
++
++  libzbar_name =
++    if stdenv.isLinux then "libzbar.so.0"
++    else "libzbar${stdenv.hostPlatform.extensions.sharedLibrary}";
++
++  py = python3.override {
++    packageOverrides = self: super: {
++
++      aiorpcx = super.aiorpcx.overridePythonAttrs (oldAttrs: rec {
++        version = "0.18.7";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "1rswrspv27x33xa5bnhrkjqzhv0sknv5kd7pl1vidw9d2z4rx2l0";
++        };
++      });
++    };
++  };
++
++in
++
++python3.pkgs.buildPythonApplication {
++  pname = "electrum-grs";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "Groestlcoin";
++    repo = "electrum-grs";
++    rev = "v${version}";
++    sha256 = "0wvbjj80r1zxpz24adkicxsdjnv3nciga6rl1wfmky463w03rca2";
++  };
++
++  postPatch = ''
++    substituteInPlace contrib/requirements/requirements.txt \
++      --replace "dnspython>=2.0,<2.1" "dnspython>=2.0"
++  '';
++
++  nativeBuildInputs = lib.optionals enableQt [ wrapQtAppsHook ];
++
++  propagatedBuildInputs = with py.pkgs; [
++    aiohttp
++    aiohttp-socks
++    aiorpcx
++    attrs
++    bitstring
++    cryptography
++    dnspython
++    groestlcoin_hash
++    jsonrpclib-pelix
++    matplotlib
++    pbkdf2
++    protobuf
++    pysocks
++    qrcode
++    requests
++    tlslite-ng
++    # plugins
++    btchip
++    ckcc-protocol
++    keepkey
++    trezor
++  ] ++ lib.optionals enableQt [
++    pyqt5
++    qdarkstyle
++  ];
++
++  preBuild = ''
++    sed -i 's,usr_share = .*,usr_share = "'$out'/share",g' setup.py
++    substituteInPlace ./electrum_grs/ecc_fast.py \
++      --replace ${libsecp256k1_name} ${secp256k1}/lib/libsecp256k1${stdenv.hostPlatform.extensions.sharedLibrary}
++  '' + (if enableQt then ''
++    substituteInPlace ./electrum_grs/qrscanner.py \
++      --replace ${libzbar_name} ${zbar.lib}/lib/libzbar${stdenv.hostPlatform.extensions.sharedLibrary}
++  '' else ''
++    sed -i '/qdarkstyle/d' contrib/requirements/requirements.txt
++  '');
++
++  postInstall = lib.optionalString stdenv.isLinux ''
++    # Despite setting usr_share above, these files are installed under $out/nix ...
++    mv $out/${python3.sitePackages}/nix/store/*/share $out
++    rm -rf $out/${python3.sitePackages}/nix
++
++    substituteInPlace $out/share/applications/electrum-grs.desktop \
++      --replace 'Exec=sh -c "PATH=\"\\$HOME/.local/bin:\\$PATH\"; electrum-grs %u"' \
++                "Exec=$out/bin/electrum-grs %u" \
++      --replace 'Exec=sh -c "PATH=\"\\$HOME/.local/bin:\\$PATH\"; electrum-grs --testnet %u"' \
++                "Exec=$out/bin/electrum-grs --testnet %u"
++
++  '';
++
++  postFixup = lib.optionalString enableQt ''
++    wrapQtApp $out/bin/electrum-grs
++  '';
++
++  postCheck = ''
++    $out/bin/electrum-grs help >/dev/null
++  '';
++
++  meta = with lib; {
++    description = "Lightweight Groestlcoin wallet";
++    longDescription = ''
++      An easy-to-use Groestlcoin client featuring wallets generated from
++      mnemonic seeds (in addition to other, more advanced, wallet options)
++      and the ability to perform transactions without downloading a copy
++      of the blockchain.
++    '';
++    homepage = "https://groestlcoin.org/";
++    downloadPage = "https://github.com/Groestlcoin/electrum-grs/releases/tag/v{version}";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ gruve-p ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b441262d8b6..f917a41f3371 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25104,6 +25104,8 @@ with pkgs;
+ 
+   electrum = libsForQt5.callPackage ../applications/misc/electrum { };
+ 
++  electrum-grs = libsForQt5.callPackage ../applications/misc/electrum-grs { };
++
+   electrum-ltc = libsForQt5.callPackage ../applications/misc/electrum/ltc.nix { };
+ 
+   elementary-planner = callPackage ../applications/office/elementary-planner { };
