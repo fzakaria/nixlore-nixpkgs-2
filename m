@@ -1,39 +1,40 @@
-From: "klDen" <klDen@users.noreply.github.com>
+From: "Kenzyme L" <kl@kenzymele.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beyond-identity: 2.45.0-0 -> 2.49.0-0
-Date: Mon, 24 Jan 2022 03:42:10 +0000
-Message-ID: <156428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beyond-identity: 2.45.0-0 -> 2.49.0-0
+Date: Mon, 24 Jan 2022 03:42:11 +0000
+Message-ID: <156428.patch.7909b1d26de6@nixpkgs.nixlore.dev>
+In-Reply-To: <156428@nixpkgs.nixlore.dev>
+References: <156428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156428/commits/7909b1d26de6e4f3d8498c1bb8c038686559c01c
 X-GitHub-Login: klDen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156428
-base-commit: fad04722fc3d692e3511e58e337ec9fa627f5ba5
+ pkgs/tools/security/beyond-identity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/beyond-identity/default.nix b/pkgs/tools/security/beyond-identity/default.nix
+index 121c71fab351..a9e554ff42cc 100644
+--- a/pkgs/tools/security/beyond-identity/default.nix
++++ b/pkgs/tools/security/beyond-identity/default.nix
+@@ -5,7 +5,7 @@
+ 
+ let
+   pname = "beyond-identity";
+-  version = "2.45.0-0";
++  version = "2.49.0-0";
+   libPath = lib.makeLibraryPath ([ glib glibc openssl tpm2-tss gtk3 gnome.gnome-keyring polkit polkit_gnome ]);
+   meta = with lib; {
+     description = "Passwordless MFA identities for workforces, customers, and developers";
+@@ -21,7 +21,7 @@ let
+ 
+     src = fetchurl {
+       url = "https://packages.beyondidentity.com/public/linux-authenticator/deb/ubuntu/pool/focal/main/b/be/${pname}_${version}/${pname}_${version}_amd64.deb";
+-      sha512 = "852689d473b7538cdca60d264295f39972491b5505accad897fd924504189f0a6d8b6481cc0520ee762d4642e0f4fd664a03b5741f9ea513ec46ab16b05158f2";
++      sha512 = "sha512-+9vwH1r5WW+MqyiwsAFInboaM7o2dc7zvRaKwHC/o2LOBugvUHmUzmZ6uSHilc9zQ5FcHUIIglhkASbFtsvPeA==";
+     };
+ 
+     nativeBuildInputs = [
