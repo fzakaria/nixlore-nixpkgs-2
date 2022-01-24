@@ -1,77 +1,47 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Andrea Scarpino" <andrea@scarpino.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.molecule-docker: init at 1.1.0
-Date: Mon, 24 Jan 2022 21:36:39 +0000
-Message-ID: <156612.patch.0bf5ea24992f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Run pytest
+Date: Mon, 24 Jan 2022 21:36:40 +0000
+Message-ID: <156612.patch.37b0af5e6ccb@nixpkgs.nixlore.dev>
 In-Reply-To: <156612@nixpkgs.nixlore.dev>
 References: <156612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156612/commits/0bf5ea24992f54b6ce6eeeb0a5572b58848f50d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156612/commits/37b0af5e6ccbb7ad6d07df6fb53a9836d9265a09
 X-GitHub-Login: ilpianista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../molecule-docker/default.nix               | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/molecule-docker/default.nix
+ pkgs/development/python-modules/molecule/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/molecule-docker/default.nix b/pkgs/development/python-modules/molecule-docker/default.nix
-new file mode 100644
-index 000000000000..6661310e8661
---- /dev/null
-+++ b/pkgs/development/python-modules/molecule-docker/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools-scm
-+, docker
-+, requests
-+, molecule
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "molecule-docker";
-+  version = "1.1.0";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1gsjc9wi6l48k1v33wjqf7y4fxzl8mqswnhjfl7zdnqhbwwk6lg1";
-+  };
-+
-+  propagatedBuildInputs = [
-+    docker
-+    molecule
-+    requests
-+  ];
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  pythonImportsCheck = [ "molecule_docker" ];
-+
-+  meta = {
-+    description = "Molecule Docker Driver allows molecule users to test Ansible code using docker containers";
-+    homepage = "https://github.com/ansible-community/molecule-docker";
-+    maintainers = with lib.maintainers; [ ilpianista ];
-+    license = lib.licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c8204263caf4..0e70de4e6222 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5490,6 +5490,8 @@ in {
+diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
+index 1861a4e4e4c2..94eabd0954cc 100644
+--- a/pkgs/development/python-modules/molecule/default.nix
++++ b/pkgs/development/python-modules/molecule/default.nix
+@@ -11,6 +11,7 @@
+ , cookiecutter
+ , pluggy
+ , pyyaml
++, pytestCheckHook
+ , selinux-python
+ , subprocess-tee
+ }:
+@@ -18,6 +19,7 @@
+ buildPythonPackage rec {
+   pname = "molecule";
+   version = "3.5.2";
++  format = "setuptools";
  
-   molecule = callPackage ../development/python-modules/molecule { };
+   src = fetchPypi {
+     inherit pname version;
+@@ -48,6 +50,8 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
  
-+  molecule-docker = callPackage ../development/python-modules/molecule-docker { };
++  checkInputs = [ pytestCheckHook ];
 +
-   monero = callPackage ../development/python-modules/monero { };
+   pythonImportsCheck = [ "molecule" ];
  
-   mongomock = callPackage ../development/python-modules/mongomock { };
+   meta = with lib; {
