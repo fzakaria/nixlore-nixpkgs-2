@@ -1,38 +1,40 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] Revert "lib.modules: Remove redundant fixupOptionType in option injection"
-Date: Mon, 24 Jan 2022 15:05:51 +0000
-Message-ID: <156533.patch.db08290453ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] lib/modules.nix: Move comment to the actual legacy code
+Date: Mon, 24 Jan 2022 15:05:52 +0000
+Message-ID: <156533.patch.e162ed8a142d@nixpkgs.nixlore.dev>
 In-Reply-To: <156533@nixpkgs.nixlore.dev>
 References: <156533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156533/commits/db08290453ae0eb7622648435bf7af187929b153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156533/commits/e162ed8a142d6ff53b7d03018bfd95a3a044bd06
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 6b077c47ff14cb9a4a8f5cb8986fa83ff626c732.
-
-Thanks Infinisil for discovering this problem:
-
-> After a lot of trial and error, trying to prove why fixupOptionType should
-> be used here or not, I figured it out: It's needed for the sake of file
-> locations in error messages.
 ---
- lib/modules.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/modules.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 470e3818820f..cc045391fcb1 100644
+index cc045391fcb1..5d1532af623e 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -527,7 +527,7 @@ rec {
-               #  d. magically combine (a) and (c).
-               # All of the above are merely syntax sugar though.
-               then
--                let opt = mergeOptionDecls loc (map optionTreeToOption decls);
-+                let opt = fixupOptionType loc (mergeOptionDecls loc (map optionTreeToOption decls));
-                 in {
-                   matchedOptions = evalOptionValue loc opt defns';
-                   unmatchedDefns = [];
+@@ -799,13 +799,14 @@ rec {
+       compare = a: b: (a.priority or 1000) < (b.priority or 1000);
+     in sort compare defs';
+ 
+-  /* Hack for backward compatibility: convert options of type
+-     optionSet to options of type submodule.  FIXME: remove
+-     eventually. */
+   fixupOptionType = loc: opt:
+     let
+       options = opt.options or
+         (throw "Option `${showOption loc}' has type optionSet but has no option attribute, in ${showFiles opt.declarations}.");
++
++      # Hack for backward compatibility: convert options of type
++      # optionSet to options of type submodule.  FIXME: remove
++      # eventually.
+       f = tp:
+         let optionSetIn = type: (tp.name == type) && (tp.functor.wrapped.name == "optionSet");
+         in
