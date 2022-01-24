@@ -1,97 +1,76 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.molecule: init at 3.5.2
-Date: Mon, 24 Jan 2022 21:36:38 +0000
-Message-ID: <156612.patch.90545665dfcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.molecule-docker: init at 1.1.0
+Date: Mon, 24 Jan 2022 21:36:39 +0000
+Message-ID: <156612.patch.0bf5ea24992f@nixpkgs.nixlore.dev>
 In-Reply-To: <156612@nixpkgs.nixlore.dev>
 References: <156612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156612/commits/90545665dfcfa85f058100cd5871d682c66f2976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156612/commits/0bf5ea24992f54b6ce6eeeb0a5572b58848f50d5
 X-GitHub-Login: ilpianista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/molecule/default.nix       | 59 +++++++++++++++++++
+ .../molecule-docker/default.nix               | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/molecule/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/molecule-docker/default.nix
 
-diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
+diff --git a/pkgs/development/python-modules/molecule-docker/default.nix b/pkgs/development/python-modules/molecule-docker/default.nix
 new file mode 100644
-index 000000000000..1861a4e4e4c2
+index 000000000000..6661310e8661
 --- /dev/null
-+++ b/pkgs/development/python-modules/molecule/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/molecule-docker/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, setuptools-scm
-+, ansible-lint
-+, ansible-compat
-+, cerberus
-+, click
-+, click-help-colors
-+, click-completion
-+, cookiecutter
-+, pluggy
-+, pyyaml
-+, selinux-python
-+, subprocess-tee
++, docker
++, requests
++, molecule
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "molecule";
-+  version = "3.5.2";
++  pname = "molecule-docker";
++  version = "1.1.0";
++  format = "pyproject";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1jp0djj69w0vw2697yr471zdkvd4smggcfvan5z8v6f0wncz0an8";
++    sha256 = "1gsjc9wi6l48k1v33wjqf7y4fxzl8mqswnhjfl7zdnqhbwwk6lg1";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace 'PyYAML >= 5.1, < 6' 'PyYAML' \
-+      --replace 'cerberus >= 1.3.1, !=1.3.3, !=1.3.4' 'cerberus'
-+  '';
-+
 +  propagatedBuildInputs = [
-+    ansible-lint
-+    ansible-compat
-+    cerberus
-+    click
-+    click-completion
-+    click-help-colors
-+    cookiecutter
-+    pluggy
-+    pyyaml
-+    selinux-python
-+    subprocess-tee
++    docker
++    molecule
++    requests
 +  ];
 +
 +  nativeBuildInputs = [
 +    setuptools-scm
 +  ];
 +
-+  pythonImportsCheck = [ "molecule" ];
++  pythonImportsCheck = [ "molecule_docker" ];
 +
-+  meta = with lib; {
-+    description = "Molecule aids in the development and testing of Ansible roles";
-+    homepage = "https://github.com/ansible-community/molecule";
-+    maintainers = with maintainers; [ ilpianista ];
-+    license = licenses.mit;
++  meta = {
++    description = "Molecule Docker Driver allows molecule users to test Ansible code using docker containers";
++    homepage = "https://github.com/ansible-community/molecule-docker";
++    maintainers = with lib.maintainers; [ ilpianista ];
++    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47d7a2f9d0c5..c8204263caf4 100644
+index c8204263caf4..0e70de4e6222 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5488,6 +5488,8 @@ in {
+@@ -5490,6 +5490,8 @@ in {
  
-   moku = callPackage ../development/python-modules/moku { };
+   molecule = callPackage ../development/python-modules/molecule { };
  
-+  molecule = callPackage ../development/python-modules/molecule { };
++  molecule-docker = callPackage ../development/python-modules/molecule-docker { };
 +
    monero = callPackage ../development/python-modules/monero { };
  
