@@ -1,15 +1,21 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.0.7105 -> 1.0.7168
-Date: Mon, 24 Jan 2022 14:50:47 +0000
-Message-ID: <154693.merged.1643035847@nixpkgs.nixlore.dev>
-In-Reply-To: <154693@nixpkgs.nixlore.dev>
-References: <154693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next 2022-01-12
+Date: Mon, 24 Jan 2022 16:16:56 +0000
+Message-ID: <154708.c1020274052@nixpkgs.nixlore.dev>
+In-Reply-To: <154708@nixpkgs.nixlore.dev>
+References: <154708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154693
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154708#issuecomment-1020274052
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36684e1274a5fd4706c6d42bbef1d8b7e61a0079.
+> Other than that I can't see any large problems. The smallish remains are often python stuff, usually with
+> 
+> ```
+> ERROR: No matching distribution found for typing-extensions...
+> ```
+
+Probably not worth picking up, since python-unstable is already queued for the next staging-next run.
