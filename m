@@ -1,49 +1,41 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreswan: Fix ExecStopPost paths
-Date: Mon, 24 Jan 2022 14:53:51 +0000
-Message-ID: <156529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreswan: Fix ExecStopPost paths
+Date: Mon, 24 Jan 2022 14:53:52 +0000
+Message-ID: <156529.patch.3fb416509857@nixpkgs.nixlore.dev>
+In-Reply-To: <156529@nixpkgs.nixlore.dev>
+References: <156529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156529/commits/3fb41650985708c483cc1470a7a3122c36b71405
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It doesn't work otherwise.
-Before the PR:
-```
-ExecStopPost=/bin/bash -c 'if test "$EXIT_STATUS" != "12"; then /sbin/ip xfrm policy flush; /sbin/ip xfrm state flush; fi'
-```
-After the PR:
-```
-ExecStopPost=/nix/store/pbfraw351mksnkp2ni9c4rkc9cpp89iv-bash-5.1-p12/bin/bash -c 'if test "$EXIT_STATUS" != "12"; then /nix/store/35yvqjb73rhcgjgyk5h0q0cxbi6fr2nd-iproute2-5.14.0/bin/ip xfrm policy flush; /nix/store/35yvqjb73rhcgjgyk5h0q0cxbi6fr2nd-iproute2-5.14.0/bin/ip xfrm state flush; fi'
-
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156529
-base-commit: ebc494b197d2ec86a9ff2423a32a305d1e9498b5
+ pkgs/tools/networking/libreswan/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
+index 6062b1ecfff5..4df0471bbd8d 100644
+--- a/pkgs/tools/networking/libreswan/default.nix
++++ b/pkgs/tools/networking/libreswan/default.nix
+@@ -14,6 +14,7 @@
+ , curl
+ , nspr
+ , bash
++, runtimeShell
+ , iproute2
+ , iptables
+ , procps
+@@ -71,8 +72,9 @@ stdenv.mkDerivation rec {
+ 
+   prePatch = ''
+     # Correct iproute2 and iptables path
+-    sed -e 's|/sbin/ip|${iproute2}/bin/ip|' \
++    sed -e 's|/sbin/ip|${iproute2}/bin/ip|g' \
+         -e 's|/sbin/\(ip6\?tables\)|${iptables}/bin/\1|' \
++        -e 's|/bin/bash|${runtimeShell}|g' \
+         -i initsystems/systemd/ipsec.service.in \
+            programs/barf/barf.in \
+            programs/verify/verify.in
