@@ -1,46 +1,34 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Joshua Fern" <JoshuaFern@Protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] citra: refactor & update
-Date: Mon, 24 Jan 2022 14:29:49 +0000
-Message-ID: <156525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] citra: refactor & update
+Date: Mon, 24 Jan 2022 14:29:50 +0000
+Message-ID: <156525.patch.4f0696a7e43f@nixpkgs.nixlore.dev>
+In-Reply-To: <156525@nixpkgs.nixlore.dev>
+References: <156525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156525/commits/4f0696a7e43f42e471a756e236d725c5073e3d6d
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This was mainly written by @JoshuaFern, they asked me to continue their PR (#152936) as they don't have access to a linux machine right now. Review happened there as well.
-
-I've adressed CR comments, and made some small formatting changes.
-
-The only thing broken right now is the title bar, and the about section. They currently don't display version information, though that's not a regression. I think it should be fine for now.
-
-cc @SuperSandro2000 you reviewed the previous PR as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: IvarWithoutBones <ivar.scholten@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156525
-base-commit: cad3bc9b8eae8230bd9edeb63f19490e7d6132e2
+ pkgs/misc/emulators/citra/base.nix            |  80 ++++++++++++
+ .../emulators/citra/compatibility_list.json   |   1 +
+ pkgs/misc/emulators/citra/default.nix         | 115 ++++--------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   9 +-
+ 5 files changed, 116 insertions(+), 90 deletions(-)
+ create mode 100644 pkgs/misc/emulators/citra/base.nix
+ create mode 100644 pkgs/misc/emulators/citra/compatibility_list.json
+
+[nixlore: this patch is 337017 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/misc/emulators/citra/base.nix b/pkgs/misc/emulators/citra/base.nix
+diff --git a/pkgs/misc/emulators/citra/compatibility_list.json b/pkgs/misc/emulators/citra/compatibility_list.json
+diff --git a/pkgs/misc/emulators/citra/default.nix b/pkgs/misc/emulators/citra/default.nix
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/4f0696a7e43f42e471a756e236d725c5073e3d6d.patch
