@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitless: relax pygit2 constraint and limit to Python 3
-Date: Mon, 24 Jan 2022 22:22:15 +0000
-Message-ID: <156626.c1020607812@nixpkgs.nixlore.dev>
-In-Reply-To: <156626@nixpkgs.nixlore.dev>
-References: <156626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluxcd: 0.24.1 -> 0.25.3
+Date: Mon, 24 Jan 2022 22:22:21 +0000
+Message-ID: <156627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156626#issuecomment-1020607812
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156627
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 156626` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+fluxcd: 0.24.1 -> 0.25.3
 
-  1 package built:
-
-- gitless
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156627
+base-commit: 555ff75b3e2ec8cff0598baa6def6cd88f380a8e
