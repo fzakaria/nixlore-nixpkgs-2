@@ -1,54 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rxvt-unicode: 9.26 -> 9.30
-Date: Mon, 24 Jan 2022 20:50:50 +0000
-Message-ID: <156604.patch.7fc56a03f0f0@nixpkgs.nixlore.dev>
-In-Reply-To: <156604@nixpkgs.nixlore.dev>
-References: <156604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] e2fsprogs: Add test
+Date: Mon, 24 Jan 2022 20:55:35 +0000
+Message-ID: <156605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156604/commits/7fc56a03f0f093b047b55fed3461b0117d8e63e6
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156605
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../terminal-emulators/rxvt-unicode/default.nix             | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix b/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
-index 2c130bf02d3e..70ff4a4555d7 100644
---- a/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
-+++ b/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
-@@ -2,6 +2,7 @@
- , libX11, libXt, libXft, libXrender
- , ncurses, fontconfig, freetype
- , pkg-config, gdk-pixbuf, perl
-+, libptytty
- , perlSupport      ? true
- , gdkPixbufSupport ? true
- , unicode3Support  ? true
-@@ -9,7 +10,7 @@
- 
- let
-   pname = "rxvt-unicode";
--  version = "9.26";
-+  version = "9.30";
-   description = "A clone of the well-known terminal emulator rxvt";
- 
-   desktopItem = makeDesktopItem {
-@@ -31,12 +32,13 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "http://dist.schmorp.de/rxvt-unicode/Attic/rxvt-unicode-${version}.tar.bz2";
--    sha256 = "12y9p32q0v7n7rhjla0j2g9d5rj2dmwk20c9yhlssaaxlawiccb4";
-+    sha256 = "0badnkjsn3zps24r5iggj8k5v4f00npc77wqg92pcn1q5z8r677y";
-   };
- 
-   buildInputs =
-     [ libX11 libXt libXft ncurses  # required to build the terminfo file
-       fontconfig freetype pkg-config libXrender
-+      libptytty
-     ] ++ optional perlSupport perl
-       ++ optional gdkPixbufSupport gdk-pixbuf;
- 
+`e2fsprogs` could use a test
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156605
+base-commit: 16f77e1412139f8e871c8d54ab43c071caeb20bd
