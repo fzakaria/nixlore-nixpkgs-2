@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tchekda" <Tchekda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] headscale: 0.12.2 -> 0.12.3
-Date: Mon, 24 Jan 2022 12:55:44 +0000
-Message-ID: <156505.patch.ee6d0b8f3b40@nixpkgs.nixlore.dev>
-In-Reply-To: <156505@nixpkgs.nixlore.dev>
-References: <156505@nixpkgs.nixlore.dev>
+Subject: redis-desktop-manager Qt packaging isn't working
+Date: Mon, 24 Jan 2022 12:57:26 +0000
+Message-ID: <156506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156505/commits/ee6d0b8f3b40da0454766a4b8e9f6a64f3bc8e6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156506
+X-GitHub-Login: Tchekda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/headscale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+When running the command `rdm` from the [redis-desktop-manager](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/redis-desktop-manager/default.nix) package, I am getting this error : 
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
-diff --git a/pkgs/servers/headscale/default.nix b/pkgs/servers/headscale/default.nix
-index 8057b56e9f39..2dbb076d4f1b 100644
---- a/pkgs/servers/headscale/default.nix
-+++ b/pkgs/servers/headscale/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "headscale";
--  version = "0.12.2";
-+  version = "0.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "juanfont";
-     repo = "headscale";
-     rev = "v${version}";
--    sha256 = "sha256-PgSjxDmPahGd2o3QBfvytMva+LHWeLPm500DsNdB77Q=";
-+    sha256 = "sha256-0SIQninNnJZ6KN5RKIMJzJQZRV7ThfJZal1lhsBnTIY=";
-   };
- 
--  vendorSha256 = "sha256-gD4jGaR4KQiYL6+yA8g2u6cTEbfySTMErNqerw76Ook=";
-+  vendorSha256 = "sha256-n5E6pzswenMJrThCys0UM2LVXKDXqCXDW7uR0V4H56w=";
- 
-   ldflags = [ "-s" "-w" "-X github.com/juanfont/headscale/cmd/headscale/cli.Version=v${version}" ];
- 
+fish: Job 1, 'rdm' terminated by signal SIGSEGV (Address boundary error)
+```
+
+### Possible solution
+
+Fix the package build process to correctly wrap the app
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install or Nix-shell `redis-desktop-manager`
+2. Run `rdm`
+
+### Expected behavior
+Open the GUI
+
+### Notify maintainers
+@cstrahan 
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.11, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
+ - channels(tchekda): `"home-manager-21.11, nixos-21.11.334139.1bd4bbd49be, unstable-22.05pre337269.33582b3ee1d"`
+ - channels(root): `"nixos-hardware, nixos-21.11.334934.8a053bc2255, home-manager-21.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/156506
