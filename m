@@ -1,35 +1,19 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librespot: mark as broken on darwin
-Date: Mon, 24 Jan 2022 18:58:53 +0000
-Message-ID: <156581.patch.1616d5dfb4d5@nixpkgs.nixlore.dev>
-In-Reply-To: <156581@nixpkgs.nixlore.dev>
-References: <156581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.752 -> 2.0.753
+Date: Mon, 24 Jan 2022 19:00:34 +0000
+Message-ID: <156575.c1020438184@nixpkgs.nixlore.dev>
+In-Reply-To: <156575@nixpkgs.nixlore.dev>
+References: <156575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156581/commits/1616d5dfb4d5653fb0690e1ee6e98ca6daa33509
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156575#issuecomment-1020438184
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/librespot/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 156575` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/librespot/default.nix b/pkgs/applications/audio/librespot/default.nix
-index 64d59516f87f..8772171c8ce2 100644
---- a/pkgs/applications/audio/librespot/default.nix
-+++ b/pkgs/applications/audio/librespot/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, rustPlatform, pkg-config, openssl, withRodio ? true
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, withRodio ? true
- , withALSA ? true, alsa-lib ? null, withPulseAudio ? false, libpulseaudio ? null
- , withPortAudio ? false, portaudio ? null }:
- 
-@@ -35,5 +35,6 @@ rustPlatform.buildRustPackage rec {
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ bennofs ];
-     platforms = platforms.unix;
-+    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/librespot.x86_64-darwin
-   };
- }
+  1 package built:
+
+- checkov
