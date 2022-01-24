@@ -1,65 +1,56 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] plexamp: add graphical test
-Date: Mon, 24 Jan 2022 21:38:19 +0000
-Message-ID: <156613.patch.1f236ca24633@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] audacity: add graphicalTest
+Date: Mon, 24 Jan 2022 21:38:20 +0000
+Message-ID: <156613.patch.d28eff6e25b3@nixpkgs.nixlore.dev>
 In-Reply-To: <156613@nixpkgs.nixlore.dev>
 References: <156613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156613/commits/1f236ca2463382bd0208baeb4648912c6c4ab8bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156613/commits/d28eff6e25b37eb4a28798449419fd3e6bc3e055
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/plexamp/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/audacity/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-index c4c53de90f17..130d610eede4 100644
---- a/pkgs/applications/audio/plexamp/default.nix
-+++ b/pkgs/applications/audio/plexamp/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, appimageTools, pkgs }:
-+{ lib, fetchurl, appimageTools, pkgs, testGraphical }:
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+index 0e4afa4af7cf..d6db7256d367 100644
+--- a/pkgs/applications/audio/audacity/default.nix
++++ b/pkgs/applications/audio/audacity/default.nix
+@@ -50,6 +50,7 @@
+ , CoreAudioKit ? null
+ , CoreServices ? null
+ , wxmac
++, testGraphical
+ }:
  
- let
-   pname = "plexamp";
-@@ -6,14 +6,15 @@ let
+ # TODO
+@@ -76,7 +77,7 @@ let
+   });
  
-   src = fetchurl {
-     url = "https://plexamp.plex.tv/plexamp.plex.tv/desktop/Plexamp-${version}.AppImage";
--    name="${pname}-${version}.AppImage";
-+    name = "${pname}-${version}.AppImage";
-     sha512 = "uassNLdCXx3WLarUMJNhU8fbXugG7yTLMQacPAszLoRdmbMwcN6wT7ED26VhlNVhY3xr02GjZSDw4/LADZWqKw==";
-   };
+ in
+-stdenv.mkDerivation rec {
++let self = stdenv.mkDerivation rec {
+   pname = "audacity";
+   # nixpkgs-update: no auto update
+   # Humans too! Let's wait to see how the situation with
+@@ -172,6 +173,10 @@ stdenv.mkDerivation rec {
  
-   appimageContents = appimageTools.extractType2 {
-     inherit pname version src;
-   };
--in appimageTools.wrapType2 {
-+in
-+let self = appimageTools.wrapType2 {
-   inherit pname version src;
+   doCheck = false; # Test fails
  
-   multiPkgs = null; # no 32bit needed
-@@ -29,6 +30,12 @@ in appimageTools.wrapType2 {
-   '';
- 
-   passthru.updateScript = ./update-plexamp.sh;
 +  passthru.tests = {
-+    graphical = testGraphical {
-+      package = self;
-+      expectedText = "Welcome to Plexamp";
-+    };
++    graphical = testGraphical { package = self; };
 +  };
- 
++
    meta = with lib; {
-     description = "A beautiful Plex music player for audiophiles, curators, and hipsters";
-@@ -38,4 +45,5 @@ in appimageTools.wrapType2 {
-     maintainers = with maintainers; [ killercup synthetica ];
-     platforms = [ "x86_64-linux" ];
+     description = "Sound editor with graphical UI";
+     homepage = "https://www.audacityteam.org/";
+@@ -179,4 +184,5 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ lheckemann veprbl ];
+     platforms = platforms.unix;
    };
 -}
 +};
