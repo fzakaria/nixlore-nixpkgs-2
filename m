@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] update nextcloud.nix to change log type
-Date: Fri, 21 Jan 2022 18:33:59 +0000
-Message-ID: <141018.r859899895@nixpkgs.nixlore.dev>
-In-Reply-To: <141018@nixpkgs.nixlore.dev>
-References: <141018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] sage: 9.4 -> 9.5
+Date: Mon, 24 Jan 2022 23:56:25 +0000
+Message-ID: <140889.rc791246759@nixpkgs.nixlore.dev>
+In-Reply-To: <140889.rc787873405@nixpkgs.nixlore.dev>
+References: <140889@nixpkgs.nixlore.dev> <140889.rc787873405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141018#pullrequestreview-859899895
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140889#discussion_r791246759
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
+> @@ -22,66 +24,25 @@
+> [...]
+> -    # the newest version of ax-prog-cc-for-build.m4 seems to trigger
+> -    # linker errors. see
+> -    # https://github.com/alsa-project/alsa-firmware/issues/3 for a
+> -    # related issue.
+> -    ./use-older-ax-prog-cc-for-build.patch
+> -
+> -    # https://github.com/Singular/Singular/issues/1086
+> -    (fetchpatch {
+
+I agree with 7c6f434c, but I removed the fetchpatch as a symbolic celebration :)
