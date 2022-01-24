@@ -1,80 +1,45 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphite-kde-theme: init at unstable-2022-01-22
-Date: Mon, 24 Jan 2022 20:46:51 +0000
-Message-ID: <156600.patch.66e5900d88a8@nixpkgs.nixlore.dev>
-In-Reply-To: <156600@nixpkgs.nixlore.dev>
-References: <156600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/miniflux: no cleartext password in the store
+Date: Mon, 24 Jan 2022 20:47:28 +0000
+Message-ID: <156601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156600/commits/66e5900d88a8e6400c0737706a55ebc21dcaa46e
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156601
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../themes/graphite-kde-theme/default.nix     | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/data/themes/graphite-kde-theme/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/data/themes/graphite-kde-theme/default.nix b/pkgs/data/themes/graphite-kde-theme/default.nix
-new file mode 100644
-index 000000000000..b402c29922b0
---- /dev/null
-+++ b/pkgs/data/themes/graphite-kde-theme/default.nix
-@@ -0,0 +1,41 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "graphite-kde-theme";
-+  version = "unstable-2022-01-22";
-+
-+  src = fetchFromGitHub {
-+    owner = "vinceliuice";
-+    repo = pname;
-+    rev = "d60a26533b104d6d2251c5187a402f3f35ecbdf7";
-+    sha256 = "0cry5s3wr0frpchc0hx97r9v6r3v6rvln7l1hb3znn8npkr4mssi";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    patchShebangs install.sh
-+
-+    substituteInPlace install.sh \
-+      --replace '$HOME/.local' $out \
-+      --replace '$HOME/.config' $out/share
-+
-+    name= ./install.sh --dest $out/share/themes
-+
-+    mkdir -p $out/share/sddm/themes
-+    cp -a sddm/Graphite $out/share/sddm/themes/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A flat Design theme for KDE Plasma desktop";
-+    homepage = "https://github.com/vinceliuice/Graphite-kde-theme";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fff8fa9abfdd..110f5a073646 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23520,6 +23520,8 @@ with pkgs;
- 
-   graphite-gtk-theme = callPackage ../data/themes/graphite { };
- 
-+  graphite-kde-theme = callPackage ../data/themes/graphite-kde-theme { };
-+
-   greybird = callPackage ../data/themes/greybird { };
- 
-   gruvbox-dark-gtk = callPackage ../data/themes/gruvbox-dark-gtk { };
+Don't encourage people to use default passwords. Remove database passwords from the store by using unix authentication.
+
+tested by nixos tests and by deploying this on my server (with an existing database, so the migration path is tested)
+
+cc @sikmir @benpye @rvolosatovs
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156601
+base-commit: 77682cf879f7a9759c4f6ea191f708bbf9b552e2
