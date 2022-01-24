@@ -1,42 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caprine-bin: init at 2.55.2
-Date: Fri, 14 Jan 2022 20:13:49 +0000
-Message-ID: <108400.rc785144347@nixpkgs.nixlore.dev>
-In-Reply-To: <108400.patch.00c7a8ee424c@nixpkgs.nixlore.dev>
-References: <108400@nixpkgs.nixlore.dev> <108400.patch.00c7a8ee424c@nixpkgs.nixlore.dev>
+Subject: Re: Miniflux: PostgreSQL server is forced to be local
+Date: Mon, 24 Jan 2022 20:53:09 +0000
+Message-ID: <108386.c1020536547@nixpkgs.nixlore.dev>
+In-Reply-To: <108386@nixpkgs.nixlore.dev>
+References: <108386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108400#discussion_r785144347
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108386#issuecomment-1020536547
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix b/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    cp ${extracted}/caprine.desktop $out/share/applications/
-> +    substituteInPlace $out/share/applications/caprine.desktop \
-> +        --replace AppRun ${nameExecutable}
-> +  '';
-> +
-> +  meta = metaCommon // {
-> +    platforms = [ "x86_64-linux" ];
-> +    mainProgram = nameExecutable;
-
-```suggestion
-    mv $out/bin/{${name},${pname}}
-
-    mkdir -p $out/share
-    "${xorg.lndir}/bin/lndir" -silent "${extracted}/usr/share" "$out/share"
-    ln -s ${extracted}/caprine.png $out/share/icons/caprine.png
-    mkdir $out/share/applications
-    cp ${extracted}/caprine.desktop $out/share/applications/
-    substituteInPlace $out/share/applications/caprine.desktop \
-        --replace AppRun ${pname}
-  '';
-
-  meta = metaCommon // {
-    platforms = [ "x86_64-linux" ];
-    mainProgram = pname;
+In my opinion the miniflux service is so simple that if you need something more custom like custom db setup you are better off declaring the systemd service yourself:
 ```
+    systemd.services.miniflux = {
+      wantedBy = [ "multi-user.target" ];
+
+      serviceConfig = {
+        ExecStart = "${pkgs.miniflux}/bin/miniflux";
+        User = "something"
+        EnvironmentFile = "/path/to/config";
+       };
+};
+```
+with exactly the dependencies (on network.target, or something else) that fit your situation.
