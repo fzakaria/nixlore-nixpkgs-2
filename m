@@ -1,100 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.cfn-flip: 1.2.2 -> 1.3.0
-Date: Mon, 24 Jan 2022 21:19:18 +0000
-Message-ID: <156609.patch.599d9d112c4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pydash: 4.9.3 -> 5.1.0
+Date: Mon, 24 Jan 2022 21:19:19 +0000
+Message-ID: <156609.patch.6341bc1fcb9e@nixpkgs.nixlore.dev>
 In-Reply-To: <156609@nixpkgs.nixlore.dev>
 References: <156609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156609/commits/599d9d112c4aee5d724abd9757ec6f6ca7bd4099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156609/commits/6341bc1fcb9eae788307c5cd42fd27b6e905ebcb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cfn-flip/default.nix       | 48 +++++++++----------
- 1 file changed, 24 insertions(+), 24 deletions(-)
+ .../python-modules/pydash/default.nix         | 37 +++++++++++++++----
+ 1 file changed, 30 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cfn-flip/default.nix b/pkgs/development/python-modules/cfn-flip/default.nix
-index bf3eab19d4fa..105775a4547e 100644
---- a/pkgs/development/python-modules/cfn-flip/default.nix
-+++ b/pkgs/development/python-modules/cfn-flip/default.nix
-@@ -1,25 +1,25 @@
--{ buildPythonPackage
--, fetchFromGitHub
--, lib
--
--# pythonPackages
+diff --git a/pkgs/development/python-modules/pydash/default.nix b/pkgs/development/python-modules/pydash/default.nix
+index 7d75896397f3..5b0ffade5885 100644
+--- a/pkgs/development/python-modules/pydash/default.nix
++++ b/pkgs/development/python-modules/pydash/default.nix
+@@ -1,23 +1,46 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, mock, pytestCheckHook, invoke }:
 +{ lib
 +, buildPythonPackage
- , click
--, pytest
--, pytest-cov
--, pytest-runner
 +, fetchFromGitHub
++, invoke
++, mock
 +, pytestCheckHook
 +, pythonOlder
- , pyyaml
- , six
- }:
++, sphinx_rtd_theme
++}:
  
  buildPythonPackage rec {
-   pname = "cfn-flip";
--  version = "1.2.2";
-+  version = "1.3.0";
+   pname = "pydash";
+-  version = "4.9.3";
++  version = "5.1.0";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-cfn-template-flip";
-     rev = version;
--    sha256 = "05fk725a1i3zl3idik2hxl3w6k1ln0j33j3jdq1gvy1sfyc79ifm";
-+    hash = "sha256-1cV0mHc6+P0CbnLIMSSwNEzDB+1QzNjioH/EoIo40xU=";
+     owner = "dgilland";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-BAyiSnILvujUOFOAkiXSgyozs2Q809pYihHwa+6BHcQ=";
++    hash = "sha256-BAyiSnILvujUOFOAkiXSgyozs2Q809pYihHwa+6BHcQ=";
    };
  
-   propagatedBuildInputs = [
-@@ -29,27 +29,27 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    pytest
--    pytest-cov
--    pytest-runner
+-  patches = [ ./0001-Only-build-unit-tests.patch ];
++  checkInputs = [
++    invoke
++    mock
++    sphinx_rtd_theme
 +    pytestCheckHook
-   ];
- 
--  checkPhase = ''
--    py.test \
--      --cov=cfn_clean \
--      --cov=cfn_flip \
--      --cov=cfn_tools \
--      --cov-report term-missing \
--      --cov-report html
++  ];
++
 +  postPatch = ''
-+    sed -i "/--cov/d" tox.ini
-   '';
++    sed -i "/--cov/d" setup.cfg
++    sed -i "/--no-cov/d" setup.cfg
++  '';
  
-+  disabledTests = [
-+    # TypeError: load() missing 1 required positional argument: 'Loader'
-+    "test_flip_to_yaml_with_longhand_functions"
-+    "test_yaml_no_ordered_dict"
-+  ];
-+
+-  checkInputs = [ mock pytestCheckHook invoke ];
 +  pythonImportsCheck = [
-+    "cfn_flip"
++    "pydash"
 +  ];
-+
+ 
    meta = with lib; {
-     description = "Tool for converting AWS CloudFormation templates between JSON and YAML formats";
-     homepage = "https://github.com/awslabs/aws-cfn-template-flip";
-     license = licenses.asl20;
--    maintainers = with maintainers; [
--      kamadorueda
--      psyanticy
--    ];
-+    maintainers = with maintainers; [ kamadorueda psyanticy ];
+-    homepage = "https://github.com/dgilland/pydash";
+-    description = "The kitchen sink of Python utility libraries for doing \"stuff\" in a functional way. Based on the Lo-Dash Javascript library.";
++    description = "Python utility libraries for doing stuff in a functional way";
++    homepage = "https://pydash.readthedocs.io";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ma27 ];
    };
- }
