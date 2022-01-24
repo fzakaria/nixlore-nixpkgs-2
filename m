@@ -1,30 +1,29 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocamlbuild: rename name to pname&version
-Date: Mon, 24 Jan 2022 12:24:46 +0000
-Message-ID: <156500.patch.4861b5971b9b@nixpkgs.nixlore.dev>
-In-Reply-To: <156500@nixpkgs.nixlore.dev>
-References: <156500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] systemd: 249 -> 250
+Date: Mon, 24 Jan 2022 12:28:51 +0000
+Message-ID: <156096.rc790695305@nixpkgs.nixlore.dev>
+In-Reply-To: <156096.patch.f5c243d6c291@nixpkgs.nixlore.dev>
+References: <156096@nixpkgs.nixlore.dev> <156096.patch.f5c243d6c291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156500/commits/4861b5971b9bbe5ffd881b97bf6ec530121e52cf
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156096#discussion_r790695305
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/ocamlbuild/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -487,65 +516,104 @@ stdenv.mkDerivation {
+> [...]
+> +
+> +      # { replacement, search, where } -> List[str]
+> +      mkSubstitute = { replacement, search, where }:
+> +        map (path: "substituteInPlace ${path} --replace '${search}' \"${replacement}\"") where;
+> +      mkEnsureSubstituted = { replacement, search, where }:
+> +        ''
+> +          if [[ $(grep -r '${search}' | grep -v "${replacement}" | grep -Ev 'NEWS|^test/' | wc -l) -gt 0 ]]; then
+> +            echo "Not all references to '${search}' have been replace. Found the following matches:"
 
-diff --git a/pkgs/development/tools/ocaml/ocamlbuild/default.nix b/pkgs/development/tools/ocaml/ocamlbuild/default.nix
-index e3043d46ee5e..7f53ba9203d9 100644
---- a/pkgs/development/tools/ocaml/ocamlbuild/default.nix
-+++ b/pkgs/development/tools/ocaml/ocamlbuild/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, ocaml, findlib }:
- stdenv.mkDerivation rec {
--  name = "ocamlbuild-${version}";
-+  pname = "ocaml${ocaml.version}-ocamlbuild";
-   version = "0.14.0";
- 
-   src = fetchFromGitHub {
+```suggestion
+            echo "Not all references to '${search}' have been replaced. Found the following matches:"
+```
