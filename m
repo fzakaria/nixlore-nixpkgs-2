@@ -1,15 +1,21 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 1.2.5 -> 1.3.1
-Date: Mon, 24 Jan 2022 19:14:09 +0000
-Message-ID: <156496.merged.1643051649@nixpkgs.nixlore.dev>
-In-Reply-To: <156496@nixpkgs.nixlore.dev>
-References: <156496@nixpkgs.nixlore.dev>
+Subject: Re: NixOS modules: Secrets provided in arguments are exposed to unprivileged users
+Date: Mon, 24 Jan 2022 19:24:11 +0000
+Message-ID: <156400.c1020460170@nixpkgs.nixlore.dev>
+In-Reply-To: <156400@nixpkgs.nixlore.dev>
+References: <156400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156496
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156400#issuecomment-1020460170
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c927ba4c0baf0cd59c6acbb268767f66573c4e35.
+Yeah, it certainly not the greatest idea to hot wire processes with secrets injected into Environment Variables.
+
+However, a work around would be to limit normal users from actually seeing other users processes at all.
+
+https://www.cyberciti.biz/faq/linux-hide-processes-from-other-users/
+
+Unfortunately You'll find many upstream projects think it's okay to pass sensitive stuff on the command line.
