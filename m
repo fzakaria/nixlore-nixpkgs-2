@@ -1,15 +1,24 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] @antfu/ni: init at 0.12.0
-Date: Mon, 24 Jan 2022 08:12:00 +0000
-Message-ID: <156345.reopened.1643011920@nixpkgs.nixlore.dev>
-In-Reply-To: <156345@nixpkgs.nixlore.dev>
-References: <156345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [21.11] vim: 8.2.3451 -> 8.2.4186
+Date: Mon, 24 Jan 2022 08:12:12 +0000
+Message-ID: <156452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156345
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156452
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+###### Motivation for this change
+Fix #155353, #150709 and #147910.
+
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156452
+base-commit: 1a0cafc927fda38a9c5c231c99a6dce1d3bc73f0
