@@ -1,51 +1,27 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromiumDev: Fix the configuration phase
-Date: Mon, 24 Jan 2022 21:18:12 +0000
-Message-ID: <156608.patch.e8b241cdbad6@nixpkgs.nixlore.dev>
-In-Reply-To: <156608@nixpkgs.nixlore.dev>
-References: <156608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btrfs-progs: fix musl build
+Date: Mon, 24 Jan 2022 21:19:13 +0000
+Message-ID: <156602.rc791158906@nixpkgs.nixlore.dev>
+In-Reply-To: <156602.rc791148647@nixpkgs.nixlore.dev>
+References: <156602@nixpkgs.nixlore.dev> <156602.rc791148647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156608/commits/e8b241cdbad6f7c0af4115c0d733874b02f5c54f
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156602#discussion_r791158906
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes:
---------------------------------------------------------------------------------
-configuring
-ERROR at //ui/gtk/BUILD.gn:17:1: Assertion failed.
-assert(use_gio, "GIO is required for building with GTK")
-^-----
-GIO is required for building with GTK
-See //content/shell/BUILD.gn:308:15: which caused the file to be included.
-    deps += [ "//ui/gtk" ]
-              ^---------
---------------------------------------------------------------------------------
+> diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+> @@ -31,12 +32,21 @@ stdenv.mkDerivation rec {
+> [...]
+> +  makeFlags = lib.optionals stdenv.hostPlatform.isGnu [ "udevruledir=$(out)/lib/udev/rules.d" ];
+>  
+>    enableParallelBuilding = true;
+>  
+> +  passthru.tests = {
+> +    simple-filesystem = runCommand "btrfs-progs-create-fs" {} ''
+> +      mkdir -p $out
+> +      truncate -s110M $out/disc
 
-But there's still another build issue(s) left:
---------------------------------------------------------------------------------
-[25491/48383] ACTION //components/url_formatter/spoof_checks/top_domains:generate_top_domain_list_variables_file(//build/toolchain/linux/unbundle:default)d_tmp/browser_command.mojom-webui.jsab_page_third_party.mojom-webui.js
-FAILED: gen/components/url_formatter/spoof_checks/top_domains/top500-domains-inc.cc
-python3 ../../build/gn_run_binary.py make_top_domain_list_variables ../../components/url_formatter/spoof_checks/top_domains/domains.list top500_domains gen/components/url_formatter/spoof_checks/top_domains/top500-domains-inc.cc
-make_top_domain_list_variables failed with exit code -4
-ninja: build stopped: subcommand failed.
---------------------------------------------------------------------------------
----
- pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index d9385ceb0427..74133a9d47e9 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -288,7 +288,7 @@ let
-       google_api_key = "AIzaSyDGi15Zwl11UNe6Y-5XW_upsfyw31qwZPI";
- 
-       # Optional features:
--      use_gio = gnomeSupport;
-+      use_gio = gnomeSupport || chromiumVersionAtLeast "99";
-       use_gnome_keyring = gnomeKeyringSupport;
-       use_cups = cupsSupport;
- 
+I believer that is already set here by the generic builder: https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh#L2
