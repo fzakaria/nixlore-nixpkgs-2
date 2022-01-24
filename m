@@ -1,39 +1,34 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chromiumDev: Fix the configuration phase + get-commit-message.py: Improve the parsing
-Date: Mon, 24 Jan 2022 21:18:10 +0000
-Message-ID: <156608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromium: get-commit-message.py: Improve the parsing
+Date: Mon, 24 Jan 2022 21:18:11 +0000
+Message-ID: <156608.patch.d0ed7ee0b040@nixpkgs.nixlore.dev>
+In-Reply-To: <156608@nixpkgs.nixlore.dev>
+References: <156608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156608/commits/d0ed7ee0b040ba45609028663d6d2c686fee7820
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The latest announcement uses the following structure: "Google is aware
+the exploits for CVE-2021-37975 and CVE-2021-37976 exist in the wild."
+(https://chromereleases.googleblog.com/2021/09/stable-channel-update-for-desktop_30.html)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156608
-base-commit: 6ea0d68c4da8a61f8ff41eb046a7c8f9c9b1c2fe
+ .../networking/browsers/chromium/get-commit-message.py          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+index b0fbe20db8ef..85ebb8a7b935 100755
+--- a/pkgs/applications/networking/browsers/chromium/get-commit-message.py
++++ b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+@@ -39,7 +39,7 @@ for entry in feed.entries:
+         print('chromium: TODO -> ' + version + '\n')
+     print(url)
+     if fixes := re.search(r'This update includes .+ security fixes\.', content).group(0):
+-        zero_days = re.search(r'Google is aware( of reports)? that .+ in the wild\.', content)
++        zero_days = re.search(r'Google is aware( of reports)? th(e|at) .+ in the wild\.', content)
+         if zero_days:
+             fixes += " " + zero_days.group(0)
+         print('\n' + '\n'.join(textwrap.wrap(fixes, width=72)))
