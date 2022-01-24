@@ -1,29 +1,18 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.11] onionshare: 2.4 -> 2.5
-Date: Mon, 24 Jan 2022 09:32:22 +0000
-Message-ID: <156397.r860684317@nixpkgs.nixlore.dev>
-In-Reply-To: <156397@nixpkgs.nixlore.dev>
-References: <156397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Kernels 2022-01-23
+Date: Mon, 24 Jan 2022 09:36:11 +0000
+Message-ID: <156472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156397#pullrequestreview-860684317
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156472
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 156397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- onionshare
-- onionshare-gui
-- python38Packages.cepa
-- python39Packages.cepa
-- snowflake
-
-manual testing: all good
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156472
+base-commit: 676b8002665e10a30232b8290f7a449579ee7194
