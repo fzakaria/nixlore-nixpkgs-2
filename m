@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "manojkarthick" <manojkarthick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: 2021.12.1 -> 2022.01
-Date: Mon, 24 Jan 2022 17:51:24 +0000
-Message-ID: <156538.merged.1643046684@nixpkgs.nixlore.dev>
-In-Reply-To: <156538@nixpkgs.nixlore.dev>
-References: <156538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] expenses: 0.2.2 -> 0.2.3
+Date: Mon, 24 Jan 2022 18:00:42 +0000
+Message-ID: <156470.c1020383572@nixpkgs.nixlore.dev>
+In-Reply-To: <156470@nixpkgs.nixlore.dev>
+References: <156470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156538
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156470#issuecomment-1020383572
+X-GitHub-Login: manojkarthick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccc000b7f230d5b74383307e8bab6144f7739bd0.
+Thank you!
