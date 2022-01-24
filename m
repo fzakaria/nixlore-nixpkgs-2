@@ -1,61 +1,31 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] clerk: mpc_cli -> mpc-cli
-Date: Mon, 24 Jan 2022 18:11:04 +0000
-Message-ID: <156571.patch.b7875ab366ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nixos/tests/mpd.nix: mpc_cli -> mpc-cli
+Date: Mon, 24 Jan 2022 18:11:05 +0000
+Message-ID: <156571.patch.a2658f46338d@nixpkgs.nixlore.dev>
 In-Reply-To: <156571@nixpkgs.nixlore.dev>
 References: <156571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156571/commits/b7875ab366ae8fb94a9f3b45b245e43c64d1f75a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156571/commits/a2658f46338dea6d09b47c8939821d915cdaeb92
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/clerk/default.nix | 25 +++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ nixos/tests/mpd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/clerk/default.nix b/pkgs/applications/audio/clerk/default.nix
-index ff9dca961aea..fa64cd74e71a 100644
---- a/pkgs/applications/audio/clerk/default.nix
-+++ b/pkgs/applications/audio/clerk/default.nix
-@@ -3,7 +3,7 @@
- , fetchFromGitHub
- , makeWrapper
- , rofi
--, mpc_cli
-+, mpc-cli
- , perl
- , util-linux
- , python3Packages
-@@ -28,11 +28,24 @@ stdenv.mkDerivation {
+diff --git a/nixos/tests/mpd.nix b/nixos/tests/mpd.nix
+index 5c969fc9c917..52d9c7fd33a1 100644
+--- a/nixos/tests/mpd.nix
++++ b/nixos/tests/mpd.nix
+@@ -96,7 +96,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+     };
  
-   strictDeps = true;
+   testScript = ''
+-    mpc = "${pkgs.mpc_cli}/bin/mpc --wait"
++    mpc = "${pkgs.mpc-cli}/bin/mpc --wait"
  
--  installPhase = ''
--    DESTDIR=$out PREFIX=/ make install
--    wrapProgram $out/bin/clerk \
--      --prefix PATH : "${lib.makeBinPath [ rofi mpc_cli perl util-linux libnotify ]}"
--  '';
-+  installPhase =
-+    let
-+      binPath = lib.makeBinPath [
-+        libnotify
-+        mpc-cli
-+        perl
-+        rofi
-+        util-linux
-+      ];
-+    in
-+      ''
-+        runHook preInstall
-+
-+        DESTDIR=$out PREFIX=/ make install
-+        wrapProgram $out/bin/clerk --prefix PATH : "${binPath}"
-+
-+        runHook postInstall
-+      '';
- 
-   meta = with lib; {
-     description = "An MPD client built on top of rofi";
+     # Connects to the given server and attempts to play a tune.
+     def play_some_music(server):
