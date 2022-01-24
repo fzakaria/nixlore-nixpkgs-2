@@ -1,15 +1,15 @@
 From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: Add routes from interfaces to [Route] section of .network file
-Date: Fri, 21 Jan 2022 18:38:09 +0000
-Message-ID: <144590.c1018764523@nixpkgs.nixlore.dev>
-In-Reply-To: <144590@nixpkgs.nixlore.dev>
-References: <144590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modprobe: add boot.initrd.extraModprobeConfig option
+Date: Mon, 24 Jan 2022 21:57:12 +0000
+Message-ID: <145013.c1020587943@nixpkgs.nixlore.dev>
+In-Reply-To: <145013@nixpkgs.nixlore.dev>
+References: <145013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144590#issuecomment-1018764523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145013#issuecomment-1020587943
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR: #156083.
+Fixed the conflict again.
