@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purpur: init at 1.17.1r1428
-Date: Mon, 24 Jan 2022 11:17:43 +0000
-Message-ID: <150225.merged.1643023063@nixpkgs.nixlore.dev>
-In-Reply-To: <150225@nixpkgs.nixlore.dev>
-References: <150225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nordzy-icon-theme: init at unstable-2021-12-14
+Date: Mon, 24 Jan 2022 15:58:38 +0000
+Message-ID: <150488.merged.1643039918@nixpkgs.nixlore.dev>
+In-Reply-To: <150488@nixpkgs.nixlore.dev>
+References: <150488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150225
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150488
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81a988f32d2fe37afed37bba3384ee54b29ef525.
+Merged into master as fad04722fc3d692e3511e58e337ec9fa627f5ba5.
