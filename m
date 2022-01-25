@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-21.11] types.singleLineStr: strings that don't contain '\n'
-Date: Tue, 25 Jan 2022 19:48:02 +0000
-Message-ID: <156073.c1021548481@nixpkgs.nixlore.dev>
-In-Reply-To: <156073@nixpkgs.nixlore.dev>
-References: <156073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.heatzypy: 1.4.2 -> 2.0.1
+Date: Tue, 25 Jan 2022 20:00:58 +0000
+Message-ID: <156442.merged.1643140858@nixpkgs.nixlore.dev>
+In-Reply-To: <156442@nixpkgs.nixlore.dev>
+References: <156442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156073#issuecomment-1021548481
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156442
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you have a case where that happens in otherwise valid configurations (that don't rely on other surprising behaviour)? if so we should revert in 21.11.
+Merged into master as 743aa7fd6a6e8255276f4168aaec02947326b5dd.
