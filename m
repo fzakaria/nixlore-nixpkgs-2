@@ -1,15 +1,15 @@
-From: "Lunarequest" <Lunarequest@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux config: enable Landlock LSM
-Date: Wed, 19 Jan 2022 11:17:46 +0000
-Message-ID: <133618.closed.1642591066@nixpkgs.nixlore.dev>
-In-Reply-To: <133618@nixpkgs.nixlore.dev>
-References: <133618@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 105: suricata-6.0.2: 1 advisory [7.5]
+Date: Tue, 25 Jan 2022 14:23:26 +0000
+Message-ID: <133976.c1021232863@nixpkgs.nixlore.dev>
+In-Reply-To: <133976@nixpkgs.nixlore.dev>
+References: <133976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133618
-X-GitHub-Login: Lunarequest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133976#issuecomment-1021232863
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+NixOS 21.05 is EOL, this is fixed in 21.11
