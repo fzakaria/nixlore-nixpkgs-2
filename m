@@ -1,38 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] timetagger: 22.1.2 -> 22.1.3
-Date: Tue, 25 Jan 2022 22:11:56 +0000
-Message-ID: <156774.patch.ca0d05111b52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.timetagger: format
+Date: Tue, 25 Jan 2022 22:11:57 +0000
+Message-ID: <156774.patch.e523881c6a3c@nixpkgs.nixlore.dev>
 In-Reply-To: <156774@nixpkgs.nixlore.dev>
 References: <156774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156774/commits/ca0d05111b52afa9d4eb54e252071c1a89013b32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156774/commits/e523881c6a3cc999c48b71ea8c42e0805761bd4d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/timetagger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/timetagger/default.nix     | 33 +++++++++----------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
-index 58bf190495f4..0efc930550ba 100644
+index 0efc930550ba..c41952f85424 100644
 --- a/pkgs/development/python-modules/timetagger/default.nix
 +++ b/pkgs/development/python-modules/timetagger/default.nix
-@@ -7,13 +7,13 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "timetagger";
--  version = "22.1.2";
-+  version = "22.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "almarklein";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0xrajx0iij7r70ch17m4y6ydyh368dn6nbjsv74pn1x8frd686rw";
-+    sha256 = "1x0hy9wnifi694glwv6irhnjvwh1kgl6wn6qlk5qy4x6z6bkii24";
+@@ -16,24 +16,6 @@ python3Packages.buildPythonPackage rec {
+     sha256 = "1x0hy9wnifi694glwv6irhnjvwh1kgl6wn6qlk5qy4x6z6bkii24";
    };
  
-   meta = with lib; {
+-  meta = with lib; {
+-    homepage = "https://timetagger.app";
+-    license = licenses.gpl3;
+-    description = "Tag your time, get the insight";
+-    maintainers = with maintainers; [ matthiasbeyer ];
+-  };
+-
+-  checkInputs = [
+-    pytestCheckHook
+-    requests
+-  ];
+-
+-  preCheck = ''
+-    # https://github.com/NixOS/nixpkgs/issues/12591
+-    mkdir -p check-phase
+-    export HOME=$(pwd)/check-phase
+-  '';
+-
+   propagatedBuildInputs = with python3Packages; [
+     asgineer
+     itemdb
+@@ -44,4 +26,19 @@ python3Packages.buildPythonPackage rec {
+     uvicorn
+   ];
+ 
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  checkInputs = [
++    pytestCheckHook
++    requests
++  ];
++
++  meta = with lib; {
++    homepage = "https://timetagger.app";
++    license = licenses.gpl3;
++    description = "Tag your time, get the insight";
++    maintainers = with maintainers; [ matthiasbeyer ];
++  };
+ }
