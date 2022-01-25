@@ -1,46 +1,50 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "prescientmoon" <prescientmoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/squid: add services.squid.proxyAddress
-Date: Tue, 25 Jan 2022 11:09:32 +0000
-Message-ID: <156685.patch.711112516037@nixpkgs.nixlore.dev>
-In-Reply-To: <156685@nixpkgs.nixlore.dev>
-References: <156685@nixpkgs.nixlore.dev>
+Subject: Tetrio does not install
+Date: Tue, 25 Jan 2022 11:18:54 +0000
+Message-ID: <156686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156685/commits/711112516037fa45f564971e7d26febbf3f34dbc
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156686
+X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/squid.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+### Describe the bug
+Trying to install tetrio fails (see screenshots)
 
-diff --git a/nixos/modules/services/networking/squid.nix b/nixos/modules/services/networking/squid.nix
-index 9d063b92aa1e..4f3881af8bbf 100644
---- a/nixos/modules/services/networking/squid.nix
-+++ b/nixos/modules/services/networking/squid.nix
-@@ -81,7 +81,9 @@ let
-     http_access deny all
- 
-     # Squid normally listens to port 3128
--    http_port ${toString cfg.proxyPort}
-+    http_port ${
-+      optionalString (cfg.proxyAddress != null) "${cfg.proxyAddress}:"
-+    }${toString cfg.proxyPort}
- 
-     # Leave coredumps in the first cache dir
-     coredump_dir /var/cache/squid
-@@ -109,6 +111,12 @@ in
-         description = "Whether to run squid web proxy.";
-       };
- 
-+      proxyAddress = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        description = "IP address on which squid will listen.";
-+      };
-+
-       proxyPort = mkOption {
-         type = types.int;
-         default = 3128;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install tetrio-desktop from nixpkgs-unstable (I did it using a flake)
+
+### Expected behavior
+The package should install with no errors.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/39400800/150967207-92de6fb0-6a5d-4352-98dd-cbb6053c7421.png)
+
+### Notify maintainers
+
+@wackbyte
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+these 2 paths will be fetched (0.06 MiB download, 0.32 MiB unpacked):
+  /nix/store/3k69hbxg04sdxlgi1236ddggs346sxf3-stdenv-linux
+  /nix/store/p5lnl4zr45n7mf9kz9w8yz3rqh001b5c-bash-interactive-4.4-p23-dev
+copying path '/nix/store/p5lnl4zr45n7mf9kz9w8yz3rqh001b5c-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/3k69hbxg04sdxlgi1236ddggs346sxf3-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.81, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"nixos-21.05.4132.24528474d2b"`
+ - channels(adrielus): `"nixos-21.05.4132.24528474d2b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/156686
