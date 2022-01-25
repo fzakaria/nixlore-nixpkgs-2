@@ -1,17 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit: fix local privilege escalation in pkexec
-Date: Tue, 25 Jan 2022 19:13:17 +0000
-Message-ID: <156750.c1021520696@nixpkgs.nixlore.dev>
-In-Reply-To: <156750@nixpkgs.nixlore.dev>
-References: <156750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] Improve check that evaluation does not depend on the Nixpkgs path
+Date: Tue, 25 Jan 2022 19:13:53 +0000
+Message-ID: <156751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156750#issuecomment-1021520696
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156751
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jonringer are there any changes in staging-next which may delay this fix being released? If not, I'm okay with that. However, if there is any risk of it, we should hold off.
+Bot-based backport to `release-21.11`, triggered by a label in #156587.
 
-it was close to being merged anyway. Mostly waiting on darwin builds
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156751
+base-commit: 904464936aaf2f03111f84f1a58baf8bd1330979
