@@ -1,29 +1,15 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libthreadar: mark as broken on darwin
-Date: Tue, 25 Jan 2022 20:01:55 +0000
-Message-ID: <156759.patch.ed8cada7434f@nixpkgs.nixlore.dev>
-In-Reply-To: <156759@nixpkgs.nixlore.dev>
-References: <156759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dulwich: 0.20.31 -> 0.20.32
+Date: Tue, 25 Jan 2022 20:01:59 +0000
+Message-ID: <156620.merged.1643140919@nixpkgs.nixlore.dev>
+In-Reply-To: <156620@nixpkgs.nixlore.dev>
+References: <156620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156759/commits/ed8cada7434f0e0757baa02fd8bcc6b3dc039a77
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156620
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libthreadar/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/libraries/libthreadar/default.nix b/pkgs/development/libraries/libthreadar/default.nix
-index bff42af3acaa..5a88d4ba2056 100644
---- a/pkgs/development/libraries/libthreadar/default.nix
-+++ b/pkgs/development/libraries/libthreadar/default.nix
-@@ -32,5 +32,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ izorkin ];
-     license = licenses.lgpl3;
-     platforms = platforms.unix;
-+    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/libthreadar.x86_64-darwin
-   };
- }
+Merged into master as 9ddd6d7266f287eb6a2cd0d3c1797e2708f621b2.
