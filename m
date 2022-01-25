@@ -1,15 +1,19 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use a different Go version on buildGoModule
-Date: Tue, 25 Jan 2022 02:49:13 +0000
-Message-ID: <156650.c1020756329@nixpkgs.nixlore.dev>
-In-Reply-To: <156650@nixpkgs.nixlore.dev>
-References: <156650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcfly: 0.5.11 -> 0.5.12
+Date: Tue, 25 Jan 2022 03:01:53 +0000
+Message-ID: <156579.c1020761854@nixpkgs.nixlore.dev>
+In-Reply-To: <156579@nixpkgs.nixlore.dev>
+References: <156579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156650#issuecomment-1020756329
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156579#issuecomment-1020761854
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Result of `nixpkgs-review pr 156579` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mcfly
