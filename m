@@ -1,39 +1,40 @@
-From: "Mark Sagi-Kazar" <mark.sagikazar@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ustreamer: 4.9 -> 4.11
-Date: Tue, 25 Jan 2022 18:05:23 +0000
-Message-ID: <156743.patch.5b943ecb9fae@nixpkgs.nixlore.dev>
-In-Reply-To: <156743@nixpkgs.nixlore.dev>
-References: <156743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pydeconz: 85 -> 86
+Date: Tue, 25 Jan 2022 18:09:28 +0000
+Message-ID: <156744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156743/commits/5b943ecb9fae11663a9608d21d786a533c3e8ebb
-X-GitHub-Login: sagikazarmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156744
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Mark Sagi-Kazar <mark.sagikazar@gmail.com>
----
- pkgs/applications/video/ustreamer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/Kane610/deconz/releases/tag/v86
 
-diff --git a/pkgs/applications/video/ustreamer/default.nix b/pkgs/applications/video/ustreamer/default.nix
-index 6dc8aa56b5cc..f2753affa563 100644
---- a/pkgs/applications/video/ustreamer/default.nix
-+++ b/pkgs/applications/video/ustreamer/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ustreamer";
--  version = "4.9";
-+  version = "4.11";
- 
-   src = fetchFromGitHub {
-     owner = "pikvm";
-     repo = "ustreamer";
-     rev = "v${version}";
--    sha256 = "sha256-dYwR+D2g4PxYyhsH9mGwgzTQ2Vw5UpMSomTl828gFvM=";
-+    sha256 = "sha256-MTzlhnnDVZzS3lnYe3P/Hi6pi6f4B0+ejmDwV0f9juI=";
-   };
- 
-   buildInputs = [ libbsd libevent libjpeg ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156744
+base-commit: 04560b91633221bc80a5e2aefe75280a4b46bff5
