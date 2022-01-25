@@ -1,40 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ripe-atlas-sagan: init at 1.3.1
-Date: Tue, 25 Jan 2022 18:42:20 +0000
-Message-ID: <155267.rc792016825@nixpkgs.nixlore.dev>
-In-Reply-To: <155267.rc791998828@nixpkgs.nixlore.dev>
-References: <155267@nixpkgs.nixlore.dev> <155267.rc791998828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] wg-netmanager: init at 0.3.6
+Date: Tue, 25 Jan 2022 19:40:52 +0000
+Message-ID: <155149.rc792059311@nixpkgs.nixlore.dev>
+In-Reply-To: <155149.rc788288386@nixpkgs.nixlore.dev>
+References: <155149@nixpkgs.nixlore.dev> <155149.rc788288386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155267#discussion_r792016825
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155149#discussion_r792059311
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ripe-atlas-sagan/default.nix b/pkgs/development/python-modules/ripe-atlas-sagan/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/tools/networking/wg-netmanager/default.nix b/pkgs/tools/networking/wg-netmanager/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +    python-dateutil
-> +    pytz
-> +    cryptography
-> +  ];
+> +    rev = "wg_netmanager-v${version}";
+> +    sha256 = "1fbrgn1hnygfy337r52dhrq8h2lzdr0b675ys738ibiwwm6s558z";
+> +  };
 > +
-> +  checkInputs = [
-> +    nose
-> +  ];
+> +  # related to the Cargo.lock file
+> +  cargoSha256 = "0wj6rlj5iyzgx5xxzd4mmza2kiwfnpyi918w7gb03hqppzd2xkrr";
+> +
+> +  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
 
-From what I gather from the logs:
-```
-tests.test_invalid_country_code ... /build/source/ripe/atlas/sagan/ssl.py:131: UserWarning: Country names should be two characters, but the attribute is 6 characters in length.
-  for ext in cert.extensions:
-/build/source/ripe/atlas/sagan/ssl.py:79: UserWarning: Country names should be two characters, but the attribute is 6 characters in length.
-  if cert and cert.subject:
-/build/source/ripe/atlas/sagan/ssl.py:81: UserWarning: Country names should be two characters, but the attribute is 6 characters in length.
-  self._parse_x509_name(cert.subject)
-/build/source/ripe/atlas/sagan/ssl.py:83: UserWarning: Country names should be two characters, but the attribute is 6 characters in length.
-  if cert and cert.issuer:
-/build/source/ripe/atlas/sagan/ssl.py:85: UserWarning: Country names should be two characters, but the attribute is 6 characters in length.
-  self._parse_x509_name(cert.issuer)
-FAIL
-```
+Yeah, thats wrong, too.
