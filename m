@@ -1,15 +1,27 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sound Switcher Indicator
-Date: Tue, 25 Jan 2022 12:55:22 +0000
-Message-ID: <136303.closed.1643115322@nixpkgs.nixlore.dev>
-In-Reply-To: <136303@nixpkgs.nixlore.dev>
-References: <136303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
+Date: Tue, 25 Jan 2022 21:50:29 +0000
+Message-ID: <136166.rc792148838@nixpkgs.nixlore.dev>
+In-Reply-To: <136166.rc791245225@nixpkgs.nixlore.dev>
+References: <136166@nixpkgs.nixlore.dev> <136166.rc791245225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136303
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#discussion_r792148838
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13765,8 +13765,21 @@ with pkgs;
+> [...]
+> +  pipewire =
+> +    let
+> +      # Break a dependency cycle
+> +      customSDL2 = SDL2.override {
+> +        pipewireSupport = false;
+> +      };
+> +    in callPackage ../development/libraries/pipewire {
+> +      SDL2 = customSDL2;
+
+I'm *pretty sure* Pipewire just uses SDL2 for examples.
