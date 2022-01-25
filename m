@@ -1,45 +1,58 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/bird: add option to modify config check environment + test
-Date: Tue, 25 Jan 2022 14:49:58 +0000
-Message-ID: <156718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/bird: add option to modify config check environment
+Date: Tue, 25 Jan 2022 14:49:59 +0000
+Message-ID: <156718.patch.ba27a0aaeda1@nixpkgs.nixlore.dev>
+In-Reply-To: <156718@nixpkgs.nixlore.dev>
+References: <156718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156718/commits/ba27a0aaeda1cde0f24853a2fa32fe4de4d0ed30
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a new option `services.bird{,6,2}.preCheckConfig`, which allows users to keep the `checkConfig` option enabled and make sure the given config is valid, even when the config uses file includes.
-
-Since the `preCheckConfig` option only ensures that the config is valid with the include file content at build time, the user has to also ensure the include files exist and are valid during runtime.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) `nixosTests.bird` on `x86_64-linux`
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests) `bird.tests` on `x86_64-linux`
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-
-  no package changed
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156718
-base-commit: a6e45b089318e833f5371fb57d662eb79e3ef770
+ nixos/modules/services/networking/bird.nix | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/bird.nix b/nixos/modules/services/networking/bird.nix
+index c14adbda3c5a..fc06cdaa6e58 100644
+--- a/nixos/modules/services/networking/bird.nix
++++ b/nixos/modules/services/networking/bird.nix
+@@ -31,7 +31,23 @@ let
+             default = true;
+             description = ''
+               Whether the config should be checked at build time.
+-              Disabling this might become necessary if the config includes files not present during build time.
++              When the config can't be checked during build time, for example when it includes
++              other files, either disable this option or use <code>preCheckConfig</code> to create
++              the included files before checking.
++            '';
++          };
++          preCheckConfig = mkOption {
++            type = types.lines;
++            default = "";
++            example = ''
++              echo "cost 100;" > include.conf
++            '';
++            description = ''
++              Commands to execute before the config file check. The file to be checked will be
++              available as <code>${variant}.conf</code> in the current directory.
++
++              Files created with this option will not be available at service runtime, only during
++              build time checking.
+             '';
+           };
+         };
+@@ -45,7 +61,9 @@ let
+           name = "${variant}.conf";
+           text = cfg.config;
+           checkPhase = optionalString cfg.checkConfig ''
+-            ${pkg}/bin/${birdBin} -d -p -c $out
++            ln -s $out ${variant}.conf
++            ${cfg.preCheckConfig}
++            ${pkg}/bin/${birdBin} -d -p -c ${variant}.conf
+           '';
+         };
+ 
