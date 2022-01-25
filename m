@@ -1,40 +1,61 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-alertmanager: 0.21.0 -> 0.23.0
-Date: Tue, 25 Jan 2022 01:24:33 +0000
-Message-ID: <156640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-alertmanager: 0.21.0 -> 0.23.0
+Date: Tue, 25 Jan 2022 01:24:34 +0000
+Message-ID: <156640.patch.5efa1bce1707@nixpkgs.nixlore.dev>
+In-Reply-To: <156640@nixpkgs.nixlore.dev>
+References: <156640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156640/commits/5efa1bce1707f93be859fcf378842aba2e3849e4
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-package bump
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156640
-base-commit: 7bb11f2950c8ffe666141faa80a8fe0ea4067d6e
+ .../monitoring/prometheus/alertmanager.nix     | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/alertmanager.nix b/pkgs/servers/monitoring/prometheus/alertmanager.nix
+index 251c977bd4df..db9443fc04a9 100644
+--- a/pkgs/servers/monitoring/prometheus/alertmanager.nix
++++ b/pkgs/servers/monitoring/prometheus/alertmanager.nix
+@@ -1,20 +1,22 @@
+-{ lib, go, buildGoPackage, fetchFromGitHub, installShellFiles }:
++{ lib, go, buildGoModule, fetchFromGitHub, installShellFiles }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "alertmanager";
+-  version = "0.21.0";
++  version = "0.23.0";
+   rev = "v${version}";
+ 
+-  goPackagePath = "github.com/prometheus/alertmanager";
+-
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "prometheus";
+     repo = "alertmanager";
+-    sha256 = "0zrzyaqs73pz4rmj4xaj15x4n1542m0nb7jqm2j77k07j75r5w41";
++    sha256 = "sha256-06mKgWUyw5jsjKiRXQ9/oqHvFdkY2nS9Z3eW60lTNbU=";
+   };
+ 
+-  ldflags = let t = "${goPackagePath}/vendor/github.com/prometheus/common/version"; in [
++  vendorSha256 = "sha256-zJvzCC7Vn5repWssyDuGtoUSZC2ojQhMqDX5Orr0ST0=";
++
++  subPackages = [ "cmd/alertmanager" "cmd/amtool" ];
++
++  ldflags = let t = "github.com/prometheus/common/version"; in [
+     "-X ${t}.Version=${version}"
+     "-X ${t}.Revision=${src.rev}"
+     "-X ${t}.Branch=unknown"
+@@ -28,6 +30,8 @@ buildGoPackage rec {
+   postInstall = ''
+     $out/bin/amtool --completion-script-bash > amtool.bash
+     installShellCompletion amtool.bash
++    $out/bin/amtool --completion-script-zsh > amtool.zsh
++    installShellCompletion amtool.zsh
+   '';
+ 
+   meta = with lib; {
