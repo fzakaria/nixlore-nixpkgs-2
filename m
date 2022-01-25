@@ -1,17 +1,17 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goredo: init at 1.21.0
-Date: Thu, 20 Jan 2022 07:49:42 +0000
-Message-ID: <141769.c1017202604@nixpkgs.nixlore.dev>
-In-Reply-To: <141769@nixpkgs.nixlore.dev>
-References: <141769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
+Date: Tue, 25 Jan 2022 17:47:38 +0000
+Message-ID: <141883.c1021450669@nixpkgs.nixlore.dev>
+In-Reply-To: <141883@nixpkgs.nixlore.dev>
+References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141769#issuecomment-1017202604
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#issuecomment-1021450669
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't like that people toy with https and provide invalid chains but other distros do not seem to care either.
+@jonringer 's beast server would make the dev loop a lot faster
 
-Me neither, but in this case, I guess, it is less of toying around and more of general distrust in the certificate chain. Without getting political here, the URL points to Russia, though, and we've heard of MITM attacks on certificate chains before...
+I suggest you make a pr in https://github.com/jonringer/server-configuration and see if he accepts it
