@@ -1,48 +1,25 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ffmpeg-full: add libxml2 dependency
-Date: Tue, 25 Jan 2022 13:26:27 +0000
-Message-ID: <156705.patch.64efca591e58@nixpkgs.nixlore.dev>
-In-Reply-To: <156705@nixpkgs.nixlore.dev>
-References: <156705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.33-71 -> 2.33-78 (security)
+Date: Tue, 25 Jan 2022 13:26:39 +0000
+Message-ID: <156684.c1021181466@nixpkgs.nixlore.dev>
+In-Reply-To: <156684@nixpkgs.nixlore.dev>
+References: <156684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156705/commits/64efca591e58b56cbdf630c7d1510abd41a7ce36
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156684#issuecomment-1021181466
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the DASH and IMF demuxers.
----
- pkgs/development/libraries/ffmpeg-full/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Backport failed for `staging-21.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index fdb0bed1e6db..1753c6e3f24d 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -99,6 +99,7 @@
- , libxcbshapeExtlib ? true # X11 grabbing shape rendering
- , libXv ? null # Xlib support
- , libXext ? null # Xlib support
-+, libxml2 ? null # libxml2 support, for IMF and DASH demuxers
- , xz ? null # xz-utils
- , nvenc ? !stdenv.isDarwin && !stdenv.isAarch64, nv-codec-headers ? null # NVIDIA NVENC support
- , openal ? null # OpenAL 1.1 capture support
-@@ -372,6 +373,7 @@ stdenv.mkDerivation rec {
-     (enableFeature libxcbshmExtlib "libxcb-shm")
-     (enableFeature libxcbxfixesExtlib "libxcb-xfixes")
-     (enableFeature libxcbshapeExtlib "libxcb-shape")
-+    (enableFeature (libxml2 != null) "libxml2")
-     (enableFeature (xz != null) "lzma")
-     (enableFeature nvenc "nvenc")
-     (enableFeature (openal != null) "openal")
-@@ -428,7 +430,7 @@ stdenv.mkDerivation rec {
-     bzip2 celt dav1d fontconfig freetype frei0r fribidi game-music-emu gnutls gsm
-     libjack2 ladspaH lame libaom libass libbluray libbs2b libcaca libdc1394 libmodplug libmysofa
-     libogg libopus librsvg libssh libtheora libvdpau libvorbis libvpx libwebp libX11
--    libxcb libXv libXext xz openal openjpeg libpulseaudio rav1e svt-av1 rtmpdump opencore-amr
-+    libxcb libXv libXext libxml2 xz openal openjpeg libpulseaudio rav1e svt-av1 rtmpdump opencore-amr
-     samba SDL2 soxr speex srt vid-stab vo-amrwbenc x264 x265 xavs xvidcore
-     zeromq4 zimg zlib
-   ] ++ optionals openglExtlib [ libGL libGLU ]
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-21.11
+git worktree add -d .worktree/backport-156684-to-staging-21.11 origin/staging-21.11
+cd .worktree/backport-156684-to-staging-21.11
+git checkout -b backport-156684-to-staging-21.11
+ancref=$(git merge-base f0c20873d3473c7395b8878a0af811837b538f77 13ab7d097f2e9b94e7c7544dde9bf29c0e19a7b2)
+git cherry-pick -x $ancref..13ab7d097f2e9b94e7c7544dde9bf29c0e19a7b2
+```
