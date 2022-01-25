@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdb: 1.4.5 -> 1.4.6
-Date: Tue, 25 Jan 2022 18:51:25 +0000
-Message-ID: <156748.patch.7790930e4dc0@nixpkgs.nixlore.dev>
-In-Reply-To: <156748@nixpkgs.nixlore.dev>
-References: <156748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Improvements to qgis and grass packaging, introduce qgis-ltr derivation (revised)
+Date: Tue, 25 Jan 2022 18:53:48 +0000
+Message-ID: <156747.rc792025296@nixpkgs.nixlore.dev>
+In-Reply-To: <156747.rc792022064@nixpkgs.nixlore.dev>
+References: <156747@nixpkgs.nixlore.dev> <156747.rc792022064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156748/commits/7790930e4dc0860191aceaf52dc4c546d881ad2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156747#discussion_r792025296
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -28229,9 +28229,11 @@ with pkgs;
+>  
+>    wrapQemuBinfmtP = callPackage ../applications/virtualization/qemu/binfmt-p-wrapper.nix { };
+>  
+> -  qgis-unwrapped = libsForQt5.callPackage ../applications/gis/qgis/unwrapped.nix {
+> -    withGrass = false;
+> -  };
+> +  qgis-ltr-unwrapped = libsForQt5.callPackage ../applications/gis/qgis/unwrapped-ltr.nix { };
 
-diff --git a/pkgs/development/libraries/tdb/default.nix b/pkgs/development/libraries/tdb/default.nix
-index febf1b97eb68..f040022cc91b 100644
---- a/pkgs/development/libraries/tdb/default.nix
-+++ b/pkgs/development/libraries/tdb/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tdb";
--  version = "1.4.5";
-+  version = "1.4.6";
- 
-   src = fetchurl {
-     url = "mirror://samba/tdb/${pname}-${version}.tar.gz";
--    sha256 = "sha256-vPztiE9wMQgJmLXEscXc5XVnBV95QX+G26QNzemaDkE=";
-+    sha256 = "sha256-1okr2L7+BKd2QqHdVuSoeTSb8c9bLAv1+4QQYZON7ws=";
-   };
- 
-   nativeBuildInputs = [
+Unless @mpickering can think of why they'd be used, I agree and can adjust accordingly.
