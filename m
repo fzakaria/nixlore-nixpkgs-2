@@ -1,46 +1,48 @@
 From: "fabianx-ai" <fabianx-ai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: add 9p virtfs support on Darwin
-Date: Tue, 25 Jan 2022 01:01:57 +0000
-Message-ID: <122420.c1020703659@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jan 2022 17:51:23 +0000
+Message-ID: <122420.c1021453702@nixpkgs.nixlore.dev>
 In-Reply-To: <122420@nixpkgs.nixlore.dev>
 References: <122420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122420#issuecomment-1020703659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122420#issuecomment-1021453702
 X-GitHub-Login: fabianx-ai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the reason why telldir(3) crashes is because per the DARWIN / BSD docs the result is only valid for the current opendir() session, but here it is used to essentially interrupt the directory traversal.
-
-The patch is otherwise correct that d_off should be the same as telldir().
-
-However the original d_off code is depending on a side effect:
-
+Synth tests pass with this:
 ```
-
-d_off  The value returned in d_off is the same as would be
-              returned by calling telldir(3) at the current position in
-              the directory stream.  Be aware that despite its type and
-              name, the d_off field is seldom any kind of directory
-              offset on modern filesystems.  Applications should treat
-              this field as an opaque value, making no assumptions about
-              its contents; see also telldir(3).
+diff --git a/hw/9pfs/9p.c b/hw/9pfs/9p.c
+index d671995aa4..0581b58819 100644
+--- a/hw/9pfs/9p.c
++++ b/hw/9pfs/9p.c
+@@ -2242,7 +2242,8 @@ static int v9fs_dent_telldir(V9fsPDU *pdu, V9fsFidState *fidp,
+      * However, it does not appear to be supported on all file systems,
+      * so use telldir for correctness.
+      */
+-    return telldir(fidp->fs.dir.stream);
++    return v9fs_co_telldir(pdu, fidp);
++
+ #else
+     return dent->d_off;
+ #endif
+diff --git a/hw/9pfs/codir.c b/hw/9pfs/codir.c
+index 78aca1d98b..c1b5694f3f 100644
+--- a/hw/9pfs/codir.c
++++ b/hw/9pfs/codir.c
+@@ -168,7 +168,7 @@ static int do_readdir_many(V9fsPDU *pdu, V9fsFidState *fidp,
+ 
+         size += len;
+ #ifdef CONFIG_DARWIN
+-        saved_dir_pos = telldir(fidp->fs.dir.stream);
++        saved_dir_pos = s->ops->telldir(&s->ctx, &fidp->fs);
+ #else
+         saved_dir_pos = dent->d_off;
+ #endif
 ```
+Only unlinkat from the local tests is still failing 👍
 
-so that this still works correctly is ~pure luck~ based on that Linux has immutable hashes for each offset, while it’s a pointer on Darwin.
-
-I think the first part should be to refactor that - because, given how the whole buffer is read into memory at once anyway on Darwin, it might be moot to store the location and close it in between anyway.
-
-I think the best would be from intuition to just readdir_r with custom supplied buffer and just keep the buffer around - in which case telldir() should remain valid.
-
-But refactoring that generically is given these limitations probably a necessary pre-step that fortunately can be independently reviewed and committed.
-
-Edit:
-
-looking at this some more all that might be needed is to remove the line that removes the d_off from being incremented on DARWIN in Synth.
-
-I believe this was made in error.
-
-Also while DARWIN has a SINGLE USE for Offsets, which might or not might bite us - replacing d_off with telldir should always be okay and it seems the buffer is already kept around.
+If you need:
+```Signed-Off-by: Fabian Franz <github at fabian-franz.de>```
