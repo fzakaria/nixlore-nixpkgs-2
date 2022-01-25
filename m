@@ -1,53 +1,50 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/grub: Show more info in the generation chooser
-Date: Tue, 25 Jan 2022 19:31:42 +0000
-Message-ID: <156752.patch.58007796fbcc@nixpkgs.nixlore.dev>
-In-Reply-To: <156752@nixpkgs.nixlore.dev>
-References: <156752@nixpkgs.nixlore.dev>
+Subject: setting isoImage.grubTheme to null no longer works
+Date: Tue, 25 Jan 2022 19:34:11 +0000
+Message-ID: <156753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156752/commits/58007796fbcca26ccbc5e26f6ac121bc554057b3
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156753
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to systemd-boot, show more info in the generation chooser.
+### Describe the bug
+If you set isoImage.grubTheme to null, it fails to build an ISO.
 
-Current display:
-`NixOS - Configuration 1116 (2022-01-25 - 21.11)`
+### Steps To Reproduce
+create a basic configuration.nix for an installer with isoImage.grubTheme set to null
+```
+error: cannot coerce null to a string
 
-Display after mergin this PR:
-`NixOS 21.11 - generation 1116, kernel 5.10.93-hetzner, built 2022-01-25`
+       at /nix/store/ha4ld6wd29q1igjmhjdvkvbxpxxxxbxf-source/nixos/modules/installer/cd-dvd/iso-image.nix:255:5:
+
+          254|     strictDeps = true;
+          255|   } ''
+             |     ^
+          256|     mkdir -p $out/EFI/boot/
+
+       … while evaluating the attribute 'buildCommand' of the derivation 'efi-directory'
+
+```
+### Expected behavior
+Builds image not using theme and embedding spashImage specifried
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
 ---
- .../system/boot/loader/grub/install-grub.pl     | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index 0c93b288fc65..7b732f62d7ad 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -562,11 +562,18 @@ sub addProfile {
-             next;
-         }
-         my $date = strftime("%F", localtime(lstat($link)->mtime));
--        my $version =
--            -e "$link/nixos-version"
--            ? readFile("$link/nixos-version")
--            : basename((glob(dirname(Cwd::abs_path("$link/kernel")) . "/lib/modules/*"))[0]);
--        addEntry("NixOS - Configuration " . nrFromGen($link) . " ($date - $version)", $link);
-+        my $nixos_version = readFile("$link/nixos-version");
-+        # Figure out the kernel version
-+        my $kernel_dir = dirname(Cwd::abs_path("$link/kernel"));
-+        my @module_dirs = glob("$kernel_dir/lib/modules/*");
-+        my $kernel_version = "unknown";
-+        if (scalar @module_dirs > 0) {
-+            $kernel_version = basename($module_dirs[0]);
-+        } elsif ($kernel_dir =~ /.*-linux-(.*$)/msx) {
-+            $kernel_version = $1;
-+        }
-+
-+        addEntry("NixOS $nixos_version - generation " . nrFromGen($link) . ", kernel $kernel_version, added $date", $link);
-     }
- 
-     $conf .= "}\n" if $grubVersion == 2;
+GitHub: https://github.com/NixOS/nixpkgs/issues/156753
