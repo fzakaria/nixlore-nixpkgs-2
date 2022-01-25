@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yquake2: 8.00 -> 8.01
-Date: Tue, 25 Jan 2022 18:12:07 +0000
-Message-ID: <156732.closed.1643134327@nixpkgs.nixlore.dev>
-In-Reply-To: <156732@nixpkgs.nixlore.dev>
-References: <156732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lens: fix filechooser
+Date: Tue, 25 Jan 2022 18:13:52 +0000
+Message-ID: <156719.c1021472436@nixpkgs.nixlore.dev>
+In-Reply-To: <156719@nixpkgs.nixlore.dev>
+References: <156719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156732
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156719#issuecomment-1021472436
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+what was the issue ? (to confirm it fixes it)
