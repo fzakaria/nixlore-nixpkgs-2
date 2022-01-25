@@ -1,41 +1,110 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qtile: 0.19.0 -> 0.20.0
-Date: Tue, 25 Jan 2022 08:17:56 +0000
-Message-ID: <156671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pywlroots: 0.14.12 -> 0.15.3
+Date: Tue, 25 Jan 2022 08:17:57 +0000
+Message-ID: <156671.patch.16ee2b549eda@nixpkgs.nixlore.dev>
+In-Reply-To: <156671@nixpkgs.nixlore.dev>
+References: <156671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156671/commits/16ee2b549edab62a1cd6a5b36ad6734c84f9202e
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package bump. Includes the required bump of pywlroots.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156671
-base-commit: cd85b9fc42cf385eebf113f05a403622a021fab9
+ .../python-modules/pywlroots/default.nix      | 13 +++++++---
+ .../python-modules/pywlroots/xwayland.patch   | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +--
+ 3 files changed, 36 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pywlroots/xwayland.patch
+
+diff --git a/pkgs/development/python-modules/pywlroots/default.nix b/pkgs/development/python-modules/pywlroots/default.nix
+index 901161d634fe..a1f466cfe67a 100644
+--- a/pkgs/development/python-modules/pywlroots/default.nix
++++ b/pkgs/development/python-modules/pywlroots/default.nix
+@@ -12,21 +12,27 @@
+ , wayland
+ , pywayland
+ , xkbcommon
++, xorg
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pywlroots";
+-  version = "0.14.12";
++  version = "0.15.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "80v1kuiYL3OdtDVJj0EvgrO9x1eN8xxUyRuI4Wb4giI=";
++    sha256 = "sCHeiD6KugHZLtxcVcLggdHC1gqCxStuHy1065TbGiY=";
+   };
+ 
++  # The XWayland detection uses some hard-coded FHS paths. Since we
++  # know wlroots was built with xwayland support, replace its
++  # detection with `return True`.
++  patches = [ ./xwayland.patch ];
++
+   nativeBuildInputs = [ pkg-config ];
+   propagatedNativeBuildInputs = [ cffi ];
+-  buildInputs = [ libinput libxkbcommon pixman udev wayland wlroots ];
++  buildInputs = [ libinput libxkbcommon pixman xorg.libxcb udev wayland wlroots ];
+   propagatedBuildInputs = [ cffi pywayland xkbcommon ];
+   checkInputs = [ pytestCheckHook ];
+ 
+@@ -40,6 +46,7 @@ buildPythonPackage rec {
+     homepage = "https://github.com/flacjacket/pywlroots";
+     description = "Python bindings to wlroots using cffi";
+     license = licenses.ncsa;
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ chvp ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/pywlroots/xwayland.patch b/pkgs/development/python-modules/pywlroots/xwayland.patch
+new file mode 100644
+index 000000000000..f3aaecca2642
+--- /dev/null
++++ b/pkgs/development/python-modules/pywlroots/xwayland.patch
+@@ -0,0 +1,25 @@
++diff --git a/wlroots/ffi_build.py b/wlroots/ffi_build.py
++index bb07ff8..f19efe3 100644
++--- a/wlroots/ffi_build.py
+++++ b/wlroots/ffi_build.py
++@@ -55,19 +55,7 @@ def has_xwayland() -> bool:
++     Check for XWayland headers. If present, wlroots was built with XWayland support, so
++     pywlroots can be too.
++     """
++-    try:
++-        FFI().verify(
++-            "#include <wlr/xwayland.h>",
++-            define_macros=[("WLR_USE_UNSTABLE", 1)],
++-            include_dirs=["/usr/include/pixman-1", include_dir.as_posix()],
++-        )
++-        return True
++-    except VerificationError:
++-        print("If XWayland support is not required, ignore the above error message.")
++-        print(
++-            "If support is required, ensure wlroots was built with -Dxwayland=enabled."
++-        )
++-        return False
+++    return True
++ 
++ 
++ # backend.h
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e0bd233984da..acd48d0280db 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8268,9 +8268,7 @@ in {
+ 
+   pywizlight = callPackage ../development/python-modules/pywizlight { };
+ 
+-  pywlroots = callPackage ../development/python-modules/pywlroots {
+-    wlroots = pkgs.wlroots_0_14;
+-  };
++  pywlroots = callPackage ../development/python-modules/pywlroots { };
+ 
+   pyxattr = callPackage ../development/python-modules/pyxattr { };
+ 
