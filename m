@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] wg-netmanager: init at 0.3.6
-Date: Tue, 25 Jan 2022 19:40:52 +0000
-Message-ID: <155149.rc792059311@nixpkgs.nixlore.dev>
-In-Reply-To: <155149.rc788288386@nixpkgs.nixlore.dev>
-References: <155149@nixpkgs.nixlore.dev> <155149.rc788288386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] minio: 2021-10-27T16-29-42Z -> 2022-01-08T03-11-54Z
+Date: Tue, 25 Jan 2022 20:44:08 +0000
+Message-ID: <155376.c1021591826@nixpkgs.nixlore.dev>
+In-Reply-To: <155376@nixpkgs.nixlore.dev>
+References: <155376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155149#discussion_r792059311
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155376#issuecomment-1021591826
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wg-netmanager/default.nix b/pkgs/tools/networking/wg-netmanager/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    rev = "wg_netmanager-v${version}";
-> +    sha256 = "1fbrgn1hnygfy337r52dhrq8h2lzdr0b675ys738ibiwwm6s558z";
-> +  };
-> +
-> +  # related to the Cargo.lock file
-> +  cargoSha256 = "0wj6rlj5iyzgx5xxzd4mmza2kiwfnpyi918w7gb03hqppzd2xkrr";
-> +
-> +  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
-
-Yeah, thats wrong, too.
+Is there something missing to get this merged?
