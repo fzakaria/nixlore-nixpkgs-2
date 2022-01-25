@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.{ghcWithPackages, ghcWithHoogle}: make overrideable
-Date: Tue, 25 Jan 2022 19:59:30 +0000
-Message-ID: <146770.c1021557141@nixpkgs.nixlore.dev>
-In-Reply-To: <146770@nixpkgs.nixlore.dev>
-References: <146770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: 6.2 -> 6.3
+Date: Tue, 25 Jan 2022 23:20:30 +0000
+Message-ID: <146685.c1021700591@nixpkgs.nixlore.dev>
+In-Reply-To: <146685@nixpkgs.nixlore.dev>
+References: <146685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146770#issuecomment-1021557141
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146685#issuecomment-1021700591
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wait, the issue is different from what I expected. You can still override the result of calling `withPackages` which makes what I had in mind trickier. I guess we can still support `withLLVM` for backwards compat for a time, though.
+Proposed fix for `nixpkgs` as https://github.com/NixOS/nixpkgs/pull/156781
