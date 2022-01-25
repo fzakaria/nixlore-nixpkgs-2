@@ -1,50 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/test-driver: polling_condition should be able to wait for a condition
-Date: Tue, 25 Jan 2022 12:36:54 +0000
-Message-ID: <156700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.levenshtein: 0.16.0 -> 0.17.0
+Date: Tue, 25 Jan 2022 12:39:33 +0000
+Message-ID: <156652.merged.1643114373@nixpkgs.nixlore.dev>
+In-Reply-To: <156652@nixpkgs.nixlore.dev>
+References: <156652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156700
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156652
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, `polling_condition` is generally used as follows
-
-```py
-@polling_condition
-def some_condition():
-     ...
-     # Check some_condition
-
-... # Wait until that same condition holds
-with some_condition:
-    ... # Do useful work
-```
-
-Would propose one of the following interfaces:
-
-```py
-@polling_condition
-def some_condition():
-     ...
-     # Check some_condition
-
-some_condition.wait()
-with some_condition:
-    ... # Do useful work
-```
-
-```py
-@polling_condition
-def some_condition():
-     ...
-     # Check some_condition
-
-with some_condition(wait=True):
-    ... # Do useful work
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/156700
+Merged into master as 4688048c4f14d8b1edafd191169599e1d102b758.
