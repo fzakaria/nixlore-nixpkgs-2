@@ -1,41 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polkit: fix local priviledge escalation in pkexec
-Date: Tue, 25 Jan 2022 18:58:45 +0000
-Message-ID: <156750.patch.9e01b06585ed@nixpkgs.nixlore.dev>
-In-Reply-To: <156750@nixpkgs.nixlore.dev>
-References: <156750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lens: fix filechooser
+Date: Tue, 25 Jan 2022 18:58:46 +0000
+Message-ID: <156719.c1021508898@nixpkgs.nixlore.dev>
+In-Reply-To: <156719@nixpkgs.nixlore.dev>
+References: <156719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156750/commits/9e01b06585edf96bd9acaa4235e4f8a0922eedd9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156719#issuecomment-1021508898
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We discovered a Local Privilege Escalation (from any user to root) in
-> polkit's pkexec, a SUID-root program that is installed by default on
-> every major Linux distribution
+> what was the issue ? (to confirm it fixes it)
 
-https://www.qualys.com/2022/01/25/cve-2021-4034/pwnkit.txt
-
-Fixes: CVE-2021-4034
----
- pkgs/development/libraries/polkit/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index dcc077e3dd8d..3a3199cbd7a9 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -60,6 +60,11 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/7ba07551dfcd4ef9a87b8f0d9eb8b91fabcb41b3.patch";
-       sha256 = "ebbLILncq1hAZTBMsLm+vDGw6j0iQ0crGyhzyLZQgKA=";
-     })
-+    # pkexec: local privilege escalation (CVE-2021-4034)
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/a2bf5c9c83b6ae46cbd5c779d3055bff81ded683.patch";
-+      sha256 = "162jkpg2myq0rb0s5k3nfr4pqwv9im13jf6vzj8p5l39nazg5i4s";
-+    })
-   ] ++ lib.optionals stdenv.hostPlatform.isMusl [
-     # Make netgroup support optional (musl does not have it)
-     # Upstream MR: https://gitlab.freedesktop.org/polkit/polkit/merge_requests/10
+Just try add a new cluster, which fill trigger the file open dialog. This is a common problem with gtk3 apps not finding desktop schemas.
