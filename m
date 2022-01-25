@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dune_2: 2.9.1 -> 2.9.2
-Date: Tue, 25 Jan 2022 09:53:21 +0000
-Message-ID: <156329.merged.1643104401@nixpkgs.nixlore.dev>
-In-Reply-To: <156329@nixpkgs.nixlore.dev>
-References: <156329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubescape: 2.0.142 -> 2.0.143
+Date: Tue, 25 Jan 2022 10:07:58 +0000
+Message-ID: <156532.c1021016755@nixpkgs.nixlore.dev>
+In-Reply-To: <156532@nixpkgs.nixlore.dev>
+References: <156532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156329
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156532#issuecomment-1021016755
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8ea1ec9cec0128e16353c4c2fec606c92cbf2ca.
+Result of `nixpkgs-review pr 156532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kubescape
