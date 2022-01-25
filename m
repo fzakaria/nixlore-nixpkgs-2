@@ -1,19 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix: 2.5.1 -> 2.6.0
-Date: Tue, 25 Jan 2022 07:49:54 +0000
-Message-ID: <156648.c1020898638@nixpkgs.nixlore.dev>
-In-Reply-To: <156648@nixpkgs.nixlore.dev>
-References: <156648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plexapi: 4.8.0 -> 4.9.1
+Date: Tue, 25 Jan 2022 07:49:58 +0000
+Message-ID: <156662.r861896185@nixpkgs.nixlore.dev>
+In-Reply-To: <156662@nixpkgs.nixlore.dev>
+References: <156662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156648#issuecomment-1020898638
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156662#pullrequestreview-861896185
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nix-fallback-paths` should have been updated as well ...
+Approved.
 
-Seems like they were also not updated on the bump to 2.5 (or the subsequent 2.5.1 bump).
+LGTM
 
-Not sure how those hashes are generated though, or what they are for.
+Result of nixpkgs-review pr 156662 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+
+- home-assistant-component-tests.cast
+- home-assistant-component-tests.plex
+- home-assistant-component-tests.sonos
+- python310Packages.plexapi
+- python39Packages.plexapi
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
