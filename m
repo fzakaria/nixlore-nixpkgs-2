@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.34.1 -> 2.35.0
-Date: Tue, 25 Jan 2022 11:48:42 +0000
-Message-ID: <156690.c1021105943@nixpkgs.nixlore.dev>
-In-Reply-To: <156690@nixpkgs.nixlore.dev>
-References: <156690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: allow to define nix.extraConfig as a set
+Date: Tue, 25 Jan 2022 11:50:03 +0000
+Message-ID: <156682.c1021106828@nixpkgs.nixlore.dev>
+In-Reply-To: <156682@nixpkgs.nixlore.dev>
+References: <156682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156690#issuecomment-1021105943
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156682#issuecomment-1021106828
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gitMinimal git gitFull
+https://github.com/NixOS/nixpkgs/pull/139075
