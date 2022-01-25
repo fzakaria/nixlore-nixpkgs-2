@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radicale: 3.1.0 -> 3.1.3
-Date: Tue, 25 Jan 2022 16:43:19 +0000
-Message-ID: <155742.c1021388553@nixpkgs.nixlore.dev>
-In-Reply-To: <155742@nixpkgs.nixlore.dev>
-References: <155742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: add ldflag for treesitter plugins requiring libstdc++
+Date: Tue, 25 Jan 2022 16:47:55 +0000
+Message-ID: <155688.c1021393033@nixpkgs.nixlore.dev>
+In-Reply-To: <155688@nixpkgs.nixlore.dev>
+References: <155688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155742#issuecomment-1021388553
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155688#issuecomment-1021393033
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm getting two test failures on x86_64-linux, could you have a look into that?
-
-See https://github.com/NixOS/nixpkgs/issues/153473. I'm working with @kraem to resolve that issue upstream.
-
-
-
-> Also if you want you could add me as maintainer for radicale!
-
-Done.
+I checked both arm64 and amd64 machines, they're Monterey and Catalina respectively.
