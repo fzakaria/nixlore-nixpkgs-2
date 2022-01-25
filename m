@@ -1,79 +1,74 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] treewide: replace nix_2_3 with nixVersions.nix_2_3
-Date: Tue, 25 Jan 2022 07:09:08 +0000
-Message-ID: <156663.patch.3e049210ef27@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] nixVersions: keep attrset chronologically sorted
+Date: Tue, 25 Jan 2022 07:09:09 +0000
+Message-ID: <156663.patch.c1d240ffcb11@nixpkgs.nixlore.dev>
 In-Reply-To: <156663@nixpkgs.nixlore.dev>
 References: <156663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156663/commits/3e049210ef271658194875df81b58e0d43bac10f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156663/commits/c1d240ffcb119c201ef1f59d4cd6e5136071a308
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boehm-gc/default.nix | 15 ++-------------
- pkgs/top-level/all-packages.nix                 |  2 +-
- pkgs/top-level/python-packages.nix              |  2 +-
- 3 files changed, 4 insertions(+), 15 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 35 ++++++++++---------
+ 1 file changed, 18 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-index 944fba33d6ec..b20bdac90876 100644
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ b/pkgs/development/libraries/boehm-gc/default.nix
-@@ -1,9 +1,7 @@
- { lib, stdenv, fetchurl
- , autoreconfHook
- , enableLargeConfig ? false # doc: https://github.com/ivmai/bdwgc/blob/v8.0.6/doc/README.macros (LARGE_CONFIG)
--, nix
--, nix_2_3
--, nixUnstable
-+, nixVersions
- }:
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 3d9f393e76db..38bf1933f856 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -44,11 +44,20 @@ let
+       inherit storeDir stateDir confDir;
+     };
+ in rec {
+-  stable = nix_2_6;
++  nix_2_3 = buildNix rec {
++    version = "2.3.16";
++    src = fetchurl {
++      url = "https://nixos.org/releases/nix/nix-${version}/nix-${version}.tar.xz";
++      sha256 = "sha256-fuaBtp8FtSVJLSAsO+3Nne4ZYLuBj2JpD2xEk7fCqrw=";
++    };
++    boehmgc = boehmgc_nix_2_3;
++  };
  
- stdenv.mkDerivation rec {
-@@ -39,16 +37,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  passthru = {
--    tests = {
--      # Assuming this package is picked up by these packages as expected.
--      inherit
--        nix
--        nixUnstable
--        nix_2_3
--        ;
--    };
--  };
-+  passthru.tests = nixVersions;
- 
-   meta = {
-     description = "The Boehm-Demers-Weiser conservative garbage collector for C and C++";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23848929cdae..a39bf5991fe0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33307,7 +33307,7 @@ with pkgs;
- 
-   nix-linter = haskell.lib.compose.justStaticExecutables (haskellPackages.nix-linter);
- 
--  nixos-option = callPackage ../tools/nix/nixos-option { nix = nix_2_3; };
-+  nixos-option = callPackage ../tools/nix/nixos-option { nix = nixVersions.nix_2_3; };
- 
-   nix-pin = callPackage ../tools/package-management/nix-pin { };
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9cd3243d1a98..0b544bc862c5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7921,7 +7921,7 @@ in {
-   python-http-client = callPackage ../development/python-modules/python-http-client { };
- 
-   pythonix = callPackage ../development/python-modules/pythonix {
--    nix = pkgs.nix_2_3;
-+    nix = pkgs.nixVersions.nix_2_3;
-     meson = pkgs.meson.override { python3 = self.python; };
+-  nix_2_6 = buildNix {
+-    version = "2.6.0";
+-    sha256 = "sha256-xEPeMcNJVOeZtoN+d+aRwolpW8mFSEQx76HTRdlhPhg=";
++  nix_2_4 = buildNix {
++    version = "2.4";
++    sha256 = "sha256-op48CCDgLHK0qV1Batz4Ln5FqBiRjlE6qHTiZgt3b6k=";
++    # https://github.com/NixOS/nix/pull/5537
++    patches = [ ./patches/install-nlohmann_json-headers.patch ];
    };
  
+   nix_2_5 = buildNix {
+@@ -58,21 +67,13 @@ in rec {
+     patches = [ ./patches/install-nlohmann_json-headers.patch ];
+   };
+ 
+-  nix_2_4 = buildNix {
+-    version = "2.4";
+-    sha256 = "sha256-op48CCDgLHK0qV1Batz4Ln5FqBiRjlE6qHTiZgt3b6k=";
+-    # https://github.com/NixOS/nix/pull/5537
+-    patches = [ ./patches/install-nlohmann_json-headers.patch ];
++  nix_2_6 = buildNix {
++    version = "2.6.0";
++    sha256 = "sha256-xEPeMcNJVOeZtoN+d+aRwolpW8mFSEQx76HTRdlhPhg=";
+   };
+ 
+-  nix_2_3 = buildNix rec {
+-    version = "2.3.16";
+-    src = fetchurl {
+-      url = "https://nixos.org/releases/nix/nix-${version}/nix-${version}.tar.xz";
+-      sha256 = "sha256-fuaBtp8FtSVJLSAsO+3Nne4ZYLuBj2JpD2xEk7fCqrw=";
+-    };
+-    boehmgc = boehmgc_nix_2_3;
+-  };
++  # FIXME: nix_2_6 is broken on aarch64-darwin for now.
++  stable = nix_2_5;
+ 
+   unstable = lib.lowPrio (buildNix rec {
+     version = "2.7";
