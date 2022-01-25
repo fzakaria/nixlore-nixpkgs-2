@@ -1,15 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.1.11508 -> 9.1.11611
-Date: Tue, 25 Jan 2022 21:30:10 +0000
-Message-ID: <156770.c1021626957@nixpkgs.nixlore.dev>
-In-Reply-To: <156770@nixpkgs.nixlore.dev>
-References: <156770@nixpkgs.nixlore.dev>
+Subject: dwarf-fortress-full: How to use custom dfhack.init?
+Date: Tue, 25 Jan 2022 21:30:57 +0000
+Message-ID: <156771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156770#issuecomment-1021626957
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156771
+X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python39Packages.angr python310Packages.angr
+### Describe the bug
+I can't figure out how do I add a custom dfhack.init file to my game.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Try setting a custom dfhack.init file to the game
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@a1russell @robbinch @roconnor @the-kenny @abbradar @numinit
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.1, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/156771
