@@ -1,17 +1,28 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sagetex: init at 3.6
-Date: Tue, 25 Jan 2022 13:08:46 +0000
-Message-ID: <151876.c1021166514@nixpkgs.nixlore.dev>
-In-Reply-To: <151876@nixpkgs.nixlore.dev>
-References: <151876@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jan 2022 13:10:59 +0000
+Message-ID: <151876.rc791694961@nixpkgs.nixlore.dev>
+In-Reply-To: <151876.patch.35fa5b5ee620@nixpkgs.nixlore.dev>
+References: <151876@nixpkgs.nixlore.dev> <151876.patch.35fa5b5ee620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151876#issuecomment-1021166514
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151876#discussion_r791694961
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please fix the failing editorconfig check? 
+> diff --git a/pkgs/misc/sagetex/default.nix b/pkgs/misc/sagetex/default.nix
+> @@ -0,0 +1,40 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, texlive
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "sagetex";
 
-After that LGTM, although I don't know how to test this
+```suggestion
+  pname = "sagetex";
+```
