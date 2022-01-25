@@ -1,15 +1,17 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lziprecover: init at 1.22
-Date: Mon, 24 Jan 2022 12:26:17 +0000
-Message-ID: <153478.c1020046176@nixpkgs.nixlore.dev>
-In-Reply-To: <153478@nixpkgs.nixlore.dev>
-References: <153478@nixpkgs.nixlore.dev>
+Subject: Re: Request: JetBrains `remote-dev-server`
+Date: Tue, 25 Jan 2022 05:13:09 +0000
+Message-ID: <153335.c1020819291@nixpkgs.nixlore.dev>
+In-Reply-To: <153335@nixpkgs.nixlore.dev>
+References: <153335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153478#issuecomment-1020046176
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153335#issuecomment-1020819291
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've retargeted the PR to the `staging` branch
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cannot-use-nixos-as-jetbrains-gateway-backend/17216/3
