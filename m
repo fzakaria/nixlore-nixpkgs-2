@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mold: 1.0.1 -> 1.0.2
-Date: Tue, 25 Jan 2022 09:33:58 +0000
-Message-ID: <156594.c1020985862@nixpkgs.nixlore.dev>
-In-Reply-To: <156594@nixpkgs.nixlore.dev>
-References: <156594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rxvt-unicode: 9.26 -> 9.30
+Date: Tue, 25 Jan 2022 09:34:40 +0000
+Message-ID: <156604.merged.1643103280@nixpkgs.nixlore.dev>
+In-Reply-To: <156604@nixpkgs.nixlore.dev>
+References: <156604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156594#issuecomment-1020985862
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156604
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 5cbff8a564ddd6d40a2e39b43895e06afbb270f7.
