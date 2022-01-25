@@ -1,17 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: Prevent secrets from being exposed at ExecStart time
-Date: Tue, 25 Jan 2022 07:00:20 +0000
-Message-ID: <156401.r861857604@nixpkgs.nixlore.dev>
-In-Reply-To: <156401@nixpkgs.nixlore.dev>
-References: <156401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkdocs: move to python3Packages.mkdocs and 1.2.1 -> 1.2.3
+Date: Tue, 25 Jan 2022 08:15:27 +0000
+Message-ID: <156347.c1020916058@nixpkgs.nixlore.dev>
+In-Reply-To: <156347@nixpkgs.nixlore.dev>
+References: <156347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156401#pullrequestreview-861857604
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#issuecomment-1020916058
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+![image](https://user-images.githubusercontent.com/131599/150937798-c5b969c9-238a-49f7-a200-efa845668911.png)
