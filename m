@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] feat: NoSQL Workbench for DynamoDB
-Date: Tue, 25 Jan 2022 12:52:02 +0000
-Message-ID: <154802.rc791680121@nixpkgs.nixlore.dev>
-In-Reply-To: <154802.patch.667f75ee1c9a@nixpkgs.nixlore.dev>
-References: <154802@nixpkgs.nixlore.dev> <154802.patch.667f75ee1c9a@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jan 2022 12:52:59 +0000
+Message-ID: <154802.rc791680894@nixpkgs.nixlore.dev>
+In-Reply-To: <154802.rc791680121@nixpkgs.nixlore.dev>
+References: <154802@nixpkgs.nixlore.dev> <154802.rc791680121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154802#discussion_r791680121
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154802#discussion_r791680894
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  nosql-workbench = {
 
-If this is a license specifically for this one piece of software, I think maybe it would be better to just use licenses.unfree? I'd worry about licenses.nix getting huge if it includes every single-use proprietary license.
+Fair enough. I didn't know the best way to handle it. Yeah, it's a license specifically for this one piece of software.
 
-But I don't feel too strongly so if there's something that makes it convenient to have the license more explicit that's fine. :)
+I can roll it back, I just figured that as long as an explicit license agreement was available then it would be best to provide it.
