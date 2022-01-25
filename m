@@ -1,31 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/73] e2fsprogs: add meta.changelog
-Date: Tue, 25 Jan 2022 12:30:43 +0000
-Message-ID: <156696.patch.1c68efa3f798@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/73] Merge release-21.11 into staging-next-21.11
+Date: Tue, 25 Jan 2022 12:30:44 +0000
+Message-ID: <156696.patch.7a4a3f2a7386@nixpkgs.nixlore.dev>
 In-Reply-To: <156696@nixpkgs.nixlore.dev>
 References: <156696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156696/commits/1c68efa3f798d9a284d69ca3cde78451ecb0cc60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156696/commits/7a4a3f2a73865c5930c38ed5541cf033c602b0ff
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b8dc52c3f6fb59e32f7c66dd73b45733480dc3f)
----
- pkgs/tools/filesystems/e2fsprogs/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-index 939e9067b80f..d630c7d43f61 100644
---- a/pkgs/tools/filesystems/e2fsprogs/default.nix
-+++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
-@@ -67,6 +67,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     homepage = "http://e2fsprogs.sourceforge.net/";
-+    changelog = "http://e2fsprogs.sourceforge.net/e2fsprogs-release.html#${version}";
-     description = "Tools for creating and checking ext2/ext3/ext4 filesystems";
-     license = with licenses; [
-       gpl2Plus
+[nixlore: commit 7a4a3f2a73865c5930c38ed5541cf033c602b0ff is a merge and has no patch of its own.]
