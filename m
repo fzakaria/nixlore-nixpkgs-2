@@ -1,15 +1,25 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ima-evm-utils: 1.1 -> 1.4
-Date: Tue, 25 Jan 2022 14:01:05 +0000
-Message-ID: <156395.merged.1643119265@nixpkgs.nixlore.dev>
-In-Reply-To: <156395@nixpkgs.nixlore.dev>
-References: <156395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] napalm: init at 3.3.1
+Date: Tue, 25 Jan 2022 14:56:36 +0000
+Message-ID: <156094.rc791797773@nixpkgs.nixlore.dev>
+In-Reply-To: <156094.rc791217162@nixpkgs.nixlore.dev>
+References: <156094@nixpkgs.nixlore.dev> <156094.rc791217162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156395
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156094#discussion_r791797773
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b05d2077ebe219f6a47825767f8bab5c6211d200.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21263,6 +21263,14 @@ with pkgs;
+>  
+>    myserver = callPackage ../servers/http/myserver { };
+>  
+> +  napalm = with python3Packages; toPythonApplication (
+> +    napalm.overridePythonAttrs (attrs: {
+> +      propagatedBuildInputs = attrs.propagatedBuildInputs ++ [
+> +        napalm-hp-procurve
+
+done
