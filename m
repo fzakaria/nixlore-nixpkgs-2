@@ -1,48 +1,55 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "paholg" <paholg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/home-assistant: test ping via wake_on_lan component
-Date: Tue, 25 Jan 2022 17:33:43 +0000
-Message-ID: <156738.patch.d9ad2b40f14c@nixpkgs.nixlore.dev>
-In-Reply-To: <156738@nixpkgs.nixlore.dev>
-References: <156738@nixpkgs.nixlore.dev>
+Subject: Nix on Ubuntu: Rust uses wrong GLIBC.
+Date: Tue, 25 Jan 2022 17:35:58 +0000
+Message-ID: <156739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156738/commits/d9ad2b40f14cf5c8e668e7efb51de5c4a987a371
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156739
+X-GitHub-Login: paholg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let the home-assistant instance linger around for 30s so it can run
-regular jobs and trigger more code paths that could result in errors.
----
- nixos/tests/home-assistant.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+### Describe the bug
+I am using Nix on Ubuntu 21.10, which includes libc 2.34. When compiling various rust crates, the following error occurs:
 
-diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
-index 1ab5755863f7..5b1c07c92da3 100644
---- a/nixos/tests/home-assistant.nix
-+++ b/nixos/tests/home-assistant.nix
-@@ -49,6 +49,12 @@ in {
-           payload_on = "let_there_be_light";
-           payload_off = "off";
-         }];
-+        wake_on_lan = {};
-+        switch = [{
-+          platform = "wake_on_lan";
-+          mac = "00:11:22:33:44:55";
-+          host = "127.0.0.1";
-+        }];
-         # tests component-based capability assignment (CAP_NET_BIND_SERVICE)
-         emulated_hue = {
-           host_ip = "127.0.0.1";
-@@ -99,6 +105,10 @@ in {
-         print("\n### home-assistant.log ###\n")
-         print(output_log + "\n")
- 
-+    # wait for home-assistant to fully boot
-+    hass.sleep(30)
-+    hass.wait_for_unit("home-assistant.service")
-+
-     with subtest("Check that no errors were logged"):
-         assert "ERROR" not in output_log
- 
+```
+error: /nix/store/s9qbqh7gzacs7h68b2jfmn9l6q4jwfjz-glibc-2.33-59/lib/libc.so.6: version `GLIBC_2.34' not found (required by /home/paho/git/tokio/target/debug/deps/libasync_stream_impl-7e8fca6e07c3864d.so)
+```
+
+I am not certain whether this is a bug, or expected behavior, but I can't for the life of me figure out why the compiler is using nix's libc and not the system one (which is the required version).
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Ubuntu 21.10
+2. Install nix
+3. Install rust
+4. Try to compile e.g. tokio:
+
+```
+git clone https://github.com/tokio-rs/tokio
+cd tokio
+cargo build
+```
+
+### Expected behavior
+
+Rust uses the system libc and compiles without complaint.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.0-1011-aws, Ubuntu, 21.10 (Impish Indri)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.1`
+ - channels(root): `"nixpkgs-22.05pre348193.a3d847c3bd3"`
+ - channels(paho): `"home-manager, nixgl"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/156739
