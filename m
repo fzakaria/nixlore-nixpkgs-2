@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.2.13 -> 3.2.15
-Date: Tue, 25 Jan 2022 00:43:06 +0000
-Message-ID: <156638.patch.88be3e3ca483@nixpkgs.nixlore.dev>
-In-Reply-To: <156638@nixpkgs.nixlore.dev>
-References: <156638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system76-oled: init at 0.1.4
+Date: Tue, 25 Jan 2022 01:16:24 +0000
+Message-ID: <156637.rc791279457@nixpkgs.nixlore.dev>
+In-Reply-To: <156637.patch.2a48bde317ab@nixpkgs.nixlore.dev>
+References: <156637@nixpkgs.nixlore.dev> <156637.patch.2a48bde317ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156638/commits/88be3e3ca483b7d80bd7c151f9c2045834c715b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156637#discussion_r791279457
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/system76-oled/default.nix b/pkgs/os-specific/linux/system76-oled/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  cargoBuildFlags = [ ];
+> +
+> +  cargoSha256 = "sha256:13nhs17gzya1by5b301hl8q0pm9m9k1pnzmmgx1v1qam0zd7qj91";
+> +
+> +  installPhase = ''
+> +    install -D -m -0644 data/system76-oled.desktop $out/etc/xdg/autostart/system76-oled.desktop
+> +    install -D -m 0755 target/*/release/system76-oled $out/bin/system76-oled
+> +  '';
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 2b68c0aa9e58..d79356da835d 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -2,14 +2,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.2.13";
-+  version = "3.2.15";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-   src = fetchFromGitHub {
-     owner = "flexget";
-     repo = "flexget";
-     rev = "v${version}";
--    sha256 = "0pk6f9vrj01a91h86d5mvngwvxq9r6idbrfax1nfsissvssy6p07";
-+    sha256 = "0ygkygd0gcldwdx6wl1kbvzi93k75m0v05m614cahh0jc7j27xy7";
-   };
- 
-   postPatch = ''
+```suggestion
+  postInstall = ''
+    install -D -m -0644 data/system76-oled.desktop $out/etc/xdg/autostart/system76-oled.desktop
+  '';
+```
+The normal rust hooks already take care of copying the binary for you
