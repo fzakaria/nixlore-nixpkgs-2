@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yabai: 3.3.4 -> 3.3.10
-Date: Fri, 21 Jan 2022 17:58:26 +0000
-Message-ID: <131911.closed.1642787906@nixpkgs.nixlore.dev>
-In-Reply-To: <131911@nixpkgs.nixlore.dev>
-References: <131911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 1.8.9 -> 1.8.11
+Date: Tue, 25 Jan 2022 15:26:32 +0000
+Message-ID: <131857.merged.1643124392@nixpkgs.nixlore.dev>
+In-Reply-To: <131857@nixpkgs.nixlore.dev>
+References: <131857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131857
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 665e63e809df89a8ad71bb776207162728c29f1f.
