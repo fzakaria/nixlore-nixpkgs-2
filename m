@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: add libstdc++.so.6 dep for tree-sitter
-Date: Mon, 24 Jan 2022 23:33:52 +0000
-Message-ID: <147658.c1020658282@nixpkgs.nixlore.dev>
-In-Reply-To: <147658@nixpkgs.nixlore.dev>
-References: <147658@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 108: vim-8.2.3451: 8 advisories [8.0]
+Date: Tue, 25 Jan 2022 14:07:50 +0000
+Message-ID: <147910.closed.1643119670@nixpkgs.nixlore.dev>
+In-Reply-To: <147910@nixpkgs.nixlore.dev>
+References: <147910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147658#issuecomment-1020658282
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147910
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changes applied in #155688
+Closed.
