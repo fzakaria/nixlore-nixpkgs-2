@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkdocs: move to python3Packages.mkdocs and 1.2.1 -> 1.2.3
-Date: Tue, 25 Jan 2022 08:15:27 +0000
-Message-ID: <156347.c1020916058@nixpkgs.nixlore.dev>
-In-Reply-To: <156347@nixpkgs.nixlore.dev>
-References: <156347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vnstat: 2.8 -> 2.9
+Date: Tue, 25 Jan 2022 08:51:36 +0000
+Message-ID: <156516.merged.1643100696@nixpkgs.nixlore.dev>
+In-Reply-To: <156516@nixpkgs.nixlore.dev>
+References: <156516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156347#issuecomment-1020916058
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156516
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://user-images.githubusercontent.com/131599/150937798-c5b969c9-238a-49f7-a200-efa845668911.png)
+Merged into master as b074eb6b05bb6175320c63c1ef03fa857b6c3f83.
