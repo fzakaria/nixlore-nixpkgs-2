@@ -1,40 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rollbar: disable tests
-Date: Tue, 25 Jan 2022 07:53:12 +0000
-Message-ID: <156667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rollbar: disable tests
+Date: Tue, 25 Jan 2022 07:53:13 +0000
+Message-ID: <156667.patch.4890db4fdd25@nixpkgs.nixlore.dev>
+In-Reply-To: <156667@nixpkgs.nixlore.dev>
+References: <156667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156667/commits/4890db4fdd25beb81eadcc9ed4e6791be4cbabc1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/164500599)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156667
-base-commit: 6a85c48734eda626da4f0f7497c07778fbbe3823
+ .../python-modules/rollbar/default.nix        | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rollbar/default.nix b/pkgs/development/python-modules/rollbar/default.nix
+index fb3d792edd24..7ce7dd9a950c 100644
+--- a/pkgs/development/python-modules/rollbar/default.nix
++++ b/pkgs/development/python-modules/rollbar/default.nix
+@@ -1,20 +1,24 @@
+-{ aiocontextvars
++{ lib
++, aiocontextvars
+ , blinker
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , httpx
+-, lib
+ , mock
+ , pytestCheckHook
+ , requests
+ , six
+-, unittest2
++, pythonOlder
+ , webob
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "rollbar";
+   version = "0.16.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -29,14 +33,20 @@ buildPythonPackage rec {
+   checkInputs = [
+     webob
+     blinker
+-    unittest2
+     mock
+     httpx
+     aiocontextvars
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "rollbar" ];
++  # Still supporting unittest2
++  # https://github.com/rollbar/pyrollbar/pull/346
++  # https://github.com/rollbar/pyrollbar/pull/340
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "rollbar"
++  ];
+ 
+   meta = with lib; {
+     description = "Error tracking and logging from Python to Rollbar";
