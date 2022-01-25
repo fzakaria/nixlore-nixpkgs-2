@@ -1,21 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpie: 2.6.0 -> 3.0.1
-Date: Tue, 25 Jan 2022 03:36:06 +0000
-Message-ID: <156466.r861750638@nixpkgs.nixlore.dev>
-In-Reply-To: <156466@nixpkgs.nixlore.dev>
-References: <156466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bazel_5: init at 5.0.0
+Date: Tue, 25 Jan 2022 03:36:49 +0000
+Message-ID: <156110.rc791331003@nixpkgs.nixlore.dev>
+In-Reply-To: <156110.patch.ed55d1f607dd@nixpkgs.nixlore.dev>
+References: <156110@nixpkgs.nixlore.dev> <156110.patch.ed55d1f607dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156466#pullrequestreview-861750638
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156110#discussion_r791331003
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+> @@ -0,0 +1,665 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  # Save paths to hardcoded dependencies so Nix can detect them.
+> +  # This is needed because the templates get tar’d up into a .jar.
+> +  postFixup = ''
+> +    mkdir -p $out/nix-support
+> +    echo "${defaultShellPath}" >> $out/nix-support/depends
 
-Looks like a flaky test upstream, which is why the first build failed for me. A re-run fixed it. I'm not sure if/how to mark a package as "possibly has flaky test" but that seems like a useful signal for packages that depend on a test-suite that could have flaky tests.
-
-^ Possibly out of scope for this PR? LGTM otherwise 🙂
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+There's an additional dependency required here, see https://github.com/NixOS/nixpkgs/pull/155949:
+```suggestion
+    echo "${defaultShellPath}" >> $out/nix-support/depends
+    # The string literal specifying the path to the bazel-rc file is sometimes
+    # stored non-contiguously in the binary due to gcc optimisations, which leads
+    # Nix to miss the hash when scanning for dependencies
+    echo "${bazelRC}" >> $out/nix-support/depends
+```
