@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unrar: 6.1.3 -> 6.1.4
-Date: Tue, 25 Jan 2022 20:13:19 +0000
-Message-ID: <156749.c1021568139@nixpkgs.nixlore.dev>
-In-Reply-To: <156749@nixpkgs.nixlore.dev>
-References: <156749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Improvements to qgis and grass packaging, introduce qgis-ltr derivation (revised)
+Date: Tue, 25 Jan 2022 20:13:42 +0000
+Message-ID: <156747.c1021568460@nixpkgs.nixlore.dev>
+In-Reply-To: <156747@nixpkgs.nixlore.dev>
+References: <156747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156749#issuecomment-1021568139
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156747#issuecomment-1021568460
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be nice to have a changelog.
+Got it. Will squash and cleanup.
