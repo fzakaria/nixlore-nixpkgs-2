@@ -1,22 +1,15 @@
 From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjfx17: init at 17.0.0.1+1
-Date: Tue, 25 Jan 2022 20:58:56 +0000
-Message-ID: <155746.rc792114566@nixpkgs.nixlore.dev>
-In-Reply-To: <155746.rc788554940@nixpkgs.nixlore.dev>
-References: <155746@nixpkgs.nixlore.dev> <155746.rc788554940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: Remove webclient from default listener
+Date: Tue, 25 Jan 2022 21:01:50 +0000
+Message-ID: <155703.c1021605037@nixpkgs.nixlore.dev>
+In-Reply-To: <155703@nixpkgs.nixlore.dev>
+References: <155703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155746#discussion_r792114566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155703#issuecomment-1021605037
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -100,13 +100,17 @@ rec {
->      nativeVersion = "0.22-milestone-21";
->      sha256 = "00h3z0vxc4hv31sc71gb88r8yabyqgz304wpr0bxhbx2d14f11mm";
->      defaultJava = jdk17;
-> +    # Gradle 7 ships some binaires that are only available for some platforms
-
-I added a link to the supported platforms
+The webclient option will be removed in synapse 1.53.0. See https://github.com/matrix-org/synapse/releases/tag/v1.51.0
