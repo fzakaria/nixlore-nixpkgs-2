@@ -1,19 +1,25 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pylibftdi: 0.19.0 -> 0.20.0
-Date: Tue, 25 Jan 2022 07:57:51 +0000
-Message-ID: <156647.r861903524@nixpkgs.nixlore.dev>
-In-Reply-To: <156647@nixpkgs.nixlore.dev>
-References: <156647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rollbar: disable tests
+Date: Tue, 25 Jan 2022 07:58:03 +0000
+Message-ID: <156667.c1020903894@nixpkgs.nixlore.dev>
+In-Reply-To: <156667@nixpkgs.nixlore.dev>
+References: <156667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156647#pullrequestreview-861903524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156667#issuecomment-1020903894
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 156667` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  2 packages failed to build:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- gigalixir (python39Packages.gigalixir)
+- python310Packages.gigalixir
+
+  2 packages built:
+
+- python310Packages.rollbar
+- python39Packages.rollbar
