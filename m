@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.dwdwfsapi: 1.0.4 -> 1.0.5
-Date: Tue, 25 Jan 2022 18:20:49 +0000
-Message-ID: <156482.r862693468@nixpkgs.nixlore.dev>
-In-Reply-To: <156482@nixpkgs.nixlore.dev>
-References: <156482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django_classytags: 2.0.0 -> 3.0.0
+Date: Tue, 25 Jan 2022 18:21:01 +0000
+Message-ID: <156511.r862693686@nixpkgs.nixlore.dev>
+In-Reply-To: <156511@nixpkgs.nixlore.dev>
+References: <156511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156482#pullrequestreview-862693468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156511#pullrequestreview-862693686
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,9 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 156482 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 156511 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-- python310Packages.dwdwfsapi
-- python39Packages.dwdwfsapi
+- python310Packages.django_classytags
+- python39Packages.django_classytags
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
