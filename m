@@ -1,15 +1,15 @@
-From: "mihnea-s" <mihnea-s@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redux: init at 1.2.2
-Date: Tue, 25 Jan 2022 16:24:52 +0000
-Message-ID: <156595.closed.1643127892@nixpkgs.nixlore.dev>
-In-Reply-To: <156595@nixpkgs.nixlore.dev>
-References: <156595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests: fix #146169
+Date: Tue, 25 Jan 2022 16:25:05 +0000
+Message-ID: <156697.c1021368522@nixpkgs.nixlore.dev>
+In-Reply-To: <156697@nixpkgs.nixlore.dev>
+References: <156697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156595
-X-GitHub-Login: mihnea-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156697#issuecomment-1021368522
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg test nat.firewall-conntrack networking.scripted.sit networking.networkd.virtual networking.scripted.dhcpSimple firewall firefox networking.scripted.macvlan proxy firefox-esr sddm.default boot.uefiCdrom networking.scripted.static networking.scripted.routes installer.lvm networking.networkd.vlan containers-imperative boot.biosUsb xfce networking.networkd.dhcpOneIf installer.simpleUefiSystemdBoot keymap.qwertz gnome-xorg shadow networking.networkd.macvlan networking.networkd.routes
