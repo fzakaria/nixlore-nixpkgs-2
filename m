@@ -1,34 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.1.11508 -> 9.1.11611
-Date: Tue, 25 Jan 2022 21:33:24 +0000
-Message-ID: <156770.c1021629360@nixpkgs.nixlore.dev>
-In-Reply-To: <156770@nixpkgs.nixlore.dev>
-References: <156770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests: fix #146169
+Date: Tue, 25 Jan 2022 21:47:51 +0000
+Message-ID: <156697.c1021640421@nixpkgs.nixlore.dev>
+In-Reply-To: <156697@nixpkgs.nixlore.dev>
+References: <156697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156770#issuecomment-1021629360
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156697#issuecomment-1021640421
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 156770` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Would really like a `--no-interactive` flag (see https://docs.python.org/3/library/argparse.html, search `--no-foo` in the page, can't seem to link the header directly)
 
-  16 packages built:
-
-- python310Packages.ailment
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.archinfo
-- python310Packages.claripy
-- python310Packages.cle
-- python310Packages.pyvex
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.angrcli
-- python39Packages.angrop
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
+Agreed. The `--no-interactive` flag should take precedence over the `--interactive` flag.
