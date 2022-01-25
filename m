@@ -1,58 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-subprocess: 1.3.2 -> 1.4.0
-Date: Tue, 25 Jan 2022 01:17:42 +0000
-Message-ID: <156639.patch.37685c32ae61@nixpkgs.nixlore.dev>
-In-Reply-To: <156639@nixpkgs.nixlore.dev>
-References: <156639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system76-oled: init at 0.1.4
+Date: Tue, 25 Jan 2022 01:20:48 +0000
+Message-ID: <156637.rc791281090@nixpkgs.nixlore.dev>
+In-Reply-To: <156637.patch.2a48bde317ab@nixpkgs.nixlore.dev>
+References: <156637@nixpkgs.nixlore.dev> <156637.patch.2a48bde317ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156639/commits/37685c32ae611a29f832b07b69ce6bff31af5bb9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156637#discussion_r791281090
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aklajnert/pytest-subprocess/releases/tag/1.4.0
----
- .../python-modules/pytest-subprocess/default.nix       | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/system76-oled/default.nix b/pkgs/os-specific/linux/system76-oled/default.nix
+> @@ -0,0 +1,35 @@
+> +{ rustPlatform, lib, fetchFromGitHub, pkg-config, makeWrapper, dbus, libX11
+> +, libXrandr }:
+> +rustPlatform.buildRustPackage rec {
 
-diff --git a/pkgs/development/python-modules/pytest-subprocess/default.nix b/pkgs/development/python-modules/pytest-subprocess/default.nix
-index 74f1e7cddcee..f095cbb99734 100644
---- a/pkgs/development/python-modules/pytest-subprocess/default.nix
-+++ b/pkgs/development/python-modules/pytest-subprocess/default.nix
-@@ -6,11 +6,14 @@
- , pytestCheckHook
- , docutils
- , pygments
-+, pytest-rerunfailures
-+, pytest-asyncio
-+, anyio
- }:
- 
- buildPythonPackage rec {
-   pname = "pytest-subprocess";
--  version = "1.3.2";
-+  version = "1.4.0";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -18,7 +21,7 @@ buildPythonPackage rec {
-     owner = "aklajnert";
-     repo = "pytest-subprocess";
-     rev = version;
--    sha256 = "sha256-auPpqoPeYxmkWTVbbKhEZI6gJGH9Pf1D9YLkuD3FaX0=";
-+    hash = "sha256-+bsxoOsY0yf77EivImrfqxgVW0T/VnFIJXvy8X5pmEY=";
-   };
- 
-   buildInputs = [
-@@ -29,6 +32,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-     docutils
-     pygments
-+    pytest-rerunfailures
-+    pytest-asyncio
-+    anyio
-   ];
- 
-   meta = with lib; {
+```suggestion
+{ lib
+, rustPlatform
+, lib
+, fetchFromGitHub
+, pkg-config
+, makeWrapper
+, dbus
+, libX11
+, libXrandr
+}:
+
+rustPlatform.buildRustPackage rec {
+```
+Makes the diff nicer, and for derivations with rather more arguments this is preferred
