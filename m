@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't merge hierarchical options into submodule (or freeform option)
-Date: Tue, 25 Jan 2022 13:15:22 +0000
-Message-ID: <146882.c1021172069@nixpkgs.nixlore.dev>
-In-Reply-To: <146882@nixpkgs.nixlore.dev>
-References: <146882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] supercollider: add plugin support; supercolliderPlugins.sc3-plugins: init at 3.11.1
+Date: Tue, 25 Jan 2022 16:47:06 +0000
+Message-ID: <147011.c1021392202@nixpkgs.nixlore.dev>
+In-Reply-To: <147011@nixpkgs.nixlore.dev>
+References: <147011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146882#issuecomment-1021172069
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147011#issuecomment-1021392202
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible fix in #156533
+I've split out the `maintainers-list.nix` update to its own commit (which seems to be convention) and rebased again on latest `master` while I was at it
