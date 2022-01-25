@@ -1,75 +1,65 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/73] python3Packages.pillow: add patches for CVE-2022-22815 CVE-2022-22816 CVE-2022-22817
-Date: Tue, 25 Jan 2022 12:30:27 +0000
-Message-ID: <156696.patch.7f6df6405f7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/73] pkgsStatic.netbsd: fix nbtool_config.h conflicts
+Date: Tue, 25 Jan 2022 12:30:28 +0000
+Message-ID: <156696.patch.777249186f03@nixpkgs.nixlore.dev>
 In-Reply-To: <156696@nixpkgs.nixlore.dev>
 References: <156696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156696/commits/7f6df6405f7c3e987ca011ca5d8c206f8bdc8c86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156696/commits/777249186f03de3d7b264bfe5d07449c7f944e60
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pillow/default.nix         | 21 ++++++++++++++++++-
- .../python-modules/pillow/generic.nix         |  3 ++-
- 2 files changed, 22 insertions(+), 2 deletions(-)
+In pkgsStatic, /all/ build inputs are propagated.  This means that
+netbsd.compat was propagated, along with its setup hook, which broke
+static glib builds because glib defines a function with the same name
+as one in nbtool_config.h, and nbtool_config.h was being automatically
+included in every C file processed by the compiler, in any transitive
+dependent of netbsd.compat's setup hook.
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index c6bb944c232b..59e61e0d2e1d 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildPythonPackage, fetchPypi, isPyPy, isPy3k
-+{ lib, stdenv, buildPythonPackage, fetchPypi, isPyPy, isPy3k, fetchpatch
- , defusedxml, olefile, freetype, libjpeg, zlib, libtiff, libwebp, tcl, lcms2, tk, libX11
- , libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
- }@args:
-@@ -14,6 +14,25 @@ import ./generic.nix (rec {
-     sha256 = "1361y215ydmdh4il1vay5831aqivmpwgzjqrphqjdiq0ipnz7qyx";
-   };
+To fix this, rather than forcing nbtool_config.h to be included for
+_every_ C file in a derivation that depends on netbsd.compat, modify
+the NetBSD-specific mkDerivation to detect files that need the header,
+and patch it in there where appropriate.  That way, only files that
+are part of NetBSD will be affected, not all transitive dependents.
+
+(cherry picked from commit 7be5fbf70fdc995034b2658bd814cfa45dfddc9a)
+---
+ pkgs/os-specific/bsd/netbsd/compat-setup-hook.sh |  1 -
+ pkgs/os-specific/bsd/netbsd/default.nix          | 12 +++++++++++-
+ 2 files changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/bsd/netbsd/compat-setup-hook.sh b/pkgs/os-specific/bsd/netbsd/compat-setup-hook.sh
+index 3c49337a937c..acd90b7aa2f0 100644
+--- a/pkgs/os-specific/bsd/netbsd/compat-setup-hook.sh
++++ b/pkgs/os-specific/bsd/netbsd/compat-setup-hook.sh
+@@ -3,4 +3,3 @@ getHostRole
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2022-22815.patch";
-+      url = "https://github.com/python-pillow/Pillow/commit/1e092419b6806495c683043ab3feb6ce264f3b9c.patch";
-+      sha256 = "1mafa8ixh4a4nh98yjp7dhh68kk4sxbzjm468h9gjba0py8657rd";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-22816.patch";
-+      url = "https://github.com/python-pillow/Pillow/commit/c48271ab354db49cdbd740bc45e13be4f0f7993c.patch";
-+      sha256 = "1jr25918lxqljswv1jc7m3nn370xrz0l7g39lbyh5ndjz1dmnpvv";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-22817.patch";
-+      url = "https://github.com/python-pillow/Pillow/commit/8531b01d6cdf0b70f256f93092caa2a5d91afc11.patch";
-+      excludes = [ "docs/releasenotes/9.0.0.rst" ];
-+      sha256 = "13va7lmja9bkp1d8bnwpns9nh7p31kal89cvfky4r95lx0ckrnfv";
-+    })
-+  ];
-+
-   meta = with lib; {
-     homepage = "https://python-pillow.org/";
-     description = "The friendly PIL fork (Python Imaging Library)";
-diff --git a/pkgs/development/python-modules/pillow/generic.nix b/pkgs/development/python-modules/pillow/generic.nix
-index 3e33f1a8aa0f..24bd16386f22 100644
---- a/pkgs/development/python-modules/pillow/generic.nix
-+++ b/pkgs/development/python-modules/pillow/generic.nix
-@@ -3,13 +3,14 @@
- , disabled
- , src
- , meta
-+, patches ? []
- , ...
- }@args:
+ export NIX_LDFLAGS${role_post}+=" -lnbcompat"
+ export NIX_CFLAGS_COMPILE${role_post}+=" -DHAVE_NBTOOL_CONFIG_H"
+-export NIX_CFLAGS_COMPILE${role_post}+=" -include nbtool_config.h"
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index b438ea98a266..b38794c41402 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -120,7 +120,17 @@ in lib.makeScopeWithSplicing
+   } // lib.optionalAttrs (attrs.headersOnly or false) {
+     installPhase = "includesPhase";
+     dontBuild = true;
+-  } // attrs));
++  } // attrs // {
++    postPatch = lib.optionalString (!stdenv'.hostPlatform.isNetBSD) ''
++      # Files that use NetBSD-specific macros need to have nbtool_config.h
++      # included ahead of them on non-NetBSD platforms.
++      set +e
++      grep -Zlr "^__RCSID
++      ^__BEGIN_DECLS" | xargs -0r grep -FLZ nbtool_config.h |
++          xargs -0tr sed -i '0,/^#/s//#include <nbtool_config.h>\n\0/'
++      set -e
++    '' + attrs.postPatch or "";
++  }));
  
- with args;
- 
- buildPythonPackage rec {
--  inherit pname version src meta;
-+  inherit pname version src meta patches;
- 
-   # Disable imagefont tests, because they don't work well with infinality:
-   # https://github.com/python-pillow/Pillow/issues/1259
+   ##
+   ## START BOOTSTRAPPING
