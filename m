@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit: fix local privilege escalation in pkexec
-Date: Tue, 25 Jan 2022 19:22:11 +0000
-Message-ID: <156750.c1021528048@nixpkgs.nixlore.dev>
-In-Reply-To: <156750@nixpkgs.nixlore.dev>
-References: <156750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnutls: 3.7.2 -> 3.7.3
+Date: Tue, 25 Jan 2022 19:24:32 +0000
+Message-ID: <156588.c1021529954@nixpkgs.nixlore.dev>
+In-Reply-To: <156588@nixpkgs.nixlore.dev>
+References: <156588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156750#issuecomment-1021528048
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156588#issuecomment-1021529954
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ ./maintainers/scripts/rebuild-amount.sh HEAD^ HEAD
-Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
-   2312 x86_64-linux
-   ```
+It's certainly not a purely-bugfix release.  There's KTLS support added, crypto allowlisting (causing issues on Fedora together with their aggressive policies), etc.
