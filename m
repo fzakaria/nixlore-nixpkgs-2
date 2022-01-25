@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/malloc: fix scudo on non-x86_64 machines
-Date: Tue, 25 Jan 2022 12:36:50 +0000
-Message-ID: <155496.merged.1643114210@nixpkgs.nixlore.dev>
-In-Reply-To: <155496@nixpkgs.nixlore.dev>
-References: <155496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gigalixir: fix build
+Date: Tue, 25 Jan 2022 13:52:48 +0000
+Message-ID: <155497.c1021203972@nixpkgs.nixlore.dev>
+In-Reply-To: <155497@nixpkgs.nixlore.dev>
+References: <155497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155496
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155497#issuecomment-1021203972
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as e778452049469f3dcb487a172390e4e42677bfcd.
+Result of `nixpkgs-review pr 155497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- gigalixir (python39Packages.gigalixir)
+- python310Packages.gigalixir
