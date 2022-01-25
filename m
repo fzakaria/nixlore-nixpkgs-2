@@ -1,41 +1,20 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shattered-pixel-dungeon: 1.1.0 -> 1.1.2
-Date: Tue, 25 Jan 2022 13:23:22 +0000
-Message-ID: <156703.patch.6beb585135cb@nixpkgs.nixlore.dev>
-In-Reply-To: <156703@nixpkgs.nixlore.dev>
-References: <156703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] tor-browser-bundle-bin: Keep files when store path has not changed
+Date: Tue, 25 Jan 2022 13:23:51 +0000
+Message-ID: <156704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156703/commits/6beb585135cb26a9362e1dd670ec44c4a163e41d
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156704
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/shattered-pixel-dungeon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Manual backport of #152463. Justification: usability improvement.
 
-diff --git a/pkgs/games/shattered-pixel-dungeon/default.nix b/pkgs/games/shattered-pixel-dungeon/default.nix
-index 8dc205d51bc3..d8bf9d5f3235 100644
---- a/pkgs/games/shattered-pixel-dungeon/default.nix
-+++ b/pkgs/games/shattered-pixel-dungeon/default.nix
-@@ -10,15 +10,15 @@
- 
- let
-   pname = "shattered-pixel-dungeon";
--  version = "1.1.0";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "00-Evan";
-     repo = "shattered-pixel-dungeon";
-     # NOTE: always use the commit sha, not the tag. Tags _will_ disappear!
-     # https://github.com/00-Evan/shattered-pixel-dungeon/issues/596
--    rev = "7f29a03078647ea503d3c866476568511aa5af84";
--    sha256 = "sha256-+d8X7WFGX8YGb2rGu8jVO82QdlF9ec+6+Ti5wGEIwRg=";
-+    rev = "5d1a2dce6b554b40f6737ead45d411fd98f4c67d";
-+    sha256 = "sha256-Vu7K0NnqFY298BIQV9AwNEahV0eJl14tAeq+rw6KrtM=";
-   };
- 
-   postPatch = ''
+- [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  - Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156704
+base-commit: e778452049469f3dcb487a172390e4e42677bfcd
