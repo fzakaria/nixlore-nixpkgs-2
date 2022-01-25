@@ -1,15 +1,15 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] river: 0.1.0 -> 0.1.2
-Date: Tue, 25 Jan 2022 21:31:38 +0000
-Message-ID: <151900.c1021628066@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jan 2022 21:31:39 +0000
+Message-ID: <151900.closed.1643146299@nixpkgs.nixlore.dev>
 In-Reply-To: <151900@nixpkgs.nixlore.dev>
 References: <151900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151900#issuecomment-1021628066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151900
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/156086 was merged so I'll close this. Thanks for this PR though.
+Closed without merging.
