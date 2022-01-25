@@ -1,15 +1,19 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] supercollider: add plugin support; supercolliderPlugins.sc3-plugins: init at 3.11.1
-Date: Tue, 25 Jan 2022 16:47:06 +0000
-Message-ID: <147011.c1021392202@nixpkgs.nixlore.dev>
-In-Reply-To: <147011@nixpkgs.nixlore.dev>
-References: <147011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.{ghcWithPackages, ghcWithHoogle}: make overrideable
+Date: Tue, 25 Jan 2022 17:42:57 +0000
+Message-ID: <146770.c1021446732@nixpkgs.nixlore.dev>
+In-Reply-To: <146770@nixpkgs.nixlore.dev>
+References: <146770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147011#issuecomment-1021392202
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146770#issuecomment-1021446732
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've split out the `maintainers-list.nix` update to its own commit (which seems to be convention) and rebased again on latest `master` while I was at it
+> Overriding was already possible before this PR with the slightly different
+
+Ah, very annoying, this did not occur to me at all, sorry! I'll amend the documentation and changelog as well. I *also* think we can add a thing that causes the old scheme to generate a nicer error message.
+
+Not sure if I had done the same had I known this, but with the deed being done I do think it's an improvement, since it's overall a bit clearer and more consistent with the rest of nixpkgs and allows for overriding `withPackages` globally which wasn't possible before.
