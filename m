@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appthreat-depscan: init at 2.1.0
-Date: Tue, 25 Jan 2022 15:27:25 +0000
-Message-ID: <156159.rc791830982@nixpkgs.nixlore.dev>
-In-Reply-To: <156159.rc790876021@nixpkgs.nixlore.dev>
-References: <156159@nixpkgs.nixlore.dev> <156159.rc790876021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fits-cloudctl: 0.10.5 -> 0.10.6
+Date: Tue, 25 Jan 2022 15:39:34 +0000
+Message-ID: <156475.merged.1643125174@nixpkgs.nixlore.dev>
+In-Reply-To: <156475@nixpkgs.nixlore.dev>
+References: <156475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156159#discussion_r791830982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156475
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +, orjson
-> +, semver
-> +, packageurl-python
-> +, pythonOlder
-> +, pytestCheckHook
-> +}:
-> +
-> +buildPythonPackage {
-
-Ups, that was a rookie mistake. Thanks.
+Merged into master as bcc37973065d2830de595486f38fbd9f88fc46f8.
