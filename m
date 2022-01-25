@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Linux bump default LLVM to 11
-Date: Tue, 25 Jan 2022 12:04:37 +0000
-Message-ID: <142593.c1021117746@nixpkgs.nixlore.dev>
-In-Reply-To: <142593@nixpkgs.nixlore.dev>
-References: <142593@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 107: curl-7.76.1: 2 advisories [7.5]
+Date: Tue, 25 Jan 2022 14:11:42 +0000
+Message-ID: <142958.c1021221380@nixpkgs.nixlore.dev>
+In-Reply-To: <142958@nixpkgs.nixlore.dev>
+References: <142958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142593#issuecomment-1021117746
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142958#issuecomment-1021221380
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais, @sternenseemann, @vcunat, I believe this is ready for review.
+Fixed in #141829
