@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rlite: init at 2020-03-31
-Date: Mon, 22 Nov 2021 15:39:33 +0000
-Message-ID: <92241.r812697798@nixpkgs.nixlore.dev>
-In-Reply-To: <92241@nixpkgs.nixlore.dev>
-References: <92241@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 87: unicode-2.7: 1 advisory [8.1]
+Date: Tue, 25 Jan 2022 14:40:51 +0000
+Message-ID: <92074.c1021252344@nixpkgs.nixlore.dev>
+In-Reply-To: <92074@nixpkgs.nixlore.dev>
+References: <92074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92241#pullrequestreview-812697798
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92074#issuecomment-1021252344
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The CVE affects the node library, not https://github.com/garabik/unicode.
