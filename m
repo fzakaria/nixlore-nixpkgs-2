@@ -1,27 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Improvements to qgis and grass packaging, introduce qgis-ltr derivation (revised)
-Date: Tue, 25 Jan 2022 19:58:51 +0000
-Message-ID: <156747.rc792072863@nixpkgs.nixlore.dev>
-In-Reply-To: <156747.rc792022064@nixpkgs.nixlore.dev>
-References: <156747@nixpkgs.nixlore.dev> <156747.rc792022064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] polkit: fix local priviledge escalation in pkexec
+Date: Tue, 25 Jan 2022 20:00:02 +0000
+Message-ID: <156758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156747#discussion_r792072863
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156758
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -28229,9 +28229,11 @@ with pkgs;
->  
->    wrapQemuBinfmtP = callPackage ../applications/virtualization/qemu/binfmt-p-wrapper.nix { };
->  
-> -  qgis-unwrapped = libsForQt5.callPackage ../applications/gis/qgis/unwrapped.nix {
-> -    withGrass = false;
-> -  };
-> +  qgis-ltr-unwrapped = libsForQt5.callPackage ../applications/gis/qgis/unwrapped-ltr.nix { };
+Bot-based backport to `release-21.11`, triggered by a label in #156750.
 
-Something like this: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/window-managers/qtile/default.nix
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-but you can lose the `buildEnv` logic.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156758
+base-commit: 904464936aaf2f03111f84f1a58baf8bd1330979
