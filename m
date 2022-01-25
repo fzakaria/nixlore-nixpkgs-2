@@ -1,25 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 0.60.3 -> 0.61.2
-Date: Tue, 25 Jan 2022 18:59:51 +0000
-Message-ID: <154833.rc792029722@nixpkgs.nixlore.dev>
-In-Reply-To: <154833.patch.b5fde728eee1@nixpkgs.nixlore.dev>
-References: <154833@nixpkgs.nixlore.dev> <154833.patch.b5fde728eee1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pynitrokey: init at 0.4.9
+Date: Tue, 25 Jan 2022 19:23:57 +0000
+Message-ID: <154732.rc792047129@nixpkgs.nixlore.dev>
+In-Reply-To: <154732.patch.7bdef9ba9940@nixpkgs.nixlore.dev>
+References: <154732@nixpkgs.nixlore.dev> <154732.patch.7bdef9ba9940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154833#discussion_r792029722
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154732#discussion_r792047129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-> @@ -57,10 +57,6 @@ python3.pkgs.buildPythonApplication rec {
->      # unsandboxed non-NixOS builds, see:
->      # https://github.com/NixOS/nixpkgs/issues/86131#issuecomment-711051774
->      ./boost-Do-not-add-system-paths-on-nix.patch
-> -
-> -    # Meson tries to update ld.so.cache which breaks when the target architecture
-> -    # differs from the build host's.
-> -    ./do-not-update-ldconfig-cache.patch
+> diff --git a/pkgs/development/python-modules/nkdfu/default.nix b/pkgs/development/python-modules/nkdfu/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    fire
+> +    tqdm
+> +    intelhex
+> +    libusb1
+> +  ];
 
-Remove the file as well?
+The package has no tests. We should add a `doCheck = false` and `pythonImportsCheck = [ "nkdfu" ];`.
