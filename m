@@ -1,29 +1,15 @@
-From: "zarthross" <zarthross@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] system76-oled: init at 0.1.4
-Date: Tue, 25 Jan 2022 01:40:23 +0000
-Message-ID: <156637.rc791289029@nixpkgs.nixlore.dev>
-In-Reply-To: <156637.rc791279457@nixpkgs.nixlore.dev>
-References: <156637@nixpkgs.nixlore.dev> <156637.rc791279457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.2.13 -> 3.2.15
+Date: Tue, 25 Jan 2022 01:57:26 +0000
+Message-ID: <156638.merged.1643075846@nixpkgs.nixlore.dev>
+In-Reply-To: <156638@nixpkgs.nixlore.dev>
+References: <156638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156637#discussion_r791289029
-X-GitHub-Login: zarthross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156638
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/system76-oled/default.nix b/pkgs/os-specific/linux/system76-oled/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  cargoBuildFlags = [ ];
-> +
-> +  cargoSha256 = "sha256:13nhs17gzya1by5b301hl8q0pm9m9k1pnzmmgx1v1qam0zd7qj91";
-> +
-> +  installPhase = ''
-> +    install -D -m -0644 data/system76-oled.desktop $out/etc/xdg/autostart/system76-oled.desktop
-> +    install -D -m 0755 target/*/release/system76-oled $out/bin/system76-oled
-> +  '';
-
-~For whatever reason, it does not appear to be the case:~
-
-I missed the `postInstall` part of that change.
+Merged into master as 1cff421c6417bc3ea5771be442a805ff46d915f8.
