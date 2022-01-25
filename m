@@ -1,53 +1,42 @@
-From: "s-ol" <s-ol@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opencascade-occt without rapidjson breaks FreeCAD glTF export
-Date: Tue, 25 Jan 2022 10:14:45 +0000
-Message-ID: <156681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix: allow to define nix.extraConfig as a set
+Date: Tue, 25 Jan 2022 10:24:14 +0000
+Message-ID: <156682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156681
-X-GitHub-Login: s-ol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156682
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The FreeCAD glTF export is broken because the opencascade-occt dependency is configured without rapidjson support.
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open freecad
-2. Enable Logging in Output window (Right click -> Options -> Display Message Types -> Log messages)
-3. Open / Select any part(s)
-4. Use `File -> Export` and use the `glTF` format
-5. Scroll down in the log window:
-```
-11:01:44  [31;1mError: glTF writer is unavailable - OCCT has been built without RapidJSON support [HAVE_RAPIDJSON undefined][0m
-11:01:44  Traceback (most recent call last):
-  File "<string>", line 4, in <module>
-<class 'OSError'>: Cannot save to file '/home/s-ol/repos/hexpad/0xCp/0xCp.gltf'
-```
-### Expected behavior
-The file should be exported.
+Not being able to define `nix.extraConfig` with Nix language seemed really odd, and it is inconvenient.
+Since it is nothing more than a keyValue configuration, it is possible to add a way to declare extra config options using a set.
 
-### Additional context
-This issue is documented in the FreeCAD forum since 2009: https://forum.freecadweb.org/viewtopic.php?f=8&t=31680&p=450917&#p450658
-A note can also be found in the wiki: https://wiki.freecadweb.org/glTF
+###### Things done
 
-### Notify maintainers
-@amiloradovsky @gebner
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.10, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(s-ol): `"nixos-unstable-22.05pre347947.689b76bcf36"`
- - channels(root): `"home-manager-21.11, nixos-21.11.334587.e6377ff3554"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-freecad was installed from `nixos-unstable`.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/156681
+GitHub: https://github.com/NixOS/nixpkgs/pull/156682
+base-commit: 882241e7a8ac55ecec73889ec33a4f7d5b5582bd
