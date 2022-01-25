@@ -1,65 +1,41 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/73] pkgsStatic.netbsd: fix nbtool_config.h conflicts
-Date: Tue, 25 Jan 2022 12:30:28 +0000
-Message-ID: <156696.patch.777249186f03@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/73] netbsd.compat: don't use musl's sys/cdefs.h
+Date: Tue, 25 Jan 2022 12:30:29 +0000
+Message-ID: <156696.patch.afa8670aa787@nixpkgs.nixlore.dev>
 In-Reply-To: <156696@nixpkgs.nixlore.dev>
 References: <156696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156696/commits/777249186f03de3d7b264bfe5d07449c7f944e60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156696/commits/afa8670aa78737a665d0deffeb135b1356f99cce
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In pkgsStatic, /all/ build inputs are propagated.  This means that
-netbsd.compat was propagated, along with its setup hook, which broke
-static glib builds because glib defines a function with the same name
-as one in nbtool_config.h, and nbtool_config.h was being automatically
-included in every C file processed by the compiler, in any transitive
-dependent of netbsd.compat's setup hook.
+When building glib statically, a Meson check would fail, because the
+check would interpret any warning as failure, and it would see the
+warning that the musl sys/cdefs.h emits about the file being
+deprecated.
 
-To fix this, rather than forcing nbtool_config.h to be included for
-_every_ C file in a derivation that depends on netbsd.compat, modify
-the NetBSD-specific mkDerivation to detect files that need the header,
-and patch it in there where appropriate.  That way, only files that
-are part of NetBSD will be affected, not all transitive dependents.
-
-(cherry picked from commit 7be5fbf70fdc995034b2658bd814cfa45dfddc9a)
+(cherry picked from commit 2b9c5958a10affa63551166c281bcd36ea021674)
 ---
- pkgs/os-specific/bsd/netbsd/compat-setup-hook.sh |  1 -
- pkgs/os-specific/bsd/netbsd/default.nix          | 12 +++++++++++-
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ pkgs/os-specific/bsd/netbsd/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/bsd/netbsd/compat-setup-hook.sh b/pkgs/os-specific/bsd/netbsd/compat-setup-hook.sh
-index 3c49337a937c..acd90b7aa2f0 100644
---- a/pkgs/os-specific/bsd/netbsd/compat-setup-hook.sh
-+++ b/pkgs/os-specific/bsd/netbsd/compat-setup-hook.sh
-@@ -3,4 +3,3 @@ getHostRole
- 
- export NIX_LDFLAGS${role_post}+=" -lnbcompat"
- export NIX_CFLAGS_COMPILE${role_post}+=" -DHAVE_NBTOOL_CONFIG_H"
--export NIX_CFLAGS_COMPILE${role_post}+=" -include nbtool_config.h"
 diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index b438ea98a266..b38794c41402 100644
+index b38794c41402..b615b2647295 100644
 --- a/pkgs/os-specific/bsd/netbsd/default.nix
 +++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -120,7 +120,17 @@ in lib.makeScopeWithSplicing
-   } // lib.optionalAttrs (attrs.headersOnly or false) {
-     installPhase = "includesPhase";
-     dontBuild = true;
--  } // attrs));
-+  } // attrs // {
-+    postPatch = lib.optionalString (!stdenv'.hostPlatform.isNetBSD) ''
-+      # Files that use NetBSD-specific macros need to have nbtool_config.h
-+      # included ahead of them on non-NetBSD platforms.
-+      set +e
-+      grep -Zlr "^__RCSID
-+      ^__BEGIN_DECLS" | xargs -0r grep -FLZ nbtool_config.h |
-+          xargs -0tr sed -i '0,/^#/s//#include <nbtool_config.h>\n\0/'
-+      set -e
-+    '' + attrs.postPatch or "";
-+  }));
+@@ -192,6 +192,12 @@ in lib.makeScopeWithSplicing
+     configurePlatforms = [ "build" "host" ];
+     configureFlags = [
+       "--cache-file=config.cache"
++    ] ++ lib.optionals stdenv.hostPlatform.isMusl [
++      # We include this header in our musl package only for legacy
++      # compatibility, and compat works fine without it (and having it
++      # know about sys/cdefs.h breaks packages like glib when built
++      # statically).
++      "ac_cv_header_sys_cdefs_h=no"
+     ];
  
-   ##
-   ## START BOOTSTRAPPING
+     nativeBuildInputs = with buildPackages.netbsd; commonDeps ++ [
