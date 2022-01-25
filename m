@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 1.43 -> 1.44
-Date: Tue, 25 Jan 2022 17:43:25 +0000
-Message-ID: <156728.merged.1643132605@nixpkgs.nixlore.dev>
-In-Reply-To: <156728@nixpkgs.nixlore.dev>
-References: <156728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/home-assistant: allow capset with components using ping command
+Date: Tue, 25 Jan 2022 17:46:47 +0000
+Message-ID: <156738.r862654615@nixpkgs.nixlore.dev>
+In-Reply-To: <156738@nixpkgs.nixlore.dev>
+References: <156738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156728
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156738#pullrequestreview-862654615
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 760f831e2a0775f556abe670e92fd20d8ecedb2a.
+Approved.
+
+Tested on `x86_64-linux`, it fixed the coredumps I previously had with `wake_on_lan`.
+
+Thanks for the debug & fix!
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
