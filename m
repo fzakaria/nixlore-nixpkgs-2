@@ -1,17 +1,15 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'Teamviewer' terminated by Segmentation fault (core dumped)
-Date: Mon, 24 Jan 2022 20:44:41 +0000
-Message-ID: <151784.c1020530559@nixpkgs.nixlore.dev>
-In-Reply-To: <151784@nixpkgs.nixlore.dev>
-References: <151784@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon greeter crashes since NixOS 21.11 upgrade
+Date: Tue, 25 Jan 2022 09:49:25 +0000
+Message-ID: <151609.c1020998912@nixpkgs.nixlore.dev>
+In-Reply-To: <151609@nixpkgs.nixlore.dev>
+References: <151609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151784#issuecomment-1020530559
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151609#issuecomment-1020998912
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this issue when connecting from 15.25.5 on Ubuntu 20.04 to 15.22.3 on NixOS.
-
-The workaround of disabling the "Play computer sounds and music" checkbox stops the crashes for me.
+I find myself run into this issue after adding and testing a fix for #156456 (and I can always reproduce the issue on both fresh VM and my physical machine as soon as I change the accent color and do a reboot), I think I will do a revert for now (and backport to 21.11) as the relavent part has been updated in the port to GTK 4 pull request.
