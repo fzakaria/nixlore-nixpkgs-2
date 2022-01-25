@@ -1,41 +1,54 @@
-From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
+From: "Mark Sagi-Kazar" <mark.sagikazar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kubernetes-helm: 3.7.2 ->3.8.0
-Date: Tue, 25 Jan 2022 17:17:06 +0000
-Message-ID: <156736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kubernetes-helm: 3.7.2 ->3.8.0
+Date: Tue, 25 Jan 2022 17:17:07 +0000
+Message-ID: <156736.patch.5e7ac73f29d0@nixpkgs.nixlore.dev>
+In-Reply-To: <156736@nixpkgs.nixlore.dev>
+References: <156736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156736/commits/5e7ac73f29d0f782b4fb0150397092b49f0aa2f6
 X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade to latest version
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Mark Sagi-Kazar <mark.sagikazar@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156736
-base-commit: 760f831e2a0775f556abe670e92fd20d8ecedb2a
+ .../networking/cluster/helm/default.nix             | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 59d4a4ff7cee..7722f70bdf45 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -1,23 +1,24 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
++{ lib, buildGo117Module, fetchFromGitHub, installShellFiles }:
+ 
+-buildGoModule rec {
++buildGo117Module rec {
+   pname = "helm";
+-  version = "3.7.2";
++  version = "3.8.0";
+   gitCommit = "663a896f4a815053445eec4153677ddc24a0a361";
+ 
+   src = fetchFromGitHub {
+     owner = "helm";
+     repo = "helm";
+     rev = "v${version}";
+-    sha256 = "sha256-MhBuwpgF1PBAZ5QwF7t4J1gqam2cMX+hkdZs7KoSD6I=";
++    sha256 = "sha256-/vxf3YfBP1WHFpqll6iq4m+X4NA16qHnuGA0wvrVRsg=";
+   };
+-  vendorSha256 = "sha256-YDdpeVh9rG3MF1HgG7uuRvjXDr9Fcjuhrj16kpK8tsI=";
++  vendorSha256 = "sha256-M7XId+2HIh1mFzU54qQZEisWdVq67RlGJjlw+2dpiDc=";
+ 
+   doCheck = false;
+ 
+   subPackages = [ "cmd/helm" ];
+   ldflags = [
+-    "-w" "-s"
++    "-w"
++    "-s"
+     "-X helm.sh/helm/v3/internal/version.version=v${version}"
+     "-X helm.sh/helm/v3/internal/version.gitCommit=${gitCommit}"
+   ];
