@@ -1,42 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/73] webkitgtk: 2.34.3 -> 2.34.4
-Date: Tue, 25 Jan 2022 12:30:55 +0000
-Message-ID: <156696.patch.a1d36a93ee84@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/73] Merge #153917: libredirect: build fat library on darwin
+Date: Tue, 25 Jan 2022 12:30:56 +0000
+Message-ID: <156696.patch.ce13897b3e75@nixpkgs.nixlore.dev>
 In-Reply-To: <156696@nixpkgs.nixlore.dev>
 References: <156696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156696/commits/a1d36a93ee842ba7de9007853f7e2944bdca7dea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156696/commits/ce13897b3e75dfd10095dbf720805bbcecd16503
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/security/WSA-2022-0001.html
-(cherry picked from commit a574ff9929f906208cd42827c7d3a0256bd18705)
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index d8b7bbc6d65b..e9026d46bc69 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -64,7 +64,7 @@ assert enableGeoLocation -> geoclue2 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.34.3";
-+  version = "2.34.4";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-DS83qjLiGjbk3Vpc565c4nQ1wp1oA7liuMkMsMxJxS0=";
-+    sha256 = "sha256-l19QGRmbp2mRkYNc914BoYuU47zQEH2nOJ1N3LGrpAY=";
-   };
- 
-   patches = lib.optionals stdenv.isLinux [
+[nixlore: commit ce13897b3e75dfd10095dbf720805bbcecd16503 is a merge and has no patch of its own.]
