@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.claripy: 9.1.11508 -> 9.1.11611
-Date: Tue, 25 Jan 2022 21:28:46 +0000
-Message-ID: <156770.patch.67a5474ea059@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.cle: 9.1.11508 -> 9.1.11611
+Date: Tue, 25 Jan 2022 21:28:47 +0000
+Message-ID: <156770.patch.8ed588e13d35@nixpkgs.nixlore.dev>
 In-Reply-To: <156770@nixpkgs.nixlore.dev>
 References: <156770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156770/commits/67a5474ea0598fdd3297962719432d8c4351b2d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156770/commits/8ed588e13d35d7f9a07f3fe25e415ff0bc24c1c8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/claripy/default.nix | 4 ++--
+ pkgs/development/python-modules/cle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
-index f026f39ccf0f..479063d30698 100644
---- a/pkgs/development/python-modules/claripy/default.nix
-+++ b/pkgs/development/python-modules/claripy/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index abe85946260f..b6bfc86e2429 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -15,7 +15,7 @@
  
- buildPythonPackage rec {
-   pname = "claripy";
+ let
+   # The binaries are following the argr projects release cycle
 -  version = "9.1.11508";
 +  version = "9.1.11611";
-   format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
+   binaries = fetchFromGitHub {
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
      owner = "angr";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-xCtITYRiIBtJQ8FIr0NJC30YWoU8iZ4gMGv2blnFNIk=";
-+    sha256 = "sha256-i2JrV9FEQyAzjdQUJb/b9MnET5h4ISTkcwc3n9poqtI=";
+-    hash = "sha256-/5GKuf+nmt1/M6yAhZy9+itMnIVUGHP7BqEIxjNjep8=";
++    hash = "sha256-0yuPY90YEgQvtcmQDPqCpBmKf4ZryJocwMr0O1upiS4=";
    };
  
    propagatedBuildInputs = [
