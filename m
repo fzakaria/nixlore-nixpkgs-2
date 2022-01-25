@@ -1,15 +1,42 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.diskdev_cmds: fix build on m1 by bumping xnu version
-Date: Tue, 25 Jan 2022 18:14:20 +0000
-Message-ID: <155077.merged.1643134460@nixpkgs.nixlore.dev>
-In-Reply-To: <155077@nixpkgs.nixlore.dev>
-References: <155077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] treewide: remove some libglade dependents
+Date: Tue, 25 Jan 2022 22:07:14 +0000
+Message-ID: <155061.c1021654459@nixpkgs.nixlore.dev>
+In-Reply-To: <155061@nixpkgs.nixlore.dev>
+References: <155061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155077
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061#issuecomment-1021654459
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4aa14a8cdd62332ee7bce290c7d53bbd26e613f2.
+Pinging maintainers of the directly affected packges:
+
+- `fslint` @dasj19
+- `pygtk` (unmaintained)
+- `Gtk2GladeXML` (unmaintained)
+- `yarssr`	@xurei
+- `prooftree`	@jwiegley
+- `ocamlgraph_gtk`	@kkallio
+- `camlimages`	@vbgl, @mt-caret
+- `gtk-sharp` (unmaintained)
+- `ocaml_cairo` (unmaintained)
+- `monotoneVis`	@raskin
+- `satysfi`	@mt-caret @marsam
+- `glsurf` (unmaintained)
+- `tilp2`	@luc65r
+- `gfm`	@siraben, @luc65r
+- `libglademm` (unmaintained)
+- `fme`	@AndersonTorres
+- `timekeeper`	@bburdette
+- `guile-gnome` @vyp
+- `libgksu` @romildo
+- `gksu` @romildo
+- `obconf` @nathanielbaxter
+- `monodevelop` @obadz
+- `tomboy` @stesie
+- `pdfmod` @obadz
+- `gnome-sharp` @vbgl
+- Generally: @NixOS/gnome
