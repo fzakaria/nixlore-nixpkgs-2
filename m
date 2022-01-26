@@ -1,33 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/polkit: don't enable by default
-Date: Wed, 26 Jan 2022 14:37:30 +0000
-Message-ID: <156858.c1022257702@nixpkgs.nixlore.dev>
-In-Reply-To: <156858@nixpkgs.nixlore.dev>
-References: <156858@nixpkgs.nixlore.dev>
+Subject: Re: mlterm: build fails due to missing tar file (nixos-unstable)
+Date: Wed, 26 Jan 2022 14:37:56 +0000
+Message-ID: <156856.c1022258117@nixpkgs.nixlore.dev>
+In-Reply-To: <156856@nixpkgs.nixlore.dev>
+References: <156856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156858#issuecomment-1022257702
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156856#issuecomment-1022258117
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that systemd itself uses polkit so we should test if it works without it.
+Fixed by https://github.com/NixOS/nixpkgs/pull/156860
 
-Looks like so:
-
-```
-$ systemctl stop 0
-Failed to stop 0.service: Access denied
-See system logs and 'systemctl status 0.service' for details.
-```
-
-instead of this:
-
-```
-❯ systemctl stop 0
-==== AUTHENTICATING FOR org.freedesktop.systemd1.manage-units ====
-Authentication is required to stop '0.service'.
-Authenticating as: hexa
-Password: 
-```
+In the meantime, run `nix-build https://github.com/NixOS/nixpkgs/archive/fb2b2f59c83316e727dc679f1b8b65afd692cccb.tar.gz -A mlterm.src` and then your system should build again.
