@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yquake2: 8.00 -> 8.01
-Date: Wed, 26 Jan 2022 19:41:38 +0000
-Message-ID: <156895.patch.176d1eaedd64@nixpkgs.nixlore.dev>
-In-Reply-To: <156895@nixpkgs.nixlore.dev>
-References: <156895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rng-tools: fix path to opensc-pkcs11 shared lib
+Date: Wed, 26 Jan 2022 19:43:53 +0000
+Message-ID: <156889.c1022541491@nixpkgs.nixlore.dev>
+In-Reply-To: <156889@nixpkgs.nixlore.dev>
+References: <156889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156895/commits/176d1eaedd640567680ffdea623f2c80a5316a89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156889#issuecomment-1022541491
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/quake2/yquake2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```session
+$ /nix/store/zj2nmwzj8mgp8a4i324an3xy07arvw9l-rng-tools-6.11/bin/rngd -V
+rngd 6.11
+Copyright 2001-2004 Jeff Garzik
+Copyright 2017 Neil Horman
+Copyright (c) 2001 by Philipp Rumpf
+This is free software; see the source for copying conditions.  There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-diff --git a/pkgs/games/quake2/yquake2/default.nix b/pkgs/games/quake2/yquake2/default.nix
-index d251c48d3823..8c57c2af3940 100644
---- a/pkgs/games/quake2/yquake2/default.nix
-+++ b/pkgs/games/quake2/yquake2/default.nix
-@@ -15,13 +15,13 @@ let
- 
-   yquake2 = stdenv.mkDerivation rec {
-     pname = "yquake2";
--    version = "8.00";
-+    version = "8.01";
- 
-     src = fetchFromGitHub {
-       owner = "yquake2";
-       repo = "yquake2";
-       rev = "QUAKE2_${builtins.replaceStrings ["."] ["_"] version}";
--      sha256 = "0xnpmh0pl1095dykhc76rp242x587yh9zh6wayqzaam6cn3xlz3w";
-+      sha256 = "sha256-zZvQlkyhyrzHFqt6Y2U+SfXLLoeSf+EKL5raRTotlLY=";
-     };
- 
-     postPatch = ''
+$ sudo /nix/store/zj2nmwzj8mgp8a4i324an3xy07arvw9l-rng-tools-6.11/bin/rngd -f -t
+Initializing available sources
+[hwrng ]: Initialization Failed
+[rdrand]: Enabling RDSEED rng support
+[rdrand]: Initialized
+[jitter]: Initializing AES buffer
+[jitter]: Enabling JITTER rng support
+[jitter]: Initialized
+[pkcs11]: No pkcs11 slots available
+[pkcs11]: Initialization Failed
+Entering test mode...no entropy will be delivered to the kernel
+Entropy gathered: 6.402000e+07 bits
+Entropy gathered: 6.564000e+07 bits
+^C[rdrand]: Shutting down
+[jitter]: Shutting down
+
+Entropy rate:  61.38 Mbits/sec averaged over 2 iterations for  2.015 seconds
+```
