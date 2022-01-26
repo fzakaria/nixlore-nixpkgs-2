@@ -1,33 +1,40 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] testers.testGraphical: add
-Date: Wed, 26 Jan 2022 17:01:18 +0000
-Message-ID: <156613.c1022399564@nixpkgs.nixlore.dev>
-In-Reply-To: <156613@nixpkgs.nixlore.dev>
-References: <156613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erigon: 2021.09.04 -> 2022.01.02
+Date: Wed, 26 Jan 2022 17:01:53 +0000
+Message-ID: <156881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156613#issuecomment-1022399564
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156881
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder if this could be done with an Xvfb.
+###### Motivation for this change
+update to 2022.01.02
 
-This currently uses Cage so we have both Wayland and (through Xwayland) X support. I think something similar could be done there, but I'm not sure.
+###### Things done
 
-> runInLinuxVM may (or may not) be an option too; has only ~1s startup overhead, but still requires KVM.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Would be really cool if that works, I don't see a huge obstacle but I haven't tried it yet.
-
->You've probably thought of this already and I won't demand this or anything.
-
-I hadn't actually, didn't even know of its existence! You truly do learn something new every day.
-
-> What's the story for debugging these? (Clearly I haven't debugged graphical VM tests before.)
-
-I added an option `verbose` to `wait_for_text` to help with exactly this. This makes it so that the log contains whatever the OCR reads. You can also do (for example) `nix build -f . audacity.tests.graphical.driverInteractive && ./result/bin/nixos-test-driver` and get an actual view of what the VM is doing in a window.
-
-> We should have a little documentation for this in the manual. 
-
-I agree, but I'm not 100% sure yet if this will be the final interface, so I'm not writing docs _just_ yet.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156881
+base-commit: 74340842783beb0e0aff491680e77afe24f47d71
