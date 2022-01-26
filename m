@@ -1,70 +1,63 @@
-From: "Gregor Pogacnik" <1640719+fiksn@users.noreply.github.com>
+From: "kciredor" <kciredor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: upgrade hardened kernel (CVE-2022-0185)
-Date: Wed, 26 Jan 2022 16:29:33 +0000
-Message-ID: <156875.patch.a86365b05576@nixpkgs.nixlore.dev>
-In-Reply-To: <156875@nixpkgs.nixlore.dev>
-References: <156875@nixpkgs.nixlore.dev>
+Subject: Ropper should be a python package, not python application
+Date: Wed, 26 Jan 2022 16:29:58 +0000
+Message-ID: <156876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156875/commits/a86365b05576776e279d823ffcc72f3511b2d9b8
-X-GitHub-Login: fiksn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156876
+X-GitHub-Login: kciredor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5.4.172 -> 5.4.173, 5.10.92 -> 5.10.93, 5.15.15 -> 5.15.16
----
- .../linux/kernel/hardened/patches.json        | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+### Describe the bug
+Ropper can be used as a CLI tool, but also as a python module. For example gef, a gdb extension does this.
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 9d90c0cf02b3..43bc291ede2f 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -22,31 +22,31 @@
-     "5.10": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.10.92-hardened1.patch",
--            "sha256": "08vhk7vzwd9r76mphyphc5n718kdpg3l2i0smrr92w5mx19pvs8g",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.92-hardened1/linux-hardened-5.10.92-hardened1.patch"
-+            "name": "linux-hardened-5.10.93-hardened1.patch",
-+            "sha256": "0ka3vnd1pwdjkz10hpn4jpxbg6s00kf5jj47847vhbi7fmbgvbg5",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.93-hardened1/linux-hardened-5.10.93-hardened1.patch"
-         },
--        "sha256": "0lmvdskxk1r18p6rn2dhw23wj8g3a8blar6xn5x1sgqxln006xfm",
--        "version": "5.10.92"
-+        "sha256": "1jxv7can60rc5i2yjgj8frcjvwi1jnba1jl8i3070xmb1d1qqy56",
-+        "version": "5.10.93"
-     },
-     "5.15": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.15.15-hardened1.patch",
--            "sha256": "0js9fz2xx8gshxb5dc6ycmgycmcfqpxdkbpbmx92d397qdnj0460",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.15.15-hardened1/linux-hardened-5.15.15-hardened1.patch"
-+            "name": "linux-hardened-5.15.16-hardened1.patch",
-+            "sha256": "0a8cdxw2s0jr39j072pn7xr5j8zfdmrbsfl5rbvcjqrfnj4ijc15",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.15.16-hardened1/linux-hardened-5.15.16-hardened1.patch"
-         },
--        "sha256": "0nisr3i9sxpp0s25wg6sb45287l0v9vmsgnz6d4igbvih37mfg0x",
--        "version": "5.15.15"
-+        "sha256": "150pzxra564z9xaaclmbbd29x4x9il8y78zz7szi50lzx0a0l2ms",
-+        "version": "5.15.16"
-     },
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.172-hardened1.patch",
--            "sha256": "124l2b3km1278dc4lgm35f50jfxnbdia1127j27w3b3dhs37baw9",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.172-hardened1/linux-hardened-5.4.172-hardened1.patch"
-+            "name": "linux-hardened-5.4.173-hardened1.patch",
-+            "sha256": "1zpczgxyh76lazsjgf7n1872aayaxg660x6phyr6db667wa8x3r4",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.173-hardened1/linux-hardened-5.4.173-hardened1.patch"
-         },
--        "sha256": "1r3ci123dmijk0n3z91xqri89rbvnk51hd9d4q430ag8cw5qk7mi",
--        "version": "5.4.172"
-+        "sha256": "0ff2jvwxj55547wvwp94a8bsd610s72906d4nsyhiirrn9sy5s4r",
-+        "version": "5.4.173"
-     }
- }
+The [ropper](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/ropper/default.nix) derivation is buildPythonApplication based which makes this problematic. A good example is [goobook](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/goobook/default.nix) which uses buildPythonModule. For goobook, both `import goobook` from python _and_ `$ goobook`  from your shell works.
+
+I have not invented this principle, it's documented here :-) https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#topythonapplication-function-topythonapplication-function
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+Partial of my configuration.nix:
+```
+environment.systemPackages = with pkgs; [
+  (python39.withPackages(ps: with ps; [
+    pip
+
+    ropper
+  ]))
+];
+```
+
+### Expected behavior
+I can `import ropper` from a python console _and_ I can run ropper from the cli because it ends up in my PATH.
+
+### Additional context
+(FYI, additionally, if you install it like I do using the withPackages clause, the current derivation does not add ropper to your PATH. You have to install it as a separate package like python39Packages.ropper.)
+
+### Notify maintainers
+@bennofs
+@FRidh
+@r-ryantm
+@artemist
+@marsam
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.0, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"home-manager-21.11, nixos-21.11.335391.77aa71f66fd, nixos-hardware, nixos-unstable-22.05pre347261.6d8215281b2, nur"`
+ - channels(kciredor): `"home-manager-21.11, nixos-hardware, nixos-unstable-22.05pre343944.ff377a78794, nur"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/156876
