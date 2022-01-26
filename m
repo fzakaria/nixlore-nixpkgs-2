@@ -1,36 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zprint: 1.2.0 -> 1.2.1
-Date: Wed, 26 Jan 2022 18:14:01 +0000
-Message-ID: <156887.patch.410e0cd92039@nixpkgs.nixlore.dev>
-In-Reply-To: <156887@nixpkgs.nixlore.dev>
-References: <156887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: better check that withPerl=false prevents perl reference
+Date: Wed, 26 Jan 2022 18:19:11 +0000
+Message-ID: <156776.rc792919216@nixpkgs.nixlore.dev>
+In-Reply-To: <156776.rc792464416@nixpkgs.nixlore.dev>
+References: <156776@nixpkgs.nixlore.dev> <156776.rc792464416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156887/commits/410e0cd920399f0c95a0018db58d14104b5b9556
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156776#discussion_r792919216
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/zprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -163,6 +158,17 @@ let
+> [...]
+> +      substituteInPlace $bin/bin/c_rehash --replace ${buildPackages.perl}/bin/perl "/usr/bin/env perl"
+> +      substituteInPlace $bin/bin/c_rehash --replace ${perl}/bin/perl "/usr/bin/env perl"
+> +
+> +      # Check to make sure the bin output doesn't depend on perl
+> +      if grep -r '${buildPackages.perl}' $bin; then
+> +        echo "Found an erroneous dependency on perl in bin output ^^^" >&2
+> +        exit 1
+> +      fi
 
-diff --git a/pkgs/development/tools/zprint/default.nix b/pkgs/development/tools/zprint/default.nix
-index d28574637a14..41c2522dd01f 100644
---- a/pkgs/development/tools/zprint/default.nix
-+++ b/pkgs/development/tools/zprint/default.nix
-@@ -2,11 +2,11 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "zprint";
--  version = "1.2.0";
-+  version = "1.2.1";
- 
-   src = fetchurl {
-     url = "https://github.com/kkinnear/${pname}/releases/download/${version}/${pname}-filter-${version}";
--    sha256 = "sha256-av1DsTijNzLdnBjTF2fEFqEM/X2VUVFvNuC09ikeDGM=";
-+    sha256 = "sha256-yC3ByAmR0btaWZQj8n9ITyOAw+wgsmSfNE0Q3QSdzqo=";
-   };
- 
-   extraNativeImageBuildArgs = [
+> It's not quite a copy-paste because this one concerns the `bin` output rather than the main output.
+
+Even more reason to look into that, so that the difference is either highlighted or that the windows version might be outdated and should be using $bin as well.
+
+> I looked into `disallowedReferences` and it seems like it only works on main outputs. So I could use it on the first check, but then I'd still need a grep for the second check, which I think would be more confusing than the current code.
+
+This test shows that's not true:
+```nix
+with import <nixpkgs> {};
+
+stdenv.mkDerivation {
+  name = "test";
+
+  outputs = [ "out" "foo" "bar" ];
+  buildCommand = ''
+    mkdir -p "$out" "$foo" "$bar"
+    echo "${perl}" > "$bar/baz"
+  '';
+
+  disallowedReferences = [ perl ];
+}
+```
+Fails with
+```
+error: output '/nix/store/gfsy34z2ikkj5hchdngi969qwmy574kr-test-bar' is not allowed to refer to the following paths:
+         /nix/store/1xjwb0bd02n1y621mjqani68kh6n6gig-perl-5.34.0
+```
