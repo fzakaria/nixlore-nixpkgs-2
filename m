@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Shell is slow to start
-Date: Wed, 26 Jan 2022 12:01:42 +0000
-Message-ID: <156830.c1022134127@nixpkgs.nixlore.dev>
-In-Reply-To: <156830@nixpkgs.nixlore.dev>
-References: <156830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [21.11] go: 1.17.3 -> 1.17.5
+Date: Wed, 26 Jan 2022 12:06:39 +0000
+Message-ID: <156848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156830#issuecomment-1022134127
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156848
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I scanned through the log quickly and I see some crashes. Taking core dumps might slow down the system a bit. And also several weird daemons – depending how well their systemd services are written (e.g. what they depend on), that might possibly affect startup too.
+###### Motivation for this change
+Fix #155325
+
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156848
+base-commit: b3d86c56c786ad9530f1400adbd4dfac3c42877b
