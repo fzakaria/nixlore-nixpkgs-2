@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-files: 6.1.1 -> 6.1.2
-Date: Wed, 26 Jan 2022 13:01:16 +0000
-Message-ID: <156801.merged.1643202076@nixpkgs.nixlore.dev>
-In-Reply-To: <156801@nixpkgs.nixlore.dev>
-References: <156801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests: fix #146169
+Date: Wed, 26 Jan 2022 13:02:40 +0000
+Message-ID: <156697.c1022176740@nixpkgs.nixlore.dev>
+In-Reply-To: <156697@nixpkgs.nixlore.dev>
+References: <156697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156801
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156697#issuecomment-1022176740
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e722007bf05802573b41701c49da6c8814878171.
+@ofborg test nat.firewall-conntrack networking.scripted.sit networking.networkd.virtual networking.scripted.dhcpSimple firewall firefox networking.scripted.macvlan proxy firefox-esr sddm.default boot.uefiCdrom networking.scripted.static networking.scripted.routes installer.lvm networking.networkd.vlan containers-imperative boot.biosUsb xfce networking.networkd.dhcpOneIf installer.simpleUefiSystemdBoot keymap.qwertz gnome-xorg shadow networking.networkd.macvlan networking.networkd.routes
