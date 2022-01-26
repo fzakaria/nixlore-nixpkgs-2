@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 109: bundler-2.1.4: 1 advisory [7.3]
-Date: Wed, 26 Jan 2022 12:10:12 +0000
-Message-ID: <150676.closed.1643199012@nixpkgs.nixlore.dev>
-In-Reply-To: <150676@nixpkgs.nixlore.dev>
-References: <150676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wscat: init at 5.2.0
+Date: Wed, 26 Jan 2022 17:25:21 +0000
+Message-ID: <150943.c1022422091@nixpkgs.nixlore.dev>
+In-Reply-To: <150943@nixpkgs.nixlore.dev>
+References: <150943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150676
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150943#issuecomment-1022422091
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg test thelounge
