@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] online-judge-tools: init at 11.5.1
-Date: Mon, 24 Jan 2022 23:39:32 +0000
-Message-ID: <146267.r861634867@nixpkgs.nixlore.dev>
-In-Reply-To: <146267@nixpkgs.nixlore.dev>
-References: <146267@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build interactive test driver anymore
+Date: Wed, 26 Jan 2022 19:25:00 +0000
+Message-ID: <146169.closed.1643225100@nixpkgs.nixlore.dev>
+In-Reply-To: <146169@nixpkgs.nixlore.dev>
+References: <146169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146267#pullrequestreview-861634867
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146169
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 146267 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- online-judge-tools (python39Packages.online-judge-tools)
-- python310Packages.online-judge-api-client
-- python310Packages.online-judge-tools
-- python39Packages.online-judge-api-client
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Closed.
