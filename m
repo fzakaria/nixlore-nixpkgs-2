@@ -1,13 +1,13 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xdg-portals: add portals to systemPackages
-Date: Wed, 26 Jan 2022 10:42:10 +0000
-Message-ID: <148344.rc792510067@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jan 2022 11:53:41 +0000
+Message-ID: <148344.rc792561615@nixpkgs.nixlore.dev>
 In-Reply-To: <148344.rc780834785@nixpkgs.nixlore.dev>
 References: <148344@nixpkgs.nixlore.dev> <148344.rc780834785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#discussion_r792510067
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344#discussion_r792561615
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # see https://github.com/NixOS/nixpkgs/issues/145174
 > +        XDG_DATA_DIRS = [ "${joinedPortals}/share" ];
 
-does it really need the `environment.pathsToLink` since that is in the `joinedPortals` env already?
+I would expect the system-wide `buildEnv` to consider `joinedPortals` a package like any other so I would think so (still with the DEs’ `/share` caveat).
