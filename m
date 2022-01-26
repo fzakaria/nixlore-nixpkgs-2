@@ -1,46 +1,70 @@
-From: "fiksn" <fiksn@users.noreply.github.com>
+From: "Gregor Pogacnik" <1640719+fiksn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: upgrade hardened kernel 5.x (CVE-2022-0185)
-Date: Wed, 26 Jan 2022 16:29:32 +0000
-Message-ID: <156875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: upgrade hardened kernel (CVE-2022-0185)
+Date: Wed, 26 Jan 2022 16:29:33 +0000
+Message-ID: <156875.patch.a86365b05576@nixpkgs.nixlore.dev>
+In-Reply-To: <156875@nixpkgs.nixlore.dev>
+References: <156875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156875/commits/a86365b05576776e279d823ffcc72f3511b2d9b8
 X-GitHub-Login: fiksn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 5.4.172 -> 5.4.173, 5.10.92 -> 5.10.93, 5.15.15 -> 5.15.16
-
-###### Motivation for this change
-Hardened Linux kernel on my machine is still vulnerable despite https://github.com/NixOS/nixpkgs/commit/6c1f8548a278f3b8ae0c8a8f8d3089bcf3e696fa
-
-Mentioned this in https://discourse.nixos.org/t/cve-2022-0185-and-hardened-kernel/17346
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux (note that I tried just 5.10.93)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC: @TredwellGit
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156875
-base-commit: 89de95e632542e5298367ef39fc5fa32c8b4e532
+ .../linux/kernel/hardened/patches.json        | 30 +++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index 9d90c0cf02b3..43bc291ede2f 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -22,31 +22,31 @@
+     "5.10": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-5.10.92-hardened1.patch",
+-            "sha256": "08vhk7vzwd9r76mphyphc5n718kdpg3l2i0smrr92w5mx19pvs8g",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.92-hardened1/linux-hardened-5.10.92-hardened1.patch"
++            "name": "linux-hardened-5.10.93-hardened1.patch",
++            "sha256": "0ka3vnd1pwdjkz10hpn4jpxbg6s00kf5jj47847vhbi7fmbgvbg5",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.93-hardened1/linux-hardened-5.10.93-hardened1.patch"
+         },
+-        "sha256": "0lmvdskxk1r18p6rn2dhw23wj8g3a8blar6xn5x1sgqxln006xfm",
+-        "version": "5.10.92"
++        "sha256": "1jxv7can60rc5i2yjgj8frcjvwi1jnba1jl8i3070xmb1d1qqy56",
++        "version": "5.10.93"
+     },
+     "5.15": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-5.15.15-hardened1.patch",
+-            "sha256": "0js9fz2xx8gshxb5dc6ycmgycmcfqpxdkbpbmx92d397qdnj0460",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.15.15-hardened1/linux-hardened-5.15.15-hardened1.patch"
++            "name": "linux-hardened-5.15.16-hardened1.patch",
++            "sha256": "0a8cdxw2s0jr39j072pn7xr5j8zfdmrbsfl5rbvcjqrfnj4ijc15",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.15.16-hardened1/linux-hardened-5.15.16-hardened1.patch"
+         },
+-        "sha256": "0nisr3i9sxpp0s25wg6sb45287l0v9vmsgnz6d4igbvih37mfg0x",
+-        "version": "5.15.15"
++        "sha256": "150pzxra564z9xaaclmbbd29x4x9il8y78zz7szi50lzx0a0l2ms",
++        "version": "5.15.16"
+     },
+     "5.4": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-5.4.172-hardened1.patch",
+-            "sha256": "124l2b3km1278dc4lgm35f50jfxnbdia1127j27w3b3dhs37baw9",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.172-hardened1/linux-hardened-5.4.172-hardened1.patch"
++            "name": "linux-hardened-5.4.173-hardened1.patch",
++            "sha256": "1zpczgxyh76lazsjgf7n1872aayaxg660x6phyr6db667wa8x3r4",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.173-hardened1/linux-hardened-5.4.173-hardened1.patch"
+         },
+-        "sha256": "1r3ci123dmijk0n3z91xqri89rbvnk51hd9d4q430ag8cw5qk7mi",
+-        "version": "5.4.172"
++        "sha256": "0ff2jvwxj55547wvwp94a8bsd610s72906d4nsyhiirrn9sy5s4r",
++        "version": "5.4.173"
+     }
+ }
