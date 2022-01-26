@@ -1,44 +1,51 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rng-tools: fix path to opensc-pkcs11 shared lib
-Date: Wed, 26 Jan 2022 18:40:22 +0000
-Message-ID: <156889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rng-tools: fix path to opensc-pkcs11.so
+Date: Wed, 26 Jan 2022 18:40:23 +0000
+Message-ID: <156889.patch.96e055fba48d@nixpkgs.nixlore.dev>
+In-Reply-To: <156889@nixpkgs.nixlore.dev>
+References: <156889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156889/commits/96e055fba48de677035da731594a38faa7a9e277
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changes upstream made the patching on rngd.c irrelevant
-See previous comments in #156730 which raised the issue.
-The configure script hardcoded paths to `/usr/lib` or `/usr/lib64` depending on the underlying platform.
-Since we don't use those paths we have to either patch the configure script or pass it to make.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156889
-base-commit: d9d3e383fc57f4ca03b3306ca44ce592d00d1dbe
+ pkgs/tools/security/rng-tools/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/security/rng-tools/default.nix b/pkgs/tools/security/rng-tools/default.nix
+index 76aea2bbd514..47bf2c8297f8 100644
+--- a/pkgs/tools/security/rng-tools/default.nix
++++ b/pkgs/tools/security/rng-tools/default.nix
+@@ -23,13 +23,6 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-qheJaeVX2zuv0mvKEd6wcbSHFjiJE0t5hVCJiRSKm3M=";
+   };
+ 
+-  postPatch = ''
+-    ${optionalString withPkcs11 ''
+-      substituteInPlace rngd.c \
+-        --replace /usr/lib64/opensc-pkcs11.so ${opensc}/lib/opensc-pkcs11.so
+-    ''}
+-  '';
+-
+   nativeBuildInputs = [ autoreconfHook libtool pkg-config ];
+ 
+   configureFlags = [
+@@ -49,8 +42,11 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  # For cross-compilation
+-  makeFlags = [ "AR:=$(AR)" ];
++  makeFlags = [
++    "AR:=$(AR)" # For cross-compilation
++  ] ++ optionals (withPkcs11) [
++    "PKCS11_ENGINE=${opensc}/lib/opensc-pkcs11.so" # Overrides configure script paths
++  ];
+ 
+   doCheck = true;
+   preCheck = "patchShebangs tests/*.sh";
