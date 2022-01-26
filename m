@@ -1,39 +1,50 @@
-From: "dinkopehar" <dinkopehar@users.noreply.github.com>
+From: "Dinko Pehar" <dinko.pehar@neuralegion.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_crystal:_1.2.2_=E2=86=92_1.3.2?=
-Date: Wed, 26 Jan 2022 17:09:12 +0000
-Message-ID: <156882@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_crystal:_1.2.2_=E2=86=92_1.3.2?=
+Date: Wed, 26 Jan 2022 17:09:13 +0000
+Message-ID: <156882.patch.a3fa626077d8@nixpkgs.nixlore.dev>
+In-Reply-To: <156882@nixpkgs.nixlore.dev>
+References: <156882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156882/commits/a3fa626077d8ce6e657f8fdfb65e4209e5a817e9
 X-GitHub-Login: dinkopehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156882
-base-commit: f9a214044be750fb8e186b21e4dbe90ad2e2c0b2
+ pkgs/development/compilers/crystal/default.nix | 8 +++++++-
+ pkgs/top-level/all-packages.nix                | 1 +
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+index 330cf851ab1b..18bd1b1a8206 100644
+--- a/pkgs/development/compilers/crystal/default.nix
++++ b/pkgs/development/compilers/crystal/default.nix
+@@ -241,7 +241,13 @@ rec {
+     binary = crystal_1_1;
+   };
+ 
+-  crystal = crystal_1_2;
++  crystal_1_3 = generic {
++    version = "1.3.2";
++    sha256 = "sha256-dX7WPrtVs4emGUP4Vixl4U20pKfZm2CEnSd/t/iKxxw=";
++    binary = crystal_1_2;
++  };
++
++  crystal = crystal_1_3;
+ 
+   crystal2nix = callPackage ./crystal2nix.nix { };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 387c26cdbe96..f170040c56b2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11775,6 +11775,7 @@ with pkgs;
+     crystal_1_0
+     crystal_1_1
+     crystal_1_2
++    crystal_1_3
+     crystal;
+ 
+   crystal2nix = callPackage ../development/compilers/crystal2nix { };
