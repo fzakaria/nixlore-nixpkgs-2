@@ -1,15 +1,21 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/polkit: don't enable by default
-Date: Wed, 26 Jan 2022 14:22:46 +0000
-Message-ID: <156858.c1022243958@nixpkgs.nixlore.dev>
-In-Reply-To: <156858@nixpkgs.nixlore.dev>
-References: <156858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trse: init at 0.13.337
+Date: Wed, 26 Jan 2022 14:23:00 +0000
+Message-ID: <156846.c1022244135@nixpkgs.nixlore.dev>
+In-Reply-To: <156846@nixpkgs.nixlore.dev>
+References: <156846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156858#issuecomment-1022243958
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156846#issuecomment-1022244135
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or remove the assertion? The commit that introduces it mentions that the xession script calls `systemd-inhibit` but I can't find that in the nixos/ tree
+Result of `nixpkgs-review pr 156846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- trse (libsForQt5.trse)
+- libsForQt512.trse
+- libsForQt514.trse
