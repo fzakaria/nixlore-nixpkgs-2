@@ -1,42 +1,51 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] commitizen: 2.20.3 -> 2.20.4
-Date: Wed, 26 Jan 2022 07:25:59 +0000
-Message-ID: <156820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] commitizen: 2.20.3 -> 2.20.4
+Date: Wed, 26 Jan 2022 07:26:00 +0000
+Message-ID: <156820.patch.0293eab6735b@nixpkgs.nixlore.dev>
+In-Reply-To: <156820@nixpkgs.nixlore.dev>
+References: <156820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156820/commits/0293eab6735becf69d1961770d552ab81ee828d5
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- commitizen: 2.20.3 -> 2.20.4
-- commitizen: enable some tests
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156820
-base-commit: 0072957c7e6e129da972c83f3648057084600760
+ pkgs/applications/version-management/commitizen/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
+index fddffe6d198d..0d9e987092a0 100644
+--- a/pkgs/applications/version-management/commitizen/default.nix
++++ b/pkgs/applications/version-management/commitizen/default.nix
+@@ -11,17 +11,18 @@
+ , pyyaml
+ , argcomplete
+ , typing-extensions
++, packaging
+ }:
+ 
+ buildPythonApplication rec {
+   pname = "commitizen";
+-  version = "2.20.3";
++  version = "2.20.4";
+ 
+   src = fetchFromGitHub {
+     owner = "commitizen-tools";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-rAm2GTRxZIHQmn/FM0IwwH/2h+oOvzGmeVr5xkvD/zA=";
++    sha256 = "sha256-2DhWiUAkAkyNxYB1CGzUB2nGZeCWvFqSztrxasUPSXw=";
+   };
+ 
+   format = "pyproject";
+@@ -38,6 +39,7 @@ buildPythonApplication rec {
+     pyyaml
+     argcomplete
+     typing-extensions
++    packaging
+   ];
+ 
+   meta = with lib; {
