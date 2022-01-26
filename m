@@ -1,15 +1,19 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests: fix #146169
-Date: Wed, 26 Jan 2022 13:02:40 +0000
-Message-ID: <156697.c1022176740@nixpkgs.nixlore.dev>
-In-Reply-To: <156697@nixpkgs.nixlore.dev>
-References: <156697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: fix local privilege escalation in pkexec
+Date: Wed, 26 Jan 2022 13:05:11 +0000
+Message-ID: <156750.c1022178624@nixpkgs.nixlore.dev>
+In-Reply-To: <156750@nixpkgs.nixlore.dev>
+References: <156750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156697#issuecomment-1022176740
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156750#issuecomment-1022178624
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nat.firewall-conntrack networking.scripted.sit networking.networkd.virtual networking.scripted.dhcpSimple firewall firefox networking.scripted.macvlan proxy firefox-esr sddm.default boot.uefiCdrom networking.scripted.static networking.scripted.routes installer.lvm networking.networkd.vlan containers-imperative boot.biosUsb xfce networking.networkd.dhcpOneIf installer.simpleUefiSystemdBoot keymap.qwertz gnome-xorg shadow networking.networkd.macvlan networking.networkd.routes
+> Can be backported to nixos-21.05?
+
+NixOS 21.05 has reached its end-of-life around new years. That is when we stopped backporting security patches. Backporting polkit now and ignoring every security issue that affects 21.05 would provide weird security guarantees, which is why I oppose that scenario.
+
+If you are still on NixOS 21.05 I recommend upgrading as soon as possible, in the meantime you can either disable polkit if you don't need it (`security.polkit.enable`) or use an overlay to apply this patch.
