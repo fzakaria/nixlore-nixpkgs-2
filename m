@@ -1,20 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.12.0 -> 0.13.0
-Date: Wed, 26 Jan 2022 18:51:46 +0000
-Message-ID: <156849.c1022492740@nixpkgs.nixlore.dev>
-In-Reply-To: <156849@nixpkgs.nixlore.dev>
-References: <156849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rng-tools: fix path to opensc-pkcs11 shared lib
+Date: Wed, 26 Jan 2022 18:57:11 +0000
+Message-ID: <156889.c1022496975@nixpkgs.nixlore.dev>
+In-Reply-To: <156889@nixpkgs.nixlore.dev>
+References: <156889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156849#issuecomment-1022492740
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156889#issuecomment-1022496975
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 156849` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- openai (python39Packages.openai)
-- python310Packages.openai
+How about removing the `withPkcs11` argument and instead replacing it with something like `opensc != null`, since with your code setting `opensc` to `null` and `withPkcs11` to `false` would no longer work properly. Alternatively you could add the make flag only if `withPkcs11` is `true`.
