@@ -1,17 +1,15 @@
-From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-homed support
-Date: Fri, 21 Jan 2022 19:54:12 +0000
-Message-ID: <91243.c1018814269@nixpkgs.nixlore.dev>
-In-Reply-To: <91243@nixpkgs.nixlore.dev>
-References: <91243@nixpkgs.nixlore.dev>
+Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
+Date: Wed, 26 Jan 2022 20:54:09 +0000
+Message-ID: <91218.c1022593144@nixpkgs.nixlore.dev>
+In-Reply-To: <91218@nixpkgs.nixlore.dev>
+References: <91218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91243#issuecomment-1018814269
-X-GitHub-Login: VTimofeenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-1022593144
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this not inherently incompatible with declarative management in NixOS?
-
-If I understand correctly, users.mutableUsers can already be set to allow non-declarative user management. Perhaps it would be possible to declare that a specific user is being managed through homed.
+Someone please check if this is still an issue with the final revision of #148344 that just landed in master. The merged version fixes Firefox and OBS on plasma wayland for me but I don't use any chrome variant that I could test with.
