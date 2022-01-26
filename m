@@ -1,15 +1,19 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tetrio does not install
-Date: Wed, 26 Jan 2022 01:39:26 +0000
-Message-ID: <156686.c1021773920@nixpkgs.nixlore.dev>
-In-Reply-To: <156686@nixpkgs.nixlore.dev>
-References: <156686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.24.1 -> 0.25.3
+Date: Wed, 26 Jan 2022 01:42:59 +0000
+Message-ID: <156627.c1021775343@nixpkgs.nixlore.dev>
+In-Reply-To: <156627@nixpkgs.nixlore.dev>
+References: <156627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156686#issuecomment-1021773920
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156627#issuecomment-1021775343
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, it looks like I accidentally used a non-direct download link for the source. It also looks like audio is broken, so I'll start a PR soon.
+@bobby285271 Thanks for noticing this. I should have noticed it. Bumping this package had been straight forward until now.
+
+Error in logs did not clarify problem much to me.
+
+Would be nice if someone more experienced w/ Go would provide feedback. Suggestions?
