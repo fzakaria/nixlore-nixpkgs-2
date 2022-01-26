@@ -1,35 +1,23 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] breitbandmessung: throw later for unsupported systems
-Date: Wed, 26 Jan 2022 13:08:39 +0000
-Message-ID: <156855.patch.e533f9d3b2f2@nixpkgs.nixlore.dev>
-In-Reply-To: <156855@nixpkgs.nixlore.dev>
-References: <156855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: fix local privilege escalation in pkexec
+Date: Wed, 26 Jan 2022 13:13:49 +0000
+Message-ID: <156750.c1022185575@nixpkgs.nixlore.dev>
+In-Reply-To: <156750@nixpkgs.nixlore.dev>
+References: <156750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156855/commits/e533f9d3b2f2c0d578c935741674d72a7a1ecee2
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156750#issuecomment-1022185575
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will provide at least the `name` and `meta` attributes when
-evaluating on such a system. `meta.platforms` and therefore
-`meta.broken` can then be used to determine if the package can be
-evaluated further.
----
- pkgs/applications/networking/breitbandmessung/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Managed to exploit the vulnerability, and this patch appears to fix it for me. On sidenote, I think adding a requirement that `argc >= 1` to `wrapper.c` could make sense, and I think I will do that in another pull request.
 
-diff --git a/pkgs/applications/networking/breitbandmessung/default.nix b/pkgs/applications/networking/breitbandmessung/default.nix
-index 2a57379d9916..31f33be38670 100644
---- a/pkgs/applications/networking/breitbandmessung/default.nix
-+++ b/pkgs/applications/networking/breitbandmessung/default.nix
-@@ -135,7 +135,7 @@ let
-     };
- 
-     aarch64-darwin = x86_64-darwin;
--  }.${system} or (throw "Unsupported system: ${system}");
-+  }.${system} or { src = throw "Unsupported system: ${system}"; };
- in
- stdenv.mkDerivation ({
-   pname = "breitbandmessung";
+
+There is also an effort to resolve this kind of issue in the kernel.
+
+v1 https://lore.kernel.org/lkml/20220126043947.10058-1-ariadne@dereferenced.org/T/
+v2 https://lore.kernel.org/lkml/20220126114447.25776-1-ariadne@dereferenced.org/T/
+
+via https://twitter.com/ariadneconill/status/1486199140929490949
