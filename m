@@ -1,15 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rng-tools: fix path to opensc-pkcs11 shared lib
-Date: Wed, 26 Jan 2022 19:50:10 +0000
-Message-ID: <156889.c1022546075@nixpkgs.nixlore.dev>
-In-Reply-To: <156889@nixpkgs.nixlore.dev>
-References: <156889@nixpkgs.nixlore.dev>
+Subject: ZFS boot support is broken for Virtio drives with unassigned serial numbers
+Date: Wed, 26 Jan 2022 19:50:55 +0000
+Message-ID: <156897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156889#issuecomment-1022546075
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156897
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #156896 for `release-21.11`.
+Virtio drives w/o serial numbers aren't visible in `/dev/disk/by-id` but ZFS boot logic attempts to import zpools from `/dev/disk/by-id` only.
+
+Possibly other paths (e.g.  `/dev/disk/by-path`) should be tried too.
+
+An easy way to reproduce that would be to create a libvirt machine with one Virtio drive and unassigned serial number, install NixOS with ZFS support and try to boot.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/156897
