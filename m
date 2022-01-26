@@ -1,15 +1,15 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android MTP issue in KDE: org.kde.kmtpd5: No such file or directory
-Date: Wed, 26 Jan 2022 12:37:59 +0000
-Message-ID: <151397.c1022160091@nixpkgs.nixlore.dev>
-In-Reply-To: <151397@nixpkgs.nixlore.dev>
-References: <151397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] linux_lqx: 5.14.18 -> 5.15.16
+Date: Wed, 26 Jan 2022 13:45:42 +0000
+Message-ID: <151432.merged.1643204742@nixpkgs.nixlore.dev>
+In-Reply-To: <151432@nixpkgs.nixlore.dev>
+References: <151432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151397#issuecomment-1022160091
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151432
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fix https://github.com/NixOS/nixpkgs/pull/155405 works for me (a restart is required).
+Merged into master as 7d739f013fc5052935a3a581161924eb98c9658e.
