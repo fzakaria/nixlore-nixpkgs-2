@@ -1,15 +1,15 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] {id3lib,game-music-emu,mpd,a52dec,yabai,handbrake,cmus}: fix on aarch64-darwin
-Date: Tue, 25 Jan 2022 22:45:17 +0000
-Message-ID: <137942.c1021679116@nixpkgs.nixlore.dev>
-In-Reply-To: <137942@nixpkgs.nixlore.dev>
-References: <137942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-swag: 1.6.7 -> 1.7.1
+Date: Wed, 26 Jan 2022 04:36:58 +0000
+Message-ID: <137590.c1021854178@nixpkgs.nixlore.dev>
+In-Reply-To: <137590@nixpkgs.nixlore.dev>
+References: <137590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137942#issuecomment-1021679116
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137590#issuecomment-1021854178
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on this PR moving forward?
+superseded by #156811
