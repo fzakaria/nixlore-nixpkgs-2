@@ -1,17 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] colima: backport from unstable
-Date: Wed, 26 Jan 2022 16:50:13 +0000
-Message-ID: <156768.c1022389588@nixpkgs.nixlore.dev>
-In-Reply-To: <156768@nixpkgs.nixlore.dev>
-References: <156768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/polkit: don't enable by default
+Date: Wed, 26 Jan 2022 16:53:53 +0000
+Message-ID: <156858.c1022392657@nixpkgs.nixlore.dev>
+In-Reply-To: <156858@nixpkgs.nixlore.dev>
+References: <156858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156768#issuecomment-1022389588
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156858#issuecomment-1022392657
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @kalbasit: even though a warning occurs on command line that `lima` greater than 0.7.4 is required and current lima is 0.7.3 (as far as I could see), it works running a `hello-world` container.
-
-Thank you for checking @aaschmid. Since a warning is issued, I went ahead and ported over the two commits on master for lima. I don't think it's a good experience for users of the stable tree to get warnings about incompatible versions, plus the authors deemed an update is required.
+@primeos Not sure about the fix for the sway test. I don't see that sway strictly needs polkit, but the tests are not working without it. But maybe it's something in the tests requiring it?
