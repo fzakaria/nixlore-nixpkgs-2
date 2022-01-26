@@ -1,43 +1,37 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "fix hercules-ci-agent build"
-Date: Wed, 26 Jan 2022 00:26:43 +0000
-Message-ID: <156788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "fix hercules-ci-agent build"
+Date: Wed, 26 Jan 2022 00:26:44 +0000
+Message-ID: <156788.patch.0801312cef3b@nixpkgs.nixlore.dev>
+In-Reply-To: <156788@nixpkgs.nixlore.dev>
+References: <156788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156788/commits/0801312cef3bb50c0c0dbd17f25c846d618f2775
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tidy.
-
 The fix is not needed anymore.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit ef5324801ff835708615ac940c8d65c3e5089252.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156788
-base-commit: 238f504755691a942777f6ab2cad0b29ec158caa
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 371217aa753e..4fc26f4403b7 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1524,10 +1524,7 @@ self: super: {
+   # Upstream issue: https://github.com/haskell-servant/servant-swagger/issues/129
+   servant-swagger = dontCheck super.servant-swagger;
+ 
+-  # substituteInPlace: https://github.com/hercules-ci/hercules-ci-agent/issues/363
+-  hercules-ci-agent = overrideCabal { preConfigure = ''
+-    substituteInPlace hercules-ci-agent/Hercules/Agent/Cachix/Init.hs --replace "Cachix.Client.Env" "Cachix.Client.Version"
+-  ''; } (generateOptparseApplicativeCompletion "hercules-ci-agent" super.hercules-ci-agent);
++  hercules-ci-agent = generateOptparseApplicativeCompletion "hercules-ci-agent" super.hercules-ci-agent;
+ 
+   hercules-ci-cli = pkgs.lib.pipe super.hercules-ci-cli [
+     unmarkBroken
