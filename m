@@ -1,15 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minigalaxy: adds support for windows games
-Date: Tue, 25 Jan 2022 22:54:22 +0000
-Message-ID: <154238.c1021684492@nixpkgs.nixlore.dev>
-In-Reply-To: <154238@nixpkgs.nixlore.dev>
-References: <154238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linode-cli: 5.14.0 -> 5.14.0
+Date: Wed, 26 Jan 2022 04:04:26 +0000
+Message-ID: <154439.merged.1643169866@nixpkgs.nixlore.dev>
+In-Reply-To: <154439@nixpkgs.nixlore.dev>
+References: <154439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154238#issuecomment-1021684492
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154439
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-minigalaxy is really fast to rebuild because it's a few python files to bundle, I think we can afford rebuilding it entirely in case of change, a wrapper would just add more maintenance and complexity.
+Merged into master as 945ec499041db73043f745fad3b2a3a01e826081.
