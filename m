@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mfsch" <mfsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.huggingface-hub: 0.1.2 -> 0.4.0
-Date: Wed, 26 Jan 2022 19:32:19 +0000
-Message-ID: <156893.patch.6ad9e7d51b08@nixpkgs.nixlore.dev>
-In-Reply-To: <156893@nixpkgs.nixlore.dev>
-References: <156893@nixpkgs.nixlore.dev>
+Subject: NixOS update fails with empty `/etc/dbus-1/system.conf`
+Date: Wed, 26 Jan 2022 19:33:43 +0000
+Message-ID: <156894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156893/commits/6ad9e7d51b089612cd5c6740221656743183a5fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156894
+X-GitHub-Login: mfsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/huggingface-hub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index cf0b27c6c5b3..4bd80b1158be 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "huggingface-hub";
--  version = "0.1.2";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "huggingface_hub";
-     rev = "v${version}";
--    sha256 = "1pmi76vinwwn0bcxy5hj8pxhzqxdbzp0y3hsd631yyys01s0n6xd";
-+    sha256 = "1g3annhsnwhn9fr1281k2mdk43ly3a2736n1apsyzldsvin2xfdf";
-   };
- 
-   nativeBuildInputs = [ packaging ];
+Updating from `e84444b14cc` to `604c44137d9` hangs on my system when trying to switch to the new configuration. Booting into this configuration also causes issues with D-Bus not starting correctly.
+
+It appears that the D-Bus configuration files are not created correctly:
+
+```console
+~ » ls -hl /nix/var/nix/profiles/system-571-link/etc/dbus-1/
+total 20K
+-r--r--r-- 1 root root 7.3K Dec 31  1969 session.conf
+-r--r--r-- 1 root root 9.1K Dec 31  1969 system.conf
+~ » ls -hl /nix/var/nix/profiles/system-572-link/etc/dbus-1/
+total 0
+-r--r--r-- 1 root root 0 Dec 31  1969 session.conf
+-r--r--r-- 1 root root 0 Dec 31  1969 system.conf
+```
+
+I’m not sure if this is specific to my configuration (NixOS 21.11 on HP Elite Dragonfly Gen 1).
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.16, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(mfsch): `"nixpkgs-22.05pre343620.38bb3aeed96"`
+ - channels(root): `"nixos-21.11.335443.e84444b14cc"`
+ - nixpkgs: `/home/mfsch/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/156894
