@@ -1,38 +1,30 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] opentracker: unstable-2018-05-26 -> unstable-2021-08-23
-Date: Wed, 26 Jan 2022 01:38:29 +0000
-Message-ID: <156795.patch.ef489feafb42@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] opentracker: do not build unnecessary debug binary
+Date: Wed, 26 Jan 2022 01:38:30 +0000
+Message-ID: <156795.patch.4699dd6b0009@nixpkgs.nixlore.dev>
 In-Reply-To: <156795@nixpkgs.nixlore.dev>
 References: <156795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156795/commits/ef489feafb42e4873a8724dffb86f2fb9a621afd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156795/commits/4699dd6b00098c48717af6e1a114a73bdd5e7712
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/opentracker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/p2p/opentracker/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/networking/p2p/opentracker/default.nix b/pkgs/applications/networking/p2p/opentracker/default.nix
-index c1a6f616c1a4..822454611062 100644
+index 822454611062..aeb904f1af46 100644
 --- a/pkgs/applications/networking/p2p/opentracker/default.nix
 +++ b/pkgs/applications/networking/p2p/opentracker/default.nix
-@@ -2,12 +2,12 @@
+@@ -15,6 +15,7 @@ stdenv.mkDerivation {
+   makeFlags = [
+     "LIBOWFAT_HEADERS=${libowfat}/include/libowfat"
+     "LIBOWFAT_LIBRARY=${libowfat}/lib"
++    "opentracker"
+   ];
  
- stdenv.mkDerivation {
-   pname = "opentracker";
--  version = "unstable-2018-05-26";
-+  version = "unstable-2021-08-23";
- 
-   src = fetchgit {
-     url = "https://erdgeist.org/gitweb/opentracker";
--    rev = "6411f1567f64248b0d145493c2e61004d2822623";
--    sha256 = "110nfb6n4clykwdzpk54iccsfjawq0krjfqhg114i1z0ri5dyl8j";
-+    rev = "110868ec4ebe60521d5a4ced63feca6a1cf0aa2a";
-+    sha256 = "1cphy0r4yabwmm7bzpk7jk4fzdxxf9587ciqjmlf7k1vd5z2bqaa";
-   };
- 
-   buildInputs = [ libowfat zlib ];
+   installPhase = ''
