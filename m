@@ -1,40 +1,46 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vlc: patch for recent live555 versions
-Date: Wed, 26 Jan 2022 11:11:28 +0000
-Message-ID: <156834.patch.9f34ef819623@nixpkgs.nixlore.dev>
-In-Reply-To: <156834@nixpkgs.nixlore.dev>
-References: <156834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Switch GHC 9.0.2 and GHC 9.2.1 to bignum-native
+Date: Wed, 26 Jan 2022 11:13:01 +0000
+Message-ID: <156835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156834/commits/9f34ef81962389b8a07e968795c4417572a940fe
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156835
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ca07883f10fc464d5dd877defb72b9dd436af3ca)
----
- pkgs/applications/video/vlc/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index ce9a72aebf9a..064dc87d39f7 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -66,6 +66,16 @@ stdenv.mkDerivation rec {
-       url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/4250fe8f28c220d883db454cec2b2c76a07473eb/trunk/vlc-3.0.11.1-srt_1.4.2.patch";
-       sha256 = "53poWjZfwq/6l316sqiCp0AtcGweyXBntcLDFPSokHQ=";
-     })
-+    # patches to build with recent live555
-+    # upstream issue: https://code.videolan.org/videolan/vlc/-/issues/25473
-+    (fetchpatch {
-+      url = "https://code.videolan.org/videolan/vlc/uploads/3c84ea58d7b94d7a8d354eaffe4b7d55/0001-Get-addr-by-ref.-from-getConnectionEndpointAddress.patch";
-+      sha256 = "171d3qjl9a4dm13sqig3ra8s2zcr76wfnqz4ba4asg139cyc1axd";
-+    })
-+    (fetchpatch {
-+      url = "https://code.videolan.org/videolan/vlc/uploads/eb1c313d2d499b8a777314f789794f9d/0001-Add-lssl-and-lcrypto-to-liblive555_plugin_la_LIBADD.patch";
-+      sha256 = "0kyi8q2zn2ww148ngbia9c7qjgdrijf4jlvxyxgrj29cb5iy1kda";
-+    })
-   ];
- 
-   postPatch = ''
+###### Motivation for this change
+
+Neither of them support integer-simple anymore.
+
+fixes #153742
+
+###### Things done
+
+Copied the infrastructure from ghcHead for bignum-native to 902 and 921 and dropped integer-simple (which did not work).
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156835
+base-commit: 7a231870c558a99f1aa2905ac8931d4686af1d07
