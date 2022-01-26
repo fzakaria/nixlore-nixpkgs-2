@@ -1,15 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pydevccu: 0.1.0 -> 0.1.1
-Date: Wed, 26 Jan 2022 22:52:46 +0000
-Message-ID: <155804.closed.1643237566@nixpkgs.nixlore.dev>
-In-Reply-To: <155804@nixpkgs.nixlore.dev>
-References: <155804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.entrypoint2: 0.2.4 -> 1.0
+Date: Wed, 26 Jan 2022 22:54:56 +0000
+Message-ID: <155796.c1022677389@nixpkgs.nixlore.dev>
+In-Reply-To: <155796@nixpkgs.nixlore.dev>
+References: <155796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155796#issuecomment-1022677389
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 155796` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.entrypoint2
+- python310Packages.pyscreenshot
+- python39Packages.entrypoint2
+- python39Packages.pyscreenshot
