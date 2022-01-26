@@ -1,16 +1,21 @@
-From: "jqqqqqqqqqq" <jqqqqqqqqqq@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-v2ray-exporter: init at 0.6.0
-Date: Wed, 26 Jan 2022 04:50:53 +0000
-Message-ID: <156813.c1021858607@nixpkgs.nixlore.dev>
-In-Reply-To: <156813@nixpkgs.nixlore.dev>
-References: <156813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urlwatch: add jq
+Date: Wed, 26 Jan 2022 04:51:07 +0000
+Message-ID: <156569.r863109959@nixpkgs.nixlore.dev>
+In-Reply-To: <156569@nixpkgs.nixlore.dev>
+References: <156569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156813#issuecomment-1021858607
-X-GitHub-Login: jqqqqqqqqqq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156569#pullrequestreview-863109959
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is originally #130149
-cc @Ma27
+Approved.
+
+Seeing all that urlwatch-unrelated stuff in `propagatedBuildInputs` here, I cannot argue against adding `jq`. That said, I'm pondering whether there is not a better way to add libraries for hooks. As far as I'm concerned, I'm simply spawning subprocesses and have stopped worrying about Python a long time ago =) 
+
+https://p.krebsco.de/0525qq1
+
+Reviewed-by: 4z3 <4z3@users.noreply.github.com>
