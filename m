@@ -1,15 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tizonia-openmax-il: init at 0.22.0
-Date: Wed, 29 Dec 2021 22:04:40 +0000
-Message-ID: <98217.closed.1640815480@nixpkgs.nixlore.dev>
-In-Reply-To: <98217@nixpkgs.nixlore.dev>
-References: <98217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvswitch: remove LTS variant
+Date: Wed, 26 Jan 2022 22:32:12 +0000
+Message-ID: <98200.c1022664207@nixpkgs.nixlore.dev>
+In-Reply-To: <98200@nixpkgs.nixlore.dev>
+References: <98200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98217
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98200#issuecomment-1022664207
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This has a bunch of conflicts now and racoon was dropped in #156787
