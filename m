@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable FSL_MC_UAPI_SUPPORT
-Date: Fri, 21 Jan 2022 22:52:05 +0000
-Message-ID: <151140.c1018921798@nixpkgs.nixlore.dev>
-In-Reply-To: <151140@nixpkgs.nixlore.dev>
-References: <151140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vscode-with-extensions: allow extensions from user home
+Date: Wed, 26 Jan 2022 18:33:15 +0000
+Message-ID: <151219.c1022478851@nixpkgs.nixlore.dev>
+In-Reply-To: <151219@nixpkgs.nixlore.dev>
+References: <151219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151140#issuecomment-1018921798
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151219#issuecomment-1022478851
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-151140-to-release-21.11 origin/release-21.11
-cd .worktree/backport-151140-to-release-21.11
-git checkout -b backport-151140-to-release-21.11
-ancref=$(git merge-base 7cb82ec6149236f3655bd0fb269c41b55e4892fc 588db2a72006c620e337a8dda75033b0e873e831)
-git cherry-pick -x $ancref..588db2a72006c620e337a8dda75033b0e873e831
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/436
