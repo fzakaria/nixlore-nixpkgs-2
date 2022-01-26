@@ -1,15 +1,17 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests: fix #146169
-Date: Wed, 26 Jan 2022 11:17:45 +0000
-Message-ID: <156697.c1022103380@nixpkgs.nixlore.dev>
-In-Reply-To: <156697@nixpkgs.nixlore.dev>
-References: <156697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: switch to ffmpeg_5
+Date: Wed, 26 Jan 2022 11:18:38 +0000
+Message-ID: <156705.r863406659@nixpkgs.nixlore.dev>
+In-Reply-To: <156705@nixpkgs.nixlore.dev>
+References: <156705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156697#issuecomment-1022103380
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156705#pullrequestreview-863406659
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon boot.biosCdrom boot.uefiUsb networking.networkd.static latestKernel.login networking.networkd.dhcpSimple networking.networkd.sit env switchTest hibernate predictable-interface-names.predictable gnome networking.networkd.bridge networking.networkd.privacy plasma5 systemd-networkd-ipv6-prefix-delegation lightdm installer.simple installer.btrfsSimple installer.btrfsSubvols sway networking.networkd.link networking.scripted.privacy
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
