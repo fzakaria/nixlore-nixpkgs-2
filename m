@@ -1,31 +1,39 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadd-notification-center: 2022-04-20 -> 2022-11-07 and build from source
-Date: Wed, 26 Jan 2022 12:46:20 +0000
-Message-ID: <156621.rc792600949@nixpkgs.nixlore.dev>
-In-Reply-To: <156621.patch.c3853b4745ae@nixpkgs.nixlore.dev>
-References: <156621@nixpkgs.nixlore.dev> <156621.patch.c3853b4745ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] polkit: patch pkexec local privilege escalation (CVE-2021-4034)
+Date: Wed, 26 Jan 2022 12:51:18 +0000
+Message-ID: <156854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156621#discussion_r792600949
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156854
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/deadd-notification-center/default.nix b/pkgs/applications/misc/deadd-notification-center/default.nix
-> @@ -1,62 +1,61 @@
-> [...]
-> -, libxml2
-> -, fetchpatch
-> -}:
-> -stdenv.mkDerivation rec {
-> +{ mkDerivation, haskellPackages, fetchFromGitHub, lib, writeText }:
-> +
-> +let
-> +  systemd-service
+###### Motivation for this change
 
-~~It looks like upstream already provides a `systemd` user service: https://github.com/phuhl/linux_notification_center/blob/master/deadd-notification-center.service.in~~
+###### Things done
 
-~~You could use that instead.~~
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Sorry... I just noticed it isn't a very good unit at all. And not even a user unit. Ignore me :flushed:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156854
+base-commit: 555ff75b3e2ec8cff0598baa6def6cd88f380a8e
