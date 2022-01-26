@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rng-tools: fix path to opensc-pkcs11 shared lib
-Date: Wed, 26 Jan 2022 19:44:19 +0000
-Message-ID: <156889.merged.1643226259@nixpkgs.nixlore.dev>
-In-Reply-To: <156889@nixpkgs.nixlore.dev>
-References: <156889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 0.12.0 -> 0.13.0
+Date: Wed, 26 Jan 2022 19:49:56 +0000
+Message-ID: <156849.merged.1643226596@nixpkgs.nixlore.dev>
+In-Reply-To: <156849@nixpkgs.nixlore.dev>
+References: <156849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156889
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156849
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3095cedba1eb75da8b2ab0080cdab62e55f6595c.
+Merged into master as 0cb7ed30a0cee3ad534a0f1808b7edc90375372e.
