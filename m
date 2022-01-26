@@ -1,41 +1,15 @@
-From: "Martin Puppe" <dev@mpuppe.de>
+From: "puppe" <puppe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix invalid regular expression #156861
-Date: Wed, 26 Jan 2022 15:32:54 +0000
-Message-ID: <156867.patch.6a96992fe0d1@nixpkgs.nixlore.dev>
-In-Reply-To: <156867@nixpkgs.nixlore.dev>
-References: <156867@nixpkgs.nixlore.dev>
+Subject: Re: Invalid regular expression breaks kresd NixOS module
+Date: Wed, 26 Jan 2022 15:35:30 +0000
+Message-ID: <156861.c1022317057@nixpkgs.nixlore.dev>
+In-Reply-To: <156861@nixpkgs.nixlore.dev>
+References: <156861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156867/commits/6a96992fe0d1fd125684261c5a029e75e7820b4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156861#issuecomment-1022317057
 X-GitHub-Login: puppe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Empty parantheses are not supported in regular expressions on
-Darwin/macOS. The old regular expression produces an error during
-evaluation. This commit fixes that.
-
-Nix‘s `builtins.match` works with extend POSIX regular expressions. The
-specification for these regular expression states[^1] that the result
-for a left paranthesis immediately followed by a right paranthesis
-outside of a bracket expression is undefined.
-
-[^1]: https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap09.html#tag_09_04_03
----
- nixos/modules/services/networking/kresd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
-index 16011573f8bb..28b8be7a9a0d 100644
---- a/nixos/modules/services/networking/kresd.nix
-+++ b/nixos/modules/services/networking/kresd.nix
-@@ -9,7 +9,7 @@ let
-   # On Nix level we don't attempt to precisely validate the address specifications.
-   # The optional IPv6 scope spec comes *after* port, perhaps surprisingly.
-   mkListen = kind: addr: let
--    al_v4 = builtins.match "([0-9.]+):([0-9]+)()" addr;
-+    al_v4 = builtins.match "([0-9.]+):([0-9]+)($)" addr;
-     al_v6 = builtins.match "\\[(.+)]:([0-9]+)(%.*|$)" addr;
-     al_portOnly = builtins.match "([0-9]+)" addr;
-     al = findFirst (a: a != null)
+I submitted a pull request that should fix this. See #156867.
