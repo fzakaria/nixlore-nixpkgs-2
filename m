@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unrar: 6.1.3 -> 6.1.4
-Date: Wed, 26 Jan 2022 18:31:18 +0000
-Message-ID: <156749.merged.1643221878@nixpkgs.nixlore.dev>
-In-Reply-To: <156749@nixpkgs.nixlore.dev>
-References: <156749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pitch-black: init at unstable-2019-07-23
+Date: Wed, 26 Jan 2022 18:33:16 +0000
+Message-ID: <156622.c1022478855@nixpkgs.nixlore.dev>
+In-Reply-To: <156622@nixpkgs.nixlore.dev>
+References: <156622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156749
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156622#issuecomment-1022478855
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9d3e383fc57f4ca03b3306ca44ce592d00d1dbe.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/436
