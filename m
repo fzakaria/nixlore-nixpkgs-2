@@ -1,41 +1,48 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "wackbyte" <wackbyte@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tetrio-desktop: fix build and audio
-Date: Wed, 26 Jan 2022 01:53:47 +0000
-Message-ID: <156797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tetrio-desktop: fix build and audio
+Date: Wed, 26 Jan 2022 01:53:48 +0000
+Message-ID: <156797.patch.3d88b59e3e58@nixpkgs.nixlore.dev>
+In-Reply-To: <156797@nixpkgs.nixlore.dev>
+References: <156797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156797/commits/3d88b59e3e58665e57dbbc6cd583c21ae7176186
 X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changes the source to a direct download as builds were broken and adds `libpulseaudio` to the library path so the audio works properly. Should fix #156686.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changes the source to a direct download and adds libpulseaudio to the library path
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156797
-base-commit: 8fd3da81873b6cef33b9267b2dbffb15efa0017c
+ pkgs/games/tetrio-desktop/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/tetrio-desktop/default.nix b/pkgs/games/tetrio-desktop/default.nix
+index c700aba72fc9..93d80314c661 100644
+--- a/pkgs/games/tetrio-desktop/default.nix
++++ b/pkgs/games/tetrio-desktop/default.nix
+@@ -4,6 +4,7 @@
+ , autoPatchelfHook
+ , alsa-lib
+ , cups
++, libpulseaudio
+ , libX11
+ , libXScrnSaver
+ , libXtst
+@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
+   version = "8.0.0";
+ 
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20211130172544/https://tetr.io/about/desktop/builds/TETR.IO%20Setup.deb";
++    url = "https://web.archive.org/web/20211228025517if_/https://tetr.io/about/desktop/builds/TETR.IO%20Setup.deb";
+     name = "tetrio-desktop.deb";
+     sha256 = "1nlblfhrph4cw8rpic9icrs78mzrxyskl7ggyy2i8bk9i07i21xf";
+   };
+@@ -43,6 +44,7 @@ stdenv.mkDerivation rec {
+   libPath = lib.makeLibraryPath [
+     alsa-lib
+     cups
++    libpulseaudio
+     libX11
+     libXScrnSaver
+     libXtst
