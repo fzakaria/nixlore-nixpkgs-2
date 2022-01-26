@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/polkit: don't enable by default
-Date: Wed, 26 Jan 2022 14:13:07 +0000
-Message-ID: <156858.c1022235221@nixpkgs.nixlore.dev>
-In-Reply-To: <156858@nixpkgs.nixlore.dev>
-References: <156858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.qcengine: 0.21.0 -> 0.22.0
+Date: Wed, 26 Jan 2022 14:13:58 +0000
+Message-ID: <156859.r863595680@nixpkgs.nixlore.dev>
+In-Reply-To: <156859@nixpkgs.nixlore.dev>
+References: <156859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156858#issuecomment-1022235221
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156859#pullrequestreview-863595680
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofBorg test gnome gnome-xorg xfce pantheon paslam5 plasma5-systemd-start dnscrypt-wrapper udisk2 prometheus-exporters.modemmanager xmonad lightdm
+Approved.
 
-A bunch of things that rely in same way on polkit.
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
