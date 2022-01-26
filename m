@@ -1,21 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.zha-quirks: 0.0.65 -> 0.0.66
-Date: Wed, 26 Jan 2022 08:34:02 +0000
-Message-ID: <156805.c1021976094@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jan 2022 08:34:34 +0000
+Message-ID: <156805.r863231097@nixpkgs.nixlore.dev>
 In-Reply-To: <156805@nixpkgs.nixlore.dev>
 References: <156805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156805#issuecomment-1021976094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156805#pullrequestreview-863231097
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 156805` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Change looks good to me.
 
-- home-assistant-component-tests.zha
-- python310Packages.zha-quirks
-- python39Packages.zha-quirks
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
