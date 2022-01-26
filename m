@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: unbreak
-Date: Wed, 26 Jan 2022 01:06:24 +0000
-Message-ID: <156229.r863025743@nixpkgs.nixlore.dev>
-In-Reply-To: <156229@nixpkgs.nixlore.dev>
-References: <156229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.12.1 -> 1.12.2
+Date: Wed, 26 Jan 2022 02:25:33 +0000
+Message-ID: <156526.merged.1643163933@nixpkgs.nixlore.dev>
+In-Reply-To: <156526@nixpkgs.nixlore.dev>
+References: <156526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156229#pullrequestreview-863025743
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156526
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 156229 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- electrum
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as dcc1d611f957a2a77d63a18a0f3366c2c45c5a35.
