@@ -1,17 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/coding-conventions: Fix version attribute suffix to match reality
-Date: Wed, 26 Jan 2022 18:24:24 +0000
-Message-ID: <156857.r863935697@nixpkgs.nixlore.dev>
-In-Reply-To: <156857@nixpkgs.nixlore.dev>
-References: <156857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 2.2.24 -> 2.3.6
+Date: Wed, 26 Jan 2022 18:24:46 +0000
+Message-ID: <156850.r863936080@nixpkgs.nixlore.dev>
+In-Reply-To: <156850@nixpkgs.nixlore.dev>
+References: <156850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156857#pullrequestreview-863935697
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156850#pullrequestreview-863936080
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+~~Shouldn't we bump to version `2.22.33` (or any newer patch version) instead to avoid introducing regressions in stable release :thinking: ?~~
 
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Sorry, this is pointing to `master`.
