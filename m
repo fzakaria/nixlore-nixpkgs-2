@@ -1,21 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/polkit: don't enable by default
-Date: Wed, 26 Jan 2022 22:59:50 +0000
-Message-ID: <156858.c1022679947@nixpkgs.nixlore.dev>
-In-Reply-To: <156858@nixpkgs.nixlore.dev>
-References: <156858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graalvm11-ce: 21.3.0 -> 22.0.0.2
+Date: Wed, 26 Jan 2022 23:05:16 +0000
+Message-ID: <156918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156858#issuecomment-1022679947
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156918
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So the problem shouldn't be specific to Sway (dependency wise it's quite nested: sway -> wlroots -> seatd -> systemd/logind).
+graalvm17-ce: 21.3.0 -> 22.0.0.2
 
-No biggie, I think we're fine with enabling polkit in `programs.sway` for now then. The situation after this PR is strictly better than before.
+###### Motivation for this change
+Bump graalvm to latest
 
-> Ok, so regarding systemd: From a quick peek into the source-code it luckily seems to be optional :)
+###### Things done
+Ran update script
 
-This is also my experience from Debian setups that runs completely fine without polkit.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156918
+base-commit: 234b4a1534252017b77e93d067ec8300951c77cc
