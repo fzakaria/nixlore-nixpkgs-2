@@ -1,30 +1,21 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] timetagger: 22.1.2 -> 22.1.3
-Date: Wed, 26 Jan 2022 00:10:45 +0000
-Message-ID: <156774.c1021727540@nixpkgs.nixlore.dev>
-In-Reply-To: <156774@nixpkgs.nixlore.dev>
-References: <156774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] testers.testGraphical: add
+Date: Wed, 26 Jan 2022 00:13:03 +0000
+Message-ID: <156613.r862997883@nixpkgs.nixlore.dev>
+In-Reply-To: <156613@nixpkgs.nixlore.dev>
+References: <156613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156774#issuecomment-1021727540
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156613#pullrequestreview-862997883
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 156774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Awesome!
 
-  1 package failed to build:
+I wonder if this could be done with an Xvfb. `runInLinuxVM` may (or may not) be an option too; has only ~1s startup overhead, but still requires KVM. You've probably thought of this already and I won't demand this or anything.
 
-- python310Packages.timetagger
+What's the story for debugging these? (Clearly I haven't debugged graphical VM tests before.)
 
-  2 packages built:
-
-- python39Packages.timetagger
-- timetagger
-
-The 3.10 python version already fails without the update with this error:
-```
-Executing pytestCheckPhase
-/nix/store/0crblc1hxbxy1ql8kp7va7p10zr1i1sm-python3-3.10.1/bin/python3.10: No module named pytest
-```
+We should have a little documentation for this in the manual. I don't think I care where exactly in the manual because I've made #156785 a separate thing.
