@@ -1,17 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nix: factor out common.nix
-Date: Wed, 26 Jan 2022 10:10:58 +0000
-Message-ID: <156663.c1022052051@nixpkgs.nixlore.dev>
-In-Reply-To: <156663@nixpkgs.nixlore.dev>
-References: <156663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_libvirt: fix build by bringing pre/post phases in
+Date: Wed, 26 Jan 2022 10:13:54 +0000
+Message-ID: <156825.rc792487367@nixpkgs.nixlore.dev>
+In-Reply-To: <156825.rc792459632@nixpkgs.nixlore.dev>
+References: <156825@nixpkgs.nixlore.dev> <156825.rc792459632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156663#issuecomment-1022052051
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156825#discussion_r792487367
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should consider removing `nix-unstable`. People who want the bleeding edge are better off using the `nix/master` flake, since it's always up to date.
+> diff --git a/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix b/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
+> @@ -19,9 +19,8 @@ stdenv.mkDerivation rec {
+>  
+>    createFindlibDestdir = true;
+>  
+> -  buildPhase = "make all opt CPPFLAGS=-Wno-error";
+> -
+> -  installPhase = "make install-opt";
+> +  buildFlags = "all opt CPPFLAGS=-Wno-error";
 
-I'm not aware of any packages that use it as a dependency, except for `hydra`. That will have to be removed too.
+Done.
