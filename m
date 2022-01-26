@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.bootstrapped-build: to replace pip
-Date: Mon, 17 Jan 2022 07:18:58 +0000
-Message-ID: <105714.rc785691549@nixpkgs.nixlore.dev>
-In-Reply-To: <105714.patch.f77e33af39d8@nixpkgs.nixlore.dev>
-References: <105714@nixpkgs.nixlore.dev> <105714.patch.f77e33af39d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tesseract: 3.05.00 -> 5.3.0
+Date: Wed, 26 Jan 2022 04:50:39 +0000
+Message-ID: <105571.c1021858514@nixpkgs.nixlore.dev>
+In-Reply-To: <105571@nixpkgs.nixlore.dev>
+References: <105571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105714#discussion_r785691549
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105571#issuecomment-1021858514
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bootstrapped-build/default.nix b/pkgs/development/python-modules/bootstrapped-build/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +    export PYTHONPATH="$(pwd)/installer/src:$(pwd)/wheel/src:$(pwd)/build/src:$(pwd)/setuptools/pkg_resources:$PYTHONPATH"
-> +
-> +  '';
-> +
-> +  strictDeps = true;
-> +
-> +  nativeBuildInputs = [
-> +    unzip
-
-not needed
+@Mic92 no not yet. Here is the issue tracking this https://github.com/ryantm/nixpkgs-update/issues/126
