@@ -1,31 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Provide NSS modules globally, make nscd unnecessary (v2)
-Date: Wed, 26 Jan 2022 13:23:32 +0000
-Message-ID: <155655.rc792629636@nixpkgs.nixlore.dev>
-In-Reply-To: <155655.rc792593513@nixpkgs.nixlore.dev>
-References: <155655@nixpkgs.nixlore.dev> <155655.rc792593513@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jan 2022 13:27:23 +0000
+Message-ID: <155655.c1022196466@nixpkgs.nixlore.dev>
+In-Reply-To: <155655@nixpkgs.nixlore.dev>
+References: <155655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155655#discussion_r792629636
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155655#issuecomment-1022196466
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
-> @@ -93,14 +73,11 @@ with lib;
-> [...]
-> -        assertion = config.system.nssModules.path != "" -> config.services.nscd.enable;
-> -        message = "Loading NSS modules from system.nssModules (${config.system.nssModules.path}), requires services.nscd.enable being set to true.";
-> -      }
-> +    # Provide NSS modules at a platform-specific path in /run
-> +    systemd.tmpfiles.rules = let
-> +      glibcPlatform = "${if pkgs.stdenv.hostPlatform.is64bit then "64" else "32"}-${pkgs.glibc.version}";
-> +    in [
-> +      "L+ /run/nss-modules-${glibcPlatform} - - - - ${config.system.nssModules.path}"
+I'm not in favor of this. While `nscd` has its problems, every other proposed solution is significantly worse and more painful. E.g. requiring a bunch of impure `/run/nss-modules-${word_size}-${glibc_version}/lib` symlinks means that you just can't run an arbitrary Nix closure anymore; you have to make sure that a symlink for the exact version of Glibc used by that closure exists in `/run`, and there is no obvious way for users to figure out how to do that. It's also not clear how this would work on non-NixOS systems.
 
-This will create symlinks to nix store paths there (until it's rebooted). Nix might eventually garbage collect them away, I'm not sure if `/run` is checked. In that case, the NSS lookup will fail using that NSS module, which is probably still better than segfaulting ;-)
+My experience with OpenGL (`/run/opengl-drivers`) is that after any major NixOS upgrade, old closures that use OpenGL simply stop working. So I have very little faith in this approach.
 
-Having these NSS moduels inside /run/current-system would mean one would need to keep multiple glibc versions around as part of the system closure.
-
-As this is only meant to prevent breakage of still running old versions of binaries, compiled against an old glibc (and even those will use nscd by default), I'd consider this to be not much of a problem.
+I think it may be worthwhile to allow the NSS modules location to be overriden via environment variables. That allows people to build pure closures containing the NSS modules they need in particular environments, rather than requiring them to create `/run/nss-modules` symlinks that they may not be privileged to do. See #111194.
