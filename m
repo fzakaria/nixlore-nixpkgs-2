@@ -1,13 +1,13 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixpkgs-basic-release-checks: recurse into package sets
-Date: Wed, 26 Jan 2022 16:12:08 +0000
-Message-ID: <156870.rc792802835@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jan 2022 16:13:56 +0000
+Message-ID: <156870.rc792804630@nixpkgs.nixlore.dev>
 In-Reply-To: <156870.rc792797290@nixpkgs.nixlore.dev>
 References: <156870@nixpkgs.nixlore.dev> <156870.rc792797290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156870#discussion_r792802835
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156870#discussion_r792804630
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    hs-mesos = overrideCabal (drv: {
 
-Do I need to regenerate the package set?
+Up to you, doesn't really matter; it'd be done eventually after a couple of days.
