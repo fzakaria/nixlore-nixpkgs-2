@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.qcengine: 0.21.0 -> 0.22.0
-Date: Wed, 26 Jan 2022 14:13:58 +0000
-Message-ID: <156859.r863595680@nixpkgs.nixlore.dev>
-In-Reply-To: <156859@nixpkgs.nixlore.dev>
-References: <156859@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Shell is slow to start
+Date: Wed, 26 Jan 2022 14:14:00 +0000
+Message-ID: <156830.c1022236068@nixpkgs.nixlore.dev>
+In-Reply-To: <156830@nixpkgs.nixlore.dev>
+References: <156830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156859#pullrequestreview-863595680
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156830#issuecomment-1022236068
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+I've disabled all those daemons but that didn't change anything. Checking `systemd-analyze` now.
