@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tornado_4: 4.5.3 -> 6.1
-Date: Wed, 26 Jan 2022 03:29:13 +0000
-Message-ID: <155945.closed.1643167753@nixpkgs.nixlore.dev>
-In-Reply-To: <155945@nixpkgs.nixlore.dev>
-References: <155945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manual: document deprecated `minimumOCamlVersion`
+Date: Wed, 26 Jan 2022 06:35:20 +0000
+Message-ID: <155628.merged.1643178920@nixpkgs.nixlore.dev>
+In-Reply-To: <155628@nixpkgs.nixlore.dev>
+References: <155628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155945
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155628
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as cea532f629a7004e622bf0f334b3f8f8e1a0f06f.
