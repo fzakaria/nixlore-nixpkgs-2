@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.xnu: update and restructure
-Date: Mon, 03 Jan 2022 20:34:39 +0000
-Message-ID: <110840.c1004342979@nixpkgs.nixlore.dev>
-In-Reply-To: <110840@nixpkgs.nixlore.dev>
-References: <110840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] nixos/shells-pkgs: added environment.shellPkgs option
+Date: Wed, 26 Jan 2022 18:33:14 +0000
+Message-ID: <110762.c1022478839@nixpkgs.nixlore.dev>
+In-Reply-To: <110762@nixpkgs.nixlore.dev>
+References: <110762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110840#issuecomment-1004342979
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#issuecomment-1022478839
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/436
