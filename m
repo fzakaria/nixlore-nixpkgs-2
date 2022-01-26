@@ -1,66 +1,101 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rPackages: fix evaluation
-Date: Wed, 26 Jan 2022 16:02:48 +0000
-Message-ID: <156870.patch.d3abb3bec096@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixpkgs-basic-release-checks: use packages-config.nix
+Date: Wed, 26 Jan 2022 16:02:49 +0000
+Message-ID: <156870.patch.a5f117d5f2b0@nixpkgs.nixlore.dev>
 In-Reply-To: <156870@nixpkgs.nixlore.dev>
 References: <156870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156870/commits/d3abb3bec096e3b648b672e6db9d72fd78a97703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156870/commits/a5f117d5f2b0b26b116aa37da33c9ef2b0241cef
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes uses of aliases
+Also factors out some flags and fixes a bug where the output of nix-env
+isn't printed
 ---
- pkgs/development/r-modules/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../nixpkgs-basic-release-checks.nix          | 48 +++++++++----------
+ 1 file changed, 22 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index edddcf70765e..500bbe91aa5d 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -321,13 +321,13 @@ let
-     Biostrings = [ pkgs.zlib ];
-     bnpmr = [ pkgs.gsl ];
-     cairoDevice = [ pkgs.gtk2.dev ];
--    Cairo = with pkgs; [ libtiff libjpeg cairo.dev x11 fontconfig.lib ];
-+    Cairo = with pkgs; [ libtiff libjpeg cairo.dev xlibsWrapper fontconfig.lib ];
-     Cardinal = [ pkgs.which ];
-     chebpol = [ pkgs.fftw ];
-     ChemmineOB = with pkgs; [ openbabel pkg-config ];
-     curl = [ pkgs.curl.dev ];
-     data_table = [ pkgs.zlib.dev ] ++ lib.optional stdenv.isDarwin pkgs.llvmPackages.openmp;
--    devEMF = with pkgs; [ xorg.libXft.dev x11 ];
-+    devEMF = with pkgs; [ xorg.libXft.dev xlibsWrapper ];
-     diversitree = with pkgs; [ gsl fftw ];
-     exactextractr = [ pkgs.geos ];
-     EMCluster = [ pkgs.lapack ];
-@@ -346,7 +346,7 @@ let
-     haven = with pkgs; [ libiconv zlib.dev ];
-     h5vc = [ pkgs.zlib.dev ];
-     HiCseg = [ pkgs.gsl ];
--    imager = [ pkgs.x11 ];
-+    imager = [ pkgs.xlibsWrapper ];
-     iBMQ = [ pkgs.gsl ];
-     igraph = with pkgs; [ gmp libxml2.dev ];
-     JavaGD = [ pkgs.jdk ];
-@@ -644,7 +644,7 @@ let
-     PING = [ pkgs.gsl ];
-     RcppAlgos = [ pkgs.gmp.dev ];
-     RcppBigIntAlgos = [ pkgs.gmp.dev ];
--    HilbertVisGUI = [ pkgs.gnome2.gtkmm.dev ];
-+    HilbertVisGUI = [ pkgs.gtkmm2.dev ];
-     textshaping = with pkgs; [ harfbuzz.dev freetype.dev fribidi libpng ];
-     DropletUtils = [ pkgs.zlib.dev ];
-     RMariaDB = [ pkgs.libmysqlclient.dev ];
-@@ -1114,7 +1114,7 @@ let
-         patchShebangs configure
-       '';
+diff --git a/pkgs/top-level/nixpkgs-basic-release-checks.nix b/pkgs/top-level/nixpkgs-basic-release-checks.nix
+index 441f9b33823b..5d0f29f5fd18 100644
+--- a/pkgs/top-level/nixpkgs-basic-release-checks.nix
++++ b/pkgs/top-level/nixpkgs-basic-release-checks.nix
+@@ -6,7 +6,6 @@ pkgs.runCommand "nixpkgs-release-checks" { src = nixpkgs; buildInputs = [nix]; }
+     export NIX_STORE_DIR=$TMPDIR/store
+     export NIX_STATE_DIR=$TMPDIR/state
+     export NIX_PATH=nixpkgs=$TMPDIR/barf.nix
+-    opts=(--option build-users-group "")
+     nix-store --init
  
--      R_MAKEVARS_SITE = lib.optionalString (pkgs.system == "aarch64-linux")
-+      R_MAKEVARS_SITE = lib.optionalString (pkgs.stdenv.system == "aarch64-linux")
-         (pkgs.writeText "Makevars" ''
-           CXX14PICFLAGS = -fPIC
-         '');
+     echo 'abort "Illegal use of <nixpkgs> in Nixpkgs."' > $TMPDIR/barf.nix
+@@ -26,26 +25,35 @@ pkgs.runCommand "nixpkgs-release-checks" { src = nixpkgs; buildInputs = [nix]; }
+     for platform in ${pkgs.lib.concatStringsSep " " supportedSystems}; do
+         header "checking Nixpkgs on $platform"
+ 
++        opts=(
++            --show-trace
++            -f '<src>'
++            --argstr system "$platform"
++            --arg config 'import <src/pkgs/top-level/packages-config.nix>'
++            --option experimental-features 'no-url-literals'
++            --option build-users-group ""
++            --query --available
++            --system --drv-path
++        )
++
+         # To get a call trace; see https://nixos.org/manual/nixpkgs/stable/#function-library-lib.trivial.warn
+         # Relies on impure eval
+         export NIX_ABORT_ON_WARN=true
+ 
+-        nix-env -f $src \
+-            --show-trace --argstr system "$platform" \
+-            --arg config '{ allowAliases = false; }' \
+-            --option experimental-features 'no-url-literals' \
+-            -qa --drv-path --system-filter \* --system \
+-            "''${opts[@]}" 2> eval-warnings.log > packages1
++        nix-env -I src="$src" "''${opts[@]}" > packages1 2> eval-warnings.log || true
++
++        # Catch any trace calls not caught by NIX_ABORT_ON_WARN (lib.warn)
++        if [[ -s eval-warnings.log ]]; then
++            cat eval-warnings.log
++            echo "Nixpkgs on $platform evaluated with warnings, aborting"
++            exit 1
++        fi
++        rm eval-warnings.log
+ 
+         s1=$(sha1sum packages1 | cut -c1-40)
+         echo $s1
+ 
+-        nix-env -f $src2 \
+-            --show-trace --argstr system "$platform" \
+-            --arg config '{ allowAliases = false; }' \
+-            --option experimental-features 'no-url-literals' \
+-            -qa --drv-path --system-filter \* --system \
+-            "''${opts[@]}" > packages2
++        nix-env -I src="$src2" "''${opts[@]}" > packages2
+ 
+         s2=$(sha1sum packages2 | cut -c1-40)
+ 
+@@ -55,19 +63,7 @@ pkgs.runCommand "nixpkgs-release-checks" { src = nixpkgs; buildInputs = [nix]; }
+             exit 1
+         fi
+ 
+-        # Catch any trace calls not caught by NIX_ABORT_ON_WARN (lib.warn)
+-        if [ -s eval-warnings.log ]; then
+-            echo "Nixpkgs on $platform evaluated with warnings, aborting"
+-            exit 1
+-        fi
+-        rm eval-warnings.log
+-
+-        nix-env -f $src \
+-            --show-trace --argstr system "$platform" \
+-            --arg config '{ allowAliases = false; }' \
+-            --option experimental-features 'no-url-literals' \
+-            -qa --drv-path --system-filter \* --system --meta --xml \
+-            "''${opts[@]}" > /dev/null
++        nix-env -I src="$src" "''${opts[@]}" --meta --xml > /dev/null
+     done
+ 
+     touch $out
