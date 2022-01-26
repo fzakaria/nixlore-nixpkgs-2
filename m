@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-swag: enable automatic updating by r-ryantm
-Date: Wed, 26 Jan 2022 11:15:52 +0000
-Message-ID: <156811.merged.1643195752@nixpkgs.nixlore.dev>
-In-Reply-To: <156811@nixpkgs.nixlore.dev>
-References: <156811@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos-21.11:_perlPackages.ImageMagick_fails_to_build_(Shutt?= =?utf-8?q?er=E2=80=99s_dependency)?=
+Date: Wed, 26 Jan 2022 11:16:22 +0000
+Message-ID: <156826.c1022102329@nixpkgs.nixlore.dev>
+In-Reply-To: <156826@nixpkgs.nixlore.dev>
+References: <156826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156811
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156826#issuecomment-1022102329
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 193906fe7c9b93a7f0193a84d835fbfe8b4bfbda.
+Maybe we can disable the broken test? Or give fontconfig a writable cache dir somehow?
