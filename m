@@ -1,21 +1,17 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit: fix local privilege escalation in pkexec
-Date: Wed, 26 Jan 2022 06:25:17 +0000
-Message-ID: <156750.c1021902564@nixpkgs.nixlore.dev>
-In-Reply-To: <156750@nixpkgs.nixlore.dev>
-References: <156750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbgpd: 6.8 -> 7.2
+Date: Wed, 26 Jan 2022 06:53:20 +0000
+Message-ID: <156734.c1021917549@nixpkgs.nixlore.dev>
+In-Reply-To: <156734@nixpkgs.nixlore.dev>
+References: <156734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156750#issuecomment-1021902564
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156734#issuecomment-1021917549
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Any chance this can be backported to nixos-20.09 as well?
-> 
-> It wouldn't do much, they related hydra jobs have been discontinued. So there's no CI/CD which will bump the release branches.
-> 
-> https://status.nixos.org/
+> duplicate of #154986?
 
-Oh right, fair enough.  I spaced out and forgot what year it is, thinking 20.09 was just a few months old.
+Sorry, didn't notice that. I will close this PR
