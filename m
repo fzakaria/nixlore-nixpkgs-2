@@ -1,15 +1,15 @@
-From: "kciredor" <kciredor@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Not all python modules appear in `pip freeze` (example: ropper)
-Date: Wed, 26 Jan 2022 16:30:08 +0000
-Message-ID: <156276.closed.1643214608@nixpkgs.nixlore.dev>
-In-Reply-To: <156276@nixpkgs.nixlore.dev>
-References: <156276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusionInventory: add missing files
+Date: Wed, 26 Jan 2022 16:34:49 +0000
+Message-ID: <156102.c1022375216@nixpkgs.nixlore.dev>
+In-Reply-To: <156102@nixpkgs.nixlore.dev>
+References: <156102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156276
-X-GitHub-Login: kciredor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156102#issuecomment-1022375216
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+With help from upstream in https://github.com/fusioninventory/fusioninventory-agent/issues/986, we nailed the issue. The package is missing a few files, this commit is a fix.
