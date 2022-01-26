@@ -1,32 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] nixos/flatpak: enable polkit
-Date: Wed, 26 Jan 2022 14:08:15 +0000
-Message-ID: <156858.patch.8a95d9fede1d@nixpkgs.nixlore.dev>
-In-Reply-To: <156858@nixpkgs.nixlore.dev>
-References: <156858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minify: 2.9.24 -> 2.9.29
+Date: Wed, 26 Jan 2022 14:08:23 +0000
+Message-ID: <156589.c1022230730@nixpkgs.nixlore.dev>
+In-Reply-To: <156589@nixpkgs.nixlore.dev>
+References: <156589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156858/commits/8a95d9fede1dd191228af37b8a75d706b88fa481
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156589#issuecomment-1022230730
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-via https://github.com/NixOS/nixpkgs/pull/156858#issuecomment-1022254342
----
- nixos/modules/services/desktops/flatpak.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 156589` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/desktops/flatpak.nix b/nixos/modules/services/desktops/flatpak.nix
-index 7da92cc9f264..5fecc64b4f70 100644
---- a/nixos/modules/services/desktops/flatpak.nix
-+++ b/nixos/modules/services/desktops/flatpak.nix
-@@ -30,6 +30,8 @@ in {
- 
-     environment.systemPackages = [ pkgs.flatpak ];
- 
-+    security.polkit.enable = true;
-+
-     services.dbus.packages = [ pkgs.flatpak ];
- 
-     systemd.packages = [ pkgs.flatpak ];
+  1 package built:
+
+- minify
