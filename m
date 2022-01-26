@@ -1,15 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabnine: 3.7.25 -> 4.0.60
-Date: Wed, 26 Jan 2022 07:27:06 +0000
-Message-ID: <156816.merged.1643182026@nixpkgs.nixlore.dev>
-In-Reply-To: <156816@nixpkgs.nixlore.dev>
-References: <156816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pylaunches: 1.2.2 -> 1.3.0
+Date: Wed, 26 Jan 2022 07:30:39 +0000
+Message-ID: <156819.r863178491@nixpkgs.nixlore.dev>
+In-Reply-To: <156819@nixpkgs.nixlore.dev>
+References: <156819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156816
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156819#pullrequestreview-863178491
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad05fe0845fa29d702083b1e2e43bda3d1712b31.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
