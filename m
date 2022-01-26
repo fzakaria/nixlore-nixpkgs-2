@@ -1,42 +1,45 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erigon: 2021.09.04 -> 2022.01.02
-Date: Wed, 26 Jan 2022 17:01:54 +0000
-Message-ID: <156881.patch.f42258b85a1d@nixpkgs.nixlore.dev>
-In-Reply-To: <156881@nixpkgs.nixlore.dev>
-References: <156881@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Shell is slow to start
+Date: Wed, 26 Jan 2022 17:02:23 +0000
+Message-ID: <156830.c1022400623@nixpkgs.nixlore.dev>
+In-Reply-To: <156830@nixpkgs.nixlore.dev>
+References: <156830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156881/commits/f42258b85a1db7eac1990f9ee10995b6949102b5
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156830#issuecomment-1022400623
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/erigon.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Figured it out I guess... though I'm not sure why it behaves like that.
 
-diff --git a/pkgs/applications/blockchains/erigon.nix b/pkgs/applications/blockchains/erigon.nix
-index 56114ed72a83..cb69104fb9b7 100644
---- a/pkgs/applications/blockchains/erigon.nix
-+++ b/pkgs/applications/blockchains/erigon.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "erigon";
--  version = "2021.09.04";
-+  version = "2022.01.02";
- 
-   src = fetchFromGitHub {
-     owner = "ledgerwatch";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0l0w1badhvlh1rgqzvlmy5k7xhb1nf4f5dmhkl935a5ila08aak3";
-+    sha256 = "sha256-PzLFwpLKPMV9J2+hqwFppdrFvGxyWpSzYDiQTWZXKco=";
-   };
- 
--  vendorSha256 = "sha256-i8BaT9C39tmHU3GGgd0hUB1PHXnoAdNYRIqZA1ggbjQ=";
-+  vendorSha256 = "sha256-YslMHpc3ApPiZOhNZrKoLaQcUWZwj7WLxmzYFyThnRo=";
-   proxyVendor = true;
- 
-   # Build errors in mdbx when format hardening is enabled:
+I had this snippet in my config to enable the `wlr` portal as well as `gtk` when Gnome isn't enabled:
+```nix
+  xdg.portal =
+    let
+      gnome = config.services.xserver.desktopManager.gnome.enable;
+    in
+    {
+      enable = true;
+      wlr = {
+        enable = true;
+        settings = {
+          screencast = {
+            output_name = "eDP-1";
+            max_fps = 30;
+            exec_before = "pkill mako";
+            exec_after = "mako";
+            chooser_type = "default";
+          };
+        };
+      };
+      extraPortals = [ pkgs.xdg-desktop-portal-wlr ]
+        ++ lib.optional (!gnome) pkgs.xdg-desktop-portal-gtk;
+      gtkUsePortal = true;
+    };
+```
+
+EDIT: seems like modifying `gtkUsePortal = !gnome` (maybe even removing it) and keeping the rest of the snippet intact makes both Gnome work, as well as not breaking Sway screen sharing on Firefox.
+
+Thanks for the pointers!
