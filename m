@@ -1,22 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.entrypoint2: 0.2.4 -> 1.0
-Date: Wed, 26 Jan 2022 22:54:56 +0000
-Message-ID: <155796.c1022677389@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jan 2022 22:55:10 +0000
+Message-ID: <155796.r864201833@nixpkgs.nixlore.dev>
 In-Reply-To: <155796@nixpkgs.nixlore.dev>
 References: <155796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155796#issuecomment-1022677389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155796#pullrequestreview-864201833
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155796` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Change looks good to me.
 
-- python310Packages.entrypoint2
-- python310Packages.pyscreenshot
-- python39Packages.entrypoint2
-- python39Packages.pyscreenshot
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
