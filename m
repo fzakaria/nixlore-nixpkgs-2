@@ -1,17 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mime-types: drop, gentoo replaced it with mailcap, marked for removal
-Date: Wed, 26 Jan 2022 19:13:39 +0000
-Message-ID: <156082.r863991509@nixpkgs.nixlore.dev>
-In-Reply-To: <156082@nixpkgs.nixlore.dev>
-References: <156082@nixpkgs.nixlore.dev>
+Subject: Re: omnisharp-rosyln 1.38.0
+Date: Wed, 26 Jan 2022 19:28:12 +0000
+Message-ID: <156410.c1022528243@nixpkgs.nixlore.dev>
+In-Reply-To: <156410@nixpkgs.nixlore.dev>
+References: <156410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156082#pullrequestreview-863991509
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156410#issuecomment-1022528243
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nlewo <nlewo@users.noreply.github.com>
+Currently we build msbuild and roslyn from source.  I'm a little unsure how to make the transition to .net 6 cleanly.  Anyone have any advice?  Our msbuild doesn't seem to play nice with .net 6.
