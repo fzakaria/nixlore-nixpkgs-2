@@ -1,22 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix: 2.5.1 -> 2.6.0
-Date: Wed, 26 Jan 2022 10:23:59 +0000
-Message-ID: <156648.rc792495708@nixpkgs.nixlore.dev>
-In-Reply-To: <156648.patch.7366cd77ccde@nixpkgs.nixlore.dev>
-References: <156648@nixpkgs.nixlore.dev> <156648.patch.7366cd77ccde@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nix: factor out common.nix
+Date: Wed, 26 Jan 2022 10:26:35 +0000
+Message-ID: <156663.c1022064967@nixpkgs.nixlore.dev>
+In-Reply-To: <156663@nixpkgs.nixlore.dev>
+References: <156663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156648#discussion_r792495708
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156663#issuecomment-1022064967
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -33091,6 +33091,7 @@ with pkgs;
->      nix_2_3
->      nix_2_4
->      nix_2_5
-> +    nix_2_6
+Relevant for the naming convention change: https://github.com/NixOS/nixpkgs/issues/17625
 
-Generally we don't keep old versions around unless there is a specific reason. So we should keep 2.3 but get rid of 2.4 and 2.5.
+I wonder why the documentation even claims `foo-1-2` is it. `[a-zA-Z]-[0-9]+(-[0-9]+)+ =` shows only 8 (eight!) results. I'd almost think we've been trolled.
