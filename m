@@ -1,25 +1,48 @@
-From: "enderger" <enderger@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbry: 0.50.2 -> 0.52.0
-Date: Wed, 26 Jan 2022 14:57:41 +0000
-Message-ID: <156688.c1022277553@nixpkgs.nixlore.dev>
-In-Reply-To: <156688@nixpkgs.nixlore.dev>
-References: <156688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fakeredis: add patch to support redis<=4.1.0
+Date: Wed, 26 Jan 2022 14:58:11 +0000
+Message-ID: <156851.c1022278040@nixpkgs.nixlore.dev>
+In-Reply-To: <156851@nixpkgs.nixlore.dev>
+References: <156851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156688#issuecomment-1022277553
-X-GitHub-Login: enderger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156851#issuecomment-1022278040
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ###### Motivation for this change
-> Long time waiting for the update. Took the matter into own hands.
-> 
-> ###### Things done
-> Incremented the version number to the latest stable release. Changed the sha512 value.
-> 
-> Opened the application and used it for a while.
-> 
-> PS: This is my very first contribution ever. I hope this fullfills the requirements.
+Result of `nixpkgs-review pr 156851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah, sorry about that. Been slogging through schoolwork and school computer maintenance since November.
+  22 packages failed to build:
+
+- alerta-server
+- cura
+- gns3-gui
+- gns3-server
+- home-assistant-component-tests.sentry
+- moodle-dl
+- moz-phab
+- python310Packages.django-rq
+- python310Packages.sentry-sdk
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-transformers
+- python310Packages.textacy
+- python310Packages.wandb
+- python39Packages.django-rq
+- python39Packages.sentry-sdk
+- python39Packages.spacy
+- python39Packages.spacy-loggers
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- python39Packages.wandb
+- tribler
+
+  5 packages built:
+
+- octoprint
+- python310Packages.chalice
+- python310Packages.fakeredis
+- python39Packages.chalice
+- python39Packages.fakeredis
