@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: vault-1.7.4: 1 advisory [5.4]
-Date: Tue, 25 Jan 2022 14:18:52 +0000
-Message-ID: <143008.closed.1643120332@nixpkgs.nixlore.dev>
-In-Reply-To: <143008@nixpkgs.nixlore.dev>
-References: <143008@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 107: mattermost-5.37.2: 1 advisory [6.1]
+Date: Wed, 26 Jan 2022 05:39:38 +0000
+Message-ID: <142994.c1021884808@nixpkgs.nixlore.dev>
+In-Reply-To: <142994@nixpkgs.nixlore.dev>
+References: <142994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143008
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142994#issuecomment-1021884808
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is fixed now.
