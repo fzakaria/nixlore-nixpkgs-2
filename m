@@ -1,31 +1,45 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: better check that withPerl=false prevents perl reference
-Date: Wed, 26 Jan 2022 18:06:30 +0000
-Message-ID: <156776.rc792908756@nixpkgs.nixlore.dev>
-In-Reply-To: <156776.rc792464416@nixpkgs.nixlore.dev>
-References: <156776@nixpkgs.nixlore.dev> <156776.rc792464416@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_crystal:_1.2.2_=E2=86=92_1.3.2?=
+Date: Wed, 26 Jan 2022 18:07:55 +0000
+Message-ID: <156882.c1022457710@nixpkgs.nixlore.dev>
+In-Reply-To: <156882@nixpkgs.nixlore.dev>
+References: <156882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156776#discussion_r792908756
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156882#issuecomment-1022457710
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -163,6 +158,17 @@ let
-> [...]
-> +      substituteInPlace $bin/bin/c_rehash --replace ${buildPackages.perl}/bin/perl "/usr/bin/env perl"
-> +      substituteInPlace $bin/bin/c_rehash --replace ${perl}/bin/perl "/usr/bin/env perl"
-> +
-> +      # Check to make sure the bin output doesn't depend on perl
-> +      if grep -r '${buildPackages.perl}' $bin; then
-> +        echo "Found an erroneous dependency on perl in bin output ^^^" >&2
-> +        exit 1
-> +      fi
+> `Could not locate compatible llvm-config`
 
-It's not quite a copy-paste because this one concerns the `bin` output rather than the main output.
+This seems like a missing extra dependency that wasn't needed on previous versions.
 
-I looked into `disallowedReferences` and it seems like it only works on main outputs. So I could use it on the first check, but then I'd still need a grep for the second check, which I think would be more confusing than the current code.
+I was searching for that on nixpkgs and seems to require some env and `llvm.dev`:
 
-Not sure how to improve this while keeping the logic unchanged, any suggestions?
+```
+rg llvm-config pkgs/development/ -C 2                                          Wed 26 Jan 2022 12:05:39 PM CST
+pkgs/development/python-modules/llvmlite/default.nix
+33-  '';
+34-
+35:  # Set directory containing llvm-config binary
+36-  preConfigure = ''
+37:    export LLVM_CONFIG=${llvm.dev}/bin/llvm-config
+38-  '';
+39-
+
+pkgs/development/ocaml-modules/bap/curses_is_ncurses.patch
+9-libcurses compatibility shim.
+10-
+11:Overall, we should get -l flags from llvm-config, not attempt to
+12-shoehorn them in later, as this is fragile.
+13----
+
+pkgs/development/ocaml-modules/bap/default.nix
+69-  '';
+70-
+71:  configureFlags = [ "--enable-everything ${disableIda}" "--with-llvm-config=${llvm.dev}/bin/llvm-config" ];
+72-
+73-  meta = with lib; {
+```
