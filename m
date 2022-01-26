@@ -1,27 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "steinybot" <steinybot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-qldb-shell: init at 2.0.0
-Date: Mon, 24 Jan 2022 23:06:31 +0000
-Message-ID: <149726.rc791223430@nixpkgs.nixlore.dev>
-In-Reply-To: <149726.rc791102339@nixpkgs.nixlore.dev>
-References: <149726@nixpkgs.nixlore.dev> <149726.rc791102339@nixpkgs.nixlore.dev>
+Subject: Re: NIX_PATH not set after upgrade to 21.11 / 2.4 (single-user installation on ArchLinux)
+Date: Wed, 26 Jan 2022 07:45:29 +0000
+Message-ID: <149791.c1021944061@nixpkgs.nixlore.dev>
+In-Reply-To: <149791@nixpkgs.nixlore.dev>
+References: <149791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149726#discussion_r791223430
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149791#issuecomment-1021944061
+X-GitHub-Login: steinybot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/amazon-qldb-shell/default.nix b/pkgs/development/tools/amazon-qldb-shell/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "An interface to send PartiQL statements to Amazon Quantum Ledger Database (QLDB)";
-> +    homepage = "https://github.com/awslabs/amazon-qldb-shell";
-> +    license = lib.licenses.asl20;
-> +    maintainers = [ lib.maintainers.terlar ];
-> +  };
+So does this mean that it is not using the default from https://github.com/NixOS/nix/blob/master/src/libexpr/eval.cc#L2264 when `NIX_PATH` is not set? Or is it `restrictEval` and/or `pureEval` causing the default to be empty?
 
-There luckily isn't a noticable difference, `lib` isn't that big compared to nixpkgs.
+I'm completely new to Nix and this threw me off a bit. I ended up setting `NIX_PATH` to the same as the default ought to be when it is not set. Seems like this is ought to be unnecessary.
