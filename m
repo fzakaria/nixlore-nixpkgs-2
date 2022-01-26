@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 106: libssh-0.8.9: 1 advisory [6.5]
-Date: Tue, 25 Jan 2022 14:22:07 +0000
-Message-ID: <138684.closed.1643120527@nixpkgs.nixlore.dev>
-In-Reply-To: <138684@nixpkgs.nixlore.dev>
-References: <138684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modules/nix-daemon: Replace daemon(IO)NiceLevel options
+Date: Wed, 26 Jan 2022 10:14:36 +0000
+Message-ID: <138741.c1022055151@nixpkgs.nixlore.dev>
+In-Reply-To: <138741@nixpkgs.nixlore.dev>
+References: <138741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138684
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138741#issuecomment-1022055151
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/upgrade-on-rasberry-pi-make-it-unresponsive/17345/2
