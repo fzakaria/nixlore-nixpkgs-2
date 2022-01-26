@@ -1,15 +1,23 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rng-tools: fix path to opensc-pkcs11 shared lib
-Date: Wed, 26 Jan 2022 18:57:11 +0000
-Message-ID: <156889.c1022496975@nixpkgs.nixlore.dev>
-In-Reply-To: <156889@nixpkgs.nixlore.dev>
-References: <156889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix: 2.5.1 -> 2.6.0
+Date: Wed, 26 Jan 2022 19:01:12 +0000
+Message-ID: <156648.rc792950863@nixpkgs.nixlore.dev>
+In-Reply-To: <156648.rc792494184@nixpkgs.nixlore.dev>
+References: <156648@nixpkgs.nixlore.dev> <156648.rc792494184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156889#issuecomment-1022496975
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156648#discussion_r792950863
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about removing the `withPkcs11` argument and instead replacing it with something like `opensc != null`, since with your code setting `opensc` to `null` and `withPkcs11` to `false` would no longer work properly. Alternatively you could add the make flag only if `withPkcs11` is `true`.
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -225,79 +225,71 @@ common =
+>      sha256 = "sha256-SPnam4xNIjbMgnq6IP1AaM1V62X0yZNo4DEVmI8sHOo=";
+>    };
+>  
+> -in rec {
+> +  buildNix =
+
+Yeah, I'm revisiting this in #156663
