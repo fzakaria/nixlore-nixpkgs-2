@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] live555: 2019.11.22 -> 2022.01.21
-Date: Wed, 26 Jan 2022 12:11:09 +0000
-Message-ID: <156834.merged.1643199069@nixpkgs.nixlore.dev>
-In-Reply-To: <156834@nixpkgs.nixlore.dev>
-References: <156834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Switch GHC 9.0.2 and GHC 9.2.1 to bignum-native
+Date: Wed, 26 Jan 2022 12:11:15 +0000
+Message-ID: <156835.r863456730@nixpkgs.nixlore.dev>
+In-Reply-To: <156835@nixpkgs.nixlore.dev>
+References: <156835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156834
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156835#pullrequestreview-863456730
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 65caf7cf6d705b61e053dc93e21249f8b7cf8dbf.
+Approved.
+
+Haven't checked build, but this is the diff checks out.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
