@@ -1,23 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: better check that withPerl=false prevents perl reference
-Date: Wed, 26 Jan 2022 19:35:02 +0000
-Message-ID: <156776.rc792983237@nixpkgs.nixlore.dev>
-In-Reply-To: <156776.rc792960692@nixpkgs.nixlore.dev>
-References: <156776@nixpkgs.nixlore.dev> <156776.rc792960692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hahomematic: 0.27.0 -> 0.27.2
+Date: Wed, 26 Jan 2022 19:35:37 +0000
+Message-ID: <156821.merged.1643225737@nixpkgs.nixlore.dev>
+In-Reply-To: <156821@nixpkgs.nixlore.dev>
+References: <156821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156776#discussion_r792983237
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156821
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -6,14 +6,9 @@
->  # Used to avoid cross compiling perl, for example, in darwin bootstrap tools.
->  # This will cause c_rehash to refer to perl via the environment, but otherwise
->  # will produce a perfectly functional openssl binary and library.
-> -, withPerl ? stdenv.hostPlatform == stdenv.buildPlatform
-> +, withPerl ? true
-
-Hmm okay, thanks for looking those up. I just put it back.
+Merged into master as faa31e447254288c3b252ebf602d4aeee2a14448.
