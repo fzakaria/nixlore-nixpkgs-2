@@ -1,32 +1,66 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] haskellPackages: fix evaluation
-Date: Wed, 26 Jan 2022 16:02:47 +0000
-Message-ID: <156870.patch.5a7a5ab1b2f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] rPackages: fix evaluation
+Date: Wed, 26 Jan 2022 16:02:48 +0000
+Message-ID: <156870.patch.d3abb3bec096@nixpkgs.nixlore.dev>
 In-Reply-To: <156870@nixpkgs.nixlore.dev>
 References: <156870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156870/commits/5a7a5ab1b2f4003ad4e774d516f2a7fbaf2d84c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156870/commits/d3abb3bec096e3b648b672e6db9d72fd78a97703
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mesos was removed from nixpkgs and should not be used
+Removes uses of aliases
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index e6b2ff48c945..0208ce887710 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -140,7 +140,7 @@ self: super: builtins.intersectAttrs super {
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index edddcf70765e..500bbe91aa5d 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -321,13 +321,13 @@ let
+     Biostrings = [ pkgs.zlib ];
+     bnpmr = [ pkgs.gsl ];
+     cairoDevice = [ pkgs.gtk2.dev ];
+-    Cairo = with pkgs; [ libtiff libjpeg cairo.dev x11 fontconfig.lib ];
++    Cairo = with pkgs; [ libtiff libjpeg cairo.dev xlibsWrapper fontconfig.lib ];
+     Cardinal = [ pkgs.which ];
+     chebpol = [ pkgs.fftw ];
+     ChemmineOB = with pkgs; [ openbabel pkg-config ];
+     curl = [ pkgs.curl.dev ];
+     data_table = [ pkgs.zlib.dev ] ++ lib.optional stdenv.isDarwin pkgs.llvmPackages.openmp;
+-    devEMF = with pkgs; [ xorg.libXft.dev x11 ];
++    devEMF = with pkgs; [ xorg.libXft.dev xlibsWrapper ];
+     diversitree = with pkgs; [ gsl fftw ];
+     exactextractr = [ pkgs.geos ];
+     EMCluster = [ pkgs.lapack ];
+@@ -346,7 +346,7 @@ let
+     haven = with pkgs; [ libiconv zlib.dev ];
+     h5vc = [ pkgs.zlib.dev ];
+     HiCseg = [ pkgs.gsl ];
+-    imager = [ pkgs.x11 ];
++    imager = [ pkgs.xlibsWrapper ];
+     iBMQ = [ pkgs.gsl ];
+     igraph = with pkgs; [ gmp libxml2.dev ];
+     JavaGD = [ pkgs.jdk ];
+@@ -644,7 +644,7 @@ let
+     PING = [ pkgs.gsl ];
+     RcppAlgos = [ pkgs.gmp.dev ];
+     RcppBigIntAlgos = [ pkgs.gmp.dev ];
+-    HilbertVisGUI = [ pkgs.gnome2.gtkmm.dev ];
++    HilbertVisGUI = [ pkgs.gtkmm2.dev ];
+     textshaping = with pkgs; [ harfbuzz.dev freetype.dev fribidi libpng ];
+     DropletUtils = [ pkgs.zlib.dev ];
+     RMariaDB = [ pkgs.libmysqlclient.dev ];
+@@ -1114,7 +1114,7 @@ let
+         patchShebangs configure
+       '';
  
-   hs-mesos = overrideCabal (drv: {
-     # Pass _only_ mesos; the correct protobuf is propagated.
--    extraLibraries = [ pkgs.mesos ];
-+    # extraLibraries = [ pkgs.mesos ]; # mesos is no longer in nixpkgs
-     preConfigure = "sed -i -e /extra-lib-dirs/d -e 's|, /usr/include, /usr/local/include/mesos||' hs-mesos.cabal";
-   }) super.hs-mesos;
- 
+-      R_MAKEVARS_SITE = lib.optionalString (pkgs.system == "aarch64-linux")
++      R_MAKEVARS_SITE = lib.optionalString (pkgs.stdenv.system == "aarch64-linux")
+         (pkgs.writeText "Makevars" ''
+           CXX14PICFLAGS = -fPIC
+         '');
