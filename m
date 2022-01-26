@@ -1,15 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nix: factor out common.nix
-Date: Wed, 26 Jan 2022 10:29:01 +0000
-Message-ID: <156663.c1022066842@nixpkgs.nixlore.dev>
-In-Reply-To: <156663@nixpkgs.nixlore.dev>
-References: <156663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests: fix #146169
+Date: Wed, 26 Jan 2022 10:29:08 +0000
+Message-ID: <156697.c1022066907@nixpkgs.nixlore.dev>
+In-Reply-To: <156697@nixpkgs.nixlore.dev>
+References: <156697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156663#issuecomment-1022066842
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156697#issuecomment-1022066907
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, removing Hydra (and using the upstream flake instead) would save a lot of work repackaging Hydra in Nixpkgs.
+> > Would really like a `--no-interactive` flag (see https://docs.python.org/3/library/argparse.html, search `--no-foo` in the page, can't seem to link the header directly)
+> 
+> Agreed. The `--no-interactive` flag should take precedence over the `--interactive` flag.
+
+Added the `--no-interactive` flag, allowing a user to still run the driver non-interactively after building the `driverInteractive` attribute
