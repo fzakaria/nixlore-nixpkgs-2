@@ -1,17 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yquake2: migrate from cmake to gnumake
-Date: Wed, 26 Jan 2022 20:59:29 +0000
-Message-ID: <156360.c1022597023@nixpkgs.nixlore.dev>
-In-Reply-To: <156360@nixpkgs.nixlore.dev>
-References: <156360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kernels 2022-01-23
+Date: Wed, 26 Jan 2022 21:08:12 +0000
+Message-ID: <156472.closed.1643231292@nixpkgs.nixlore.dev>
+In-Reply-To: <156472@nixpkgs.nixlore.dev>
+References: <156472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156360#issuecomment-1022597023
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156472
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current version in nixpkgs also has the same problem, I'm guessing you have to download the level data somewhere...
-
-But the current version doesn't have the libopenal.so.1 error
+Closed without merging.
