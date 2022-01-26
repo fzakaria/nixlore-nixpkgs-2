@@ -1,68 +1,39 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python39Packages.fakeredis` is currently broken
-Date: Wed, 26 Jan 2022 05:30:40 +0000
-Message-ID: <156815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tabnine: 3.7.25 -> 4.0.60
+Date: Wed, 26 Jan 2022 05:33:52 +0000
+Message-ID: <156816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156815
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156816
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-As of 4d922730369d1c468cc4ef5b2fc30fd4200530e0, the build of `python39Packages.fakeredis` is broken. This is currently breaking the build of other packages including
-* `python3Packages.wandb`
-* `python3Packages.sentry-sdk`
-* `cura`
-* `moz-phab`
-* `octoprint`
-* `gns3-server`
-* `gns3-gui`
-* `tribler`
-* `python3Packages.django-rq`
-* `alerta-server`
-* `moodle-dl`
-and certainly many others...
+###### Motivation for this change
 
-~I suspect this was triggered by https://github.com/NixOS/nixpkgs/pull/140482, #131015, or one of the redis upgrades.~ I believe this was triggered by #152550.
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Checkout nixpkgs at 4d922730369d1c468cc4ef5b2fc30fd4200530e0
-2. `nix-build -A python39Packages.fakeredis`
-3. Observe failure
-```
-...
-ERROR: Could not find a version that satisfies the requirement redis<4.1.0 (from fakeredis) (from versions: none)
-ERROR: No matching distribution found for redis<4.1.0
-```
-### Expected behavior
-The build to succeed.
-
-### Screenshots
-n/a
-
-### Additional context
-n/a
-
-### Notify maintainers
-
-@fabaff @SuperSandro2000
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.91, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.335376.610d4ea2750, nix-ld"`
- - channels(skainswo): `"home-manager, nixpkgs-unstable-22.05pre343295.adf7f03d3bf"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/156815
+GitHub: https://github.com/NixOS/nixpkgs/pull/156816
+base-commit: 4d922730369d1c468cc4ef5b2fc30fd4200530e0
