@@ -1,16 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Shell is slow to start
-Date: Wed, 26 Jan 2022 10:49:11 +0000
-Message-ID: <156830.c1022081919@nixpkgs.nixlore.dev>
-In-Reply-To: <156830@nixpkgs.nixlore.dev>
-References: <156830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_libvirt: fix build by bringing pre/post phases in
+Date: Wed, 26 Jan 2022 10:50:38 +0000
+Message-ID: <156825.r863379277@nixpkgs.nixlore.dev>
+In-Reply-To: <156825@nixpkgs.nixlore.dev>
+References: <156825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156830#issuecomment-1022081919
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156825#pullrequestreview-863379277
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got a log with `journalctl -b`.
-[gnome_debug.log](https://github.com/NixOS/nixpkgs/files/7941147/gnome_debug.log)
+Approved.
+
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
