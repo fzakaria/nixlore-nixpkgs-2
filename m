@@ -1,70 +1,21 @@
-From: "Massimo Redaelli" <massimo@typish.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] carapace: init at 0.8.10
-Date: Wed, 26 Jan 2022 22:58:59 +0000
-Message-ID: <156917.patch.b9c4739708ca@nixpkgs.nixlore.dev>
-In-Reply-To: <156917@nixpkgs.nixlore.dev>
-References: <156917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/polkit: don't enable by default
+Date: Wed, 26 Jan 2022 22:59:50 +0000
+Message-ID: <156858.c1022679947@nixpkgs.nixlore.dev>
+In-Reply-To: <156858@nixpkgs.nixlore.dev>
+References: <156858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156917/commits/b9c4739708ca95ab2256a300b2b0c419f16c37fa
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156858#issuecomment-1022679947
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/carapace/default.nix | 31 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/shells/carapace/default.nix
+> So the problem shouldn't be specific to Sway (dependency wise it's quite nested: sway -> wlroots -> seatd -> systemd/logind).
 
-diff --git a/pkgs/shells/carapace/default.nix b/pkgs/shells/carapace/default.nix
-new file mode 100644
-index 000000000000..f85937576dea
---- /dev/null
-+++ b/pkgs/shells/carapace/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildGo117Module, fetchFromGitHub }:
-+
-+buildGo117Module rec {
-+  pname = "carapace";
-+  version = "0.8.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "rsteube";
-+    repo = "${pname}-bin";
-+    rev = "v${version}";
-+    sha256 = "0j60fvrmjm4440gj9hib2ar386zxcblw7yifigsnchr7p3i2187n";
-+  };
-+
-+  vendorSha256 = "1s1sws79cyz1rl63wayzf7yhb04x29a4a1mkifqnl4cc2pv806jf";
-+
-+  subPackages = [ "./cmd/carapace" ];
-+
-+  tags = [ "release" ];
-+
-+  preBuild = ''
-+    go generate ./...
-+  '';
-+
-+  meta = with lib; {
-+    description = "Multi-shell multi-command argument completer";
-+    homepage = "https://rsteube.github.io/carapace-bin/";
-+    maintainers = with maintainers; [ mredaelli ];
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31946e922093..c1672cc8637f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11424,6 +11424,8 @@ with pkgs;
- 
-   undistract-me = callPackage ../shells/bash/undistract-me { };
- 
-+  carapace = callPackage ../shells/carapace { };
-+
-   dash = callPackage ../shells/dash { };
- 
-   dasht = callPackage ../tools/misc/dasht { };
+No biggie, I think we're fine with enabling polkit in `programs.sway` for now then. The situation after this PR is strictly better than before.
+
+> Ok, so regarding systemd: From a quick peek into the source-code it luckily seems to be optional :)
+
+This is also my experience from Debian setups that runs completely fine without polkit.
