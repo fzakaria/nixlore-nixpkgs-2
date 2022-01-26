@@ -1,24 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.setuptools-scm: 6.3.2 -> 6.4.2
-Date: Wed, 26 Jan 2022 17:50:53 +0000
-Message-ID: <156833.r863897132@nixpkgs.nixlore.dev>
-In-Reply-To: <156833@nixpkgs.nixlore.dev>
-References: <156833@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_crystal:_1.2.2_=E2=86=92_1.3.2?=
+Date: Wed, 26 Jan 2022 17:51:29 +0000
+Message-ID: <156882.c1022443628@nixpkgs.nixlore.dev>
+In-Reply-To: <156882@nixpkgs.nixlore.dev>
+References: <156882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156833#pullrequestreview-863897132
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156882#issuecomment-1022443628
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi @dinko-pehar, I normally use something like:
 
-LGTM
+```
+env NIX_PATH="nixpkgs=$PWD" nix-shell -p crystal_1_3
+```
 
-Result of nixpkgs-review pr 156833 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+for testing, hope it helps. (On the root of the repo with the changes checked out)
 
-- azure-cli
-- python3Packages.requests
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Thanks for the merge request. :3
