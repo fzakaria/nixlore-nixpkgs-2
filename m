@@ -1,41 +1,87 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] opentracker: add overridable build flags
-Date: Wed, 26 Jan 2022 01:38:27 +0000
-Message-ID: <156795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] opentracker: add update script
+Date: Wed, 26 Jan 2022 01:38:28 +0000
+Message-ID: <156795.patch.78de9cd7c39a@nixpkgs.nixlore.dev>
+In-Reply-To: <156795@nixpkgs.nixlore.dev>
+References: <156795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156795/commits/78de9cd7c39a36bd10bcf985a84c820da168a480
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Because things like IPv6 support have to be enabled during build, introduce derivation arguments to enable those features.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+based on mpvScripts.sponsorblock's update script
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156795
-base-commit: f71c25b983d2724a3e98266ebee801088f504856
+ .../networking/p2p/opentracker/default.nix    |  2 +
+ .../networking/p2p/opentracker/update.sh      | 47 +++++++++++++++++++
+ 2 files changed, 49 insertions(+)
+ create mode 100755 pkgs/applications/networking/p2p/opentracker/update.sh
+
+diff --git a/pkgs/applications/networking/p2p/opentracker/default.nix b/pkgs/applications/networking/p2p/opentracker/default.nix
+index ac0aeba97215..c1a6f616c1a4 100644
+--- a/pkgs/applications/networking/p2p/opentracker/default.nix
++++ b/pkgs/applications/networking/p2p/opentracker/default.nix
+@@ -28,6 +28,8 @@ stdenv.mkDerivation {
+     bittorrent-integration = nixosTests.bittorrent;
+   };
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = with lib; {
+     homepage = "https://erdgeist.org/arts/software/opentracker/";
+     license = licenses.beerware;
+diff --git a/pkgs/applications/networking/p2p/opentracker/update.sh b/pkgs/applications/networking/p2p/opentracker/update.sh
+new file mode 100755
+index 000000000000..83f922e1aed0
+--- /dev/null
++++ b/pkgs/applications/networking/p2p/opentracker/update.sh
+@@ -0,0 +1,47 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p common-updater-scripts git jq nix nix-prefetch-git
++git_url='https://erdgeist.org/gitweb/opentracker'
++git_branch='master'
++git_dir='/var/tmp/opentracker.git'
++nix_file="$(dirname "${BASH_SOURCE[0]}")/default.nix"
++pkg='opentracker'
++
++set -euo pipefail
++
++info() {
++    if [ -t 2 ]; then
++        set -- '\033[32m%s\033[39m\n' "$@"
++    else
++        set -- '%s\n' "$@"
++    fi
++    printf "$@" >&2
++}
++
++old_rev=$(nix-instantiate --eval --strict --json -A "$pkg.src.rev" | jq -r)
++
++info "fetching $git_url..."
++if [ ! -d "$git_dir" ]; then
++    git init --initial-branch="$git_branch" "$git_dir"
++    git -C "$git_dir" remote add origin "$git_url"
++fi
++git -C "$git_dir" fetch origin "$git_branch"
++
++new_rev=$(git -C "$git_dir" log -n 1 --format='format:%H' "origin/$git_branch")
++info "latest commit: $new_rev"
++if [ "$new_rev" = "$old_rev" ]; then
++    info "$pkg is up-to-date."
++    exit
++fi
++
++new_version=$(
++    TZ=UTC0 git -C "$git_dir" \
++        log -n 1 \
++        --format='format:unstable-%cd' \
++        --date='format-local:%Y-%m-%d' \
++        "$new_rev"
++)
++new_sha256=$(nix-prefetch-git --rev "$new_rev" "$git_dir" | jq -r .sha256)
++update-source-version "$pkg" \
++    "$new_version" \
++    "$new_sha256" \
++    --rev="$new_rev"
