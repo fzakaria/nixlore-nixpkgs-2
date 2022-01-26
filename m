@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "TilCreator" <TilCreator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 5.9.1.1380 -> 5.9.3.1911
-Date: Wed, 26 Jan 2022 17:51:36 +0000
-Message-ID: <156874.merged.1643219496@nixpkgs.nixlore.dev>
-In-Reply-To: <156874@nixpkgs.nixlore.dev>
-References: <156874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fdt: init at 0.3.2
+Date: Wed, 26 Jan 2022 17:53:57 +0000
+Message-ID: <156885.c1022445434@nixpkgs.nixlore.dev>
+In-Reply-To: <156885@nixpkgs.nixlore.dev>
+References: <156885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156874
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156885#issuecomment-1022445434
+X-GitHub-Login: TilCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57f86f215e2e5339c5774ae7eee4ee139b5e9bc2.
+I have no idea what is failing there... plz help?
