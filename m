@@ -1,41 +1,35 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tests/breitbandmessung: use virtualisation.resolution option
-Date: Wed, 26 Jan 2022 13:08:38 +0000
-Message-ID: <156855.patch.9ec1d80c5580@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] breitbandmessung: throw later for unsupported systems
+Date: Wed, 26 Jan 2022 13:08:39 +0000
+Message-ID: <156855.patch.e533f9d3b2f2@nixpkgs.nixlore.dev>
 In-Reply-To: <156855@nixpkgs.nixlore.dev>
 References: <156855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156855/commits/9ec1d80c55807213d54548708c52a8c1c9a7df4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156855/commits/e533f9d3b2f2c0d578c935741674d72a7a1ecee2
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This will provide at least the `name` and `meta` attributes when
+evaluating on such a system. `meta.platforms` and therefore
+`meta.broken` can then be used to determine if the package can be
+evaluated further.
 ---
- nixos/tests/breitbandmessung.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/breitbandmessung/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/breitbandmessung.nix b/nixos/tests/breitbandmessung.nix
-index 0ad82d45331d..12b1a094839b 100644
---- a/nixos/tests/breitbandmessung.nix
-+++ b/nixos/tests/breitbandmessung.nix
-@@ -8,6 +8,9 @@ import ./make-test-python.nix ({ lib, ... }: {
-       ./common/x11.nix
-     ];
+diff --git a/pkgs/applications/networking/breitbandmessung/default.nix b/pkgs/applications/networking/breitbandmessung/default.nix
+index 2a57379d9916..31f33be38670 100644
+--- a/pkgs/applications/networking/breitbandmessung/default.nix
++++ b/pkgs/applications/networking/breitbandmessung/default.nix
+@@ -135,7 +135,7 @@ let
+     };
  
-+    # increase screen size to make the whole program visible
-+    virtualisation.resolution = { x = 1280; y = 1024; };
-+
-     test-support.displayManager.auto.user = "alice";
- 
-     environment.systemPackages = with pkgs; [ breitbandmessung ];
-@@ -21,8 +24,6 @@ import ./make-test-python.nix ({ lib, ... }: {
- 
-   testScript = ''
-     machine.wait_for_x()
--    # increase screen size to make the whole program visible
--    machine.succeed("xrandr --output Virtual-1 --mode 1280x1024")
-     machine.execute("su - alice -c breitbandmessung >&2  &")
-     machine.wait_for_window("Breitbandmessung")
-     machine.wait_for_text("Breitbandmessung")
+     aarch64-darwin = x86_64-darwin;
+-  }.${system} or (throw "Unsupported system: ${system}");
++  }.${system} or { src = throw "Unsupported system: ${system}"; };
+ in
+ stdenv.mkDerivation ({
+   pname = "breitbandmessung";
