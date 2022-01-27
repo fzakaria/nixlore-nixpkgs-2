@@ -1,84 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prometheus.exporters.smartctl: Fix autodiscovery
-Date: Thu, 27 Jan 2022 18:15:08 +0000
-Message-ID: <157030.patch.9d828b331d41@nixpkgs.nixlore.dev>
-In-Reply-To: <157030@nixpkgs.nixlore.dev>
-References: <157030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] live555: add vlc test
+Date: Thu, 27 Jan 2022 18:29:02 +0000
+Message-ID: <157031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157030/commits/9d828b331d4198ba818d1e5d8a6072277f6485be
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157031
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When no devices are given the exporter tries to autodiscover available
-disks. The previous DevicePolicy was however preventing the exporter
-from accessing any device at all, since only explicitly mentioned ones
-were allowed.
+###### Motivation for this change
+Help spot failures faster.
 
-This commit adds an allow rule for several device classes that I could
-find on my machines, that gets set when no devices are explicitly
-configured.
+related: https://github.com/NixOS/nixpkgs/pull/155725
 
-There is an existing problem with nvme devices, that expose a character
-device at `/dev/nvme0`, and a (namespaced) block device at
-`/dev/nvme0n1`. The character device does not come with permissions that
-we could give to the exporter without further impacting the hardening.
+###### Things done
 
-  crw------- 1 root root 247, 0 27. Jan 03:10 /dev/nvme0
-  brw-rw---- 1 root disk 259, 0 27. Jan 03:10 /dev/nvme0n1
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The autodiscovery only finds the character device, which the exporter
-unfortunately does not have access to.
-
-However a simple udev rule can be used to resolve this:
-
-  services.udev.extraRules = ''
-    SUBSYSTEM=="nvme", KERNEL=="nvme[0-9]*", GROUP="disk"
-  '';
-
-Unfortunately I'm not fully aware of the security implications this
-change carries and we should question upstream (systemd) why they did
-not include such a rule.
-The disk group has no members on any of my machines.
-
-  ❯ getent group disk
-  disk:x:6:
-
-(cherry picked from commit 12c26aca1fd55ab99f831bedc865a626eee39f80)
 ---
- .../monitoring/prometheus/exporters/smartctl.nix    | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-index 437604748b3e..9e49601ce1a7 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-@@ -25,7 +25,8 @@ in {
-         [ "/dev/sda", "/dev/nvme0n1" ];
-       '';
-       description = ''
--        Paths to disks that will be monitored.
-+        Paths to the disks that will be monitored. Will autodiscover
-+        all disks if none given.
-       '';
-     };
-     maxInterval = mkOption {
-@@ -49,7 +50,15 @@ in {
-         "CAP_SYS_ADMIN"
-       ];
-       DevicePolicy = "closed";
--      DeviceAllow = lib.mkForce cfg.devices;
-+      DeviceAllow = lib.mkOverride 100 (
-+        if cfg.devices != [] then
-+          cfg.devices
-+        else [
-+          "block-blkext rw"
-+          "block-sd rw"
-+          "char-nvme rw"
-+        ]
-+      );
-       ExecStart = ''
-         ${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter -config ${configFile}
-       '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/157031
+base-commit: 7ec99ea7cf9616ef4c6e835710202623fcb846e7
