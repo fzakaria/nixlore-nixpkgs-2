@@ -1,43 +1,38 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nginx: recommended-proxy-headers.conf is included both globally and when using proxy_pass
-Date: Thu, 27 Jan 2022 07:12:16 +0000
-Message-ID: <156956@nixpkgs.nixlore.dev>
+Subject: `python3Packages.apache-beam` is currently broken
+Date: Thu, 27 Jan 2022 07:12:43 +0000
+Message-ID: <156957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156956
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156957
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Issue description
+`python39Packages.apache-beam` is failing as of 4d922730369d1c468cc4ef5b2fc30fd4200530e0 with the error:
+```
+ERROR: Could not find a version that satisfies the requirement typing-extensions<4,>=3.7.0 (from apache-beam) (from versions: none)
+ERROR: No matching distribution found for typing-extensions<4,>=3.7.0
+```
+I believe this failure was caused by https://github.com/NixOS/nixpkgs/pull/152660.
 
-When using `recommendedProxySettings`, `recommended-proxy-headers.conf` in included in the "global" http block and in every location if `proxy_pass` is used.
+### Steps to reproduce
+* Checkout nixpkgs at commit 4d922730369d1c468cc4ef5b2fc30fd4200530e0.
+* `nix-build -A python39Packages.apache-beam`
 
-Isn't the location `include` redundant?
-
-Also, since it's included in the `http` I cannot figure out how to override one header. I want to override `X-Forwarded-Proto`. I should be able to add a "manual" location using `extraConfig` but since the same header is set in the `http` block, it's only appended and causing problems. I would have to disable `recommendedProxySettings`, which I don't want to do.
-
-### Steps To Reproduce
-
-### Expected behavior
-
-### Screenshots
-
-### Additional context
-
-### Notify maintainers
-
-@fpletz
-
-### Metadata
+## Technical details
+```
  - system: `"x86_64-linux"`
- - host os: `Linux 5.10.83, NixOS, 22.05 (Quokka)`
+ - host os: `Linux 5.10.91, NixOS, 21.11 (Porcupine)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.1`
- - channels(root): `"nixos-22.05pre346004.5aaed40d22f, nixos-unstable-22.05pre346004.5aaed40d22f"`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.335376.610d4ea2750, nix-ld"`
+ - channels(skainswo): `"home-manager, nixpkgs-unstable-22.05pre343295.adf7f03d3bf"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/156956
+GitHub: https://github.com/NixOS/nixpkgs/issues/156957
