@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.11]_nixos/mx-puppet-discord:_C?= =?utf-8?q?hange_systemd_unit_description_to_avoid_new=E2=80=A6?=
-Date: Thu, 27 Jan 2022 20:45:28 +0000
-Message-ID: <157051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mx-puppet-discord: Change systemd unit description to avoid newline
+Date: Thu, 27 Jan 2022 20:45:29 +0000
+Message-ID: <157051.patch.2f53264cd494@nixpkgs.nixlore.dev>
+In-Reply-To: <157051@nixpkgs.nixlore.dev>
+References: <157051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157051/commits/2f53264cd49401abfeb434b27b658213ebef12dd
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #157019.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 5288bcab0a7cf06ade68ee073ab22cea56e93c66)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157051
-base-commit: 71745c1423a1a8b9369fd0ba54b332cec4c2afdd
+ nixos/modules/services/misc/mx-puppet-discord.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/misc/mx-puppet-discord.nix b/nixos/modules/services/misc/mx-puppet-discord.nix
+index fb7592458295..e7587b06871b 100644
+--- a/nixos/modules/services/misc/mx-puppet-discord.nix
++++ b/nixos/modules/services/misc/mx-puppet-discord.nix
+@@ -76,10 +76,7 @@ in {
+ 
+   config = mkIf cfg.enable {
+     systemd.services.mx-puppet-discord = {
+-      description = ''
+-        mx-puppet-discord is a discord puppeting bridge for matrix.
+-        It handles bridging private and group DMs, as well as Guilds (servers).
+-      '';
++      description = "Matrix to Discord puppeting bridge";
+ 
+       wantedBy = [ "multi-user.target" ];
+       wants = [ "network-online.target" ] ++ cfg.serviceDependencies;
