@@ -1,15 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qtwebkit: fix build for darwin x86
-Date: Thu, 27 Jan 2022 18:07:53 +0000
-Message-ID: <156809.c1023504068@nixpkgs.nixlore.dev>
-In-Reply-To: <156809@nixpkgs.nixlore.dev>
-References: <156809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib: Use SingleLineStr in systemd unit description option
+Date: Thu, 27 Jan 2022 18:10:00 +0000
+Message-ID: <157022.c1023505784@nixpkgs.nixlore.dev>
+In-Reply-To: <157022@nixpkgs.nixlore.dev>
+References: <157022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156809#issuecomment-1023504068
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157022#issuecomment-1023505784
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many thanks!
+I'd prefer a solution where newlines are escaped properly throughout. I guess it doesn't matter much for `description`, but for other options it may. See `man systemd.syntax` for `"\n"`. `\` as line continuation markers also exists but is cosmetic.
