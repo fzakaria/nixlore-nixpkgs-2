@@ -1,17 +1,19 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.27.1 -> 5.29.1
-Date: Thu, 27 Jan 2022 09:03:01 +0000
-Message-ID: <156938.c1022989274@nixpkgs.nixlore.dev>
-In-Reply-To: <156938@nixpkgs.nixlore.dev>
-References: <156938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] re2c: 2.2 -> 3.0
+Date: Thu, 27 Jan 2022 09:04:19 +0000
+Message-ID: <156972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156938#issuecomment-1022989274
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156972
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #154003
+https://re2c.org/releases/changelog/changelog.html
 
-There seems to be segfaults in version 5.29.0... here we have 5.29.1 ... I'll ask there to test this PR
+While at it added trivial updater script.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156972
+base-commit: 0693fd77f772c9b65fe819f383321035323ffd0d
