@@ -1,28 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoronix-test-suite: 10.8.0 -> 10.8.1
-Date: Thu, 27 Jan 2022 21:11:18 +0000
-Message-ID: <157000.r865432663@nixpkgs.nixlore.dev>
-In-Reply-To: <157000@nixpkgs.nixlore.dev>
-References: <157000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nix: factor out common.nix
+Date: Thu, 27 Jan 2022 21:12:39 +0000
+Message-ID: <156663.c1023643239@nixpkgs.nixlore.dev>
+In-Reply-To: <156663@nixpkgs.nixlore.dev>
+References: <156663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157000#pullrequestreview-865432663
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156663#issuecomment-1023643239
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry but I really don't see how scattering code across a default.nix and common.nix is an improvement. That just makes the code harder to read since you have to constantly switch between mutliple files. It also leads to duplication, e.g. the aws-sdk-cpp argument is an argument to both files.
 
-Result of `nixpkgs-review pr 157000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- phoronix-test-suite
-
-`phoronix-test-suite system-info` does what's intended.
-
-Darwin failures might be regressions. But the install tests failing to grep the version is a weird failure.
-The correct version is reported on Linux platform.
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+It's also really weird to have the boehm-gc package depend on `nixVersions`. And having Hydra take `nixVersions` as an argument is poor style since it conveys that it depends on all versions of Nix. It's better to depend on just `nix-unstable`.
