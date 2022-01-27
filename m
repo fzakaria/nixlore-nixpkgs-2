@@ -1,24 +1,15 @@
 From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] river: make XWayland support optional
-Date: Thu, 27 Jan 2022 13:55:13 +0000
-Message-ID: <157002.rc793627535@nixpkgs.nixlore.dev>
-In-Reply-To: <157002.patch.9bdb7643f479@nixpkgs.nixlore.dev>
-References: <157002@nixpkgs.nixlore.dev> <157002.patch.9bdb7643f479@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jan 2022 13:55:37 +0000
+Message-ID: <157002.r864893941@nixpkgs.nixlore.dev>
+In-Reply-To: <157002@nixpkgs.nixlore.dev>
+References: <157002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157002#discussion_r793627535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157002#pullrequestreview-864893941
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
-> @@ -61,7 +65,7 @@ stdenv.mkDerivation rec {
->    */
->    installFlags = [ "DESTDIR=$(out)" ];
->  
-> -  meta = with lib; {
-
-See above.
-
-Don't remove `with lib;` here.
+Changes requested.
