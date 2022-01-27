@@ -1,15 +1,15 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "rbozan" <rbozan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [staging-next] Fix meson builds
-Date: Thu, 27 Jan 2022 08:45:15 +0000
-Message-ID: <156192.c1022975596@nixpkgs.nixlore.dev>
-In-Reply-To: <156192@nixpkgs.nixlore.dev>
-References: <156192@nixpkgs.nixlore.dev>
+Subject: Re: redis-desktop-manager Qt packaging isn't working
+Date: Thu, 27 Jan 2022 09:36:13 +0000
+Message-ID: <156506.c1023017070@nixpkgs.nixlore.dev>
+In-Reply-To: <156506@nixpkgs.nixlore.dev>
+References: <156506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156192#issuecomment-1022975596
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156506#issuecomment-1023017070
+X-GitHub-Login: rbozan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't used `urbit` for years, so I can't offer any particular insight.
+are there any alternative software for the time being, that achieve the same as redis-desktop-manager?
