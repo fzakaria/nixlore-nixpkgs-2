@@ -1,27 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add headscale module
-Date: Thu, 27 Jan 2022 22:25:33 +0000
-Message-ID: <157046.rc794052805@nixpkgs.nixlore.dev>
-In-Reply-To: <157046.patch.00db4205fbb2@nixpkgs.nixlore.dev>
-References: <157046@nixpkgs.nixlore.dev> <157046.patch.00db4205fbb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linode-cli: 5.14.0 -> 5.15.0
+Date: Thu, 27 Jan 2022 22:26:42 +0000
+Message-ID: <157037.merged.1643322402@nixpkgs.nixlore.dev>
+In-Reply-To: <157037@nixpkgs.nixlore.dev>
+References: <157037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157046#discussion_r794052805
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157037
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-> @@ -0,0 +1,486 @@
-> [...]
-> +    users.groups = optionalAttrs (cfg.group == "headscale") {
-> +      headscale = { };
-> +    };
-> +
-> +    users.users = optionalAttrs (cfg.user == "headscale") {
-> +      headscale = {
-> +        description = "headscale user";
-> +        createHome = true;
-
-this won't be needed if systemd creates the directory anyway.
+Merged into master as 229544e8c14bfd38dad2fe2663197709180474c1.
