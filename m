@@ -1,15 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaverwps: enable parallel build
-Date: Thu, 27 Jan 2022 17:48:28 +0000
-Message-ID: <156976.c1023487492@nixpkgs.nixlore.dev>
-In-Reply-To: <156976@nixpkgs.nixlore.dev>
-References: <156976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus.exporters.smartctl: fixes
+Date: Thu, 27 Jan 2022 17:49:49 +0000
+Message-ID: <156998.merged.1643305789@nixpkgs.nixlore.dev>
+In-Reply-To: <156998@nixpkgs.nixlore.dev>
+References: <156998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156976#issuecomment-1023487492
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156998
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for a comprehensive explanation, but now I wonder how could I fix something that does not brake on my machine... I see even ofborg bot compiles without failure
+Merged into master as 47a2176ec80b7d74401df84e4c49b86f5b9c30f9.
