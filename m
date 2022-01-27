@@ -1,29 +1,15 @@
-From: "danielb2" <danielb2@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: id3tool
-Date: Thu, 27 Jan 2022 14:14:33 +0000
-Message-ID: <157008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] imagemagick: apply upstream patch to fix perlPackages.ImageMagick
+Date: Thu, 27 Jan 2022 14:15:17 +0000
+Message-ID: <156920.c1023254433@nixpkgs.nixlore.dev>
+In-Reply-To: <156920@nixpkgs.nixlore.dev>
+References: <156920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157008
-X-GitHub-Login: danielb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156920#issuecomment-1023254433
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-id3tool is a command line utility for easy manipulation of the ID3 tags present in MPEG Layer 3 audio files
-
-**Metadata**
-
-* homepage URL: http://nekohako.xware.cx/id3tool/
-* source URL: http://nekohako.xware.cx/id3tool/id3tool-1.2a.tar.gz
-* license: homegrown/free (See COPYING in source)
-* platforms: i386/Linux,  x86/Win32
-
-
-**Notes**
-
-For reference, here's the homebrew bottle: https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/id3tool.rb
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/157008
+Since the master PR is merged and this is now a cherry-pick of the master commit, this is probably good to go
