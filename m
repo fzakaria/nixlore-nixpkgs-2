@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.weconnect-mqtt: 0.26.2 -> 0.28.0
-Date: Thu, 27 Jan 2022 08:22:15 +0000
-Message-ID: <156965.patch.162452ef63d3@nixpkgs.nixlore.dev>
-In-Reply-To: <156965@nixpkgs.nixlore.dev>
-References: <156965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.minikerberos: 0.2.14 -> 0.2.15
+Date: Thu, 27 Jan 2022 08:26:27 +0000
+Message-ID: <156952.r864519951@nixpkgs.nixlore.dev>
+In-Reply-To: <156952@nixpkgs.nixlore.dev>
+References: <156952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156965/commits/162452ef63d35e9bb5a385b0c910db5e9ecbbb36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156952#pullrequestreview-864519951
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weconnect-mqtt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-index 740fd789bdc2..a843aa5c05cc 100644
---- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
-+++ b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "weconnect-mqtt";
--  version = "0.26.2";
-+  version = "0.28.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "tillsteinbach";
-     repo = "WeConnect-mqtt";
-     rev = "v${version}";
--    sha256 = "sha256-9vSQUU5lj9yY8/lJ+vVsD+3iczhS49gJE36RiJvMJYA=";
-+    sha256 = "sha256-WrKJy4CxRJ/X599+95mfCQIhVcsLPnSPNtv3oAISSfU=";
-   };
- 
-   propagatedBuildInputs = [
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
