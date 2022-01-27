@@ -1,17 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: only use cryptsetup units if systemd was built with it
-Date: Thu, 27 Jan 2022 20:55:10 +0000
-Message-ID: <157053.c1023630531@nixpkgs.nixlore.dev>
-In-Reply-To: <157053@nixpkgs.nixlore.dev>
-References: <157053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spot: 0.3.0 -> 0.3.1
+Date: Thu, 27 Jan 2022 20:55:21 +0000
+Message-ID: <157043.merged.1643316921@nixpkgs.nixlore.dev>
+In-Reply-To: <157043@nixpkgs.nixlore.dev>
+References: <157043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157053#issuecomment-1023630531
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157043
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The condition is kind of ugly, but I'm not sure if there's a much better way to do it? Suggestions welcome.
-
-@ofborg test installer
+Merged into master as 08b1e3e03dce3c206180484498ffc46f44e1fc83.
