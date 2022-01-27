@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rick68" <rick68@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] doc/coding-conventions: Fix version attribute suffix to match reality
-Date: Thu, 27 Jan 2022 21:43:20 +0000
-Message-ID: <157057.merged.1643319800@nixpkgs.nixlore.dev>
-In-Reply-To: <157057@nixpkgs.nixlore.dev>
-References: <157057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softether_4_25: drop
+Date: Thu, 27 Jan 2022 21:50:44 +0000
+Message-ID: <157059.r865468956@nixpkgs.nixlore.dev>
+In-Reply-To: <157059@nixpkgs.nixlore.dev>
+References: <157059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157057
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157059#pullrequestreview-865468956
+X-GitHub-Login: rick68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as a31164f18513bcd74ce410a87ed58590e989a46f.
+Approved.
+
+Reviewed-by: rick68 <rick68@users.noreply.github.com>
