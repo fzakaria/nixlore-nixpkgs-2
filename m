@@ -1,17 +1,15 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sympa: 6.2.66 -> 6.2.68
-Date: Thu, 27 Jan 2022 12:24:27 +0000
-Message-ID: <156929.r864795263@nixpkgs.nixlore.dev>
-In-Reply-To: <156929@nixpkgs.nixlore.dev>
-References: <156929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: apply upstream patch to fix perlPackages.ImageMagick
+Date: Thu, 27 Jan 2022 12:37:02 +0000
+Message-ID: <156959.merged.1643287022@nixpkgs.nixlore.dev>
+In-Reply-To: <156959@nixpkgs.nixlore.dev>
+References: <156959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156929#pullrequestreview-864795263
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156959
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mmilata <mmilata@users.noreply.github.com>
+Merged into master as 3624f96c70fb20bfd9001402641fcb6313d4723e.
