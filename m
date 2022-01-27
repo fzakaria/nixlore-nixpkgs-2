@@ -1,23 +1,31 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renderdoc: 1.17 -> 1.18
-Date: Thu, 27 Jan 2022 21:55:06 +0000
-Message-ID: <156921.c1023672830@nixpkgs.nixlore.dev>
-In-Reply-To: <156921@nixpkgs.nixlore.dev>
-References: <156921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grub: Show more info in the generation chooser
+Date: Thu, 27 Jan 2022 22:01:01 +0000
+Message-ID: <156752.rc794033598@nixpkgs.nixlore.dev>
+In-Reply-To: <156752.patch.58007796fbcc@nixpkgs.nixlore.dev>
+References: <156752@nixpkgs.nixlore.dev> <156752.patch.58007796fbcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156921#issuecomment-1023672830
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156752#discussion_r794033598
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mainly because why not, it seems to fit the backporting criteria?
-> Anything that does not cause user or downstream dependency regressions can be backported. This includes:
-> ...
-> * Version updates which include new functionality (but no breaking changes)
+> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+> @@ -562,11 +562,9 @@ sub addProfile {
+> [...]
+> -        my $version =
+> -            -e "$link/nixos-version"
+> -            ? readFile("$link/nixos-version")
+> -            : basename((glob(dirname(Cwd::abs_path("$link/kernel")) . "/lib/modules/*"))[0]);
+> -        addEntry("NixOS - Configuration " . nrFromGen($link) . " ($date - $version)", $link);
+> +        my $nixos_version = readFile("$link/nixos-version");
+> +        my $kernel_version = basename((glob(dirname(Cwd::abs_path("$link/kernel")) . "/lib/modules/*"))[0]);
+> +        addEntry("NixOS $nixos_version - generation " . nrFromGen($link) . ", kernel $kernel_version, built $date", $link);
 
-I'm not sure if mesa 22.0 will get backported but if it does, NOT updating renderdoc will render it partially unusable at that point as per renderdoc update notes:
-> Upon installing a Vulkan 1.3 driver and creating a 1.3 Vulkan instance older versions of RenderDoc will be disabled automatically by the Vulkan loader, to prevent incompatibility problems. This release or newer will be required to debug Vulkan 1.3 applications, applications initialising Vulkan 1.2 or older can still be debugged by older versions of RenderDoc.
+```suggestion
+        addEntry("NixOS $nixos_version - generation " . nrFromGen($link) . ", kernel $kernel_version, added $date", $link);
+```
 
-(Mesa 22.0 will have Vulkan 1.3 support in all major drivers)
+All we know about the build is that it happened in the past, probably. :alien:
