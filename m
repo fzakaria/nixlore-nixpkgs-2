@@ -1,48 +1,37 @@
-From: "fkautz" <fkautz@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [21.11] backport go 1.16.13 to stable to fix CVE-2021-44716
-Date: Thu, 27 Jan 2022 02:31:41 +0000
-Message-ID: <156939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] go_1_16: 1.16.9 -> 1.16.10
+Date: Thu, 27 Jan 2022 02:31:42 +0000
+Message-ID: <156939.patch.227e9f6c4ed8@nixpkgs.nixlore.dev>
+In-Reply-To: <156939@nixpkgs.nixlore.dev>
+References: <156939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156939/commits/227e9f6c4ed811af8fd1356aa716c057b6421b56
 X-GitHub-Login: fkautz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed CVE-2021-44716 and other non-api breaking fixes.
-
-(cherry picked from commit d50b6bff8956e674ff4091f2ff27e965c078b215)
-
-###### Motivation for this change
-Go 1.16.12 fixed https://nvd.nist.gov/vuln/detail/CVE-2021-44716
-Go 1.16.13 fixed other internal issues including:
-* x/net/http2: http.Server.WriteTimeout does not fire if the http2 stream's window is out of space. [1.16 backport]
-* cmd/link: does not set section type of .init_array correctly [1.16 backport] (was breaking lld support)
-
-###### Things done
-Bumps the golang 1.16 version to the latest stable release (1.16.13).
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit cc8cade9bab34326e9c191782718ae4bf9b3867d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156939
-base-commit: 927c3bbd7e8911b7d6c103c49a7c024717b6cce8
+ pkgs/development/compilers/go/1.16.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.16.nix b/pkgs/development/compilers/go/1.16.nix
+index 433d3f9af7a3..a3368e386123 100644
+--- a/pkgs/development/compilers/go/1.16.nix
++++ b/pkgs/development/compilers/go/1.16.nix
+@@ -51,11 +51,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.16.9";
++  version = "1.16.10";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "sha256-ChzH/XvSBEj3Hr7WTYRhOIUNUJmxjPXMEKT8RRYNjD0=";
++    sha256 = "sha256-qQVHIBFYXkA9ANKkHefO0puIhDCdc0gqMH9on9DzILU=";
+   };
+ 
+   # perl is used for testing go vet
