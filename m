@@ -1,41 +1,38 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Pantheon updates 2022-01-26
-Date: Thu, 27 Jan 2022 02:13:47 +0000
-Message-ID: <156936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pantheon.xdg-desktop-portal-pantheon: 1.0.1 -> 1.1.0
+Date: Thu, 27 Jan 2022 02:13:48 +0000
+Message-ID: <156936.patch.9fcaa4b33e75@nixpkgs.nixlore.dev>
+In-Reply-To: <156936@nixpkgs.nixlore.dev>
+References: <156936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156936/commits/9fcaa4b33e75d461c8611efe97a07ce4505b4123
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Pantheon 6.1 follow-ups (previous one at #156801)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156936
-base-commit: 234b4a1534252017b77e93d067ec8300951c77cc
+ .../pantheon/services/xdg-desktop-portal-pantheon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
+index 3ceff2095d2b..614be5603a8e 100644
+--- a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
++++ b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-pantheon";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "portals";
+     rev = version;
+-    sha256 = "sha256-8gBMjCMEzrFmKHhkXsgcIESC93EOT0ADkRUIJMmerjw=";
++    sha256 = "sha256-YICNOeNrpO2tJFyULjQEhZQCrrMyQau59EC7c5K9q40=";
+   };
+ 
+   nativeBuildInputs = [
