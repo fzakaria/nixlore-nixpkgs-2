@@ -1,38 +1,27 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phoronix-test-suite: 10.8.0 -> 10.8.1
-Date: Thu, 27 Jan 2022 13:05:01 +0000
-Message-ID: <157000.patch.6896f3beb7b3@nixpkgs.nixlore.dev>
-In-Reply-To: <157000@nixpkgs.nixlore.dev>
-References: <157000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus.exporters.smartctl: fixes
+Date: Thu, 27 Jan 2022 13:05:10 +0000
+Message-ID: <156998.rc793585445@nixpkgs.nixlore.dev>
+In-Reply-To: <156998.patch.12c26aca1fd5@nixpkgs.nixlore.dev>
+References: <156998@nixpkgs.nixlore.dev> <156998.patch.12c26aca1fd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157000/commits/6896f3beb7b358b23f9fc485bc36887e0b376630
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156998#discussion_r793585445
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-0238
-https://github.com/phoronix-test-suite/phoronix-test-suite/releases/tag/v10.8.1
----
- pkgs/tools/misc/phoronix-test-suite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
+> @@ -41,13 +41,23 @@ in {
+> [...]
+>        ];
+>        CapabilityBoundingSet = [
+> +        "CAP_RAW_SYSIO"
+>          "CAP_SYS_ADMIN"
+>        ];
+>        DevicePolicy = "closed";
+> -      DeviceAllow = lib.mkForce cfg.devices;
+> +      DeviceAllow = lib.mkOverride 100 (
 
-diff --git a/pkgs/tools/misc/phoronix-test-suite/default.nix b/pkgs/tools/misc/phoronix-test-suite/default.nix
-index edf61ddf6b40..4d0c33137345 100644
---- a/pkgs/tools/misc/phoronix-test-suite/default.nix
-+++ b/pkgs/tools/misc/phoronix-test-suite/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "phoronix-test-suite";
--  version = "10.8.0";
-+  version = "10.8.1";
- 
-   src = fetchurl {
-     url = "https://phoronix-test-suite.com/releases/${pname}-${version}.tar.gz";
--    sha256 = "sha256-HvyMkafW2QdSlizWkOsv9U8VSN9Y9Z3F1jt1PwF9nuo=";
-+    sha256 = "sha256-O1jqaUQZymCNcp+mznLtK0xRr0RHKe77zcbmcCkMqn8=";
-   };
- 
-   buildInputs = [ php ];
+This should all overrides with `lib.mkForce` which uses a priority of 50.
