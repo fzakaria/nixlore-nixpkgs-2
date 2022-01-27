@@ -1,39 +1,15 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] linux: 5.4.173 -> 5.4.174
-Date: Thu, 27 Jan 2022 11:54:01 +0000
-Message-ID: <156997.patch.7e76358a03cb@nixpkgs.nixlore.dev>
-In-Reply-To: <156997@nixpkgs.nixlore.dev>
-References: <156997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pylaunches: 1.2.2 -> 1.3.0
+Date: Thu, 27 Jan 2022 12:00:15 +0000
+Message-ID: <156819.merged.1643284815@nixpkgs.nixlore.dev>
+In-Reply-To: <156819@nixpkgs.nixlore.dev>
+References: <156819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156997/commits/7e76358a03cbad49b39cd8fa6da86335cb678a1e
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156819
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index bdfa568ba25d..fd47f8c0ec2b 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.4.173";
-+  version = "5.4.174";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0ff2jvwxj55547wvwp94a8bsd610s72906d4nsyhiirrn9sy5s4r";
-+    sha256 = "1a88hfcskrcbz7gyh8pkcymka4djdhdy6fdh4i0b9ygsmvjipkg8";
-   };
- } // (args.argsOverride or {}))
+Merged into master as 48a55ee20ccbd59a023c40791de0c423f02eddf4.
