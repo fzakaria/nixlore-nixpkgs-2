@@ -1,17 +1,15 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 3.1.0 -> 3.1.1
-Date: Thu, 27 Jan 2022 02:43:42 +0000
-Message-ID: <156886.r864321409@nixpkgs.nixlore.dev>
-In-Reply-To: <156886@nixpkgs.nixlore.dev>
-References: <156886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colmena: 0.2.0 -> 0.2.1
+Date: Thu, 27 Jan 2022 02:44:25 +0000
+Message-ID: <156868.c1022793376@nixpkgs.nixlore.dev>
+In-Reply-To: <156868@nixpkgs.nixlore.dev>
+References: <156868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156886#pullrequestreview-864321409
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156868#issuecomment-1022793376
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hrhino <hrhino@users.noreply.github.com>
+The process '/usr/bin/git' failed with exit code 1
