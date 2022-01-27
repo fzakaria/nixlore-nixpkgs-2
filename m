@@ -1,15 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "K0-RR" <K0-RR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] imagemagick: apply upstream patch to fix perlPackages.ImageMagick
-Date: Thu, 27 Jan 2022 14:15:22 +0000
-Message-ID: <156920.merged.1643292922@nixpkgs.nixlore.dev>
-In-Reply-To: <156920@nixpkgs.nixlore.dev>
-References: <156920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Few spelling fixes for a template.
+Date: Thu, 27 Jan 2022 14:16:34 +0000
+Message-ID: <157009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156920
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157009
+X-GitHub-Login: K0-RR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 97885bb7dd36b559c511c20d13e13affb9fef678.
+I understand this is a trivial change, feel free to close this issue and commit the changes by Yourself.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157009
+base-commit: a4e916ad037be7c36c4b2381b8b522233e5ab939
