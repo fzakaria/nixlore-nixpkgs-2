@@ -1,26 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] root: tweak build flags and wrapping flags for auxiliary programs.
-Date: Thu, 27 Jan 2022 23:15:26 +0000
-Message-ID: <157069.rc794079044@nixpkgs.nixlore.dev>
-In-Reply-To: <157069.patch.5a0438f01e0a@nixpkgs.nixlore.dev>
-References: <157069@nixpkgs.nixlore.dev> <157069.patch.5a0438f01e0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Add mkPostMerge
+Date: Thu, 27 Jan 2022 23:20:35 +0000
+Message-ID: <157070.rc794081517@nixpkgs.nixlore.dev>
+In-Reply-To: <157070.patch.40045d79b6a3@nixpkgs.nixlore.dev>
+References: <157070@nixpkgs.nixlore.dev> <157070.patch.40045d79b6a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157069#discussion_r794079044
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157070#discussion_r794081517
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-> @@ -176,7 +176,8 @@ stdenv.mkDerivation rec {
->    postInstall = ''
->      for prog in rootbrowse rootcp rooteventselector rootls rootmkdir rootmv rootprint rootrm rootslimtree; do
->        wrapProgram "$out/bin/$prog" \
-> -        --prefix PYTHONPATH : "$out/lib"
-> +        --set PYTHONPATH "$out/lib" \
-> +        --set LD_LIBRARY_PATH "$out/lib"
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -681,6 +686,8 @@ rec {
+>        map (mapAttrs (n: v: mkIf cfg.condition v)) (pushDownProperties cfg.content)
+>      else if cfg._type or "" == "override" then
+>        map (mapAttrs (n: v: mkOverride cfg.priority v)) (pushDownProperties cfg.content)
+> +    else if cfg._type or "" == "postmerge" then
+> +      map (mapAttrs (n: v: mkPostMerge cfg.f v)) (pushDownProperties cfg.content)
 
-```suggestion
-        --set ${lib.optionalString stdenv.isDarwin "DY"}LD_LIBRARY_PATH "$out/lib"
-```
+that does not look right. pushing down `postmerge` is a guarantee for indecipherable type errors at eval time when a non-leaf option is `mkPostMerge`d.
