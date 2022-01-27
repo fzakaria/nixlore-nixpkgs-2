@@ -1,30 +1,25 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add headscale module
-Date: Thu, 27 Jan 2022 21:59:08 +0000
-Message-ID: <157046.rc794032448@nixpkgs.nixlore.dev>
-In-Reply-To: <157046.patch.00db4205fbb2@nixpkgs.nixlore.dev>
-References: <157046@nixpkgs.nixlore.dev> <157046.patch.00db4205fbb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighttpd: fix build on darwin x86_64
+Date: Thu, 27 Jan 2022 21:59:13 +0000
+Message-ID: <157049.rc794032494@nixpkgs.nixlore.dev>
+In-Reply-To: <157049.rc794022504@nixpkgs.nixlore.dev>
+References: <157049@nixpkgs.nixlore.dev> <157049.rc794022504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157046#discussion_r794032448
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157049#discussion_r794032494
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-> @@ -0,0 +1,486 @@
-> [...]
-> +  configFile = settingsFormat.generate "headscale.yaml" settings;
-> +in
-> +{
-> +  options = {
-> +    services.headscale = {
-> +      enable = mkEnableOption ''
-> +        Whether to enable the headscale coordination server for Tailscale.
-> +      '';
+> diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
+> @@ -20,6 +21,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-4Uidn6dJb78uBxwzi1k7IwDTjCPx5ZZ+UsnvSC4bDiY=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "macos-10.12-avoid-ccrandomgeneratebytes.patch";
+> +      url = "https://redmine.lighttpd.net/projects/lighttpd/repository/14/revisions/6791f71b20a127b5b0091020dd065f4f9c7cafb6/diff?format=diff";
 
-```suggestion
-      enable = mkEnableOption "the headscale coordination server for Tailscale"';
-```
-`mkEnableOption` provides part of that text.
+`fetchpatch` is greatly preferred these days. Patches are only kept in-repo either if they've needed modification or if they're in a very early-stage package which can't use `fetchpatch` due to recursion issues.
