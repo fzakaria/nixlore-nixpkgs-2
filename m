@@ -1,19 +1,20 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nscd: start in early boot
-Date: Thu, 27 Jan 2022 22:04:23 +0000
-Message-ID: <154928.r865480753@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jan 2022 22:08:36 +0000
+Message-ID: <154928.c1023682472@nixpkgs.nixlore.dev>
 In-Reply-To: <154928@nixpkgs.nixlore.dev>
 References: <154928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154928#pullrequestreview-865480753
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154928#issuecomment-1023682472
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Still not a fan at all. Adding yet another special case to stc that could also be implemented by native systemd functionality.
+#154620 would immensely improve the current situation, combined with `stopIfChanged` there almost no issues.
 
-Everything appears in order. @mic92 is it ready for merge? I can pull the trigger if so.
+A fix that would involve only systemd logic would be to add the `After=`s in the systemd builder when `DynamicUser` is set. This way there is no additional NixOS-specific tinkering in a language most people dislike.
 
-Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
+But do what you think is best.
