@@ -1,27 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus.exporters.smartctl: fixes
-Date: Thu, 27 Jan 2022 16:06:54 +0000
-Message-ID: <156998.rc793764500@nixpkgs.nixlore.dev>
-In-Reply-To: <156998.rc793585445@nixpkgs.nixlore.dev>
-References: <156998@nixpkgs.nixlore.dev> <156998.rc793585445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: make it use SUID wrapped version of unix_ckpwd
+Date: Thu, 27 Jan 2022 16:09:47 +0000
+Message-ID: <156974.rc793767355@nixpkgs.nixlore.dev>
+In-Reply-To: <156974.patch.ffdadd3ef916@nixpkgs.nixlore.dev>
+References: <156974@nixpkgs.nixlore.dev> <156974.patch.ffdadd3ef916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156998#discussion_r793764500
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156974#discussion_r793767355
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-> @@ -41,13 +41,23 @@ in {
-> [...]
->        ];
->        CapabilityBoundingSet = [
-> +        "CAP_RAW_SYSIO"
->          "CAP_SYS_ADMIN"
->        ];
->        DevicePolicy = "closed";
-> -      DeviceAllow = lib.mkForce cfg.devices;
-> +      DeviceAllow = lib.mkOverride 100 (
+> diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+> @@ -1,4 +1,4 @@
+> -{ lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext, audit
+> +{ lib, stdenv, buildPackages, fetchurl, pkg-config, flex, cracklib, db4, gettext, audit
 
-Oh yeah, totally. We even talked about that.
+This new `pkg-config` argument appears unused / stray, remove?
