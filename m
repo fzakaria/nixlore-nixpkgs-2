@@ -1,57 +1,33 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pantheon.elementary-capnet-assist: 2.4.0 -> 2.4.1
-Date: Thu, 27 Jan 2022 02:13:50 +0000
-Message-ID: <156936.patch.c6fd5ab6a6a4@nixpkgs.nixlore.dev>
-In-Reply-To: <156936@nixpkgs.nixlore.dev>
-References: <156936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm11-ce: 21.3.0 -> 22.0.0.2
+Date: Thu, 27 Jan 2022 02:14:52 +0000
+Message-ID: <156918.c1022780279@nixpkgs.nixlore.dev>
+In-Reply-To: <156918@nixpkgs.nixlore.dev>
+References: <156918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156936/commits/c6fd5ab6a6a4ce3bc2cda8cdf7ecb0888680ec79
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156918#issuecomment-1022780279
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/elementary-capnet-assist/default.nix  | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+Result of `nixpkgs-review pr 156918` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
-index 588061b22e1b..24ce7b5ad56b 100644
---- a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , nix-update-script
- , pkg-config
- , meson
-@@ -20,24 +19,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-capnet-assist";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "capnet-assist";
-     rev = version;
--    sha256 = "sha256-UdkS+w61c8z2TCJyG7YsDb0n0b2LOpFyaHzMbdCJsZI=";
-+    sha256 = "sha256-8hhp37EBzZxEVvPaRw9PohjaPWKQZ/AfqqvwLxQCBKk=";
-   };
- 
--  patches = [
--    # Fix build with meson 0.61
--    # https://github.com/elementary/capnet-assist/pull/76
--    (fetchpatch {
--      url = "https://github.com/elementary/capnet-assist/commit/0e77bf8023ba1b35e3a5badb72c246cabf6552b9.patch";
--      sha256 = "sha256-B/KEs/TCxR+i3uQSRtWxTi2+cu0n6QLcfKCbMCvSsvs=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     desktop-file-utils
-     meson
+  2 packages failed to build:
+
+- clojure-lsp
+- vscode-extensions.betterthantomorrow.calva
+
+  10 packages built:
+
+- HentaiAtHome
+- babashka
+- clj-kondo
+- dapl-native
+- dbqn-native
+- graalvm11-ce
+- graalvm17-ce
+- jet
+- neil
+- zprint
