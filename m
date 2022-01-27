@@ -1,27 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus.exporters.smartctl: fixes
-Date: Thu, 27 Jan 2022 15:56:48 +0000
-Message-ID: <156998.rc793754253@nixpkgs.nixlore.dev>
-In-Reply-To: <156998.rc793585445@nixpkgs.nixlore.dev>
-References: <156998@nixpkgs.nixlore.dev> <156998.rc793585445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] postfix: 3.6.3 -> 3.6.4
+Date: Thu, 27 Jan 2022 16:04:09 +0000
+Message-ID: <157020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156998#discussion_r793754253
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157020
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-> @@ -41,13 +41,23 @@ in {
-> [...]
->        ];
->        CapabilityBoundingSet = [
-> +        "CAP_RAW_SYSIO"
->          "CAP_SYS_ADMIN"
->        ];
->        DevicePolicy = "closed";
-> -      DeviceAllow = lib.mkForce cfg.devices;
-> +      DeviceAllow = lib.mkOverride 100 (
+Bot-based backport to `release-21.11`, triggered by a label in #155238.
 
-The description of the devices option should maybe be adjusted to reflect that not setting it will do some kind of autodiscovery.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157020
+base-commit: 97885bb7dd36b559c511c20d13e13affb9fef678
