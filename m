@@ -1,36 +1,24 @@
-From: "K0-RR" <K0-RR@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Arcmenu gnome shell extension problems
-Date: Thu, 27 Jan 2022 13:49:52 +0000
-Message-ID: <157003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river: make XWayland support optional
+Date: Thu, 27 Jan 2022 13:50:41 +0000
+Message-ID: <157002.rc793623168@nixpkgs.nixlore.dev>
+In-Reply-To: <157002.patch.9bdb7643f479@nixpkgs.nixlore.dev>
+References: <157002@nixpkgs.nixlore.dev> <157002.patch.9bdb7643f479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157003
-X-GitHub-Login: K0-RR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157002#discussion_r793623168
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**The provided version is too old to even be enabled with the current gnome release in Nix 21.11. The official version of Arcmenu (from https://extensions.gnome.org/extension/3628/arcmenu/) doesn't detect Gmenu for some reason.**
+> diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
+> @@ -13,10 +13,13 @@
+>  , udev
+>  , libevdev
+>  , libinput
+> -, libX11
+>  , libGL
+> +, xwaylandSupport ? true, libX11 ? null
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: gnome-shell-extension-arcmenu
-
-current version: 14
-desired version: 20
-
-###### Notify maintainers
-
-maintainers: https://github.com/dkabot
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/157003
+Remove `libX11 ? null`, and the assertion below it.
