@@ -1,63 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyeight: 0.1.9 -> 0.2.0
-Date: Thu, 27 Jan 2022 10:33:16 +0000
-Message-ID: <156988.patch.669236053e5e@nixpkgs.nixlore.dev>
-In-Reply-To: <156988@nixpkgs.nixlore.dev>
-References: <156988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaverwps: enable parallel build
+Date: Thu, 27 Jan 2022 10:33:36 +0000
+Message-ID: <156976.c1023067811@nixpkgs.nixlore.dev>
+In-Reply-To: <156976@nixpkgs.nixlore.dev>
+References: <156976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156988/commits/669236053e5e3447bab7da236fc5fb3770e0768a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156976#issuecomment-1023067811
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyeight/default.nix          | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+On my 16-core machine the build fails consistently in parallel mode:
 
-diff --git a/pkgs/development/python-modules/pyeight/default.nix b/pkgs/development/python-modules/pyeight/default.nix
-index dc390120f600..f84612716975 100644
---- a/pkgs/development/python-modules/pyeight/default.nix
-+++ b/pkgs/development/python-modules/pyeight/default.nix
-@@ -3,19 +3,21 @@
- , async-timeout
- , buildPythonPackage
- , fetchFromGitHub
--, isPy3k
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "pyeight";
--  version = "0.1.9";
--  disabled = !isPy3k;
-+  version = "0.2.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "mezz64";
-     repo = "pyEight";
-     rev = version;
--    sha256 = "1ybhs09wyzzaryghd6ijxhajp3677x63c4qzqsgln1mmxhj8wm5k";
-+    sha256 = "sha256-ERilZWroFaBCYjTfU7W0vegJaGibmJYVcgt0z84TPEI=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -23,9 +25,12 @@ buildPythonPackage rec {
-     async-timeout
-   ];
- 
--  # Project has no tests
-+  # Module has no tests
-   doCheck = false;
--  pythonImportsCheck = [ "pyeight" ];
-+
-+  pythonImportsCheck = [
-+    "pyeight"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library to interface with the Eight Sleep API";
+```
+$ nix build -f. reaverwps
+...
+       last 10 log lines:
+       > gcc -DCONF_DIR='"/var/db/reaver-wps-1.4/reaver"' -DREAVER_DATABASE='"/var/db/reaver-wps-1.4/reaver/reaver.db"' -Wall -g -O2 sigalrm.c -c
+       > gcc -DCONF_DIR='"/var/db/reaver-wps-1.4/reaver"' -DREAVER_DATABASE='"/var/db/reaver-wps-1.4/reaver/reaver.db"' -Wall -g -O2 -Ilibwps sigint.c -c
+       > gcc -DCONF_DIR='"/var/db/reaver-wps-1.4/reaver"' -DREAVER_DATABASE='"/var/db/reaver-wps-1.4/reaver/reaver.db"' -Wall -g -O2 iface.c -c
+       > In file included from iface.h:40,
+       >                  from iface.c:34:
+       > lwe/iwlib.h:61:10: fatal error: wireless.h: No such file or directory
+       >    61 | #include "wireless.h"
+       >       |          ^~~~~~~~~~~~
+       > compilation terminated.
+       > make: *** [Makefile:67: iface.o] Error 1
+```
+
+Full build log: [reaver-wps-1.4-parallel.log.txt](https://github.com/NixOS/nixpkgs/files/7949655/reaver-wps-1.4-parallel.log.txt)
+
+I think it will either require fixing header/binary dependencies upstream or explicitly disabling parallelism.
