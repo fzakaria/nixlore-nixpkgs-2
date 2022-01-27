@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: 1.5.1 -> 1.5.2
-Date: Thu, 27 Jan 2022 20:26:16 +0000
-Message-ID: <157041.r865391444@nixpkgs.nixlore.dev>
-In-Reply-To: <157041@nixpkgs.nixlore.dev>
-References: <157041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: 1.12.2 -> 1.12.4
+Date: Thu, 27 Jan 2022 20:28:55 +0000
+Message-ID: <157036.c1023612166@nixpkgs.nixlore.dev>
+In-Reply-To: <157036@nixpkgs.nixlore.dev>
+References: <157036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157041#pullrequestreview-865391444
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157036#issuecomment-1023612166
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 157041 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages failed to build:
-
-- arrow-cpp
-- flatpak
-- k3s
-- mysql
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+See also the related PR #157045 (CVE-2022-21682 needs both to be fixed)
