@@ -1,15 +1,15 @@
-From: "fkautz" <fkautz@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] backport go 1.16.13 to stable to fix CVE-2021-44716 (old)
-Date: Thu, 27 Jan 2022 02:31:56 +0000
-Message-ID: <156935.closed.1643250716@nixpkgs.nixlore.dev>
-In-Reply-To: <156935@nixpkgs.nixlore.dev>
-References: <156935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/polkit: don't enable by default
+Date: Thu, 27 Jan 2022 02:31:58 +0000
+Message-ID: <156858.c1022788263@nixpkgs.nixlore.dev>
+In-Reply-To: <156858@nixpkgs.nixlore.dev>
+References: <156858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156935
-X-GitHub-Login: fkautz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156858#issuecomment-1022788263
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+If tests pass, I approve merging this!
