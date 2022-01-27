@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AlyamanMas" <AlyamanMas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sagemaker: 2.73.0 -> 2.74.0
-Date: Thu, 27 Jan 2022 15:33:17 +0000
-Message-ID: <157017.patch.d780f988f219@nixpkgs.nixlore.dev>
-In-Reply-To: <157017@nixpkgs.nixlore.dev>
-References: <157017@nixpkgs.nixlore.dev>
+Subject: Installing KDE Plasma overrides user defined defaultFonts
+Date: Thu, 27 Jan 2022 15:35:21 +0000
+Message-ID: <157018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157017/commits/d780f988f21955b569a325ca8925e821ed9d8a7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157018
+X-GitHub-Login: AlyamanMas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+# Issue
+So, I have my own custom set default fonts with `fonts.fontconfig.defaultFonts`, but since I installed plasma with `services.xserver.desktopManager.plasma5.enable = true` it has very annoyingly overridden them.
+I believe this should be changed as the whole point of setting `fonts.fontconfig.defaultFonts` in your configuration is to change default fonts, without anything overriding them.
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index 1caa20b38511..20da548c0e67 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.73.0";
-+  version = "2.74.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6735874a29aefc1e989a132a2e24945e5b0d057d8b297a2da695cf8421a78810";
-+    sha256 = "14215f5077151a7f32ca048ff7fad63c977d7cdeadc93d93c8957efbe3c89ba6";
-   };
- 
-   propagatedBuildInputs = [
+I have determined that the issue lies here
+https://github.com/NixOS/nixpkgs/blob/d0947df00682c44dfa65c53299b63cb52757378b/nixos/modules/services/x11/desktop-managers/plasma5.nix#L377-L382
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/157018
