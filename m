@@ -1,37 +1,37 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] linux: 4.4.299 -> 4.4.300
-Date: Thu, 27 Jan 2022 11:53:56 +0000
-Message-ID: <156997.patch.c0b2ac9b7ad6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] linux: 4.9.297 -> 4.9.298
+Date: Thu, 27 Jan 2022 11:53:57 +0000
+Message-ID: <156997.patch.7b5505630437@nixpkgs.nixlore.dev>
 In-Reply-To: <156997@nixpkgs.nixlore.dev>
 References: <156997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156997/commits/c0b2ac9b7ad6b0ae2b24bee64ade994a3c477ab3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156997/commits/7b55056304370c9874bdf10c977e7e30c8ddf850
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-index 1addff89c2a2..d2de100ad3b5 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index 81f576616f7f..70457c1b3bb4 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
 @@ -1,12 +1,12 @@
  { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
  
  buildLinux (args // rec {
--  version = "4.4.299";
-+  version = "4.4.300";
-   extraMeta.branch = "4.4";
+-  version = "4.9.297";
++  version = "4.9.298";
+   extraMeta.branch = "4.9";
    extraMeta.broken = stdenv.isAarch64;
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "019hmplv1zhghl840qky9awziba3gx7jm80khny44gjfbyzf7d4v";
-+    sha256 = "19mpqg48yi7qm1a2mncqax7pj42accryj6yrkbywd7kj4q0b64kg";
+-    sha256 = "17yqnr6p0prgcw8nikjmi49ll4s77ylaixcja5m15cq9x36shfz4";
++    sha256 = "0nrhjqn6bfp9h5dc7yacgkbfvfdhlks8ph4dzqyfjljmx9cf95ym";
    };
  } // (args.argsOverride or {}))
