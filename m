@@ -1,15 +1,15 @@
-From: "samsapti" <samsapti@users.noreply.github.com>
+From: "reedriley" <reedriley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Electron: Ozone/Wayland broken with wlroots 0.15
-Date: Thu, 27 Jan 2022 16:47:30 +0000
-Message-ID: <156352.c1023429604@nixpkgs.nixlore.dev>
-In-Reply-To: <156352@nixpkgs.nixlore.dev>
-References: <156352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 5.15.11-zen1 -> 5.16.2-zen1
+Date: Thu, 27 Jan 2022 16:47:44 +0000
+Message-ID: <156531.c1023429892@nixpkgs.nixlore.dev>
+In-Reply-To: <156531@nixpkgs.nixlore.dev>
+References: <156531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156352#issuecomment-1023429604
-X-GitHub-Login: samsapti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156531#issuecomment-1023429892
+X-GitHub-Login: reedriley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos although not on NixOS, I've confirmed this to affect Signal Desktop, VSCodium and Brave as well.
+I think I narrowed it down to a different package causing issues.
