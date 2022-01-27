@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] streamlink: 3.1.0 -> 3.1.1
-Date: Thu, 27 Jan 2022 05:39:36 +0000
-Message-ID: <156942.c1022866858@nixpkgs.nixlore.dev>
-In-Reply-To: <156942@nixpkgs.nixlore.dev>
-References: <156942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.2.1 -> 5.2.2
+Date: Thu, 27 Jan 2022 05:40:38 +0000
+Message-ID: <156933.merged.1643262038@nixpkgs.nixlore.dev>
+In-Reply-To: <156933@nixpkgs.nixlore.dev>
+References: <156933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156942#issuecomment-1022866858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156933
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 67f5d2963f5d746e2a7500ab5ca68b232e33c026.
