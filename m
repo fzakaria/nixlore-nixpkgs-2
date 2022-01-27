@@ -1,17 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: 5.27.1 -> 5.29.1
-Date: Thu, 27 Jan 2022 09:05:01 +0000
-Message-ID: <154003.c1022991091@nixpkgs.nixlore.dev>
-In-Reply-To: <154003@nixpkgs.nixlore.dev>
-References: <154003@nixpkgs.nixlore.dev>
+Subject: Re: licenses.sspl cannot be used in allowlistedLicenses/blocklistedLicenses or shortName should link to lib.licenses atrrset
+Date: Thu, 27 Jan 2022 12:51:11 +0000
+Message-ID: <154031.c1023174342@nixpkgs.nixlore.dev>
+In-Reply-To: <154031@nixpkgs.nixlore.dev>
+References: <154031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154003#issuecomment-1022991091
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154031#issuecomment-1023174342
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @primeos
-
-Could you check this PR: https://github.com/NixOS/nixpkgs/pull/156938 ... it has the latest 5.29.1 version, maybe it fixes the segfaults you experience
+@wmertens do you remember why you added this in https://github.com/NixOS/nixpkgs/commit/0feb19b6b498c7d494055c0c97fc38c052f595a3 ?
