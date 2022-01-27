@@ -1,39 +1,45 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] lib.makeExtensible: make the extender available in the fixed point
-Date: Thu, 27 Jan 2022 21:08:38 +0000
-Message-ID: <157056.patch.457622b3f01c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pkgs/top-level: accept lib as an argument
+Date: Thu, 27 Jan 2022 21:08:39 +0000
+Message-ID: <157056.patch.4b0fb744896b@nixpkgs.nixlore.dev>
 In-Reply-To: <157056@nixpkgs.nixlore.dev>
 References: <157056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056/commits/457622b3f01c5ea3a1baca6f6f634b430b4e4235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056/commits/4b0fb744896bbb75ac0651aa0e24ea20ba9ed0f9
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary for `lib` to still be extensible in the modules
-evaluated by `evalModules`.
-Also inline the call to `fix'` for performance.
+Makes it easy to override the lib used across pkgs, for example to stay
+in sync with the lib used in NixOS modules.
 ---
- lib/fixed-points.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/top-level/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-index bf1567a22a66..2dfc2ad9db7e 100644
---- a/lib/fixed-points.nix
-+++ b/lib/fixed-points.nix
-@@ -107,7 +107,10 @@ rec {
-   # Same as `makeExtensible` but the name of the extending attribute is
-   # customized.
-   makeExtensibleWithCustomName = extenderName: rattrs:
--    fix' rattrs // {
--      ${extenderName} = f: makeExtensibleWithCustomName extenderName (extends f rattrs);
--   };
-+    let
-+      self = rattrs self // {
-+        ${extenderName} = f: makeExtensibleWithCustomName extenderName (extends f rattrs);
-+        __unfix__ = rattrs; # TODO: remove this?
-+      };
-+    in self;
- }
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index b32aabc3a1fd..9804565bef56 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -16,7 +16,10 @@
+    evaluation is taking place, and the configuration from environment variables
+    or dot-files. */
+ 
+-{ # The system packages will be built on. See the manual for the
++{ # The library to be used across pkgs.
++  lib ? import ../../lib
++
++, # The system packages will be built on. See the manual for the
+   # subtle division of labor between these two `*System`s and the three
+   # `*Platform`s.
+   localSystem
+@@ -47,8 +50,6 @@ let # Rename the function arguments
+   crossSystem0 = crossSystem;
+ 
+ in let
+-  lib = import ../../lib;
+-
+   inherit (lib) throwIfNot;
+ 
+   checked =
