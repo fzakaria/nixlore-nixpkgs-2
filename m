@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-2048: init at 3.38.2
-Date: Thu, 27 Jan 2022 20:59:14 +0000
-Message-ID: <156978.rc793994367@nixpkgs.nixlore.dev>
-In-Reply-To: <156978.rc793566567@nixpkgs.nixlore.dev>
-References: <156978@nixpkgs.nixlore.dev> <156978.rc793566567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepalived: 2.2.4 -> 2.2.7
+Date: Thu, 27 Jan 2022 21:03:58 +0000
+Message-ID: <157024.c1023636802@nixpkgs.nixlore.dev>
+In-Reply-To: <157024@nixpkgs.nixlore.dev>
+References: <157024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156978#discussion_r793994367
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157024#issuecomment-1023636802
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/games/gnome-2048/default.nix b/pkgs/desktops/gnome/games/gnome-2048/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "gnome-twenty-forty-eight";
-> +  version = "3.38.2";
-> +
-> +  src = fetchurl {
-> +    url = "mirror://gnome/sources/gnome-2048/${lib.versions.major version}/gnome-2048-${version}.tar.xz";
-
-Try `nix-build -A gnome-2048.src --check` but not sure if it works on FODs too.
+Corresponding PR can be found here: #157042
