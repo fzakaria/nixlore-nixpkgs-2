@@ -1,137 +1,74 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] stdenv/generic: take lib as an argument
-Date: Thu, 27 Jan 2022 21:08:40 +0000
-Message-ID: <157056.patch.154e97d0b59d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/nixpkgs: introduce nixpkgs.lib
+Date: Thu, 27 Jan 2022 21:08:41 +0000
+Message-ID: <157056.patch.546ae92ea379@nixpkgs.nixlore.dev>
 In-Reply-To: <157056@nixpkgs.nixlore.dev>
 References: <157056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056/commits/154e97d0b59d15953a2c3e6134bd02d7b3700fb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056/commits/546ae92ea379ba3d957f8dc5d22ded4ca7bd989f
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unify the lib used in stdenv/generic with the one passed to pkgs/top-level
+Allows overriding the lib passed to the default nixpkgs invocation.
+Defaults to the `lib` argument to modules.
 ---
- pkgs/stdenv/darwin/default.nix  | 4 ++--
- pkgs/stdenv/freebsd/default.nix | 6 +++---
- pkgs/stdenv/generic/default.nix | 4 +++-
- pkgs/stdenv/linux/default.nix   | 4 ++--
- pkgs/stdenv/native/default.nix  | 2 +-
- pkgs/stdenv/nix/default.nix     | 2 +-
- 6 files changed, 12 insertions(+), 10 deletions(-)
+ nixos/modules/misc/nixpkgs.nix | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 9a7cd9aa9dee..4b9bd32a2749 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -146,7 +146,7 @@ rec {
-         '' + mkExtraBuildCommands cc;
-       });
- 
--      thisStdenv = import ../generic {
-+      thisStdenv = import ../generic lib {
-         name = "${name}-stdenv-darwin";
- 
-         inherit config shell extraBuildInputs;
-@@ -665,7 +665,7 @@ rec {
-         inherit binutils binutils-unwrapped;
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index 7f7417226d17..0390653fc34b 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -94,11 +94,11 @@ let
+             };
+       in
+       import ../../.. ({
+-        inherit (cfg) config overlays;
++        inherit (cfg) lib config overlays;
+       } // systemArgs)
+     else
+       import ../../.. {
+-        inherit (cfg) config overlays localSystem crossSystem;
++        inherit (cfg) lib config overlays localSystem crossSystem;
        };
-     in
--    import ../generic rec {
-+    import ../generic lib rec {
-       name = "stdenv-darwin";
  
-       inherit config;
-diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index de6608587605..95b917ee44ae 100644
---- a/pkgs/stdenv/freebsd/default.nix
-+++ b/pkgs/stdenv/freebsd/default.nix
-@@ -200,7 +200,7 @@ in
-       curl = bootstrapTools;
+   finalPkgs = if opt.pkgs.isDefined then cfg.pkgs.appendOverlays cfg.overlays else defaultPkgs;
+@@ -117,7 +117,7 @@ in
+     pkgs = mkOption {
+       defaultText = literalExpression ''
+         import "''${nixos}/.." {
+-          inherit (cfg) config overlays localSystem crossSystem;
++          inherit (cfg) lib config overlays localSystem crossSystem;
+         }
+       '';
+       type = pkgsType;
+@@ -155,6 +155,26 @@ in
+       '';
      };
  
--    stdenv = import ../generic {
-+    stdenv = import ../generic lib {
-       name = "stdenv-freebsd-boot-1";
-       buildPlatform = localSystem;
-       hostPlatform = localSystem;
-@@ -220,7 +220,7 @@ in
- 
-     inherit (prevStage) bootstrapTools;
- 
--    stdenv = import ../generic {
-+    stdenv = import ../generic lib {
-       name = "stdenv-freebsd-boot-0";
-       inherit config;
-       initialPath = [ prevStage.bootstrapTools ];
-@@ -234,7 +234,7 @@ in
- 
-   (prevStage: {
-     inherit config overlays;
--    stdenv = import ../generic rec {
-+    stdenv = import ../generic lib rec {
-       name = "stdenv-freebsd-boot-3";
-       inherit config;
- 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 4fa9ad6de2ee..619f47dc73c7 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -1,4 +1,6 @@
--let lib = import ../../../lib; stdenv-overridable = lib.makeOverridable (
-+lib:
++    lib = mkOption {
++      default = lib;
++      defaultText = literalMD "the `lib` argument passed to modules";
++      example = literalExpression ''
++        lib.extend (final: prev: {
++          # Make lib.foo available in package expressions
++          foo = "bar";
++        })
++      '';
++      type = types.unique
++        { message = "`lib` is not suitable for plain attrset merging, as it does not interact well with the `extend` function. Any fixes to `lib` should be applied by invoking `extend` on some original `lib` value."; }
++        (types.lazyAttrsOf types.raw);
++      description = lib.mdDoc ''
++        The library used in nixpkgs. You shouldn't need to set this
++        unless you know what you're doing.
 +
-+let stdenv-overridable = lib.makeOverridable (
- 
- argsStdenv@{ name ? "stdenv", preHook ? "", initialPath
- 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index dbaff342fb1a..38194f92ac69 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -86,7 +86,7 @@ let
- 
-     let
- 
--      thisStdenv = import ../generic {
-+      thisStdenv = import ../generic lib {
-         name = "${name}-stdenv-linux";
-         buildPlatform = localSystem;
-         hostPlatform = localSystem;
-@@ -390,7 +390,7 @@ in
-   # binutils built.
-   (prevStage: {
-     inherit config overlays;
--    stdenv = import ../generic rec {
-+    stdenv = import ../generic lib rec {
-       name = "stdenv-linux";
- 
-       buildPlatform = localSystem;
-diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
-index 87862b84bc1b..03f8ce526d9e 100644
---- a/pkgs/stdenv/native/default.nix
-+++ b/pkgs/stdenv/native/default.nix
-@@ -80,7 +80,7 @@ let
-   makeStdenv =
-     { cc, fetchurl, extraPath ? [], overrides ? (self: super: { }), extraNativeBuildInputs ? [] }:
- 
--    import ../generic {
-+    import ../generic lib {
-       buildPlatform = localSystem;
-       hostPlatform = localSystem;
-       targetPlatform = localSystem;
-diff --git a/pkgs/stdenv/nix/default.nix b/pkgs/stdenv/nix/default.nix
-index e9e9936ccd80..b08f89ab46db 100644
---- a/pkgs/stdenv/nix/default.nix
-+++ b/pkgs/stdenv/nix/default.nix
-@@ -10,7 +10,7 @@ bootStages ++ [
-   (prevStage: {
-     inherit config overlays;
- 
--    stdenv = import ../generic rec {
-+    stdenv = import ../generic lib rec {
-       inherit config;
- 
-       inherit (prevStage.stdenv) buildPlatform hostPlatform targetPlatform;
++        Ignored when `nixpkgs.pkgs` is set.
++      '';
++    };
++
+     config = mkOption {
+       default = {};
+       example = literalExpression
