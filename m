@@ -1,84 +1,38 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ltris, ogre-next, snis-assets: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 14:57:51 +0000
-Message-ID: <601775.c7674538238@nixpkgs.nixlore.dev>
-In-Reply-To: <601775@nixpkgs.nixlore.dev>
-References: <601775@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] haskellPackages: update stackage and hackage
+Date: Thu, 27 Jan 2022 17:02:56 +0000
+Message-ID: <157026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601775#issuecomment-7674538238
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157026
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### This Merge
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+This PR is the regular merge of the `haskell-updates` branch into `master`.
 
-Command: `nixpkgs-review pr 601775`
-Commit: [`48175a71fa3a05a06ea5ca86064239e08d6e02cf`](https://github.com/NixOS/nixpkgs/commit/48175a71fa3a05a06ea5ca86064239e08d6e02cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48175a71fa3a05a06ea5ca86064239e08d6e02cf..pull/601775/head))
-Merge: [`244bc2293c012a0ce839ccfa63f1af155e70881d`](https://github.com/NixOS/nixpkgs/commit/244bc2293c012a0ce839ccfa63f1af155e70881d)
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49122478311/attempts/1
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
 
-Download packages from cache:
+### haskellPackages Workflow Summary
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/04kbsc547l7f8kz37r6nfppv3ar6w2zf-ogre-next-3.0.0 \
-  /nix/store/09aqy6xjh3kwk2ndsy9yav2zks34197n-ltris-2.0.4 \
-  /nix/store/sda7hajxlbnvwfrfyh4ps938ydhggj9w-stuntrally-3.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/hk1ks6rylzxy7pchkj9lnnh8qqxa1bjg-ltris-2.0.4 \
-  /nix/store/86j378qnicw2rrqvyl58rr25nnaj0p91-ogre-next-3.0.0 \
-  /nix/store/gyvjfhans22ry1fwpzwqbnh3y2nk6z8p-stuntrally-3.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/1h4cry8caij0hc289dx0bmmwawy601s3-ogre-next-3.0.0
-```
----
-### `x86_64-linux`
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
 
-  :white_check_mark: 3 packages built:
-
-- ogre-next
-- stuntrally
-- ltris
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
-
-- ogre-next
-- stuntrally
-- ltris
+This is the follow-up to #156491. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ogre-next
+GitHub: https://github.com/NixOS/nixpkgs/pull/157026
+base-commit: d5ddafd0fa4aa37fa5f340d690bb05d2efe68524
