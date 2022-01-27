@@ -1,21 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib: Use SingleLineStr in systemd unit description option
-Date: Thu, 27 Jan 2022 20:56:28 +0000
-Message-ID: <157022.r865419309@nixpkgs.nixlore.dev>
-In-Reply-To: <157022@nixpkgs.nixlore.dev>
-References: <157022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-2048: init at 3.38.2
+Date: Thu, 27 Jan 2022 20:59:14 +0000
+Message-ID: <156978.rc793994367@nixpkgs.nixlore.dev>
+In-Reply-To: <156978.rc793566567@nixpkgs.nixlore.dev>
+References: <156978@nixpkgs.nixlore.dev> <156978.rc793566567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157022#pullrequestreview-865419309
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156978#discussion_r793994367
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/gnome/games/gnome-2048/default.nix b/pkgs/desktops/gnome/games/gnome-2048/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "gnome-twenty-forty-eight";
+> +  version = "3.38.2";
+> +
+> +  src = fetchurl {
+> +    url = "mirror://gnome/sources/gnome-2048/${lib.versions.major version}/gnome-2048-${version}.tar.xz";
 
-Was able to instantiate some 90 nixosTests
-
-LGTM
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Try `nix-build -A gnome-2048.src --check` but not sure if it works on FODs too.
