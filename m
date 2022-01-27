@@ -1,43 +1,53 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] arduino: 1.8.16 -> 1.8.19
-Date: Thu, 27 Jan 2022 17:01:26 +0000
-Message-ID: <157025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] arduino: 1.8.16 -> 1.8.19
+Date: Thu, 27 Jan 2022 17:01:27 +0000
+Message-ID: <157025.patch.ee48edb62066@nixpkgs.nixlore.dev>
+In-Reply-To: <157025@nixpkgs.nixlore.dev>
+References: <157025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157025/commits/ee48edb62066916f86bde43528adafc3e19a2820
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#150288
-https://github.com/arduino/Arduino/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-maintainers ping: @ius @antono @auntie @robberer @bjornfor @bergey
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157025
-base-commit: 196873f6019f06a7c50593eb67d65d95852afec3
+ .../embedded/arduino/arduino-core/default.nix        | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/embedded/arduino/arduino-core/default.nix b/pkgs/development/embedded/arduino/arduino-core/default.nix
+index 6b2c6203a392..44c20e12004b 100644
+--- a/pkgs/development/embedded/arduino/arduino-core/default.nix
++++ b/pkgs/development/embedded/arduino/arduino-core/default.nix
+@@ -79,13 +79,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = (if withTeensyduino then "teensyduino" else "arduino") + lib.optionalString (!withGui) "-core";
+-  version = "1.8.16";
++  version = "1.8.19";
+ 
+   src = fetchFromGitHub {
+     owner = "arduino";
+     repo = "Arduino";
+     rev = version;
+-    sha256 = "sha256-6d+y0Lgr+h0qYpCsa/ihvSMNuAdRMNQRuxZFpkWLDvg=";
++    sha256 = "sha256-I+PvfGc5F8H/NJOGRa18z7dKyKcO8I8Cg7Tj5yxkYAQ=";
+   };
+ 
+   teensyduino_version = "155";
+@@ -102,10 +102,10 @@ stdenv.mkDerivation rec {
+   arduino_dist_src = fetchurl {
+     url = "https://downloads.arduino.cc/arduino-${version}-${teensy_architecture}.tar.xz";
+     sha256 = {
+-      linux64 = "sha256-VK+Skl2xjqPWYEEKt1CCLwBZRxoyRfYQ3/60Byen9po=";
+-      linux32 = "sha256-fjqV4avddmWAdFqMuUNUcDguxv3SI45m5QHFiWP8EKE=";
+-      linuxarm = "sha256-Br8vUN7njI7VCH+ZvUh44l8LcgW+61+Q0x2AiXxIhTM=";
+-      linuxaarch64 = "sha256-bOizBUUuyINg0/EqEatBq9lECT97JXxKbesCGyCA3YQ=";
++      linux64 = "sha256-62i93B0cASC+L8oTUKA+40Uxzzf1GEeyEhC25wVFvJs=";
++      linux32 = "sha256-wSxtx3BqXMQCeWQDK8PHkWLlQqQM1Csao8bIk98FrFg=";
++      linuxarm = "sha256-lJ/R1ePq7YtDk3bvloFcn8jswrJH+L63tvH5QpTqfXs=";
++      linuxaarch64 = "sha256-gm8cDjLKNfpcaeO7fw6Kyv1TnWV/ZmH4u++nun9X6jo=";
+     }.${teensy_architecture} or (throw "No arduino binaries for ${teensy_architecture}");
+   };
+ 
