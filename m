@@ -1,40 +1,45 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-pam: make it use SUID wrapped version of unix_ckpwd
-Date: Thu, 27 Jan 2022 09:12:27 +0000
-Message-ID: <156974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-pam: make it use SUID wrapped version of unix_ckpwd
+Date: Thu, 27 Jan 2022 09:12:28 +0000
+Message-ID: <156974.patch.ffdadd3ef916@nixpkgs.nixlore.dev>
+In-Reply-To: <156974@nixpkgs.nixlore.dev>
+References: <156974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156974/commits/ffdadd3ef9167657657d60daf3fe0f1b3176402d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix regressions like https://github.com/NixOS/nixpkgs/pull/153104#issuecomment-1022584847
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156974
-base-commit: a10d11b59f33f355cb3324994f49160e812d1b42
+ pkgs/os-specific/linux/pam/default.nix             | 2 ++
+ pkgs/os-specific/linux/pam/suid-wrapper-path.patch | 6 ++++++
+ 2 files changed, 8 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/pam/suid-wrapper-path.patch
+
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index 33ab4f784fcb..65bf01aa4cfc 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-IB1AcwsRNbGzzeoJ8sKKxjTXMYHM0Bcs7d7jZJxXkvw=";
+   };
+ 
++  patches = [ ./suid-wrapper-path.patch ];
++
+   outputs = [ "out" "doc" "man" /* "modules" */ ];
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+diff --git a/pkgs/os-specific/linux/pam/suid-wrapper-path.patch b/pkgs/os-specific/linux/pam/suid-wrapper-path.patch
+new file mode 100644
+index 000000000000..71533c51a190
+--- /dev/null
++++ b/pkgs/os-specific/linux/pam/suid-wrapper-path.patch
+@@ -0,0 +1,6 @@
++It needs the SUID version during runtime, and that can't be in /nix/store/**
++--- a/modules/pam_unix/Makefile.in
+++++ b/modules/pam_unix/Makefile.in
++@@ -651 +651 @@
++-	-DCHKPWD_HELPER=\"$(sbindir)/unix_chkpwd\" \
+++	-DCHKPWD_HELPER=\"/run/wrappers/bin/unix_chkpwd\" \
