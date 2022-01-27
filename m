@@ -1,54 +1,43 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 98.0.4758.66 -> 98.0.4758.74
-Date: Thu, 27 Jan 2022 22:29:16 +0000
-Message-ID: <157066.patch.b0b0ffd4662c@nixpkgs.nixlore.dev>
-In-Reply-To: <157066@nixpkgs.nixlore.dev>
-References: <157066@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lazydocker_0.12_=E2=86=92_0.13?=
+Date: Thu, 27 Jan 2022 22:29:19 +0000
+Message-ID: <157067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157066/commits/b0b0ffd4662c75d2e94b7382901faa782d0e7acc
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157067
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/chromium/common.nix  | 7 -------
- .../networking/browsers/chromium/upstream-info.json        | 6 +++---
- 2 files changed, 3 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 74133a9d47e9..5640b993013b 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -171,13 +171,6 @@ let
-         sha256 = "sha256-lp4kxPNAkafdE9NfD3ittTCpomRpX9Hqhtt9GFf4Ntw=";
-       })
-       ./patches/m97-ozone-wayland-fix-surface_augmenter.patch
--    ] ++ lib.optionals (versionRange "98" "99") [
--      (githubPatch {
--        # [linux/wayland] Fixed terminate caused by binding to wrong version.
--        commit = "dd4c3ddadbb9869f59cee201a38e9ca3b9154f4d";
--        sha256 = "sha256-FH7lBQTruMzkBT2XQ+kgADmJA0AxJfaV/gvtoqfQ4a4=";
--      })
--    ] ++ lib.optionals (versionRange "97" "99") [
-       (githubPatch {
-         # [linux/wayland] Fixed terminate caused by binding to wrong version. (fixup)
-         commit = "a84b79daa8897b822336b8f348ef4daaae07af37";
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 981861d6a2fa..1ea90bec07f1 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "98.0.4758.66",
--    "sha256": "06hdd2cy6mdiiwbrn2jawmcidxbf46z9wyklkm3mmzbrj1xrh0gd",
--    "sha256bin64": "0r1lmgvvxb1h6p20gzp8qwdfs4czvqyg6bgp4wb2aax1n0448rbr",
-+    "version": "98.0.4758.74",
-+    "sha256": "01v9bfq3905zqhyp78zq69ipz2b5ldsrm8yjr9qb6434zrhlcvyb",
-+    "sha256bin64": "0p85zanpmlkxc34zhx2rybbwriwqbjmg27rrjcf76gvfljlj3g51",
-     "deps": {
-       "gn": {
-         "version": "2021-12-07",
+Upstream release:
+- (not (yet?) on https://github.com/jesseduffield/lazydocker/releases :thinking:; see jesseduffield/lazydocker#305)
+- Git [tag `v0.13`](https://github.com/jesseduffield/lazydocker/releases/tag/v0.13)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157067
+base-commit: 229544e8c14bfd38dad2fe2663197709180474c1
