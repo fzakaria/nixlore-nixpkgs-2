@@ -1,25 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ndl" <ndl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: 1.5.1 -> 1.5.2
-Date: Thu, 27 Jan 2022 22:32:14 +0000
-Message-ID: <157041.r865509502@nixpkgs.nixlore.dev>
-In-Reply-To: <157041@nixpkgs.nixlore.dev>
-References: <157041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jaxlibWithCuda: init at 0.1.75
+Date: Thu, 27 Jan 2022 22:54:24 +0000
+Message-ID: <157055.r865525562@nixpkgs.nixlore.dev>
+In-Reply-To: <157055@nixpkgs.nixlore.dev>
+References: <157055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157041#pullrequestreview-865509502
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157055#pullrequestreview-865525562
+X-GitHub-Login: ndl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+LG although you might consider adding `jaxlibWithoutCuda` that has an explicit `cudaSupport = false` setting, similar to how it's done for TF and PyTorch?
 
-Result of nixpkgs-review pr 157041 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+This shouldn't matter for the default configuration but if anyone overrides `jaxlib` to enable CUDA support there - having an explicit alias without CUDA might be useful?
 
-- arrow-cpp
-- k3s
-- zfs
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: ndl <ndl@users.noreply.github.com>
