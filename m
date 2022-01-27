@@ -1,17 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: better check that withPerl=false prevents perl reference
-Date: Thu, 27 Jan 2022 02:32:22 +0000
-Message-ID: <156776.c1022788451@nixpkgs.nixlore.dev>
-In-Reply-To: <156776@nixpkgs.nixlore.dev>
-References: <156776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pantheon updates 2022-01-26
+Date: Thu, 27 Jan 2022 02:32:47 +0000
+Message-ID: <156936.c1022788622@nixpkgs.nixlore.dev>
+In-Reply-To: <156936@nixpkgs.nixlore.dev>
+References: <156936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156776#issuecomment-1022788451
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156936#issuecomment-1022788622
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not keep the `disallowedReferences` to keep this from regressing again? Looking at #19965 it seems like it has in the past.
+Result of `nixpkgs-review pr 156936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If the goal is to prevent dependency on `buildPackages.perl` spliced from the `nativeBuildInputs`, then it's probably need to be spelled out in `disallowedReferences` explicitly (not just `perl`) and unconditionally with respect to `withPerl`. At that point we might as well set `strictDeps = true;`.
+  7 packages built:
+
+- pantheon.elementary-capnet-assist
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-network
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- pantheon.xdg-desktop-portal-pantheon
