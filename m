@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-21.11] prometheus.exporters.smartctl: fixes
-Date: Thu, 27 Jan 2022 18:15:06 +0000
-Message-ID: <157030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus.exporters.smartctl: Allow RAWIO
+Date: Thu, 27 Jan 2022 18:15:07 +0000
+Message-ID: <157030.patch.e7ff1eaf218a@nixpkgs.nixlore.dev>
+In-Reply-To: <157030@nixpkgs.nixlore.dev>
+References: <157030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157030/commits/e7ff1eaf218a6db973c53c2578a0d4574749501a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #156998.
+This allows the exporter to perform SCSI commands and interact with hpsa
+and cciss devices.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit f860b289d4d7a45c38b7dbe8f74bf0d09d86f313)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157030
-base-commit: 97885bb7dd36b559c511c20d13e13affb9fef678
+ .../services/monitoring/prometheus/exporters/smartctl.nix       | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
+index b6416b93e69c..437604748b3e 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
+@@ -41,9 +41,11 @@ in {
+   serviceOpts = {
+     serviceConfig = {
+       AmbientCapabilities = [
++        "CAP_RAW_SYSIO"
+         "CAP_SYS_ADMIN"
+       ];
+       CapabilityBoundingSet = [
++        "CAP_RAW_SYSIO"
+         "CAP_SYS_ADMIN"
+       ];
+       DevicePolicy = "closed";
