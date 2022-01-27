@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/polkit: don't enable by default
-Date: Thu, 27 Jan 2022 11:18:23 +0000
-Message-ID: <156858.c1023104239@nixpkgs.nixlore.dev>
-In-Reply-To: <156858@nixpkgs.nixlore.dev>
-References: <156858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_13: 13.6.7 -> 13.6.8
+Date: Thu, 27 Jan 2022 11:25:18 +0000
+Message-ID: <156982.merged.1643282718@nixpkgs.nixlore.dev>
+In-Reply-To: <156982@nixpkgs.nixlore.dev>
+References: <156982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156858#issuecomment-1023104239
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156982
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That directory should not really contain much. Most will be in `/run/current-system/sw/share/polkit-1/rules.d` (relies on DEs adding `share/` to `environment.pathsToLink`).
+Merged into master as 3d3797e30ff0ec51981092f6cacc7ec8b77d30b5.
