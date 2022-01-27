@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pycm: 3.3 -> 3.4
-Date: Thu, 27 Jan 2022 08:32:36 +0000
-Message-ID: <156948.r864526323@nixpkgs.nixlore.dev>
-In-Reply-To: <156948@nixpkgs.nixlore.dev>
-References: <156948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doas: 6.8.1 -> 6.8.2
+Date: Thu, 27 Jan 2022 08:35:03 +0000
+Message-ID: <156880.merged.1643272503@nixpkgs.nixlore.dev>
+In-Reply-To: <156880@nixpkgs.nixlore.dev>
+References: <156880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156948#pullrequestreview-864526323
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156880
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as bf967e3cd04aa5515d683f8209ef863c1b8a661f.
