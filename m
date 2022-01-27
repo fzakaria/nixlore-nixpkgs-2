@@ -1,83 +1,100 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opentelemetry-collector: 0.40.0 -> 0.43.1, opentelemetry-collector-contrib: init at 0.43.0
-Date: Thu, 27 Jan 2022 13:28:37 +0000
-Message-ID: <157001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opentelemetry-collector: 0.40.0 -> 0.43.1
+Date: Thu, 27 Jan 2022 13:28:38 +0000
+Message-ID: <157001.patch.c2df0ad3201b@nixpkgs.nixlore.dev>
+In-Reply-To: <157001@nixpkgs.nixlore.dev>
+References: <157001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157001/commits/c2df0ad3201b5269df95b2a534031c17404ddd69
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- opentelemetry-collector: 0.40.0 -> 0.43.1
-- opentelemetry-collector-contrib: init at 0.43.0
-
-###### Motivation for this change
-
-* separately package `opentelemetry-collector` and `opentelemetry-collector-contrib`
-* update each to their lates releases: `0.43.1` and `0.43.0` respectively
-* dropped vendor proxy since it seems to build fine
-* added ldflags for a smaller build (trims 3MB off the contrib build)
-* dropped `CGO_ENABLED = 0;` since it builds fine without
-  * we can add this back in if it's important these packages are statically linked or people can build it themselves adding `CGO_ENABLED = 0;` via an overlay
-* added myself as a maintainer
-
-the core build is 7 times smaller than the contrib build
-
-otelcontribcol:
-```bash
-λ ls -al ./result/bin/otelcontribcol
-.r-xr-xr-x root root 118 MB Thu Jan  1 01:00:01 1970  ./result/bin/otelcontribcol
-
-λ du -h ./result/bin/otelcontribcol
-119M	./result/bin/otelcontribcol
-
-# the Makefile builds with the vX.X.X prefix
-λ ./result/bin/otelcontribcol -v
-otelcontribcol version v0.43.0
-```
-otelcorecol:
-```bash
-λ ls -al ./result/bin/otelcorecol
-.r-xr-xr-x root root 17 MB Thu Jan  1 01:00:01 1970  ./result/bin/otelcorecol
-
-λ du -h ./result/bin/otelcorecol
-17M	./result/bin/otelcorecol
-
-# the cmd/otelcorecol/main.go file does not have a vX.X.X prefix
-λ ./result/bin/otelcorecol -v
-otelcorecol version 0.43.1
-```
-I've added release notes to cover the breaking change and added a script incase people try to call `otelcontribcol` using the the non contrib package:
-```bash
-λ ./result/bin/otelcontribcol
-ERROR: otelcontribcol is now in `pkgs.opentelemetry-collector-contrib`, call the collector with `otelcorecol` or move to `pkgs.opentelemetry-collector-contrib`
-```
-cc: @uri-canva what are your thoughts
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [X] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [X] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157001
-base-commit: 99deb1c41814a9991756bae8793b074544743898
+ .../misc/opentelemetry-collector/default.nix  | 40 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 34 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/misc/opentelemetry-collector/default.nix b/pkgs/tools/misc/opentelemetry-collector/default.nix
+index 6c83d72976d9..e0abe89359ed 100644
+--- a/pkgs/tools/misc/opentelemetry-collector/default.nix
++++ b/pkgs/tools/misc/opentelemetry-collector/default.nix
+@@ -1,30 +1,52 @@
+ { buildGoModule
+ , fetchFromGitHub
+ , lib
++, writeScript
+ }:
+ 
++let
++  otelcontribcol = writeScript "otelcontribcol" ''
++    echo 'ERROR: otelcontribcol is now in `pkgs.opentelemetry-collector-contrib`, call the collector with `otelcorecol` or move to `pkgs.opentelemetry-collector-contrib`' >&2
++    exit 1
++  '';
++in
+ buildGoModule rec {
+   pname = "opentelemetry-collector";
+-  version = "0.40.0";
++  version = "0.43.1";
+ 
+   src = fetchFromGitHub {
+     owner = "open-telemetry";
+-    repo = "opentelemetry-collector-contrib";
++    repo = "opentelemetry-collector";
+     rev = "v${version}";
+-    sha256 = "sha256-YFgAS4WReyMnzb6FOeRUXHf1LUgknH5gWObiZNKMbv8=";
++    sha256 = "sha256-hYhJv5LbebUA9Sp8/admfKWXBoOVvXdr3Mzc3qG8GlM=";
+   };
++  # there is a nested go.mod
++  sourceRoot = "source/cmd/otelcorecol";
++  vendorSha256 = "sha256-w5uyAVZ1TrurD4CEWTTk1fWmdlQn8eAFWZrNpISB5Rk=";
+ 
+-  vendorSha256 = "sha256-DTZLYF3BoQGou59KaL56pkxySsoQ0xeJ5aF/SkewziE=";
+-  proxyVendor = true;
++  preBuild = ''
++    # set the build version, can't be done via ldflags
++    sed -i -E 's/Version:(\s*)".*"/Version:\1"${version}"/' main.go
++  '';
+ 
+-  CGO_ENABLED = 0;
++  ldflags = [ "-s" "-w" ];
+ 
+-  subPackages = [ "cmd/otelcontribcol" ];
++  postInstall = ''
++    cp ${otelcontribcol} $out/bin/otelcontribcol
++  '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/open-telemetry/opentelemetry-collector";
+-    description = "OpenTelemetry Collector";
++    changelog = "https://github.com/open-telemetry/opentelemetry-collector/blob/v${version}/CHANGELOG.md";
++    description = "OpenTelemetry Collector offers a vendor-agnostic implementation on how to receive, process and export telemetry data";
++    longDescription = ''
++      The OpenTelemetry Collector offers a vendor-agnostic implementation on how
++      to receive, process and export telemetry data. In addition, it removes the
++      need to run, operate and maintain multiple agents/collectors in order to
++      support open-source telemetry data formats (e.g. Jaeger, Prometheus, etc.)
++      sending to multiple open-source or commercial back-ends.
++    '';
+     license = licenses.asl20;
+-    maintainers = [ maintainers.uri-canva ];
++    maintainers = with maintainers; [ uri-canva jk ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bf57f5623156..02158152b161 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8474,7 +8474,9 @@ with pkgs;
+ 
+   opae = callPackage ../development/libraries/opae { };
+ 
+-  opentelemetry-collector = callPackage ../tools/misc/opentelemetry-collector { };
++  opentelemetry-collector = callPackage ../tools/misc/opentelemetry-collector {
++      buildGoModule = buildGo117Module;
++  };
+ 
+   opentracing-cpp = callPackage ../development/libraries/opentracing-cpp { };
+ 
