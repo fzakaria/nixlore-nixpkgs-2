@@ -1,41 +1,95 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tomboy: remove
-Date: Thu, 27 Jan 2022 09:53:05 +0000
-Message-ID: <156979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tomboy: remove
+Date: Thu, 27 Jan 2022 09:53:06 +0000
+Message-ID: <156979.patch.c63dcdcc0247@nixpkgs.nixlore.dev>
+In-Reply-To: <156979@nixpkgs.nixlore.dev>
+References: <156979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156979/commits/c63dcdcc0247bfc90cd5080d9d2e30f61c614d2e
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When I tried to enable parallel builds as a part of https://github.com/NixOS/nixpkgs/issues/142338 I noticed that this package is broken in the latest nixpkgs unstable. So I checked upstream and saw that it is no longer developed. It was replaced by tomboy-ng
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156979
-base-commit: aaece4c0cf3d82e195bb8c64bc9714e51663182a
+ pkgs/applications/misc/tomboy/default.nix | 43 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ pkgs/top-level/all-packages.nix           |  2 --
+ 3 files changed, 1 insertion(+), 45 deletions(-)
+ delete mode 100644 pkgs/applications/misc/tomboy/default.nix
+
+diff --git a/pkgs/applications/misc/tomboy/default.nix b/pkgs/applications/misc/tomboy/default.nix
+deleted file mode 100644
+index 5aaec7a1e600..000000000000
+--- a/pkgs/applications/misc/tomboy/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ stdenv, fetchurl, itstool, intltool, pkg-config
+-, libxml2, gnome2, atk, gtk2, glib
+-, mono, mono-addins, dbus-sharp-2_0, dbus-sharp-glib-2_0, gnome-sharp, gtk-sharp-2_0
+-, makeWrapper, lib}:
+-
+-let
+-  version = "1.15.9";
+-in
+-
+-stdenv.mkDerivation {
+-  pname = "tomboy";
+-  inherit version;
+-
+-  src = fetchurl {
+-    url = "https://github.com/tomboy-notes/tomboy/releases/download/${version}/tomboy-${version}.tar.xz";
+-    sha256 = "0j5jmd079bm2fydqaic5ymbfdxna3qlx6fkp2mqhgcdr7prsbl3q";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ itstool intltool
+-    libxml2 gnome2.GConf atk gtk2
+-    mono mono-addins dbus-sharp-2_0 dbus-sharp-glib-2_0 gnome-sharp gtk-sharp-2_0
+-    makeWrapper ];
+-
+-  postInstall = ''
+-    makeWrapper "${mono}/bin/mono" "$out/bin/tomboy" \
+-      --add-flags "$out/lib/tomboy/Tomboy.exe" \
+-      --prefix MONO_GAC_PREFIX : ${dbus-sharp-2_0} \
+-      --prefix MONO_GAC_PREFIX : ${dbus-sharp-glib-2_0} \
+-      --prefix MONO_GAC_PREFIX : ${gtk-sharp-2_0} \
+-      --prefix MONO_GAC_PREFIX : ${gnome-sharp} \
+-      --prefix MONO_GAC_PREFIX : ${mono-addins} \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ glib gtk-sharp-2_0 gtk-sharp-2_0.gtk gnome2.GConf ]}
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Apps/Tomboy";
+-    description = "A simple note-taking application with synchronization";
+-    platforms = platforms.linux;
+-    license = lib.licenses.lgpl2;
+-    maintainers = with maintainers; [ stesie ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 7b1ff86b2405..1a12d1bbe2b1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1030,6 +1030,7 @@ mapAliases ({
+   tftp_hpa = tftp-hpa; # added 2015-04-03
+   timescale-prometheus = promscale; # added 2020-09-29
+   timetable = throw "timetable has been removed, as the upstream project has been abandoned"; # added 2021-09-05
++  tomboy = throw "tomboy is not actively developed anymore and was removed, request packaging tomboy-ng"; # added 2022-01-27
+   tomcat7 = throw "tomcat7 has been removed from nixpkgs as it has reached end of life."; # added 2021-06-16
+   tomcat8 = throw "tomcat8 has been removed from nixpkgs as it has reached end of life."; # added 2021-06-16
+   tomcat85 = throw "tomcat85 has been removed from nixpkgs as it has reached end of life."; # added 2020-03-11
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 54e661d6af0f..60aab906a93e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34165,8 +34165,6 @@ with pkgs;
+ 
+   tomb = callPackage ../os-specific/linux/tomb {};
+ 
+-  tomboy = callPackage ../applications/misc/tomboy { };
+-
+   imatix_gsl = callPackage ../development/tools/imatix_gsl {};
+ 
+   sccache = callPackage ../development/tools/misc/sccache {
