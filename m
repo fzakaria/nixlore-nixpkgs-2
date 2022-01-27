@@ -1,15 +1,23 @@
-From: "CorbanR" <CorbanR@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpulsar: init at 2.9.1
-Date: Wed, 26 Jan 2022 16:06:29 +0000
-Message-ID: <149751.c1022347968@nixpkgs.nixlore.dev>
-In-Reply-To: <149751@nixpkgs.nixlore.dev>
-References: <149751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] poppler: 21.06.1 -> 22.01.0
+Date: Thu, 27 Jan 2022 15:33:53 +0000
+Message-ID: <149570.rc793729971@nixpkgs.nixlore.dev>
+In-Reply-To: <149570.rc790287970@nixpkgs.nixlore.dev>
+References: <149570@nixpkgs.nixlore.dev> <149570.rc790287970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149751#issuecomment-1022347968
-X-GitHub-Login: CorbanR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149570#discussion_r793729971
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0x4A6F do you know if will someone with merge permissions eventually get to this? I know there are a ton of pull requests, just curious if you have any experience with turn around time?
+> diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+> @@ -34,13 +34,13 @@ let
+>  in
+>  stdenv.mkDerivation rec {
+>    pname = "poppler-${suffix}";
+> -  version = "21.06.1"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
+> +  version = "21.12.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
+
+Yes, https://github.com/NixOS/nixpkgs/pull/149570#issuecomment-988943501. They are also mentioned in `passthru.tests`.
