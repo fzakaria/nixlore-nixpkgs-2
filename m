@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 96.0.2 -> 96.0.3; firefox-bin: 96.0.2 -> 96.0.3; firefox-esr-91: 91.5.0esr -> 91.5.1esr
-Date: Thu, 27 Jan 2022 17:46:03 +0000
-Message-ID: <156937.c1023485422@nixpkgs.nixlore.dev>
-In-Reply-To: <156937@nixpkgs.nixlore.dev>
-References: <156937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaverwps: enable parallel build
+Date: Thu, 27 Jan 2022 17:48:28 +0000
+Message-ID: <156976.c1023487492@nixpkgs.nixlore.dev>
+In-Reply-To: <156976@nixpkgs.nixlore.dev>
+References: <156976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156937#issuecomment-1023485422
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156976#issuecomment-1023487492
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #157028 for `release-21.11`.
+Thanks for a comprehensive explanation, but now I wonder how could I fix something that does not brake on my machine... I see even ofborg bot compiles without failure
