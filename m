@@ -1,34 +1,27 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mx-puppet-discord: Change systemd unit description to avoid newline
-Date: Thu, 27 Jan 2022 15:55:01 +0000
-Message-ID: <157019.patch.5288bcab0a7c@nixpkgs.nixlore.dev>
-In-Reply-To: <157019@nixpkgs.nixlore.dev>
-References: <157019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus.exporters.smartctl: fixes
+Date: Thu, 27 Jan 2022 15:56:48 +0000
+Message-ID: <156998.rc793754253@nixpkgs.nixlore.dev>
+In-Reply-To: <156998.rc793585445@nixpkgs.nixlore.dev>
+References: <156998@nixpkgs.nixlore.dev> <156998.rc793585445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157019/commits/5288bcab0a7cf06ade68ee073ab22cea56e93c66
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156998#discussion_r793754253
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/mx-puppet-discord.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
+> @@ -41,13 +41,23 @@ in {
+> [...]
+>        ];
+>        CapabilityBoundingSet = [
+> +        "CAP_RAW_SYSIO"
+>          "CAP_SYS_ADMIN"
+>        ];
+>        DevicePolicy = "closed";
+> -      DeviceAllow = lib.mkForce cfg.devices;
+> +      DeviceAllow = lib.mkOverride 100 (
 
-diff --git a/nixos/modules/services/misc/mx-puppet-discord.nix b/nixos/modules/services/misc/mx-puppet-discord.nix
-index b6f5e04511ae..6214f7f7eb6b 100644
---- a/nixos/modules/services/misc/mx-puppet-discord.nix
-+++ b/nixos/modules/services/misc/mx-puppet-discord.nix
-@@ -79,10 +79,7 @@ in {
- 
-   config = mkIf cfg.enable {
-     systemd.services.mx-puppet-discord = {
--      description = ''
--        mx-puppet-discord is a discord puppeting bridge for matrix.
--        It handles bridging private and group DMs, as well as Guilds (servers).
--      '';
-+      description = "Matrix to Discord puppeting bridge";
- 
-       wantedBy = [ "multi-user.target" ];
-       wants = [ "network-online.target" ] ++ cfg.serviceDependencies;
+The description of the devices option should maybe be adjusted to reflect that not setting it will do some kind of autodiscovery.
