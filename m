@@ -1,42 +1,52 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reaverwps: enable parallel build
-Date: Thu, 27 Jan 2022 09:40:30 +0000
-Message-ID: <156976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reaverwps: enable parallel build
+Date: Thu, 27 Jan 2022 09:40:31 +0000
+Message-ID: <156976.patch.bf01b5a0ffac@nixpkgs.nixlore.dev>
+In-Reply-To: <156976@nixpkgs.nixlore.dev>
+References: <156976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156976/commits/bf01b5a0ffac6c311c91cd1e4bdbceeab868585f
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-As a part of https://github.com/NixOS/nixpkgs/issues/142338 this change enables parallel builds for the package
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @trofi
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/156976
-base-commit: 5efc8ca954272c4376ac929f4c5ffefcc20551d5
+ pkgs/tools/networking/reaver-wps/default.nix          |  4 ++++
+ pkgs/tools/networking/reaver-wps/parallel-build.patch | 11 +++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/tools/networking/reaver-wps/parallel-build.patch
+
+diff --git a/pkgs/tools/networking/reaver-wps/default.nix b/pkgs/tools/networking/reaver-wps/default.nix
+index ec226f50668b..37215c37b93d 100644
+--- a/pkgs/tools/networking/reaver-wps/default.nix
++++ b/pkgs/tools/networking/reaver-wps/default.nix
+@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
+     wrapProgram $out/bin/wash   --run "[ -s ${confdir}/reaver/reaver.db ] || install -D $out/etc/reaver.db ${confdir}/reaver/reaver.db"
+   '';
+ 
++  enableParallelBuilding = true;
++
++  patches = [ ./parallel-build.patch ];
++
+   meta = with lib; {
+     description = "Brute force attack against Wifi Protected Setup";
+     homepage = "https://code.google.com/archive/p/reaver-wps/";
+diff --git a/pkgs/tools/networking/reaver-wps/parallel-build.patch b/pkgs/tools/networking/reaver-wps/parallel-build.patch
+new file mode 100644
+index 000000000000..086298a49d83
+--- /dev/null
++++ b/pkgs/tools/networking/reaver-wps/parallel-build.patch
+@@ -0,0 +1,11 @@
++--- src/Makefile.in	2012-01-18 10:02:40.000000000 +0100
+++++ src/Makefile.in	2022-01-27 19:29:19.324662149 +0100
++@@ -63,7 +63,7 @@
++ 80211.o: globule.o sql.o builder.o crc.o
++ 	$(CC) $(CFLAGS) $(INC) 80211.c -c
++ 
++-iface.o: globule.o
+++iface.o: globule.o libiw
++ 	$(CC) $(CFLAGS) iface.c -c
++ 
++ sigalrm.o: globule.o
