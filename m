@@ -1,27 +1,19 @@
-From: "yvesf" <yvesf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qelectrotech: init at 0.8.0
-Date: Thu, 27 Jan 2022 17:52:47 +0000
-Message-ID: <156926.rc793861697@nixpkgs.nixlore.dev>
-In-Reply-To: <156926.patch.946aa7b5bd5f@nixpkgs.nixlore.dev>
-References: <156926@nixpkgs.nixlore.dev> <156926.patch.946aa7b5bd5f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2022-01-25 -> 2022-01-26
+Date: Thu, 27 Jan 2022 17:53:33 +0000
+Message-ID: <157016.c1023491670@nixpkgs.nixlore.dev>
+In-Reply-To: <157016@nixpkgs.nixlore.dev>
+References: <157016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156926#discussion_r793861697
-X-GitHub-Login: yvesf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157016#issuecomment-1023491670
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qelectrotech/default.nix b/pkgs/applications/misc/qelectrotech/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +}:
-> +
-> +mkDerivation rec {
-> +  pname = "qelectrotech";
-> +  version = "0.8.0";
-> +
-> +  src = fetchzip {
-> +    url = "https://git.tuxfamily.org/qet/qet.git/snapshot/qet-0.8.0.tar.gz";
+Result of `nixpkgs-review pr 157016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'll add a change to use the `version` variable here
+  1 package built:
+
+- exploitdb
