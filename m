@@ -1,75 +1,41 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: In some cases, enabling networkd will break in-initrd network
-Date: Thu, 27 Jan 2022 18:38:59 +0000
-Message-ID: <157034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update jitterentropy lib and rng-tools
+Date: Thu, 27 Jan 2022 18:52:18 +0000
+Message-ID: <157035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157034
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157035
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm using in-initrd ssh to unlock disks. Previously, my system config was defaulting to the scripted networking and no explicit list of interfaces to DHCP from.
+###### Motivation for this change
 
-I enabled systemd-networkd on my server configuration, by adding the following block:
+Package updates
 
-```
-  # use networkd
-  networking.useNetworkd = true;
-  networking.useDHCP = false;
-  systemd.network.networks = {
-    "10-uplink" = {
-      matchConfig = {
-        Name = "en* eth*";
-        Driver = "igb";
-      };
-      networkConfig.IPv6AcceptRA = false;
-      address = [
-        "xxx.xxx.xxx.xxx/32"
-        "2a01:4f8:xxxx:xxxx::1/128"
-      ];
-      routes = [
-        {
-          routeConfig = {
-            Gateway = "xxx.xxx.xxx.xxx";
-            GatewayOnLink = true;
-          };
-        }
-        {
-          routeConfig = {
-            Gateway = "fe80::1";
-            GatewayOnLink = true;
-          };
-        }
-      ];
-    };
-  };
-```
+###### Things done
 
-I switched my system to this config, verified everything came up properly, and rebooted.
-
-I noticed the in-initrd networking "stack" didn't come up. It didn't explicitly configure the addresses, and didn't do DHCP either.
-
-This was a bit surprising.
-
-Digging into `nixos/modules/system/boot/initrd-network.nix`, I remembered the following two lines:
-
-```
-  dhcpInterfaces = lib.attrNames (lib.filterAttrs (iface: v: v.useDHCP == true) (config.networking.interfaces or {}));
-  doDhcp = config.networking.useDHCP || dhcpInterfaces != [];
-```
-
-Essentially, because we don't enable dhcp via the `networking.useDHCP` or `networking.interfaces.*.useDHCP` knobs, in-initrd dhcp is disabled, and as network configuration is set via `systemd.network.networks`, the in-initrd networking stack can't configure anything.
-
-As a workaround, I dropped a dummy `networking.interfaces.enp195s0.useDHCP = true;` in my config, which is not pretty and very generic, but at least causes the in-initrd network stack to still do DHCP.
-
-I feel like we should probably log a warning if no DHCP is enabled, no addresses configured, but `boot.initrd.network.enable` set to true.
-
-In-initrd systemd (https://github.com/NixOS/nixpkgs/issues/72401) should probably fix this as well, as we could also run networkd in there.
-
-(cc @Mic92 @kirelagin @ElvishJerricco @andir )
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/157034
+GitHub: https://github.com/NixOS/nixpkgs/pull/157035
+base-commit: 4dc70faa6fa89a4dc39f2a74c9631996731ad958
