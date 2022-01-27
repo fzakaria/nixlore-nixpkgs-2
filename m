@@ -1,21 +1,28 @@
-From: "AlyamanMas" <AlyamanMas@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Installing KDE Plasma overrides user defined defaultFonts
-Date: Thu, 27 Jan 2022 15:35:21 +0000
-Message-ID: <157018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.importlab: init at 0.7
+Date: Thu, 27 Jan 2022 15:48:13 +0000
+Message-ID: <156710.rc793745112@nixpkgs.nixlore.dev>
+In-Reply-To: <156710.rc791753077@nixpkgs.nixlore.dev>
+References: <156710@nixpkgs.nixlore.dev> <156710.rc791753077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157018
-X-GitHub-Login: AlyamanMas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156710#discussion_r793745112
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Issue
-So, I have my own custom set default fonts with `fonts.fontconfig.defaultFonts`, but since I installed plasma with `services.xserver.desktopManager.plasma5.enable = true` it has very annoyingly overridden them.
-I believe this should be changed as the whole point of setting `fonts.fontconfig.defaultFonts` in your configuration is to change default fonts, without anything overriding them.
+> diff --git a/pkgs/development/python-modules/importlab/default.nix b/pkgs/development/python-modules/importlab/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    repo = "importlab";
+> +    rev = "676d17cd41ac68de6ebb48fb71780ad6110c4ae3";
+> +    sha256 = "sha256-O8y1c65NQ+19BnGnUnWrA0jYUqF+726CFAcWzHFOiHE=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ networkx ];
+> +
+> +  checkInputs = [ python27 ];
 
-I have determined that the issue lies here
-https://github.com/NixOS/nixpkgs/blob/d0947df00682c44dfa65c53299b63cb52757378b/nixos/modules/services/x11/desktop-managers/plasma5.nix#L377-L382
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/157018
+@fabaff 
+Yes, I excluded `tests/test_parsepy.py` which requires Python 2.
