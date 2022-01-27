@@ -1,25 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi.packages.controller-topology-project: init at unstable-2022-01-22
-Date: Thu, 27 Jan 2022 13:12:24 +0000
-Message-ID: <155249.rc793591110@nixpkgs.nixlore.dev>
-In-Reply-To: <155249.rc790208263@nixpkgs.nixlore.dev>
-References: <155249@nixpkgs.nixlore.dev> <155249.rc790208263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] wg-netmanager: init at 0.3.6
+Date: Thu, 27 Jan 2022 13:18:09 +0000
+Message-ID: <155149.rc793595776@nixpkgs.nixlore.dev>
+In-Reply-To: <155149.rc788288386@nixpkgs.nixlore.dev>
+References: <155149@nixpkgs.nixlore.dev> <155149.rc788288386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155249#discussion_r793591110
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155149#discussion_r793595776
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-> @@ -171,4 +153,8 @@ let self = rec {
->    trakt-module = callPackage ../applications/video/kodi/addons/trakt-module { };
->  
->    trakt = callPackage ../applications/video/kodi/addons/trakt { };
+> diff --git a/pkgs/tools/networking/wg-netmanager/default.nix b/pkgs/tools/networking/wg-netmanager/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    rev = "wg_netmanager-v${version}";
+> +    sha256 = "1fbrgn1hnygfy337r52dhrq8h2lzdr0b675ys738ibiwwm6s558z";
+> +  };
 > +
-> +  # deprecated or renamed packages
+> +  # related to the Cargo.lock file
+> +  cargoSha256 = "0wj6rlj5iyzgx5xxzd4mmza2kiwfnpyi918w7gb03hqppzd2xkrr";
 > +
-> +  controllers = throw "kodi.packages.controllers has been replaced with kodi.packages.controller-topology-project - a package which contains a large number of controller profiles." { };
+> +  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
 
-Great! Thanks for the feedback, I'll get that sorted today.
+> Perhaps the upstream nix-build system is broken ?:
+
+That is certainly not the case. You are missing the top-level part.
+
+https://github.com/NixOS/nixpkgs/blob/90087b35622f980f6b844e263de12e3aa6f5bc85/pkgs/top-level/all-packages.nix#L4732
