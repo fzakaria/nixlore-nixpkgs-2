@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kitty: 0.23.1 -> 0.24.1
-Date: Thu, 27 Jan 2022 20:34:34 +0000
-Message-ID: <153999.c1023616678@nixpkgs.nixlore.dev>
-In-Reply-To: <153999@nixpkgs.nixlore.dev>
-References: <153999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-device: add keyutils to extraDependencies
+Date: Thu, 27 Jan 2022 23:26:00 +0000
+Message-ID: <153724.c1023734540@nixpkgs.nixlore.dev>
+In-Reply-To: <153724@nixpkgs.nixlore.dev>
+References: <153724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153999#issuecomment-1023616678
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153724#issuecomment-1023734540
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'll try to create a NixOS module at some point, so one just needs to set something like `programs.kitty.shell-integration.enable = true` and then everything works.
+I removed the `channel blocker` label as it doesn't seem to be blocking channels at the moment and the label causes this PR to appear on https://status.nixos.org/
