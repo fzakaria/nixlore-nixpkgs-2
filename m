@@ -1,22 +1,25 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add headscale module
-Date: Thu, 27 Jan 2022 22:31:33 +0000
-Message-ID: <157046.r865476260@nixpkgs.nixlore.dev>
-In-Reply-To: <157046@nixpkgs.nixlore.dev>
-References: <157046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zstd: 1.5.1 -> 1.5.2
+Date: Thu, 27 Jan 2022 22:32:14 +0000
+Message-ID: <157041.r865509502@nixpkgs.nixlore.dev>
+In-Reply-To: <157041@nixpkgs.nixlore.dev>
+References: <157041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157046#pullrequestreview-865476260
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157041#pullrequestreview-865509502
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-hiya! that's a pretty good attempt for a first module :)
+LGTM
 
-few more high-level things:
- - there's a bunch of periods missing in descriptions
- - descriptions are not markdown, they're docbook. you'll have to use docbook markup :(
- - headscale seems to integrate a letsencrypt client. could we reuse `security.acme` functionality for this, or does it *have* to run its own client? would be nice to reuse existing modules instead of duplicating that (security-relevant) effort.
+Result of nixpkgs-review pr 157041 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- arrow-cpp
+- k3s
+- zfs
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
