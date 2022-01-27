@@ -1,41 +1,76 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lighttpd: 1.4.63 -> 1.4.64
-Date: Thu, 27 Jan 2022 16:19:06 +0000
-Message-ID: <157021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lighttpd: 1.4.63 -> 1.4.64
+Date: Thu, 27 Jan 2022 16:19:07 +0000
+Message-ID: <157021.patch.a1482d5da51e@nixpkgs.nixlore.dev>
+In-Reply-To: <157021@nixpkgs.nixlore.dev>
+References: <157021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157021/commits/a1482d5da51e5360cf1b9edc7b9c015317af6f44
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://www.lighttpd.net/2022/1/19/1.4.64/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157021
-base-commit: 899778e8cf8c8af842a936049650287a168eb649
+ pkgs/servers/http/lighttpd/default.nix | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
+index 356b21d354f7..182b4e40fdfc 100644
+--- a/pkgs/servers/http/lighttpd/default.nix
++++ b/pkgs/servers/http/lighttpd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPackages, fetchurl, pkg-config, pcre, libxml2, zlib, bzip2, which, file
++{ lib, stdenv, buildPackages, fetchurl, pkg-config, pcre2, libxml2, zlib, bzip2, which, file
+ , openssl
+ , enableDbi ? false, libdbi
+ , enableMagnet ? false, lua5_1
+@@ -9,26 +9,17 @@
+ , enableWebDAV ? false, sqlite, libuuid
+ , enableExtendedAttrs ? false, attr
+ , perl
+-, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lighttpd";
+-  version = "1.4.63";
++  version = "1.4.64";
+ 
+   src = fetchurl {
+     url = "https://download.lighttpd.net/lighttpd/releases-${lib.versions.majorMinor version}.x/${pname}-${version}.tar.xz";
+-    sha256 = "1fgasvif13gvzz4rf5mjpy28cbw9fs4ymhx18494mxgb080pzvra";
++    sha256 = "sha256-4Uidn6dJb78uBxwzi1k7IwDTjCPx5ZZ+UsnvSC4bDiY=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2022-22707.patch";
+-      url = "https://github.com/lighttpd/lighttpd1.4/commit/8c62a890e23f5853b1a562b03fe3e1bccc6e7664.patch";
+-      sha256 = "0zm2khgllsd1ivh9m7sisfsyrdfz45zsmiwl963wf0gn8m100gzk";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs tests
+     # Linux sandbox has an empty hostname and not /etc/hosts, which fails some tests
+@@ -42,7 +33,7 @@ stdenv.mkDerivation rec {
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ pcre pcre.dev libxml2 zlib bzip2 which file openssl ]
++  buildInputs = [ pcre2 pcre2.dev libxml2 zlib bzip2 which file openssl ]
+              ++ lib.optional enableDbi libdbi
+              ++ lib.optional enableMagnet lua5_1
+              ++ lib.optional enableMysql libmysqlclient
+@@ -64,7 +55,7 @@ stdenv.mkDerivation rec {
+                 ++ lib.optional enableExtendedAttrs "--with-attr";
+ 
+   preConfigure = ''
+-    export PATH=$PATH:${pcre.dev}/bin
++    export PATH=$PATH:${pcre2.dev}/bin
+     sed -i "s:/usr/bin/file:${file}/bin/file:g" configure
+   '';
+ 
