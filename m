@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: 1.12.2 -> 1.12.4
-Date: Thu, 27 Jan 2022 22:02:02 +0000
-Message-ID: <157036.c1023677629@nixpkgs.nixlore.dev>
-In-Reply-To: <157036@nixpkgs.nixlore.dev>
-References: <157036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add headscale module
+Date: Thu, 27 Jan 2022 22:02:50 +0000
+Message-ID: <157046.rc794034837@nixpkgs.nixlore.dev>
+In-Reply-To: <157046.patch.00db4205fbb2@nixpkgs.nixlore.dev>
+References: <157046@nixpkgs.nixlore.dev> <157046.patch.00db4205fbb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157036#issuecomment-1023677629
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157046#discussion_r794034837
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #157062 for `release-21.11`.
+> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+> @@ -0,0 +1,486 @@
+> [...]
+> +      };
+> +
+> +      openIdConnect = {
+> +        issuer = mkOption {
+> +          type = types.str;
+> +          default = "";
+> +          description = ''
+> +          '';
+
+did the contents of this description go missing?
