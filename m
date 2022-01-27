@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schismtracker: 20211116 -> 20220125
-Date: Thu, 27 Jan 2022 01:24:34 +0000
-Message-ID: <156932.patch.506c7975d9f8@nixpkgs.nixlore.dev>
-In-Reply-To: <156932@nixpkgs.nixlore.dev>
-References: <156932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-unwrapped: 1.1.72.439.gc253025e -> 1.1.77.643.g3c4c6fc6
+Date: Thu, 27 Jan 2022 01:25:10 +0000
+Message-ID: <156925.merged.1643246710@nixpkgs.nixlore.dev>
+In-Reply-To: <156925@nixpkgs.nixlore.dev>
+References: <156925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156932/commits/506c7975d9f83af276081e1b2e99d8665db4805f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156925
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/schismtracker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/schismtracker/default.nix b/pkgs/applications/audio/schismtracker/default.nix
-index ce55516a40d4..7439e566da26 100644
---- a/pkgs/applications/audio/schismtracker/default.nix
-+++ b/pkgs/applications/audio/schismtracker/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "schismtracker";
--  version = "20211116";
-+  version = "20220125";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "1kcw4rwphyqh0hwwjsydzwg484xj17rb5lc8pfsixsg77z50ayzz";
-+    sha256 = "sha256-Hqbm5+YyCde/6QuyIy4NE/jG4xNDzeNjEefMr60GEZM=";
-   };
- 
-   configureFlags = [ "--enable-dependency-tracking" ]
+Merged into master as 0dc1b51aab8d7ca658c4616565e50c825463459b.
