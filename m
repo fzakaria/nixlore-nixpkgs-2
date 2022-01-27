@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-cli: 1.72.0 -> 1.72.1
-Date: Thu, 27 Jan 2022 08:52:44 +0000
-Message-ID: <156922.merged.1643273564@nixpkgs.nixlore.dev>
-In-Reply-To: <156922@nixpkgs.nixlore.dev>
-References: <156922@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.fakeredis` is currently broken
+Date: Thu, 27 Jan 2022 08:54:31 +0000
+Message-ID: <156815.closed.1643273671@nixpkgs.nixlore.dev>
+In-Reply-To: <156815@nixpkgs.nixlore.dev>
+References: <156815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156815
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 620dd50b781c681dfeb6c7bb71067a351dcffe09.
+Closed.
