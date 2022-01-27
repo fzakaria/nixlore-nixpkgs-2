@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak-builder: 1.2.0 -> 1.2.1
-Date: Thu, 27 Jan 2022 20:26:03 +0000
-Message-ID: <154476.closed.1643315163@nixpkgs.nixlore.dev>
-In-Reply-To: <154476@nixpkgs.nixlore.dev>
-References: <154476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maubot: init at 0.4.1
+Date: Thu, 27 Jan 2022 22:24:53 +0000
+Message-ID: <154261.c1023698327@nixpkgs.nixlore.dev>
+In-Reply-To: <154261@nixpkgs.nixlore.dev>
+References: <154261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154476
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154261#issuecomment-1023698327
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I used a patch
