@@ -1,32 +1,31 @@
-From: "tricktron" <tgagnaux@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] teams: fix postInstall hook
-Date: Thu, 27 Jan 2022 14:00:45 +0000
-Message-ID: <157006.patch.a703e91df1d7@nixpkgs.nixlore.dev>
-In-Reply-To: <157006@nixpkgs.nixlore.dev>
-References: <157006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-2048: init at 3.38.2
+Date: Thu, 27 Jan 2022 14:03:18 +0000
+Message-ID: <156978.rc793635313@nixpkgs.nixlore.dev>
+In-Reply-To: <156978.rc793566567@nixpkgs.nixlore.dev>
+References: <156978@nixpkgs.nixlore.dev> <156978.rc793566567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157006/commits/a703e91df1d701c4f8fd7b4e40dc741b774b5bec
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156978#discussion_r793635313
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
----
- .../networking/instant-messengers/teams/default.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/desktops/gnome/games/gnome-2048/default.nix b/pkgs/desktops/gnome/games/gnome-2048/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "gnome-twenty-forty-eight";
+> +  version = "3.38.2";
+> +
+> +  src = fetchurl {
+> +    url = "mirror://gnome/sources/gnome-2048/${lib.versions.major version}/gnome-2048-${version}.tar.xz";
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
-index 11d34c349811..84310498eee4 100644
---- a/pkgs/applications/networking/instant-messengers/teams/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
-@@ -154,7 +154,7 @@ let
-       mkdir -p $out/{Applications/${appName},bin}
-       cp -R . $out/Applications/${appName}
-       makeWrapper $out/Applications/${appName}/Contents/MacOS/Teams $out/bin/teams
--      runHook postInstallPhase
-+      runHook postInstall
-     '';
-   };
- in
+... or just use `${lib.versions.majorMinor version}`
+
+```suggestion
+    url = "mirror://gnome/sources/gnome-2048/${lib.versions.majorMinor version}/gnome-2048-${version}.tar.xz";
+```
