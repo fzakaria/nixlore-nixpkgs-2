@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshportal: init at 1.18.5
-Date: Thu, 27 Jan 2022 13:18:38 +0000
-Message-ID: <154324.merged.1643289518@nixpkgs.nixlore.dev>
-In-Reply-To: <154324@nixpkgs.nixlore.dev>
-References: <154324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-builder: 1.2.0 -> 1.2.1
+Date: Thu, 27 Jan 2022 20:26:03 +0000
+Message-ID: <154476.c1023609997@nixpkgs.nixlore.dev>
+In-Reply-To: <154476@nixpkgs.nixlore.dev>
+References: <154476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154324
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154476#issuecomment-1023609997
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4794b2f0472c6c404e8edae39b1d81afe3f46fa6.
+Superseded by #157045
+
+> Not sure if the zstd support needs tar compiled with support for it or something.
+
+Looks like it is built in GNU tar.
