@@ -1,37 +1,75 @@
-From: "Pierre Roux" <pierre@roux01.fr>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Add odd-order 1.13.0
-Date: Thu, 27 Jan 2022 18:38:46 +0000
-Message-ID: <157033.patch.53853e2cf203@nixpkgs.nixlore.dev>
-In-Reply-To: <157033@nixpkgs.nixlore.dev>
-References: <157033@nixpkgs.nixlore.dev>
+Subject: In some cases, enabling networkd will break in-initrd network
+Date: Thu, 27 Jan 2022 18:38:59 +0000
+Message-ID: <157034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157033/commits/53853e2cf203c566284a8f7e1402e7290b7f4b2d
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157034
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/odd-order/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### Describe the bug
+I'm using in-initrd ssh to unlock disks. Previously, my system config was defaulting to the scripted networking and no explicit list of interfaces to DHCP from.
 
-diff --git a/pkgs/development/coq-modules/odd-order/default.nix b/pkgs/development/coq-modules/odd-order/default.nix
-index 912d523d3bf7..200903406336 100644
---- a/pkgs/development/coq-modules/odd-order/default.nix
-+++ b/pkgs/development/coq-modules/odd-order/default.nix
-@@ -5,11 +5,14 @@ mkCoqDerivation {
-   pname = "odd-order";
-   owner = "math-comp";
- 
-+  release."1.13.0".rev    = "mathcomp-odd-order.1.13.0";
-+  release."1.13.0".sha256 = "sha256-EzNKR/JzM8T17sMhPhgZNs14e50X4dY3OwFi133IsT0=";
-   release."1.12.0".rev    = "mathcomp-odd-order.1.12.0";
-   release."1.12.0".sha256 = "sha256-omsfdc294CxKAHNMMeqJCcVimvyRCHgxcQ4NJOWSfNM=";
- 
-   inherit version;
-   defaultVersion = with versions; switch mathcomp.character.version [
-+    { case = (range "1.12.0" "1.14.0"); out = "1.13.0"; }
-     { case = (range "1.10.0" "1.12.0"); out = "1.12.0"; }
-   ] null;
- 
+I enabled systemd-networkd on my server configuration, by adding the following block:
+
+```
+  # use networkd
+  networking.useNetworkd = true;
+  networking.useDHCP = false;
+  systemd.network.networks = {
+    "10-uplink" = {
+      matchConfig = {
+        Name = "en* eth*";
+        Driver = "igb";
+      };
+      networkConfig.IPv6AcceptRA = false;
+      address = [
+        "xxx.xxx.xxx.xxx/32"
+        "2a01:4f8:xxxx:xxxx::1/128"
+      ];
+      routes = [
+        {
+          routeConfig = {
+            Gateway = "xxx.xxx.xxx.xxx";
+            GatewayOnLink = true;
+          };
+        }
+        {
+          routeConfig = {
+            Gateway = "fe80::1";
+            GatewayOnLink = true;
+          };
+        }
+      ];
+    };
+  };
+```
+
+I switched my system to this config, verified everything came up properly, and rebooted.
+
+I noticed the in-initrd networking "stack" didn't come up. It didn't explicitly configure the addresses, and didn't do DHCP either.
+
+This was a bit surprising.
+
+Digging into `nixos/modules/system/boot/initrd-network.nix`, I remembered the following two lines:
+
+```
+  dhcpInterfaces = lib.attrNames (lib.filterAttrs (iface: v: v.useDHCP == true) (config.networking.interfaces or {}));
+  doDhcp = config.networking.useDHCP || dhcpInterfaces != [];
+```
+
+Essentially, because we don't enable dhcp via the `networking.useDHCP` or `networking.interfaces.*.useDHCP` knobs, in-initrd dhcp is disabled, and as network configuration is set via `systemd.network.networks`, the in-initrd networking stack can't configure anything.
+
+As a workaround, I dropped a dummy `networking.interfaces.enp195s0.useDHCP = true;` in my config, which is not pretty and very generic, but at least causes the in-initrd network stack to still do DHCP.
+
+I feel like we should probably log a warning if no DHCP is enabled, no addresses configured, but `boot.initrd.network.enable` set to true.
+
+In-initrd systemd (https://github.com/NixOS/nixpkgs/issues/72401) should probably fix this as well, as we could also run networkd in there.
+
+(cc @Mic92 @kirelagin @ElvishJerricco @andir )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/157034
