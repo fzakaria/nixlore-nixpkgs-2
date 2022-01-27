@@ -1,26 +1,36 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "K0-RR" <K0-RR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
-Date: Thu, 27 Jan 2022 13:49:22 +0000
-Message-ID: <156746.rc793621954@nixpkgs.nixlore.dev>
-In-Reply-To: <156746.patch.a4cf5b79fd31@nixpkgs.nixlore.dev>
-References: <156746@nixpkgs.nixlore.dev> <156746.patch.a4cf5b79fd31@nixpkgs.nixlore.dev>
+Subject: Arcmenu gnome shell extension problems
+Date: Thu, 27 Jan 2022 13:49:52 +0000
+Message-ID: <157003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156746#discussion_r793621954
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157003
+X-GitHub-Login: K0-RR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/selenium/selendroid/default.nix b/pkgs/development/tools/selenium/selendroid/default.nix
-> @@ -18,7 +18,7 @@ let
->  in
->  stdenv.mkDerivation {
->  
-> -  inherit name;
-> +  inherit pname;
->    inherit version;
+**The provided version is too old to even be enabled with the current gnome release in Nix 21.11. The official version of Arcmenu (from https://extensions.gnome.org/extension/3628/arcmenu/) doesn't detect Gmenu for some reason.**
 
-```suggestion
-  inherit pname version;
-```
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: gnome-shell-extension-arcmenu
+
+current version: 14
+desired version: 20
+
+###### Notify maintainers
+
+maintainers: https://github.com/dkabot
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/157003
