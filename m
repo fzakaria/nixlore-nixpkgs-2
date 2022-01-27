@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.flux-led: 0.28.11 -> 0.28.17
-Date: Thu, 27 Jan 2022 13:58:54 +0000
-Message-ID: <156990.merged.1643291934@nixpkgs.nixlore.dev>
-In-Reply-To: <156990@nixpkgs.nixlore.dev>
-References: <156990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 0.9.2 -> 0.9.3
+Date: Thu, 27 Jan 2022 13:59:10 +0000
+Message-ID: <156995.merged.1643291950@nixpkgs.nixlore.dev>
+In-Reply-To: <156995@nixpkgs.nixlore.dev>
+References: <156995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156995
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc98f955618de1ef33cb23c566118d5dcca8af41.
+Merged into master as a4e916ad037be7c36c4b2381b8b522233e5ab939.
