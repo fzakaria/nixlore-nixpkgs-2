@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-pam: make it use SUID wrapped version of unix_ckpwd
-Date: Thu, 27 Jan 2022 09:14:10 +0000
-Message-ID: <156974.c1022998866@nixpkgs.nixlore.dev>
-In-Reply-To: <156974@nixpkgs.nixlore.dev>
-References: <156974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: add trivial updater
+Date: Thu, 27 Jan 2022 09:23:13 +0000
+Message-ID: <156970.merged.1643275393@nixpkgs.nixlore.dev>
+In-Reply-To: <156970@nixpkgs.nixlore.dev>
+References: <156970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156974#issuecomment-1022998866
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156970
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's unfortunate that the rebuild is large, so it's not so easy to test.  It would be nice to get confirmation that known regressions really do get fixed by this.
+Merged into master as a7bf30e87e222e207ba3bb237b18eebcecbb2027.
