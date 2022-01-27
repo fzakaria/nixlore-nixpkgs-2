@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.27.1 -> 5.29.1
-Date: Thu, 27 Jan 2022 08:39:11 +0000
-Message-ID: <156938.c1022971293@nixpkgs.nixlore.dev>
-In-Reply-To: <156938@nixpkgs.nixlore.dev>
-References: <156938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] doas: 6.8.1 -> 6.8.2
+Date: Thu, 27 Jan 2022 08:39:23 +0000
+Message-ID: <156968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156938#issuecomment-1022971293
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156968
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#154003
+Bot-based backport to `release-21.11`, triggered by a label in #156880.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/156968
+base-commit: 043f3d6493415fa51ea24d1228bbee82e4aac306
