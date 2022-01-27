@@ -1,38 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pantheon.xdg-desktop-portal-pantheon: 1.0.1 -> 1.1.0
-Date: Thu, 27 Jan 2022 02:13:48 +0000
-Message-ID: <156936.patch.9fcaa4b33e75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pantheon.switchboard-plug-network: 2.4.1 -> 2.4.2
+Date: Thu, 27 Jan 2022 02:13:49 +0000
+Message-ID: <156936.patch.2739552590e4@nixpkgs.nixlore.dev>
 In-Reply-To: <156936@nixpkgs.nixlore.dev>
 References: <156936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156936/commits/9fcaa4b33e75d461c8611efe97a07ce4505b4123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156936/commits/2739552590e462fda5381a340d5ceda10af79d5a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/services/xdg-desktop-portal-pantheon/default.nix | 4 ++--
+ .../pantheon/apps/switchboard-plugs/network/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-index 3ceff2095d2b..614be5603a8e 100644
---- a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
+index 64a3083c6c2c..fbad5aa7a012 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
+@@ -18,13 +18,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "xdg-desktop-portal-pantheon";
--  version = "1.0.1";
-+  version = "1.1.0";
+   pname = "switchboard-plug-network";
+-  version = "2.4.1";
++  version = "2.4.2";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "portals";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-8gBMjCMEzrFmKHhkXsgcIESC93EOT0ADkRUIJMmerjw=";
-+    sha256 = "sha256-YICNOeNrpO2tJFyULjQEhZQCrrMyQau59EC7c5K9q40=";
+-    sha256 = "0nqihsbrpjw4nx1c50g854bqybniw38adi78vzg8nyl6ikj2r0z4";
++    sha256 = "sha256-CdSX4p98HQNC0VF5Ae/ZnDqm000+9KJ6JhQWhSHC4CI=";
    };
  
-   nativeBuildInputs = [
+   patches = [
