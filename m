@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.43 -> 0.3.45
-Date: Thu, 27 Jan 2022 19:46:03 +0000
-Message-ID: <157039.c1023579677@nixpkgs.nixlore.dev>
-In-Reply-To: <157039@nixpkgs.nixlore.dev>
-References: <157039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.11] firefox: 96.0.2 -> 96.0.3; firefox-bin: 96.0.2 -> 96.0.3; firefox-esr-91: 91.5.0esr -> 91.5.1esr
+Date: Thu, 27 Jan 2022 19:47:00 +0000
+Message-ID: <157028.merged.1643312820@nixpkgs.nixlore.dev>
+In-Reply-To: <157028@nixpkgs.nixlore.dev>
+References: <157028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157039#issuecomment-1023579677
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157028
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-build complains about a reference cycle betwen the lib and jack outputs, but the only references I found were `$jack/lib/libjack*.so -> $lib/lib/pipewire/libpipewire.so`
+Merged into release-21.11 as 1d3ea6254a1868b545851b5ac293695d18b1bc89.
