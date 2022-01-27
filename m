@@ -1,45 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-pam: make it use SUID wrapped version of unix_ckpwd
-Date: Thu, 27 Jan 2022 09:12:28 +0000
-Message-ID: <156974.patch.ffdadd3ef916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: make it use SUID wrapped version of unix_ckpwd
+Date: Thu, 27 Jan 2022 09:14:10 +0000
+Message-ID: <156974.c1022998866@nixpkgs.nixlore.dev>
 In-Reply-To: <156974@nixpkgs.nixlore.dev>
 References: <156974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156974/commits/ffdadd3ef9167657657d60daf3fe0f1b3176402d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156974#issuecomment-1022998866
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pam/default.nix             | 2 ++
- pkgs/os-specific/linux/pam/suid-wrapper-path.patch | 6 ++++++
- 2 files changed, 8 insertions(+)
- create mode 100644 pkgs/os-specific/linux/pam/suid-wrapper-path.patch
-
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index 33ab4f784fcb..65bf01aa4cfc 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-IB1AcwsRNbGzzeoJ8sKKxjTXMYHM0Bcs7d7jZJxXkvw=";
-   };
- 
-+  patches = [ ./suid-wrapper-path.patch ];
-+
-   outputs = [ "out" "doc" "man" /* "modules" */ ];
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-diff --git a/pkgs/os-specific/linux/pam/suid-wrapper-path.patch b/pkgs/os-specific/linux/pam/suid-wrapper-path.patch
-new file mode 100644
-index 000000000000..71533c51a190
---- /dev/null
-+++ b/pkgs/os-specific/linux/pam/suid-wrapper-path.patch
-@@ -0,0 +1,6 @@
-+It needs the SUID version during runtime, and that can't be in /nix/store/**
-+--- a/modules/pam_unix/Makefile.in
-++++ b/modules/pam_unix/Makefile.in
-+@@ -651 +651 @@
-+-	-DCHKPWD_HELPER=\"$(sbindir)/unix_chkpwd\" \
-++	-DCHKPWD_HELPER=\"/run/wrappers/bin/unix_chkpwd\" \
+It's unfortunate that the rebuild is large, so it's not so easy to test.  It would be nice to get confirmation that known regressions really do get fixed by this.
