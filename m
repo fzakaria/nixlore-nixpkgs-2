@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.objax: fix tensorboard dependency
-Date: Thu, 27 Jan 2022 19:45:32 +0000
-Message-ID: <156909.merged.1643312732@nixpkgs.nixlore.dev>
-In-Reply-To: <156909@nixpkgs.nixlore.dev>
-References: <156909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatty: 0.4.0 -> 0.6.0
+Date: Thu, 27 Jan 2022 19:45:56 +0000
+Message-ID: <156791.c1023579597@nixpkgs.nixlore.dev>
+In-Reply-To: <156791@nixpkgs.nixlore.dev>
+References: <156791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156909
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156791#issuecomment-1023579597
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa7b83fa48a9567ee81edad1f2ac428a503c56ed.
+> Does this version of chatty require that we use mmsd-tng? https://gitlab.com/kop316/mmsd
+
+https://source.puri.sm/Librem5/chatty/-/blob/da26b33a98137e542efd840eadae426b0cdb7b42/debian/control#L42 indicates that the dependency is an optional.
+
+LGTM.
