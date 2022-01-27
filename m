@@ -1,94 +1,121 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jitterentropy: 2.2.0 -> 3.3.1
-Date: Thu, 27 Jan 2022 18:52:20 +0000
-Message-ID: <157035.patch.b30014d473c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rng-tools: 6.11 -> 6.14
+Date: Thu, 27 Jan 2022 18:52:21 +0000
+Message-ID: <157035.patch.fc002d257821@nixpkgs.nixlore.dev>
 In-Reply-To: <157035@nixpkgs.nixlore.dev>
 References: <157035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157035/commits/b30014d473c73820bf4dd07d219437eab169fc83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157035/commits/fc002d25782196e47966bbbe1453d20f3369da9b
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split outputs to put headers aside
+libsysfs and libgcrypt deps were drop upstream ;
+openssl is now always required ;
+add support for SDR devices through librtlsdr ;
+add a basic install check ;
+add meta.changelog
 ---
- .../libraries/jitterentropy/default.nix       | 30 ++++++++-----------
- .../jitterentropy/reproducible-manpages.patch | 13 --------
- 2 files changed, 12 insertions(+), 31 deletions(-)
- delete mode 100644 pkgs/development/libraries/jitterentropy/reproducible-manpages.patch
+ pkgs/tools/security/rng-tools/default.nix | 60 +++++++++++++++--------
+ 1 file changed, 39 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/libraries/jitterentropy/default.nix b/pkgs/development/libraries/jitterentropy/default.nix
-index 11f6141872db..c65a3af9c42a 100644
---- a/pkgs/development/libraries/jitterentropy/default.nix
-+++ b/pkgs/development/libraries/jitterentropy/default.nix
-@@ -1,37 +1,31 @@
- { lib, stdenv, fetchFromGitHub }:
+diff --git a/pkgs/tools/security/rng-tools/default.nix b/pkgs/tools/security/rng-tools/default.nix
+index 47bf2c8297f8..7d8de48800a0 100644
+--- a/pkgs/tools/security/rng-tools/default.nix
++++ b/pkgs/tools/security/rng-tools/default.nix
+@@ -1,44 +1,53 @@
+-{ lib, stdenv, fetchFromGitHub, libtool, autoreconfHook, pkg-config
+-, sysfsutils
+-, argp-standalone
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, libtool
++, pkg-config
++, argp-standalone ? null
++, openssl
++, jitterentropy ? null, withJitterEntropy ? true
+   # WARNING: DO NOT USE BEACON GENERATED VALUES AS SECRET CRYPTOGRAPHIC KEYS
+   # https://www.nist.gov/programs-projects/nist-randomness-beacon
+-, curl ? null, libxml2 ? null, openssl ? null, withNistBeacon ? false
+-  # Systems that support RDRAND but not AES-NI require libgcrypt to use RDRAND as an entropy source
+-, libgcrypt ? null, withGcrypt ? true
+-, jitterentropy ? null, withJitterEntropy ? true
++, curl ? null, jansson ? null, libxml2 ? null, withNistBeacon ? false
+ , libp11 ? null, opensc ? null, withPkcs11 ? true
++, librtlsdr ? null, withRtlsdr ? true
+ }:
+ 
++assert (stdenv.hostPlatform.isMusl) -> argp-standalone != null;
++assert (withJitterEntropy) -> jitterentropy != null;
++assert (withNistBeacon) -> curl != null && jansson != null && libxml2 != null;
++assert (withPkcs11) -> libp11 != null && opensc != null;
++assert (withRtlsdr) -> librtlsdr != null;
 +
+ with lib;
+ 
  stdenv.mkDerivation rec {
-   pname = "jitterentropy";
--  version = "2.2.0";
-+  version = "3.3.1";
+   pname = "rng-tools";
+-  version = "6.11";
++  version = "6.14";
  
    src = fetchFromGitHub {
-     owner = "smuellerDD";
-     repo = "jitterentropy-library";
+     owner = "nhorman";
+-    repo = "rng-tools";
++    repo = pname;
      rev = "v${version}";
--    sha256 = "0n2l1fxr7bynnarpwdjifb2fvlsq8w5wmfh31yk5nrc756cjlgyw";
-+    hash = "sha256-go7eGwBoZ58LkgKL7t8oZSc1cFlE6fPOT/ML3Aa8+CM=";
+-    sha256 = "sha256-qheJaeVX2zuv0mvKEd6wcbSHFjiJE0t5hVCJiRSKm3M=";
++    hash = "sha256-NTXp2l5gVxKhO4Gqcy4VzomYU5B3HydkefMvdzypK8M=";
    };
--  patches = [
--    # Can be removed when upgrading beyond 2.2.0
--    ./reproducible-manpages.patch
--  ];
  
--  enableParallelBuilding = true;
-+  outputs = [ "out" "dev" ];
+   nativeBuildInputs = [ autoreconfHook libtool pkg-config ];
  
--  preInstall = ''
--    mkdir -p $out/include
--    substituteInPlace Makefile \
--      --replace "install -m 0755 -s" \
--                'install -m 0755 -s --strip-program $(STRIP)'
--  '';
-+  enableParallelBuilding = true;
-+  hardeningDisable = [ "fortify" ]; # avoid warnings
- 
-   installFlags = [
--    "PREFIX=$(out)"
-+    "PREFIX=${placeholder "out"}"
+   configureFlags = [
+-    (withFeature   withGcrypt        "libgcrypt")
+-    (enableFeature withJitterEntropy "jitterentropy")
+-    (withFeature   withNistBeacon    "nistbeacon")
+-    (withFeature   withPkcs11        "pkcs11")
++    (enableFeature (withJitterEntropy) "jitterentropy")
++    (withFeature   (withNistBeacon)    "nistbeacon")
++    (withFeature   (withPkcs11)        "pkcs11")
++    (withFeature   (withRtlsdr)        "rtlsdr")
    ];
  
--  meta = {
-+  meta = with lib; {
-     description = "Provides a noise source using the CPU execution timing jitter";
-     homepage = "https://github.com/smuellerDD/jitterentropy-library";
--    license = with lib.licenses; [ gpl2 bsd3 ];
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ johnazoidberg ];
-+    changelog = "https://github.com/smuellerDD/jitterentropy-library/raw/v${version}/CHANGES.md";
-+    license = with licenses; [ bsd3 /* OR */ gpl2Only ];
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ johnazoidberg c0bw3b ];
-   };
- }
-diff --git a/pkgs/development/libraries/jitterentropy/reproducible-manpages.patch b/pkgs/development/libraries/jitterentropy/reproducible-manpages.patch
-deleted file mode 100644
-index 68de5a8ae781..000000000000
---- a/pkgs/development/libraries/jitterentropy/reproducible-manpages.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/Makefile b/Makefile
--index 4ff069b..3b8714a 100644
----- a/Makefile
--+++ b/Makefile
--@@ -58,7 +58,7 @@ cppcheck:
-- install:
-- 	install -d -m 0755 $(DESTDIR)$(PREFIX)/share/man/man3
-- 	install -m 644 doc/$(NAME).3 $(DESTDIR)$(PREFIX)/share/man/man3/
---	gzip -9 $(DESTDIR)$(PREFIX)/share/man/man3/$(NAME).3
--+	gzip -n -9 $(DESTDIR)$(PREFIX)/share/man/man3/$(NAME).3
-- 	install -d -m 0755 $(DESTDIR)$(PREFIX)/$(LIBDIR)
-- 	install -m 0755 -s lib$(NAME).so.$(LIBVERSION) $(DESTDIR)$(PREFIX)/$(LIBDIR)/
-- 	install -d -m 0755 $(DESTDIR)$(PREFIX)/$(INCDIR)
+-  # argp-standalone is only used when libc lacks argp parsing (musl)
+-  buildInputs = [ sysfsutils ]
+-    ++ optionals stdenv.hostPlatform.isx86_64 [ argp-standalone ]
+-    ++ optionals withGcrypt        [ libgcrypt ]
+-    ++ optionals withJitterEntropy [ jitterentropy ]
+-    ++ optionals withNistBeacon    [ curl libxml2 openssl ]
+-    ++ optionals withPkcs11        [ libp11 openssl ];
++  buildInputs = [ openssl ]
++    ++ optionals (stdenv.hostPlatform.isMusl) [ argp-standalone ]
++    ++ optionals (withJitterEntropy) [ jitterentropy ]
++    ++ optionals (withNistBeacon)    [ curl jansson libxml2 ]
++    ++ optionals (withPkcs11)        [ libp11 openssl ]
++    ++ optionals (withRtlsdr)        [ librtlsdr ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -51,9 +60,18 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+   preCheck = "patchShebangs tests/*.sh";
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    set -o pipefail
++    $out/bin/rngtest --version | grep $version
++    runHook postInstallCheck
++  '';
++
+   meta = {
+     description = "A random number generator daemon";
+     homepage = "https://github.com/nhorman/rng-tools";
++    changelog = "https://github.com/nhorman/rng-tools/releases/tag/v${version}";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ johnazoidberg c0bw3b ];
