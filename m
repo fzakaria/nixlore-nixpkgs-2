@@ -1,42 +1,271 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] hydra-unstable: refactor common.nix to support direct callPackage
-Date: Thu, 27 Jan 2022 23:23:44 +0000
-Message-ID: <157072.patch.e073f7da1458@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] hydra-unstable: rename common.nix to default.nix
+Date: Thu, 27 Jan 2022 23:23:45 +0000
+Message-ID: <157072.patch.fc625915547d@nixpkgs.nixlore.dev>
 In-Reply-To: <157072@nixpkgs.nixlore.dev>
 References: <157072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157072/commits/e073f7da1458cd0b6bc3f5ac63f452c406953291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157072/commits/fc625915547d8de9b044d221498940927783bb51
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/hydra/common.nix | 21 +++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ pkgs/development/tools/misc/hydra/common.nix  | 153 ------------------
+ pkgs/development/tools/misc/hydra/default.nix | 153 ++++++++++++++++++
+ 2 files changed, 153 insertions(+), 153 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/hydra/common.nix
+ create mode 100644 pkgs/development/tools/misc/hydra/default.nix
 
 diff --git a/pkgs/development/tools/misc/hydra/common.nix b/pkgs/development/tools/misc/hydra/common.nix
-index fd1896f24b81..13bf116f38af 100644
+deleted file mode 100644
+index 13bf116f38af..000000000000
 --- a/pkgs/development/tools/misc/hydra/common.nix
-+++ b/pkgs/development/tools/misc/hydra/common.nix
-@@ -3,9 +3,9 @@
- , top-git, mercurial, darcs, subversion, breezy, openssl, bzip2, libxslt
- , perl, postgresql, nukeReferences, git, boehmgc, nlohmann_json
- , docbook_xsl, openssh, gnused, coreutils, findutils, gzip, xz, gnutar
--, rpm, dpkg, cdrkit, pixz, lib, boost, autoreconfHook, src ? null, version ? null
--, migration ? false, patches ? []
--, tests ? {}, mdbook
++++ /dev/null
+@@ -1,153 +0,0 @@
+-{ stdenv, nix, perlPackages, buildEnv
+-, makeWrapper, autoconf, automake, libtool, unzip, pkg-config, sqlite, libpqxx_6
+-, top-git, mercurial, darcs, subversion, breezy, openssl, bzip2, libxslt
+-, perl, postgresql, nukeReferences, git, boehmgc, nlohmann_json
+-, docbook_xsl, openssh, gnused, coreutils, findutils, gzip, xz, gnutar
+-, rpm, dpkg, cdrkit, pixz, lib, boost, autoreconfHook, mdbook, nixosTests
+-
+-, migration ? false
+-}:
+-
+-with stdenv;
+-
+-if lib.versions.major nix.version == "1"
+-  then throw "This Hydra version doesn't support Nix 1.x"
+-else
+-
+-let
+-  perlDeps = buildEnv {
+-    name = "hydra-perl-deps";
+-    paths = with perlPackages; lib.closePropagation
+-      [ ModulePluggable
+-        CatalystActionREST
+-        CatalystAuthenticationStoreDBIxClass
+-        CatalystDevel
+-        CatalystDispatchTypeRegex
+-        CatalystPluginAccessLog
+-        CatalystPluginAuthorizationRoles
+-        CatalystPluginCaptcha
+-        CatalystPluginPrometheusTiny
+-        CatalystPluginSessionStateCookie
+-        CatalystPluginSessionStoreFastMmap
+-        CatalystPluginSmartURI
+-        CatalystPluginStackTrace
+-        CatalystRuntime
+-        CatalystTraitForRequestProxyBase
+-        CatalystViewDownload
+-        CatalystViewJSON
+-        CatalystViewTT
+-        CatalystXScriptServerStarman
+-        CatalystXRoleApplicator
+-        CryptPassphrase
+-        CryptPassphraseArgon2
+-        CryptRandPasswd
+-        DBDPg
+-        DBDSQLite
+-        DataDump
+-        DateTime
+-        DigestSHA1
+-        EmailMIME
+-        EmailSender
+-        FileSlurp
+-        IOCompress
+-        IPCRun
+-        JSON
+-        JSONAny
+-        JSONXS
+-        LWP
+-        LWPProtocolHttps
+-        NetAmazonS3
+-        NetPrometheus
+-        NetStatsd
+-        PadWalker
+-        PrometheusTinyShared
+-        Readonly
+-        SQLSplitStatement
+-        SetScalar
+-        Starman
+-        StringCompareConstantTime
+-        SysHostnameLong
+-        TermSizeAny
+-        TextDiff
+-        TextTable
+-        XMLSimple
+-        YAML
+-        nix
+-        nix.perl-bindings
+-        git
+-        boehmgc
+-      ];
+-  };
+-in stdenv.mkDerivation rec {
+-  pname = "hydra";
+-  version = "unstable-2021-08-11";
+-
+-  src = fetchFromGitHub {
+-    owner = "NixOS";
+-    repo = pname;
+-    rev = "9bce425c3304173548d8e822029644bb51d35263";
+-    sha256 = "sha256-tGzwKNW/odtAYcazWA9bPVSmVXMGKfXsqCA1UYaaxmU=";
+-  };
+-
+-  inherit stdenv;
+-
+-  buildInputs =
+-    [ makeWrapper autoconf automake libtool unzip nukeReferences sqlite libpqxx_6
+-      top-git mercurial /*darcs*/ subversion breezy openssl bzip2 libxslt
+-      perlDeps perl nix
+-      postgresql # for running the tests
+-      nlohmann_json
+-      boost
+-    ];
+-
+-  hydraPath = lib.makeBinPath (
+-    [ sqlite subversion openssh nix coreutils findutils pixz
+-      gzip bzip2 xz gnutar unzip git top-git mercurial /*darcs*/ gnused breezy
+-    ] ++ lib.optionals stdenv.isLinux [ rpm dpkg cdrkit ] );
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config mdbook ];
+-
+-  configureFlags = [ "--with-docbook-xsl=${docbook_xsl}/xml/xsl/docbook" ];
+-
+-  NIX_CFLAGS_COMPILE = "-pthread";
+-
+-  shellHook = ''
+-    PATH=$(pwd)/src/script:$(pwd)/src/hydra-eval-jobs:$(pwd)/src/hydra-queue-runner:$(pwd)/src/hydra-evaluator:$PATH
+-    PERL5LIB=$(pwd)/src/lib:$PERL5LIB;
+-  '';
+-
+-  enableParallelBuilding = true;
+-
+-  preCheck = ''
+-    patchShebangs .
+-    export LOGNAME=''${LOGNAME:-foo}
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/nix-support
+-    for i in $out/bin/*; do
+-        read -n 4 chars < $i
+-        if [[ $chars =~ ELF ]]; then continue; fi
+-        wrapProgram $i \
+-            --prefix PERL5LIB ':' $out/libexec/hydra/lib:$PERL5LIB \
+-            --prefix PATH ':' $out/bin:$hydraPath \
+-            --set HYDRA_RELEASE ${version} \
+-            --set HYDRA_HOME $out/libexec/hydra \
+-            --set NIX_RELEASE ${nix.name or "unknown"}
+-    done
+-  ''; # */
+-
+-  dontStrip = true;
+-
+-  passthru = {
+-    inherit perlDeps migration;
+-    tests.basic = nixosTests.hydra.hydra-unstable;
+-  };
+-
+-  meta = with lib; {
+-    description = "Nix-based continuous build system";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ ma27 ];
+-  };
+-}
+diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
+new file mode 100644
+index 000000000000..13bf116f38af
+--- /dev/null
++++ b/pkgs/development/tools/misc/hydra/default.nix
+@@ -0,0 +1,153 @@
++{ stdenv, nix, perlPackages, buildEnv
++, makeWrapper, autoconf, automake, libtool, unzip, pkg-config, sqlite, libpqxx_6
++, top-git, mercurial, darcs, subversion, breezy, openssl, bzip2, libxslt
++, perl, postgresql, nukeReferences, git, boehmgc, nlohmann_json
++, docbook_xsl, openssh, gnused, coreutils, findutils, gzip, xz, gnutar
 +, rpm, dpkg, cdrkit, pixz, lib, boost, autoreconfHook, mdbook, nixosTests
 +
 +, migration ? false
- }:
- 
- with stdenv;
-@@ -80,8 +80,16 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "hydra";
++}:
++
++with stdenv;
++
++if lib.versions.major nix.version == "1"
++  then throw "This Hydra version doesn't support Nix 1.x"
++else
++
++let
++  perlDeps = buildEnv {
++    name = "hydra-perl-deps";
++    paths = with perlPackages; lib.closePropagation
++      [ ModulePluggable
++        CatalystActionREST
++        CatalystAuthenticationStoreDBIxClass
++        CatalystDevel
++        CatalystDispatchTypeRegex
++        CatalystPluginAccessLog
++        CatalystPluginAuthorizationRoles
++        CatalystPluginCaptcha
++        CatalystPluginPrometheusTiny
++        CatalystPluginSessionStateCookie
++        CatalystPluginSessionStoreFastMmap
++        CatalystPluginSmartURI
++        CatalystPluginStackTrace
++        CatalystRuntime
++        CatalystTraitForRequestProxyBase
++        CatalystViewDownload
++        CatalystViewJSON
++        CatalystViewTT
++        CatalystXScriptServerStarman
++        CatalystXRoleApplicator
++        CryptPassphrase
++        CryptPassphraseArgon2
++        CryptRandPasswd
++        DBDPg
++        DBDSQLite
++        DataDump
++        DateTime
++        DigestSHA1
++        EmailMIME
++        EmailSender
++        FileSlurp
++        IOCompress
++        IPCRun
++        JSON
++        JSONAny
++        JSONXS
++        LWP
++        LWPProtocolHttps
++        NetAmazonS3
++        NetPrometheus
++        NetStatsd
++        PadWalker
++        PrometheusTinyShared
++        Readonly
++        SQLSplitStatement
++        SetScalar
++        Starman
++        StringCompareConstantTime
++        SysHostnameLong
++        TermSizeAny
++        TextDiff
++        TextTable
++        XMLSimple
++        YAML
++        nix
++        nix.perl-bindings
++        git
++        boehmgc
++      ];
++  };
++in stdenv.mkDerivation rec {
++  pname = "hydra";
 +  version = "unstable-2021-08-11";
 +
 +  src = fetchFromGitHub {
@@ -45,21 +274,66 @@ index fd1896f24b81..13bf116f38af 100644
 +    rev = "9bce425c3304173548d8e822029644bb51d35263";
 +    sha256 = "sha256-tGzwKNW/odtAYcazWA9bPVSmVXMGKfXsqCA1UYaaxmU=";
 +  };
- 
--  inherit stdenv src version patches;
++
 +  inherit stdenv;
- 
-   buildInputs =
-     [ makeWrapper autoconf automake libtool unzip nukeReferences sqlite libpqxx_6
-@@ -131,7 +139,10 @@ in stdenv.mkDerivation rec {
- 
-   dontStrip = true;
- 
--  passthru = { inherit perlDeps migration tests; };
++
++  buildInputs =
++    [ makeWrapper autoconf automake libtool unzip nukeReferences sqlite libpqxx_6
++      top-git mercurial /*darcs*/ subversion breezy openssl bzip2 libxslt
++      perlDeps perl nix
++      postgresql # for running the tests
++      nlohmann_json
++      boost
++    ];
++
++  hydraPath = lib.makeBinPath (
++    [ sqlite subversion openssh nix coreutils findutils pixz
++      gzip bzip2 xz gnutar unzip git top-git mercurial /*darcs*/ gnused breezy
++    ] ++ lib.optionals stdenv.isLinux [ rpm dpkg cdrkit ] );
++
++  nativeBuildInputs = [ autoreconfHook pkg-config mdbook ];
++
++  configureFlags = [ "--with-docbook-xsl=${docbook_xsl}/xml/xsl/docbook" ];
++
++  NIX_CFLAGS_COMPILE = "-pthread";
++
++  shellHook = ''
++    PATH=$(pwd)/src/script:$(pwd)/src/hydra-eval-jobs:$(pwd)/src/hydra-queue-runner:$(pwd)/src/hydra-evaluator:$PATH
++    PERL5LIB=$(pwd)/src/lib:$PERL5LIB;
++  '';
++
++  enableParallelBuilding = true;
++
++  preCheck = ''
++    patchShebangs .
++    export LOGNAME=''${LOGNAME:-foo}
++  '';
++
++  postInstall = ''
++    mkdir -p $out/nix-support
++    for i in $out/bin/*; do
++        read -n 4 chars < $i
++        if [[ $chars =~ ELF ]]; then continue; fi
++        wrapProgram $i \
++            --prefix PERL5LIB ':' $out/libexec/hydra/lib:$PERL5LIB \
++            --prefix PATH ':' $out/bin:$hydraPath \
++            --set HYDRA_RELEASE ${version} \
++            --set HYDRA_HOME $out/libexec/hydra \
++            --set NIX_RELEASE ${nix.name or "unknown"}
++    done
++  ''; # */
++
++  dontStrip = true;
++
 +  passthru = {
 +    inherit perlDeps migration;
 +    tests.basic = nixosTests.hydra.hydra-unstable;
 +  };
- 
-   meta = with lib; {
-     description = "Nix-based continuous build system";
++
++  meta = with lib; {
++    description = "Nix-based continuous build system";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ ma27 ];
++  };
++}
