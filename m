@@ -1,31 +1,18 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] make-derivation: allow strings in build input lists
-Date: Fri, 28 Jan 2022 07:56:54 +0000
-Message-ID: <157106.patch.b3e88559999d@nixpkgs.nixlore.dev>
-In-Reply-To: <157106@nixpkgs.nixlore.dev>
-References: <157106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] libesmtp: 1.0.6 -> 1.1.0
+Date: Fri, 28 Jan 2022 07:57:51 +0000
+Message-ID: <157105.c1023971253@nixpkgs.nixlore.dev>
+In-Reply-To: <157105@nixpkgs.nixlore.dev>
+References: <157105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157106/commits/b3e88559999d7d0332d3415594be1c30edbc0722
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157105#issuecomment-1023971253
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/make-derivation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixes [CVE-2019-19977](https://nvd.nist.gov/vuln/detail/CVE-2019-19977)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index eb4f7e59490a..179926722be7 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -131,7 +131,7 @@ let
- 
-   checkDependencyList = checkDependencyList' [];
-   checkDependencyList' = positions: name: deps: lib.flip lib.imap1 deps (index: dep:
--    if lib.isDerivation dep || isNull dep || builtins.typeOf dep == "path" then dep
-+    if lib.isDerivation dep || isNull dep || builtins.typeOf dep == "string" || builtins.typeOf dep == "path" then dep
-     else if lib.isList dep then checkDependencyList' ([index] ++ positions) name dep
-     else throw "Dependency is not of a valid type: ${lib.concatMapStrings (ix: "element ${toString ix} of ") ([index] ++ positions)}${name} for ${attrs.name or attrs.pname}");
- in if builtins.length erroneousHardeningFlags != 0
+More info on:
+https://libesmtp.github.io/reference/changes-since-v1.0.6.html
