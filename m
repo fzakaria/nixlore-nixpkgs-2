@@ -1,41 +1,124 @@
-From: "rick68" <rick68@users.noreply.github.com>
+From: "Rick Yang" <rick68@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] softether: 4.29 -> 4.38
-Date: Fri, 28 Jan 2022 06:28:44 +0000
-Message-ID: <157102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] softether: 4.29 -> 4.38
+Date: Fri, 28 Jan 2022 06:28:45 +0000
+Message-ID: <157102.patch.cbb34c531c64@nixpkgs.nixlore.dev>
+In-Reply-To: <157102@nixpkgs.nixlore.dev>
+References: <157102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157102/commits/cbb34c531c649fad10ef15237281dcad116340fa
 X-GitHub-Login: rick68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Regular update.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157102
-base-commit: ffa7a2f804d9d20c3a326f848e5010128abd954a
+ pkgs/servers/softether/4.29.nix    | 38 ------------------------------
+ pkgs/servers/softether/default.nix | 38 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  3 +--
+ 3 files changed, 39 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/servers/softether/4.29.nix
+ create mode 100644 pkgs/servers/softether/default.nix
+
+diff --git a/pkgs/servers/softether/4.29.nix b/pkgs/servers/softether/4.29.nix
+deleted file mode 100644
+index 83eb3b05b37f..000000000000
+--- a/pkgs/servers/softether/4.29.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib, stdenv, fetchurl
+-, openssl, readline, ncurses, zlib
+-, dataDir ? "/var/lib/softether" }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "softether";
+-  version = "4.29";
+-  build = "9680";
+-
+-  src = fetchurl {
+-    url = "https://github.com/SoftEtherVPN/SoftEtherVPN_Stable/releases/download/v${version}-${build}-rtm/softether-src-v${version}-${build}-rtm.tar.gz";
+-    sha256 = "1r169s5dr31060r2mxkmm08riy6zrxgapmrc6kdrpxdav6kmy0z6";
+-  };
+-
+-  buildInputs = [ openssl readline ncurses zlib ];
+-
+-  preConfigure = ''
+-      ./configure
+-  '';
+-
+-  buildPhase = ''
+-      mkdir -p $out/bin
+-      sed -i \
+-          -e "/INSTALL_BINDIR=/s|/usr/bin|/bin|g" \
+-          -e "/_DIR=/s|/usr|${dataDir}|g" \
+-          -e "s|\$(INSTALL|$out/\$(INSTALL|g" \
+-          -e "/echo/s|echo $out/|echo |g" \
+-          Makefile
+-  '';
+-
+-  meta = with lib; {
+-    description = "An Open-Source Free Cross-platform Multi-protocol VPN Program";
+-    homepage = "https://www.softether.org/";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.rick68 ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/servers/softether/default.nix b/pkgs/servers/softether/default.nix
+new file mode 100644
+index 000000000000..2f80afc3701b
+--- /dev/null
++++ b/pkgs/servers/softether/default.nix
+@@ -0,0 +1,38 @@
++{ lib, stdenv, fetchurl
++, openssl, readline, ncurses, zlib
++, dataDir ? "/var/lib/softether" }:
++
++stdenv.mkDerivation rec {
++  pname = "softether";
++  version = "4.38";
++  build = "9760";
++
++  src = fetchurl {
++    url = "https://github.com/SoftEtherVPN/SoftEtherVPN_Stable/releases/download/v${version}-${build}-rtm/softether-src-v${version}-${build}-rtm.tar.gz";
++    sha256 = "0d8zahi9lkv72jh8yj66pwrsi4451vk113d3khzrzgbic6s2i0g6";
++  };
++
++  buildInputs = [ openssl readline ncurses zlib ];
++
++  preConfigure = ''
++    ./configure
++  '';
++
++  buildPhase = ''
++    mkdir -p $out/bin
++    sed -i \
++      -e "/INSTALL_BINDIR=/s|/usr/bin|/bin|g" \
++      -e "/_DIR=/s|/usr|${dataDir}|g" \
++      -e "s|\$(INSTALL|$out/\$(INSTALL|g" \
++      -e "/echo/s|echo $out/|echo |g" \
++      Makefile
++  '';
++
++  meta = with lib; {
++    description = "An Open-Source Free Cross-platform Multi-protocol VPN Program";
++    homepage = "https://www.softether.org/";
++    license = licenses.asl20;
++    maintainers = [ maintainers.rick68 ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 266a2c92a542..8865b7cdfc15 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21797,8 +21797,7 @@ with pkgs;
+ 
+   openfire = callPackage ../servers/xmpp/openfire { };
+ 
+-  softether_4_29 = callPackage ../servers/softether/4.29.nix { };
+-  softether = softether_4_29;
++  softether = callPackage ../servers/softether { };
+ 
+   qboot = pkgsi686Linux.callPackage ../applications/virtualization/qboot { };
+ 
