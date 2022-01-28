@@ -1,25 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman: make work on darwin
-Date: Fri, 28 Jan 2022 12:22:21 +0000
-Message-ID: <157134.r866075654@nixpkgs.nixlore.dev>
-In-Reply-To: <157134@nixpkgs.nixlore.dev>
-References: <157134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.amdgpu-pro: fix build
+Date: Fri, 28 Jan 2022 12:27:16 +0000
+Message-ID: <157076.c1024168023@nixpkgs.nixlore.dev>
+In-Reply-To: <157076@nixpkgs.nixlore.dev>
+References: <157076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157134#pullrequestreview-866075654
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157076#issuecomment-1024168023
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This doesn't fix the problem I mentioned in https://github.com/NixOS/nixpkgs/issues/141041#issuecomment-939183539.
-
-> this wrapper somehow wrote to the store, but I don't see how that could be unless there is a problem
-
-What I said was: 
-
->  store paths get written to the vm config 
-
-See: https://github.com/NixOS/nixpkgs/issues/141041#issuecomment-940432249
+Out of curiosity, what was the build failure?  I'd like to find out when it was introduced.
