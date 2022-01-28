@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "K0-RR" <K0-RR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: fix the plugins wrapper
-Date: Fri, 28 Jan 2022 20:28:55 +0000
-Message-ID: <157136.merged.1643401735@nixpkgs.nixlore.dev>
-In-Reply-To: <157136@nixpkgs.nixlore.dev>
-References: <157136@nixpkgs.nixlore.dev>
+Subject: Re: Missing library - libQt5Xml.so.5
+Date: Fri, 28 Jan 2022 20:32:04 +0000
+Message-ID: <157183.c1024614445@nixpkgs.nixlore.dev>
+In-Reply-To: <157183@nixpkgs.nixlore.dev>
+References: <157183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157136
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157183#issuecomment-1024614445
+X-GitHub-Login: K0-RR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe580dcffa4a82da576cc61f27c9996b8bda115e.
+![image](https://user-images.githubusercontent.com/43277609/151617192-44bebf7c-5363-468f-b4e3-4984629ef21b.png)
