@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-swagger: 0.28.0 -> 0.29.0
-Date: Fri, 28 Jan 2022 09:25:39 +0000
-Message-ID: <156492.merged.1643361939@nixpkgs.nixlore.dev>
-In-Reply-To: <156492@nixpkgs.nixlore.dev>
-References: <156492@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon not appear in the lightdm's login session list
+Date: Fri, 28 Jan 2022 11:13:06 +0000
+Message-ID: <156456.c1024114511@nixpkgs.nixlore.dev>
+In-Reply-To: <156456@nixpkgs.nixlore.dev>
+References: <156456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156456#issuecomment-1024114511
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eac55bc795496dd8b30e1b6c61c802ebc1e23b7.
+The fix should hit nixos-unstable now (https://nixpk.gs/pr-tracker.html?pr=156646) and will be backported to 21.11 in a few weeks (#156723), please feel free to reopen this if the issue still exist.
