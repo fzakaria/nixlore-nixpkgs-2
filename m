@@ -1,34 +1,34 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission-rpc: add patch for typing_extensions 4.0.2.0
-Date: Fri, 28 Jan 2022 12:04:28 +0000
-Message-ID: <157127.rc794447011@nixpkgs.nixlore.dev>
-In-Reply-To: <157127.rc794433042@nixpkgs.nixlore.dev>
-References: <157127@nixpkgs.nixlore.dev> <157127.rc794433042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-futures: 3.3.7 -> 3.3.8
+Date: Fri, 28 Jan 2022 12:05:48 +0000
+Message-ID: <157115.c1024152180@nixpkgs.nixlore.dev>
+In-Reply-To: <157115@nixpkgs.nixlore.dev>
+References: <157115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157127#discussion_r794447011
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157115#issuecomment-1024152180
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/transmission-rpc/default.nix b/pkgs/development/python-modules/transmission-rpc/default.nix
-> @@ -6,18 +6,35 @@
-> [...]
-> +      rev = "v${version}";
-> +      sha256 = "sha256-Ys9trQMCHqxBSaTobWt8WZwi1F8HKTUKaIxvyo6ZPP0=";
->    };
->  
-> +  # remove once upstream has tagged version with dumped typing-extensions
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace 'version = "3.10.0.2"' 'version = "4.0.1"' \
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-So it should look like
-```
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace 'typing_extensions = ">=3.7.4.2,<4.0.0.0"' 'typing_extensions = "*"'
-  '';
-  ```
- instead?
+Result of `nixpkgs-review pr 157115` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build and already failed to build on hydra master:
+
+- python310Packages.apache-beam: log was empty
+- python39Packages.apache-beam: log was empty
+
+9 packages built:
+
+- or-tools
+- python310Packages.mypy-protobuf
+- python310Packages.ortools
+- python310Packages.types-futures
+- python310Packages.types-protobuf
+- python39Packages.mypy-protobuf
+- python39Packages.ortools
+- python39Packages.types-futures
+- python39Packages.types-protobuf
