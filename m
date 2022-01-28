@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] JAX ecosystem: `jaxlib` should never be in `propagatedBuildInputs`
-Date: Fri, 28 Jan 2022 19:05:35 +0000
-Message-ID: <156808.merged.1643396735@nixpkgs.nixlore.dev>
-In-Reply-To: <156808@nixpkgs.nixlore.dev>
-References: <156808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breitbandmessung: init at 3.1.0
+Date: Fri, 28 Jan 2022 19:10:10 +0000
+Message-ID: <156855.r866567309@nixpkgs.nixlore.dev>
+In-Reply-To: <156855@nixpkgs.nixlore.dev>
+References: <156855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156808
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156855#pullrequestreview-866567309
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8ff1576aea9032d1348c6cbfcbe9bc28072388c.
+Approved.
+
+Tested and worked for me.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
