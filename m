@@ -1,30 +1,17 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualbox: set meta.mainProgram
-Date: Fri, 28 Jan 2022 12:50:41 +0000
-Message-ID: <157140.patch.5a45c40f2b07@nixpkgs.nixlore.dev>
-In-Reply-To: <157140@nixpkgs.nixlore.dev>
-References: <157140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.9.2 -> 1.9.3
+Date: Fri, 28 Jan 2022 12:56:03 +0000
+Message-ID: <157092.r866107077@nixpkgs.nixlore.dev>
+In-Reply-To: <157092@nixpkgs.nixlore.dev>
+References: <157092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157140/commits/5a45c40f2b073ed7e093497dbb292122d3ae75fc
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157092#pullrequestreview-866107077
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because it's convenient <3
----
- pkgs/applications/virtualization/virtualbox/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index f60e203d7fb9..9424628d2877 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -229,5 +229,6 @@ in stdenv.mkDerivation {
-     homepage = "https://www.virtualbox.org/";
-     maintainers = with maintainers; [ sander ];
-     platforms = [ "x86_64-linux" ];
-+    mainProgram = "VirtualBox";
-   };
- }
+Reviewed-by: rushmorem <rushmorem@users.noreply.github.com>
