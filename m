@@ -1,55 +1,45 @@
-From: "chreekat" <chreekat@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: headless virtualbox option causes nixos-rebuild failure
-Date: Fri, 28 Jan 2022 15:39:30 +0000
-Message-ID: <157157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-deny: 0.11.0 -> 0.11.1
+Date: Fri, 28 Jan 2022 15:43:18 +0000
+Message-ID: <157158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157157
-X-GitHub-Login: chreekat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157158
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When I try to rebuild a system with `virtualisation.virtualbox.host.headless = true`, I get the following message during nixos-rebuild:
+Bump cargo-deny to `0.11.1`
 
-```
-building '/nix/store/6n0nkd1p2cpb0amb8krxrnd2s3qg16a7-ensure-all-wrappers-paths-exist.drv'...
-Checking that Nix store paths of all wrapped programs exist... FAIL
-The path /nix/store/rsxs7kp1yx03iq6vz4yyrxpsa50w345d-virtualbox-6.1.30/libexec/virtualbox/VBoxSDL does not exist!
-Please, check the value of `security.wrappers."VBoxSDL".source`.
-```
+Added myself as a maintainer
 
-This problem went away when I changed the option to `false`.
+cc: @figsoda @matthiasbeyer
 
-### Steps to reproduce
+###### Things done
 
-(Untested outside of my own system)
-
-Use the following in configuration.nix:
-
-```
-    # For local environments
-    virtualbox = {
-      host.enable = true;
-      host.headless = true;
-    };
-```
-
-Then, run `nixos-rebuild test`.
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.93, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.335526.6c4b9f1a2fd"`
- - channels(b): `"unstable-21.11pre318500.51bcdc4cdaa"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/157157
+GitHub: https://github.com/NixOS/nixpkgs/pull/157158
+base-commit: 17969a9b5584b9279692d89632488027fc3948e3
