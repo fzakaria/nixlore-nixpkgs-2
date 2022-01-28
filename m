@@ -1,19 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Charlotte_=F0=9F=A6=9D_Delenk?= <lotte@chir.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soundtouch: 2.2 -> 2.3.1 and update the repo URL
-Date: Fri, 28 Jan 2022 16:59:21 +0000
-Message-ID: <157171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soundtouch: 2.2 -> 2.3.1 and update the repo URL
+Date: Fri, 28 Jan 2022 16:59:22 +0000
+Message-ID: <157171.patch.029137d9eaf8@nixpkgs.nixlore.dev>
+In-Reply-To: <157171@nixpkgs.nixlore.dev>
+References: <157171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157171/commits/029137d9eaf89cd8a97a18a2d1a6e18434441761
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The soundtouch repository has been moved from Gitlab to Codeberg around
-3 months ago. According to the main developer, Gitlab has blocked the
+The soundtouch repository has been moved from Gitlab to Codeberg in
+October. According to the main developer, Gitlab has blocked the
 soundtouch account for unknown reasons. The Gitlab repository is no
 longer available as the user is private.
 
@@ -24,30 +24,33 @@ https://codeberg.org/soundtouch/soundtouch/src/branch/master/readme.md
 https://www.surina.net/soundtouch/
 
 This commit replaces #135972
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-    (There are no package tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157171
-base-commit: 4a641f7ac364ef3d6c59f8d11000cbd1bad88cad
+ pkgs/development/libraries/soundtouch/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/soundtouch/default.nix b/pkgs/development/libraries/soundtouch/default.nix
+index b03a7cc07228..318ead830f9b 100644
+--- a/pkgs/development/libraries/soundtouch/default.nix
++++ b/pkgs/development/libraries/soundtouch/default.nix
+@@ -1,14 +1,15 @@
+-{stdenv, lib, fetchFromGitLab, autoconf, automake, libtool}:
++{ stdenv, lib, fetchFromGitea, autoconf, automake, libtool }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "soundtouch";
+-  version = "2.2";
++  version = "2.3.1";
+ 
+-  src = fetchFromGitLab {
+-    owner = pname;
+-    repo = pname;
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "soundtouch";
++    repo = "soundtouch";
+     rev = version;
+-    sha256 = "12i6yg8vvqwyk412lxl2krbfby6hnxld8qxy0k4m5xp4g94jiq4p";
++    sha256 = "10znckb8mrnmvwj7vq12732al873qhqw27fpb5f8r0bkjdpcj3vr";
+   };
+ 
+   nativeBuildInputs = [ autoconf automake libtool ];
