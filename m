@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: 8.12.1 -> 8.12.2
-Date: Fri, 28 Jan 2022 17:40:46 +0000
-Message-ID: <156879.merged.1643391646@nixpkgs.nixlore.dev>
-In-Reply-To: <156879@nixpkgs.nixlore.dev>
-References: <156879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.importlab: init at 0.7
+Date: Fri, 28 Jan 2022 17:48:33 +0000
+Message-ID: <156710.r866474530@nixpkgs.nixlore.dev>
+In-Reply-To: <156710@nixpkgs.nixlore.dev>
+References: <156710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156879
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156710#pullrequestreview-866474530
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b2eb3e2a6635d11088b081c6c1ff9b2b416bc84.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 156710 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.importlab
+- python39Packages.importlab
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
