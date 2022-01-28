@@ -1,35 +1,39 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_testing-bcachefs: 2021-12-26 -> 2022-01-12
-Date: Fri, 28 Jan 2022 14:30:55 +0000
-Message-ID: <157150.patch.067201c3cccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bcachefs-tools: 2021-12-25 -> 2022-01-12
+Date: Fri, 28 Jan 2022 14:30:56 +0000
+Message-ID: <157150.patch.3f81985d746f@nixpkgs.nixlore.dev>
 In-Reply-To: <157150@nixpkgs.nixlore.dev>
 References: <157150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157150/commits/067201c3cccc7e5290447a3d9a331c558179a75d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157150/commits/3f81985d746fbbfff71d91b6e34d70e9699de3c7
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
+ pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index e417ee6d389b..52fc24e101e3 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,9 +1,9 @@
- { lib
- , fetchpatch
- , kernel
--, date ? "2021-12-26"
--, commit ? "b034dfb24fece43a7677b9a29781495aeb62767f"
--, diffHash ? "0m7qrnfrcx3dki9lmsq3jk3mcrfm99djh83gwwjh401ql0cycx5p"
-+, date ? "2022-01-12"
-+, commit ? "0e6eb60f8be14b02e0a76cb330f4b22c80ec82e9"
-+, diffHash ? "091w4r7h93s5rv8hk65aix7l0rr4bd504mv998j7x360bqlb7vpi"
- , kernelPatches # must always be defined in bcachefs' all-packages.nix entry because it's also a top-level attribute supplied by callPackage
- , argsOverride ? {}
- , ...
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index cb8d74aa1618..9e0752b5482c 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -22,13 +22,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "bcachefs-tools";
+-  version = "unstable-2021-12-25";
++  version = "unstable-2022-01-12";
+ 
+   src = fetchFromGitHub {
+     owner = "koverstreet";
+     repo = "bcachefs-tools";
+-    rev = "07b18011cc885f0ef5cadc299d0321322f442388";
+-    sha256 = "0yvdbjasl05w1afiszygrfv7hn39fxx7kcy42vk39rb6fb3xpvzy";
++    rev = "7b15324de1095f3e2e423e9c53da076d208b52d5";
++    sha256 = "0glpq0n1xv7ck28v0gahl1fak9dhyp04id8d1l8yxvnriyw19zxa";
+   };
+ 
+   postPatch = ''
