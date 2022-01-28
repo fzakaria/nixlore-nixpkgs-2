@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leojrfs" <leojrfs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pydrive2: init at 1.10.0
-Date: Sun, 23 Jan 2022 19:27:32 +0000
-Message-ID: <97415.closed.1642966052@nixpkgs.nixlore.dev>
-In-Reply-To: <97415@nixpkgs.nixlore.dev>
-References: <97415@nixpkgs.nixlore.dev>
+Subject: Re: coreutils 8.31 tests don't pass on AArch64 musl build
+Date: Fri, 28 Jan 2022 16:30:50 +0000
+Message-ID: <97351.c1024384371@nixpkgs.nixlore.dev>
+In-Reply-To: <97351@nixpkgs.nixlore.dev>
+References: <97351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97415
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97351#issuecomment-1024384371
+X-GitHub-Login: leojrfs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+still happens for `coreutils` 9.0 when building using pkgsMusl.
+x86_64 builds succeed, but aarch64 builds fails.
