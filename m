@@ -1,23 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.11] glibc: 2.33-78 -> 2.33-108
-Date: Fri, 28 Jan 2022 23:14:11 +0000
-Message-ID: <157196.r866788593@nixpkgs.nixlore.dev>
-In-Reply-To: <157196@nixpkgs.nixlore.dev>
-References: <157196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.11] zstd: 1.5.1 -> 1.5.2
+Date: Fri, 28 Jan 2022 23:21:53 +0000
+Message-ID: <157206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157196#pullrequestreview-866788593
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157206
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-21.11`, triggered by a label in #157041.
 
-LGTM
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Result of nixpkgs-review pr 157196 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- glibc
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157206
+base-commit: cce050d067a5f7959178f77fcc7ab87e99416cc4
