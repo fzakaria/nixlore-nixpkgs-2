@@ -1,17 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: remove
-Date: Fri, 14 Jan 2022 12:19:45 +0000
-Message-ID: <105951.c1013071501@nixpkgs.nixlore.dev>
-In-Reply-To: <105951@nixpkgs.nixlore.dev>
-References: <105951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-color-manager: 3.32.0 -> 3.36.0
+Date: Fri, 28 Jan 2022 17:38:26 +0000
+Message-ID: <106015.c1024452607@nixpkgs.nixlore.dev>
+In-Reply-To: <106015@nixpkgs.nixlore.dev>
+References: <106015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105951#issuecomment-1013071501
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106015#issuecomment-1024452607
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://user-images.githubusercontent.com/37715/149514400-2d002b91-c46a-4006-80ab-a68e2b4bb646.png)
-
-@blitz works surprisingly well, I'll try to push my WIP tomorrow morning.
+We should be able to just have https://github.com/NixOS/nixpkgs/pull/137424 open, this attribute name is obsolete.
