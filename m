@@ -1,30 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.trimesh: 3.9.42 -> 3.9.43
-Date: Fri, 28 Jan 2022 17:38:54 +0000
-Message-ID: <156946.r866465297@nixpkgs.nixlore.dev>
-In-Reply-To: <156946@nixpkgs.nixlore.dev>
-References: <156946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.12.1 -> 8.12.2
+Date: Fri, 28 Jan 2022 17:40:46 +0000
+Message-ID: <156879.merged.1643391646@nixpkgs.nixlore.dev>
+In-Reply-To: <156879@nixpkgs.nixlore.dev>
+References: <156879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156946#pullrequestreview-866465297
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156879
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/156946
-
-1 package failed to build:
-cura
-
-2 packages built:
-python310Packages.trimesh python39Packages.trimesh
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 0b2eb3e2a6635d11088b081c6c1ff9b2b416bc84.
