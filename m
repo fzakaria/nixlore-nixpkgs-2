@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gupnp: 1.4.1 -> 1.4.3
-Date: Fri, 28 Jan 2022 19:12:00 +0000
-Message-ID: <156384.merged.1643397120@nixpkgs.nixlore.dev>
-In-Reply-To: <156384@nixpkgs.nixlore.dev>
-References: <156384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yquake2: migrate from cmake to gnumake
+Date: Fri, 28 Jan 2022 19:41:05 +0000
+Message-ID: <156360.c1024572279@nixpkgs.nixlore.dev>
+In-Reply-To: <156360@nixpkgs.nixlore.dev>
+References: <156360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156384
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156360#issuecomment-1024572279
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 078e4df095d9d1f4b5c4cb30da88546f20473b3a.
+@legendofmiracles I've added a remedy for the libopenal.so.1 path.
+
+Could you please obtain a copy of the game data (perhaps you have uploaded a backup to archive.org before disposing of your original disc), place `baseq2/` in the current directory, and retry?
