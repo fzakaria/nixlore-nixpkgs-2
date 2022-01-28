@@ -1,43 +1,46 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nmap: use included liblinear to fix static build
-Date: Fri, 28 Jan 2022 14:51:38 +0000
-Message-ID: <157151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nmap: use included liblinear to fix static build
+Date: Fri, 28 Jan 2022 14:51:39 +0000
+Message-ID: <157151.patch.c397e3b4cb0d@nixpkgs.nixlore.dev>
+In-Reply-To: <157151@nixpkgs.nixlore.dev>
+References: <157151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157151/commits/c397e3b4cb0d6506736b0a5ed1cb627f13f57e35
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-nmap's upstream dependency liblinear is currently not able to compile statically. nmap's sources contain a modified version of liblinear that, among other things, allows static compilation.
-Since the upstream version is used in the nmap derivation, static compilation of nmap is blocked.
-E.g. `nix build .#pkgsStatic.nmap` fails because of liblinear.
-
-###### Things done
-Modified the nmap package to use the bundled liblinear version.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157151
-base-commit: c8206d353431ef247cdfaf044323c28ddc4c2954
+ pkgs/tools/security/nmap/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/nmap/default.nix b/pkgs/tools/security/nmap/default.nix
+index 69bea2ac54ff..0a6733e993d6 100644
+--- a/pkgs/tools/security/nmap/default.nix
++++ b/pkgs/tools/security/nmap/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, fetchpatch, libpcap, pkg-config, openssl, lua5_3
+-, pcre, liblinear, libssh2
++, pcre, libssh2
+ , graphicalSupport ? false
+ , libX11 ? null
+ , gtk2 ? null
+@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     (if withLua then "--with-liblua=${lua5_3}" else "--without-liblua")
++    "--with-liblinear=included"
+   ] ++ optionals (!graphicalSupport) [ "--without-ndiff" "--without-zenmap" ];
+ 
+   makeFlags = optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+@@ -53,7 +54,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ pkg-config ] ++ optionals graphicalSupport [ python2.pkgs.wrapPython ];
+-  buildInputs = [ pcre liblinear libssh2 libpcap openssl ] ++ optionals graphicalSupport (with python2.pkgs; [
++  buildInputs = [ pcre libssh2 libpcap openssl ] ++ optionals graphicalSupport (with python2.pkgs; [
+     python2 libX11 gtk2
+   ]);
+ 
