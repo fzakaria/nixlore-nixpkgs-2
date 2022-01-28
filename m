@@ -1,34 +1,31 @@
-From: "Vegard Strand Lende" <lende.vegard@gmail.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pkgs/applications/science/electronics/verilator/default.nix
-Date: Fri, 28 Jan 2022 10:41:52 +0000
-Message-ID: <157122.patch.f1174afcb869@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/applications/science/electronics/verilator/default.nix
+Date: Fri, 28 Jan 2022 10:41:53 +0000
+Message-ID: <157122.patch.7b0742157260@nixpkgs.nixlore.dev>
 In-Reply-To: <157122@nixpkgs.nixlore.dev>
 References: <157122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157122/commits/f1174afcb869d0de6683f18d6c834272551a9416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157122/commits/7b074215726027e6d4315772873253e4368548f8
 X-GitHub-Login: nekronos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/applications/science/electronics/verilator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/electronics/verilator/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
-index b6622a8530aa..e4a62c0d5d6c 100644
+index e4a62c0d5d6c..5ee89dfa8c43 100644
 --- a/pkgs/applications/science/electronics/verilator/default.nix
 +++ b/pkgs/applications/science/electronics/verilator/default.nix
-@@ -7,8 +7,8 @@ stdenv.mkDerivation rec {
-   version = "4.218";
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   doCheck = false;
+   checkTarget = "test";
  
-   src = fetchFromGitHub {
--    owner = "${pname}";
--    repo = "${pname}";
-+    owner = pname;
-+    repo = pname;
-     rev = "v${version}";
-     sha256 = "sha256-FukC60z7Y3bb3I/dgzqCh6kFP6DDBOGi0M8IIZ50P3g=";
-   };
+-  preConfigurePhases = ''
++  preConfigure = ''
+     autoconf
+   '';
+ 
