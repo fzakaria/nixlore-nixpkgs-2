@@ -1,22 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrgb: add desktop icon
-Date: Thu, 27 Jan 2022 23:42:31 +0000
-Message-ID: <156285.c1023743207@nixpkgs.nixlore.dev>
-In-Reply-To: <156285@nixpkgs.nixlore.dev>
-References: <156285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: improve configFile creation
+Date: Fri, 28 Jan 2022 01:19:37 +0000
+Message-ID: <156547.r865608567@nixpkgs.nixlore.dev>
+In-Reply-To: <156547@nixpkgs.nixlore.dev>
+References: <156547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156285#issuecomment-1023743207
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156547#pullrequestreview-865608567
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise diff LGTM
+Approved.
 
-```
-https://github.com/NixOS/nixpkgs/pull/156285
+Looks good to me now. This PR now basically adds two assertions so that the user doesn't accidentally set `bind_host` and `bind_port` for the web interface which are intended to be configured by explicitly existing options.
 
-1 package built:
-openrgb
-```
+Reviewed-by: CRTified <CRTified@users.noreply.github.com>
