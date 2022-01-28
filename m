@@ -1,38 +1,23 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.amdgpu-pro: fix build
-Date: Fri, 28 Jan 2022 00:05:45 +0000
-Message-ID: <157076.patch.938ebaf732d0@nixpkgs.nixlore.dev>
-In-Reply-To: <157076@nixpkgs.nixlore.dev>
-References: <157076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Add mkPostMerge
+Date: Fri, 28 Jan 2022 00:13:32 +0000
+Message-ID: <157070.rc794103235@nixpkgs.nixlore.dev>
+In-Reply-To: <157070.rc794081517@nixpkgs.nixlore.dev>
+References: <157070@nixpkgs.nixlore.dev> <157070.rc794081517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157076/commits/938ebaf732d0f299dc638625376434e4234ee1e3
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157070#discussion_r794103235
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/amdgpu-pro/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -681,6 +686,8 @@ rec {
+>        map (mapAttrs (n: v: mkIf cfg.condition v)) (pushDownProperties cfg.content)
+>      else if cfg._type or "" == "override" then
+>        map (mapAttrs (n: v: mkOverride cfg.priority v)) (pushDownProperties cfg.content)
+> +    else if cfg._type or "" == "postmerge" then
+> +      map (mapAttrs (n: v: mkPostMerge cfg.f v)) (pushDownProperties cfg.content)
 
-diff --git a/pkgs/os-specific/linux/amdgpu-pro/default.nix b/pkgs/os-specific/linux/amdgpu-pro/default.nix
-index b293f8513bbd..241145a24843 100644
---- a/pkgs/os-specific/linux/amdgpu-pro/default.nix
-+++ b/pkgs/os-specific/linux/amdgpu-pro/default.nix
-@@ -11,6 +11,7 @@
- , expat
- , libffi
- , libselinux
-+, libdrm
- , udev
- , kernel ? null
- }:
-@@ -204,6 +205,7 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [
-+    libdrm
-     patchelf
-     perl
-   ];
+ah, i mislinked where the postmerge nodes go. this looks fine in fact.
