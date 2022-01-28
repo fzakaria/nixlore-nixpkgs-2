@@ -1,42 +1,82 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] stdenv/make-derivation: check that all inputs are of an appropriate type
-Date: Fri, 28 Jan 2022 07:56:50 +0000
-Message-ID: <157106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] stdenv: check that all inputs are of an appropriate type
+Date: Fri, 28 Jan 2022 07:56:51 +0000
+Message-ID: <157106.patch.93681a52a5bf@nixpkgs.nixlore.dev>
+In-Reply-To: <157106@nixpkgs.nixlore.dev>
+References: <157106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157106/commits/93681a52a5bff48ecf434d3225588c1c99c1e853
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Fixes #24462
-
-I'm not sure if this is the best error message we can do; it would be nice to say what the value is, but we don't currently have a function that will briefly and usefully summarise a value, as discussed in the issue. It could be nice to have a mode for `toPretty` that will abbreviate values and could be used for this, but for now I've gone and implemented a quick-win way of getting an already significantly more helpful error message.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157106
-base-commit: 484bf4b741634c18e8b5fb68311782ba2d85f08b
+ pkgs/stdenv/generic/make-derivation.nix | 30 ++++++++++++++-----------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 2465449867cb..6bd31de83df5 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -128,6 +128,10 @@ let
+     else lib.subtractLists hardeningDisable (defaultHardeningFlags ++ hardeningEnable);
+   # hardeningDisable additionally supports "all".
+   erroneousHardeningFlags = lib.subtractLists supportedHardeningFlags (hardeningEnable ++ lib.remove "all" hardeningDisable);
++
++  checkDependencyList = name: deps: lib.flip lib.imap1 deps (index: dep:
++    if lib.isDerivation dep || isNull dep || builtins.typeOf dep == "path" then dep
++    else throw "Dependency is not of a valid type: element ${toString index} of ${name} for ${attrs.name or attrs.pname}");
+ in if builtins.length erroneousHardeningFlags != 0
+ then abort ("mkDerivation was called with unsupported hardening flags: " + lib.generators.toPretty {} {
+   inherit erroneousHardeningFlags hardeningDisable hardeningEnable supportedHardeningFlags;
+@@ -143,34 +147,34 @@ else let
+ 
+   dependencies = map (map lib.chooseDevOutputs) [
+     [
+-      (map (drv: drv.__spliced.buildBuild or drv) depsBuildBuild)
+-      (map (drv: drv.nativeDrv or drv) nativeBuildInputs
++      (map (drv: drv.__spliced.buildBuild or drv) (checkDependencyList "depsBuildBuild" depsBuildBuild))
++      (map (drv: drv.nativeDrv or drv) (checkDependencyList "nativeBuildInputs" nativeBuildInputs
+          ++ lib.optional separateDebugInfo' ../../build-support/setup-hooks/separate-debug-info.sh
+          ++ lib.optional stdenv.hostPlatform.isWindows ../../build-support/setup-hooks/win-dll-link.sh
+          ++ lib.optionals doCheck checkInputs
+-         ++ lib.optionals doInstallCheck' installCheckInputs)
+-      (map (drv: drv.__spliced.buildTarget or drv) depsBuildTarget)
++         ++ lib.optionals doInstallCheck' installCheckInputs))
++      (map (drv: drv.__spliced.buildTarget or drv) (checkDependencyList "depsBuildTarget" depsBuildTarget))
+     ]
+     [
+-      (map (drv: drv.__spliced.hostHost or drv) depsHostHost)
+-      (map (drv: drv.crossDrv or drv) buildInputs)
++      (map (drv: drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost))
++      (map (drv: drv.crossDrv or drv) (checkDependencyList "buildInputs" buildInputs))
+     ]
+     [
+-      (map (drv: drv.__spliced.targetTarget or drv) depsTargetTarget)
++      (map (drv: drv.__spliced.targetTarget or drv) (checkDependencyList "depsTargetTarget" depsTargetTarget))
+     ]
+   ];
+   propagatedDependencies = map (map lib.chooseDevOutputs) [
+     [
+-      (map (drv: drv.__spliced.buildBuild or drv) depsBuildBuildPropagated)
+-      (map (drv: drv.nativeDrv or drv) propagatedNativeBuildInputs)
+-      (map (drv: drv.__spliced.buildTarget or drv) depsBuildTargetPropagated)
++      (map (drv: drv.__spliced.buildBuild or drv) (checkDependencyList "depsBuildBuildPropagated" depsBuildBuildPropagated))
++      (map (drv: drv.nativeDrv or drv) (checkDependencyList "propagatedNativeBuildInputs" propagatedNativeBuildInputs))
++      (map (drv: drv.__spliced.buildTarget or drv) (checkDependencyList "depsBuildTargetPropagated" depsBuildTargetPropagated))
+     ]
+     [
+-      (map (drv: drv.__spliced.hostHost or drv) depsHostHostPropagated)
+-      (map (drv: drv.crossDrv or drv) propagatedBuildInputs)
++      (map (drv: drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHostPropagated" depsHostHostPropagated))
++      (map (drv: drv.crossDrv or drv) (checkDependencyList "propagatedBuildInputs" propagatedBuildInputs))
+     ]
+     [
+-      (map (drv: drv.__spliced.targetTarget or drv) depsTargetTargetPropagated)
++      (map (drv: drv.__spliced.targetTarget or drv) (checkDependencyList "depsTargetTargetPropagated" depsTargetTargetPropagated))
+     ]
+   ];
+ 
