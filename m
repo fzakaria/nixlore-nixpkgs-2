@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.renault-api: 0.1.6 -> 0.1.7
-Date: Fri, 28 Jan 2022 11:54:52 +0000
-Message-ID: <157133.patch.922acebfe35e@nixpkgs.nixlore.dev>
-In-Reply-To: <157133@nixpkgs.nixlore.dev>
-References: <157133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hdrmerge: init at unstable-2020-11-12
+Date: Fri, 28 Jan 2022 11:56:49 +0000
+Message-ID: <157087.rc794441961@nixpkgs.nixlore.dev>
+In-Reply-To: <157087.patch.614a2926b273@nixpkgs.nixlore.dev>
+References: <157087@nixpkgs.nixlore.dev> <157087.patch.614a2926b273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157133/commits/922acebfe35e9425d2bae0e2ca8127a5e379735c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157087#discussion_r794441961
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/renault-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/hdrmerge/default.nix b/pkgs/applications/graphics/hdrmerge/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    exec = "@out@/bin/hdrmerge -F";
+> +    categories = "Graphics;";
+> +    mimeType = "image/x-dcraw;image/x-adobe-dng";
+> +    terminal = false;
+> +  };
+> +
+> +  postInstallPhase =
+> +    ''
 
-diff --git a/pkgs/development/python-modules/renault-api/default.nix b/pkgs/development/python-modules/renault-api/default.nix
-index eef2459c259d..f6b4f6c497f6 100644
---- a/pkgs/development/python-modules/renault-api/default.nix
-+++ b/pkgs/development/python-modules/renault-api/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "renault-api";
--  version = "0.1.6";
-+  version = "0.1.7";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "hacf-fr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0v9a8p0ynikqzg7vvinvik5gjvsc5nrfqkq528mhcw7y4hmj8ndm";
-+    sha256 = "0i18knvgay1wqnjiijmrnyfjzg2f0cw974bbp0qgf15hr4kyqiqg";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  postInstall = ''
+```
