@@ -1,17 +1,19 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: Show more info in the generation chooser
-Date: Fri, 28 Jan 2022 12:44:39 +0000
-Message-ID: <156752.c1024180691@nixpkgs.nixlore.dev>
-In-Reply-To: <156752@nixpkgs.nixlore.dev>
-References: <156752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LAStools: 201003 -> 2.0.0
+Date: Fri, 28 Jan 2022 13:02:32 +0000
+Message-ID: <156941.c1024193078@nixpkgs.nixlore.dev>
+In-Reply-To: <156941@nixpkgs.nixlore.dev>
+References: <156941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156752#issuecomment-1024180691
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156941#issuecomment-1024193078
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since the whole store path regexing approach is seems a bit fragile
+Result of `nixpkgs-review pr 156941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-how about using the entire kernel package name and omitting "kernel" from the string then? We wouldn't even need the fallback behaviour then.
+  1 package built:
+
+- LAStools
