@@ -1,23 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.11] expat: add patch for CVE-2022-23990
-Date: Fri, 28 Jan 2022 23:24:02 +0000
-Message-ID: <157194.r866792646@nixpkgs.nixlore.dev>
-In-Reply-To: <157194@nixpkgs.nixlore.dev>
-References: <157194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 4.3.1 -> 4.3.2
+Date: Fri, 28 Jan 2022 23:24:10 +0000
+Message-ID: <157073.c1024737603@nixpkgs.nixlore.dev>
+In-Reply-To: <157073@nixpkgs.nixlore.dev>
+References: <157073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157194#pullrequestreview-866792646
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157073#issuecomment-1024737603
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 157073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  4 packages built:
 
-Result of nixpkgs-review pr 157194 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- expat
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- ib-controller
+- run-scaled
+- xpra
+- xpraWithNvenc
