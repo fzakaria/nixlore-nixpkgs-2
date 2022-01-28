@@ -1,29 +1,71 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler: 2.2.24 -> 2.3.6
-Date: Fri, 28 Jan 2022 00:03:07 +0000
-Message-ID: <156850.c1023752692@nixpkgs.nixlore.dev>
-In-Reply-To: <156850@nixpkgs.nixlore.dev>
-References: <156850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.fidget-nvim: init at 2022-01-26
+Date: Fri, 28 Jan 2022 00:52:13 +0000
+Message-ID: <156986.c1023780158@nixpkgs.nixlore.dev>
+In-Reply-To: <156986@nixpkgs.nixlore.dev>
+References: <156986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156850#issuecomment-1023752692
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156986#issuecomment-1023780158
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macos 10.15:
-```
-builder for '/nix/store/xkpmir5bdf2kasx12jihskny5ff1vm9h-ruby2.7.5-vagrant-2.2.19.drv' failed with exit code 1; last 10 log lines:
-  source root is vagrant-2.2.19
-  setting SOURCE_DATE_EPOCH to timestamp 1636146944 of file vagrant-2.2.19/website/vercel.json
-  patching sources
-  configuring
-  no configure script, doing nothing
-  building
-  installing
-  buildFlags:
-  Traceback (most recent call last):
-  /nix/store/xpccsnlq8w8xnhmqsi8b9r37s995zyff-nix-bundle-install.rb:121:in `<main>': undefined method `with_build_args' for #<Bundler::RubygemsIntegration:0x00007fc39c8b2588> (NoMethodError)
-```
-preventing build of `vagrant`
+Result of `nixpkgs-review pr 156986` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  53 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.Coqtail
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.chadtree
+- vimPlugins.ci_dark
+- vimPlugins.cmp-tabnine
+- vimPlugins.coc-lua
+- vimPlugins.coc-nvim
+- vimPlugins.comment-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.coq_nvim
+- vimPlugins.dart-vim-plugin
+- vimPlugins.fastfold
+- vimPlugins.fidget-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.gentoo-syntax
+- vimPlugins.git-blame-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.glow-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.lightline-bufferline
+- vimPlugins.ncm2-ultisnips
+- vimPlugins.neoformat
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.nightfox-nvim
+- vimPlugins.nord-nvim
+- vimPlugins.nordic-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-lsp-ts-utils
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.package-info-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.telescope-github-nvim
+- vimPlugins.toggleterm-nvim
+- vimPlugins.ultisnips
+- vimPlugins.vim-clap
+- vimPlugins.vim-elixir
+- vimPlugins.vim-flake8
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-github-dashboard
+- vimPlugins.vim-highlightedyank
+- vimPlugins.vim-matchup
+- vimPlugins.vim-sleuth
+- vimPlugins.vim-subversive
+- vimPlugins.vim-wakatime
+- vimPlugins.vimtex
