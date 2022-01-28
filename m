@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mainrs" <mainrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoronix-test-suite: 10.8.0 -> 10.8.1
-Date: Fri, 28 Jan 2022 10:19:11 +0000
-Message-ID: <157000.c1024075109@nixpkgs.nixlore.dev>
-In-Reply-To: <157000@nixpkgs.nixlore.dev>
-References: <157000@nixpkgs.nixlore.dev>
+Subject: Re: Installing KDE Plasma overrides user defined defaultFonts
+Date: Fri, 28 Jan 2022 10:20:59 +0000
+Message-ID: <157018.c1024076527@nixpkgs.nixlore.dev>
+In-Reply-To: <157018@nixpkgs.nixlore.dev>
+References: <157018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157000#issuecomment-1024075109
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157018#issuecomment-1024076527
+X-GitHub-Login: mainrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #157117 for `release-21.11`.
+I think it's more about expectations vs. reality. By default KDE does not use the fonts specified in the above configuration. But once they're set to the `serif`, `sans serif` and `monospace`, it works a expected.
+
+I had also expected that KDE would use the fonts in `fonts.fontconfig.defaultFonts` to be honest.
