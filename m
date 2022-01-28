@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] varnish60: 6.0.9 -> 6.0.10, varnish70: 7.0.1 -> 7.0.2
-Date: Fri, 28 Jan 2022 18:36:50 +0000
-Message-ID: <157064.merged.1643395010@nixpkgs.nixlore.dev>
-In-Reply-To: <157064@nixpkgs.nixlore.dev>
-References: <157064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Add mkPostMerge
+Date: Fri, 28 Jan 2022 18:37:41 +0000
+Message-ID: <157070.c1024502732@nixpkgs.nixlore.dev>
+In-Reply-To: <157070@nixpkgs.nixlore.dev>
+References: <157070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157064
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157070#issuecomment-1024502732
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd0d968dcc000d2efacc262235a22ebb7f00aa8d.
+Looks like a possibly nicer solution that works well with mkOverride but it doesn't provide a way to provide a normal definition along with with function. I think I'll try to rewrite mine to work in a similar way.
