@@ -1,58 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rick68" <rick68@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Waybar "wlr/workspaces" module unknown
-Date: Fri, 28 Jan 2022 06:23:55 +0000
-Message-ID: <157101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] softether: 4.29 -> 4.38
+Date: Fri, 28 Jan 2022 06:28:44 +0000
+Message-ID: <157102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157101
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157102
+X-GitHub-Login: rick68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am using waybar (package from NixOS 21.11 stable repos) on wayfire. The module wlr/workspaces is called unknown module when the command is run via a terminal or by the wayland compositor.
-```
-[2022-01-28 12:54:13.804] [info] Using configuration file /home/mayo/.config/waybar/config_wayfire
-[2022-01-28 12:54:13.804] [info] Using CSS file /home/mayo/.config/waybar/style_wayfire.css
-[2022-01-28 12:54:13.813] [warning] module wlr/workspaces: Unknown module: wlr/workspaces
-[2022-01-28 12:54:13.819] [warning] As using a timezone, some format args may be missing as the date library haven't got a release since 2018.
-[2022-01-28 12:54:13.822] [warning] For a functional tray you must have libappindicator-* installed and export XDG_CURRENT_DESKTOP=Unity
+###### Motivation for this change
 
-** (waybar:156737): WARNING **: 12:54:13.846: gtk-layer-shell v0.6.0 may not work on GTK v3.24.30. If you experience crashes, check https://github.com/wmww/gtk-layer-shell/blob/master/compatibility.md
-[2022-01-28 12:54:13.992] [info] Bar configured (width: 1920, height: 50) for output: eDP-1
-```
-Adding `wlr/workspaces` in waybar config file `~/.config/waybar/<name_of_config_file>` will reproduce the error.
+Regular update.
 
-### Info:
+###### Things done
 
-Waybar v0.9.9
-
-Wayfire 0.7.2
-
-NixOS 21.11
-
-### Expected Behaviour:
-
-Workspaces show in waybar as normal.
-
-### Notify maintainers
-@Synthetica9 @lovesegfault @FlorianFranzen @minijackson
-
-### Output for `nix-shell -p nix-info --run "nix-info -m"`
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.06 MiB download, 0.30 MiB unpacked):
-  /nix/store/q6ayjwizl0xcbvknkcksy5g4n1ipa6b1-bash-interactive-5.1-p8-dev
-copying path '/nix/store/q6ayjwizl0xcbvknkcksy5g4n1ipa6b1-bash-interactive-5.1-p8-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.2-xanmod1-tt, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.335481.604c44137d9"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Thank you
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/157101
+GitHub: https://github.com/NixOS/nixpkgs/pull/157102
+base-commit: ffa7a2f804d9d20c3a326f848e5010128abd954a
