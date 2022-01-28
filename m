@@ -1,43 +1,106 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "Mica Semrick" <mica@silentumbrella.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hdrmerge: init at unstable-2020-11-12
-Date: Fri, 28 Jan 2022 02:41:41 +0000
-Message-ID: <157087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] alglib: init at 3.18.0
+Date: Fri, 28 Jan 2022 02:41:42 +0000
+Message-ID: <157087.patch.5c029ba214cd@nixpkgs.nixlore.dev>
+In-Reply-To: <157087@nixpkgs.nixlore.dev>
+References: <157087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157087/commits/5c029ba214cd3e2c5ee834ce1ff6bc0a77efaac6
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To package this application.
-
-Based on the flake package by @mkroehnert at https://codeberg.org/mkroehnert/nix-flakes/src/branch/hdrmerge-latest
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157087
-base-commit: 31c068329c532ff91929f6d7cc4262cc2463dd70
+ pkgs/development/libraries/alglib/default.nix | 36 +++++++++++++++++++
+ .../alglib/patch-alglib-CMakeLists.patch      | 23 ++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/libraries/alglib/default.nix
+ create mode 100644 pkgs/development/libraries/alglib/patch-alglib-CMakeLists.patch
+
+diff --git a/pkgs/development/libraries/alglib/default.nix b/pkgs/development/libraries/alglib/default.nix
+new file mode 100644
+index 000000000000..1ff34a8d1f16
+--- /dev/null
++++ b/pkgs/development/libraries/alglib/default.nix
+@@ -0,0 +1,36 @@
++{ lib, stdenv, fetchurl, cmake, clang }:
++
++stdenv.mkDerivation rec {
++  pname = "alglib3";
++  version = "3.18.0";
++
++  src = fetchurl {
++    url = "https://www.alglib.net/translator/re/alglib-${version}.cpp.gpl.tgz";
++    sha256 = "0ag8dvcxzzp9riqvk4lhcbwhvh0lq54lbdnsbyr107rjfi2p1vlq";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    clang
++  ];
++
++  patches = [
++    ./patch-alglib-CMakeLists.patch
++  ];
++
++  meta = with lib; {
++    description = "Numerical analysis and data processing library";
++    homepage = "https://www.alglib.net/";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ maintainers.paperdigits ];
++    longDescription = ''
++      ALGLIB is a cross-platform numerical analysis and data processing library. It supports several programming languages (C++, C#, Delphi) and several operating systems (Windows and POSIX, including Linux). ALGLIB features include:
++
++      * Data analysis (classification/regression, statistics)
++      * Optimization and nonlinear solvers
++      * Interpolation and linear/nonlinear least-squares fitting
++      * Linear algebra (direct algorithms, EVD/SVD), direct and iterative linear solvers
++      * Fast Fourier Transform and many other algorithms
++    '';
++  };
++}
+diff --git a/pkgs/development/libraries/alglib/patch-alglib-CMakeLists.patch b/pkgs/development/libraries/alglib/patch-alglib-CMakeLists.patch
+new file mode 100644
+index 000000000000..b91a0c0aefd6
+--- /dev/null
++++ b/pkgs/development/libraries/alglib/patch-alglib-CMakeLists.patch
+@@ -0,0 +1,23 @@
++--- /dev/null
+++++ b/CMakeLists.txt
++@@ -0,0 +1,20 @@
+++cmake_minimum_required(VERSION 2.8)
+++
+++project(alglib3 CXX)
+++
+++file(GLOB_RECURSE sources src/*.cpp)
+++file(GLOB_RECURSE headers src/*.h)
+++
+++add_library(${PROJECT_NAME} STATIC ${sources} ${headers})
+++
+++install(
+++  TARGETS ${PROJECT_NAME}
+++  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+++  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+++  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+++)
+++
+++install(
+++  FILES ${headers}
+++  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/alglib
+++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 45c87deb542c..2c6a81382f98 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1277,6 +1277,8 @@ with pkgs;
+ 
+   aldo = callPackage ../applications/radio/aldo { };
+ 
++  alglib = callPackage ../development/libraries/alglib { };
++
+   almanah = callPackage ../applications/misc/almanah { };
+ 
+   alpine-make-vm-image = callPackage ../tools/virtualization/alpine-make-vm-image { };
