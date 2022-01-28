@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi.packages.controller-topology-project: init at unstable-2022-01-22
-Date: Fri, 28 Jan 2022 11:55:03 +0000
-Message-ID: <155249.c1024144534@nixpkgs.nixlore.dev>
-In-Reply-To: <155249@nixpkgs.nixlore.dev>
-References: <155249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform.withPlugins: load providers from libexec
+Date: Fri, 28 Jan 2022 12:20:02 +0000
+Message-ID: <155477.c1024162465@nixpkgs.nixlore.dev>
+In-Reply-To: <155477@nixpkgs.nixlore.dev>
+References: <155477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155249#issuecomment-1024144534
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155477#issuecomment-1024162465
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As always, thank you very much @SuperSandro2000!
+Sorry for breaking the wrapper. I put together a fix over here: https://github.com/NixOS/nixpkgs/pull/157136
