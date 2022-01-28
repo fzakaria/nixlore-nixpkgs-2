@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: Fix the build in non-root sandboxes
-Date: Thu, 27 Jan 2022 22:53:23 +0000
-Message-ID: <144398.c1023714903@nixpkgs.nixlore.dev>
-In-Reply-To: <144398@nixpkgs.nixlore.dev>
-References: <144398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add support for cross compiling to ESP MCUs
+Date: Fri, 28 Jan 2022 01:03:11 +0000
+Message-ID: <144452.rc794122080@nixpkgs.nixlore.dev>
+In-Reply-To: <144452.rc747503270@nixpkgs.nixlore.dev>
+References: <144452@nixpkgs.nixlore.dev> <144452.rc747503270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144398#issuecomment-1023714903
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144452#discussion_r794122080
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build go_1_17
+> diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+> @@ -290,4 +298,10 @@ stdenv.mkDerivation ({
+> [...]
+>  
+>  // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
+> +
+> +// optionalAttrs stdenv.targetPlatform.isXtensa {
+> +  postPatch = ''
+> +    cp -RT ${espressifXtensaOverlays targetPlatform}/gcc .
+> +  '';
+> +}
+
+I now see it. Inlined to `prePatch`.
