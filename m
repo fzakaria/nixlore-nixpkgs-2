@@ -1,15 +1,20 @@
-From: "K0-RR" <K0-RR@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing library - libQt5Xml.so.5
-Date: Fri, 28 Jan 2022 20:32:04 +0000
-Message-ID: <157183.c1024614445@nixpkgs.nixlore.dev>
-In-Reply-To: <157183@nixpkgs.nixlore.dev>
-References: <157183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] thunderbird-unwrapped: 91.5.0 -> 91.5.1
+Date: Fri, 28 Jan 2022 20:34:14 +0000
+Message-ID: <157192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157183#issuecomment-1024614445
-X-GitHub-Login: K0-RR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157192
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://user-images.githubusercontent.com/43277609/151617192-44bebf7c-5363-468f-b4e3-4984629ef21b.png)
+Bot-based backport to `release-21.11`, triggered by a label in #157090.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157192
+base-commit: a25caed5e1a0b7605f323b9d18df0f47bbb660eb
