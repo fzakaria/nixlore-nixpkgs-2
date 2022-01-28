@@ -1,15 +1,26 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "krissemicolon" <krissemicolon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-compose: available on all unix platforms
-Date: Fri, 28 Jan 2022 12:39:05 +0000
-Message-ID: <157135.merged.1643373545@nixpkgs.nixlore.dev>
-In-Reply-To: <157135@nixpkgs.nixlore.dev>
-References: <157135@nixpkgs.nixlore.dev>
+Subject: Adding SonoBus to nixpkgs
+Date: Fri, 28 Jan 2022 12:40:04 +0000
+Message-ID: <157139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157135
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157139
+X-GitHub-Login: krissemicolon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99deb1c41814a9991756bae8793b074544743898.
+**SonoBus is a real-time network audio streaming collaboration tool.**
+_SonoBus is an easy to use application for streaming high-quality, low-latency peer-to-peer audio between devices over the internet or a local network._
+_It is really easy to use and has a nice GUI_
+_Also it is efficient and written in C++._
+
+**Metadata**
+
+* homepage URL: [sonobus.net](https://sonobus.net)
+* source URL: [github/sonosaurus/sonobus](https://github.com/sonosaurus/sonobus)
+* license: gplv3
+* platforms: windows, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/157139
