@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoronix-test-suite: 10.8.0 -> 10.8.1
-Date: Fri, 28 Jan 2022 10:13:56 +0000
-Message-ID: <157000.merged.1643364836@nixpkgs.nixlore.dev>
-In-Reply-To: <157000@nixpkgs.nixlore.dev>
-References: <157000@nixpkgs.nixlore.dev>
+Subject: Re: Installing KDE Plasma overrides user defined defaultFonts
+Date: Fri, 28 Jan 2022 10:14:31 +0000
+Message-ID: <157018.c1024071154@nixpkgs.nixlore.dev>
+In-Reply-To: <157018@nixpkgs.nixlore.dev>
+References: <157018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157000
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157018#issuecomment-1024071154
+X-GitHub-Login: MarekPasnikowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58ae05b33cb15336215b009e96bbeb737b86629e.
+Do you have the KDE fonts explicitly set to "serif" "sans serif" and "monospace"? Konsole also has its own font configuration separated from the globals.
