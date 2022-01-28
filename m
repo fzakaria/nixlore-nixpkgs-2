@@ -1,27 +1,15 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trse: init at 0.13.337
-Date: Fri, 28 Jan 2022 08:34:43 +0000
-Message-ID: <156846.rc794295945@nixpkgs.nixlore.dev>
-In-Reply-To: <156846.rc792780084@nixpkgs.nixlore.dev>
-References: <156846@nixpkgs.nixlore.dev> <156846.rc792780084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptcollab: 0.5.0.3 -> 0.6.0.2
+Date: Fri, 28 Jan 2022 08:41:15 +0000
+Message-ID: <156967.merged.1643359275@nixpkgs.nixlore.dev>
+In-Reply-To: <156967@nixpkgs.nixlore.dev>
+References: <156967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156846#discussion_r794295945
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156967
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/trse/default.nix b/pkgs/applications/editors/trse/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    qtbase
-> +  ];
-> +
-> +  qmakeFlags = [
-> +    "TRSE.pro"
-> +  ];
-> +
-> +  postInstall = ''
-
-The tutorials are hardwired to the front page of the IDE, so I think it's right to include them. That means they can't be changed (or built) from within the program.
+Merged into master as 317ef2ca5658db47fb863dc79599503d1c1a2408.
