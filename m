@@ -1,63 +1,41 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nekronos" <nekronos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dart: 2.14.3 -> 2.15.1
-Date: Fri, 28 Jan 2022 10:38:58 +0000
-Message-ID: <157121.patch.a9ebd6decfdb@nixpkgs.nixlore.dev>
-In-Reply-To: <157121@nixpkgs.nixlore.dev>
-References: <157121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] verilator: 4.210 -> 4.218
+Date: Fri, 28 Jan 2022 10:41:50 +0000
+Message-ID: <157122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157121/commits/a9ebd6decfdb99b7b1445f0bb25ca721ec7ce616
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157122
+X-GitHub-Login: nekronos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-22567 and CVE-2021-22568.
-https://github.com/dart-lang/sdk/blob/2.15.1/CHANGELOG.md
----
- pkgs/development/interpreters/dart/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Version bump
 
-diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
-index d41c0a3c1f59..366b7df3edd4 100644
---- a/pkgs/development/interpreters/dart/default.nix
-+++ b/pkgs/development/interpreters/dart/default.nix
-@@ -2,7 +2,7 @@
- , lib
- , fetchurl
- , unzip
--, version ? "2.14.3"
-+, version ? "2.15.1"
- , sources ? let
-     base = "https://storage.googleapis.com/dart-archive/channels";
-     x86_64 = "x64";
-@@ -10,24 +10,24 @@
-     aarch64 = "arm64";
-     # Make sure that if the user overrides version parameter they're
-     # also need to override sources, to avoid mistakes
--    version = "2.14.3";
-+    version = "2.15.1";
-   in
-   {
-     "${version}-x86_64-darwin" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-macos-${x86_64}-release.zip";
--      sha256 = "0is4gz99i06yb4jisxcz2c15jqkaz6ayhg9b8zb3s0s8yp59r2iq";
-+      sha256 = "sha256-s6bkwh2m5KdRr/WxWXwItO9YaDpp/HI3xjnS2UHmN+I=";
-     };
-     "${version}-x86_64-linux" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${x86_64}-release.zip";
--      sha256 = "0wg1mnj4qrv22z510032jnwb3z39gvzlrv5wic2ci5mg7316xlya";
-+      sha256 = "sha256-D0XcqlO0CQtpsne4heqaTLOkFYnJEZET4bl4rVXOM18=";
-     };
-     "${version}-i686-linux" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${i686}-release.zip";
--      sha256 = "0gnjk3lh63m0naaw67g9w7wys5cgx2ipzd1dznqnlvxp2vj1gj5p";
-+      sha256 = "sha256-SRq5TtxS+bwCqVxa0U2Zhn8J1Wtm4Onq+3uQS+951sw=";
-     };
-     "${version}-aarch64-linux" = fetchurl {
-       url = "${base}/stable/release/${version}/sdk/dartsdk-linux-${aarch64}-release.zip";
--      sha256 = "1j7snnf3a0jly85njq8npqikrdhz9lkirhvik1hkpd9sv7qfbvd6";
-+      sha256 = "sha256-iDbClCNDUsxT6K6koc4EQuu7dppTbOfzCVedpQIKI5U=";
-     };
-   }
- }:
+###### Things done
+Change to fetch source from github as the source for newer versions are not published at the same location anymore.  Also add configure/build/install-phases as verilator uses autoconf (autoreconfHook is not supported by verilator).
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157122
+base-commit: 2d7e8a0bf7eff9f3341c7dd241f45ecb8f4ac2f8
