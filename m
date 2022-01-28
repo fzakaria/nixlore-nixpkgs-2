@@ -1,19 +1,24 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starboard: 0.14.0 -> 0.14.1
-Date: Fri, 28 Jan 2022 17:25:29 +0000
-Message-ID: <157173.c1024442293@nixpkgs.nixlore.dev>
-In-Reply-To: <157173@nixpkgs.nixlore.dev>
-References: <157173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.httpagentparser: 1.9.1 -> 1.9.2
+Date: Fri, 28 Jan 2022 17:27:32 +0000
+Message-ID: <157142.r866454003@nixpkgs.nixlore.dev>
+In-Reply-To: <157142@nixpkgs.nixlore.dev>
+References: <157142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157173#issuecomment-1024442293
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157142#pullrequestreview-866454003
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- starboard
+Result of nixpkgs-review pr 157142 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.httpagentparser
+- python39Packages.httpagentparser
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
