@@ -1,15 +1,21 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Xyce 7.4 (second attempt)
-Date: Fri, 28 Jan 2022 09:43:05 +0000
-Message-ID: <155108.c1024046749@nixpkgs.nixlore.dev>
-In-Reply-To: <155108@nixpkgs.nixlore.dev>
-References: <155108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi.packages.controller-topology-project: init at unstable-2022-01-22
+Date: Fri, 28 Jan 2022 11:01:34 +0000
+Message-ID: <155249.c1024106000@nixpkgs.nixlore.dev>
+In-Reply-To: <155249@nixpkgs.nixlore.dev>
+References: <155249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155108#issuecomment-1024046749
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155249#issuecomment-1024106000
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe that failing of "trilinos, trilinos.passthru.tests, xyce, xyce.passthru.tests on x86_64-linux" was due to an unrelated commit in master that in the mean time has been fixed. I've re-tested my patch on master commit f9a214044be750fb8e186b21e4dbe90ad2e2c0b2 and on my machine (NixOS 21.11 linux-x86_64 )it built successfully.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 155249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- kodiPackages.controller-topology-project
