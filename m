@@ -1,23 +1,21 @@
-From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing KDE Plasma overrides user defined defaultFonts
-Date: Fri, 28 Jan 2022 11:29:38 +0000
-Message-ID: <157018.c1024126375@nixpkgs.nixlore.dev>
-In-Reply-To: <157018@nixpkgs.nixlore.dev>
-References: <157018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: make it use SUID wrapped version of unix_ckpwd
+Date: Fri, 28 Jan 2022 12:16:25 +0000
+Message-ID: <156974.c1024159977@nixpkgs.nixlore.dev>
+In-Reply-To: <156974@nixpkgs.nixlore.dev>
+References: <156974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157018#issuecomment-1024126375
-X-GitHub-Login: MarekPasnikowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156974#issuecomment-1024159977
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > I had also expected that KDE would use the fonts in fonts.fontconfig.defaultFonts to be honest.
-> > 
-> > 
-> > KDE upstream would disagree with you, as FontConfig could be set to atrocious defaults in some random distributions. It would be up to NixOS maintainers to change the default.
+> We might at least look for other very-important (or unlikely-to-break) changes in `master..staging`. Since the rebuild amount of this is > 50% anyway, it can't possibly be quick, at least not without "hacks" like `system.replaceRuntimeDependencies`.
 > 
-> Wouldn't a simple `mkDefault` fix the issue? In that case users are responsible for setting wrong or bad fonts themselves. And if none is set, the same behaviour as of today would be kept.
+> People can roll back; that doesn't seem terribly surprising on "-unstable" (though I really am sorry for this).
+> 
+> I'm also not clear about if this PR is sufficiently confirmed or we rather revert.
 
-I am just clarifying the misconception that upstream should follow the Fontconfig default.
-I find the current defaults satisfactory.
+I'm rebuilding my system with this PR to see if it fixes the problem, but it's taking quite a long time.
