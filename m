@@ -1,17 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.amdgpu-pro: fix build
-Date: Fri, 28 Jan 2022 17:22:36 +0000
-Message-ID: <157076.c1024439885@nixpkgs.nixlore.dev>
-In-Reply-To: <157076@nixpkgs.nixlore.dev>
-References: <157076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] phoronix-test-suite: 10.8.0 -> 10.8.1
+Date: Fri, 28 Jan 2022 17:24:31 +0000
+Message-ID: <157117.r866450904@nixpkgs.nixlore.dev>
+In-Reply-To: <157117@nixpkgs.nixlore.dev>
+References: <157117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157076#issuecomment-1024439885
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157117#pullrequestreview-866450904
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Out of curiosity, what was the build failure? I'd like to find out when it was introduced.
+Approved.
 
-I believe after kernel 4.4, they removed the drm headers from the kernel and refactored it into `libdrm`
+Changes look good
+
+Builds, works on x86_64-linux
+
+Package tests successful
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
