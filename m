@@ -1,22 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gupnp: 1.4.1 -> 1.4.3
-Date: Fri, 28 Jan 2022 17:53:31 +0000
-Message-ID: <156384.r866486807@nixpkgs.nixlore.dev>
-In-Reply-To: <156384@nixpkgs.nixlore.dev>
-References: <156384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vengi-tools: 0.0.14 -> 0.0.17 and related changes
+Date: Fri, 28 Jan 2022 17:56:54 +0000
+Message-ID: <156334.c1024472666@nixpkgs.nixlore.dev>
+In-Reply-To: <156334@nixpkgs.nixlore.dev>
+References: <156334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156384#pullrequestreview-866486807
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156334#issuecomment-1024472666
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+/marvin opt-in
 
-Changes look okay:
-
-- https://ftp.gnome.org/pub/GNOME/sources/gupnp/1.4/gupnp-1.4.2.news
-- https://ftp.gnome.org/pub/GNOME/sources/gupnp/1.4/gupnp-1.4.3.news
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+/status needs_reviewer
