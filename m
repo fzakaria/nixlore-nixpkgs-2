@@ -1,80 +1,117 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bind: 9.16.16 -> 9.16.25
-Date: Fri, 28 Jan 2022 12:27:30 +0000
-Message-ID: <157138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bind: 9.16.16 -> 9.16.25
+Date: Fri, 28 Jan 2022 12:27:31 +0000
+Message-ID: <157138.patch.4cfcbac24a1e@nixpkgs.nixlore.dev>
+In-Reply-To: <157138@nixpkgs.nixlore.dev>
+References: <157138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157138/commits/4cfcbac24a1e0e57a6a5af28e12438137b93214c
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes CVE-2021-25219.
 https://downloads.isc.org/isc/bind9/9.16.25/doc/arm/html/notes.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review) (`xplayer` failure is not new)
-
-  1 package failed to build:
-
-- xplayer
-
-  29 packages built:
-
-- acme-sh
-- autofs5
-- bashSnippets
-- bind
-- blueberry
-- check-wmiplus
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.cinnamon-session
-- cinnamon.cjs
-- cinnamon.nemo
-- cinnamon.pix
-- cinnamon.warpinator
-- cinnamon.xapps
-- cinnamon.xreader
-- cinnamon.xviewer
-- dig
-- dwm-status
-- host
-- inxi
-- monitoring-plugins
-- nmapsi4
-- python310Packages.xapp
-- python39Packages.xapp
-- sssd
-- testssl
-- twa
-- xed-editor
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157138
-base-commit: a979d58395f65163936415263c7ab0ec0f5b5d2e
+ pkgs/servers/dns/bind/default.nix             |  5 ++-
+ .../dns/bind/dont-keep-configure-flags.patch  | 34 ++++++++++---------
+ pkgs/servers/dns/bind/remove-mkdir-var.patch  | 12 -------
+ 3 files changed, 20 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/servers/dns/bind/remove-mkdir-var.patch
+
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index 19b3a25de595..5aa702e28d62 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -9,18 +9,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bind";
+-  version = "9.16.16";
++  version = "9.16.25";
+ 
+   src = fetchurl {
+     url = "https://downloads.isc.org/isc/bind9/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-bJE5Aq34eOfcXiKc6pT678nUD0R3WjAhPt0Ihg92HXs=";
++    sha256 = "sha256-n6MohQ+ChD74t78f9TIstosRAnOjPzdbpB81Jw9eH/M=";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+ 
+   patches = [
+     ./dont-keep-configure-flags.patch
+-    ./remove-mkdir-var.patch
+   ];
+ 
+   nativeBuildInputs = [ perl pkg-config ];
+diff --git a/pkgs/servers/dns/bind/dont-keep-configure-flags.patch b/pkgs/servers/dns/bind/dont-keep-configure-flags.patch
+index ceb887e678eb..89c58226573d 100644
+--- a/pkgs/servers/dns/bind/dont-keep-configure-flags.patch
++++ b/pkgs/servers/dns/bind/dont-keep-configure-flags.patch
+@@ -1,20 +1,22 @@
+-diff -ru a/bin/named/include/named/globals.h b/bin/named/include/named/globals.h
+---- a/bin/named/include/named/globals.h	2020-09-24 17:43:49.398977491 +0200
+-+++ b/bin/named/include/named/globals.h	2020-09-24 17:44:36.826590553 +0200
+-@@ -69,7 +69,9 @@
+- EXTERN const char *named_g_product     INIT(PRODUCT);
+- EXTERN const char *named_g_description INIT(DESCRIPTION);
+- EXTERN const char *named_g_srcid       INIT(SRCID);
++diff --git a/bin/named/include/named/globals.h b/bin/named/include/named/globals.h
++index 82b632ef04..dedfd4d33b 100644
++--- a/bin/named/include/named/globals.h
+++++ b/bin/named/include/named/globals.h
++@@ -71,7 +71,9 @@ EXTERN const char *named_g_version	  INIT(VERSION);
++ EXTERN const char *named_g_product	  INIT(PRODUCT);
++ EXTERN const char *named_g_description	  INIT(DESCRIPTION);
++ EXTERN const char *named_g_srcid	  INIT(SRCID);
+ +#if 0
+- EXTERN const char *named_g_configargs  INIT(CONFIGARGS);
++ EXTERN const char *named_g_configargs	  INIT(CONFIGARGS);
+ +#endif
+- EXTERN const char *named_g_builder     INIT(BUILDER);
+- EXTERN in_port_t named_g_port	       INIT(0);
+- EXTERN isc_dscp_t named_g_dscp	       INIT(-1);
+-diff -ru a/bin/named/main.c b/bin/named/main.c
+---- a/bin/named/main.c	2020-09-24 17:43:49.399977504 +0200
+-+++ b/bin/named/main.c	2020-09-24 17:44:24.102426273 +0200
+-@@ -506,7 +506,9 @@
++ EXTERN const char *named_g_builder	  INIT(BUILDER);
++ EXTERN in_port_t named_g_port		  INIT(0);
++ EXTERN isc_dscp_t named_g_dscp		  INIT(-1);
++diff --git a/bin/named/main.c b/bin/named/main.c
++index 9ad2d0e277..9729a2b3fc 100644
++--- a/bin/named/main.c
+++++ b/bin/named/main.c
++@@ -521,7 +521,9 @@ printversion(bool verbose) {
+  	}
+  
+  	printf("running on %s\n", named_os_uname());
+@@ -24,7 +26,7 @@ diff -ru a/bin/named/main.c b/bin/named/main.c
+  #ifdef __clang__
+  	printf("compiled by CLANG %s\n", __VERSION__);
+  #else /* ifdef __clang__ */
+-@@ -1102,9 +1104,11 @@
++@@ -1089,9 +1091,11 @@ setup(void) {
+  		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE, "running on %s",
+  		      named_os_uname());
+  
+diff --git a/pkgs/servers/dns/bind/remove-mkdir-var.patch b/pkgs/servers/dns/bind/remove-mkdir-var.patch
+deleted file mode 100644
+index d0dcd580c20a..000000000000
+--- a/pkgs/servers/dns/bind/remove-mkdir-var.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+---- a/Makefile.in
+-+++ b/Makefile.in
+-@@ -53,8 +53,7 @@ docclean manclean maintainer-clean::
+- doc man:: ${MANOBJS}
+- 
+- installdirs:
+--	$(SHELL) ${top_srcdir}/mkinstalldirs ${DESTDIR}${bindir} \
+--	${DESTDIR}${localstatedir}/run ${DESTDIR}${sysconfdir}
+-+	$(SHELL) ${top_srcdir}/mkinstalldirs ${DESTDIR}${bindir} ${DESTDIR}${sysconfdir}
+-	$(SHELL) ${top_srcdir}/mkinstalldirs ${DESTDIR}${mandir}/man1
+- 
+- install:: isc-config.sh installdirs
