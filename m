@@ -1,25 +1,40 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox does not take advantage of hardware acceleration even when aviable
-Date: Fri, 28 Jan 2022 15:13:30 +0000
-Message-ID: <157061.c1024315352@nixpkgs.nixlore.dev>
-In-Reply-To: <157061@nixpkgs.nixlore.dev>
-References: <157061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obsidian: 0.13.19 -> 0.13.23
+Date: Fri, 28 Jan 2022 15:17:09 +0000
+Message-ID: <157155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157061#issuecomment-1024315352
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157155
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix shell nixpkgs#libva-utils -c vainfo              
-> def-matcher: command not found
-> warning: unknown experimental feature 'ca-references'
-> libva info: VA-API version 1.13.0
-> libva info: Trying to open /run/opengl-driver/lib/dri/radeonsi_drv_video.so
-> libva info: Found init function __vaDriverInit_1_13
-> libva info: va_openDriver() returns 0
+###### Motivation for this change
 
-The very first log. I can later attach mine as well, as mine does _also_ load successfully on an Intel CPU but doesn't show that hardware acceleration is enabled. 
+https://forum.obsidian.md/t/obsidian-release-v0-13-23/31439
+###### Things done
 
-__Edit:__ I basically have the same log as you have with the Intel CPU. The only difference is the version as I have another CPU. The encoding/decoding features are also listed. It's just that none of my browsers picks up on them and uses software implementations instead.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157155
+base-commit: 5efc8ca954272c4376ac929f4c5ffefcc20551d5
