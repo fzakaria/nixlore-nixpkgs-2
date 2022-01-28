@@ -1,33 +1,17 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bundler: 2.2.24 -> 2.2.33
-Date: Fri, 28 Jan 2022 16:46:32 +0000
-Message-ID: <157167.patch.e4bfee8d2aee@nixpkgs.nixlore.dev>
-In-Reply-To: <157167@nixpkgs.nixlore.dev>
-References: <157167@nixpkgs.nixlore.dev>
+Subject: Re: Firefox does not take advantage of hardware acceleration even when aviable
+Date: Fri, 28 Jan 2022 16:47:33 +0000
+Message-ID: <157061.c1024410852@nixpkgs.nixlore.dev>
+In-Reply-To: <157061@nixpkgs.nixlore.dev>
+References: <157061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157167/commits/e4bfee8d2aee663fc0221fe16ad0671a9dcda997
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157061#issuecomment-1024410852
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@mainrs I have read that wiki article but according to https://bugzilla.mozilla.org/show_bug.cgi?id=1752431#c6 it may be obsolete.
 
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index 330664836821..d46a6e6e7c12 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.2.24";
--  source.sha256 = "1x3czmqhlyb593ap7mxkk47idi2jnbnrpwj8xlsjdpi7iair9y62";
-+  version = "2.2.33";
-+  source.sha256 = "0m06ywj0lq3ba2i7sdk7wsx8dfi94w3dkw8m7l2k54ix1pdx8vqa";
-   dontPatchShebangs = true;
- 
-   postFixup = ''
+The problem is that it does not seem to be packaged https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=vaapi+mesa
