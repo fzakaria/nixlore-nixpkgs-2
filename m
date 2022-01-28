@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman: make work on darwin
-Date: Fri, 28 Jan 2022 12:30:41 +0000
-Message-ID: <157134.closed.1643373041@nixpkgs.nixlore.dev>
-In-Reply-To: <157134@nixpkgs.nixlore.dev>
-References: <157134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macdylibbundler: 1.0.0 -> 1.0.4
+Date: Fri, 28 Jan 2022 12:36:21 +0000
+Message-ID: <157130.merged.1643373381@nixpkgs.nixlore.dev>
+In-Reply-To: <157130@nixpkgs.nixlore.dev>
+References: <157130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157134
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157130
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f1c9f9e2a397bae20dfb61f09befbefbea4b5ef3.
