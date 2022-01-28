@@ -1,40 +1,36 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-lua: 0.0.8 -> 0.0.9
-Date: Fri, 28 Jan 2022 19:06:22 +0000
-Message-ID: <157184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-lua: 0.0.8 -> 0.0.9
+Date: Fri, 28 Jan 2022 19:06:23 +0000
+Message-ID: <157184.patch.f5abd95780a7@nixpkgs.nixlore.dev>
+In-Reply-To: <157184@nixpkgs.nixlore.dev>
+References: <157184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157184/commits/f5abd95780a7d843a9bf7aab6d5616958eec8f54
 X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/nvim-treesitter/nvim-treesitter/issues/2368
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157184
-base-commit: d8ff1576aea9032d1348c6cbfcbe9bc28072388c
+ .../parsing/tree-sitter/grammars/tree-sitter-lua.json     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-lua.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-lua.json
+index fe20047713b6..a11ac648fed2 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-lua.json
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-lua.json
+@@ -1,9 +1,9 @@
+ {
+   "url": "https://github.com/MunifTanjim/tree-sitter-lua",
+-  "rev": "2e372ad0af8c6a68ba39f107a2edc9e3fc19ecf1",
+-  "date": "2022-01-21T16:10:07+06:00",
+-  "path": "/nix/store/6gpfn7bvv92b6rjw40kpmgvvvzb07j26-tree-sitter-lua",
+-  "sha256": "1vyjix2vsrxkcwm0hbcc5i81c0a552mg7x639m6zxr6wh0ca4nsm",
++  "rev": "547184a6cfcc900fcac4a2a56538fa8bcdb293e6",
++  "date": "2022-01-28T20:44:16+06:00",
++  "path": "/nix/store/gvq91asqk6911bci8xxx5wjbp2p3c2lk-tree-sitter-lua",
++  "sha256": "04z182d591r3jlw0yx29m0hhzw4b14f8m85rz2bw959p0yghs88k",
+   "fetchLFS": false,
+   "fetchSubmodules": false,
+   "deepClone": false,
