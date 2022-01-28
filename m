@@ -1,42 +1,59 @@
 From: "Sam Hofius" <sam@samhofi.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] keybase-gui: 5.8.1 -> 5.9.0
-Date: Fri, 28 Jan 2022 09:02:35 +0000
-Message-ID: <157111.patch.38f006b725c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] Add shofius to keybase maintainers
+Date: Fri, 28 Jan 2022 09:02:36 +0000
+Message-ID: <157111.patch.a225383abce1@nixpkgs.nixlore.dev>
 In-Reply-To: <157111@nixpkgs.nixlore.dev>
 References: <157111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157111/commits/38f006b725c5227cf1b25dfb439c3534645b063f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157111/commits/a225383abce1560a133dc6a991624e11ad6a4035
 X-GitHub-Login: kf5grd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/keybase/gui.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/keybase/default.nix | 2 +-
+ pkgs/tools/security/keybase/gui.nix     | 2 +-
+ pkgs/tools/security/keybase/kbfs.nix    | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index bf39c397de3a..41853ba47343 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -37,7 +37,7 @@ buildGoModule rec {
+     homepage = "https://www.keybase.io/";
+     description = "The Keybase official command-line utility and service";
+     platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ avaq carlsverre np rvolosatovs Br1ght0ne ];
++    maintainers = with maintainers; [ avaq carlsverre np rvolosatovs Br1ght0ne shofius ];
+     license = licenses.bsd3;
+   };
+ }
 diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
-index 8912961e3520..073d5ccd4841 100644
+index 073d5ccd4841..d5f04099f756 100644
 --- a/pkgs/tools/security/keybase/gui.nix
 +++ b/pkgs/tools/security/keybase/gui.nix
-@@ -4,16 +4,16 @@
- , runtimeShell, gsettings-desktop-schemas }:
- 
- let
--  versionSuffix = "20210930160723.fefa22edc1";
-+  versionSuffix = "20220120174718.95a3939b3a";
- in
- 
- stdenv.mkDerivation rec {
-   pname = "keybase-gui";
--  version = "5.8.1"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
-+  version = "5.9.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
- 
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
--    sha256 = "cqbGvnJ6wx5boVe78Ju8CimH1H08DfkM5nmwbV0uKG0=";
-+    sha256 = "sha256-Wdl5pZFIz+mDkkE0EDpLGH/eGWYoBbLV05LYJgkwpI4=";
+@@ -110,7 +110,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.keybase.io/";
+     description = "The Keybase official GUI";
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ avaq rvolosatovs puffnfresh np Br1ght0ne ];
++    maintainers = with maintainers; [ avaq rvolosatovs puffnfresh np Br1ght0ne shofius ];
+     license = licenses.bsd3;
    };
- 
-   nativeBuildInputs = [
+ }
+diff --git a/pkgs/tools/security/keybase/kbfs.nix b/pkgs/tools/security/keybase/kbfs.nix
+index 6ee68ac6ca8c..52fedf3feef4 100644
+--- a/pkgs/tools/security/keybase/kbfs.nix
++++ b/pkgs/tools/security/keybase/kbfs.nix
+@@ -15,7 +15,7 @@ buildGoModule {
+     homepage = "https://keybase.io/docs/kbfs";
+     description = "The Keybase filesystem";
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ avaq rvolosatovs bennofs np ];
++    maintainers = with maintainers; [ avaq rvolosatovs bennofs np shofius ];
+     license = licenses.bsd3;
+   };
+ }
