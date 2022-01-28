@@ -1,55 +1,39 @@
-From: "wakira" <wakira@users.noreply.github.com>
+From: "oppiliappan" <oppiliappan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: epgstation crashes on startup
-Date: Fri, 28 Jan 2022 14:28:18 +0000
-Message-ID: <157148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] statix: v0.4.2 -> v0.5.2
+Date: Fri, 28 Jan 2022 14:30:29 +0000
+Message-ID: <157149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157148
-X-GitHub-Login: wakira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157149
+X-GitHub-Login: oppiliappan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-epgstation crashes on latest nixos-unstable
-```
-Jan 28 21:05:54 a64-desktop-nixos systemd[1]: Starting DTV Software in Japan....
-Jan 28 21:05:54 a64-desktop-nixos systemd[1]: Started DTV Software in Japan..
-Jan 28 21:05:55 a64-desktop-nixos epgstation[2805]: > EPGStation@1.7.5 start
-Jan 28 21:05:55 a64-desktop-nixos epgstation[2805]: > node dist/server/index.js
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]: node:internal/modules/cjs/loader:1183
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:   return process.dlopen(module, path.toNamespacedPath(filename));
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:                  ^
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]: Error: The module '/nix/store/b3pzjjpk7f6kq6ib1c789yf2xmv64l9i-EPGStation-1.7.5/lib/node_modules/EPGStation/node_modules/diskusage/build/Release/diskusage.node'
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]: was compiled against a different Node.js version using
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]: NODE_MODULE_VERSION 83. This version of Node.js requires
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]: NODE_MODULE_VERSION 93. Please try re-compiling or re-installing
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]: the module (for instance, using `npm rebuild` or `npm install`).
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:     at Object.Module._extensions..node (node:internal/modules/cjs/loader:1183:18)
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:     at Module.load (node:internal/modules/cjs/loader:981:32)
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:     at Function.Module._load (node:internal/modules/cjs/loader:822:12)
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:     at Module.require (node:internal/modules/cjs/loader:1005:19)
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:     at require (node:internal/modules/cjs/helpers:102:18)
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:     at Object.<anonymous> (/nix/store/b3pzjjpk7f6kq6ib1c789yf2xmv64l9i-EPGStation-1.7.5/lib/node_modules/EPGStation/node_modules/diskusage/index.js:1:14)
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:     at Module._compile (node:internal/modules/cjs/loader:1101:14)
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:     at Object.Module._extensions..js (node:internal/modules/cjs/loader:1153:10)
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:     at Module.load (node:internal/modules/cjs/loader:981:32)
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:     at Function.Module._load (node:internal/modules/cjs/loader:822:12) {
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]:   code: 'ERR_DLOPEN_FAILED'
-Jan 28 21:05:56 a64-desktop-nixos epgstation[3366]: }
-Jan 28 21:05:56 a64-desktop-nixos systemd[1]: epgstation.service: Main process exited, code=exited, status=1/FAILURE
-Jan 28 21:05:56 a64-desktop-nixos systemd[1]: epgstation.service: Failed with result 'exit-code'.
+###### Motivation for this change
 
-```
-### Steps To Reproduce
-enable epgstation service
+###### Things done
 
-### Expected behavior
-epgstation service runs without crashing
-
-### Notify maintainers
-
-@midchildan
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/157148
+GitHub: https://github.com/NixOS/nixpkgs/pull/157149
+base-commit: 75e0e62393cf07899e554b73a0ae27b3b7c36839
