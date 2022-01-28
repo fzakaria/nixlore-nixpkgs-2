@@ -1,17 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2021-12-27 -> 2022-01-24
-Date: Fri, 28 Jan 2022 10:53:04 +0000
-Message-ID: <156955.c1024100181@nixpkgs.nixlore.dev>
-In-Reply-To: <156955@nixpkgs.nixlore.dev>
-References: <156955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wrappers: require argc to be at least one
+Date: Fri, 28 Jan 2022 11:00:21 +0000
+Message-ID: <156822.rc794403724@nixpkgs.nixlore.dev>
+In-Reply-To: <156822.patch.2a6a3d2c4762@nixpkgs.nixlore.dev>
+References: <156822@nixpkgs.nixlore.dev> <156822.patch.2a6a3d2c4762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156955#issuecomment-1024100181
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156822#discussion_r794403724
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe an update helps, dunno.
+> diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
+> @@ -16,10 +16,7 @@
+>  #include <syscall.h>
+>  #include <byteswap.h>
+> 
+> -// Make sure assertions are not compiled out, we use them to codify
+> -// invariants about this program and we want it to fail fast and
+> -// loudly if they are violated.
+> -#undef NDEBUG
+> +#define ASSERT(expr) (expr) ? (void) 0 : assert_failure(#expr)
 
-That means you did not test this PR at all?
+Question on hygiene here: Wouldn't the result of this define need an additional pair of parentheses to avoid nasty C bugs like:
+
+```c
+if (something || ASSERT(1 == 1))
+// if (something || (1 == 1) ? (void) 0 : assert_failure("1 == 1"))
+```
+
+which would be equal to `(something || 1 == 1) ? void (0) : assert_failure("1 == 1")`?
+
+(I'm not into C for a few years,... but that catched my eye.)
+
+---
+
+Btw I saw that this macro is not (yet) used like this. But it might be at some point...
