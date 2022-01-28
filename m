@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.httpx-socks: 0.7.2 -> 0.7.3
-Date: Fri, 28 Jan 2022 22:28:34 +0000
-Message-ID: <157202.patch.bcbdf72e50e0@nixpkgs.nixlore.dev>
-In-Reply-To: <157202@nixpkgs.nixlore.dev>
-References: <157202@nixpkgs.nixlore.dev>
+Subject: Re: `nix` >= 2.6.0 will not build on darwin systems
+Date: Fri, 28 Jan 2022 22:29:44 +0000
+Message-ID: <157201.c1024701156@nixpkgs.nixlore.dev>
+In-Reply-To: <157201@nixpkgs.nixlore.dev>
+References: <157201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157202/commits/bcbdf72e50e089fb1be527a52dd49d51858cbfde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157201#issuecomment-1024701156
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/httpx-socks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/httpx-socks/default.nix b/pkgs/development/python-modules/httpx-socks/default.nix
-index fac9ecba6ce9..3600e173f944 100644
---- a/pkgs/development/python-modules/httpx-socks/default.nix
-+++ b/pkgs/development/python-modules/httpx-socks/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "httpx-socks";
--  version = "0.7.2";
-+  version = "0.7.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "romis2012";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1wigmkhn4ymfr12z9vhdaimjcma9llicwrr29q0cc8xmy23f3445";
-+    sha256 = "11wnhx9nfsg5lsnlgh33zngyhc2klichpfrkwajbbyq95fdqj8ri";
-   };
- 
-   propagatedBuildInputs = [
+AFAICT, this may be from the c++ version being c++11 for darwin's stdenv. Where as some c++14 usage is occuring:
+```
+src/libstore/realisation.hh:22:5: error: no matching function for call to 'make_tuple'
+    GENERATE_CMP(DrvOutput, me->drvHash, me->outputName);
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libutil/comparator.hh:31:5: note: expanded from macro 'GENERATE_CMP'
+    GENERATE_LEQ(args) \
+    ^~~~~~~~~~~~~~~~~~
+src/libutil/comparator.hh:27:31: note: expanded from macro 'GENERATE_LEQ'
+#define GENERATE_LEQ(args...) GENERATE_ONE_CMP(<, args)
+                              ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libutil/comparator.hh:23:22: note: expanded from macro 'GENERATE_ONE_CMP'
+      auto fields2 = std::make_tuple( FIELDS ); \
+```
+https://en.cppreference.com/w/cpp/utility/tuple/make_tuple
