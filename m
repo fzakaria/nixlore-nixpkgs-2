@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.pdm-pep517: 0.9.4 -> 0.10.2
-Date: Fri, 28 Jan 2022 17:46:54 +0000
-Message-ID: <157177.patch.5e50771f1d5e@nixpkgs.nixlore.dev>
-In-Reply-To: <157177@nixpkgs.nixlore.dev>
-References: <157177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pontos: 22.1.1 -> 22.1.3
+Date: Fri, 28 Jan 2022 17:47:17 +0000
+Message-ID: <157144.r866473360@nixpkgs.nixlore.dev>
+In-Reply-To: <157144@nixpkgs.nixlore.dev>
+References: <157144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157177/commits/5e50771f1d5eaa26e9be365e1c84f680f3379df3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157144#pullrequestreview-866473360
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pdm-pep517/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pdm-pep517/default.nix b/pkgs/development/python-modules/pdm-pep517/default.nix
-index 11d677e11004..aa99d5f23f7b 100644
---- a/pkgs/development/python-modules/pdm-pep517/default.nix
-+++ b/pkgs/development/python-modules/pdm-pep517/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "pdm-pep517";
--  version = "0.9.4";
-+  version = "0.10.2";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-2o2FuuvS5PW7uhxl3EGBP75CZ3dcyjPoug1k0irl51c=";
-+    sha256 = "83bb71a7588df69ea0d77dc6524741c3a1af54ad5f421341428de648bfc03a29";
-   };
- 
-   preCheck = ''
+fails
+```
+error: builder for '/nix/store/71sn13gs72zwacf5dv0ymvkc9xaxhksn-python3.10-pontos-22.1.3.drv' failed with exit code 1;
+       last 10 log lines:
+       >   Stored in directory: /build/pip-ephem-wheel-cache-04qahg1k/wheels/79/4b/9b/fc24941d75fdb959a71ee80195b2c89d6ae9389f9f0f80fb22
+       > Successfully built pontos
+       > Finished creating a wheel...
+       > Finished executing pipBuildPhase
+       > installing
+       > Executing pipInstallPhase
+       > /build/source/dist /build/source
+       > Processing ./pontos-22.1.3-py3-none-any.whl
+       > ERROR: Could not find a version that satisfies the requirement packaging<21.0,>=20.3 (from pontos) (from versions: none)
+       > ERROR: No matching distribution found for packaging<21.0,>=20.3
+       ```
