@@ -1,105 +1,67 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] nixos/test-driver: add and export Driver.must_raise
-Date: Fri, 28 Jan 2022 16:04:57 +0000
-Message-ID: <157161.patch.a6ef95c99c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] nixos/test-driver: remove magic number for timeout
+Date: Fri, 28 Jan 2022 16:04:58 +0000
+Message-ID: <157161.patch.8db1cf946843@nixpkgs.nixlore.dev>
 In-Reply-To: <157161@nixpkgs.nixlore.dev>
 References: <157161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161/commits/a6ef95c99c9d11a92542f7fc27e737e4ab0a2696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161/commits/8db1cf9468433a42cecea5eecefc7784a915313c
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/test_driver/driver.py | 29 ++++++++++++++++++++-
- nixos/lib/test-script-prepend.py            |  9 +++++++
- 2 files changed, 37 insertions(+), 1 deletion(-)
+ nixos/lib/test-driver/test_driver/machine.py | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
-index 786821b0cc0d..fa47017ce154 100644
---- a/nixos/lib/test-driver/test_driver/driver.py
-+++ b/nixos/lib/test-driver/test_driver/driver.py
-@@ -5,7 +5,7 @@ import tempfile
- import threading
- from contextlib import contextmanager
- from pathlib import Path
--from typing import Any, Callable, ContextManager, Dict, Iterator, List, Optional, Union
-+from typing import Any
+diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+index 529de41d892a..9cb56b63f7c6 100644
+--- a/nixos/lib/test-driver/test_driver/machine.py
++++ b/nixos/lib/test-driver/test_driver/machine.py
+@@ -84,6 +84,8 @@ CHAR_TO_KEY = {
+     ")": "shift-0x0B",
+ }
  
- from test_driver.logger import rootlog
- from test_driver.machine import Machine, NixStartScript, retry
-@@ -35,6 +35,32 @@ def pythonize_name(name: str) -> str:
-     return re.sub(r"^[^A-z_]|[^A-z0-9_]", "_", name)
- 
- 
-+@contextmanager
-+def must_raise(
-+    regex: str,
-+    exception: type[BaseException] = Exception,
-+) -> Iterator[None]:
-+    """Context manager that enforces that an exception is raised.
-+    If no exception is raised, or the wrong kind of exception is raised,
-+    or the exception string does not match the regex, an exception is raised.
-+    """
-+    short_desc = f"{exception.__name__} {regex!r}"
-+    msg = f"Expected {short_desc}"
++DEFAULT_TIMEOUT = 900
 +
-+    with rootlog.nested(f"Waiting for {short_desc}"):
-+        try:
-+            yield
-+        except exception as e:
-+            if re.search(regex, str(e)):
-+                return
-+            raise Exception(f"{msg}, but string {str(e)!r} did not match") from e
-+        except Exception as e:
-+            raise Exception(
-+                f"{msg}, but {e!r} is not an instance of {exception!r}"
-+            ) from e
-+        raise Exception(f"{msg}, but no exception was raised")
-+
-+
- class Driver:
-     """A handle to the driver that sets up the environment
-     and runs the tests"""
-@@ -125,6 +151,7 @@ class Driver:
-             serial_stdout_on=self.serial_stdout_on,
-             polling_condition=self.polling_condition,
-             Machine=Machine,  # for typing
-+            must_raise=must_raise,
-         )
-         machine_symbols = {pythonize_name(m.name): m for m in self.machines}
-         # If there's exactly one machine, make it available under the name
-diff --git a/nixos/lib/test-script-prepend.py b/nixos/lib/test-script-prepend.py
-index 15e59ce01047..f89448ca1142 100644
---- a/nixos/lib/test-script-prepend.py
-+++ b/nixos/lib/test-script-prepend.py
-@@ -8,6 +8,7 @@ from test_driver.logger import Logger
- from typing import Callable, Iterator, ContextManager, Optional, List, Dict, Any, Union
- from typing_extensions import Protocol
- from pathlib import Path
-+import os
+ 
+ def make_command(args: list) -> str:
+     return " ".join(map(shlex.quote, (map(str, args))))
+@@ -120,7 +122,7 @@ def _perform_ocr_on_screenshot(
+     return model_results
  
  
- class RetryProtocol(Protocol):
-@@ -25,6 +26,13 @@ class PollingConditionProtocol(Protocol):
-     ) -> Union[Callable[[Callable], ContextManager], ContextManager]:
-         raise Exception("This is just type information for the Nix test driver")
+-def retry(fn: Callable, timeout: int = 900) -> None:
++def retry(fn: Callable, timeout: int = DEFAULT_TIMEOUT) -> None:
+     """Call the given function repeatedly, with 1 second intervals,
+     until it returns True or a timeout is reached.
+     """
+@@ -547,7 +549,7 @@ class Machine:
+         command: str,
+         check_return: bool = True,
+         check_output: bool = True,
+-        timeout: Optional[int] = 900,
++        timeout: Optional[int] = DEFAULT_TIMEOUT,
+     ) -> Tuple[int, str]:
+         """
+         Execute a shell command, returning a list `(status, stdout)`.
+@@ -693,7 +695,7 @@ class Machine:
+                 output += out
+         return output
  
-+class MustRaiseProtocol(Protocol):
-+    def __call__(
-+        self,
-+        message: str,
-+        exception: type[BaseException] = Exception
-+    ) -> ContextManager[None]:
-+        raise Exception("This is just type information for the Nix test driver")
+-    def wait_until_succeeds(self, command: str, timeout: int = 900) -> str:
++    def wait_until_succeeds(self, command: str, timeout: int = DEFAULT_TIMEOUT) -> str:
+         """
+         Repeat a shell command with 1-second intervals until it succeeds.
+         Has a default timeout of 900 seconds which can be modified, e.g.
+@@ -712,7 +714,7 @@ class Machine:
+             retry(check_success, timeout)
+             return output
  
- start_all: Callable[[], None]
- subtest: Callable[[str], ContextManager[None]]
-@@ -39,4 +47,5 @@ run_tests: Callable[[], None]
- join_all: Callable[[], None]
- serial_stdout_off: Callable[[], None]
- serial_stdout_on: Callable[[], None]
-+must_raise: MustRaiseProtocol
- polling_condition: PollingConditionProtocol
+-    def wait_until_fails(self, command: str, timeout: int = 900) -> str:
++    def wait_until_fails(self, command: str, timeout: int = DEFAULT_TIMEOUT) -> str:
+         """
+         Like `wait_until_succeeds`, but repeating the command until it fails.
+         """
