@@ -1,17 +1,15 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hdrmerge: init at unstable-2020-11-12
-Date: Fri, 28 Jan 2022 11:59:24 +0000
-Message-ID: <157087.r866052359@nixpkgs.nixlore.dev>
-In-Reply-To: <157087@nixpkgs.nixlore.dev>
-References: <157087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: 4.17.2 -> 4.18.1
+Date: Fri, 28 Jan 2022 12:02:02 +0000
+Message-ID: <157118.c1024149396@nixpkgs.nixlore.dev>
+In-Reply-To: <157118@nixpkgs.nixlore.dev>
+References: <157118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157087#pullrequestreview-866052359
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157118#issuecomment-1024149396
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: muscaln <muscaln@users.noreply.github.com>
+@ofborg eval
