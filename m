@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: mark versions older than 4.12 as vulnerable
-Date: Wed, 26 Jan 2022 22:26:55 +0000
-Message-ID: <155070.closed.1643236015@nixpkgs.nixlore.dev>
-In-Reply-To: <155070@nixpkgs.nixlore.dev>
-References: <155070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] treewide: remove some libglade dependents
+Date: Fri, 28 Jan 2022 15:57:05 +0000
+Message-ID: <155061.r866334702@nixpkgs.nixlore.dev>
+In-Reply-To: <155061@nixpkgs.nixlore.dev>
+References: <155061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155070
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061#pullrequestreview-866334702
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tomboy was removed in this PR: https://github.com/NixOS/nixpkgs/pull/156979
