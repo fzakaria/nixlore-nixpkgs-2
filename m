@@ -1,39 +1,15 @@
-From: "Madoura" <madouura@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bcachefs-tools: 2021-12-25 -> 2022-01-12
-Date: Fri, 28 Jan 2022 14:30:56 +0000
-Message-ID: <157150.patch.3f81985d746f@nixpkgs.nixlore.dev>
-In-Reply-To: <157150@nixpkgs.nixlore.dev>
-References: <157150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.9.2 -> 1.9.3
+Date: Fri, 28 Jan 2022 14:31:42 +0000
+Message-ID: <157092.merged.1643380302@nixpkgs.nixlore.dev>
+In-Reply-To: <157092@nixpkgs.nixlore.dev>
+References: <157092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157150/commits/3f81985d746fbbfff71d91b6e34d70e9699de3c7
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157092
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index cb8d74aa1618..9e0752b5482c 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation {
-   pname = "bcachefs-tools";
--  version = "unstable-2021-12-25";
-+  version = "unstable-2022-01-12";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
--    rev = "07b18011cc885f0ef5cadc299d0321322f442388";
--    sha256 = "0yvdbjasl05w1afiszygrfv7hn39fxx7kcy42vk39rb6fb3xpvzy";
-+    rev = "7b15324de1095f3e2e423e9c53da076d208b52d5";
-+    sha256 = "0glpq0n1xv7ck28v0gahl1fak9dhyp04id8d1l8yxvnriyw19zxa";
-   };
- 
-   postPatch = ''
+Merged into master as c8206d353431ef247cdfaf044323c28ddc4c2954.
