@@ -1,19 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poke: 1.4 -> 2.0
-Date: Fri, 28 Jan 2022 11:20:03 +0000
-Message-ID: <157108.c1024119594@nixpkgs.nixlore.dev>
-In-Reply-To: <157108@nixpkgs.nixlore.dev>
-References: <157108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission-rpc: add patch for typing_extensions 4.0.2.0
+Date: Fri, 28 Jan 2022 11:27:49 +0000
+Message-ID: <157127.rc794423386@nixpkgs.nixlore.dev>
+In-Reply-To: <157127.patch.012a4cbce8e1@nixpkgs.nixlore.dev>
+References: <157127@nixpkgs.nixlore.dev> <157127.patch.012a4cbce8e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157108#issuecomment-1024119594
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157127#discussion_r794423386
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > how do I test the updateScript (sry, never used) ?
-> 
-> Temporarily revert the update, then run `nix-shell maintainers/scripts/update.nix --argstr package poke` I think.
+> diff --git a/pkgs/development/python-modules/transmission-rpc/default.nix b/pkgs/development/python-modules/transmission-rpc/default.nix
+> @@ -6,23 +6,35 @@
+> [...]
+> +  ];
+> +
+>    propagatedBuildInputs = [
+>      six
+>      typing-extensions
+>      requests
+>      yarl
+> +    poetry
 
-Yeah, that's exactly the command I used to update `poke`.
+Use `poetry-core` in `nativeBuildInputs` instead.
