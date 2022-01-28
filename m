@@ -1,15 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] impressive: remove
-Date: Fri, 28 Jan 2022 22:32:29 +0000
-Message-ID: <156327.merged.1643409149@nixpkgs.nixlore.dev>
-In-Reply-To: <156327@nixpkgs.nixlore.dev>
-References: <156327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] linux: enable FSL_MC_UAPI_SUPPORT
+Date: Fri, 28 Jan 2022 22:33:38 +0000
+Message-ID: <156307.merged.1643409218@nixpkgs.nixlore.dev>
+In-Reply-To: <156307@nixpkgs.nixlore.dev>
+References: <156307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156307
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d7e8a0bf7eff9f3341c7dd241f45ecb8f4ac2f8.
+Merged into release-21.11 as 6432cd1045babb9065b5a78d380c3d30d1f464d6.
