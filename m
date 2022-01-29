@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: 8.0.6 -> 8.1.1
-Date: Sat, 29 Jan 2022 02:06:52 +0000
-Message-ID: <156716.merged.1643422012@nixpkgs.nixlore.dev>
-In-Reply-To: <156716@nixpkgs.nixlore.dev>
-References: <156716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/autorandr: refactor
+Date: Sat, 29 Jan 2022 02:09:03 +0000
+Message-ID: <156678.c1024808380@nixpkgs.nixlore.dev>
+In-Reply-To: <156678@nixpkgs.nixlore.dev>
+References: <156678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156678#issuecomment-1024808380
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0d14d006e844dcf67ae5431af1a554e22ab231e.
+I don't know and I am currently do not have the time to read into modules that deep.
