@@ -1,30 +1,17 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add headscale module
-Date: Sat, 29 Jan 2022 16:49:16 +0000
-Message-ID: <157046.rc795073788@nixpkgs.nixlore.dev>
-In-Reply-To: <157046.patch.00db4205fbb2@nixpkgs.nixlore.dev>
-References: <157046@nixpkgs.nixlore.dev> <157046.patch.00db4205fbb2@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jan 2022 16:52:46 +0000
+Message-ID: <157046.r866985717@nixpkgs.nixlore.dev>
+In-Reply-To: <157046@nixpkgs.nixlore.dev>
+References: <157046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157046#discussion_r795073788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157046#pullrequestreview-866985717
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-> @@ -0,0 +1,472 @@
-> [...]
-> +        Type = "simple";
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +
-> +        # Hardening options
-> +        RuntimeDirectory = "headscale";
-> +        # Allow headscale group access so users can be added and use the CLI.
-> +        RuntimeDirectoryMode = "0700";
+looks pretty good now apart from a couple things that look like typos :) also has to be added to `nixos/modules/module-list.nix` to be importated automatically.
 
-doesn't allow group access at all any more. did you mean?
-```suggestion
-        RuntimeDirectoryMode = "0750";
-```
+as for `DynamicUser`: since this module uses a group to allow access to the daemon process that probably isn't possible. with `DynamicUser` you can't set the service to use a pre-existing group, so any access except by root would be blocked.
