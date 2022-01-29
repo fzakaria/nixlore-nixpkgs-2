@@ -1,97 +1,43 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] briar: init at 0.2.1-beta
-Date: Sat, 29 Jan 2022 15:10:34 +0000
-Message-ID: <157291.patch.8f3aeec2d1d4@nixpkgs.nixlore.dev>
-In-Reply-To: <157291@nixpkgs.nixlore.dev>
-References: <157291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [21.11] collectd: disable xen plugin after xen was marked as insecure.
+Date: Sat, 29 Jan 2022 15:18:14 +0000
+Message-ID: <157292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157291/commits/8f3aeec2d1d46933e822982a893ef16b2ea1aa7c
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157292
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../briar-desktop/default.nix                 | 58 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix b/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
-new file mode 100644
-index 000000000000..1b16786649f9
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, stdenv
-+, fetchzip
-+, openjdk
-+, makeWrapper
-+, tor
-+, p7zip
-+, bash
-+, writeScript
-+}:
-+let
-+
-+  briar-tor = writeScript "briar-tor" ''
-+    #! ${bash}/bin/bash
-+    exec ${tor}/bin/tor "$@"
-+  '';
-+
-+in
-+stdenv.mkDerivation rec {
-+  pname = "briar-desktop";
-+  version = "0.2.1-beta";
-+
-+  src = fetchzip {
-+    url = "https://code.briarproject.org/briar/briar-desktop/-/jobs/18424/artifacts/download?file_type=archive";
-+    sha256 = "sha256-ivMbgo0+iZE4/Iffq9HUBErGIQMVLrRZUQ6R3V3X8II=";
-+    extension = "zip";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    p7zip
-+  ];
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,lib}
-+    cp ${src}/briar-desktop.jar $out/lib/
-+    makeWrapper ${openjdk}/bin/java $out/bin/briar-desktop \
-+      --add-flags "-jar $out/lib/briar-desktop.jar"
-+  '';
-+
-+  fixupPhase = ''
-+    # Replace the embedded Tor binary (which is in a Tar archive)
-+    # with one from Nixpkgs.
-+    cp ${briar-tor} ./tor
-+    for arch in {aarch64,armhf,x86_64}; do
-+      7z a tor_linux-$arch.zip tor
-+      7z a $out/lib/briar-desktop.jar tor_linux-$arch.zip
-+    done
-+  '';
-+
-+  meta = with lib; {
-+    description = "Decentalized and secure messnger";
-+    homepage = "https://code.briarproject.org/briar/briar-desktop";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ onny ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" "armv7l-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87a04b56c607..dabdb49878bf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3934,6 +3934,8 @@ with pkgs;
- 
-   boofuzz= callPackage ../tools/security/boofuzz { };
- 
-+  briar-desktop = callPackage ../applications/networking/instant-messengers/briar-desktop { };
-+
-   bsdbuild = callPackage ../development/tools/misc/bsdbuild { };
- 
-   bsdiff = callPackage ../tools/compression/bsdiff { };
+xen was marked as insecure #156915 which breaks collectd because of its xen plugin, so disable this plugin. This is a breaking change, cc @NixOS/nixos-release-managers for validation.
+
+To test it I added a backport of a nixos tests for collectd. I can remove it if you prefer.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157292
+base-commit: a1cbd313e19a82d5d40452d81165dd5f4b7b5d25
