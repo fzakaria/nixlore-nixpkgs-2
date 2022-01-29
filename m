@@ -1,48 +1,48 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 201 -> 202
-Date: Sat, 29 Jan 2022 12:51:08 +0000
-Message-ID: <157280.patch.2971504539b2@nixpkgs.nixlore.dev>
-In-Reply-To: <157280@nixpkgs.nixlore.dev>
-References: <157280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.35.0 -> 2.35.1
+Date: Sat, 29 Jan 2022 13:02:57 +0000
+Message-ID: <157281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157280/commits/2971504539b21a92a92a35c94953ac780111d463
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157281
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://diffoscope.org/news/diffoscope-202-released/
+From the release notes [0]:
+> Git 2.35 shipped with a regression that broke use of "rebase" and
+> "stash" in a secondary worktree.  This maintenance release ought to
+> fix it.
 
-While at it added missing black test depend.
+[0]: https://github.com/git/git/blob/v2.35.1/Documentation/RelNotes/2.35.1.txt
+
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/156610 is still only in `staging` so we're fine :)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/diffoscope/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 539b9f4b6781..dc6648d7afd9 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -11,11 +11,11 @@
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python3Packages.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "201";
-+  version = "202";
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    sha256 = "sha256-urvSZSpy5ksHhWqJM8ek0dyyKPeme/sJ16L6JfHg7Lg=";
-+    sha256 = "sha256-Cek5C55hCcD+zWGEDsL8Fx2nEJv1Ajy4UELMclysM/M=";
-   };
- 
-   outputs = [ "out" "man" ];
-@@ -50,7 +50,7 @@ python3Packages.buildPythonApplication rec {
-       xz zip zstd
-     ]
-     ++ (with python3Packages; [
--      argcomplete debian defusedxml jsondiff jsbeautifier libarchive-c
-+      argcomplete black debian defusedxml jsondiff jsbeautifier libarchive-c
-       python_magic progressbar33 pypdf2 rpm tlsh
-     ])
-     ++ lib.optionals stdenv.isLinux [ python3Packages.pyxattr acl cdrkit dtc ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/157281
+base-commit: f50f916355373afcae546439ee7f14c33437fff5
