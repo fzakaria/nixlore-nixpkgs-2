@@ -1,23 +1,23 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-server: 8.0.7 -> 8.0.8
-Date: Sat, 29 Jan 2022 08:22:13 +0000
-Message-ID: <157180.c1024864857@nixpkgs.nixlore.dev>
-In-Reply-To: <157180@nixpkgs.nixlore.dev>
-References: <157180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 21.3.4 -> 21.3.5
+Date: Sat, 29 Jan 2022 08:36:23 +0000
+Message-ID: <157068.r866904827@nixpkgs.nixlore.dev>
+In-Reply-To: <157068@nixpkgs.nixlore.dev>
+References: <157068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157180#issuecomment-1024864857
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157068#pullrequestreview-866904827
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I ended up with the same conclusion (I somehow missed the previous PR :/ ), `seafile-admin` is also broken:
+Approved.
 
-```
-./result/bin/seafile-admin 
-  File "/home/thomas/Workspace/Packaging/nixpkgs/./result/bin/seafile-admin", line 12
-    print 'Python 3 not supported yet. Quit now'
-          ^
-SyntaxError: Missing parentheses in call to 'print'. Did you mean print('Python 3 not supported yet. Quit now')?
-```
+LGTM
+
+Result of nixpkgs-review pr 157068 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- chromium
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
