@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.simplisafe-python: 2021.12.2 -> 2022.01.0
-Date: Sat, 29 Jan 2022 09:34:11 +0000
-Message-ID: <157256.r866912999@nixpkgs.nixlore.dev>
-In-Reply-To: <157256@nixpkgs.nixlore.dev>
-References: <157256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dontgo403: init at 0.3
+Date: Sat, 29 Jan 2022 09:36:44 +0000
+Message-ID: <157255.c1024876636@nixpkgs.nixlore.dev>
+In-Reply-To: <157255@nixpkgs.nixlore.dev>
+References: <157255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157256#pullrequestreview-866912999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157255#issuecomment-1024876636
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 157255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- dontgo403
