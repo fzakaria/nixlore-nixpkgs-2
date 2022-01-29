@@ -1,85 +1,87 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] 7zz: compile optimized assembly code for x86_64
-Date: Sat, 29 Jan 2022 18:58:15 +0000
-Message-ID: <157305.patch.7319edcda5bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 7zz: compile optimized assembly code for x86_64
+Date: Sat, 29 Jan 2022 18:59:26 +0000
+Message-ID: <157305.c1024967809@nixpkgs.nixlore.dev>
 In-Reply-To: <157305@nixpkgs.nixlore.dev>
 References: <157305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157305/commits/7319edcda5bbd9de6b83b79b6484f4a848b9277b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157305#issuecomment-1024967809
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use uasm to compile the optimized code instead of generic C code for
-faster operations.
+Comparison.
 
 Before:
 ```
+7-Zip (z) 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26
+ 64-bit locale=pt_BR.UTF-8 Threads:6
+
+Scanning the drive for archives:
+1 file, 207936691 bytes (199 MiB)
+
+Extracting archive: [GDI] Capcom vs. SNK 2 - Millionaire Fighting 2001 (JP)(en).7z
+
+WARNINGS:
+There are data after the end of archive
+
+--
+Path = [GDI] Capcom vs. SNK 2 - Millionaire Fighting 2001 (JP)(en).7z
+Type = 7z
+WARNINGS:
+There are data after the end of archive
+Physical Size = 207936653
+Tail Size = 38
+Headers Size = 279
+Method = LZMA:24
+Solid = +
+Blocks = 1
+
+Everything is Ok
+
+Archives with Warnings: 1
+
+Warnings: 1
+Files: 4
+Size:       1188202263
+Compressed: 207936691
 7zz x   10.83s user 0.40s system 98% cpu 11.439 total
 ```
 
 After:
 ```
-7zz x   6.87s user 0.40s system 98% cpu 7.395 total
-```
----
- pkgs/tools/archivers/7zz/default.nix | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+7-Zip (z) 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26
+ 64-bit locale=pt_BR.UTF-8 Threads:6, ASM
 
-diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
-index f5344a63f494..c93a750e48f0 100644
---- a/pkgs/tools/archivers/7zz/default.nix
-+++ b/pkgs/tools/archivers/7zz/default.nix
-@@ -1,5 +1,14 @@
--{ stdenv, lib, fetchurl, p7zip }:
--
-+{ stdenv, lib, fetchurl, p7zip, uasm, useUasm ? stdenv.isx86_64 }:
-+
-+let
-+  inherit (stdenv.hostPlatform) system;
-+  platformSuffix =
-+    if useUasm then
-+      {
-+        x86_64-linux = "_x64";
-+      }.${system} or (throw "`useUasm` is not supported for system ${system}")
-+    else "";
-+in
- stdenv.mkDerivation rec {
-   pname = "7zz";
-   version = "21.07";
-@@ -11,19 +20,18 @@ stdenv.mkDerivation rec {
- 
-   sourceRoot = "CPP/7zip/Bundles/Alone2";
- 
--  # we need https://github.com/nidud/asmc/tree/master/source/asmc/linux in order
--  # to build with the optimized assembler but that doesn't support building with
--  # GCC: https://github.com/nidud/asmc/issues/8
--  makefile = "../../cmpl_gcc.mak"; # "../../cmpl_gcc_x64.mak";
-+  makeFlags = lib.optionals useUasm [ "MY_ASM=uasm" ];
-+
-+  makefile = "../../cmpl_gcc${platformSuffix}.mak";
- 
--  nativeBuildInputs = [ p7zip ];
-+  nativeBuildInputs = [ p7zip ] ++ lib.optionals useUasm [ uasm ];
- 
-   enableParallelBuilding = true;
- 
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm555 -t $out/bin b/g/7zz
-+    install -Dm555 -t $out/bin b/g${platformSuffix}/7zz
-     install -Dm444 -t $out/share/doc/${pname} ../../../../DOC/*.txt
- 
-     runHook postInstall
-@@ -37,7 +45,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Command line archiver utility";
--    homepage = "https://7zip.org";
-+    homepage = "https://7-zip.org";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ anna328p peterhoeg ];
-     platforms = platforms.linux;
+Scanning the drive for archives:
+1 file, 207936691 bytes (199 MiB)
+
+Extracting archive: [GDI] Capcom vs. SNK 2 - Millionaire Fighting 2001 (JP)(en).7z
+
+WARNINGS:
+There are data after the end of archive
+
+--
+Path = [GDI] Capcom vs. SNK 2 - Millionaire Fighting 2001 (JP)(en).7z
+Type = 7z
+WARNINGS:
+There are data after the end of archive
+Physical Size = 207936653
+Tail Size = 38
+Headers Size = 279
+Method = LZMA:24
+Solid = +
+Blocks = 1
+
+Everything is Ok
+
+Archives with Warnings: 1
+
+Warnings: 1
+Files: 4
+Size:       1188202263
+Compressed: 207936691
+/nix/store/g95spkz5s5vdx3yvzrjaq1hvpbhr8snp-7zz-21.07/bin/7zz x   6.87s user 0.40s system 98% cpu 7.395 total
+```
