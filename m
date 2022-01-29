@@ -1,41 +1,89 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] 7zz: compile optimized assembly code for x86_64
-Date: Sat, 29 Jan 2022 18:58:13 +0000
-Message-ID: <157305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uasm: init at 2.53
+Date: Sat, 29 Jan 2022 18:58:14 +0000
+Message-ID: <157305.patch.023eed8d6fa8@nixpkgs.nixlore.dev>
+In-Reply-To: <157305@nixpkgs.nixlore.dev>
+References: <157305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157305/commits/023eed8d6fa886fec58635960e854927f706acba
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR compiles `7zz` with optimized assembly code for faster operations. To do this, this PR also introduces the `uasm` compiler at version `2.53`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157305
-base-commit: 34dad014759a2c5b8a79c2ccde12950b2769c608
+ pkgs/development/compilers/uasm/default.nix | 50 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/compilers/uasm/default.nix
+
+diff --git a/pkgs/development/compilers/uasm/default.nix b/pkgs/development/compilers/uasm/default.nix
+new file mode 100644
+index 000000000000..f440208e947b
+--- /dev/null
++++ b/pkgs/development/compilers/uasm/default.nix
+@@ -0,0 +1,50 @@
++{ lib, stdenv, fetchFromGitHub, fetchpatch }:
++
++stdenv.mkDerivation rec {
++  pname = "uasm";
++  version = "2.53";
++
++  src = fetchFromGitHub {
++    owner = "Terraspace";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-Aohwrcb/KTKUFFpfmqVDPNjJh1dMYSNnBJ2eFaP20pM=";
++  };
++
++  # https://github.com/Terraspace/UASM/pull/154
++  patches = [
++    # fix `invalid operands to binary - (have 'char *' and 'uint_8 *' {aka 'unsigned char *'})`
++    (fetchpatch {
++      name = "fix_pointers_compare.patch";
++      url = "https://github.com/clouds56/UASM/commit/9cd3a400990e230571e06d4c758bd3bd35f90ab6.patch";
++      sha256 = "sha256-8mY36dn+g2QNJ1JbWt/y4p0Ha9RSABnOE3vlWANuhsA=";
++    })
++    # fix `dbgcv.c:*:*: fatal error: direct.h: No such file or directory`
++    (fetchpatch {
++      name = "fix_build_dbgcv_c_on_unix.patch";
++      url = "https://github.com/clouds56/UASM/commit/806d54cf778246c96dcbe61a4649bf0aebcb0eba.patch";
++      sha256 = "sha256-uc1LaizdYEh1Ry55Cq+6wrCa1OeBPFo74H5iBpmteAE=";
++    })
++  ];
++
++  enableParallelBuilding = true;
++
++  makefile = "gccLinux64.mak";
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dt "$out/bin" -m0755 GccUnixR/uasm
++    install -Dt "$out/share/doc/${pname}" -m0644 {Readme,History}.txt Doc/*
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "http://www.terraspace.co.uk/uasm.html";
++    description = "A free MASM-compatible assembler based on JWasm";
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ thiagokokada ];
++    license = licenses.watcom;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 80896900dd13..14f07a84fe0e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13283,6 +13283,8 @@ with pkgs;
+ 
+   bupc = callPackage ../development/compilers/bupc { };
+ 
++  uasm = callPackage ../development/compilers/uasm { };
++
+   urn = callPackage ../development/compilers/urn { };
+ 
+   urweb = callPackage ../development/compilers/urweb {
