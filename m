@@ -1,56 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] home-assistant: expose installed extraPackages and extraComponents
-Date: Sat, 29 Jan 2022 00:29:45 +0000
-Message-ID: <157213.patch.3f8ddef902ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] nixos/tests/home-assistant: test package and components passing
+Date: Sat, 29 Jan 2022 00:29:46 +0000
+Message-ID: <157213.patch.32bd0aafab00@nixpkgs.nixlore.dev>
 In-Reply-To: <157213@nixpkgs.nixlore.dev>
 References: <157213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213/commits/3f8ddef902ab472c2b4d4de18123c114df3f7d2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213/commits/32bd0aafab0076ef09a3f256f61240c05daa0f4d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Useful data provided for the NixOS test.
+There are now multiple combinations of how one can pass either
+extraPackages or extraComponents. We now test those passed directly to
+the package via an override, and those passed indirectly via the module,
+that ultimately results in a second override to the package.
 ---
- pkgs/servers/home-assistant/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ nixos/tests/home-assistant.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 14156f8c24b7..b000431fd1c7 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -15,6 +15,9 @@
- # Additional packages to add to propagatedBuildInputs
- , extraPackages ? ps: []
+diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
+index 6b37b8f8bf98..31f8a4bcc198 100644
+--- a/nixos/tests/home-assistant.nix
++++ b/nixos/tests/home-assistant.nix
+@@ -40,6 +40,9 @@ in {
  
-+# Write out info about included extraComponents and extraPackages
-+, writeText
+       # tests loading components by overriding the package
+       package = (pkgs.home-assistant.override {
++        extraPackages = ps: with ps; [
++          colorama
++        ];
+         extraComponents = [ "zha" ];
+       }).overrideAttrs (oldAttrs: {
+         doInstallCheck = false;
+@@ -131,8 +134,18 @@ in {
+   };
+ 
+   testScript = ''
++    import re
 +
- # Override Python packages using
- # self: super: { pkg = super.pkg.overridePythonAttrs (oldAttrs: { ... }); }
- # Applied after defaultOverrides
-@@ -130,6 +133,10 @@ let
-   # Ensure that we are using a consistent package set
-   extraBuildInputs = extraPackages python.pkgs;
+     start_all()
  
-+  # Create info about included packages and components
-+  extraComponentsFile = writeText "home-assistant-components" (lib.concatStringsSep "\n" extraComponents);
-+  extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
++    # Parse the package path out of the systemd unit, as we cannot
++    # access the final package, that is overriden inside the module,
++    # by any other means.
++    pattern = re.compile(r"path=(?P<path>[\/a-z0-9-.]+)\/bin\/hass")
++    response = hass.execute("systemctl show -p ExecStart home-assistant.service")[1]
++    match = pattern.search(response)
++    package = match.group('path')
 +
-   # Don't forget to run parse-requirements.py after updating
-   hassVersion = "2022.2.6";
+     hass.wait_for_unit("home-assistant.service")
  
-@@ -283,6 +290,11 @@ in python.pkgs.buildPythonApplication rec {
-     export PATH=${inetutils}/bin:$PATH
-   '';
+     with subtest("Check that YAML configuration file is in place"):
+@@ -141,6 +154,14 @@ in {
+     with subtest("Check the lovelace config is copied because lovelaceConfigWritable = true"):
+         hass.succeed("test -f ${configDir}/ui-lovelace.yaml")
  
-+  postInstall = ''
-+    cp -v ${extraComponentsFile} $out/extra_components
-+    cp -v ${extraPackagesFile} $out/extra_packages
-+  '';
++    with subtest("Check extraComponents and extraPackages are considered from the package"):
++        hass.succeed(f"grep -q 'colorama' {package}/extra_packages")
++        hass.succeed(f"grep -q 'zha' {package}/extra_components")
 +
-   passthru = {
-     inherit
-       availableComponents
++    with subtest("Check extraComponents and extraPackages are considered from the module"):
++        hass.succeed(f"grep -q 'psycopg2' {package}/extra_packages")
++        hass.succeed(f"grep -q 'wake_on_lan' {package}/extra_components")
++
+     with subtest("Check that Home Assistant's web interface and API can be reached"):
+         hass.wait_until_succeeds("journalctl -u home-assistant.service | grep -q 'Home Assistant initialized in'")
+         hass.wait_for_open_port(8123)
