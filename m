@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libinput: 1.19.1 -> 1.19.3
-Date: Sat, 29 Jan 2022 02:36:15 +0000
-Message-ID: <150019.r866834747@nixpkgs.nixlore.dev>
-In-Reply-To: <150019@nixpkgs.nixlore.dev>
-References: <150019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cardinal: init at unstable-2022-01-29
+Date: Sat, 29 Jan 2022 14:21:28 +0000
+Message-ID: <149739.c1024921032@nixpkgs.nixlore.dev>
+In-Reply-To: <149739@nixpkgs.nixlore.dev>
+References: <149739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150019#pullrequestreview-866834747
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149739#issuecomment-1024921032
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 150019 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- sway
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I updated to today's version.
