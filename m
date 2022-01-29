@@ -1,25 +1,36 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osm2pgsql: 1.5.1 -> 1.6.0
-Date: Sat, 29 Jan 2022 12:09:13 +0000
-Message-ID: <157272.r866954366@nixpkgs.nixlore.dev>
-In-Reply-To: <157272@nixpkgs.nixlore.dev>
-References: <157272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qownnotes: 22.1.10.1 -> 22.1.11
+Date: Sat, 29 Jan 2022 12:13:26 +0000
+Message-ID: <157277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157272#pullrequestreview-866954366
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157277
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-:+1: Change LGTM
-:+1: Commit LGTM
-:heavy_check_mark: Builds on NixOS
-:heavy_check_mark: `osm2pgsql --version`, `osm2pgsql --help`, `osm2pgsql --help --verbose` run and seem to work
-:shrug: (I didn't do any tests with actual data and/or actual database, though.)
+Update QOwnNotes to version 22.1.11
 
-:shipit: Ship it!
+###### Things done
 
-Reviewed-by: das-g <das-g@users.noreply.github.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157277
+base-commit: 5cf5cad0da6244da30be1b6da2ff3d44b6f3ebe5
