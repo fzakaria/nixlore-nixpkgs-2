@@ -1,134 +1,342 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/systemd: Add reloadTriggers to services
-Date: Sat, 29 Jan 2022 23:52:25 +0000
-Message-ID: <157329.patch.b5b3ee4f7884@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/switch-test: Test the unit file parser and reloads
+Date: Sat, 29 Jan 2022 23:52:26 +0000
+Message-ID: <157329.patch.1c1f8c59e135@nixpkgs.nixlore.dev>
 In-Reply-To: <157329@nixpkgs.nixlore.dev>
 References: <157329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329/commits/b5b3ee4f7884bf70c04f325e043fe76843b5eacd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329/commits/1c1f8c59e13590b13e51f829cdb6c98d47d13e7c
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../from_md/release-notes/rl-2205.section.xml   | 17 +++++++++++++++++
- .../doc/manual/release-notes/rl-2205.section.md |  3 +++
- nixos/lib/systemd-unit-options.nix              | 16 ++++++++++++++++
- nixos/modules/system/boot/systemd.nix           |  5 +++++
- 4 files changed, 41 insertions(+)
+ nixos/tests/switch-test.nix | 247 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 241 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 04bb7ec12d3e..811702f5e52f 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -42,6 +42,14 @@
-           upgrade notes</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          systemd services can now set
-+          <link linkend="opt-systemd.services">systemd.services.&lt;name&gt;.reloadTriggers</link>
-+          instead of <literal>reloadIfChanged</literal> for a more
-+          granular distinction between reloads and restarts.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-22.05-new-services">
-@@ -550,6 +558,15 @@
-               honors <literal>restartIfChanged</literal> and
-               <literal>reloadIfChanged</literal> of the units.
-             </para>
-+            <itemizedlist spacing="compact">
-+              <listitem>
-+                <para>
-+                  Preferring to reload instead of restarting can still
-+                  be achieved using
-+                  <literal>/run/nixos/activation-reload-list</literal>.
-+                </para>
-+              </listitem>
-+            </itemizedlist>
-           </listitem>
-           <listitem>
-             <para>
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index a2e8038ae1f8..fca37420977e 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -17,6 +17,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-   Migrations may take a while, see the [changelog](https://docs.mattermost.com/install/self-managed-changelog.html#release-v6-3-extended-support-release)
-   and [important upgrade notes](https://docs.mattermost.com/upgrade/important-upgrade-notes.html).
+diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+index 8e425f0f8779..3357d83342de 100644
+--- a/nixos/tests/switch-test.nix
++++ b/nixos/tests/switch-test.nix
+@@ -18,6 +18,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+               Type = "oneshot";
+               RemainAfterExit = true;
+               ExecStart = "${pkgs.coreutils}/bin/true";
++              ExecReload = "${pkgs.coreutils}/bin/true";
+             };
+           };
+         };
+@@ -70,6 +71,80 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+           };
+         };
  
-+- systemd services can now set [systemd.services.\<name\>.reloadTriggers](#opt-systemd.services) instead of `reloadIfChanged` for a more granular distinction between reloads and restarts.
++        simpleServiceWithExtraSection.configuration = {
++          imports = [ simpleServiceNostop.configuration ];
++          systemd.packages = [ (pkgs.writeTextFile {
++            name = "systemd-extra-section";
++            destination = "/etc/systemd/system/test.service";
++            text = ''
++              [X-Test]
++              X-Test-Value=a
++            '';
++          }) ];
++        };
 +
- ## New Services {#sec-release-22.05-new-services}
- 
- - [aesmd](https://github.com/intel/linux-sgx#install-the-intelr-sgx-psw), the Intel SGX Architectural Enclave Service Manager. Available as [services.aesmd](#opt-services.aesmd.enable).
-@@ -179,6 +181,7 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - `switch-to-configuration` (the script that is run when running `nixos-rebuild switch` for example) has been reworked
-     * The interface that allows activation scripts to restart units has been streamlined. Restarting and reloading is now done by a single file `/run/nixos/activation-restart-list` that honors `restartIfChanged` and `reloadIfChanged` of the units.
-+        * Preferring to reload instead of restarting can still be achieved using `/run/nixos/activation-reload-list`.
-     * The script now uses a proper ini-file parser to parse systemd units. Some values are now only searched in one section instead of in the entire unit. This is only relevant for units that don't use the NixOS systemd moule.
-         * `RefuseManualStop`, `X-OnlyManualStart`, `X-StopOnRemoval`, `X-StopOnReconfiguration` are only searched in the `[Unit]` section
-         * `X-ReloadIfChanged`, `X-RestartIfChanged`, `X-StopIfChanged` are only searched in the `[Service]` section
-diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
-index 520f2e982a26..8029ba0e3f6c 100644
---- a/nixos/lib/systemd-unit-options.nix
-+++ b/nixos/lib/systemd-unit-options.nix
-@@ -201,6 +201,17 @@ in rec {
-       '';
-     };
- 
-+    reloadTriggers = mkOption {
-+      default = [];
-+      type = types.listOf unitOption;
-+      description = ''
-+        An arbitrary list of items such as derivations.  If any item
-+        in the list changes between reconfigurations, the service will
-+        be reloaded.  If anything but a reload trigger changes in the
-+        unit file, the unit will be restarted instead.
-+      '';
-+    };
++        simpleServiceWithExtraSectionOtherName.configuration = {
++          imports = [ simpleServiceNostop.configuration ];
++          systemd.packages = [ (pkgs.writeTextFile {
++            name = "systemd-extra-section";
++            destination = "/etc/systemd/system/test.service";
++            text = ''
++              [X-Test2]
++              X-Test-Value=a
++            '';
++          }) ];
++        };
 +
-     onFailure = mkOption {
-       default = [];
-       type = types.listOf unitNameType;
-@@ -338,6 +349,11 @@ in rec {
-         configuration switch if its definition has changed.  If
-         enabled, the value of <option>restartIfChanged</option> is
-         ignored.
++        simpleServiceWithInstallSection.configuration = {
++          imports = [ simpleServiceNostop.configuration ];
++          systemd.packages = [ (pkgs.writeTextFile {
++            name = "systemd-extra-section";
++            destination = "/etc/systemd/system/test.service";
++            text = ''
++              [Install]
++              WantedBy=multi-user.target
++            '';
++          }) ];
++        };
 +
-+        This option should not be used anymore in favor of
-+        <option>reloadTriggers</option> which allows more granular
-+        control of when a service is reloaded and when a service
-+        is restarted.
-       '';
-     };
++        simpleServiceWithExtraKey.configuration = {
++          imports = [ simpleServiceNostop.configuration ];
++          systemd.services.test.serviceConfig."X-Test" = "test";
++        };
++
++        simpleServiceWithExtraKeyOtherValue.configuration = {
++          imports = [ simpleServiceNostop.configuration ];
++          systemd.services.test.serviceConfig."X-Test" = "test2";
++        };
++
++        simpleServiceWithExtraKeyOtherName.configuration = {
++          imports = [ simpleServiceNostop.configuration ];
++          systemd.services.test.serviceConfig."X-Test2" = "test";
++        };
++
++        simpleServiceReloadTrigger.configuration = {
++          imports = [ simpleServiceNostop.configuration ];
++          systemd.services.test.reloadTriggers = [ "/dev/null" ];
++        };
++
++        simpleServiceReloadTriggerModified.configuration = {
++          imports = [ simpleServiceNostop.configuration ];
++          systemd.services.test.reloadTriggers = [ "/dev/zero" ];
++        };
++
++        simpleServiceReloadTriggerModifiedAndSomethingElse.configuration = {
++          imports = [ simpleServiceNostop.configuration ];
++          systemd.services.test = {
++            reloadTriggers = [ "/dev/zero" ];
++            serviceConfig."X-Test" = "test";
++          };
++        };
++
++        simpleServiceReloadTriggerModifiedSomethingElse.configuration = {
++          imports = [ simpleServiceNostop.configuration ];
++          systemd.services.test.serviceConfig."X-Test" = "test";
++        };
++
+         restart-and-reload-by-activation-script.configuration = {
+           systemd.services = rec {
+             simple-service = {
+@@ -93,6 +168,17 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+             no-restart-service = simple-service // {
+               restartIfChanged = false;
+             };
++
++            reload-triggers = simple-service // {
++              wantedBy = [ "multi-user.target" ];
++            };
++
++            reload-triggers-and-restart-by-as = simple-service;
++
++            reload-triggers-and-restart = simple-service // {
++              stopIfChanged = false; # easier to check for this
++              wantedBy = [ "multi-user.target" ];
++            };
+           };
  
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 9dcf9eb769f8..1f2dd618698c 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -243,6 +243,8 @@ let
-           { Requisite = toString config.requisite; }
-         // optionalAttrs (config.restartTriggers != [])
-           { X-Restart-Triggers = toString config.restartTriggers; }
-+        // optionalAttrs (config.reloadTriggers != [])
-+          { X-Reload-Triggers = toString config.reloadTriggers; }
-         // optionalAttrs (config.description != "") {
-           Description = config.description; }
-         // optionalAttrs (config.documentation != []) {
-@@ -917,6 +919,9 @@ in
-               (optional hasDeprecated
-                 "Service '${name}.service' uses the attribute 'StartLimitInterval' in the Service section, which is deprecated. See https://github.com/NixOS/nixpkgs/issues/45786."
-               )
-+              (optional (service.reloadIfChanged && service.reloadTriggers != [])
-+                "Service '${name}.service' has both 'reloadIfChanged' and 'reloadTriggers' set. This is probably not what you want, because 'reloadTriggers' behave the same whay as 'restartTriggers' if 'reloadIfChanged' is set."
-+              )
-             ]
-         )
-         cfg.services
+           system.activationScripts.restart-and-reload-test = {
+@@ -101,19 +187,33 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+             text = ''
+               if [ "$NIXOS_ACTION" = dry-activate ]; then
+                 f=/run/nixos/dry-activation-restart-list
++                g=/run/nixos/dry-activation-reload-list
+               else
+                 f=/run/nixos/activation-restart-list
++                g=/run/nixos/activation-reload-list
+               fi
+               cat <<EOF >> "$f"
+               simple-service.service
+               simple-restart-service.service
+               simple-reload-service.service
+               no-restart-service.service
++              reload-triggers-and-restart-by-as.service
++              EOF
++
++              cat <<EOF >> "$g"
++              reload-triggers.service
++              reload-triggers-and-restart-by-as.service
++              reload-triggers-and-restart.service
+               EOF
+             '';
+           };
+         };
+ 
++        restart-and-reload-by-activation-script-modified.configuration = {
++          imports = [ restart-and-reload-by-activation-script.configuration ];
++          systemd.services.reload-triggers-and-restart.serviceConfig.X-Modified = "test";
++        };
++
+         mount.configuration = {
+           systemd.mounts = [
+             {
+@@ -241,6 +341,8 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+             raise Exception(f"Unexpected string '{needle}' was found")
+ 
+ 
++    machine.wait_for_unit("multi-user.target")
++
+     machine.succeed(
+         "${stderrRunner} ${originalSystem}/bin/switch-to-configuration test"
+     )
+@@ -379,6 +481,130 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+         assert_contains(out, "Main PID:")  # output of systemctl
+         assert_lacks(out, "as well:")
+ 
++    with subtest("unit file parser"):
++        # Switch to a well-known state
++        switch_to_specialisation("${machine}", "simpleServiceNostop")
++
++        # Add a section
++        out = switch_to_specialisation("${machine}", "simpleServiceWithExtraSection")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_contains(out, "\nrestarting the following units: test.service\n")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
++        # Rename it
++        out = switch_to_specialisation("${machine}", "simpleServiceWithExtraSectionOtherName")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_contains(out, "\nrestarting the following units: test.service\n")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
++        # Remove it
++        out = switch_to_specialisation("${machine}", "simpleServiceNostop")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_contains(out, "\nrestarting the following units: test.service\n")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
++        # [Install] section is ignored
++        out = switch_to_specialisation("${machine}", "simpleServiceWithInstallSection")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_lacks(out, "\nrestarting the following units:")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
++        # Add a key
++        out = switch_to_specialisation("${machine}", "simpleServiceWithExtraKey")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_contains(out, "\nrestarting the following units: test.service\n")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
++        # Change its value
++        out = switch_to_specialisation("${machine}", "simpleServiceWithExtraKeyOtherValue")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_contains(out, "\nrestarting the following units: test.service\n")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
++        # Rename it
++        out = switch_to_specialisation("${machine}", "simpleServiceWithExtraKeyOtherName")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_contains(out, "\nrestarting the following units: test.service\n")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
++        # Remove it
++        out = switch_to_specialisation("${machine}", "simpleServiceNostop")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_contains(out, "\nrestarting the following units: test.service\n")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
++        # Add a reload trigger
++        out = switch_to_specialisation("${machine}", "simpleServiceReloadTrigger")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_contains(out, "reloading the following units: test.service\n")
++        assert_lacks(out, "\nrestarting the following units:")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
++        # Modify the reload trigger
++        out = switch_to_specialisation("${machine}", "simpleServiceReloadTriggerModified")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_contains(out, "reloading the following units: test.service\n")
++        assert_lacks(out, "\nrestarting the following units:")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
++        # Modify the reload trigger and something else
++        out = switch_to_specialisation("${machine}", "simpleServiceReloadTriggerModifiedAndSomethingElse")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_contains(out, "\nrestarting the following units: test.service\n")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
++        # Remove the reload trigger
++        out = switch_to_specialisation("${machine}", "simpleServiceReloadTriggerModifiedSomethingElse")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_lacks(out, "\nrestarting the following units:")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        assert_lacks(out, "as well:")
++
+     with subtest("restart and reload by activation script"):
+         switch_to_specialisation("${machine}", "simpleServiceNorestart")
+         out = switch_to_specialisation("${machine}", "restart-and-reload-by-activation-script")
+@@ -386,23 +612,32 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+         assert_lacks(out, "NOT restarting the following changed units:")
+         assert_lacks(out, "reloading the following units:")
+         assert_lacks(out, "restarting the following units:")
+-        assert_contains(out, "\nstarting the following units: no-restart-service.service, simple-reload-service.service, simple-restart-service.service, simple-service.service\n")
++        assert_contains(out, "\nstarting the following units: no-restart-service.service, reload-triggers-and-restart-by-as.service, simple-reload-service.service, simple-restart-service.service, simple-service.service\n")
+         assert_lacks(out, "as well:")
+         # Switch to the same system where the example services get restarted
+-        # by the activation script
++        # and reloaded by the activation script
+         out = switch_to_specialisation("${machine}", "restart-and-reload-by-activation-script")
+         assert_lacks(out, "stopping the following units:")
+         assert_lacks(out, "NOT restarting the following changed units:")
+-        assert_contains(out, "reloading the following units: simple-reload-service.service\n")
+-        assert_contains(out, "restarting the following units: simple-restart-service.service, simple-service.service\n")
++        assert_contains(out, "reloading the following units: reload-triggers-and-restart.service, reload-triggers.service, simple-reload-service.service\n")
++        assert_contains(out, "restarting the following units: reload-triggers-and-restart-by-as.service, simple-restart-service.service, simple-service.service\n")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "as well:")
++        # Switch to the same system and see if the service gets restarted when it's modified
++        # while the fact that it's supposed to be reloaded by the activation script is ignored.
++        out = switch_to_specialisation("${machine}", "restart-and-reload-by-activation-script-modified")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_contains(out, "reloading the following units: reload-triggers.service, simple-reload-service.service\n")
++        assert_contains(out, "restarting the following units: reload-triggers-and-restart-by-as.service, reload-triggers-and-restart.service, simple-restart-service.service, simple-service.service\n")
+         assert_lacks(out, "\nstarting the following units:")
+         assert_lacks(out, "as well:")
+         # The same, but in dry mode
+         out = switch_to_specialisation("${machine}", "restart-and-reload-by-activation-script", action="dry-activate")
+         assert_lacks(out, "would stop the following units:")
+         assert_lacks(out, "would NOT stop the following changed units:")
+-        assert_contains(out, "would reload the following units: simple-reload-service.service\n")
+-        assert_contains(out, "would restart the following units: simple-restart-service.service, simple-service.service\n")
++        assert_contains(out, "would reload the following units: reload-triggers.service, simple-reload-service.service\n")
++        assert_contains(out, "would restart the following units: reload-triggers-and-restart-by-as.service, reload-triggers-and-restart.service, simple-restart-service.service, simple-service.service\n")
+         assert_lacks(out, "\nwould start the following units:")
+         assert_lacks(out, "as well:")
+ 
