@@ -1,33 +1,33 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] lazarus-qt: disable parallel build
-Date: Sat, 29 Jan 2022 10:50:28 +0000
-Message-ID: <157264.patch.32e714161b74@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] hylafaxplus: disable parallel build
+Date: Sat, 29 Jan 2022 10:50:29 +0000
+Message-ID: <157264.patch.3a1c21cd5b6c@nixpkgs.nixlore.dev>
 In-Reply-To: <157264@nixpkgs.nixlore.dev>
 References: <157264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157264/commits/32e714161b7478944b089e301739b8bc0dfdf02d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157264/commits/3a1c21cd5b6c5ba8c79fa1a3fc10a416644895bd
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/fpc/lazarus.nix | 4 ++++
+ pkgs/servers/hylafaxplus/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
-index 5cd0609960df..5ddaa7c429f2 100644
---- a/pkgs/development/compilers/fpc/lazarus.nix
-+++ b/pkgs/development/compilers/fpc/lazarus.nix
-@@ -45,6 +45,10 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optionals withQt [ libqt5pas qtbase ];
- 
+diff --git a/pkgs/servers/hylafaxplus/default.nix b/pkgs/servers/hylafaxplus/default.nix
+index 00dfd7c48176..1731da358768 100644
+--- a/pkgs/servers/hylafaxplus/default.nix
++++ b/pkgs/servers/hylafaxplus/default.nix
+@@ -87,6 +87,10 @@ stdenv.mkDerivation {
+     openldap  # optional
+     pam  # optional
+   ];
 +  # Disable parallel build, errors:
-+  #  Fatal: (1018) Compilation aborted
++  #  *** No rule to make target '../util/libfaxutil.so.7.0.4', needed by 'faxmsg'.  Stop.
 +  enableParallelBuilding = false;
 +
-   nativeBuildInputs = [
-     makeWrapper
-   ] ++ lib.optional withQt wrapQtAppsHook;
+   postPatch = ". ${postPatch}";
+   dontAddPrefix = true;
+   postInstall = ". ${postInstall}";
