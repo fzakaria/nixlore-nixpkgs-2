@@ -1,27 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btdu: init at 0.3.1
-Date: Sat, 29 Jan 2022 14:24:38 +0000
-Message-ID: <157197.rc795059654@nixpkgs.nixlore.dev>
-In-Reply-To: <157197.rc795051813@nixpkgs.nixlore.dev>
-References: <157197@nixpkgs.nixlore.dev> <157197.rc795051813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CPANChecksums: 2.12 -> 2.14
+Date: Sat, 29 Jan 2022 16:04:31 +0000
+Message-ID: <157174.r866980036@nixpkgs.nixlore.dev>
+In-Reply-To: <157174@nixpkgs.nixlore.dev>
+References: <157174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157197#discussion_r795059654
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157174#pullrequestreview-866980036
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/btdu/default.nix b/pkgs/tools/misc/btdu/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    sourceRoot = ".";
-> +
-> +    postUnpack = ''
-> +      mv ae-${_d_ae_ver} "ae"
-> +    '';
-> +
-> +
-> +    nativeBuildInputs = [ ldc dub gdc dtools dmd ncurses ];
+Approved.
 
-buildInputs and nativeBuildInputs are the same except in some situations like cross-compilation for backward compatibility. To see the real behavior, set `strictDeps = true`.
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
