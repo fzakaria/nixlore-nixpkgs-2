@@ -1,46 +1,20 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions: makeExtensible
-Date: Sat, 29 Jan 2022 00:17:27 +0000
-Message-ID: <157211.patch.269b51570319@nixpkgs.nixlore.dev>
-In-Reply-To: <157211@nixpkgs.nixlore.dev>
-References: <157211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] prometheus-postgres-exporter: 0.10.0 -> 0.10.1
+Date: Sat, 29 Jan 2022 00:18:49 +0000
+Message-ID: <157212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157211/commits/269b51570319d9f779fc74a12ff855b17768aca9
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157212
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #157203.
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 490ddcc53bf9..51f09e5dc437 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -34,7 +34,7 @@ let
-         boehmgc = boehmgc-nix;
-         aws-sdk-cpp = aws-sdk-cpp-nix;
-       };
--in rec {
-+in lib.makeExtensible (self: {
-   nix_2_3 = (common rec {
-     version = "2.3.16";
-     src = fetchurl {
-@@ -63,7 +63,7 @@ in rec {
-   };
- 
-   # FIXME: nix_2_6 is broken on aarch64-darwin for now.
--  stable = nix_2_5;
-+  stable = self.nix_2_5;
- 
-   unstable = lib.lowPrio (common rec {
-     version = "2.7";
-@@ -75,4 +75,4 @@ in rec {
-       sha256 = "sha256-aOM9MPNlnWNMobx4CuD4JIXH2poRlG8AKkuxY7FysWg=";
-     };
-   });
--}
-+})
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157212
+base-commit: 2d3d6d2550fbefd3038dcace2858ec128b368580
