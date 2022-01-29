@@ -1,40 +1,78 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/66] Merge #156541: util-linux: 2.37.2 -> 2.37.3 (into staging)
-Date: Sat, 29 Jan 2022 00:56:57 +0000
-Message-ID: <157215.patch.d7a004f4b5a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/66] Merge #154825: python3Packages.{pillow,imageio}: security updates
+Date: Sat, 29 Jan 2022 00:56:58 +0000
+Message-ID: <157215.patch.76b70d0c4676@nixpkgs.nixlore.dev>
 In-Reply-To: <157215@nixpkgs.nixlore.dev>
 References: <157215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/d7a004f4b5a3882c97f3b1e2d2a9f8971d5f70b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/76b70d0c4676ed1ccccd173727ac7c8203141442
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two CVEs get fixed, no other changes:
-https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.37/v2.37.3-ReleaseNotes
-
-(cherry picked from commit b04e17c5d647e5ce5e67fb3e2fe0ad7e9865f9b4)
+(cherry picked from commit d6374a376b78fc0fecdcacb5ee8616981d503a0c)
 ---
- pkgs/os-specific/linux/util-linux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/imageio/default.nix | 14 ++++++++++++--
+ pkgs/development/python-modules/pillow/default.nix |  4 ++--
+ 2 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index afdf335e1b40..8485565e0a88 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
+index 0a97a27d17f8..5727b52755a6 100644
+--- a/pkgs/development/python-modules/imageio/default.nix
++++ b/pkgs/development/python-modules/imageio/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , isPy27
+ , fetchPypi
++, fetchpatch
+ , imageio-ffmpeg
+ , numpy
+ , pillow
+@@ -12,14 +13,23 @@
  
- stdenv.mkDerivation rec {
-   pname = "util-linux";
--  version = "2.37.2";
-+  version = "2.37.3";
+ buildPythonPackage rec {
+   pname = "imageio";
+-  version = "2.13.2";
++  version = "2.13.5";
+   disabled = isPy27;
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-agdkwarn+2B++KbdLA9sR9Xl/SeqCIIKuq2ewU4o6dk=";
-+    sha256 = "sha256-WQxZLljNa/OFGctGevBc5qGrGAQOPjQY8kvPsvVfl3Y=";
+   src = fetchPypi {
+-    sha256 = "5b7a55d07de88a2fd70f18a1608ca05ba2b55596a942fb2c390240201009a6c3";
++    sha256 = "0gc41aiz2i0napk1y00v9bgb4m7dd21sz3lghfm6w6s0ivjjpv67";
+     inherit pname version;
    };
  
-   patches = [
++  patches = [
++    # already present in master, remove on next bump
++    (fetchpatch {
++      name = "pillow-9-gif-rgba.patch";
++      url = "https://github.com/imageio/imageio/commit/836b7a9b077a96de8adab5b67ea53b1292048275.patch";
++      sha256 = "0rlyppa4w16n6qn5hr4wrg8xiy7ifs8c5dhmq8a9yncypx87glpv";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     imageio-ffmpeg
+     numpy
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index e0f29d366e10..57b085a54051 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -5,13 +5,13 @@
+ 
+ import ./generic.nix (rec {
+   pname = "Pillow";
+-  version = "8.4.0";
++  version = "9.0.0";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b8e2f83c56e141920c39464b852de3719dfbfb6e3c99a2d8da0edf4fb33176ed";
++    sha256 = "0gjry0yqryd2678sm47jhdnbghzxn5wk8pgyaqwr4qi7x5ijjvpf";
+   };
+ 
+   meta = with lib; {
