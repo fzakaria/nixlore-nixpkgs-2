@@ -1,33 +1,32 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] alliance: disable parallel build
-Date: Sat, 29 Jan 2022 10:50:30 +0000
-Message-ID: <157264.patch.a43431f37677@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] patchutils: disable parallel build
+Date: Sat, 29 Jan 2022 10:50:31 +0000
+Message-ID: <157264.patch.91b63fa2086a@nixpkgs.nixlore.dev>
 In-Reply-To: <157264@nixpkgs.nixlore.dev>
 References: <157264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157264/commits/a43431f376778b47a3976d3c8cf29eaeb26ad376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157264/commits/91b63fa2086a3fc496694de091316ced51c0cb6d
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/electronics/alliance/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/text/patchutils/generic.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/science/electronics/alliance/default.nix b/pkgs/applications/science/electronics/alliance/default.nix
-index 909a3ec767c6..cf135b9469a7 100644
---- a/pkgs/applications/science/electronics/alliance/default.nix
-+++ b/pkgs/applications/science/electronics/alliance/default.nix
-@@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ libtool automake autoconf flex ];
-   buildInputs = [ xorgproto motif libX11 libXt libXpm bison ];
+diff --git a/pkgs/tools/text/patchutils/generic.nix b/pkgs/tools/text/patchutils/generic.nix
+index 923dd06d1826..d1cd4334e119 100644
+--- a/pkgs/tools/text/patchutils/generic.nix
++++ b/pkgs/tools/text/patchutils/generic.nix
+@@ -15,6 +15,9 @@ stdenv.mkDerivation rec {
+   buildInputs = [ perl ] ++ extraBuildInputs;
+   hardeningDisable = [ "format" ];
  
-+  # Disable parallel build, errors:
-+  #  ./pat_decl_y.y:736:5: error: expected '=', ...
++  # tests fail when building in parallel
 +  enableParallelBuilding = false;
 +
-   ALLIANCE_TOP = placeholder "out";
- 
-   configureFlags = [
+   postInstall = ''
+     for bin in $out/bin/{splitdiff,rediff,editdiff,dehtmldiff}; do
+       wrapProgram "$bin" \
