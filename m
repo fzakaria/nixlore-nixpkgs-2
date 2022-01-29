@@ -1,41 +1,56 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powerdns: 4.3.1 -> 4.5.3
-Date: Sat, 29 Jan 2022 23:44:58 +0000
-Message-ID: <157328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powerdns: 4.3.1 -> 4.5.3
+Date: Sat, 29 Jan 2022 23:44:59 +0000
+Message-ID: <157328.patch.3fb12a2238ec@nixpkgs.nixlore.dev>
+In-Reply-To: <157328@nixpkgs.nixlore.dev>
+References: <157328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157328/commits/3fb12a2238ec56feeb84b186f3e6c1a4c5819f81
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-upstream releases. no more `mysql57`.
-
-draft because it breaks the test.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157328
-base-commit: cfeee25aa99e6c4e302298bfd0dfb066b9256d5b
+ pkgs/servers/dns/powerdns/default.nix | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
+index cc7bb3317fd4..af12c9b1827d 100644
+--- a/pkgs/servers/dns/powerdns/default.nix
++++ b/pkgs/servers/dns/powerdns/default.nix
+@@ -1,28 +1,20 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pkg-config, nixosTests
++{ lib, stdenv, fetchurl, pkg-config, nixosTests
+ , boost, libyamlcpp, libsodium, sqlite, protobuf, openssl, systemd
+-, mysql57, postgresql, lua, openldap, geoip, curl, unixODBC
++, mariadb-connector-c, postgresql, lua, openldap, geoip, curl, unixODBC
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "powerdns";
+-  version = "4.3.1";
++  version = "4.5.3";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-${version}.tar.bz2";
+-    sha256 = "0if27znz528sir52y9i4gcfhdsym7yxiwjgffy9lpscf1426q56m";
++    sha256 = "0kq4if44hw7d08im3k25l2wpm8sa2g3cpmqxd7crnhkyg1lxjq0w";
+   };
+ 
+-  patches = [
+-    (fetchpatch { # remove for >= 4.4.0
+-      name = "gcc-10_undefined-reference.diff";
+-      url = "https://github.com/PowerDNS/pdns/commit/05c9dd77b28.diff";
+-      sha256 = "1m9szbi02h9kcabgw3kb8k9qrb54d34z0qzizrlfiw3hxs6c2zql";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+-    boost mysql57.connector-c postgresql lua openldap sqlite protobuf geoip
++    boost mariadb-connector-c postgresql lua openldap sqlite protobuf geoip
+     libyamlcpp libsodium curl unixODBC openssl systemd
+   ];
+ 
