@@ -1,25 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 8.2.4186 -> 8.2.4227
-Date: Sat, 29 Jan 2022 07:47:16 +0000
-Message-ID: <157048.r866898226@nixpkgs.nixlore.dev>
-In-Reply-To: <157048@nixpkgs.nixlore.dev>
-References: <157048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add headscale module
+Date: Sat, 29 Jan 2022 11:31:30 +0000
+Message-ID: <157046.rc795042574@nixpkgs.nixlore.dev>
+In-Reply-To: <157046.rc794357675@nixpkgs.nixlore.dev>
+References: <157046@nixpkgs.nixlore.dev> <157046.rc794357675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157048#pullrequestreview-866898226
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157046#discussion_r795042574
+X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+> @@ -0,0 +1,462 @@
+> [...]
+> +      };
+> +
+> +      privateKeyFile = mkOption {
+> +        type = types.path;
+> +        description = ''
+> +          Path to private key file, generated automatically if it does not exist.
+> +        '';
+> +      };
 
-LGTM
-
-Result of nixpkgs-review pr 157048 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- byobu
-- faust
-- python3Packages.cmd2
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Yes, it is needed, but it can be rotated "at will" if a user desire. So it will be automatically generated if it doesnt exist.
