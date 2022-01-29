@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable FORTIFY_SOURCE
-Date: Fri, 28 Jan 2022 17:49:57 +0000
-Message-ID: <154370.c1024463824@nixpkgs.nixlore.dev>
-In-Reply-To: <154370@nixpkgs.nixlore.dev>
-References: <154370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yadm: use resholvePackage
+Date: Sat, 29 Jan 2022 01:01:13 +0000
+Message-ID: <154190.rc794974438@nixpkgs.nixlore.dev>
+In-Reply-To: <154190.patch.b253b1566701@nixpkgs.nixlore.dev>
+References: <154190@nixpkgs.nixlore.dev> <154190.patch.b253b1566701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154370#issuecomment-1024463824
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154190#discussion_r794974438
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/version-management/yadm/default.nix b/pkgs/applications/version-management/yadm/default.nix
+> @@ -31,6 +56,72 @@ stdenv.mkDerivation rec {
+> [...]
+> +        "exec" = [ "$YADM_BOOTSTRAP" ]; # yadm bootstrap script
+> +
+> +        # not in nixpkgs
+> +        "$ENVTPL_PROGRAM" = true;
+> +        "$LSB_RELEASE_PROGRAM" = true;
+> +      };
+> +      /*
+> +      TODO: these should be dropped as fast as they can be dealt
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/437
+should be dropped fast ?
+the `as fast as` with a sentence after feels weird to me.
