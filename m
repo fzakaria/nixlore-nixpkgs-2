@@ -1,44 +1,53 @@
-From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
+From: "jakobneufeld" <jakob.n.neufeld@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nuclear: 0.6.6 -> 0.6.17
-Date: Sat, 29 Jan 2022 09:14:04 +0000
-Message-ID: <157251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nuclear: 0.6.6 -> 0.6.17
+Date: Sat, 29 Jan 2022 09:14:05 +0000
+Message-ID: <157251.patch.4b81d31b4e98@nixpkgs.nixlore.dev>
+In-Reply-To: <157251@nixpkgs.nixlore.dev>
+References: <157251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157251/commits/4b81d31b4e9826da38f063becb7d30e3c17af7c0
 X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I updated the nuclear audio player.
-I like it.
-
-###### Things done
-Changed version.
-Changed hash.
-Build works on my nixos x64 machine.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nuclear: 0.6.6 -> 0.6.17
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157251
-base-commit: e901f967eac96f2f757f15f70a73b144babd94ef
+ pkgs/applications/audio/nuclear/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
+index e107f44cf6f1..abc402943c55 100644
+--- a/pkgs/applications/audio/nuclear/default.nix
++++ b/pkgs/applications/audio/nuclear/default.nix
+@@ -1,18 +1,17 @@
+ { appimageTools, lib, fetchurl }:
+ let
+   pname = "nuclear";
+-  version = "0.6.6";
++  version = "0.6.17";
+   name = "${pname}-v${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/nukeop/nuclear/releases/download/v${version}/${name}.AppImage";
+-    sha256 = "0c1335m76fv0wfbk07s8r6ln7zbmlqd66052gqfisakl8a1aafl6";
++    sha256 = "M5nTsAUMItFDb1wd9mGDAnj+PgHMYMYiMtvtlc3GqVk=";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit name src; };
+ in appimageTools.wrapType2 {
+   inherit name src;
+-
+   extraInstallCommands = ''
+     mv $out/bin/${name} $out/bin/${pname}
+ 
+@@ -21,7 +20,7 @@ in appimageTools.wrapType2 {
+       --replace 'Exec=AppRun' 'Exec=${pname}'
+     cp -r ${appimageContents}/usr/share/icons $out/share
+   '';
+-
++  extraPkgs = pkgs: with pkgs; [ wrapGAppsHook ];
+   meta = with lib; {
+     description = "Streaming music player that finds free music for you";
+     homepage = "https://nuclear.js.org/";
