@@ -1,44 +1,23 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.5.4 -> 0.5.7
-Date: Thu, 27 Jan 2022 14:16:39 +0000
-Message-ID: <152790.c1023255761@nixpkgs.nixlore.dev>
-In-Reply-To: <152790@nixpkgs.nixlore.dev>
-References: <152790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CuboCore.packages: 4.2.0 -> 4.3.0
+Date: Sat, 29 Jan 2022 05:36:39 +0000
+Message-ID: <152579.c1024840308@nixpkgs.nixlore.dev>
+In-Reply-To: <152579@nixpkgs.nixlore.dev>
+References: <152579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152790#issuecomment-1023255761
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152579#issuecomment-1024840308
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW here's the derivation I'm using:
-```nix
-logseq = pkgs.stdenv.mkDerivation rec {
-  pname = "logseq";
-  version = "0.5.9";
-  name = "${pname}-${version}";
-  src = pkgs.fetchurl {
-    url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
-    sha256 = "12bkc54wbk9lcfxss94pp4c7ynxrx5hlj8jyc9i4kda0v6yalyp4";
-    name = "${name}.AppImage";
-  };
+> The above 3 packages failed to build on x86_64-linux:
+> 
+> corekeyboard https://logs.nix.ci/?key=nixos/nixpkgs.152579&attempt_id=f5b4c2e6-f423-46b9-9b31-0489d4593cba corepdf https://logs.nix.ci/?key=nixos/nixpkgs.152579&attempt_id=ad9bf2cf-be56-4270-af86-7e12322305d4 corestuff https://logs.nix.ci/?key=nixos/nixpkgs.152579&attempt_id=25998c4d-497e-4ea1-9b22-25a73072dabd
 
-  appimageBin = pkgs.appimageTools.wrapType2 { inherit name src; };
-  appimageContents = pkgs.appimageTools.extract { inherit name src; };
+I did not have a lot of delayed, now I will try to solve the problem, generally strange I kind of when I felt the commote checked all the packages all mischilding.
 
-  dontUnpack = true;
-
-  installPhase = ''
-    mkdir -p $out/bin $out/share/${pname} $out/share/applications
-    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
-    cp -a ${appimageContents}/Logseq.desktop $out/share/applications/${pname}.desktop
-    cp -a ${appimageBin}/bin/${name} $out/bin/${pname}
-
-    substituteInPlace $out/share/applications/${pname}.desktop \
-      --replace Exec=Logseq Exec=${pname} \
-      --replace Icon=Logseq Icon=$out/share/${pname}/resources/app/icons/logseq.png
-  '';
-};
-```
-It fixes https://github.com/logseq/logseq/issues/3132 and https://github.com/logseq/logseq/issues/3131 by using the packaged binary directly instead of trying to be clever with our own electron etc.
+--
+indeed...
+![image](https://user-images.githubusercontent.com/86075850/151650750-8a78d264-6d78-4001-a93c-947913f01ea4.png)
