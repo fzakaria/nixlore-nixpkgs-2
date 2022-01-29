@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.vowpalwabbit: 8.11.0 -> 9.0.0
-Date: Sat, 29 Jan 2022 22:00:39 +0000
-Message-ID: <157271.r867013309@nixpkgs.nixlore.dev>
-In-Reply-To: <157271@nixpkgs.nixlore.dev>
-References: <157271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-hunter: 0.6.4 -> 0.6.5
+Date: Sat, 29 Jan 2022 22:03:07 +0000
+Message-ID: <157308.c1024994977@nixpkgs.nixlore.dev>
+In-Reply-To: <157308@nixpkgs.nixlore.dev>
+References: <157308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157271#pullrequestreview-867013309
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157308#issuecomment-1024994977
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 157308` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
+  1 package built:
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+- kube-hunter
