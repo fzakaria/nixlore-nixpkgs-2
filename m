@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.policy-sentry: 0.11.19 -> 0.12.0
-Date: Sat, 29 Jan 2022 22:40:31 +0000
-Message-ID: <157078.merged.1643496031@nixpkgs.nixlore.dev>
-In-Reply-To: <157078@nixpkgs.nixlore.dev>
-References: <157078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CPAN: 2.28 -> 2.29
+Date: Sat, 29 Jan 2022 22:41:19 +0000
+Message-ID: <157176.merged.1643496079@nixpkgs.nixlore.dev>
+In-Reply-To: <157176@nixpkgs.nixlore.dev>
+References: <157176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157078
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157176
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47ed20731bc7ea4a8bf3b5c906a3a8b46d34c4a5.
+Merged into master as e674a18cadfc1f564fc443b8c35e693acb9490e4.
