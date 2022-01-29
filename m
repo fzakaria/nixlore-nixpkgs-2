@@ -1,34 +1,28 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/66] python39Packages.cffsubr: add pythonImportsCheck, maintainer
-Date: Sat, 29 Jan 2022 00:57:33 +0000
-Message-ID: <157215.patch.764a467e55ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/66] python39Packages.compreffor: add maintainer
+Date: Sat, 29 Jan 2022 00:57:34 +0000
+Message-ID: <157215.patch.9f2d73a5af9d@nixpkgs.nixlore.dev>
 In-Reply-To: <157215@nixpkgs.nixlore.dev>
 References: <157215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/764a467e55eedf16d88e009e2710bc9b53dae098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/9f2d73a5af9d696208a85b0f36ffaf3c7bec9408
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cffsubr/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/compreffor/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/cffsubr/default.nix b/pkgs/development/python-modules/cffsubr/default.nix
-index b833304a326c..0c7e6849b3f1 100644
---- a/pkgs/development/python-modules/cffsubr/default.nix
-+++ b/pkgs/development/python-modules/cffsubr/default.nix
-@@ -29,9 +29,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  pythonImportsCheck = [ "cffsubr" ];
-+
-   meta = with lib; {
-     description = "Standalone CFF subroutinizer based on AFDKO tx";
-     homepage = "https://github.com/adobe-type-tools/cffsubr";
+diff --git a/pkgs/development/python-modules/compreffor/default.nix b/pkgs/development/python-modules/compreffor/default.nix
+index 0d9bfe4fc59b..942773902583 100644
+--- a/pkgs/development/python-modules/compreffor/default.nix
++++ b/pkgs/development/python-modules/compreffor/default.nix
+@@ -40,5 +40,6 @@ buildPythonPackage rec {
+     description = "CFF table subroutinizer for FontTools";
+     homepage = "https://github.com/googlefonts/compreffor";
      license = licenses.asl20;
 +    maintainers = with maintainers; [ jtojnar ];
    };
