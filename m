@@ -1,18 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte: 0.64.2 -> 0.66.2
-Date: Sat, 29 Jan 2022 07:00:00 +0000
-Message-ID: <157223.c1024852167@nixpkgs.nixlore.dev>
-In-Reply-To: <157223@nixpkgs.nixlore.dev>
-References: <157223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garble: Update to v0.5.1 and go1.17
+Date: Sat, 29 Jan 2022 07:02:17 +0000
+Message-ID: <157228.rc795012134@nixpkgs.nixlore.dev>
+In-Reply-To: <157228.patch.a274ccc54905@nixpkgs.nixlore.dev>
+References: <157228@nixpkgs.nixlore.dev> <157228.patch.a274ccc54905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157223#issuecomment-1024852167
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157228#discussion_r795012134
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/142731#commitcomment-58711525
-https://gitlab.gnome.org/GNOME/vte/-/blob/0.66.2/meson.build#L33
+> diff --git a/pkgs/build-support/go/garble.nix b/pkgs/build-support/go/garble.nix
+> @@ -2,25 +2,25 @@
+> [...]
+>  , fetchFromGitHub
+>  , lib
+> +, git
+>  }:
+>  buildGoModule rec {
+>    pname = "garble";
+> -  version = "20200107";
+> +  version = "v0.5.1";
 
-I guess `meson.build:144:0: ERROR: Assert failed: option -std=gnu++20 not supported by gcc` will still happen on aarch64-linux as aarch64-linux is still on gcc9, let's see what ofborg will say about this.
+```suggestion
+  version = "0.5.1";
+```
