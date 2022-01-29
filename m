@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openfortivpn: fix on darwin
-Date: Sat, 29 Jan 2022 02:54:40 +0000
-Message-ID: <142854.rc794988886@nixpkgs.nixlore.dev>
-In-Reply-To: <142854.patch.d087b87ace5e@nixpkgs.nixlore.dev>
-References: <142854@nixpkgs.nixlore.dev> <142854.patch.d087b87ace5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Linux bump default LLVM to 11
+Date: Sat, 29 Jan 2022 21:59:52 +0000
+Message-ID: <142593.c1024994460@nixpkgs.nixlore.dev>
+In-Reply-To: <142593@nixpkgs.nixlore.dev>
+References: <142593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142854#discussion_r794988886
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142593#issuecomment-1024994460
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openfortivpn/default.nix b/pkgs/tools/networking/openfortivpn/default.nix
-> @@ -1,9 +1,12 @@
-> [...]
-> -, systemd ? null }:
-> +, openssl
-> +, ppp
-> +, systemd
-> +}:
->  
->  let
->    withSystemd = stdenv.isLinux && !(systemd == null);
-
-```suggestion
-  withSystemd = stdenv.isLinux;
-```
+My motivation for using the default is an assumption that most things that explicitly specify LLVM 11 probably do so because the default isn't recent enough.
