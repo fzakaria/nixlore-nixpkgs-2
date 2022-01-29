@@ -1,293 +1,134 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/switch-to-configuration: Implement reload support
-Date: Sat, 29 Jan 2022 23:52:24 +0000
-Message-ID: <157329.patch.b9bb1de34121@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/systemd: Add reloadTriggers to services
+Date: Sat, 29 Jan 2022 23:52:25 +0000
+Message-ID: <157329.patch.b5b3ee4f7884@nixpkgs.nixlore.dev>
 In-Reply-To: <157329@nixpkgs.nixlore.dev>
 References: <157329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329/commits/b9bb1de34121312c4c37829b8ee10c81ffd2187a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329/commits/b5b3ee4f7884bf70c04f325e043fe76843b5eacd
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is accomplished by comparing the hashes that the unit files
-contain. By filtering for a special key `X-Reload-Triggers` in the
-`[Unit]` section, we can differentiate between reloads and restarts.
-
-Since activation scripts can request reloads of units as well, more
-checking of this behaviour is implemented. If a unit is to be restarted,
-it's never reloaded as well which would make no sense.
-
-Also removes a useless subroutine and perl dependencies that are
-nowadays handled by the propagated build inputs feature of
-`perl.withPackages`.
 ---
- .../activation/switch-to-configuration.pl     | 161 +++++++++++++++---
- nixos/modules/system/activation/top-level.nix |   2 +-
- 2 files changed, 140 insertions(+), 23 deletions(-)
+ .../from_md/release-notes/rl-2205.section.xml   | 17 +++++++++++++++++
+ .../doc/manual/release-notes/rl-2205.section.md |  3 +++
+ nixos/lib/systemd-unit-options.nix              | 16 ++++++++++++++++
+ nixos/modules/system/boot/systemd.nix           |  5 +++++
+ 4 files changed, 41 insertions(+)
 
-diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-index f2c1cf795d1b..2fe78634d627 100644
---- a/nixos/modules/system/activation/switch-to-configuration.pl
-+++ b/nixos/modules/system/activation/switch-to-configuration.pl
-@@ -2,10 +2,11 @@
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 04bb7ec12d3e..811702f5e52f 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -42,6 +42,14 @@
+           upgrade notes</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          systemd services can now set
++          <link linkend="opt-systemd.services">systemd.services.&lt;name&gt;.reloadTriggers</link>
++          instead of <literal>reloadIfChanged</literal> for a more
++          granular distinction between reloads and restarts.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.05-new-services">
+@@ -550,6 +558,15 @@
+               honors <literal>restartIfChanged</literal> and
+               <literal>reloadIfChanged</literal> of the units.
+             </para>
++            <itemizedlist spacing="compact">
++              <listitem>
++                <para>
++                  Preferring to reload instead of restarting can still
++                  be achieved using
++                  <literal>/run/nixos/activation-reload-list</literal>.
++                </para>
++              </listitem>
++            </itemizedlist>
+           </listitem>
+           <listitem>
+             <para>
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index a2e8038ae1f8..fca37420977e 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -17,6 +17,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+   Migrations may take a while, see the [changelog](https://docs.mattermost.com/install/self-managed-changelog.html#release-v6-3-extended-support-release)
+   and [important upgrade notes](https://docs.mattermost.com/upgrade/important-upgrade-notes.html).
  
- use strict;
- use warnings;
-+use Array::Compare;
- use Config::IniFiles;
- use File::Path qw(make_path);
- use File::Basename;
--use File::Slurp;
-+use File::Slurp qw(read_file write_file edit_file);
- use Net::DBus;
- use Sys::Syslog qw(:standard :macros);
- use Cwd 'abs_path';
-@@ -20,12 +21,19 @@ my $restartListFile = "/run/nixos/restart-list";
- my $reloadListFile = "/run/nixos/reload-list";
- 
- # Parse restart/reload requests by the activation script.
--# Activation scripts may write newline-separated units to this
-+# Activation scripts may write newline-separated units to the restart
- # file and switch-to-configuration will handle them. While
- # `stopIfChanged = true` is ignored, switch-to-configuration will
- # handle `restartIfChanged = false` and `reloadIfChanged = true`.
-+# This is the same as specifying a restart trigger in the NixOS module.
-+#
-+# The reload file asks the script to reload a unit. This is the same as
-+# specifying a reload trigger in the NixOS module and can be ignored if
-+# the unit is restarted in this activation.
- my $restartByActivationFile = "/run/nixos/activation-restart-list";
-+my $reloadByActivationFile = "/run/nixos/activation-reload-list";
- my $dryRestartByActivationFile = "/run/nixos/dry-activation-restart-list";
-+my $dryReloadByActivationFile = "/run/nixos/dry-activation-reload-list";
- 
- make_path("/run/nixos", { mode => oct(755) });
- 
-@@ -196,12 +204,88 @@ sub recordUnit {
-     write_file($fn, { append => 1 }, "$unit\n") if $action ne "dry-activate";
- }
- 
--# As a fingerprint for determining whether a unit has changed, we use
--# its absolute path. If it has an override file, we append *its*
--# absolute path as well.
--sub fingerprintUnit {
--    my ($s) = @_;
--    return abs_path($s) . (-f "${s}.d/overrides.conf" ? " " . abs_path "${s}.d/overrides.conf" : "");
-+# The opposite of recordUnit, removes a unit name from a file
-+sub unrecord_unit {
-+    my ($fn, $unit) = @_;
-+    edit_file { s/^$unit\n//msx } $fn if $action ne "dry-activate";
-+}
++- systemd services can now set [systemd.services.\<name\>.reloadTriggers](#opt-systemd.services) instead of `reloadIfChanged` for a more granular distinction between reloads and restarts.
 +
-+# Compare the contents of two unit files and return whether the unit
-+# needs to be restarted or reloaded. If the units differ, the service
-+# is restarted unless the only difference is `X-Reload-Triggers` in the
-+# `Unit` section. If this is the only modification, the unit is reloaded
-+# instead of restarted.
-+# Returns:
-+# - 0 if the units are equal
-+# - 1 if the units are different and a restart action is required
-+# - 2 if the units are different and a reload action is required
-+sub compare_units {
-+    my ($old_unit, $new_unit) = @_;
-+    my $comp = Array::Compare->new;
-+    my $ret = 0;
+ ## New Services {#sec-release-22.05-new-services}
+ 
+ - [aesmd](https://github.com/intel/linux-sgx#install-the-intelr-sgx-psw), the Intel SGX Architectural Enclave Service Manager. Available as [services.aesmd](#opt-services.aesmd.enable).
+@@ -179,6 +181,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - `switch-to-configuration` (the script that is run when running `nixos-rebuild switch` for example) has been reworked
+     * The interface that allows activation scripts to restart units has been streamlined. Restarting and reloading is now done by a single file `/run/nixos/activation-restart-list` that honors `restartIfChanged` and `reloadIfChanged` of the units.
++        * Preferring to reload instead of restarting can still be achieved using `/run/nixos/activation-reload-list`.
+     * The script now uses a proper ini-file parser to parse systemd units. Some values are now only searched in one section instead of in the entire unit. This is only relevant for units that don't use the NixOS systemd moule.
+         * `RefuseManualStop`, `X-OnlyManualStart`, `X-StopOnRemoval`, `X-StopOnReconfiguration` are only searched in the `[Unit]` section
+         * `X-ReloadIfChanged`, `X-RestartIfChanged`, `X-StopIfChanged` are only searched in the `[Service]` section
+diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+index 520f2e982a26..8029ba0e3f6c 100644
+--- a/nixos/lib/systemd-unit-options.nix
++++ b/nixos/lib/systemd-unit-options.nix
+@@ -201,6 +201,17 @@ in rec {
+       '';
+     };
+ 
++    reloadTriggers = mkOption {
++      default = [];
++      type = types.listOf unitOption;
++      description = ''
++        An arbitrary list of items such as derivations.  If any item
++        in the list changes between reconfigurations, the service will
++        be reloaded.  If anything but a reload trigger changes in the
++        unit file, the unit will be restarted instead.
++      '';
++    };
 +
-+    # Comparison hash for the sections
-+    my %section_cmp = map { $_ => 1 } keys %{$new_unit};
-+    # Iterate over the sections
-+    foreach my $section_name (keys %{$old_unit}) {
-+        # Missing section in the new unit?
-+        if (not exists $section_cmp{$section_name}) {
-+            if ($section_name eq 'Unit' and %{$old_unit->{'Unit'}} == 1 and defined(%{$old_unit->{'Unit'}}{'X-Reload-Triggers'})) {
-+                # If a new [Unit] section was removed that only contained X-Reload-Triggers,
-+                # do nothing.
-+                next;
-+            } else {
-+                return 1;
-+            }
-+        }
-+        delete $section_cmp{$section_name};
-+        # Comparison hash for the section contents
-+        my %ini_cmp = map { $_ => 1 } keys %{$new_unit->{$section_name}};
-+        # Iterate over the keys of the section
-+        foreach my $ini_key (keys %{$old_unit->{$section_name}}) {
-+            delete $ini_cmp{$ini_key};
-+            my @old_value = @{$old_unit->{$section_name}{$ini_key}};
-+            # If the key is missing in the new unit, they are different...
-+            if (not $new_unit->{$section_name}{$ini_key}) {
-+                # ... unless the key that is now missing was the reload trigger
-+                if ($section_name eq 'Unit' and $ini_key eq 'X-Reload-Triggers') {
-+                    next;
-+                }
-+                return 1;
-+            }
-+            my @new_value = @{$new_unit->{$section_name}{$ini_key}};
-+            # If the contents are different, the units are different
-+            if (not $comp->compare(\@old_value, \@new_value)) {
-+                # Check if only the reload triggers changed
-+                if ($section_name eq 'Unit' and $ini_key eq 'X-Reload-Triggers') {
-+                    $ret = 2;
-+                } else {
-+                    return 1;
-+                }
-+            }
-+        }
-+        # A key was introduced that was missing in the old unit
-+        if (%ini_cmp) {
-+            if ($section_name eq 'Unit' and %ini_cmp == 1 and defined($ini_cmp{'X-Reload-Triggers'})) {
-+                # If the newly introduced key was the reload triggers, reload the unit
-+                $ret = 2;
-+            } else {
-+                return 1;
-+            }
-+        };
-+    }
-+    # A section was introduced that was missing in the old unit
-+    if (%section_cmp) {
-+        if (%section_cmp == 1 and defined($section_cmp{'Unit'}) and %{$new_unit->{'Unit'}} == 1 and defined(%{$new_unit->{'Unit'}}{'X-Reload-Triggers'})) {
-+            # If a new [Unit] section was introduced that only contains X-Reload-Triggers,
-+            # reload instead of restarting
-+            $ret = 2;
-+        } else {
-+            return 1;
-+        }
-+    }
+     onFailure = mkOption {
+       default = [];
+       type = types.listOf unitNameType;
+@@ -338,6 +349,11 @@ in rec {
+         configuration switch if its definition has changed.  If
+         enabled, the value of <option>restartIfChanged</option> is
+         ignored.
 +
-+    return $ret;
- }
++        This option should not be used anymore in favor of
++        <option>reloadTriggers</option> which allows more granular
++        control of when a service is reloaded and when a service
++        is restarted.
+       '';
+     };
  
- sub handleModifiedUnit {
-@@ -224,7 +308,7 @@ sub handleModifiedUnit {
-         # More details: https://github.com/NixOS/nixpkgs/issues/74899#issuecomment-981142430
-     } else {
-         my %unitInfo = $newUnitInfo ? %{$newUnitInfo} : parseUnit($newUnitFile);
--        if (parseSystemdBool(\%unitInfo, "Service", "X-ReloadIfChanged", 0)) {
-+        if (parseSystemdBool(\%unitInfo, "Service", "X-ReloadIfChanged", 0) and not $unitsToRestart->{$unit} and not $unitsToStop->{$unit}) {
-             $unitsToReload->{$unit} = 1;
-             recordUnit($reloadListFile, $unit);
-         }
-@@ -238,6 +322,11 @@ sub handleModifiedUnit {
-                 # stopped and started.
-                 $unitsToRestart->{$unit} = 1;
-                 recordUnit($restartListFile, $unit);
-+                # Remove from units to reload so we don't restart and reload
-+                if ($unitsToReload->{$unit}) {
-+                    delete $unitsToReload->{$unit};
-+                    unrecord_unit($reloadListFile, $unit);
-+                }
-             } else {
-                 # If this unit is socket-activated, then stop the
-                 # socket unit(s) as well, and restart the
-@@ -258,6 +347,11 @@ sub handleModifiedUnit {
-                                 recordUnit($startListFile, $socket);
-                                 $socketActivated = 1;
-                             }
-+                            # Remove from units to reload so we don't restart and reload
-+                            if ($unitsToReload->{$unit}) {
-+                                delete $unitsToReload->{$unit};
-+                                unrecord_unit($reloadListFile, $unit);
-+                            }
-                         }
-                     }
-                 }
-@@ -272,6 +366,11 @@ sub handleModifiedUnit {
-                 }
- 
-                 $unitsToStop->{$unit} = 1;
-+                # Remove from units to reload so we don't restart and reload
-+                if ($unitsToReload->{$unit}) {
-+                    delete $unitsToReload->{$unit};
-+                    unrecord_unit($reloadListFile, $unit);
-+                }
-             }
-         }
-     }
-@@ -348,8 +447,16 @@ while (my ($unit, $state) = each %{$activePrev}) {
-             }
-         }
- 
--        elsif (fingerprintUnit($prevUnitFile) ne fingerprintUnit($newUnitFile)) {
--            handleModifiedUnit($unit, $baseName, $newUnitFile, undef, $activePrev, \%unitsToStop, \%unitsToStart, \%unitsToReload, \%unitsToRestart, \%unitsToSkip);
-+        else {
-+            my %old_unit_info = parseUnit($prevUnitFile);
-+            my %new_unit_info = parseUnit($newUnitFile);
-+            my $diff = compare_units(\%old_unit_info, \%new_unit_info);
-+            if ($diff eq 1) {
-+                handleModifiedUnit($unit, $baseName, $newUnitFile, \%new_unit_info, $activePrev, \%unitsToStop, \%unitsToStart, \%unitsToReload, \%unitsToRestart, \%unitsToSkip);
-+            } elsif ($diff eq 2 and not $unitsToRestart{$unit}) {
-+                $unitsToReload{$unit} = 1;
-+                recordUnit($reloadListFile, $unit);
-+            }
-         }
-     }
- }
-@@ -365,17 +472,6 @@ sub pathToUnitName {
-     return $escaped;
- }
- 
--sub unique {
--    my %seen;
--    my @res;
--    foreach my $name (@_) {
--        next if $seen{$name};
--        $seen{$name} = 1;
--        push @res, $name;
--    }
--    return @res;
--}
--
- # Compare the previous and new fstab to figure out which filesystems
- # need a remount or need to be unmounted.  New filesystems are mounted
- # automatically by starting local-fs.target.  FIXME: might be nicer if
-@@ -477,6 +573,16 @@ if ($action eq "dry-activate") {
-     }
-     unlink($dryRestartByActivationFile);
- 
-+    foreach (split('\n', read_file($dryReloadByActivationFile, err_mode => 'quiet') // "")) {
-+        my $unit = $_;
-+
-+        if (defined($activePrev->{$unit}) and not $unitsToRestart{$unit} and not $unitsToStop{$unit}) {
-+            $unitsToReload{$unit} = 1;
-+            recordUnit($reloadListFile, $unit);
-+        }
-+    }
-+    unlink($dryReloadByActivationFile);
-+
-     print STDERR "would restart systemd\n" if $restartSystemd;
-     print STDERR "would reload the following units: ", join(", ", sort(keys %unitsToReload)), "\n"
-         if scalar(keys %unitsToReload) > 0;
-@@ -534,6 +640,17 @@ foreach (split('\n', read_file($restartByActivationFile, err_mode => 'quiet') //
- # We can remove the file now because it has been propagated to the other restart/reload files
- unlink($restartByActivationFile);
- 
-+foreach (split('\n', read_file($reloadByActivationFile, err_mode => 'quiet') // "")) {
-+    my $unit = $_;
-+
-+    if (defined($activePrev->{$unit}) and not $unitsToRestart{$unit} and not $unitsToStop{$unit}) {
-+        $unitsToReload{$unit} = 1;
-+        recordUnit($reloadListFile, $unit);
-+    }
-+}
-+# We can remove the file now because it has been propagated to the other reload file
-+unlink($reloadByActivationFile);
-+
- # Restart systemd if necessary. Note that this is done using the
- # current version of systemd, just in case the new one has trouble
- # communicating with the running pid 1.
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 9e6ca75b9da4..4745239050b2 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -117,7 +117,7 @@ let
-     configurationName = config.boot.loader.grub.configurationName;
- 
-     # Needed by switch-to-configuration.
--    perl = pkgs.perl.withPackages (p: with p; [ FileSlurp NetDBus XMLParser XMLTwig ConfigIniFiles ]);
-+    perl = pkgs.perl.withPackages (p: with p; [ ArrayCompare ConfigIniFiles FileSlurp NetDBus ]);
-   };
- 
-   # Handle assertions and warnings
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 9dcf9eb769f8..1f2dd618698c 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -243,6 +243,8 @@ let
+           { Requisite = toString config.requisite; }
+         // optionalAttrs (config.restartTriggers != [])
+           { X-Restart-Triggers = toString config.restartTriggers; }
++        // optionalAttrs (config.reloadTriggers != [])
++          { X-Reload-Triggers = toString config.reloadTriggers; }
+         // optionalAttrs (config.description != "") {
+           Description = config.description; }
+         // optionalAttrs (config.documentation != []) {
+@@ -917,6 +919,9 @@ in
+               (optional hasDeprecated
+                 "Service '${name}.service' uses the attribute 'StartLimitInterval' in the Service section, which is deprecated. See https://github.com/NixOS/nixpkgs/issues/45786."
+               )
++              (optional (service.reloadIfChanged && service.reloadTriggers != [])
++                "Service '${name}.service' has both 'reloadIfChanged' and 'reloadTriggers' set. This is probably not what you want, because 'reloadTriggers' behave the same whay as 'restartTriggers' if 'reloadIfChanged' is set."
++              )
+             ]
+         )
+         cfg.services
