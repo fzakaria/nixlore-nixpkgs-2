@@ -1,76 +1,58 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_33/66]_cantarell-fonts:_0.301_=E2=86=92_0.303.1?=
-Date: Sat, 29 Jan 2022 00:57:13 +0000
-Message-ID: <157215.patch.bd0b5d68375d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_34/66]_folks:_0.15.3_=E2=86=92_0.15.4?=
+Date: Sat, 29 Jan 2022 00:57:14 +0000
+Message-ID: <157215.patch.816ff22e1b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <157215@nixpkgs.nixlore.dev>
 References: <157215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/bd0b5d68375d4ce8a8cbbaf32041647702b96055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/816ff22e1b2bb7be63d93123df86d8ec545758e2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fonts are now using variable sizing.
-
-https://gitlab.gnome.org/GNOME/cantarell-fonts/-/tags/v0.302
-https://gitlab.gnome.org/GNOME/cantarell-fonts/-/tags/v0.303
+https://ftp.gnome.org/pub/GNOME/sources/folks/0.15/folks-0.15.4.news
 ---
- pkgs/data/fonts/cantarell-fonts/default.nix | 31 +++++++++++++++++----
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/folks/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/data/fonts/cantarell-fonts/default.nix b/pkgs/data/fonts/cantarell-fonts/default.nix
-index 011e88dc1d2e..49b4e6354ca4 100644
---- a/pkgs/data/fonts/cantarell-fonts/default.nix
-+++ b/pkgs/data/fonts/cantarell-fonts/default.nix
-@@ -1,15 +1,36 @@
--{ lib, stdenv, fetchurl, meson, ninja, gettext, appstream-glib, gnome }:
-+{ stdenv
-+, lib
-+, fetchurl
-+, meson
-+, ninja
-+, python3
-+, gettext
-+, appstream-glib
-+, gnome
-+}:
+diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
+index 45d3f128c01c..965016e1c740 100644
+--- a/pkgs/development/libraries/folks/default.nix
++++ b/pkgs/development/libraries/folks/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , pkg-config
+ , meson
+ , ninja
+@@ -36,24 +35,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "cantarell-fonts";
--  version = "0.301";
-+  version = "0.303.1";
+   pname = "folks";
+-  version = "0.15.3";
++  version = "0.15.4";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "3d35db0ac03f9e6b0d5a53577591b714238985f4cfc31a0aa17f26cd74675e83";
-+    sha256 = "+UY6BlnGPlfjgf3XU88ZKSJTlcW0kTWYlCR2GDBTBBE=";
+-    sha256 = "Idc3+vCT9L4GVHPucMogiFuaLDaFlB26JMIjn9PFRKU=";
++    sha256 = "5xCZr8noj61OdXrhNLw/1j4SuQGtYrDtVTavt5Ekr18=";
    };
  
--  nativeBuildInputs = [ meson ninja gettext appstream-glib ];
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    python3
-+    python3.pkgs.psautohint
-+    python3.pkgs.cffsubr
-+    python3.pkgs.statmake
-+    python3.pkgs.ufo2ft
-+    python3.pkgs.setuptools
-+    python3.pkgs.ufoLib2
-+    gettext
-+    appstream-glib
-+  ];
- 
-   # ad-hoc fix for https://github.com/NixOS/nixpkgs/issues/50855
-   # until we fix gettext's envHook
-@@ -19,7 +40,7 @@ stdenv.mkDerivation rec {
- 
-   outputHashAlgo = "sha256";
-   outputHashMode = "recursive";
--  outputHash = "1sczskw2kv3qy39i9mzw2lkl94a90bjgv5ln9acy5kh4gb2zmy7z";
-+  outputHash = "XeqHVdTQ7PTzxkjwfzS/BTR7+k/M69sfUKdRXGOTmZE=";
- 
-   passthru = {
-     updateScript = gnome.updateScript {
+-  patches = [
+-    # Fix build with evolution-data-server ≥ 3.41
+-    # https://gitlab.gnome.org/GNOME/folks/-/merge_requests/52
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/folks/-/commit/62d588b0c609de17df5b4d1ebfbc67c456267efc.patch";
+-      sha256 = "TDL/5kvVwHnvDMuKDdPLQmpmE1FTZhY+7HG8NxKqt5w=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     gettext
+     gobject-introspection
