@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.nilearn: 0.8.1 -> 0.9.0
-Date: Sat, 29 Jan 2022 15:19:21 +0000
-Message-ID: <157293.patch.01a76b159a6a@nixpkgs.nixlore.dev>
-In-Reply-To: <157293@nixpkgs.nixlore.dev>
-References: <157293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] online-judge-verify-helper: init at 5.6.0
+Date: Sat, 29 Jan 2022 15:26:53 +0000
+Message-ID: <157294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157293/commits/01a76b159a6ab07710492064ae658b9c0a6658ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157294
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nilearn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
-index c79ea52f558c..4b8668f61272 100644
---- a/pkgs/development/python-modules/nilearn/default.nix
-+++ b/pkgs/development/python-modules/nilearn/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "nilearn";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a0489940855130f35bbc4cac0750479a6f82025215ea7b1d778faca064219298";
-+    sha256 = "sha256-+cjjCt71FImRCux3JLVpneF4Qn065jhz2tmyPdMh/nY=";
-   };
- 
-   checkInputs = [ pytestCheckHook ];
+Add [online-judge-verify-helper](https://github.com/online-judge-tools/verification-helper).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157294
+base-commit: 01742c343cf92d2dee473d6de66ba7d10ab23f44
