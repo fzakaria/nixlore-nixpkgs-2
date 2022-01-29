@@ -1,15 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: go-1.16.8: 1 advisory [9.8]
-Date: Thu, 27 Jan 2022 17:10:40 +0000
-Message-ID: <142973.closed.1643303440@nixpkgs.nixlore.dev>
-In-Reply-To: <142973@nixpkgs.nixlore.dev>
-References: <142973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openfortivpn: fix on darwin
+Date: Sat, 29 Jan 2022 02:54:40 +0000
+Message-ID: <142854.rc794988886@nixpkgs.nixlore.dev>
+In-Reply-To: <142854.patch.d087b87ace5e@nixpkgs.nixlore.dev>
+References: <142854@nixpkgs.nixlore.dev> <142854.patch.d087b87ace5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142973
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142854#discussion_r794988886
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/networking/openfortivpn/default.nix b/pkgs/tools/networking/openfortivpn/default.nix
+> @@ -1,9 +1,12 @@
+> [...]
+> -, systemd ? null }:
+> +, openssl
+> +, ppp
+> +, systemd
+> +}:
+>  
+>  let
+>    withSystemd = stdenv.isLinux && !(systemd == null);
+
+```suggestion
+  withSystemd = stdenv.isLinux;
+```
