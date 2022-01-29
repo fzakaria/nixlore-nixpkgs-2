@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] verilator: 4.210 -> 4.218
-Date: Sat, 29 Jan 2022 01:05:10 +0000
-Message-ID: <157122.rc794975147@nixpkgs.nixlore.dev>
-In-Reply-To: <157122.patch.7b0742157260@nixpkgs.nixlore.dev>
-References: <157122@nixpkgs.nixlore.dev> <157122.patch.7b0742157260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] bundler: 2.2.24 -> 2.2.33
+Date: Sat, 29 Jan 2022 01:08:28 +0000
+Message-ID: <157167.r866822804@nixpkgs.nixlore.dev>
+In-Reply-To: <157167@nixpkgs.nixlore.dev>
+References: <157167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157122#discussion_r794975147
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157167#pullrequestreview-866822804
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
-> @@ -1,25 +1,31 @@
-> [...]
-> +  nativeBuildInputs = [ flex bison python3 autoconf ];
->  
->    # these tests need some interpreter paths patched early on...
->    # see https://github.com/NixOS/nix/issues/1205
->    doCheck = false;
->    checkTarget = "test";
->  
-> +  preConfigurePhases = ''
+Approved.
 
-```suggestion
-  preConfigure = ''
-```
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
