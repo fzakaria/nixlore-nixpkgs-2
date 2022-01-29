@@ -1,40 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] nixos/home-assistant: Wait for {mysql,postgresql}.service
-Date: Sat, 29 Jan 2022 00:29:41 +0000
-Message-ID: <157213.patch.918100f48f76@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] nixos/tests/home-assistant: test module-based package loading
+Date: Sat, 29 Jan 2022 00:29:42 +0000
+Message-ID: <157213.patch.191fb818e61d@nixpkgs.nixlore.dev>
 In-Reply-To: <157213@nixpkgs.nixlore.dev>
 References: <157213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213/commits/918100f48f76152fbfcf20689af33288067d1122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213/commits/191fb818e61d3d3682bccaa9a867f082396488dc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Database provisioning was shown to be racy since adding a recorder test
-using PostgreSQL. There is no harm in waiting for these services,
-because if they're not available they will be ignored.
+Passing psycopg2 for PostgreSQL support in the recorder component is one
+of the more popular use cases to pass an extra package.
 ---
- nixos/modules/services/home-automation/home-assistant.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ nixos/tests/home-assistant.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index eb70cf4c9e29..15aea7de902d 100644
---- a/nixos/modules/services/home-automation/home-assistant.nix
-+++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -364,7 +364,13 @@ in {
+diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
+index 3675d75b1359..6b37b8f8bf98 100644
+--- a/nixos/tests/home-assistant.nix
++++ b/nixos/tests/home-assistant.nix
+@@ -23,6 +23,17 @@ in {
+       } ];
+     };
  
-     systemd.services.home-assistant = {
-       description = "Home Assistant";
--      after = [ "network-online.target" ];
-+      after = [
-+        "network-online.target"
++    services.postgresql = {
++      enable = true;
++      ensureDatabases = [ "hass" ];
++      ensureUsers = [{
++        name = "hass";
++        ensurePermissions = {
++          "DATABASE hass" = "ALL PRIVILEGES";
++        };
++      }];
++    };
 +
-+        # prevent races with database creation
-+        "mysql.service"
-+        "postgresql.service"
+     services.home-assistant = {
+       enable = true;
+       inherit configDir;
+@@ -39,6 +50,11 @@ in {
+         "wake_on_lan"
+       ];
+ 
++      # test extra package passing from the module
++      extraPackages = python3Packages: with python3Packages; [
++        psycopg2
 +      ];
-       preStart = optionalString (cfg.config != null) (if cfg.configWritable then ''
-         cp --no-preserve=mode ${configFile} "${cfg.configDir}/configuration.yaml"
-       '' else ''
++
+       config = {
+         homeassistant = {
+           name = "Home";
+@@ -48,6 +64,9 @@ in {
+           elevation = 0;
+         };
+ 
++        # configure the recorder component to use the postgresql db
++        recorder.db_url = "postgresql://@/hass";
++
+         # we can't load default_config, because the updater requires
+         # network access and would cause an error, so load frontend
+         # here explicitly.
