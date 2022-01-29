@@ -1,89 +1,85 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] uasm: init at 2.53
-Date: Sat, 29 Jan 2022 18:58:14 +0000
-Message-ID: <157305.patch.023eed8d6fa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] 7zz: compile optimized assembly code for x86_64
+Date: Sat, 29 Jan 2022 18:58:15 +0000
+Message-ID: <157305.patch.7319edcda5bb@nixpkgs.nixlore.dev>
 In-Reply-To: <157305@nixpkgs.nixlore.dev>
 References: <157305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157305/commits/023eed8d6fa886fec58635960e854927f706acba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157305/commits/7319edcda5bbd9de6b83b79b6484f4a848b9277b
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/uasm/default.nix | 50 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/compilers/uasm/default.nix
+Use uasm to compile the optimized code instead of generic C code for
+faster operations.
 
-diff --git a/pkgs/development/compilers/uasm/default.nix b/pkgs/development/compilers/uasm/default.nix
-new file mode 100644
-index 000000000000..f440208e947b
---- /dev/null
-+++ b/pkgs/development/compilers/uasm/default.nix
-@@ -0,0 +1,50 @@
-+{ lib, stdenv, fetchFromGitHub, fetchpatch }:
+Before:
+```
+7zz x   10.83s user 0.40s system 98% cpu 11.439 total
+```
+
+After:
+```
+7zz x   6.87s user 0.40s system 98% cpu 7.395 total
+```
+---
+ pkgs/tools/archivers/7zz/default.nix | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
+index f5344a63f494..c93a750e48f0 100644
+--- a/pkgs/tools/archivers/7zz/default.nix
++++ b/pkgs/tools/archivers/7zz/default.nix
+@@ -1,5 +1,14 @@
+-{ stdenv, lib, fetchurl, p7zip }:
+-
++{ stdenv, lib, fetchurl, p7zip, uasm, useUasm ? stdenv.isx86_64 }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "uasm";
-+  version = "2.53";
-+
-+  src = fetchFromGitHub {
-+    owner = "Terraspace";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-Aohwrcb/KTKUFFpfmqVDPNjJh1dMYSNnBJ2eFaP20pM=";
-+  };
-+
-+  # https://github.com/Terraspace/UASM/pull/154
-+  patches = [
-+    # fix `invalid operands to binary - (have 'char *' and 'uint_8 *' {aka 'unsigned char *'})`
-+    (fetchpatch {
-+      name = "fix_pointers_compare.patch";
-+      url = "https://github.com/clouds56/UASM/commit/9cd3a400990e230571e06d4c758bd3bd35f90ab6.patch";
-+      sha256 = "sha256-8mY36dn+g2QNJ1JbWt/y4p0Ha9RSABnOE3vlWANuhsA=";
-+    })
-+    # fix `dbgcv.c:*:*: fatal error: direct.h: No such file or directory`
-+    (fetchpatch {
-+      name = "fix_build_dbgcv_c_on_unix.patch";
-+      url = "https://github.com/clouds56/UASM/commit/806d54cf778246c96dcbe61a4649bf0aebcb0eba.patch";
-+      sha256 = "sha256-uc1LaizdYEh1Ry55Cq+6wrCa1OeBPFo74H5iBpmteAE=";
-+    })
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  makefile = "gccLinux64.mak";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dt "$out/bin" -m0755 GccUnixR/uasm
-+    install -Dt "$out/share/doc/${pname}" -m0644 {Readme,History}.txt Doc/*
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "http://www.terraspace.co.uk/uasm.html";
-+    description = "A free MASM-compatible assembler based on JWasm";
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ thiagokokada ];
-+    license = licenses.watcom;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 80896900dd13..14f07a84fe0e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13283,6 +13283,8 @@ with pkgs;
++let
++  inherit (stdenv.hostPlatform) system;
++  platformSuffix =
++    if useUasm then
++      {
++        x86_64-linux = "_x64";
++      }.${system} or (throw "`useUasm` is not supported for system ${system}")
++    else "";
++in
+ stdenv.mkDerivation rec {
+   pname = "7zz";
+   version = "21.07";
+@@ -11,19 +20,18 @@ stdenv.mkDerivation rec {
  
-   bupc = callPackage ../development/compilers/bupc { };
+   sourceRoot = "CPP/7zip/Bundles/Alone2";
  
-+  uasm = callPackage ../development/compilers/uasm { };
+-  # we need https://github.com/nidud/asmc/tree/master/source/asmc/linux in order
+-  # to build with the optimized assembler but that doesn't support building with
+-  # GCC: https://github.com/nidud/asmc/issues/8
+-  makefile = "../../cmpl_gcc.mak"; # "../../cmpl_gcc_x64.mak";
++  makeFlags = lib.optionals useUasm [ "MY_ASM=uasm" ];
 +
-   urn = callPackage ../development/compilers/urn { };
++  makefile = "../../cmpl_gcc${platformSuffix}.mak";
  
-   urweb = callPackage ../development/compilers/urweb {
+-  nativeBuildInputs = [ p7zip ];
++  nativeBuildInputs = [ p7zip ] ++ lib.optionals useUasm [ uasm ];
+ 
+   enableParallelBuilding = true;
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm555 -t $out/bin b/g/7zz
++    install -Dm555 -t $out/bin b/g${platformSuffix}/7zz
+     install -Dm444 -t $out/share/doc/${pname} ../../../../DOC/*.txt
+ 
+     runHook postInstall
+@@ -37,7 +45,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Command line archiver utility";
+-    homepage = "https://7zip.org";
++    homepage = "https://7-zip.org";
+     license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ anna328p peterhoeg ];
+     platforms = platforms.linux;
