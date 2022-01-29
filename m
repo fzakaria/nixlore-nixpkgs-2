@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] bundler: 2.2.24 -> 2.2.33
-Date: Sat, 29 Jan 2022 01:08:28 +0000
-Message-ID: <157167.r866822804@nixpkgs.nixlore.dev>
-In-Reply-To: <157167@nixpkgs.nixlore.dev>
-References: <157167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] verilator: 4.210 -> 4.218
+Date: Sat, 29 Jan 2022 01:30:41 +0000
+Message-ID: <157122.merged.1643419841@nixpkgs.nixlore.dev>
+In-Reply-To: <157122@nixpkgs.nixlore.dev>
+References: <157122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157167#pullrequestreview-866822804
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157122
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as 41f927b43358234e2368a745ad5d8e852389dc63.
