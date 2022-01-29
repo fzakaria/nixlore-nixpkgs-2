@@ -1,15 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Lisp-Packages `lisp-binary`, `quasiquote-2.0` and `float-features`
-Date: Sat, 29 Jan 2022 18:31:37 +0000
-Message-ID: <157297.merged.1643481097@nixpkgs.nixlore.dev>
-In-Reply-To: <157297@nixpkgs.nixlore.dev>
-References: <157297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strelka: fix build on gcc-12
+Date: Sat, 29 Jan 2022 18:48:35 +0000
+Message-ID: <157303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157297
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157303
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33f6c9d9eb6e3219963f76ba48a8713206797a5f.
+Without the change build fails as:
+
+    src/c++/lib/calibration/IndelErrorModel.hh:100:33: error: 'numeric_limits' is not a member of 'std'
+      100 |     double logErrorRate = -std::numeric_limits<double>::infinity();
+          |                                 ^~~~~~~~~~~~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157303
+base-commit: 927839fdcbf757aeea131fbf67e382d175383d25
