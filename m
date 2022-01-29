@@ -1,79 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] nixos/home-assistant: add extraComponents option
-Date: Sat, 29 Jan 2022 00:29:38 +0000
-Message-ID: <157213.patch.4a0b964b34c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] nixos/tests/home-assistant: test module-based component loading
+Date: Sat, 29 Jan 2022 00:29:39 +0000
+Message-ID: <157213.patch.4b47eaee4dda@nixpkgs.nixlore.dev>
 In-Reply-To: <157213@nixpkgs.nixlore.dev>
 References: <157213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213/commits/4a0b964b34c5ace3071a2fa3a0160ef179314893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213/commits/4b47eaee4ddabffc96a0f368a09670c46c93945f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It simply should not be required to override the package for such a
-common use case, especially since the module usually adds another
-override on top to inherit extraComponents.
 ---
- .../home-automation/home-assistant.nix        | 36 ++++++++++++++++---
- 1 file changed, 32 insertions(+), 4 deletions(-)
+ nixos/tests/home-assistant.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index 3c1b5b199d4c..59a886899698 100644
---- a/nixos/modules/services/home-automation/home-assistant.nix
-+++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -49,14 +49,17 @@ let
-   useComponent = component:
-     hasAttrByPath (splitString "." component) cfg.config
-     || useComponentPlatform component
--    || useExplicitComponent component;
-+    || useExplicitComponent component
-+    || builtins.elem component cfg.extraComponents;
+diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
+index 75a16ef8b556..3675d75b1359 100644
+--- a/nixos/tests/home-assistant.nix
++++ b/nixos/tests/home-assistant.nix
+@@ -34,6 +34,11 @@ in {
+         doInstallCheck = false;
+       });
  
-   # Final list of components passed into the package to include required dependencies
-   extraComponents = filter useComponent availableComponents;
- 
--  package = (cfg.package.override {
--    inherit extraComponents;
--  });
-+  package = (cfg.package.override (oldArgs: {
-+    # Respect overrides that already exist in the passed package and
-+    # concat it with values passed via the module.
-+    extraComponents = oldArgs.extraComponents ++ extraComponents;
-+  }));
- 
- in {
-   imports = [
-@@ -82,6 +85,31 @@ in {
-       description = "The config directory, where your <filename>configuration.yaml</filename> is located.";
-     };
- 
-+    extraComponents = mkOption {
-+      type = types.listOf (types.enum availableComponents);
-+      default = [
-+        # List of components required to complete the onboarding
-+        "default_config"
-+        "met"
-+        "esphome"
++      # tests loading components from the module
++      extraComponents = [
++        "wake_on_lan"
 +      ];
-+      example = literalExpression ''
-+        [
-+          "analytics"
-+          "default_config"
-+          "esphome"
-+          "my"
-+          "shopping_list"
-+          "wled"
-+        ]
-+      '';
-+      description = ''
-+        List of <link xlink:href="https://www.home-assistant.io/integrations/">components</link> that have their dependencies included in the package.
 +
-+        The component name can be found in the URL, for example <literal>https://www.home-assistant.io/integrations/ffmpeg/</literal> would map to <literal>ffmpeg</literal>.
-+      '';
-+    };
-+
-     config = mkOption {
-       type = types.submodule {
-         freeformType = format.type;
+       config = {
+         homeassistant = {
+           name = "Home";
+@@ -69,7 +74,6 @@ in {
+         # set up a wake-on-lan switch to test capset capability required
+         # for the ping suid wrapper
+         # https://www.home-assistant.io/integrations/wake_on_lan/
+-        wake_on_lan = {};
+         switch = [ {
+           platform = "wake_on_lan";
+           mac = "00:11:22:33:44:55";
