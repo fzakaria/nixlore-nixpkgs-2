@@ -1,66 +1,48 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qMasterPassword: 1.2.2 -> git master
-Date: Sat, 29 Jan 2022 13:18:58 +0000
-Message-ID: <157282.patch.e1aa7d7609f7@nixpkgs.nixlore.dev>
-In-Reply-To: <157282@nixpkgs.nixlore.dev>
-References: <157282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rxvt-unicode-emoji: variant of rxvt-unicode with emoji support
+Date: Sat, 29 Jan 2022 13:19:26 +0000
+Message-ID: <157283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157282/commits/e1aa7d7609f7be23f973f8221fdd5fb07cca4063
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157283
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/qMasterPassword/default.nix          | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/qMasterPassword/default.nix b/pkgs/applications/misc/qMasterPassword/default.nix
-index d3449da97f36..f557a8bf9944 100644
---- a/pkgs/applications/misc/qMasterPassword/default.nix
-+++ b/pkgs/applications/misc/qMasterPassword/default.nix
-@@ -1,18 +1,18 @@
--{ lib, stdenv, mkDerivation, fetchFromGitHub, qtbase, qmake, libX11, libXtst, openssl, libscrypt }:
-+{ lib, stdenv, mkDerivation, fetchFromGitHub, qtbase, qmake, qttools, libX11, libXtst, openssl, libscrypt }:
- 
- mkDerivation rec {
--  name = "qMasterPassword";
--  version = "1.2.2";
-+  pname = "qMasterPassword-unstable";
-+  version = "2022-01-28";
- 
-   src = fetchFromGitHub {
-     owner = "bkueng";
--    repo = name;
--    rev = "v${version}";
--    sha256 = "0l0jarvfdc69rcjl2wa0ixq8gp3fmjsy9n84m38sxf3n9j2bh13c";
-+    repo = "qMasterPassword";
-+    rev = "7ade33952531731c266c2597f4212c93aca68c59";
-+    sha256 = "sha256-MdV6AkRh072++sKoeuwvhgqLEfUkTF34xt6OH9n59Q0=";
-   };
- 
-   buildInputs = [ qtbase libX11 libXtst openssl libscrypt ];
--  nativeBuildInputs = [ qmake ];
-+  nativeBuildInputs = [ qmake qttools ];
- 
-   # Upstream install is mostly defunct. It hardcodes target.path and doesn't
-   # install anything but the binary.
-@@ -22,12 +22,16 @@ mkDerivation rec {
-     ln -s ../Applications/qMasterPassword.app/Contents/MacOS/qMasterPassword "$out"/bin/qMasterPassword
-   '' else ''
-     mkdir -p $out/bin
--    mkdir -p $out/share/{applications,doc/qMasterPassword,icons/qmasterpassword,icons/hicolor/512x512/apps}
-+    mkdir -p $out/share/{applications,doc/qMasterPassword,icons/qmasterpassword,icons/hicolor/512x512/apps,qMasterPassword/translations}
-     mv qMasterPassword $out/bin
-     mv data/qMasterPassword.desktop $out/share/applications
-     mv LICENSE README.md $out/share/doc/qMasterPassword
-     mv data/icons/app_icon.png $out/share/icons/hicolor/512x512/apps/qmasterpassword.png
-     mv data/icons/* $out/share/icons/qmasterpassword
-+    lrelease ./data/translations/translation_de.ts
-+    lrelease ./data/translations/translation_pl.ts
-+    mv ./data/translations/translation_de.qm $out/share/qMasterPassword/translations/translation_de.qm
-+    mv ./data/translations/translation_pl.qm $out/share/qMasterPassword/translations/translation_pl.qm
-   '';
- 
-   meta = with lib; {
+Add `rxvt-unicode-emoji` variant of `rxvt-unicode`, which has emoji support :tada:
+
+The relevant patches for wide glyph support [date back to 2014](https://github.com/blueyed/PKGBUILD-rxvt-unicode-wide/commit/a7241b714da18259621a8d404817ac60f8849ee8) where they had been rejected by upstream. They have since been maintained by various packagers. 
+
+**Note:** While this package works for me without any apparent issues, I do not have deep enough knowledge of the rxvt-unicode codebase or xft font rendering to really attest to their quality or security. That said, I do believe emoji support is a valuable feature, and the patches have been in fairly widespread use for a long time. I think a variant is a good compromise for users who care about the feature.
+
+###### Things done
+
+I adapted the patches from [rxvt-unicode-truecolor-wide-glyphs](https://aur.archlinux.org/packages/rxvt-unicode-truecolor-wide-glyphs/) AUR package for rxvt-unicode 9.30, and packaged them into a variant of rxvt-unicode. I took care to do this in such a way that the original derivation is unchanged when emojiSupport isn't set to true.
+
+Tested locally as such:
+
+```
+result/bin/urxvt -fn 'xft:BitstreamVeraSansMono Nerd Font Mono:pixelsize=18,xft:Noto Color Emoji:size=12' -e sh -c 'echo works as expected 👍; sleep 3'
+```
+
+Where the first font is used for text rendering (replace with any you like), then [noto](https://github.com/googlefonts/noto-emoji) is used as a fallback for emoji glyphs.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157283
+base-commit: 03e099b564ea6f78513a89c0c30b68d010e26b3e
