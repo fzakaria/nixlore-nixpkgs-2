@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: 10.96.2 -> 10.97.2
-Date: Fri, 28 Jan 2022 17:49:18 +0000
-Message-ID: <155552.merged.1643392158@nixpkgs.nixlore.dev>
-In-Reply-To: <155552@nixpkgs.nixlore.dev>
-References: <155552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetModule: use setup hooks
+Date: Sat, 29 Jan 2022 02:35:47 +0000
+Message-ID: <155257.rc794987016@nixpkgs.nixlore.dev>
+In-Reply-To: <155257.rc785489875@nixpkgs.nixlore.dev>
+References: <155257@nixpkgs.nixlore.dev> <155257.rc785489875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155552
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155257#discussion_r794987016
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 581b57b274cab94bc89d060df17d0a5509d68b65.
+> diff --git a/pkgs/build-support/build-dotnet-module/hooks/dotnet-configure-hook.sh b/pkgs/build-support/build-dotnet-module/hooks/dotnet-configure-hook.sh
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +    runHook preConfigure
+> +
+> +    if [ -z "${enableParallelBuilding-}" ]; then
+> +        parallelFlag="--disable-parallel"
+> +    fi
+> +
+> +    export HOME=$(mktemp -d)
+
+I would just export it at the earliest possible point we need it. We don't need to create a giant mess of hooks.
