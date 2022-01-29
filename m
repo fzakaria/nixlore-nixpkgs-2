@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Promtail package
-Date: Fri, 28 Jan 2022 22:41:48 +0000
-Message-ID: <156315.merged.1643409708@nixpkgs.nixlore.dev>
-In-Reply-To: <156315@nixpkgs.nixlore.dev>
-References: <156315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/install: Fix after sandboxed-docs change fc614c3
+Date: Sat, 29 Jan 2022 00:13:07 +0000
+Message-ID: <156213.c1024762541@nixpkgs.nixlore.dev>
+In-Reply-To: <156213@nixpkgs.nixlore.dev>
+References: <156213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156315
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156213#issuecomment-1024762541
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b2f9d4732d36d305d515f20c5caf7fe1961df80.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/703
