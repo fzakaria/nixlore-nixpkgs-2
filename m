@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/autorandr: refactor
-Date: Sat, 29 Jan 2022 02:09:03 +0000
-Message-ID: <156678.c1024808380@nixpkgs.nixlore.dev>
-In-Reply-To: <156678@nixpkgs.nixlore.dev>
-References: <156678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-swag: enable automatic updating by r-ryantm
+Date: Sat, 29 Jan 2022 04:55:22 +0000
+Message-ID: <156811.c1024834605@nixpkgs.nixlore.dev>
+In-Reply-To: <156811@nixpkgs.nixlore.dev>
+References: <156811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156678#issuecomment-1024808380
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156811#issuecomment-1024834605
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know and I am currently do not have the time to read into modules that deep.
+@StephenWithPH I believe you now need another commit containing this:
+```nix
+  passthru = {
+     updateScript = genericUpdater {
+       inherit pname version;
+       versionLister = "${common-updater-scripts}/bin/list-git-tags ${src.meta.homepage}";
+       rev-prefix = "v";
+       ignoredVersions = ".(rc|beta).*";
+     };
+   };
+```
+
+to switch the auto updating on.
