@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn2nix: support yarn 2.x
-Date: Sat, 29 Jan 2022 10:40:45 +0000
-Message-ID: <148042.closed.1643452845@nixpkgs.nixlore.dev>
-In-Reply-To: <148042@nixpkgs.nixlore.dev>
-References: <148042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Boost 1.77
+Date: Sat, 29 Jan 2022 18:23:42 +0000
+Message-ID: <147611.c1024962322@nixpkgs.nixlore.dev>
+In-Reply-To: <147611@nixpkgs.nixlore.dev>
+References: <147611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148042
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147611#issuecomment-1024962322
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yes, 1.77 was already added in #138309
