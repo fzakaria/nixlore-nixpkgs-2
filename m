@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.azure-mgmt-compute: 24.0.1 -> 25.0.0
-Date: Sat, 29 Jan 2022 18:14:07 +0000
-Message-ID: <157302.patch.bf042a0978e3@nixpkgs.nixlore.dev>
-In-Reply-To: <157302@nixpkgs.nixlore.dev>
-References: <157302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrot: 1.5 -> 1.7
+Date: Sat, 29 Jan 2022 18:24:47 +0000
+Message-ID: <157288.rc795081329@nixpkgs.nixlore.dev>
+In-Reply-To: <157288.rc795077960@nixpkgs.nixlore.dev>
+References: <157288@nixpkgs.nixlore.dev> <157288.rc795077960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157302/commits/bf042a0978e3f73ad9eff121e2d0058f93cf3b4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157288#discussion_r795081329
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/graphics/scrot/default.nix b/pkgs/tools/graphics/scrot/default.nix
+> @@ -1,19 +1,20 @@
+> [...]
+> -    sha256 = "sha256-4vguodLnCj0sOBLM4oJXTfX1p8hIo3WTwIuViPtZxHQ=";
+> +    sha256 = "sha256-oVmEPkEK1xDcIRUQjCp6CKf+aKnnVe3L7aRTdSsCmmY=";
+>    };
+>  
+> -  nativeBuildInputs = [ autoreconfHook autoconf-archive ];
+> -  buildInputs = [ giblib xlibsWrapper libXfixes libXcursor libXcomposite ];
+> +  nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config ];
+> +  buildInputs = [ giblib xlibsWrapper libXfixes libXcursor libXcomposite gettext libtool intltool gtk-doc libbsd ];
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index c9de9f9f47b9..8e7d1b203097 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -6,13 +6,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "24.0.1";
-+  version = "25.0.0";
-   pname = "azure-mgmt-compute";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "283195339ef6ba1181dbc866ebede8b06ffdfe09eb86c25a04e1c8059d654f6e";
-+    sha256 = "sha256-Y0WNBtQ9v0yhTVFfTvfcudWHOjzGagGB+/b++3Ie5Kk=";
-   };
- 
-   propagatedBuildInputs = [
+Dankeschön!
