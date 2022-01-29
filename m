@@ -1,30 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pierre-thierry" <pierre-thierry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
-Date: Fri, 28 Jan 2022 10:26:28 +0000
-Message-ID: <136166.rc794378557@nixpkgs.nixlore.dev>
-In-Reply-To: <136166.rc791245225@nixpkgs.nixlore.dev>
-References: <136166@nixpkgs.nixlore.dev> <136166.rc791245225@nixpkgs.nixlore.dev>
+Subject: Re: factor is not runnable
+Date: Sat, 29 Jan 2022 01:08:23 +0000
+Message-ID: <136400.c1024789055@nixpkgs.nixlore.dev>
+In-Reply-To: <136400@nixpkgs.nixlore.dev>
+References: <136400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#discussion_r794378557
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136400#issuecomment-1024789055
+X-GitHub-Login: pierre-thierry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13765,8 +13765,21 @@ with pkgs;
-> [...]
-> +  pipewire =
-> +    let
-> +      # Break a dependency cycle
-> +      customSDL2 = SDL2.override {
-> +        pipewireSupport = false;
-> +      };
-> +    in callPackage ../development/libraries/pipewire {
-> +      SDL2 = customSDL2;
+I installed `factor` from the PR and got the same error:
+```shell
+$ git checkout -b factor-lang-revamp e886a0d36a047bc11982ca1bf5f6fa0e7dcbbe84
+$ nix-build ./. -A factor-lang
+$ nix-env -i result
+$ factor
+Gtk-Message: 02:01:13.433: Failed to load module "atk-bridge"
 
-Things not required for the library itself.
-https://github.com/PipeWire/pipewire/tree/0.3.44/src/examples
+(factor:654335): Gtk-WARNING **: 02:01:13.560: Unable to locate theme engine in module_path: "adwaita",
+Error in thread 25 (UI update, [ self ui-thread set-global update-ui-loop ]):
 
-I think we should disable building those instead https://github.com/PipeWire/pipewire/blob/0.3.44/meson.build#L331
+invalid-pixel-format-attributes
+world      T{ world f ~array~ ~array~ f f ~vector~ ~array~ ~debugger~ t t f...
+attributes { windowed double-buffered }
+
+(U) Quotation: [ set-namestack init-catchstack self quot>> call => stop ]
+(O) Word: update-ui-loop
+(O) Word: update-ui
+(O) Word: notify-queued
+(O) Method: M\ world graft*
+(O) Method: M\ gtk-ui-backend (open-window)
+(O) Word: configure-gl
+(O) Word: <pixel-format>
+(O) Word: invalid-pixel-format-attributes
+(O) Method: M\ object throw
+(U) Quotation: [
+        OBJ-CURRENT-THREAD special-object error-thread set-global
+        current-continuation => error-continuation set-global
+        [ original-error set-global ] [ rethrow ] bi
+    ]
+```
