@@ -1,15 +1,19 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: screen unlocking broken by recent pam changes (in most lockers)
-Date: Sat, 29 Jan 2022 22:39:24 +0000
-Message-ID: <157112.c1025000042@nixpkgs.nixlore.dev>
-In-Reply-To: <157112@nixpkgs.nixlore.dev>
-References: <157112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.policy-sentry: 0.11.19 -> 0.12.0
+Date: Sat, 29 Jan 2022 22:40:24 +0000
+Message-ID: <157078.r867015578@nixpkgs.nixlore.dev>
+In-Reply-To: <157078@nixpkgs.nixlore.dev>
+References: <157078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157112#issuecomment-1025000042
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157078#pullrequestreview-867015578
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm this affects `i3lock` on XMonad also
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
