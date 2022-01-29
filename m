@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.35.0 -> 2.35.1
-Date: Sat, 29 Jan 2022 14:06:56 +0000
-Message-ID: <157281.merged.1643465216@nixpkgs.nixlore.dev>
-In-Reply-To: <157281@nixpkgs.nixlore.dev>
-References: <157281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.47.0 -> 0.47.5
+Date: Sat, 29 Jan 2022 14:15:27 +0000
+Message-ID: <157253.r866971706@nixpkgs.nixlore.dev>
+In-Reply-To: <157253@nixpkgs.nixlore.dev>
+References: <157253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157281
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157253#pullrequestreview-866971706
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 39c68d72b97a2252610a2dbbe975bdada4e34255.
+Approved.
+
+`nixpkgs-review` happy, nixos x86_64 & aarch64, `nixosTests.navidrome` passes x86_64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
