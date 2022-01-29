@@ -1,32 +1,31 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] ocamlPackages.camlidl: disable parallel build
-Date: Sat, 29 Jan 2022 10:50:32 +0000
-Message-ID: <157264.patch.6282d34ad4ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] deadpixi-sam: disable parallel build
+Date: Sat, 29 Jan 2022 10:50:33 +0000
+Message-ID: <157264.patch.049e715ba7f5@nixpkgs.nixlore.dev>
 In-Reply-To: <157264@nixpkgs.nixlore.dev>
 References: <157264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157264/commits/6282d34ad4eeaea6b42a9e5b4fdbf3d4d34bb30a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157264/commits/049e715ba7f5fb00dcf7a064b0f9b559aee52c01
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/camlidl/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/editors/deadpixi-sam/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/ocaml/camlidl/default.nix b/pkgs/development/tools/ocaml/camlidl/default.nix
-index 36a1c7f755e1..1c3da92273ce 100644
---- a/pkgs/development/tools/ocaml/camlidl/default.nix
-+++ b/pkgs/development/tools/ocaml/camlidl/default.nix
-@@ -15,6 +15,9 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ ocaml ];
- 
-+  # build fails otherwise
+diff --git a/pkgs/applications/editors/deadpixi-sam/default.nix b/pkgs/applications/editors/deadpixi-sam/default.nix
+index e17fb402ed38..3f84666fe029 100644
+--- a/pkgs/applications/editors/deadpixi-sam/default.nix
++++ b/pkgs/applications/editors/deadpixi-sam/default.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+   CFLAGS = "-D_DARWIN_C_SOURCE";
+   makeFlags = [ "DESTDIR=$(out)" ];
+   buildInputs = [ libX11 libXi libXt libXft ];
++  # build fails when run in parallel
 +  enableParallelBuilding = false;
-+
-   preBuild = ''
-     mv config/Makefile.unix config/Makefile
-     substituteInPlace config/Makefile --replace BINDIR=/usr/local/bin BINDIR=$out
+ 
+   postInstall = ''
+     mkdir -p $out/share/applications
