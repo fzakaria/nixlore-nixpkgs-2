@@ -1,28 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btdu: init at 0.3.1
-Date: Sat, 29 Jan 2022 13:21:03 +0000
-Message-ID: <157197.rc795051813@nixpkgs.nixlore.dev>
-In-Reply-To: <157197.patch.df600977da19@nixpkgs.nixlore.dev>
-References: <157197@nixpkgs.nixlore.dev> <157197.patch.df600977da19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] varnish60: 6.0.9 -> 6.0.10, varnish70: 7.0.1 -> 7.0.2
+Date: Sat, 29 Jan 2022 13:33:27 +0000
+Message-ID: <157181.merged.1643463207@nixpkgs.nixlore.dev>
+In-Reply-To: <157181@nixpkgs.nixlore.dev>
+References: <157181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157197#discussion_r795051813
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157181
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/btdu/default.nix b/pkgs/tools/misc/btdu/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    sourceRoot = ".";
-> +
-> +    postUnpack = ''
-> +      mv ae-${_d_ae_ver} "ae"
-> +    '';
-> +
-> +
-> +    nativeBuildInputs = [ ldc dub gdc dtools dmd ncurses ];
-
-you have three d compilers here, you probably only need one.
-Also ncurses is a buildInput, not a nativeBuildInput.
+Merged into release-21.11 as 03098169624f487eef37186b3214c40e6b6e919d.
