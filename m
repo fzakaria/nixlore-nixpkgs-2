@@ -1,27 +1,15 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hdrmerge: init at unstable-2020-11-12
-Date: Sat, 29 Jan 2022 06:04:24 +0000
-Message-ID: <157087.rc795005105@nixpkgs.nixlore.dev>
-In-Reply-To: <157087.rc794441961@nixpkgs.nixlore.dev>
-References: <157087@nixpkgs.nixlore.dev> <157087.rc794441961@nixpkgs.nixlore.dev>
+Subject: Re: `nix` >= 2.6.0 will not build on darwin systems
+Date: Sat, 29 Jan 2022 06:37:20 +0000
+Message-ID: <157201.c1024848877@nixpkgs.nixlore.dev>
+In-Reply-To: <157201@nixpkgs.nixlore.dev>
+References: <157201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157087#discussion_r795005105
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157201#issuecomment-1024848877
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/hdrmerge/default.nix b/pkgs/applications/graphics/hdrmerge/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    exec = "@out@/bin/hdrmerge -F";
-> +    categories = "Graphics;";
-> +    mimeType = "image/x-dcraw;image/x-adobe-dng";
-> +    terminal = false;
-> +  };
-> +
-> +  postInstallPhase =
-> +    ''
-
-`stdenv` doesn't execute `postInstallPhase` hook so you actually not copying those files. `cmake` hook puts script in a subdirectory. I suggested the fix.
+I believe aarch64 darwin is on a very recent version of llvm
