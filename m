@@ -1,83 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/66] python3.pkgs.compreffor: init at 0.5.1.post1
-Date: Sat, 29 Jan 2022 00:57:09 +0000
-Message-ID: <157215.patch.cca027df7ec5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_30/66]_python3.pkgs.fonttools:_4.26.2_=E2=86=92_4.29.0?=
+Date: Sat, 29 Jan 2022 00:57:10 +0000
+Message-ID: <157215.patch.5a8870cd44d7@nixpkgs.nixlore.dev>
 In-Reply-To: <157215@nixpkgs.nixlore.dev>
 References: <157215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/cca027df7ec56308175abef1e179baa7e6580788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/5a8870cd44d7a80d7894ba6222c754a455dd9c6d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/fonttools/fonttools/blob/4.29.0/NEWS.rst
 ---
- .../python-modules/compreffor/default.nix     | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/compreffor/default.nix
+ pkgs/development/python-modules/fonttools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/compreffor/default.nix b/pkgs/development/python-modules/compreffor/default.nix
-new file mode 100644
-index 000000000000..0d9bfe4fc59b
---- /dev/null
-+++ b/pkgs/development/python-modules/compreffor/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools-scm
-+, fonttools
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "compreffor";
-+  version = "0.5.1.post1";
-+
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "Zqia+yP4Dp5VNGeMwv+j04aNm9oVmZ2juehbfEzDfOQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    fonttools
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  # Tests cannot seem to open the cpython module.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "compreffor"
-+  ];
-+
-+  meta = with lib; {
-+    description = "CFF table subroutinizer for FontTools";
-+    homepage = "https://github.com/googlefonts/compreffor";
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d074f4cb40a9..ff1c96b16f40 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1773,6 +1773,8 @@ in {
+diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
+index ec3acfc775d0..50f5e87a29f4 100644
+--- a/pkgs/development/python-modules/fonttools/default.nix
++++ b/pkgs/development/python-modules/fonttools/default.nix
+@@ -17,7 +17,7 @@
  
-   compiledb = callPackage ../development/python-modules/compiledb { };
+ buildPythonPackage rec {
+   pname = "fonttools";
+-  version = "4.26.2";
++  version = "4.29.0";
  
-+  compreffor = callPackage ../development/python-modules/compreffor { };
-+
-   concurrent-log-handler = callPackage ../development/python-modules/concurrent-log-handler { };
+   # Bump to 3.7 when https://github.com/fonttools/fonttools/pull/2417 is merged
+   disabled = pythonOlder "3.6";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner  = pname;
+     repo   = pname;
+     rev    = version;
+-    sha256 = "1zp9idjkn4bn1a4pn8x64vi8j1ijdsd4qvgf1f70dfwqvw6ak1i6";
++    sha256 = "LnkpTEpZbbRAyqGPJXdfpHjh4t7n6LkjZGLhirVNl7E=";
+   };
  
-   conda = callPackage ../development/python-modules/conda { };
+   # all dependencies are optional, but
