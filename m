@@ -1,58 +1,56 @@
-From: "piegames" <git@piegames.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] home-assistant: clean up preStart
-Date: Sat, 29 Jan 2022 00:29:44 +0000
-Message-ID: <157213.patch.c1d2042219f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] home-assistant: expose installed extraPackages and extraComponents
+Date: Sat, 29 Jan 2022 00:29:45 +0000
+Message-ID: <157213.patch.3f8ddef902ab@nixpkgs.nixlore.dev>
 In-Reply-To: <157213@nixpkgs.nixlore.dev>
 References: <157213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213/commits/c1d2042219f20d169c415096aa1228162433ba77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213/commits/3f8ddef902ab472c2b4d4de18123c114df3f7d2c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
+Useful data provided for the NixOS test.
 ---
- .../home-automation/home-assistant.nix        | 28 +++++++++++--------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index 802a98b7c7df..bdd5e82bd263 100644
---- a/nixos/modules/services/home-automation/home-assistant.nix
-+++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -375,17 +375,23 @@ in {
-         "mysql.service"
-         "postgresql.service"
-       ];
--      preStart = optionalString (cfg.config != null) (if cfg.configWritable then ''
--        cp --no-preserve=mode ${configFile} "${cfg.configDir}/configuration.yaml"
--      '' else ''
--        rm -f "${cfg.configDir}/configuration.yaml"
--        ln -s ${configFile} "${cfg.configDir}/configuration.yaml"
--      '') + optionalString (cfg.lovelaceConfig != null) (if cfg.lovelaceConfigWritable then ''
--        cp --no-preserve=mode ${lovelaceConfigFile} "${cfg.configDir}/ui-lovelace.yaml"
--      '' else ''
--        rm -f "${cfg.configDir}/ui-lovelace.yaml"
--        ln -s ${lovelaceConfigFile} "${cfg.configDir}/ui-lovelace.yaml"
--      '');
-+      preStart = let
-+        copyConfig = if cfg.configWritable then ''
-+          cp --no-preserve=mode ${configFile} "${cfg.configDir}/configuration.yaml"
-+        '' else ''
-+          rm -f "${cfg.configDir}/configuration.yaml"
-+          ln -s ${configFile} "${cfg.configDir}/configuration.yaml"
-+        '';
-+        copyLovelaceConfig = if cfg.lovelaceConfigWritable then ''
-+          cp --no-preserve=mode ${lovelaceConfigFile} "${cfg.configDir}/ui-lovelace.yaml"
-+        '' else ''
-+          rm -f "${cfg.configDir}/ui-lovelace.yaml"
-+          ln -s ${lovelaceConfigFile} "${cfg.configDir}/ui-lovelace.yaml"
-+        '';
-+      in
-+        (optionalString (cfg.config != null) copyConfig) +
-+        (optionalString (cfg.lovelaceConfig != null) copyLovelaceConfig)
-+      ;
-       serviceConfig = let
-         # List of capabilities to equip home-assistant with, depending on configured components
-         capabilities = [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 14156f8c24b7..b000431fd1c7 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -15,6 +15,9 @@
+ # Additional packages to add to propagatedBuildInputs
+ , extraPackages ? ps: []
+ 
++# Write out info about included extraComponents and extraPackages
++, writeText
++
+ # Override Python packages using
+ # self: super: { pkg = super.pkg.overridePythonAttrs (oldAttrs: { ... }); }
+ # Applied after defaultOverrides
+@@ -130,6 +133,10 @@ let
+   # Ensure that we are using a consistent package set
+   extraBuildInputs = extraPackages python.pkgs;
+ 
++  # Create info about included packages and components
++  extraComponentsFile = writeText "home-assistant-components" (lib.concatStringsSep "\n" extraComponents);
++  extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
++
+   # Don't forget to run parse-requirements.py after updating
+   hassVersion = "2022.2.6";
+ 
+@@ -283,6 +290,11 @@ in python.pkgs.buildPythonApplication rec {
+     export PATH=${inetutils}/bin:$PATH
+   '';
+ 
++  postInstall = ''
++    cp -v ${extraComponentsFile} $out/extra_components
++    cp -v ${extraPackagesFile} $out/extra_packages
++  '';
++
+   passthru = {
+     inherit
+       availableComponents
