@@ -1,39 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_43/66]_gnome.gnome-shell:_41.2_=E2=86=92_41.3?=
-Date: Sat, 29 Jan 2022 00:57:23 +0000
-Message-ID: <157215.patch.345a5e4bea91@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_44/66]_gnumeric:_1.12.50_=E2=86=92_1.12.51?=
+Date: Sat, 29 Jan 2022 00:57:24 +0000
+Message-ID: <157215.patch.28080c85154e@nixpkgs.nixlore.dev>
 In-Reply-To: <157215@nixpkgs.nixlore.dev>
 References: <157215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/345a5e4bea9195234e676a00c0833c5f0285f6c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/28080c85154edd0fd174b4df39d31c2d928128a4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnome.org/pub/GNOME/sources/gnome-shell/41/gnome-shell-41.3.news
+http://www.gnumeric.org/announcements/1.12/gnumeric-1.12.51.html
 ---
- pkgs/desktops/gnome/core/gnome-shell/default.nix | 4 ++--
+ pkgs/applications/office/gnumeric/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-index 5de52723d007..dc3aaea930e0 100644
---- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-@@ -66,13 +66,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "gnome-shell";
--  version = "41.2";
-+  version = "41.3";
- 
-   outputs = [ "out" "devdoc" ];
+diff --git a/pkgs/applications/office/gnumeric/default.nix b/pkgs/applications/office/gnumeric/default.nix
+index 5ab9be9fa75a..13b0c84cfaa5 100644
+--- a/pkgs/applications/office/gnumeric/default.nix
++++ b/pkgs/applications/office/gnumeric/default.nix
+@@ -7,11 +7,11 @@ let
+   inherit (python3Packages) python pygobject3;
+ in stdenv.mkDerivation rec {
+   pname = "gnumeric";
+-  version = "1.12.50";
++  version = "1.12.51";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "OEZR6wUTk9ur4AbRrQV78p1c1z67h7x3n/Xhwx6AqCc=";
-+    sha256 = "Hj36KgvklFQYK0rOd/EdENP1uYjvD8tzK3MTVzlJ3tE=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "dYgZuhvWmDgp+efG1xp/ogzXWjZSonHluwA9XYvMFLg=";
++    sha256 = "oA5sbk7N2tq9mwrhgBPXsFk3/cuPmq1ac7lZI8eusd0=";
    };
  
-   patches = [
+   configureFlags = [ "--disable-component" ];
