@@ -1,19 +1,18 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia support in both docker and podman seems to be broken
-Date: Fri, 14 Jan 2022 13:23:58 +0000
-Message-ID: <136920.c1013113002@nixpkgs.nixlore.dev>
-In-Reply-To: <136920@nixpkgs.nixlore.dev>
-References: <136920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ChowCentaur: init at 1.4.0
+Date: Sat, 29 Jan 2022 23:32:27 +0000
+Message-ID: <136761.c1025006950@nixpkgs.nixlore.dev>
+In-Reply-To: <136761@nixpkgs.nixlore.dev>
+References: <136761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136920#issuecomment-1013113002
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136761#issuecomment-1025006950
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ldconfig = "@/nix/store/4687f3vcym7a3ipjh0lfm5qlr12m76nr-glibc-2.33-59-bin/bin/ldconfig"
+@Kranzes I removed the binary, so just the plugins remain for now.
+@SuperSandro2000 I rebased on a recent master to fix the merge conflict.
 
-This is correct. See https://github.com/NVIDIA/libnvidia-container/blob/20454a6ae96750c693202257fbf34da75a40d3ef/src/nvc_ldcache.c#L353-L357.
-
-Let me see if I can reproduce.
+Would the both of you mind taking another look?
