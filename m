@@ -1,17 +1,19 @@
-From: "SirensOfTitan" <SirensOfTitan@users.noreply.github.com>
+From: "guillemcanal" <guillemcanal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsMacport: build fails on aarch64-darwin
-Date: Thu, 27 Jan 2022 17:55:18 +0000
-Message-ID: <127902.c1023493155@nixpkgs.nixlore.dev>
-In-Reply-To: <127902@nixpkgs.nixlore.dev>
-References: <127902@nixpkgs.nixlore.dev>
+Subject: Re: PHP environments try to load extensions more than once
+Date: Sat, 29 Jan 2022 13:56:07 +0000
+Message-ID: <127820.c1024916497@nixpkgs.nixlore.dev>
+In-Reply-To: <127820@nixpkgs.nixlore.dev>
+References: <127820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127902#issuecomment-1023493155
-X-GitHub-Login: SirensOfTitan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127820#issuecomment-1024916497
+X-GitHub-Login: guillemcanal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running into similar problems on `aarch64-darwin` here with my own emacs-mac overlay based on Yamamoto's work branch.  I can get successful builds, working libgccjit support, but graphical eventually segfaults (usually immediately, occasionally I can get as far as bringing up projectile before I beachball).  
+Not really the same issue but PHP scripts using the Composer `XdebugHandler` component to disable the xdebug extension at runtime (like PHPStan or Infection PHP) will load PHP extensions twice.
 
-I've tried trying different llvm versions to same effect.  I'll try building using Apple clang tonight and see where it gets me.
+As demonstrated here : https://gist.github.com/guillemcanal/92f4a97bb31d25522a9a7658a5ff5019
+
+This is caused by the Bash wrapper script created by Nix which export `PHP_INI_SCAN_DIR` with a fixed value.
