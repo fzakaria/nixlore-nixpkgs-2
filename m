@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libreoffice: Adds Darwin
-Date: Sat, 29 Jan 2022 13:35:16 +0000
-Message-ID: <157010.c1024913146@nixpkgs.nixlore.dev>
-In-Reply-To: <157010@nixpkgs.nixlore.dev>
-References: <157010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-tweak: 21.10.0 -> 22.04.0
+Date: Sat, 29 Jan 2022 14:46:57 +0000
+Message-ID: <156996.r866974090@nixpkgs.nixlore.dev>
+In-Reply-To: <156996@nixpkgs.nixlore.dev>
+References: <156996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157010#issuecomment-1024913146
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156996#pullrequestreview-866974090
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tricktron note ofborg's evaluation failure https://gist.github.com/81cb369718d9223d91712cf862cf509e
+Approved.
+
+Reviewed-by: luc65r <luc65r@users.noreply.github.com>
