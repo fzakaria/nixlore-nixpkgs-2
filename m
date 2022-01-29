@@ -1,12 +1,12 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] pantheon.file-roller-contract: fix version, add passthru.updateScript
-Date: Sat, 29 Jan 2022 15:03:12 +0000
-Message-ID: <157289.patch.60b8276d825b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] pantheon.gnome-bluetooth-contract: fix version, add passthru.updateScript
+Date: Sat, 29 Jan 2022 15:03:13 +0000
+Message-ID: <157289.patch.60e289a6d067@nixpkgs.nixlore.dev>
 In-Reply-To: <157289@nixpkgs.nixlore.dev>
 References: <157289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157289/commits/60b8276d825b510de3a7bdedee254d352e56b515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157289/commits/60e289a6d067842b339bc6b1a0b4d59b53796d10
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Upstream doesn't tag release, we use unstableGitUpdater.
 ---
- .../pantheon/desktop/file-roller-contract/default.nix    | 9 ++++++++-
+ .../desktop/gnome-bluetooth-contract/default.nix         | 9 ++++++++-
  1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/file-roller-contract/default.nix b/pkgs/desktops/pantheon/desktop/file-roller-contract/default.nix
-index 9f4d275f2462..c9a24b4906c7 100644
---- a/pkgs/desktops/pantheon/desktop/file-roller-contract/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/file-roller-contract/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/gnome-bluetooth-contract/default.nix b/pkgs/desktops/pantheon/desktop/gnome-bluetooth-contract/default.nix
+index 36f4d3e539f0..e1a25eea4a63 100644
+--- a/pkgs/desktops/pantheon/desktop/gnome-bluetooth-contract/default.nix
++++ b/pkgs/desktops/pantheon/desktop/gnome-bluetooth-contract/default.nix
 @@ -1,13 +1,14 @@
  { lib
  , stdenv
  , fetchFromGitHub
 +, unstableGitUpdater
  , substituteAll
- , file-roller
+ , gnome-bluetooth
  }:
  
  stdenv.mkDerivation rec {
-   pname = "file-roller-contract";
+   pname = "gnome-bluetooth-contract";
 -  version = "unstable-2021-02-23";
 +  version = "unstable-2021-02-22";
  
@@ -43,10 +43,10 @@ index 9f4d275f2462..c9a24b4906c7 100644
  
 +  passthru = {
 +    updateScript = unstableGitUpdater {
-+      url = "https://github.com/elementary/file-roller-contract.git";
++      url = "https://github.com/elementary/gnome-bluetooth-contract.git";
 +    };
 +  };
 +
    meta = with lib; {
-     description = "Contractor extension for File Roller";
-     homepage = "https://github.com/elementary/file-roller-contract";
+     description = "Contractor extension for GNOME Bluetooth";
+     homepage = "https://github.com/elementary/gnome-bluetooth-contract";
