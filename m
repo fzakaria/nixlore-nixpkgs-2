@@ -1,71 +1,96 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/66] python3.pkgs.cffsubr: init at 0.2.9.post1
-Date: Sat, 29 Jan 2022 00:57:07 +0000
-Message-ID: <157215.patch.542e72a5bcc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/66] python3.pkgs.statmake: init at 0.4.1
+Date: Sat, 29 Jan 2022 00:57:08 +0000
+Message-ID: <157215.patch.db139f1cc90d@nixpkgs.nixlore.dev>
 In-Reply-To: <157215@nixpkgs.nixlore.dev>
 References: <157215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/542e72a5bcc774a8ead9ba4f9d18a1437e57113a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215/commits/db139f1cc90df166d1239e4abab6eece266a386d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cffsubr/default.nix        | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/cffsubr/default.nix
+ .../python-modules/statmake/default.nix       | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/statmake/default.nix
 
-diff --git a/pkgs/development/python-modules/cffsubr/default.nix b/pkgs/development/python-modules/cffsubr/default.nix
+diff --git a/pkgs/development/python-modules/statmake/default.nix b/pkgs/development/python-modules/statmake/default.nix
 new file mode 100644
-index 000000000000..9f87ed0dce04
+index 000000000000..3cbedf8bf8c5
 --- /dev/null
-+++ b/pkgs/development/python-modules/cffsubr/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/statmake/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, poetry-core
++, attrs
++, cattrs
 +, fonttools
++, fs
 +, pytestCheckHook
++, ufo2ft
++, ufoLib2
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cffsubr";
-+  version = "0.2.9.post1";
++  pname = "statmake";
++  version = "0.4.1";
 +
 +  format = "pyproject";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "azFBLc9JyPqEZkvahn4u3cVbb+b6aW/yU8TxOp/y/Fw=";
++  src = fetchFromGitHub {
++    owner = "daltonmaag";
++    repo = "statmake";
++    rev = "v${version}";
++    sha256 = "OXhoQAD4LEh80iRUZE2z8sCtWJDv/bSo0bwHbOOPVE0=";
 +  };
 +
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
 +  propagatedBuildInputs = [
++    attrs
++    cattrs
 +    fonttools
++    # required by fonttools[ufo]
++    fs
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
++    ufo2ft
++    ufoLib2
 +  ];
 +
++  postPatch = ''
++    # https://github.com/daltonmaag/statmake/pull/41
++    substituteInPlace pyproject.toml \
++      --replace 'requires = ["poetry>=1.0.0"]' 'requires = ["poetry-core"]' \
++      --replace 'build-backend = "poetry.masonry.api"' 'build-backend = "poetry.core.masonry.api"'
++  '';
++
 +  meta = with lib; {
-+    description = "Standalone CFF subroutinizer based on AFDKO tx";
-+    homepage = "https://github.com/adobe-type-tools/cffsubr";
-+    license = licenses.asl20;
++    description = "Applies STAT information from a Stylespace to a variable font";
++    homepage = "https://github.com/daltonmaag/statmake";
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ca29dee206fb..4a800e41219a 100644
+index 4a800e41219a..d074f4cb40a9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1517,6 +1517,8 @@ in {
+@@ -9408,6 +9408,8 @@ in {
  
-   cffi = callPackage ../development/python-modules/cffi { };
+   statistics = callPackage ../development/python-modules/statistics { };
  
-+  cffsubr = callPackage ../development/python-modules/cffsubr { };
++  statmake = callPackage ../development/python-modules/statmake { };
 +
-   cfgv = callPackage ../development/python-modules/cfgv { };
+   statsd = callPackage ../development/python-modules/statsd { };
  
-   cfn-flip = callPackage ../development/python-modules/cfn-flip { };
+   statsmodels = callPackage ../development/python-modules/statsmodels { };
