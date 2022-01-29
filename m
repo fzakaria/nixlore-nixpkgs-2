@@ -1,17 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/thelounge: add ensureUsers option
-Date: Sat, 29 Jan 2022 17:09:45 +0000
-Message-ID: <156796.c1024949498@nixpkgs.nixlore.dev>
-In-Reply-To: <156796@nixpkgs.nixlore.dev>
-References: <156796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-tweak: 21.10.0 -> 22.04.0
+Date: Sat, 29 Jan 2022 17:23:45 +0000
+Message-ID: <156996.merged.1643477025@nixpkgs.nixlore.dev>
+In-Reply-To: <156996@nixpkgs.nixlore.dev>
+References: <156996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156796#issuecomment-1024949498
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156996
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse I documented this in the description for `services.thelounge.ensureUsers`.
-
-Do you think it's unclear? If so, do you mind replying in https://github.com/NixOS/nixpkgs/pull/156796#discussion_r792259708?
+Merged into master as a64f60b1b86551ea0be22652dd931be7adeb6ef5.
