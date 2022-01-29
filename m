@@ -1,17 +1,15 @@
-From: "sbellem" <sbellem@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgx-sdk, sgx-psw: improve samples
-Date: Fri, 28 Jan 2022 23:43:17 +0000
-Message-ID: <153237.r866799857@nixpkgs.nixlore.dev>
-In-Reply-To: <153237@nixpkgs.nixlore.dev>
-References: <153237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] very WIP solo5: 0.6.9 -> 0.7.0
+Date: Sat, 29 Jan 2022 17:30:41 +0000
+Message-ID: <153204.c1024953335@nixpkgs.nixlore.dev>
+In-Reply-To: <153204@nixpkgs.nixlore.dev>
+References: <153204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153237#pullrequestreview-866799857
-X-GitHub-Login: sbellem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153204#issuecomment-1024953335
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sbellem <sbellem@users.noreply.github.com>
+Actually, it would be nice to provide a basic libc for linking with Solo5 unikernels.
