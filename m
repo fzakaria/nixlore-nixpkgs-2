@@ -1,30 +1,25 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unison-ucm: add aarch64-darwin support
-Date: Sat, 29 Jan 2022 12:06:53 +0000
-Message-ID: <157276.patch.018d347e9ecf@nixpkgs.nixlore.dev>
-In-Reply-To: <157276@nixpkgs.nixlore.dev>
-References: <157276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osm2pgsql: 1.5.1 -> 1.6.0
+Date: Sat, 29 Jan 2022 12:09:13 +0000
+Message-ID: <157272.r866954366@nixpkgs.nixlore.dev>
+In-Reply-To: <157272@nixpkgs.nixlore.dev>
+References: <157272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157276/commits/018d347e9ecf9e8ba8bb3823679dd169d18366f7
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157272#pullrequestreview-866954366
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/unison/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
-index 025fc8c3fa7d..d027898cf9d6 100644
---- a/pkgs/development/compilers/unison/default.nix
-+++ b/pkgs/development/compilers/unison/default.nix
-@@ -42,6 +42,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://unisonweb.org/";
-     license = with licenses; [ mit bsd3 ];
-     maintainers = [ maintainers.virusdave ];
--    platforms = [ "x86_64-darwin" "x86_64-linux" ];
-+    platforms = [ "x86_64-darwin" "x86_64-linux" "aarch64-darwin" ];
-   };
- }
+:+1: Change LGTM
+:+1: Commit LGTM
+:heavy_check_mark: Builds on NixOS
+:heavy_check_mark: `osm2pgsql --version`, `osm2pgsql --help`, `osm2pgsql --help --verbose` run and seem to work
+:shrug: (I didn't do any tests with actual data and/or actual database, though.)
+
+:shipit: Ship it!
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>
