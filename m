@@ -1,31 +1,32 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-swag: enable automatic updating by r-ryantm
-Date: Sat, 29 Jan 2022 05:47:22 +0000
-Message-ID: <156811.c1024841637@nixpkgs.nixlore.dev>
-In-Reply-To: <156811@nixpkgs.nixlore.dev>
-References: <156811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kooha: add videocrop and pipewire gst plugins to buildInputs
+Date: Sat, 29 Jan 2022 07:17:27 +0000
+Message-ID: <156761.c1024854701@nixpkgs.nixlore.dev>
+In-Reply-To: <156761@nixpkgs.nixlore.dev>
+References: <156761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156811#issuecomment-1024841637
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156761#issuecomment-1024854701
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please feel free to open some PR to manually bump the package if you think r-ryantm is "too slow" for you, we try to merge fast if maintainer of the package can help with testing and provide positive feedback.
+I did some testing.
 
-Actually I am not against updateScript addition, by the way if you relies on updateScript to do the update locally, I think nix-update-script should actually work:
+With the package as-is on master, recording MKV (video and audio) in "Capture a selection of screen" mode works for me on Wayland with Pipewire. However MP4 and webm fail due to missing x264enc. If I add `gst_all_1.gst-plugins-ugly` that resolves that issue. Adding `gst_all_1.gst-plugins-good` as you have done here does not resolve the error for me. Maybe we're testing different cases and/or have different setups.
+
+Either way I suggest adding `gst_all_1.gst-plugins-ugly`.
+
+As for the problem you're trying to solve, can you let me know how to repro? Here's my current audio setup. Maybe it's the Pulseaudio emulation being enabled that causes me to not see the problem you're trying to resolve?
 
 ```nix
-passthru = {
-  updateScript = nix-update-script {
-    attrPath = pname;
+{
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
   };
-};
+}
 ```
-
-But I think adding an updateScript will not make r-ryantm check this package more frequent and you still have to track update for this package yourself if you wish to keep it **always** up to date (and feel free to add yourself as maintainer!)
-
----
-
-https://r.ryantm.com/log/github/go-swag/ shows that r-ryantm's last visit for this package is on 2022-01-24 and it is just 5 days ago and this PR isn't merged yet at that time.
