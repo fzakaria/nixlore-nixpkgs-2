@@ -1,42 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] nixos/tests/home-assistant: test module-based component loading
-Date: Sat, 29 Jan 2022 00:29:39 +0000
-Message-ID: <157213.patch.4b47eaee4dda@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] nixos/home-assistant: add extraPackages option
+Date: Sat, 29 Jan 2022 00:29:40 +0000
+Message-ID: <157213.patch.13faa004b65c@nixpkgs.nixlore.dev>
 In-Reply-To: <157213@nixpkgs.nixlore.dev>
 References: <157213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213/commits/4b47eaee4ddabffc96a0f368a09670c46c93945f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213/commits/13faa004b65c15a5a687db38943eb34347e20479
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/home-assistant.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../home-automation/home-assistant.nix        | 22 ++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
-index 75a16ef8b556..3675d75b1359 100644
---- a/nixos/tests/home-assistant.nix
-+++ b/nixos/tests/home-assistant.nix
-@@ -34,6 +34,11 @@ in {
-         doInstallCheck = false;
-       });
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index 59a886899698..eb70cf4c9e29 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -59,8 +59,8 @@ let
+     # Respect overrides that already exist in the passed package and
+     # concat it with values passed via the module.
+     extraComponents = oldArgs.extraComponents ++ extraComponents;
++    extraPackages = ps: (oldArgs.extraPackages ps) ++ (cfg.extraPackages ps);
+   }));
+-
+ in {
+   imports = [
+     # Migrations in NixOS 22.05
+@@ -110,6 +110,26 @@ in {
+       '';
+     };
  
-+      # tests loading components from the module
-+      extraComponents = [
-+        "wake_on_lan"
-+      ];
++    extraPackages = mkOption {
++      type = types.functionTo (types.listOf types.package);
++      default = _: [];
++      defaultText = literalExpression ''
++        python3Packages: with python3Packages; [];
++      '';
++      example = literalExpression ''
++        python3Packages: with python3Packages; [
++          # postgresql support
++          psycopg2
++        ];
++      '';
++      description = ''
++        List of packages to add to propagatedBuildInputs.
 +
-       config = {
-         homeassistant = {
-           name = "Home";
-@@ -69,7 +74,6 @@ in {
-         # set up a wake-on-lan switch to test capset capability required
-         # for the ping suid wrapper
-         # https://www.home-assistant.io/integrations/wake_on_lan/
--        wake_on_lan = {};
-         switch = [ {
-           platform = "wake_on_lan";
-           mac = "00:11:22:33:44:55";
++        A popular example is <package>python3Packages.psycopg2</package>
++        for PostgreSQL support in the recorder component.
++      '';
++    };
++
+     config = mkOption {
+       type = types.submodule {
+         freeformType = format.type;
