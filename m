@@ -1,12 +1,12 @@
 From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] btdu: init at 0.3.1
-Date: Sat, 29 Jan 2022 14:12:28 +0000
-Message-ID: <157197.rc795057060@nixpkgs.nixlore.dev>
-In-Reply-To: <157197.rc795051813@nixpkgs.nixlore.dev>
-References: <157197@nixpkgs.nixlore.dev> <157197.rc795051813@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jan 2022 14:13:36 +0000
+Message-ID: <157197.rc795057150@nixpkgs.nixlore.dev>
+In-Reply-To: <157197.rc795051561@nixpkgs.nixlore.dev>
+References: <157197@nixpkgs.nixlore.dev> <157197.rc795051561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157197#discussion_r795057060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157197#discussion_r795057150
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/misc/btdu/default.nix b/pkgs/tools/misc/btdu/default.nix
 > @@ -0,0 +1,71 @@
 > [...]
-> +    sourceRoot = ".";
-> +
-> +    postUnpack = ''
-> +      mv ae-${_d_ae_ver} "ae"
-> +    '';
-> +
-> +
-> +    nativeBuildInputs = [ ldc dub gdc dtools dmd ncurses ];
+> +      (fetchurl {
+> +        url = "https://github.com/D-Programming-Deimos/ncurses/archive/v${_d_ncurses_ver}.tar.gz";
+> +        sha256 = "2c8497f5dd93f9d3a05ca7ed57c4fcaee1e988fd25a24de106917ddf72f34646";
+> +      })
+> +      (fetchurl {
+> +        url = "https://github.com/dlang-community/containers/archive/v${_d_emsi_containers_ver}.tar.gz";
+> +        sha256 = "5e256b84bbdbd2bd625cba0472ea27a1fde6d673d37a85fe971a20d52874acaa";
+> +      })
 
-Thx for the input!
-It actually works without the ncurses as a buildInput, so that is why I kept it that way. 
-
-I will test multiple variations of the d compilers to see what works.
+Thx for reviewing! Hm, I didn't think about that possibility. I will do that.
