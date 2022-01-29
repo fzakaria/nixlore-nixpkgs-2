@@ -1,50 +1,54 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strelka: fix build on gcc-12
-Date: Sat, 29 Jan 2022 18:48:36 +0000
-Message-ID: <157303.patch.db70309dae81@nixpkgs.nixlore.dev>
-In-Reply-To: <157303@nixpkgs.nixlore.dev>
-References: <157303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pinegrow: init at 6.3
+Date: Sat, 29 Jan 2022 18:53:16 +0000
+Message-ID: <157304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157303/commits/db70309dae814f6e2c38ddf461233c1c8482416a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157304
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails as:
+###### Motivation for this change
+Pinegrow is a Mac, Windows and Linux web editor that lets you build modern websites faster with live multi-page editing, CSS & SASS styling, CSS Grid editor and support for Bootstrap, Tailwind CSS and WordPress. [1]
 
-    src/c++/lib/calibration/IndelErrorModel.hh:100:33: error: 'numeric_limits' is not a member of 'std'
-      100 |     double logErrorRate = -std::numeric_limits<double>::infinity();
-          |                                 ^~~~~~~~~~~~~~
+I use Pinegrow editor for web page editing, but it isn't available yet in NixOS.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Contacted vendor and asked permission to include the modified binary in cache.nixos.org
+
+   Email
+> The legal wording, so that you are covered:
+  >
+  > I hereby give permission to include Pinegrow Web Editor and all subsequent releases to the NixOS package manager and  to do the modifications of the software in the binary form, limited to changes that are required to get the software to run on  NixOS.
+  >
+  > Have a good day,
+  > Matjaz Trontelj
+  > CEO, Pinegrow Pte. Ltd.
+
+[1]: https://pinegrow.com/
+
 ---
- .../applications/science/biology/strelka/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/science/biology/strelka/default.nix b/pkgs/applications/science/biology/strelka/default.nix
-index 8585f3770fbc..6321ab83e161 100644
---- a/pkgs/applications/science/biology/strelka/default.nix
-+++ b/pkgs/applications/science/biology/strelka/default.nix
-@@ -1,4 +1,4 @@
--{lib, stdenv, fetchFromGitHub, cmake, zlib, python2}:
-+{lib, stdenv, fetchFromGitHub, fetchpatch, cmake, zlib, python2}:
- 
- stdenv.mkDerivation rec {
-   pname = "strelka";
-@@ -11,6 +11,16 @@ stdenv.mkDerivation rec {
-     sha256 = "1nykbmim1124xh22nrhrsn8xgjb3s2y7akrdapn9sl1gdych4ppf";
-   };
- 
-+  patches = [
-+    # Pull pending fix for gcc-12:
-+    #   https://github.com/Illumina/strelka/pull/204
-+    (fetchpatch {
-+      name = "limits.patch";
-+      url = "https://github.com/Illumina/strelka/commit/98272cd345c6e4c672e6a5b7721204fcac0502d6.patch";
-+      sha256 = "16dx5b4x3xa0dvqggv749l863m114fad9y85z4czr7pnvnw65h56";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ zlib python2 ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/157304
+base-commit: 8a3df55108246b991984d44f9670a45e5247dada
