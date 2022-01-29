@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skodaconnect: 1.1.12 -> 1.1.14
-Date: Sat, 29 Jan 2022 23:00:48 +0000
-Message-ID: <157324.c1025002786@nixpkgs.nixlore.dev>
-In-Reply-To: <157324@nixpkgs.nixlore.dev>
-References: <157324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-initrd: fix reproducibility problems with hard links
+Date: Sat, 29 Jan 2022 23:06:40 +0000
+Message-ID: <157235.r867017168@nixpkgs.nixlore.dev>
+In-Reply-To: <157235@nixpkgs.nixlore.dev>
+References: <157235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157324#issuecomment-1025002786
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157235#pullrequestreview-867017168
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.skodaconnect
-- python39Packages.skodaconnect
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
