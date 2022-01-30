@@ -1,15 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
-Date: Sat, 29 Jan 2022 23:02:03 +0000
-Message-ID: <141883.c1025002961@nixpkgs.nixlore.dev>
-In-Reply-To: <141883@nixpkgs.nixlore.dev>
-References: <141883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: init at 0.73.0
+Date: Sun, 30 Jan 2022 12:45:37 +0000
+Message-ID: <141763.c1025135964@nixpkgs.nixlore.dev>
+In-Reply-To: <141763@nixpkgs.nixlore.dev>
+References: <141763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#issuecomment-1025002961
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141763#issuecomment-1025135964
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(comment moved to start of thread)
+This installs `semgrep-core`, and `spacegrep`, but there is no sign of the `semgrep` wrapper...
