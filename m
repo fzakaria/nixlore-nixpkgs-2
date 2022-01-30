@@ -1,19 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plausible: 1.4.3 -> 1.4.4
-Date: Sun, 30 Jan 2022 03:24:27 +0000
-Message-ID: <157335.c1025059532@nixpkgs.nixlore.dev>
-In-Reply-To: <157335@nixpkgs.nixlore.dev>
-References: <157335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] collectd: disable xen plugin after xen was marked as insecure.
+Date: Sun, 30 Jan 2022 03:28:47 +0000
+Message-ID: <157292.r867033308@nixpkgs.nixlore.dev>
+In-Reply-To: <157292@nixpkgs.nixlore.dev>
+References: <157292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157335#issuecomment-1025059532
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157292#pullrequestreview-867033308
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157335` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- plausible
+Reviewed-by: astro <astro@users.noreply.github.com>
