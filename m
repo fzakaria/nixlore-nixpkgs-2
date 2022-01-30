@@ -1,34 +1,38 @@
-From: "Lara" <lara@uwu.is>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nextcloud23: 23.0.0 -> 23.0.1
+Subject: [PATCH 1/1] otpauth: 0.4.0 -> 0.4.2
 Date: Sun, 30 Jan 2022 11:53:18 +0000
-Message-ID: <157389.patch.b0999cd7e775@nixpkgs.nixlore.dev>
-In-Reply-To: <157389@nixpkgs.nixlore.dev>
-References: <157389@nixpkgs.nixlore.dev>
+Message-ID: <157390.patch.1c68cb3eda72@nixpkgs.nixlore.dev>
+In-Reply-To: <157390@nixpkgs.nixlore.dev>
+References: <157390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157389/commits/b0999cd7e77578d15c0e81682b5a7224ec877e9a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157390/commits/1c68cb3eda7275abe2a3f8cdcafde5e42a26fb7e
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d87529de990edce3a24f2ac5a86a85b6c3e0bb5)
 ---
- pkgs/servers/nextcloud/default.nix | 4 ++--
+ pkgs/tools/security/otpauth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 46e0fff37046..a530a58e9000 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -56,8 +56,8 @@ in {
+diff --git a/pkgs/tools/security/otpauth/default.nix b/pkgs/tools/security/otpauth/default.nix
+index b8974bc720de..c639ebe211dc 100644
+--- a/pkgs/tools/security/otpauth/default.nix
++++ b/pkgs/tools/security/otpauth/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "otpauth";
+-  version = "0.4.0";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dim13";
+     repo = "otpauth";
+     rev = "v${version}";
+-    sha256 = "sha256-LGDeNkCxVLDVpwi5VFFL0DFsf8CexI7Nc5l+l2ASHaw=";
++    sha256 = "sha256-qSu0kGRi1es9OciN1s9Eh1Z3JkxbcKO8W5cAC7c7n0k=";
    };
  
-   nextcloud23 = generic {
--    version = "23.0.0";
--    sha256 = "sha256-w3WSq8O2XI/ShFkoGiT0FLh69S/IwuqXm+P5vnXQGiw=";
-+    version = "23.0.1";
-+    sha256 = "047pnkp49rf0a9gl03dwkkdgzmdsf88m79mzq04bwmgkb3a3qxay";
-   };
-   # tip: get she sha with:
-   # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
+   vendorSha256 = "sha256-fwO3cmlnmuD682vGB8X06yGHZqBadeltRrsEUjQWazc=";
