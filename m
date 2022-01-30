@@ -1,52 +1,73 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] pantheon.gnome-bluetooth-contract: fix version, add passthru.updateScript
-Date: Sun, 30 Jan 2022 15:34:57 +0000
-Message-ID: <157409.patch.e4c14c87bea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] pantheon.elementary-calendar: remove unneeded inputs
+Date: Sun, 30 Jan 2022 15:34:58 +0000
+Message-ID: <157409.patch.6dc014f39d88@nixpkgs.nixlore.dev>
 In-Reply-To: <157409@nixpkgs.nixlore.dev>
 References: <157409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/e4c14c87bea23d964150041b8d05b2316881304f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/6dc014f39d8842aa4c6cd0d0f29d432e8f9e4b64
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream doesn't tag release, we use unstableGitUpdater.
+Upstream is using GLib.Notification since 5.x, also removes libgdata from args.
 ---
- .../desktop/gnome-bluetooth-contract/default.nix         | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../apps/elementary-calendar/default.nix      | 29 +++++++++----------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/gnome-bluetooth-contract/default.nix b/pkgs/desktops/pantheon/desktop/gnome-bluetooth-contract/default.nix
-index 36f4d3e539f0..e1a25eea4a63 100644
---- a/pkgs/desktops/pantheon/desktop/gnome-bluetooth-contract/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/gnome-bluetooth-contract/default.nix
-@@ -1,13 +1,14 @@
- { lib
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+index 8cb9dcd18c62..70b092d3f2c3 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+@@ -2,28 +2,26 @@
  , stdenv
  , fetchFromGitHub
-+, unstableGitUpdater
- , substituteAll
- , gnome-bluetooth
+ , nix-update-script
+-, pkg-config
++, appstream-glib
++, desktop-file-utils
+ , meson
+ , ninja
++, pkg-config
++, python3
+ , vala
+-, desktop-file-utils
+-, gtk3
+-, granite
+-, libgee
+-, libhandy
+-, geoclue2
+-, libchamplain
++, wrapGAppsHook
+ , clutter
++, elementary-icon-theme
++, evolution-data-server
+ , folks
++, geoclue2
+ , geocode-glib
+-, python3
+-, libnotify
++, granite
++, gtk3
++, libchamplain
++, libgee
++, libhandy
+ , libical
+-, libgdata
+-, evolution-data-server
+-, appstream-glib
+-, elementary-icon-theme
+-, wrapGAppsHook
  }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-bluetooth-contract";
--  version = "unstable-2021-02-23";
-+  version = "unstable-2021-02-22";
+@@ -61,7 +59,6 @@ stdenv.mkDerivation rec {
+     libgee
+     libhandy
+     libical
+-    libnotify
+   ];
  
-   src = fetchFromGitHub {
-     owner = "elementary";
-@@ -36,6 +37,12 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru = {
-+    updateScript = unstableGitUpdater {
-+      url = "https://github.com/elementary/gnome-bluetooth-contract.git";
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Contractor extension for GNOME Bluetooth";
-     homepage = "https://github.com/elementary/gnome-bluetooth-contract";
+   postPatch = ''
