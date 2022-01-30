@@ -1,20 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radicale: 3.1.0 -> 3.1.3
-Date: Sun, 30 Jan 2022 23:13:10 +0000
-Message-ID: <155742.c1025255341@nixpkgs.nixlore.dev>
-In-Reply-To: <155742@nixpkgs.nixlore.dev>
-References: <155742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable FF for many gamepads
+Date: Sun, 30 Jan 2022 23:24:45 +0000
+Message-ID: <155613.r867233492@nixpkgs.nixlore.dev>
+In-Reply-To: <155613@nixpkgs.nixlore.dev>
+References: <155613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155742#issuecomment-1025255341
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155613#pullrequestreview-867233492
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155742` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM
 
-- etesync-dav
-- radicale (radicale3)
+Reviewed-by: Madouura <Madouura@users.noreply.github.com>
