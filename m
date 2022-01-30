@@ -1,31 +1,27 @@
-From: "rick68" <rick68@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: 4.29 -> 4.38
-Date: Sun, 30 Jan 2022 11:02:32 +0000
-Message-ID: <157102.rc795164055@nixpkgs.nixlore.dev>
-In-Reply-To: <157102.rc795106184@nixpkgs.nixlore.dev>
-References: <157102@nixpkgs.nixlore.dev> <157102.rc795106184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission-rpc: add patch for typing_extensions 4.0.2.0
+Date: Sun, 30 Jan 2022 11:45:40 +0000
+Message-ID: <157127.rc795169008@nixpkgs.nixlore.dev>
+In-Reply-To: <157127.rc794433042@nixpkgs.nixlore.dev>
+References: <157127@nixpkgs.nixlore.dev> <157127.rc794433042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157102#discussion_r795164055
-X-GitHub-Login: rick68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157127#discussion_r795169008
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/softether/4.38.nix b/pkgs/servers/softether/4.38.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/python-modules/transmission-rpc/default.nix b/pkgs/development/python-modules/transmission-rpc/default.nix
+> @@ -6,18 +6,35 @@
 > [...]
-> +  buildPhase = ''
-> +      mkdir -p $out/bin
-> +      sed -i \
-> +          -e "/INSTALL_BINDIR=/s|/usr/bin|/bin|g" \
-> +          -e "/_DIR=/s|/usr|${dataDir}|g" \
-> +          -e "s|\$(INSTALL|$out/\$(INSTALL|g" \
-> +          -e "/echo/s|echo $out/|echo |g" \
-> +          Makefile
+> +      rev = "v${version}";
+> +      sha256 = "sha256-Ys9trQMCHqxBSaTobWt8WZwi1F8HKTUKaIxvyo6ZPP0=";
+>    };
+>  
+> +  # remove once upstream has tagged version with dumped typing-extensions
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace 'version = "3.10.0.2"' 'version = "4.0.1"' \
 
-@SuperSandro2000 in [Nixpkgs Users and Contributors Guide -- 14.1 Syntax](https://jtojnar.github.io/dumpling/#sec-syntax)
-
-> Use 2 spaces of indentation per indentation level in Nix expressions, 4 spaces in shell scripts.
-
-do we need to follow this rule?
+My bad, sorry!
