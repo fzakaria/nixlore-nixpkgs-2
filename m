@@ -1,39 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: remove outdated alias throws
-Date: Sun, 30 Jan 2022 01:03:04 +0000
-Message-ID: <157334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: remove outdated alias throws
+Date: Sun, 30 Jan 2022 01:03:05 +0000
+Message-ID: <157334.patch.6b443ea6fce2@nixpkgs.nixlore.dev>
+In-Reply-To: <157334@nixpkgs.nixlore.dev>
+References: <157334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157334/commits/6b443ea6fce2f46e554839c66b703584ab623eb5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157334
-base-commit: 454006f6fd7c1c8c186d2cfa7de584f427607833
+ pkgs/top-level/aliases.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 42b4b8f59b49..646ad56d5d89 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -106,8 +106,6 @@ mapAliases ({
+   bsod = throw "bsod has been removed: deleted by upstream"; # added 2022-01-07
+   btc1 = throw "btc1 has been removed, it was abandoned by upstream"; # added 2020-11-03
+   buildPerlPackage = perlPackages.buildPerlPackage; # added 2018-10-12
+-  buildGo112Package = throw "buildGo112Package has been removed"; # added 2020-04-26
+-  buildGo112Module = throw "buildGo112Module has been removed"; # added 2020-04-26
+   buildkite-agent3 = buildkite-agent; # added 2018-09-26
+   bundler_HEAD = bundler; # added 2015-11-15
+   bunny = throw "bunny has been removed: deleted by upstream"; # added 2022-01-07
+@@ -360,7 +358,6 @@ mapAliases ({
+   gnupg20 = throw "gnupg20 has been removed from nixpkgs as upstream dropped support on 2017-12-31";# added 2020-07-12
+   gnuvd = throw "gnuvd was removed because the backend service is missing"; # added 2020-01-14
+   gmock = gtest; # moved from top-level 2021-03-14
+-  go_1_12 = throw "go_1_12 has been removed"; # added 2020-04-26
+   go-pup = pup; # added 2017-12-19
+   gobby5 = gobby; # added 2021-02-01
+   gobjectIntrospection = gobject-introspection; # added 2018-12-02
