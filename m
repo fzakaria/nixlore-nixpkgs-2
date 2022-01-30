@@ -1,15 +1,15 @@
-From: "nialov" <nialov@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitmux: inti at 0.7.10
-Date: Sun, 30 Jan 2022 13:25:02 +0000
-Message-ID: <154304.c1025143120@nixpkgs.nixlore.dev>
-In-Reply-To: <154304@nixpkgs.nixlore.dev>
-References: <154304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Assorted python updates related to python310
+Date: Sun, 30 Jan 2022 13:55:49 +0000
+Message-ID: <154197.c1025149020@nixpkgs.nixlore.dev>
+In-Reply-To: <154197@nixpkgs.nixlore.dev>
+References: <154197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154304#issuecomment-1025143120
-X-GitHub-Login: nialov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154197#issuecomment-1025149020
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another pull request of mine was merged a few days ago, so I'm already in the maintainer list. Should I remove that change from this request or does it matter?
+[bump]
