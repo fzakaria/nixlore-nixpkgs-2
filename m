@@ -1,37 +1,54 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/maintainer-list.nix: remove algorith
-Date: Sun, 30 Jan 2022 14:32:15 +0000
-Message-ID: <157400.patch.2a6716c33c54@nixpkgs.nixlore.dev>
-In-Reply-To: <157400@nixpkgs.nixlore.dev>
-References: <157400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] mysql57: 5.7.27 -> 5.7.37
+Date: Sun, 30 Jan 2022 14:33:12 +0000
+Message-ID: <157401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157400/commits/2a6716c33c54f3feeb8c0bd48ff6d165d343a838
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157401
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no more packages maintained by this user, and github accuses no
-activity on Nixpkgs in the last ten years.
----
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 61786ae676ef..efc8e8e98f05 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -513,12 +513,6 @@
-     githubId = 38869148;
-     name = "Alex Eyre";
-   };
--  algorith = {
--    email = "dries_van_daele@telenet.be";
--    github = "DriesVanDaele";
--    githubId = 1141488;
--    name = "Dries Van Daele";
--  };
-   alibabzo = {
-     email = "alistair.bill@gmail.com";
-     github = "alibabzo";
+Changes:
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-37.html
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-36.html
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-35.html
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-34.html
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-33.html
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-32.html
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-31.html
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-30.html
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-29.html
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-28.html
+
+(cherry picked from commit 55561105fa2cf72a8d741114c9e3aa887cdd6502)
+Backport of #157261
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157401
+base-commit: 0f316e4d72daed659233817ffe52bf08e081b5de
