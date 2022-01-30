@@ -1,17 +1,17 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] isabelle: Prebuild HOL session
-Date: Sun, 30 Jan 2022 14:13:33 +0000
-Message-ID: <154272.c1025152310@nixpkgs.nixlore.dev>
-In-Reply-To: <154272@nixpkgs.nixlore.dev>
-References: <154272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitmux: inti at 0.7.10
+Date: Sun, 30 Jan 2022 15:10:36 +0000
+Message-ID: <154304.c1025163612@nixpkgs.nixlore.dev>
+In-Reply-To: <154304@nixpkgs.nixlore.dev>
+References: <154304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154272#issuecomment-1025152310
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154304#issuecomment-1025163612
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case someone finds this PR and wonders why Isabelle still rebuilds the `HOL` heap image: **Delete your `$HOME/.isabelle/heaps`** directory. If you used an earlier version of the package, isabelle built the heap image for HOL and Pure there. As the heaps in `$HOME/.isabelle` are preferred to the one in the isabelle install directory, and the heaps there are out of date, isabelle rebuilds them.
+> Another pull request of mine was merged a few days ago, so I'm already in the maintainer list. Should I remove that change from this request or does it matter?
 
-TL;DR: Delete `$HOME/.isabelle/heaps`, will avoid rebuilding HOL yourself
+You should remove it (see the failed checks)
