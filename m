@@ -1,67 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webkitgtk: pull upstream fix for gcc-12
-Date: Sun, 30 Jan 2022 08:39:26 +0000
-Message-ID: <157374.patch.a74a1f32517b@nixpkgs.nixlore.dev>
-In-Reply-To: <157374@nixpkgs.nixlore.dev>
-References: <157374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wiki-js: 2.5.272 -> 2.5.274
+Date: Sun, 30 Jan 2022 08:44:29 +0000
+Message-ID: <157375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157374/commits/a74a1f32517b61107bd28f3b54cd49a6fc8db82c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157375
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build will fail on gcc-12 as:
 
-    Source/WTF/wtf/CompletionHandler.h: In member function 'Out WTF::CompletionHandler<Out(In ...)>::operator()(In ...)':
-    Source/WTF/wtf/CompletionHandler.h:67:21: error: 'exchange' is not a member of 'std'
-       67 |         return std::exchange(m_function, nullptr)(std::forward<In>(in)...);
-          |                     ^~~~~~~~
+###### Motivation for this change
+
+ChangeLog: https://github.com/Requarks/wiki/releases/tag/2.5.274
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../libraries/webkitgtk/default.nix           | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index e9026d46bc69..ad8711cb9dd3 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv
- , runCommand
- , fetchurl
-+, fetchpatch
- , perl
- , python3
- , ruby
-@@ -82,6 +83,30 @@ stdenv.mkDerivation rec {
-       inherit (addOpenGLRunpath) driverLink;
-     })
-     ./libglvnd-headers.patch
-+
-+    # Pull upstream patches for missing includes on gcc-12:
-+    #  https://trac.webkit.org/changeset/288379/webkit
-+    (fetchpatch {
-+      name = "exchange-gcc-12.patch";
-+      url  = "https://github.com/WebKit/WebKit/commit/198b392130b8dd625f4d5d36e652954eececb16b.patch";
-+      excludes = [
-+        "Source/JavaScriptCore/ChangeLog"
-+        "Source/WTF/ChangeLog"
-+        "Source/WebCore/ChangeLog"
-+        "Tools/ChangeLog"
-+
-+        "Tools/ImageDiff/ImageDiff.cpp"
-+      ];
-+      sha256 = "sha256-D+wxfM8AEMBfvpghrwa5v9cYLyK5+Sab3J0RE/xVar8=";
-+    })
-+    (fetchpatch {
-+      name = "string-gcc-12.patch";
-+      url  = "https://github.com/WebKit/WebKit/commit/4e3fade6bd89347e041a1938d4ea85fee14e5534.patch";
-+      excludes = [
-+        "Source/WTF/ChangeLog"
-+      ];
-+      sha256 = "sha256-NPqZLfMUR6InQuqfVwNoZwuM3Jtbz5KAbm9SUBaprmc=";
-+    })
-   ];
- 
-   preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/157375
+base-commit: ebdea6366a74b37c6553b95841762018efcb4b2b
