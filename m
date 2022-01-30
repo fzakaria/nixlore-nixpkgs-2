@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] copier: init at 7.0.1
-Date: Sun, 30 Jan 2022 20:42:18 +0000
-Message-ID: <145528.c1025226542@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jan 2022 21:04:25 +0000
+Message-ID: <145528.c1025230742@nixpkgs.nixlore.dev>
 In-Reply-To: <145528@nixpkgs.nixlore.dev>
 References: <145528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145528#issuecomment-1025226542
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145528#issuecomment-1025230742
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/707
+related issue: https://github.com/mtkennerly/poetry-dynamic-versioning/issues/62
