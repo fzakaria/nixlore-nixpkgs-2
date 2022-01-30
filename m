@@ -1,22 +1,21 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] followup remove updatewalker
-Date: Sun, 30 Jan 2022 22:38:13 +0000
-Message-ID: <157452.rc795261744@nixpkgs.nixlore.dev>
-In-Reply-To: <157452.rc795260293@nixpkgs.nixlore.dev>
-References: <157452@nixpkgs.nixlore.dev> <157452.rc795260293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Kernels 2022-01-29
+Date: Sun, 30 Jan 2022 22:40:39 +0000
+Message-ID: <157286.r867228358@nixpkgs.nixlore.dev>
+In-Reply-To: <157286@nixpkgs.nixlore.dev>
+References: <157286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157452#discussion_r795261744
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157286#pullrequestreview-867228358
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lisp-modules/from-quicklisp/barebones-quicklisp-expression.sh b/pkgs/development/lisp-modules/from-quicklisp/barebones-quicklisp-expression.sh
-> @@ -51,7 +51,7 @@ url="${ql_src##* }"
->  [ "$ql_src_type" = github ] && {
->    ql_src_type=git
->    url="https://github.com/$url";
-> -  version="$("$(dirname "$0")/../../../build-support/upstream-updater/urls-from-page.sh" "$url/releases/" | grep /tag/ | head -n 1 | xargs -l1 basename)"
+Approved.
 
-sorry forgot to check. thanks for noticing
+Raised the question in the security channel, not sure about it.
+
+The change here looks fine anyways and I'd rather not block the kernel update now. Will think about the issue you linked ~tomorrow.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
