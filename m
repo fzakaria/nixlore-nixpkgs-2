@@ -1,78 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] pantheon.elementary-photos: remove unneeded inputs
-Date: Sun, 30 Jan 2022 15:34:51 +0000
-Message-ID: <157409.patch.319ee2e69d56@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] pantheon.elementary-files: remove unneeded inputs
+Date: Sun, 30 Jan 2022 15:34:52 +0000
+Message-ID: <157409.patch.55299d6ddd64@nixpkgs.nixlore.dev>
 In-Reply-To: <157409@nixpkgs.nixlore.dev>
 References: <157409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/319ee2e69d562ffe6301ab8d314aee6c871ad70f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/55299d6ddd6446982a19785f3706366cb42a10e2
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like scour is no needed since 2.7.x.
+libdbusmenu-gtk3 is only needed by plank for enable_dbusmenu meson option.
 ---
- .../apps/elementary-photos/default.nix        | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-files/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-index 12f6242eaafd..55a42f806447 100644
---- a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-@@ -8,7 +8,6 @@
- , vala
- , desktop-file-utils
- , gtk3
--, libaccounts-glib
- , libexif
- , libgee
- , libhandy
-@@ -24,7 +23,6 @@
- , libsoup
+diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+index 5f1d0e9e71fc..4314e74d5af8 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+@@ -20,7 +20,6 @@
+ , elementary-dock
+ , bamf
  , sqlite
- , python3
--, scour
- , webkitgtk
- , libwebp
- , appstream
-@@ -54,19 +52,13 @@ stdenv.mkDerivation rec {
-     wrapGAppsHook
-   ];
- 
--  buildInputs = with gst_all_1; [
-+  buildInputs = [
-     elementary-icon-theme
-     geocode-glib
-     gexiv2
-     granite
--    gst-plugins-bad
--    gst-plugins-base
--    gst-plugins-good
--    gst-plugins-ugly
--    gstreamer
+-, libdbusmenu-gtk3
+ , zeitgeist
+ , glib-networking
+ , elementary-icon-theme
+@@ -64,7 +63,6 @@ stdenv.mkDerivation rec {
      gtk3
-     json-glib
--    libaccounts-glib
-     libexif
+     libcanberra
+     libcloudproviders
+-    libdbusmenu-gtk3
      libgee
-     libgphoto2
-@@ -76,10 +68,15 @@ stdenv.mkDerivation rec {
-     librest
-     libsoup
-     libwebp
--    scour
-     sqlite
-     webkitgtk
--  ];
-+  ] ++ (with gst_all_1; [
-+    gst-plugins-bad
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-ugly
-+    gstreamer
-+  ]);
- 
-   mesonFlags = [
-     "-Dplugins=false"
+     libgit2-glib
+     libhandy
