@@ -1,19 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "andreoss" <andreoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pulseaudio: remove broken support for 32bit on 64bit systems
-Date: Sun, 30 Jan 2022 21:14:44 +0000
-Message-ID: <157352.r867205377@nixpkgs.nixlore.dev>
-In-Reply-To: <157352@nixpkgs.nixlore.dev>
-References: <157352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage2: pass verbose flag from stage-1
+Date: Sun, 30 Jan 2022 21:21:53 +0000
+Message-ID: <157403.c1025234031@nixpkgs.nixlore.dev>
+In-Reply-To: <157403@nixpkgs.nixlore.dev>
+References: <157403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157352#pullrequestreview-867205377
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157403#issuecomment-1025234031
+X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The alsa 32bit options have been pretty widely recommended in the past due to steam so I'd like to see a proper deprecation error instead of just silently removing the options.
-
-The pipewire portion of the diff looks good to me otherwise.
+@cole-h I believe that this flag should come from kernerl `cmdline`, and having it hardcoded in `*.sh` files is wrong.
+With `cmdline` parameter you would be able enable/increase verbosity without reconfiguration.
+It would be possible to reuse `loglevel` or `quite` for that?
