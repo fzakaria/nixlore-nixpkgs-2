@@ -1,180 +1,55 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxGTK28: rewrite
-Date: Sun, 30 Jan 2022 18:25:33 +0000
-Message-ID: <157429.patch.3e6a05f47738@nixpkgs.nixlore.dev>
-In-Reply-To: <157429@nixpkgs.nixlore.dev>
-References: <157429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dhcpcd: don't assert for hardened malloc, use scudo instead
+Date: Sun, 30 Jan 2022 18:28:16 +0000
+Message-ID: <157430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157429/commits/3e6a05f477387ce90a1116db091c5cab4a76b872
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157430
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/wxwidgets/2.8/default.nix       | 121 ++++++++++++------
- 1 file changed, 81 insertions(+), 40 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/wxwidgets/2.8/default.nix b/pkgs/development/libraries/wxwidgets/2.8/default.nix
-index 8029477708df..bc8fc6f5b047 100644
---- a/pkgs/development/libraries/wxwidgets/2.8/default.nix
-+++ b/pkgs/development/libraries/wxwidgets/2.8/default.nix
-@@ -1,76 +1,117 @@
--{ lib, stdenv, fetchurl, pkg-config, gtk2, libXinerama, libSM, libXxf86vm, xorgproto
--, libX11, cairo
--, libGLSupported ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
-+{ lib
-+, stdenv
-+, fetchurl
-+, cairo
-+, gtk2
-+, libGL
-+, libGLU
-+, libSM
-+, libX11
-+, libXinerama
-+, libXxf86vm
-+, pkg-config
-+, xorgproto
-+, compat24 ? false
-+, compat26 ? true
-+, unicode ? true
- , withMesa ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
--, libGLU ? null, libGL ? null
--, compat24 ? false, compat26 ? true, unicode ? true,
- }:
- 
- assert withMesa -> libGLU != null && libGL != null;
- 
--with lib;
--
- stdenv.mkDerivation rec {
--  version = "2.8.12.1";
-   pname = "wxGTK";
-+  version = "2.8.12.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/wxpython/wxPython-src-${version}.tar.bz2";
--    sha256 = "1l1w4i113csv3bd5r8ybyj0qpxdq83lj6jrc5p7cc10mkwyiagqz";
-+    hash = "sha256-Hz8VPZ8VBMbOLSxLI+lAuPWLgfTLo1zaGluzEUIkPNA=";
-   };
- 
--  buildInputs = [ gtk2 libXinerama libSM libXxf86vm xorgproto libX11 cairo ]
--    ++ optional withMesa libGLU;
--
--  nativeBuildInputs = [ pkg-config ];
--
--  hardeningDisable = [ "format" ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    cairo
-+    gtk2
-+    libSM
-+    libX11
-+    libXinerama
-+    libXxf86vm
-+    xorgproto
-+  ]
-+  ++ lib.optional withMesa libGLU;
- 
-   configureFlags = [
-     "--enable-gtk2"
--    (if compat24 then "--enable-compat24" else "--disable-compat24")
--    (if compat26 then "--enable-compat26" else "--disable-compat26")
-     "--disable-precomp-headers"
--    (if unicode then "--enable-unicode" else "")
-     "--enable-mediactrl"
-     "--enable-graphics_ctx"
--  ] ++ optional withMesa "--with-opengl";
-+    (if compat24 then "--enable-compat24" else "--disable-compat24")
-+    (if compat26 then "--enable-compat26" else "--disable-compat26")
-+  ]
-+  ++ lib.optional unicode "--enable-unicode"
-+  ++ lib.optional withMesa "--with-opengl";
-+
-+  hardeningDisable = [ "format" ];
- 
-   # These variables are used by configure to find some dependencies.
-   SEARCH_INCLUDE =
-     "${libXinerama.dev}/include ${libSM.dev}/include ${libXxf86vm.dev}/include";
-   SEARCH_LIB =
-     "${libXinerama.out}/lib ${libSM.out}/lib ${libXxf86vm.out}/lib "
--    + optionalString withMesa "${libGLU.out}/lib ${libGL.out}/lib ";
-+    + lib.optionalString withMesa "${libGLU.out}/lib ${libGL.out}/lib ";
- 
-   # Work around a bug in configure.
-   NIX_CFLAGS_COMPILE = "-DHAVE_X11_XLIB_H=1 -lX11 -lcairo -Wno-narrowing";
- 
--  preConfigure = "
--    substituteInPlace configure --replace 'SEARCH_INCLUDE=' 'DUMMY_SEARCH_INCLUDE='
--    substituteInPlace configure --replace 'SEARCH_LIB=' 'DUMMY_SEARCH_LIB='
--    substituteInPlace configure --replace /usr /no-such-path
--  ";
-+  preConfigure = ''
-+    substituteInPlace configure --replace \
-+      'SEARCH_INCLUDE=' 'DUMMY_SEARCH_INCLUDE='
-+    substituteInPlace configure --replace \
-+      'SEARCH_LIB=' 'DUMMY_SEARCH_LIB='
-+    substituteInPlace configure --replace \
-+      /usr /no-such-path
-+  '';
-+
-+  postBuild = ''
-+    pushd contrib/src
-+    make
-+    popd
-+  '';
-+
-+  postInstall = ''
-+    pushd contrib/src
-+    make install
-+    popd
-+    pushd $out/include
-+    ln -s wx-*/* .
-+    popd
-+  '';
- 
--  postBuild = "(cd contrib/src && make)";
-+  enableParallelBuilding = true;
- 
--  postInstall = "
--    (cd contrib/src && make install)
--    (cd $out/include && ln -s wx-*/* .)
--  ";
-+  meta = with lib; {
-+    homepage = "https://www.wxwidgets.org/";
-+    description = "A Cross-Platform C++ GUI Library";
-+    longDescription = ''
-+      wxWidgets gives you a single, easy-to-use API for writing GUI applications
-+      on multiple platforms that still utilize the native platform's controls
-+      and utilities. Link with the appropriate library for your platform and
-+      compiler, and your application will adopt the look and feel appropriate to
-+      that platform. On top of great GUI functionality, wxWidgets gives you:
-+      online help, network programming, streams, clipboard and drag and drop,
-+      multithreading, image loading and saving in a variety of popular formats,
-+      database support, HTML viewing and printing, and much more.
-+    '';
-+    license = licenses.wxWindows;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.linux;
-+  };
- 
-   passthru = {
-     inherit compat24 compat26 unicode;
-     gtk = gtk2;
-   };
--
--  enableParallelBuilding = true;
--
--  meta = {
--    platforms = platforms.linux;
--    license = licenses.wxWindows;
--    homepage = "https://www.wxwidgets.org/";
--    description = "a C++ library that lets developers create applications for Windows, macOS, Linux and other platforms with a single code base";
--    longDescription = "wxWidgets gives you a single, easy-to-use API for writing GUI applications on multiple platforms that still utilize the native platform's controls and utilities. Link with the appropriate library for your platform and compiler, and your application will adopt the look and feel appropriate to that platform. On top of great GUI functionality, wxWidgets gives you: online help, network programming, streams, clipboard and drag and drop, multithreading, image loading and saving in a variety of popular formats, database support, HTML viewing and printing, and much more.";
--  };
- }
+https://github.com/NixOS/nixpkgs/pull/151795 broke the hardened test (see https://github.com/NixOS/nixpkgs/issues/151696#issuecomment-1025183261). not sure this is a good solution, but it is *a* solution. the hardened test still fails with this applied, but apparently not due to dhcpcd:
+```
+machine: must succeed: su -l alice -c 'nix ping-store'
+machine # [   22.382193] su[973]: Successful su for alice by root
+machine # [   22.391510] su[973]: pam_unix(su:session): session opened for user alice(uid=1000) by (uid=0)
+machine # warning: 'ping-store' is a deprecated alias for 'store ping'
+machine # error: experimental Nix feature 'nix-command' is disabled; use '--extra-experimental-features nix-command' to override
+machine # [   22.521474] su[973]: pam_unix(su:session): session closed for user alice
+machine: output: 
+Test "nix-daemon cannot be used by all users" failed with error: "command `su -l alice -c 'nix ping-store'` failed (exit code 1)"
+cleanup
+kill machine (pid 8)
+machine # qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/i6vabb4div9iy6lsl642d86k1q8riasn-python3-3.9.9/bin/python3.9)
+(finished: cleanup, in 0.10 seconds)
+kill vlan (pid 7)
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157430
+base-commit: 372468425f35be282788576d3fc427012579103f
