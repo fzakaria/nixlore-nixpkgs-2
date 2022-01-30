@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nerdctl: update vendorSha256
-Date: Sun, 30 Jan 2022 03:31:36 +0000
-Message-ID: <157346.patch.da1e1d950869@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] datree: update vendorSha256
+Date: Sun, 30 Jan 2022 03:31:37 +0000
+Message-ID: <157346.patch.b763adac3be1@nixpkgs.nixlore.dev>
 In-Reply-To: <157346@nixpkgs.nixlore.dev>
 References: <157346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157346/commits/da1e1d950869604f0b8cc058adf2a8db4c748b90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157346/commits/b763adac3be124f2f8f626a7f82d999dd4386f20
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/nerdctl/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                          | 4 +++-
+ pkgs/development/tools/datree/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix           | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-index 14a3675797ed..df7d2bea6343 100644
---- a/pkgs/applications/networking/cluster/nerdctl/default.nix
-+++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
-@@ -19,7 +19,7 @@ buildGoModule rec {
-     sha256 = "sha256-ZnSDL1a4I3e7z2w5MdG6tFZH0PT4jCYX34f+mOmO0oA=";
+diff --git a/pkgs/development/tools/datree/default.nix b/pkgs/development/tools/datree/default.nix
+index 2eb11b2ffc28..d8b99eb2870c 100644
+--- a/pkgs/development/tools/datree/default.nix
++++ b/pkgs/development/tools/datree/default.nix
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     sha256 = "sha256-zoFWiqrKdTh6XDrKx2mQe3NqK03so6MqIX0sSQHQa5U=";
    };
  
--  vendorSha256 = "sha256-S0WRLln80pdGWCe6ub3bMZ6G2PbXwvCEGDDzez+nF9E=";
-+  vendorSha256 = "sha256-Gk3KBHLux7d7olS16liPYO7yYL2wryWLX5bKgCLEhB8=";
+-  vendorSha256 = "sha256-SlU1lJcKCDkoihU19c8iky3Bj5ZZD9E9W0QQX9fBT1c=";
++  vendorSha256 = "sha256-HaOgRbF3gMsl6PufdB5IZ2sLunvPo4GeObLb7DRSD0o=";
  
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
+   ldflags = [
+     "-s"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b33c15846189..51d0c24135a1 100644
+index 51d0c24135a1..37f455cfd465 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7232,7 +7232,9 @@ with pkgs;
+@@ -14619,7 +14619,9 @@ with pkgs;
  
-   ncrack = callPackage ../tools/security/ncrack { };
+   cli11 = callPackage ../development/tools/misc/cli11 { };
  
--  nerdctl = callPackage ../applications/networking/cluster/nerdctl { };
-+  nerdctl = callPackage ../applications/networking/cluster/nerdctl {
+-  datree = callPackage ../development/tools/datree { };
++  datree = callPackage ../development/tools/datree {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   netdata = callPackage ../tools/system/netdata {
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
+   dcadec = callPackage ../development/tools/dcadec { };
+ 
