@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] aerc: update vendorSha256
-Date: Sun, 30 Jan 2022 19:38:16 +0000
-Message-ID: <157437.patch.d71d68b6d18a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] hasmail: update vendorSha256
+Date: Sun, 30 Jan 2022 19:38:17 +0000
+Message-ID: <157437.patch.4adb69285d3c@nixpkgs.nixlore.dev>
 In-Reply-To: <157437@nixpkgs.nixlore.dev>
 References: <157437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157437/commits/d71d68b6d18ada9272d0b36856c60ae2954dc697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157437/commits/4adb69285d3c38f85cb0213544ed47d724d05025
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mailreaders/aerc/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                           | 4 +++-
+ pkgs/applications/networking/mailreaders/hasmail/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                              | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/aerc/default.nix b/pkgs/applications/networking/mailreaders/aerc/default.nix
-index 244e48939339..172cea3d061d 100644
---- a/pkgs/applications/networking/mailreaders/aerc/default.nix
-+++ b/pkgs/applications/networking/mailreaders/aerc/default.nix
-@@ -15,7 +15,7 @@ buildGoModule rec {
+diff --git a/pkgs/applications/networking/mailreaders/hasmail/default.nix b/pkgs/applications/networking/mailreaders/hasmail/default.nix
+index b2ec2a743f3d..c039febb6d7c 100644
+--- a/pkgs/applications/networking/mailreaders/hasmail/default.nix
++++ b/pkgs/applications/networking/mailreaders/hasmail/default.nix
+@@ -19,7 +19,7 @@ buildGoModule rec {
+     sha256 = "1p6kwa5xk1mb1fkkxz1b5rcyp5kb4zc8nfif1gk6fab6wbdj9ia1";
    };
  
-   proxyVendor = true;
--  vendorSha256 = "sha256-3BbKf2xSzXznCB5UU/cThVg329GSeJG9KwjaS+tN3Rs=";
-+  vendorSha256 = "sha256-hpGd78PWk3tIwB+TPmPy0gKkU8+t5NTm9RzPuLae+Fk=";
+-  vendorSha256 = "0sblgjmn3i3k31jfq5zy3bx7bv5z2cg6rjzr7aj87c57yhzzcmk7";
++  vendorSha256 = "129hvr8qh5mxj6mzg7793p5jsi4jmsm96f63j7r8wn544yq8sqci";
  
    doCheck = false;
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad0c718e730b..256978950b9a 100644
+index 256978950b9a..c0cf3aaf0166 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -907,7 +907,9 @@ with pkgs;
-     wxGTK = wxGTK30;
-   } // (config.aegisub or {}));
+@@ -6316,7 +6316,9 @@ with pkgs;
  
--  aerc = callPackage ../applications/networking/mailreaders/aerc { };
-+  aerc = callPackage ../applications/networking/mailreaders/aerc {
+   haskell-language-server = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { };
+ 
+-  hasmail = callPackage ../applications/networking/mailreaders/hasmail { };
++  hasmail = callPackage ../applications/networking/mailreaders/hasmail {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   aerospike = callPackage ../servers/nosql/aerospike { };
+   haste-client = callPackage ../tools/misc/haste-client { };
  
