@@ -1,27 +1,30 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/thelounge: add ensureUsers option
-Date: Sat, 29 Jan 2022 23:56:25 +0000
-Message-ID: <156796.rc795105925@nixpkgs.nixlore.dev>
-In-Reply-To: <156796.rc795104925@nixpkgs.nixlore.dev>
-References: <156796@nixpkgs.nixlore.dev> <156796.rc795104925@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jan 2022 00:11:52 +0000
+Message-ID: <156796.rc795106844@nixpkgs.nixlore.dev>
+In-Reply-To: <156796.patch.b369221839c2@nixpkgs.nixlore.dev>
+References: <156796@nixpkgs.nixlore.dev> <156796.patch.b369221839c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156796#discussion_r795105925
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156796#discussion_r795106844
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/thelounge.nix b/nixos/modules/services/networking/thelounge.nix
-> @@ -88,7 +138,25 @@ in
+> @@ -88,16 +140,53 @@ in
 > [...]
-> +
-> +        ${concatStrings (mapAttrsToList (user: options:
-> +          let
-> +            path = "${dataDir}/users/${user}.json";
-> +          in
 > +          ''
 > +            if [ ! -e ${path} ]; then
-> +              ${pkgs.jq}/bin/jq --null-input --arg password ${if options.hashedPassword != null then escapeShellArg options.hashedPassword else "\"$(<${escapeShellArg options.hashedPasswordFile})\""} \
+> +              ${if options.hashedPassword != null then ''
+> +                PASSWORD=${escapeShellArg options.hashedPassword}
+> +              '' else ''
+> +                PASSWORD="$(<${escapeShellArg options.hashedPasswordFile})"
+> +                export PASSWORD
+> +              ''}
 
-Good catch, thanks!
+```suggestion
+              ''}
+              export PASSWORD
+```
