@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule packages: update vendorSha256
-Date: Sun, 30 Jan 2022 10:34:40 +0000
-Message-ID: <157377.merged.1643538880@nixpkgs.nixlore.dev>
-In-Reply-To: <157377@nixpkgs.nixlore.dev>
-References: <157377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appthreat-depscan: 2.1.0 -> 2.1.2
+Date: Sun, 30 Jan 2022 10:35:37 +0000
+Message-ID: <157331.r867079169@nixpkgs.nixlore.dev>
+In-Reply-To: <157331@nixpkgs.nixlore.dev>
+References: <157331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157377
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157331#pullrequestreview-867079169
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fe2f500d4644319587bda06eceff929852ce527.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
