@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: 21.0.7 -> 21.0.8, 22.2.3 -> 22.2.4, 23.0.0 -> 23.0.1
-Date: Sun, 30 Jan 2022 11:48:46 +0000
-Message-ID: <157270.merged.1643543326@nixpkgs.nixlore.dev>
-In-Reply-To: <157270@nixpkgs.nixlore.dev>
-References: <157270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-21.11] nextcloud: 21.0.7 -> 21.0.8, 22.2.3 -> 22.2.4, 23.0.0 -> 23.0.1
+Date: Sun, 30 Jan 2022 11:53:15 +0000
+Message-ID: <157389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157270
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157389
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 180be3e2b7ec82fab523a3b132fee63c05145c30.
+Bot-based backport to `release-21.11`, triggered by a label in #157270.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157389
+base-commit: 0f316e4d72daed659233817ffe52bf08e081b5de
