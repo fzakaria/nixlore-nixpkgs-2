@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixUnstable: pre20220124 -> pre20220127
-Date: Sun, 30 Jan 2022 11:32:54 +0000
-Message-ID: <157387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixUnstable: pre20220124 -> pre20220127
+Date: Sun, 30 Jan 2022 11:32:55 +0000
+Message-ID: <157387.patch.6b3a2e6c3f7a@nixpkgs.nixlore.dev>
+In-Reply-To: <157387@nixpkgs.nixlore.dev>
+References: <157387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157387/commits/6b3a2e6c3f7a483fcf41b73611cee248d10ae558
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 fixes https://github.com/NixOS/nix/issues/5998
 and https://github.com/NixOS/nix/issues/5980
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157387
-base-commit: c66f3f6c5136f4e6a4288a542a3eabe9deb3cf4b
+ pkgs/tools/package-management/nix/common.nix  | 3 +++
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+index ba95e0ddbf43..fb4398322acb 100644
+--- a/pkgs/tools/package-management/nix/common.nix
++++ b/pkgs/tools/package-management/nix/common.nix
+@@ -9,6 +9,7 @@ assert (sha256 == null) -> (src != null);
+ let
+   atLeast24 = lib.versionAtLeast version "2.4pre";
+   atLeast25 = lib.versionAtLeast version "2.5pre";
++  atLeast27 = lib.versionAtLeast version "2.7pre";
+ in
+ { stdenv
+ , autoconf-archive
+@@ -100,6 +101,8 @@ stdenv.mkDerivation {
+     lowdown
+   ] ++ lib.optionals (atLeast24 && stdenv.isx86_64) [
+     libcpuid
++  ] ++ lib.optional (atLeast27) [
++    nlohmann_json
+   ] ++ lib.optionals withLibseccomp [
+     libseccomp
+   ] ++ lib.optionals withAWS [
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 51f09e5dc437..f389da8b4b0b 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -67,12 +67,12 @@ in lib.makeExtensible (self: {
+ 
+   unstable = lib.lowPrio (common rec {
+     version = "2.7";
+-    suffix = "pre20220124_${lib.substring 0 7 src.rev}";
++    suffix = "pre20220127_${lib.substring 0 7 src.rev}";
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "0a70b37b5694c769fb855c1afe7642407d1db64f";
+-      sha256 = "sha256-aOM9MPNlnWNMobx4CuD4JIXH2poRlG8AKkuxY7FysWg=";
++      rev = "558c4ee3e370c9f9a6ea293df54ed6914a999f1c";
++      sha256 = "sha256-hMzKQflpgf3P7OdYKSnD1VMBSnF48XSRjaNX3bUJct4=";
+     };
+   });
+ })
