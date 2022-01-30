@@ -1,18 +1,29 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ChowCentaur: init at 1.4.0
-Date: Sat, 29 Jan 2022 23:32:27 +0000
-Message-ID: <136761.c1025006950@nixpkgs.nixlore.dev>
-In-Reply-To: <136761@nixpkgs.nixlore.dev>
-References: <136761@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jan 2022 00:04:40 +0000
+Message-ID: <136761.rc795106424@nixpkgs.nixlore.dev>
+In-Reply-To: <136761.patch.308a806d9a2e@nixpkgs.nixlore.dev>
+References: <136761@nixpkgs.nixlore.dev> <136761.patch.308a806d9a2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136761#issuecomment-1025006950
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136761#discussion_r795106424
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kranzes I removed the binary, so just the plugins remain for now.
-@SuperSandro2000 I rebased on a recent master to fix the merge conflict.
+> diff --git a/pkgs/applications/audio/ChowCentaur/default.nix b/pkgs/applications/audio/ChowCentaur/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    cd ChowCentaur/ChowCentaur_artefacts/Release
+> +    cp -r LV2/ChowCentaur.lv2 $out/lib/lv2
+> +    cp -r VST3/ChowCentaur.vst3 $out/lib/vst3
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "Digital emulation of the Klon Centaur guitar pedal using RNNs, Wave Digital Filters, and more";
 
-Would the both of you mind taking another look?
+```suggestion
+    description = "Digital emulation of the Klon Centaur guitar pedal using RNNs, Wave Digital Filters, and more";
+```
