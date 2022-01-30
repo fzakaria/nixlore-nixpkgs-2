@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: add uutils-coreutils stdenv
-Date: Sun, 23 Jan 2022 20:52:34 +0000
-Message-ID: <116274.c1019564834@nixpkgs.nixlore.dev>
-In-Reply-To: <116274@nixpkgs.nixlore.dev>
-References: <116274@nixpkgs.nixlore.dev>
+Subject: Re: libstdcxx5 fails to build (master)
+Date: Sun, 30 Jan 2022 15:34:31 +0000
+Message-ID: <116261.c1025168721@nixpkgs.nixlore.dev>
+In-Reply-To: <116261@nixpkgs.nixlore.dev>
+References: <116261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116274#issuecomment-1019564834
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116261#issuecomment-1025168721
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please rebase and remove patches that were merged. I think that's nearly all the blocking issues needed to be a replacement for coreutils?
-
-There where still other issues when building rustc which I didn't investigate at the time.
+This was probably fixed by #142859
