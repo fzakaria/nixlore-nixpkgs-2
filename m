@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_enableRedistributableFirmware:_only_add_rtw89-f?= =?utf-8?q?irmware_when_kernel_ol=E2=80=A6?=
-Date: Sun, 30 Jan 2022 04:00:08 +0000
-Message-ID: <157351.r867034682@nixpkgs.nixlore.dev>
-In-Reply-To: <157351@nixpkgs.nixlore.dev>
-References: <157351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plausible: 1.4.3 -> 1.4.4
+Date: Sun, 30 Jan 2022 04:10:46 +0000
+Message-ID: <157335.merged.1643515846@nixpkgs.nixlore.dev>
+In-Reply-To: <157335@nixpkgs.nixlore.dev>
+References: <157335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157351#pullrequestreview-867034682
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157335
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: domenkozar <domenkozar@users.noreply.github.com>
+Merged into master as 376934f4b7ca6910b243be5fabcf3f4228043725.
