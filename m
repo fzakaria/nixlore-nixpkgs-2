@@ -1,13 +1,13 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gocyclo: 2015-02-08 -> 0.4.0
-Date: Sun, 30 Jan 2022 13:12:29 +0000
-Message-ID: <157227.rc795180240@nixpkgs.nixlore.dev>
-In-Reply-To: <157227.patch.de2b4f1aec70@nixpkgs.nixlore.dev>
-References: <157227@nixpkgs.nixlore.dev> <157227.patch.de2b4f1aec70@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jan 2022 13:13:26 +0000
+Message-ID: <157227.rc795180367@nixpkgs.nixlore.dev>
+In-Reply-To: <157227.rc795180240@nixpkgs.nixlore.dev>
+References: <157227@nixpkgs.nixlore.dev> <157227.rc795180240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157227#discussion_r795180240
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157227#discussion_r795180367
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      description = "Calculate cyclomatic complexities of functions in Go source code";
 >      homepage = "https://github.com/alecthomas/gocyclo";
 
-```suggestion
-    homepage = "https://github.com/fzipp/gocyclo";
-```
+Oh fiddlesticks, I fixed that originally, but must've force-pushed over it...
