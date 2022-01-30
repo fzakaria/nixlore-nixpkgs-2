@@ -1,15 +1,24 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "hg0428" <hg0428@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qMasterPassword: 1.2.2 -> git master
-Date: Sun, 30 Jan 2022 01:45:24 +0000
-Message-ID: <157282.c1025047259@nixpkgs.nixlore.dev>
-In-Reply-To: <157282@nixpkgs.nixlore.dev>
-References: <157282@nixpkgs.nixlore.dev>
+Subject: Python quart
+Date: Sun, 30 Jan 2022 01:49:07 +0000
+Message-ID: <157341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157282#issuecomment-1025047259
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157341
+X-GitHub-Login: hg0428
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your feedback, I tried to address it. Feel free to review whenever you've got a minute.
+**Project description**
+_describe the project a little_
+
+**Metadata**
+
+* homepage URL: https://pgjones.gitlab.io/quart/
+* source URL: https://pgjones.gitlab.io/quart/
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/157341
