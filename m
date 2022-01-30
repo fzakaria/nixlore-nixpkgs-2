@@ -1,175 +1,43 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "andreoss" <andreoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] wxmac: rewrite
-Date: Sun, 30 Jan 2022 14:36:39 +0000
-Message-ID: <157402.patch.2d5b93d7d9c2@nixpkgs.nixlore.dev>
-In-Reply-To: <157402@nixpkgs.nixlore.dev>
-References: <157402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stage2: pass verbose flag from stage-1
+Date: Sun, 30 Jan 2022 14:50:03 +0000
+Message-ID: <157403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157402/commits/2d5b93d7d9c2d062477340a4d17d8a7cb9733bfb
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157403
+X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/wxwidgets/3.0/mac.nix           | 99 ++++++++++++-------
- pkgs/top-level/all-packages.nix               |  5 +-
- 2 files changed, 65 insertions(+), 39 deletions(-)
+Fixes #157349
 
-diff --git a/pkgs/development/libraries/wxwidgets/3.0/mac.nix b/pkgs/development/libraries/wxwidgets/3.0/mac.nix
-index 17c2ee9efaef..525082163212 100644
---- a/pkgs/development/libraries/wxwidgets/3.0/mac.nix
-+++ b/pkgs/development/libraries/wxwidgets/3.0/mac.nix
-@@ -1,71 +1,100 @@
--{ lib, stdenv, fetchFromGitHub, expat, libiconv, libjpeg, libpng, libtiff, zlib
--# darwin only attributes
--, derez, rez, setfile
--, AGL, Cocoa, Kernel, WebKit
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, expat
-+, libiconv
-+, libjpeg
-+, libpng
-+, libtiff
-+, zlib
-+, darwin
- }:
- 
-+let
-+  inherit (darwin.apple_sdk.frameworks) AGL Cocoa Kernel WebKit;
-+  inherit (darwin.stubs) derez rez setfile;
-+in
- stdenv.mkDerivation rec {
--  version = "3.0.5.1";
-   pname = "wxmac";
-+  version = "3.0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "wxWidgets";
-     repo = "wxWidgets";
-     rev = "v${version}";
--    sha256 = "sha256-I91douzXDAfDgm4Pplf17iepv4vIRhXZDRFl9keJJq0=";
-+    hash = "sha256-I91douzXDAfDgm4Pplf17iepv4vIRhXZDRFl9keJJq0=";
-   };
- 
-   buildInputs = [
--    expat libiconv libjpeg libpng libtiff zlib
--    derez rez setfile
--    AGL Cocoa Kernel WebKit
-+    expat
-+    libiconv
-+    libjpeg
-+    libpng
-+    libtiff
-+    zlib
-+
-+    AGL
-+    Cocoa
-+    Kernel
-+    WebKit
-+    derez
-+    rez
-+    setfile
-   ];
- 
-   postPatch = ''
--    substituteInPlace configure --replace "-framework System" -lSystem
-+    substituteInPlace configure --replace "-framework System" "-lSystem"
-   '';
- 
-   configureFlags = [
--    "wx_cv_std_libfullpath=/var/empty"
--    "--with-macosx-version-min=10.7"
--    "--enable-unicode"
--    "--with-osx_cocoa"
--    "--enable-std_string"
--    "--enable-display"
--    "--with-opengl"
--    "--with-libjpeg"
--    "--with-libtiff"
--    "--without-liblzma"
--    "--with-libpng"
--    "--with-zlib"
--    "--enable-dnd"
-+    "--disable-mediactrl"
-+    "--disable-precomp-headers"
-     "--enable-clipboard"
--    "--enable-webkit"
--    "--enable-svg"
--    "--enable-graphics_ctx"
-     "--enable-controls"
-     "--enable-dataviewctrl"
-+    "--enable-display"
-+    "--enable-dnd"
-+    "--enable-graphics_ctx"
-+    "--enable-std_string"
-+    "--enable-svg"
-+    "--enable-unicode"
-+    "--enable-webkit"
-     "--with-expat"
--    "--disable-precomp-headers"
--    "--disable-mediactrl"
-+    "--with-libjpeg"
-+    "--with-libpng"
-+    "--with-libtiff"
-+    "--with-macosx-version-min=10.7"
-+    "--with-opengl"
-+    "--with-osx_cocoa"
-+    "--with-zlib"
-+    "--without-liblzma"
-+    "wx_cv_std_libfullpath=/var/empty"
-   ];
- 
-+  doCheck = true;
-   checkPhase = ''
-     ./wx-config --libs
-   '';
- 
-   NIX_CFLAGS_COMPILE = "-Wno-undef";
- 
--  doCheck = true;
--
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
--    platforms = platforms.darwin;
--    license = licenses.wxWindows;
--    maintainers = [ maintainers.lnl7 ];
-     homepage = "https://www.wxwidgets.org/";
--    description = "a C++ library that lets developers create applications for Windows, macOS, Linux and other platforms with a single code base";
--    longDescription = "wxWidgets gives you a single, easy-to-use API for writing GUI applications on multiple platforms that still utilize the native platform's controls and utilities. Link with the appropriate library for your platform and compiler, and your application will adopt the look and feel appropriate to that platform. On top of great GUI functionality, wxWidgets gives you: online help, network programming, streams, clipboard and drag and drop, multithreading, image loading and saving in a variety of popular formats, database support, HTML viewing and printing, and much more.";
-+    description = "A Cross-Platform C++ GUI Library - MacOS-only build";
-+    longDescription = ''
-+      wxWidgets gives you a single, easy-to-use API for writing GUI applications
-+      on multiple platforms that still utilize the native platform's controls
-+      and utilities. Link with the appropriate library for your platform and
-+      compiler, and your application will adopt the look and feel appropriate to
-+      that platform. On top of great GUI functionality, wxWidgets gives you:
-+      online help, network programming, streams, clipboard and drag and drop,
-+      multithreading, image loading and saving in a variety of popular formats,
-+      database support, HTML viewing and printing, and much more.
-+    '';
-+    license = licenses.wxWindows;
-+    maintainers = with maintainers; [ lnl7 ];
-+    platforms = platforms.darwin;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 588ba93137e0..7efc5103e088 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20467,10 +20467,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel QTKit;
-   };
- 
--  wxmac = callPackage ../development/libraries/wxwidgets/3.0/mac.nix {
--    inherit (darwin.apple_sdk.frameworks) AGL Cocoa Kernel WebKit;
--    inherit (darwin.stubs) setfile rez derez;
--  };
-+  wxmac = callPackage ../development/libraries/wxwidgets/3.0/mac.nix { };
- 
-   wxSVG = callPackage ../development/libraries/wxSVG {
-     wxGTK = wxGTK30-gtk3;
+###### Motivation for this change
+Reduce output of stage-2.
+
+###### Things done
+Pass `verbose` variable from `stage-1` to `stage-2.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157403
+base-commit: 37e07716f1f8d3aff677b10fc9b6bd3074887382
