@@ -1,15 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: 0.2.1 -> 0.5.2.1-1
-Date: Sun, 30 Jan 2022 03:43:38 +0000
-Message-ID: <117646.closed.1643514218@nixpkgs.nixlore.dev>
-In-Reply-To: <117646@nixpkgs.nixlore.dev>
-References: <117646@nixpkgs.nixlore.dev>
+Subject: Re: jdk14 fails to build
+Date: Sun, 30 Jan 2022 15:28:19 +0000
+Message-ID: <117897.c1025167188@nixpkgs.nixlore.dev>
+In-Reply-To: <117897@nixpkgs.nixlore.dev>
+References: <117897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117646
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117897#issuecomment-1025167188
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+jdk14 was removed in #107547
