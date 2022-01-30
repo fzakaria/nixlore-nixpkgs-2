@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unlocking broken on GNOME Wayland
-Date: Sun, 23 Jan 2022 14:50:05 +0000
-Message-ID: <114906.c1019500762@nixpkgs.nixlore.dev>
-In-Reply-To: <114906@nixpkgs.nixlore.dev>
-References: <114906@nixpkgs.nixlore.dev>
+Subject: Re: ldc 1.24.0 has stopped building on nixpkgs unstable
+Date: Sun, 30 Jan 2022 15:41:15 +0000
+Message-ID: <114875.c1025170104@nixpkgs.nixlore.dev>
+In-Reply-To: <114875@nixpkgs.nixlore.dev>
+References: <114875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114906#issuecomment-1019500762
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114875#issuecomment-1025170104
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used Gnome for the last 1-2 months and this never happened to me.
+This was fixed by #115265
