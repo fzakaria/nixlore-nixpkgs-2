@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
-Date: Sun, 30 Jan 2022 00:26:37 +0000
-Message-ID: <156746.merged.1643502397@nixpkgs.nixlore.dev>
-In-Reply-To: <156746@nixpkgs.nixlore.dev>
-References: <156746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/thelounge: add ensureUsers option
+Date: Sun, 30 Jan 2022 00:42:26 +0000
+Message-ID: <156796.rc795109343@nixpkgs.nixlore.dev>
+In-Reply-To: <156796.rc795106844@nixpkgs.nixlore.dev>
+References: <156796@nixpkgs.nixlore.dev> <156796.rc795106844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156746
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156796#discussion_r795109343
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 709f7b3c61dfa01db3ddc7356620a9c319a429d1.
+> diff --git a/nixos/modules/services/networking/thelounge.nix b/nixos/modules/services/networking/thelounge.nix
+> @@ -88,16 +140,53 @@ in
+> [...]
+> +          ''
+> +            if [ ! -e ${path} ]; then
+> +              ${if options.hashedPassword != null then ''
+> +                PASSWORD=${escapeShellArg options.hashedPassword}
+> +              '' else ''
+> +                PASSWORD="$(<${escapeShellArg options.hashedPasswordFile})"
+> +                export PASSWORD
+> +              ''}
+
+It shouldn't. `jq` won't complain about missing environment variables, though - it just reads them as `null`.
