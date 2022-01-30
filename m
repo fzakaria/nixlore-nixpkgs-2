@@ -1,15 +1,17 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weechat: 3.3 -> 3.4.1
-Date: Sun, 30 Jan 2022 18:31:08 +0000
-Message-ID: <157417.c1025202061@nixpkgs.nixlore.dev>
-In-Reply-To: <157417@nixpkgs.nixlore.dev>
-References: <157417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ups: run as non-root, add missing configuration files
+Date: Sun, 30 Jan 2022 18:31:39 +0000
+Message-ID: <157428.c1025202154@nixpkgs.nixlore.dev>
+In-Reply-To: <157428@nixpkgs.nixlore.dev>
+References: <157428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157417#issuecomment-1025202061
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157428#issuecomment-1025202154
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, it needs pygments.rb in order to work
+I'll reopen for the 2.7.5 release... I realized this is broken because NUT does not allow overriding the PID path in 2.7.4 which makes running as a non-root user difficult.
+
+Edit: `nut` releases infrequently, this would probably be best to resolve in 2.7.4 by setting the path at compile time (2.7.5 will allow runtime configuration).
