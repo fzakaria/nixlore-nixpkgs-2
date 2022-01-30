@@ -1,13 +1,13 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/thelounge: add ensureUsers option
-Date: Sun, 30 Jan 2022 00:42:26 +0000
-Message-ID: <156796.rc795109343@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jan 2022 01:25:24 +0000
+Message-ID: <156796.rc795112712@nixpkgs.nixlore.dev>
 In-Reply-To: <156796.rc795106844@nixpkgs.nixlore.dev>
 References: <156796@nixpkgs.nixlore.dev> <156796.rc795106844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156796#discussion_r795109343
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156796#discussion_r795112712
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                export PASSWORD
 > +              ''}
 
-It shouldn't. `jq` won't complain about missing environment variables, though - it just reads them as `null`.
+You're right, it worked because `jane` was put before `john`, thus exporting the variable.
