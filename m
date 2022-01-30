@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission-rpc: add patch for typing_extensions 4.0.2.0
-Date: Sun, 30 Jan 2022 11:46:22 +0000
-Message-ID: <157127.c1025125697@nixpkgs.nixlore.dev>
-In-Reply-To: <157127@nixpkgs.nixlore.dev>
-References: <157127@nixpkgs.nixlore.dev>
+Subject: Re: epgstation crashes on startup
+Date: Sun, 30 Jan 2022 14:25:40 +0000
+Message-ID: <157148.c1025154574@nixpkgs.nixlore.dev>
+In-Reply-To: <157148@nixpkgs.nixlore.dev>
+References: <157148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157127#issuecomment-1025125697
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157148#issuecomment-1025154574
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message does not reflect what we do anymore. It should talk about relaxing typing_extensions version constraint.
+It's probably time to update the epgstation package since it hasn't been updated in over a year. I've been stumbling into multiple issues with `nodePackages` that has prevented me from updating, so I'm going to see if I'd have better luck with yarn2nix.
