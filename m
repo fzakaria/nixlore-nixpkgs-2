@@ -1,17 +1,18 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 0.0.9 -> 0.1.0
-Date: Sun, 30 Jan 2022 04:14:08 +0000
-Message-ID: <157217.c1025064736@nixpkgs.nixlore.dev>
-In-Reply-To: <157217@nixpkgs.nixlore.dev>
-References: <157217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pulseaudio: remove broken support for 32bit on 64bit systems
+Date: Sun, 30 Jan 2022 04:16:55 +0000
+Message-ID: <157352.c1025064961@nixpkgs.nixlore.dev>
+In-Reply-To: <157352@nixpkgs.nixlore.dev>
+References: <157352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157217#issuecomment-1025064736
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157352#issuecomment-1025064961
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone even explain the error message here? I can't reproduce this and there's pretty much no info visible to me.
+@L-as You mentioned,
+> The only scenario I can think of where this is still relevant is Steam with proprietary old 32-bit games that use ALSA directly, but you can just switch to PipeWire for that! Perhaps that's just something we should note in the release notes for the next NixOS release.
 
-https://user-images.githubusercontent.com/894884/151686346-94597309-3085-4f07-b930-5a0c12a3f330.png
+I'm not sure what action the notes should suggest to affected users. Could you advise?
