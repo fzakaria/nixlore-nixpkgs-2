@@ -1,38 +1,38 @@
-From: "Matthias Thym" <git@thym.at>
+From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] qownnotes: 22.1.10.1 -> 22.1.11
-Date: Sun, 30 Jan 2022 15:34:46 +0000
-Message-ID: <157409.patch.dba1cb34e488@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] butane: 0.13.1 -> 0.14.0
+Date: Sun, 30 Jan 2022 15:34:47 +0000
+Message-ID: <157409.patch.f7255d58a567@nixpkgs.nixlore.dev>
 In-Reply-To: <157409@nixpkgs.nixlore.dev>
 References: <157409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/dba1cb34e48843298bb378d39fe9e10b81414b4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/f7255d58a5675f4782cc6e8e04be5a36783719ff
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/qownnotes/default.nix | 4 ++--
+ pkgs/development/tools/butane/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index 2f2446169891..50f74330ecc3 100644
---- a/pkgs/applications/office/qownnotes/default.nix
-+++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/tools/butane/default.nix b/pkgs/development/tools/butane/default.nix
+index 094aa5fe026c..4570faa96f26 100644
+--- a/pkgs/development/tools/butane/default.nix
++++ b/pkgs/development/tools/butane/default.nix
+@@ -4,13 +4,13 @@ with lib;
  
- mkDerivation rec {
-   pname = "qownnotes";
--  version = "22.1.10.1";
-+  version = "22.1.11";
+ buildGoModule rec {
+   pname = "butane";
+-  version = "0.13.1";
++  version = "0.14.0";
  
-   src = fetchurl {
-     url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
-     # Fetch the checksum of current version with curl:
-     # curl https://download.tuxfamily.org/qownnotes/src/qownnotes-<version>.tar.xz.sha256
--    sha256 = "sha256-uXDkLDDIRGSxXCczG9TQxtcLFjjOjKtyl/LRMax7JX4=";
-+    sha256 = "7fa21ca9b8b0df6f1bda7a7dc21d53642eccf8de6a31a9a29a251e0a17c00c83";
+   src = fetchFromGitHub {
+     owner = "coreos";
+     repo = "butane";
+     rev = "v${version}";
+-    sha256 = "sha256-wrz9+McHW2NNMsB3uOZIceykYBlSgl2WErAT8bMlkXo=";
++    sha256 = "sha256-rS1/LQ5R3WY9ot1pgtN+6t/ZChr9SxPzrsNio7WWNqQ=";
    };
  
-   nativeBuildInputs = [ qmake qttools ];
+   vendorSha256 = null;
