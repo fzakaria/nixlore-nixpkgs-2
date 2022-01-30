@@ -1,15 +1,20 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pulseaudio: remove broken support for 32bit on 64bit systems
-Date: Sun, 30 Jan 2022 12:18:07 +0000
-Message-ID: <157352.c1025131213@nixpkgs.nixlore.dev>
-In-Reply-To: <157352@nixpkgs.nixlore.dev>
-References: <157352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager_dmenu: 1.6.0 -> 2.1.0
+Date: Sun, 30 Jan 2022 12:22:40 +0000
+Message-ID: <157342.c1025132028@nixpkgs.nixlore.dev>
+In-Reply-To: <157342@nixpkgs.nixlore.dev>
+References: <157342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157352#issuecomment-1025131213
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157342#issuecomment-1025132028
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... Now I'm confused about what `hardware.pulseaudio.support32Bit` did? I just rebased #153916 on master and commented out `support32Bit` but the 32 bit portion of the test still works...
+@teto 
+
+> packaging looks ok but the software itself might be a bit buggy. trying to change wifi network triggers issues
+
+They changed the config format and that might be causing these issues.
+Compare your ``~/.config/networkmanager-dmenu/config.ini`` to the included ``$out/share/config.ini.example`` to see what I mean.
