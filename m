@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meshtastic: 1.2.77 -> 1.2.78
-Date: Sun, 30 Jan 2022 20:37:26 +0000
-Message-ID: <157443.c1025225598@nixpkgs.nixlore.dev>
-In-Reply-To: <157443@nixpkgs.nixlore.dev>
-References: <157443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librecad: apply patch for CVE-2021-45342
+Date: Sun, 30 Jan 2022 20:37:41 +0000
+Message-ID: <157378.r867202091@nixpkgs.nixlore.dev>
+In-Reply-To: <157378@nixpkgs.nixlore.dev>
+References: <157378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157443#issuecomment-1025225598
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157378#pullrequestreview-867202091
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+`nixpkgs-review` happy, nixos x86_64. Patch LGTM
 
-- python310Packages.meshtastic
-- python39Packages.meshtastic
+Reviewed-by: risicle <risicle@users.noreply.github.com>
