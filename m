@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitmux: inti at 0.7.10
-Date: Sun, 30 Jan 2022 15:10:36 +0000
-Message-ID: <154304.c1025163612@nixpkgs.nixlore.dev>
-In-Reply-To: <154304@nixpkgs.nixlore.dev>
-References: <154304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: 9.2.0 -> 9.2.1
+Date: Sun, 30 Jan 2022 15:34:57 +0000
+Message-ID: <154378.c1025168823@nixpkgs.nixlore.dev>
+In-Reply-To: <154378@nixpkgs.nixlore.dev>
+References: <154378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154304#issuecomment-1025163612
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154378#issuecomment-1025168823
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another pull request of mine was merged a few days ago, so I'm already in the maintainer list. Should I remove that change from this request or does it matter?
+There's now 9.3.1 for which I've created a PR: https://github.com/NixOS/nixpkgs/pull/157408
 
-You should remove it (see the failed checks)
+Should I close this one?
