@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] followup remove updatewalker
-Date: Sun, 30 Jan 2022 22:25:17 +0000
-Message-ID: <157452.rc795260293@nixpkgs.nixlore.dev>
-In-Reply-To: <157452.patch.70ee11557182@nixpkgs.nixlore.dev>
-References: <157452@nixpkgs.nixlore.dev> <157452.patch.70ee11557182@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jan 2022 22:38:13 +0000
+Message-ID: <157452.rc795261744@nixpkgs.nixlore.dev>
+In-Reply-To: <157452.rc795260293@nixpkgs.nixlore.dev>
+References: <157452@nixpkgs.nixlore.dev> <157452.rc795260293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157452#discussion_r795260293
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157452#discussion_r795261744
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    url="https://github.com/$url";
 > -  version="$("$(dirname "$0")/../../../build-support/upstream-updater/urls-from-page.sh" "$url/releases/" | grep /tag/ | head -n 1 | xargs -l1 basename)"
 
-It's used a few times in this file, each one needs to be updated.
+sorry forgot to check. thanks for noticing
