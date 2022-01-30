@@ -1,40 +1,44 @@
-From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: build with potrace
-Date: Sun, 30 Jan 2022 14:26:33 +0000
-Message-ID: <157399.patch.e3099cc52253@nixpkgs.nixlore.dev>
-In-Reply-To: <157399@nixpkgs.nixlore.dev>
-References: <157399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/maintainer-list.nix: remove algorith
+Date: Sun, 30 Jan 2022 14:32:14 +0000
+Message-ID: <157400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157399/commits/e3099cc52253263fd1801c56f14d23e04e55f5e2
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157400
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There is no more packages maintained by this user, and github accuses no
+activity on Nixpkgs in the last ten years.
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index 76490682477a..e45ae5482f63 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, libtool
- , bzip2, zlib, libX11, libXext, libXt, fontconfig, freetype, ghostscript, libjpeg, djvulibre
- , lcms2, openexr, libjxl, libpng, liblqr1, libraw, librsvg, libtiff, libxml2, openjpeg, libwebp, libheif
--, ApplicationServices
-+, potrace, ApplicationServices
- , Foundation
- , testVersion, imagemagick
- }:
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config libtool ];
- 
-   buildInputs =
--    [ zlib fontconfig freetype ghostscript
-+    [ zlib fontconfig freetype ghostscript potrace
-       liblqr1 libpng libraw libtiff libxml2 libheif djvulibre
-     ]
-     # libjxl is broken on aarch64 (see meta.broken in libjxl) for now,
+cc @DriesVanDaele
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157400
+base-commit: 37e07716f1f8d3aff677b10fc9b6bd3074887382
