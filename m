@@ -1,38 +1,33 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] treewide: remove all .upstream files
-Date: Sun, 30 Jan 2022 22:13:34 +0000
-Message-ID: <157452.patch.ae45cea36e67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] editorconfig: remove updatewalker
+Date: Sun, 30 Jan 2022 22:13:35 +0000
+Message-ID: <157452.patch.325d6de92452@nixpkgs.nixlore.dev>
 In-Reply-To: <157452@nixpkgs.nixlore.dev>
 References: <157452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157452/commits/ae45cea36e67f790b9c0a25bdf96e032d3ba0f47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157452/commits/325d6de924522ed795ee7fb1e09c2099a8f855b3
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/luarocks/default.upstream | 1 -
- pkgs/servers/nosql/apache-jena/fuseki-binary.upstream | 4 ----
- 2 files changed, 5 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/luarocks/default.upstream
- delete mode 100644 pkgs/servers/nosql/apache-jena/fuseki-binary.upstream
+ .editorconfig | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/luarocks/default.upstream b/pkgs/development/tools/misc/luarocks/default.upstream
-deleted file mode 100644
-index e69de1fe8895..000000000000
---- a/pkgs/development/tools/misc/luarocks/default.upstream
-+++ /dev/null
-@@ -1 +0,0 @@
--url http://luarocks.org/releases/
-diff --git a/pkgs/servers/nosql/apache-jena/fuseki-binary.upstream b/pkgs/servers/nosql/apache-jena/fuseki-binary.upstream
-deleted file mode 100644
-index a18675347d58..000000000000
---- a/pkgs/servers/nosql/apache-jena/fuseki-binary.upstream
-+++ /dev/null
-@@ -1,4 +0,0 @@
--name apache-jena-fuseki
--attribute apache-jena-fuseki
--target fuseki-binary.nix
--minimize_overwrite
+diff --git a/.editorconfig b/.editorconfig
+index b780def5d11e..532bb4824340 100644
+--- a/.editorconfig
++++ b/.editorconfig
+@@ -67,10 +67,6 @@ indent_style = unset
+ insert_final_newline = unset
+ trim_trailing_whitespace = unset
+ 
+-[pkgs/build-support/upstream-updater/**]
+-indent_style = unset
+-trim_trailing_whitespace = unset
+-
+ [pkgs/development/compilers/elm/registry.dat]
+ end_of_line = unset
+ insert_final_newline = unset
