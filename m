@@ -1,109 +1,74 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] pantheon.elementary-music: remove unneeded inputs
-Date: Sun, 30 Jan 2022 14:36:24 +0000
-Message-ID: <157402.patch.9d61c4fb6505@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] pkgs/pantheon: update meta.license
+Date: Sun, 30 Jan 2022 14:36:25 +0000
+Message-ID: <157402.patch.06045aa761fd@nixpkgs.nixlore.dev>
 In-Reply-To: <157402@nixpkgs.nixlore.dev>
 References: <157402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157402/commits/9d61c4fb65051276d30379b9b0927b1cf8389456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157402/commits/06045aa761fd7f3c84e0b18455dada7d60ca8dee
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the LastFM plugin is removed, those inputs are no longer needed.
+Based on project_license from appdata.
 ---
- .../apps/elementary-music/default.nix         | 53 +++++++------------
- 1 file changed, 19 insertions(+), 34 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix   | 2 +-
+ pkgs/desktops/pantheon/apps/elementary-terminal/default.nix     | 2 +-
+ pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix | 2 +-
+ .../desktops/pantheon/artwork/elementary-icon-theme/default.nix | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-music/default.nix b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
-index d71835a6531a..843830427761 100644
---- a/pkgs/desktops/pantheon/apps/elementary-music/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
-@@ -3,31 +3,25 @@
- , fetchFromGitHub
- , fetchpatch
- , nix-update-script
--, pkg-config
-+, desktop-file-utils
- , meson
- , ninja
-+, pkg-config
-+, python3
- , vala
--, desktop-file-utils
--, gtk3
-+, wrapGAppsHook
-+, elementary-icon-theme
-+, glib
- , granite
--, python3
--, libgee
--, clutter-gtk
--, json-glib
-+, gst_all_1
-+, gtk3
- , libgda
-+, libgee
- , libgpod
- , libhandy
--, libnotify
- , libpeas
--, libsoup
--, zeitgeist
--, gst_all_1
- , taglib
--, libdbusmenu
--, libsignon-glib
--, libaccounts-glib
--, elementary-icon-theme
--, wrapGAppsHook
-+, zeitgeist
- }:
- 
- stdenv.mkDerivation rec {
-@@ -66,34 +60,25 @@ stdenv.mkDerivation rec {
-     wrapGAppsHook
-   ];
- 
--  buildInputs = with gst_all_1; [
--    clutter-gtk
-+  buildInputs = [
-     elementary-icon-theme
-+    glib
-     granite
--    gst-plugins-bad
--    gst-plugins-base
--    gst-plugins-good
--    gst-plugins-ugly
--    gstreamer
-     gtk3
--    json-glib
--    libaccounts-glib
--    libdbusmenu
-     libgda
-     libgee
-     libgpod
-     libhandy
--    libnotify
-     libpeas
--    libsignon-glib
--    libsoup
-     taglib
-     zeitgeist
--  ];
--
--  mesonFlags = [
--    "-Dplugins=audioplayer,cdrom,ipod"
--  ];
-+  ] ++ (with gst_all_1; [
-+    gst-plugins-bad
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-ugly
-+    gstreamer
-+  ]);
- 
-   postPatch = ''
-     chmod +x meson/post_install.py
+diff --git a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+index 9e65a562875a..7629da0f734f 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Screenshot tool designed for elementary OS";
+     homepage = "https://github.com/elementary/screenshot";
+-    license = licenses.lgpl3;
++    license = licenses.lgpl3Plus;
+     platforms = platforms.linux;
+     maintainers = teams.pantheon.members;
+     mainProgram = "io.elementary.screenshot";
+diff --git a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
+index f3402299ff78..e796a2a344a9 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
+@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
+       smart copy/paste, and little to no configuration.
+     '';
+     homepage = "https://github.com/elementary/terminal";
+-    license = licenses.lgpl3;
++    license = licenses.lgpl3Plus;
+     platforms = platforms.linux;
+     maintainers = teams.pantheon.members;
+     mainProgram = "io.elementary.terminal";
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
+index 304e07749c85..558c61d986ad 100644
+--- a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
++++ b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "GTK theme designed to be smooth, attractive, fast, and usable";
+     homepage = "https://github.com/elementary/stylesheet";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = teams.pantheon.members;
+   };
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+index 40522bbf02a6..046f1fbdc979 100644
+--- a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
++++ b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
+       An original set of vector icons designed specifically for elementary OS and its desktop environment: Pantheon.
+     '';
+     homepage = "https://github.com/elementary/icons";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = teams.pantheon.members;
+   };
