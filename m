@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/systemd: Implement reload triggers
-Date: Sun, 30 Jan 2022 13:15:56 +0000
-Message-ID: <157329.c1025141408@nixpkgs.nixlore.dev>
-In-Reply-To: <157329@nixpkgs.nixlore.dev>
-References: <157329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gocyclo: 2015-02-08 -> 0.4.0
+Date: Sun, 30 Jan 2022 13:16:03 +0000
+Message-ID: <157227.rc795180737@nixpkgs.nixlore.dev>
+In-Reply-To: <157227.rc795180240@nixpkgs.nixlore.dev>
+References: <157227@nixpkgs.nixlore.dev> <157227.rc795180240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329#issuecomment-1025141408
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157227#discussion_r795180737
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More great work @dasJ 👏 These awesome PRs that you have been working on really highlight the need to port this script to a new language, in my opinion. Maybe something the community can discuss and target for the 22.11 release...
+> diff --git a/pkgs/development/tools/gocyclo/default.nix b/pkgs/development/tools/gocyclo/default.nix
+> @@ -1,23 +1,20 @@
+> [...]
+> +    sha256 = "1s9m5m5p76wcxi5n4diz891kd5db4ll21fsh9fnvvf9w7yrmgdw2";
+>    };
+>  
+> +  vendorSha256 = "0sjjj9z1dhilhpc8pq4154czrb79z9cm044jvn75kxcjv6v5l2m5";
+> +
+>    meta = with lib; {
+>      description = "Calculate cyclomatic complexities of functions in Go source code";
+>      homepage = "https://github.com/alecthomas/gocyclo";
+
+Fixed
