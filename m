@@ -1,36 +1,38 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/21] fcitx-engines.libpinyin: 0.5.3 -> 0.5.4
-Date: Sun, 30 Jan 2022 14:36:19 +0000
-Message-ID: <157402.patch.456898d22ef8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/21] libf2c: explicitly disable parallel builds
+Date: Sun, 30 Jan 2022 14:36:20 +0000
+Message-ID: <157402.patch.5291b61c6977@nixpkgs.nixlore.dev>
 In-Reply-To: <157402@nixpkgs.nixlore.dev>
 References: <157402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157402/commits/456898d22ef8d7a0eb9195719b5c848852cad572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157402/commits/5291b61c69770dcd5a247976f5fb471dfdf256fb
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../inputmethods/fcitx-engines/fcitx-libpinyin/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Attempt to enable build parallelism exposes missing dependency:
 
-diff --git a/pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/default.nix b/pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/default.nix
-index 2767b4c7c0ef..422b1148d05b 100644
---- a/pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/default.nix
-+++ b/pkgs/tools/inputmethods/fcitx-engines/fcitx-libpinyin/default.nix
-@@ -2,11 +2,11 @@
+  libf2c> main.c:4:10: fatal error: signal1.h: No such file or directory
+  libf2c>     4 | #include "signal1.h"
+  libf2c>       |          ^~~~~~~~~~~
+---
+ pkgs/development/libraries/libf2c/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/libf2c/default.nix b/pkgs/development/libraries/libf2c/default.nix
+index 5a5d8b93057a..a2cb4d2bd246 100644
+--- a/pkgs/development/libraries/libf2c/default.nix
++++ b/pkgs/development/libraries/libf2c/default.nix
+@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "fcitx-libpinyin";
--  version = "0.5.3";
-+  version = "0.5.4";
+   hardeningDisable = [ "format" ];
  
-   src = fetchurl {
-     url = "http://download.fcitx-im.org/fcitx-libpinyin/${pname}-${version}.tar.xz";
--    sha256 = "196c229ckib3xvafkk4n3n3jk9rpksfcjsbbwka6a9k2f34qrjj6";
-+    sha256 = "1wvsc21imbgq3chlxfw4aycmkb2vi1bkjj9frvhga2m5b5pq82k5";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config  ];
++  # Makefile is missing depepdencies on generated headers:
++  #   main.c:4:10: fatal error: signal1.h: No such file or directory
++  enableParallelBuilding = false;
++
+   meta = {
+     description = "F2c converts Fortran 77 source code to C";
+     homepage = "http://www.netlib.org/f2c/";
