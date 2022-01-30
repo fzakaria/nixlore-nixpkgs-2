@@ -1,68 +1,77 @@
 From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] SDL2_ttf_2_0_15: init
-Date: Sun, 30 Jan 2022 23:35:46 +0000
-Message-ID: <157455.patch.1c583d89e056@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linthesia: init at 0.8.0
+Date: Sun, 30 Jan 2022 23:35:47 +0000
+Message-ID: <157455.patch.202f13c7b076@nixpkgs.nixlore.dev>
 In-Reply-To: <157455@nixpkgs.nixlore.dev>
 References: <157455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157455/commits/1c583d89e056e6d5ca63e4abf86d3803970a89bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157455/commits/202f13c7b076fe878ae1b401cf1114c3f6ad2969
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an older version of the SDL2_ttf derivation needed for
-`linthesia` to run properly. I don't know why a minor version change
-broke things (2.0.15 -> 2.0.18) but it did and this fixes that without
-disrupting other packages.
 ---
- .../development/libraries/SDL2_ttf/2.0.15.nix | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/SDL2_ttf/2.0.15.nix
+ pkgs/games/linthesia/default.nix | 38 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/games/linthesia/default.nix
 
-diff --git a/pkgs/development/libraries/SDL2_ttf/2.0.15.nix b/pkgs/development/libraries/SDL2_ttf/2.0.15.nix
+diff --git a/pkgs/games/linthesia/default.nix b/pkgs/games/linthesia/default.nix
 new file mode 100644
-index 000000000000..a5057c0fbec8
+index 000000000000..0914722a9acb
 --- /dev/null
-+++ b/pkgs/development/libraries/SDL2_ttf/2.0.15.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, pkg-config, darwin, fetchurl, SDL2, freetype, libGL }:
++++ b/pkgs/games/linthesia/default.nix
+@@ -0,0 +1,38 @@
++{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, python3, libGL, libGLU
++, alsa-lib, glibmm, sqlite, SDL2, SDL2_ttf_2_0_15, SDL2_image, gtk3, wrapGAppsHook }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "SDL2_ttf";
-+  version = "2.0.15";
++  pname = "linthesia";
++  version = "0.8.0";
 +
-+  src = fetchurl {
-+    url = "https://www.libsdl.org/projects/SDL_ttf/release/${pname}-${version}.tar.gz";
-+    sha256 = "0cyd48dipc0m399qy8s03lci8b0bpiy8xlkvrm2ia7wcv0dfpv59";
++  src = fetchFromGitHub {
++    owner = "linthesia";
++    repo = "linthesia";
++    rev = version;
++    sha256 = "sha256-bdW0RlV14ttnK8NizfNfXmZ7zlJOqZCpVvt8vT2Pjys=";
 +  };
 +
-+  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
++  postPatch = ''
++    patchShebangs meson_post_install.py
++  '';
 +
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ SDL2 freetype libGL ]
-+    ++ lib.optional stdenv.isDarwin darwin.libobjc;
++  nativeBuildInputs = [ meson ninja pkg-config python3 wrapGAppsHook ];
++  buildInputs = [
++    libGL
++    libGLU
++    alsa-lib
++    glibmm
++    sqlite
++    SDL2
++    SDL2_ttf_2_0_15
++    SDL2_image
++    gtk3.out # icon cache
++  ];
 +
 +  meta = with lib; {
-+    description = "SDL TrueType library";
-+    platforms = platforms.unix;
-+    license = licenses.zlib;
-+    homepage = "https://www.libsdl.org/projects/SDL_ttf/";
++    description = "A game of playing music using a MIDI keyboard following a MIDI file";
++    inherit (src.meta) homepage;
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3e9f41a0506b..55835065be28 100644
+index 55835065be28..9d1213b8b629 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19966,6 +19966,8 @@ with pkgs;
+@@ -22640,6 +22640,8 @@ with pkgs;
  
-   SDL2_ttf = callPackage ../development/libraries/SDL2_ttf { };
+   linuxConsoleTools = callPackage ../os-specific/linux/consoletools { };
  
-+  SDL2_ttf_2_0_15 = callPackage ../development/libraries/SDL2_ttf/2.0.15.nix { };
++  linthesia = callPackage ../games/linthesia/default.nix { };
 +
-   sdnotify-wrapper = skawarePackages.sdnotify-wrapper;
+   libreelec-dvb-firmware = callPackage ../os-specific/linux/firmware/libreelec-dvb-firmware { };
  
-   sdrplay = callPackage ../applications/radio/sdrplay {};
+   openiscsi = callPackage ../os-specific/linux/open-iscsi { };
