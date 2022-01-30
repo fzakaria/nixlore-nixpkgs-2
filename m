@@ -1,56 +1,36 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] pkgs/pantheon: remove unused args
-Date: Sun, 30 Jan 2022 15:35:01 +0000
-Message-ID: <157409.patch.77f20f66fa48@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] super-productivity: 7.10.0 -> 7.10.1
+Date: Sun, 30 Jan 2022 15:35:02 +0000
+Message-ID: <157409.patch.eb25c9c0c00e@nixpkgs.nixlore.dev>
 In-Reply-To: <157409@nixpkgs.nixlore.dev>
 References: <157409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/77f20f66fa4851c5298d07abce8eea6f355a2d38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/eb25c9c0c00ebdcf1da0a57390708eb3a41e072e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/apps/elementary-calculator/default.nix    | 1 -
- pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix  | 1 -
- .../pantheon/desktop/elementary-gsettings-schemas/default.nix    | 1 -
- 3 files changed, 3 deletions(-)
+ pkgs/applications/office/super-productivity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
-index 115622e81435..2356d362f6b6 100644
---- a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , nix-update-script
- , pkg-config
- , meson
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-index 29fce055f5f4..82eece370dd8 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-@@ -14,7 +14,6 @@
- , switchboard
- , fwupd
- , appstream
--, nixos-artwork
- }:
+diff --git a/pkgs/applications/office/super-productivity/default.nix b/pkgs/applications/office/super-productivity/default.nix
+index d9f77cb560f1..ccb4cea95ecb 100644
+--- a/pkgs/applications/office/super-productivity/default.nix
++++ b/pkgs/applications/office/super-productivity/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix b/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix
-index 1f8c811d9d10..dd6b10f5c830 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix
-@@ -2,7 +2,6 @@
- , runCommand
- , mutter
- , elementary-default-settings
--, nixos-artwork
- , glib
- , gala
- , epiphany
+   pname = "super-productivity";
+-  version = "7.10.0";
++  version = "7.10.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/johannesjo/super-productivity/releases/download/v${version}/superProductivity-${version}.AppImage";
+-    sha256 = "sha256-Aa0orJpsin7XntUVpW6VLcbGiTSeyySDCGNFOERtgvg=";
++    sha256 = "sha256-jhCsC5G8epyclp2+DYpot1UMjo5mkMa0UO0bQZ1T0Ug=";
+     name = "${pname}-${version}.AppImage";
+   };
+ 
