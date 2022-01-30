@@ -1,15 +1,17 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epgstation crashes on startup
-Date: Sun, 30 Jan 2022 14:25:40 +0000
-Message-ID: <157148.c1025154574@nixpkgs.nixlore.dev>
-In-Reply-To: <157148@nixpkgs.nixlore.dev>
-References: <157148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tendermint: 0.35.0 -> 0.35.1
+Date: Sun, 30 Jan 2022 15:44:44 +0000
+Message-ID: <157091.r867137529@nixpkgs.nixlore.dev>
+In-Reply-To: <157091@nixpkgs.nixlore.dev>
+References: <157091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157148#issuecomment-1025154574
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157091#pullrequestreview-867137529
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's probably time to update the epgstation package since it hasn't been updated in over a year. I've been stumbling into multiple issues with `nodePackages` that has prevented me from updating, so I'm going to see if I'd have better luck with yarn2nix.
+Approved.
+
+Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
