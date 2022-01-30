@@ -1,172 +1,42 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib.sources: Improve docs
-Date: Sun, 30 Jan 2022 01:06:58 +0000
-Message-ID: <157336.patch.1e1396aafccf@nixpkgs.nixlore.dev>
-In-Reply-To: <157336@nixpkgs.nixlore.dev>
-References: <157336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.loguru: 0.5.3 -> 0.6.0
+Date: Sun, 30 Jan 2022 01:08:11 +0000
+Message-ID: <157337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157336/commits/1e1396aafccff9378b8f3d0c686e277c226398cf
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157337
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change comment type so than nixdoc picks them up into Nixpkgs manual.
-Also improve phrasing a bit and move stuff around so that it is formatted better.
----
- lib/sources.nix | 115 ++++++++++++++++++++++++++++--------------------
- 1 file changed, 67 insertions(+), 48 deletions(-)
+###### Motivation for this change
+Upstream release
+- changelog: https://github.com/Delgan/loguru/releases/tag/0.6.0
+- diff: https://github.com/Delgan/loguru/compare/0.5.3...0.6.0
 
-diff --git a/lib/sources.nix b/lib/sources.nix
-index ae2df7235213..343449d9a603 100644
---- a/lib/sources.nix
-+++ b/lib/sources.nix
-@@ -20,17 +20,26 @@ let
-     readFile
-     ;
- 
--  # Returns the type of a path: regular (for file), symlink, or directory
--  pathType = p: getAttr (baseNameOf p) (readDir (dirOf p));
-+  /*
-+    Returns the type of a path: regular (for file), symlink, or directory.
-+  */
-+  pathType = path: getAttr (baseNameOf path) (readDir (dirOf path));
- 
--  # Returns true if the path exists and is a directory, false otherwise
--  pathIsDirectory = p: if pathExists p then (pathType p) == "directory" else false;
-+  /*
-+    Returns true if the path exists and is a directory, false otherwise.
-+  */
-+  pathIsDirectory = path: if pathExists path then (pathType path) == "directory" else false;
- 
--  # Returns true if the path exists and is a regular file, false otherwise
--  pathIsRegularFile = p: if pathExists p then (pathType p) == "regular" else false;
-+  /*
-+    Returns true if the path exists and is a regular file, false otherwise.
-+  */
-+  pathIsRegularFile = path: if pathExists path then (pathType path) == "regular" else false;
- 
--  # Bring in a path as a source, filtering out all Subversion and CVS
--  # directories, as well as backup files (*~).
-+  /*
-+    A basic filter for `cleanSourceWith` that removes
-+    directories of version control system, backup files (*~)
-+    and some generated files.
-+  */
-   cleanSourceFilter = name: type: let baseName = baseNameOf (toString name); in ! (
-     # Filter out version control software files/directories
-     (baseName == ".git" || type == "directory" && (baseName == ".svn" || baseName == "CVS" || baseName == ".hg")) ||
-@@ -48,43 +57,48 @@ let
-     (type == "unknown")
-   );
- 
--  # Filters a source tree removing version control files and directories using cleanSourceWith
--  #
--  # Example:
--  #          cleanSource ./.
-+  /*
-+    Filters a source tree removing version control files and directories using cleanSourceFilter.
-+
-+    Example:
-+             cleanSource ./.
-+  */
-   cleanSource = src: cleanSourceWith { filter = cleanSourceFilter; inherit src; };
- 
--  # Like `builtins.filterSource`, except it will compose with itself,
--  # allowing you to chain multiple calls together without any
--  # intermediate copies being put in the nix store.
--  #
--  #     lib.cleanSourceWith {
--  #       filter = f;
--  #       src = lib.cleanSourceWith {
--  #         filter = g;
--  #         src = ./.;
--  #       };
--  #     }
--  #     # Succeeds!
--  #
--  #     builtins.filterSource f (builtins.filterSource g ./.)
--  #     # Fails!
--  #
--  # Parameters:
--  #
--  #   src:      A path or cleanSourceWith result to filter and/or rename.
--  #
--  #   filter:   A function (path -> type -> bool)
--  #             Optional with default value: constant true (include everything)
--  #             The function will be combined with the && operator such
--  #             that src.filter is called lazily.
--  #             For implementing a filter, see
--  #             https://nixos.org/nix/manual/#builtin-filterSource
--  #
--  #   name:     Optional name to use as part of the store path.
--  #             This defaults to `src.name` or otherwise `"source"`.
--  #
--  cleanSourceWith = { filter ? _path: _type: true, src, name ? null }:
-+  /*
-+    Like `builtins.filterSource`, except it will compose with itself,
-+    allowing you to chain multiple calls together without any
-+    intermediate copies being put in the nix store.
-+
-+    Example:
-+        lib.cleanSourceWith {
-+          filter = f;
-+          src = lib.cleanSourceWith {
-+            filter = g;
-+            src = ./.;
-+          };
-+        }
-+        # Succeeds!
-+
-+        builtins.filterSource f (builtins.filterSource g ./.)
-+        # Fails!
-+
-+  */
-+  cleanSourceWith =
-+    {
-+      # A path or cleanSourceWith result to filter and/or rename.
-+      src,
-+      # Optional with default value: constant true (include everything)
-+      # The function will be combined with the && operator such
-+      # that src.filter is called lazily.
-+      # For implementing a filter, see
-+      # https://nixos.org/nix/manual/#builtin-filterSource
-+      # Type: A function (path -> type -> bool)
-+      filter ? _path: _type: true,
-+      # Optional name to use as part of the store path.
-+      # This defaults to `src.name` or otherwise `"source"`.
-+      name ? null
-+    }:
-     let
-       orig = toSourceAttributes src;
-     in fromSourceAttributes {
-@@ -116,9 +130,11 @@ let
-         satisfiesSubpathInvariant = src ? satisfiesSubpathInvariant && src.satisfiesSubpathInvariant;
-       };
- 
--  # Filter sources by a list of regular expressions.
--  #
--  # E.g. `src = sourceByRegex ./my-subproject [".*\.py$" "^database.sql$"]`
-+  /*
-+    Filter sources by a list of regular expressions.
-+
-+    Example: src = sourceByRegex ./my-subproject [".*\.py$" "^database.sql$"]
-+  */
-   sourceByRegex = src: regexes:
-     let
-       isFiltered = src ? _isLibCleanSourceWith;
-@@ -153,8 +169,11 @@ let
- 
-   pathIsGitRepo = path: (tryEval (commitIdFromGitRepo path)).success;
- 
--  # Get the commit id of a git repo
--  # Example: commitIdFromGitRepo <nixpkgs/.git>
-+  /*
-+    Get the commit id of a git repo.
-+
-+    Example: commitIdFromGitRepo <nixpkgs/.git>
-+  */
-   commitIdFromGitRepo =
-     let readCommitFromFile = file: path:
-         let fileName       = toString path + "/" + file;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157337
+base-commit: 454006f6fd7c1c8c186d2cfa7de584f427607833
