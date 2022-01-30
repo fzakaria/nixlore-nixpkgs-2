@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] dasel: update vendorSha256
-Date: Sun, 30 Jan 2022 03:31:33 +0000
-Message-ID: <157346.patch.5a86efcb15b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] k0sctl: update vendorSha256
+Date: Sun, 30 Jan 2022 03:31:34 +0000
+Message-ID: <157346.patch.1bb657c9c309@nixpkgs.nixlore.dev>
 In-Reply-To: <157346@nixpkgs.nixlore.dev>
 References: <157346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157346/commits/5a86efcb15b10262151f4848c287c74142720f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157346/commits/1bb657c9c309ec2beb1be887d859bdc86d56670c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/dasel/default.nix | 2 +-
- pkgs/top-level/all-packages.nix          | 4 +++-
+ pkgs/applications/networking/cluster/k0sctl/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                         | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-index 870d3cceb0ba..1741e9086695 100644
---- a/pkgs/applications/misc/dasel/default.nix
-+++ b/pkgs/applications/misc/dasel/default.nix
+diff --git a/pkgs/applications/networking/cluster/k0sctl/default.nix b/pkgs/applications/networking/cluster/k0sctl/default.nix
+index 689922515de5..256d7e642255 100644
+--- a/pkgs/applications/networking/cluster/k0sctl/default.nix
++++ b/pkgs/applications/networking/cluster/k0sctl/default.nix
 @@ -14,7 +14,7 @@ buildGoModule rec {
-     sha256 = "091s3hyz9p892garanm9zmkbsn6hn3bnnrz7h3dqsyi58806d5yr";
+     sha256 = "sha256-Fk1aYSa3LqzxiHtlzH5pcNtodOprjfnCFh4UMqCa6Rc=";
    };
  
--  vendorSha256 = "1psyx8nqzpx3p1ya9y3q9h0hhfx4iqmix089b2h6bp9lgqbj5zn8";
-+  vendorSha256 = "1y0k03lg9dh3bpi10xzv03h7gq7h0hgggs304p78p3jkr8pmkqss";
+-  vendorSha256 = "sha256-N4cU9wzBRZn71mZHkNDXKgSXvlN2QFS6K4MtlR25DJc=";
++  vendorSha256 = "sha256-21C6wZ8lKQnbUg3aD0ZFVOgopblXyWk4WP/ubZVk3Yk=";
  
    ldflags = [
-     "-s" "-w" "-X github.com/tomwright/dasel/internal.Version=${version}"
+     "-s"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1befc1ff53a5..5d620b62ed4b 100644
+index 5d620b62ed4b..79ad71739470 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2722,7 +2722,9 @@ with pkgs;
+@@ -14992,7 +14992,9 @@ with pkgs;
  
-   dapr-cli = callPackage ../development/tools/dapr/cli {};
+   jpexs = callPackage ../development/tools/jpexs { };
  
--  dasel = callPackage ../applications/misc/dasel { };
-+  dasel = callPackage ../applications/misc/dasel {
+-  k0sctl = callPackage ../applications/networking/cluster/k0sctl { };
++  k0sctl = callPackage ../applications/networking/cluster/k0sctl {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   dasher = callPackage ../applications/accessibility/dasher { };
+   k2tf = callPackage ../development/tools/misc/k2tf { };
  
