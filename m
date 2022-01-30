@@ -1,22 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noto-fonts-cjk: use sparse checkouts for smaller downloads
-Date: Sun, 30 Jan 2022 16:04:13 +0000
-Message-ID: <156342.rc795207699@nixpkgs.nixlore.dev>
-In-Reply-To: <156342.rc795105569@nixpkgs.nixlore.dev>
-References: <156342@nixpkgs.nixlore.dev> <156342.rc795105569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.12.2 -> 0.12.3
+Date: Sun, 30 Jan 2022 16:48:43 +0000
+Message-ID: <156505.c1025182961@nixpkgs.nixlore.dev>
+In-Reply-To: <156505@nixpkgs.nixlore.dev>
+References: <156505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156342#discussion_r795207699
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156505#issuecomment-1025182961
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/noto-fonts.nix b/nixos/tests/noto-fonts.nix
-> @@ -0,0 +1,44 @@
-> +import ./make-test-python.nix ({ pkgs, lib, ... }: {
-> +  name = "noto-fonts";
-> +  meta = {
-> +    maintainers = with lib.maintainers; [ nickcao ];
+0.12.3 looks like its go 1.17 too so should be fine
 
-I would be happy to co-maintain this, feel free to add yourself.
+https://github.com/juanfont/headscale/blob/v0.12.3/go.mod#L3
+
+You can check all-packages.nix to see if go 1.17 is passed in.
+IDK if you can prompt the bot to try update again though
