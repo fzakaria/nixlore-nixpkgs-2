@@ -1,12 +1,12 @@
 From: "lambdadog" <lambdadog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
-Date: Sun, 30 Jan 2022 00:12:53 +0000
-Message-ID: <152113.rc795106901@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jan 2022 00:22:11 +0000
+Message-ID: <152113.rc795107403@nixpkgs.nixlore.dev>
 In-Reply-To: <152113.rc790588465@nixpkgs.nixlore.dev>
 References: <152113@nixpkgs.nixlore.dev> <152113.rc790588465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#discussion_r795106901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#discussion_r795107403
 X-GitHub-Login: lambdadog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        mkdir -p $out/{configs,DolbyVision,easyDCP,Fairlight,GPUCache,logs,Media,"Resolve Disk Database",.crashreport,.license,.LUT}
 
-After some further poking around, I believe this could be solved by switching to `buildFHSUserEnvBubblewrap` explicitly (it's the default already, but since this would be using one of its args it should be made explicit), then taking advantage of `extraBwrapArgs` to add these directories as binds.
+If I understand the structure of the DaVinci Resolve derivation that's passed into the FHSUserEnv then those binds should just be placed at the root of the created env. The one thing I'm missing is how you'd be able to ensure the bound directories actually exist before bubblewrap runs.
 
-See [`/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix`](https://github.com/NixOS/nixpkgs/blob/bcd452a5544131d486eac0493002d2341b3af022/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix) for more details on usage.
+Perhaps a `wrapProgram` invocation in `extraInstallCommands`? Add a couple of `--run` args that ensure each relevant directory exists?
