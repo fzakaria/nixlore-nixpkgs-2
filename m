@@ -1,19 +1,28 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrythm: 1.0.0-alpha.26.0.13 -> 1.0.0-alpha.28.1.3
-Date: Sun, 30 Jan 2022 12:25:00 +0000
-Message-ID: <157299.c1025132435@nixpkgs.nixlore.dev>
-In-Reply-To: <157299@nixpkgs.nixlore.dev>
-References: <157299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skeema: init at 1.7.0
+Date: Sun, 30 Jan 2022 12:32:51 +0000
+Message-ID: <157362.rc795175351@nixpkgs.nixlore.dev>
+In-Reply-To: <157362.patch.223f5872f8e3@nixpkgs.nixlore.dev>
+References: <157362@nixpkgs.nixlore.dev> <157362.patch.223f5872f8e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157299#issuecomment-1025132435
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157362#discussion_r795175351
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tshaynik 
+> diff --git a/pkgs/tools/system/skeema/default.nix b/pkgs/tools/system/skeema/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "1a75vixrpidim641809nj931r73zvbj2rsls7d80z7w87maav51m";
+> +  };
+> +
+> +  vendorSha256 = null;
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
 
-> I guess we should try to bump rtmidi to 5.0.0 in nixpkgs before we can merge this.
-
-Yes, as mentioned in the first comment:  "Note: this PR needs #146864 to be merged first."    :)
+Can you add `platforms` and find a maintainer? (Maybe yourself?)
+Thanks.
