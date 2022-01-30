@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-compute: 24.0.1 -> 25.0.0
-Date: Sun, 30 Jan 2022 10:36:06 +0000
-Message-ID: <157302.merged.1643538966@nixpkgs.nixlore.dev>
-In-Reply-To: <157302@nixpkgs.nixlore.dev>
-References: <157302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2022-01-26 -> 2022-01-29
+Date: Sun, 30 Jan 2022 10:36:30 +0000
+Message-ID: <157365.merged.1643538990@nixpkgs.nixlore.dev>
+In-Reply-To: <157365@nixpkgs.nixlore.dev>
+References: <157365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157365
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f900a90435c41b2aaeed7ff9dfdf5fe2c7612e7b.
+Merged into master as e09c5b306185ea9e5938979d82a61e2abbc50a2c.
