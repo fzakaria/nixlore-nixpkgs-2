@@ -1,15 +1,15 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kde: add font configuration
-Date: Sun, 30 Jan 2022 11:47:22 +0000
-Message-ID: <157315.closed.1643543242@nixpkgs.nixlore.dev>
-In-Reply-To: <157315@nixpkgs.nixlore.dev>
-References: <157315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: 21.0.7 -> 21.0.8, 22.2.3 -> 22.2.4, 23.0.0 -> 23.0.1
+Date: Sun, 30 Jan 2022 11:48:46 +0000
+Message-ID: <157270.merged.1643543326@nixpkgs.nixlore.dev>
+In-Reply-To: <157270@nixpkgs.nixlore.dev>
+References: <157270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157315
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157270
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 180be3e2b7ec82fab523a3b132fee63c05145c30.
