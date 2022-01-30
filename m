@@ -1,37 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "tshaynik" <tshaynik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js: 2.5.272 -> 2.5.274
-Date: Sun, 30 Jan 2022 08:44:30 +0000
-Message-ID: <157375.patch.9690362f6270@nixpkgs.nixlore.dev>
-In-Reply-To: <157375@nixpkgs.nixlore.dev>
-References: <157375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrythm: 1.0.0-alpha.26.0.13 -> 1.0.0-alpha.28.1.3
+Date: Sun, 30 Jan 2022 08:45:19 +0000
+Message-ID: <157299.r867068261@nixpkgs.nixlore.dev>
+In-Reply-To: <157299@nixpkgs.nixlore.dev>
+References: <157299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157375/commits/9690362f6270a66035e050fe1bda63ce0e751bdd
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157299#pullrequestreview-867068261
+X-GitHub-Login: tshaynik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/Requarks/wiki/releases/tag/2.5.274
----
- pkgs/servers/web-apps/wiki-js/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm trying to build from this PR and I'm getting this error:
 
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index 3b4af1b86a84..8eb1a9e7a87f 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -2,11 +2,11 @@
+```
+A full log can be found at /build/source/build/meson-logs/meson-log.txt
+error: builder for '/nix/store/gxj2mr16wzp09r9kjfwcimm6bvsi6s0g-zrythm-1.0.0-alpha.28.1.3.drv' failed with exit code 1;
+       last 10 log lines:
+       > Program /nix/store/hh9wkdk2q8grgfgn42iwss1yq4mf73g3-carla-2.4.1/lib/carla/carla-bridge-lv2-x11 found: YES (/nix/store/hh9wkdk2q8grgfgn42iwss1yq4mf73g3-carla-2.4.1/lib/carla/carla-bridge-lv2-x11)
+       > Checking for function "carla_get_native_patchbay_cv8_plugin" with dependency carla-host-plugin: NO
+       > Checking for function "carla_get_audio_port_hints" with dependency carla-host-plugin: NO
+       > Dependency rtmidi found: NO found 4.0.0 but need: '>= 5.0.0'
+       > Run-time dependency rtmidi found: NO (tried pkgconfig and cmake)
+       > Looking for a fallback subproject for the dependency rtmidi
+       >
+       > meson.build:1151:0: ERROR: Automatic wrap-based subproject downloading is disabled
+       >
+       > A full log can be found at /build/source/build/meson-logs/meson-log.txt
+       For full logs, run 'nix log /nix/store/gxj2mr16wzp09r9kjfwcimm6bvsi6s0g-zrythm-1.0.0-alpha.28.1.3.drv'.
+ ```
  
- stdenv.mkDerivation rec {
-   pname = "wiki-js";
--  version = "2.5.272";
-+  version = "2.5.274";
- 
-   src = fetchurl {
-     url = "https://github.com/Requarks/wiki/releases/download/${version}/${pname}.tar.gz";
--    sha256 = "sha256-30thDjmjc24tChgih0FZyIUU6/aKKl4MAD5yqn0yYa4=";
-+    sha256 = "sha256-l3mvlC/DIJ2W3xLdwSV2gCRDdNGcg6OUW4e1IOihlyQ=";
-   };
- 
-   sourceRoot = ".";
+ I guess we should try to bump rtmidi to 5.0.0 in nixpkgs before we can merge this.
