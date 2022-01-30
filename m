@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libshumate: unstable-2021-10-06 -> 1.0.0.alpha.1
-Date: Fri, 28 Jan 2022 16:56:22 +0000
-Message-ID: <145846.c1024418146@nixpkgs.nixlore.dev>
-In-Reply-To: <145846@nixpkgs.nixlore.dev>
-References: <145846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: add note for Flake usage
+Date: Sun, 30 Jan 2022 03:59:15 +0000
+Message-ID: <145714.c1025062954@nixpkgs.nixlore.dev>
+In-Reply-To: <145714@nixpkgs.nixlore.dev>
+References: <145714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145846#issuecomment-1024418146
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145714#issuecomment-1025062954
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+@Infinisil @thiagokokada @Ma27 I believe I have addressed your feedback. I no longer imply that Flakes have anything to do with pure-eval mode in the commits, and the flake note is displayed always, without a condition. I still think that introducing `lib.inPureEvalMode` could be useful to someone in the same way that `lib.inNixShell` is useful.
