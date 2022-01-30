@@ -1,17 +1,17 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tendermint: 0.35.0 -> 0.35.1
-Date: Sun, 30 Jan 2022 15:44:44 +0000
-Message-ID: <157091.r867137529@nixpkgs.nixlore.dev>
-In-Reply-To: <157091@nixpkgs.nixlore.dev>
-References: <157091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cloud-init: add support for network configuration
+Date: Sun, 30 Jan 2022 16:45:45 +0000
+Message-ID: <157146.c1025182397@nixpkgs.nixlore.dev>
+In-Reply-To: <157146@nixpkgs.nixlore.dev>
+References: <157146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157091#pullrequestreview-867137529
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157146#issuecomment-1025182397
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/704
