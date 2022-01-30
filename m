@@ -1,17 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: 21.0.7 -> 21.0.8, 22.2.3 -> 22.2.4, 23.0.0 -> 23.0.1
-Date: Sun, 30 Jan 2022 10:29:03 +0000
-Message-ID: <157270.r867078556@nixpkgs.nixlore.dev>
-In-Reply-To: <157270@nixpkgs.nixlore.dev>
-References: <157270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.youtube-search-python: 1.6.1 -> 1.6.2
+Date: Sun, 30 Jan 2022 10:33:57 +0000
+Message-ID: <157355.r867079016@nixpkgs.nixlore.dev>
+In-Reply-To: <157355@nixpkgs.nixlore.dev>
+References: <157355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157270#pullrequestreview-867078556
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157355#pullrequestreview-867079016
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
