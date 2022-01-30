@@ -1,41 +1,47 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] croc: update vendorSha256, disable broken test
-Date: Sun, 30 Jan 2022 05:49:42 +0000
-Message-ID: <157358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] croc: update vendorSha256
+Date: Sun, 30 Jan 2022 05:49:43 +0000
+Message-ID: <157358.patch.8ec97980903d@nixpkgs.nixlore.dev>
+In-Reply-To: <157358@nixpkgs.nixlore.dev>
+References: <157358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157358/commits/8ec97980903d0cdc2b66b5c6a4c1faebfafe226c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minimizing diff and rebuilds for changing the default `go` in  #154059
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157358
-base-commit: 376934f4b7ca6910b243be5fabcf3f4228043725
+ pkgs/tools/networking/croc/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix        | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
+index 57b2f8be52c6..f5d7c660a2b1 100644
+--- a/pkgs/tools/networking/croc/default.nix
++++ b/pkgs/tools/networking/croc/default.nix
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     sha256 = "sha256-BgUurfzgezbbH0pCTuRINocc5y6ANCM91VlWht86QeE=";
+   };
+ 
+-  vendorSha256 = "sha256-MstlmaMEbbAY9+h5pNVCXqDOqoSv5hjuRSFS/MTg6lo=";
++  vendorSha256 = "sha256-QVLl78X5gYuD1QgmHlpHz+yTfQF9VyDnhx7eMclqxyY=";
+ 
+   doCheck = false;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1befc1ff53a5..f57c59e9d270 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2477,7 +2477,9 @@ with pkgs;
+ 
+   cassowary = callPackage ../tools/networking/cassowary { };
+ 
+-  croc = callPackage ../tools/networking/croc { };
++  croc = callPackage ../tools/networking/croc {
++    buildGoModule = buildGo117Module;
++  };
+ 
+   cbftp = callPackage ../tools/networking/cbftp { };
+ 
