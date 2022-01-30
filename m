@@ -1,38 +1,109 @@
-From: "Ruud van Asseldonk" <dev@veniogames.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] butane: 0.13.1 -> 0.14.0
-Date: Sun, 30 Jan 2022 15:34:47 +0000
-Message-ID: <157409.patch.f7255d58a567@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/21] pantheon.elementary-music: remove unneeded inputs
+Date: Sun, 30 Jan 2022 15:34:48 +0000
+Message-ID: <157409.patch.9d61c4fb6505@nixpkgs.nixlore.dev>
 In-Reply-To: <157409@nixpkgs.nixlore.dev>
 References: <157409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/f7255d58a5675f4782cc6e8e04be5a36783719ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/9d61c4fb65051276d30379b9b0927b1cf8389456
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+After the LastFM plugin is removed, those inputs are no longer needed.
 ---
- pkgs/development/tools/butane/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../apps/elementary-music/default.nix         | 53 +++++++------------
+ 1 file changed, 19 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/development/tools/butane/default.nix b/pkgs/development/tools/butane/default.nix
-index 094aa5fe026c..4570faa96f26 100644
---- a/pkgs/development/tools/butane/default.nix
-+++ b/pkgs/development/tools/butane/default.nix
-@@ -4,13 +4,13 @@ with lib;
+diff --git a/pkgs/desktops/pantheon/apps/elementary-music/default.nix b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
+index d71835a6531a..843830427761 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-music/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
+@@ -3,31 +3,25 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , nix-update-script
+-, pkg-config
++, desktop-file-utils
+ , meson
+ , ninja
++, pkg-config
++, python3
+ , vala
+-, desktop-file-utils
+-, gtk3
++, wrapGAppsHook
++, elementary-icon-theme
++, glib
+ , granite
+-, python3
+-, libgee
+-, clutter-gtk
+-, json-glib
++, gst_all_1
++, gtk3
+ , libgda
++, libgee
+ , libgpod
+ , libhandy
+-, libnotify
+ , libpeas
+-, libsoup
+-, zeitgeist
+-, gst_all_1
+ , taglib
+-, libdbusmenu
+-, libsignon-glib
+-, libaccounts-glib
+-, elementary-icon-theme
+-, wrapGAppsHook
++, zeitgeist
+ }:
  
- buildGoModule rec {
-   pname = "butane";
--  version = "0.13.1";
-+  version = "0.14.0";
+ stdenv.mkDerivation rec {
+@@ -66,34 +60,25 @@ stdenv.mkDerivation rec {
+     wrapGAppsHook
+   ];
  
-   src = fetchFromGitHub {
-     owner = "coreos";
-     repo = "butane";
-     rev = "v${version}";
--    sha256 = "sha256-wrz9+McHW2NNMsB3uOZIceykYBlSgl2WErAT8bMlkXo=";
-+    sha256 = "sha256-rS1/LQ5R3WY9ot1pgtN+6t/ZChr9SxPzrsNio7WWNqQ=";
-   };
+-  buildInputs = with gst_all_1; [
+-    clutter-gtk
++  buildInputs = [
+     elementary-icon-theme
++    glib
+     granite
+-    gst-plugins-bad
+-    gst-plugins-base
+-    gst-plugins-good
+-    gst-plugins-ugly
+-    gstreamer
+     gtk3
+-    json-glib
+-    libaccounts-glib
+-    libdbusmenu
+     libgda
+     libgee
+     libgpod
+     libhandy
+-    libnotify
+     libpeas
+-    libsignon-glib
+-    libsoup
+     taglib
+     zeitgeist
+-  ];
+-
+-  mesonFlags = [
+-    "-Dplugins=audioplayer,cdrom,ipod"
+-  ];
++  ] ++ (with gst_all_1; [
++    gst-plugins-bad
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-ugly
++    gstreamer
++  ]);
  
-   vendorSha256 = null;
+   postPatch = ''
+     chmod +x meson/post_install.py
