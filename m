@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.phonenumbers: 8.12.41 -> 8.12.42
-Date: Sun, 30 Jan 2022 18:03:00 +0000
-Message-ID: <157427.patch.7b2978e92b31@nixpkgs.nixlore.dev>
-In-Reply-To: <157427@nixpkgs.nixlore.dev>
-References: <157427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alejandra: init at unstable 2022-01-30
+Date: Sun, 30 Jan 2022 18:08:08 +0000
+Message-ID: <157380.rc795224007@nixpkgs.nixlore.dev>
+In-Reply-To: <157380.patch.6239d0a67cf1@nixpkgs.nixlore.dev>
+References: <157380@nixpkgs.nixlore.dev> <157380.patch.6239d0a67cf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157427/commits/7b2978e92b31a71c380c448ada65e25d9af775e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157380#discussion_r795224007
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/nix/alejandra/default.nix b/pkgs/tools/nix/alejandra/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "kamadorueda";
+> +    repo = "alejandra";
+> +    rev = "b72274b052ae06cbe60a97d623829b1458369cc2";
+> +    sha256 = "sha256-snq9C/a/53VivFcLNvdeKwVmPBXbcVzbbjTB+iULFUc=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-/JzATzRhNexmyjtgjHVkw8LVyr4PdIdPJfUGXz4pZbQ=";
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index 44f4dda6b1bc..fbd22e7f39a1 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.12.41";
-+  version = "8.12.42";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f477da623a51cba084567d6a67b1882a8aaaf3e7beadad655f8613a8f887ac62";
-+    sha256 = "sha256-i1SHHtZOz85JSgeOnVazY8I+JMWRbf2J6EuYWhiVW+4=";
-   };
- 
-   checkInputs = [
+Here it could be more maintainable to use the same cargo.lock that ${src} contains
+
+like this: `cargoLock.lockFile = "${src}/Cargo.lock"`, this way you don't have to enter a hash manually
+
+https://github.com/kamadorueda/alejandra/blob/c07a964d8ae8d283f4c270bd26bbd391d274f729/flake.nix#L42
