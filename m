@@ -1,38 +1,61 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Jess Schallenberg" <jess.schallenberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] libf2c: explicitly disable parallel builds
-Date: Sun, 30 Jan 2022 15:34:44 +0000
-Message-ID: <157409.patch.5291b61c6977@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] nixos/nftables: Allow use with iptables (#121517)
+Date: Sun, 30 Jan 2022 15:34:45 +0000
+Message-ID: <157409.patch.5edaab337365@nixpkgs.nixlore.dev>
 In-Reply-To: <157409@nixpkgs.nixlore.dev>
 References: <157409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/5291b61c69770dcd5a247976f5fb471dfdf256fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157409/commits/5edaab3373655b8a182b8186c8dfcac980ad6f7f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempt to enable build parallelism exposes missing dependency:
+* nixos/nftables: Allow use with iptables
 
-  libf2c> main.c:4:10: fatal error: signal1.h: No such file or directory
-  libf2c>     4 | #include "signal1.h"
-  libf2c>       |          ^~~~~~~~~~~
+Since iptables and nftables do not actually conflict with each other, there's no real reason to artificially prevent people from combining them.
+In fact, this practice is known to cause issues like #88643, which is fixed by this commit.
 ---
- pkgs/development/libraries/libf2c/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/modules/services/networking/nftables.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/libf2c/default.nix b/pkgs/development/libraries/libf2c/default.nix
-index 5a5d8b93057a..a2cb4d2bd246 100644
---- a/pkgs/development/libraries/libf2c/default.nix
-+++ b/pkgs/development/libraries/libf2c/default.nix
-@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+index eb74d373b0af..b911f97491eb 100644
+--- a/nixos/modules/services/networking/nftables.nix
++++ b/nixos/modules/services/networking/nftables.nix
+@@ -25,9 +25,10 @@ in
+           for more information.
  
-   hardeningDisable = [ "format" ];
+           There are other programs that use iptables internally too, such as
+-          libvirt.
++          libvirt. For information on how the two firewalls interact, see [2].
  
-+  # Makefile is missing depepdencies on generated headers:
-+  #   main.c:4:10: fatal error: signal1.h: No such file or directory
-+  enableParallelBuilding = false;
-+
-   meta = {
-     description = "F2c converts Fortran 77 source code to C";
-     homepage = "http://www.netlib.org/f2c/";
+           [1]: https://github.com/NixOS/nixpkgs/issues/24318#issuecomment-289216273
++          [2]: https://wiki.nftables.org/wiki-nftables/index.php/Troubleshooting#Question_4._How_do_nftables_and_iptables_interact_when_used_on_the_same_system.3F
+         '';
+     };
+     networking.nftables.ruleset = mkOption {
+@@ -118,20 +119,11 @@ in
+           flush ruleset
+           include "${cfg.rulesetFile}"
+         '';
+-        checkScript = pkgs.writeScript "nftables-check" ''
+-          #! ${pkgs.runtimeShell} -e
+-          if $(${pkgs.kmod}/bin/lsmod | grep -q ip_tables); then
+-            echo "Unload ip_tables before using nftables!" 1>&2
+-            exit 1
+-          else
+-            ${rulesScript}
+-          fi
+-        '';
+       in {
+         Type = "oneshot";
+         RemainAfterExit = true;
+-        ExecStart = checkScript;
+-        ExecReload = checkScript;
++        ExecStart = rulesScript;
++        ExecReload = rulesScript;
+         ExecStop = "${pkgs.nftables}/bin/nft flush ruleset";
+       };
+     };
