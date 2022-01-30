@@ -1,46 +1,24 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librecad: apply patch for CVE-2021-45342
-Date: Sun, 30 Jan 2022 10:01:20 +0000
-Message-ID: <157378.patch.6896348d0fad@nixpkgs.nixlore.dev>
-In-Reply-To: <157378@nixpkgs.nixlore.dev>
-References: <157378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcitx-engines.libpinyin: 0.5.3 -> 0.5.4
+Date: Sun, 30 Jan 2022 10:07:56 +0000
+Message-ID: <157379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157378/commits/6896348d0fad85cfa3975d729b0279537981edfb
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157379
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/LibreCAD/LibreCAD/issues/1464
----
- pkgs/applications/misc/librecad/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
+Fix #157354
 
-diff --git a/pkgs/applications/misc/librecad/default.nix b/pkgs/applications/misc/librecad/default.nix
-index 05d5f93162c0..54ed6c10f42a 100644
---- a/pkgs/applications/misc/librecad/default.nix
-+++ b/pkgs/applications/misc/librecad/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , boost
- , fetchFromGitHub
-+, fetchpatch
- , installShellFiles
- , mkDerivation
- , muparser
-@@ -23,6 +24,14 @@ mkDerivation rec {
-     sha256 = "sha256-RNg7ioMriH4A7V65+4mh8NhsUHs/8IbTt38nVkYilCE=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/LibreCAD/LibreCAD/pull/1465/commits/4edcbe72679f95cb60979c77a348c1522a20b0f4.patch";
-+      sha256 = "sha256-P0G2O5sL7Ip860ByxFQ87TfV/lq06wCQnzPxADGqFPs=";
-+      name = "CVE-2021-45342.patch";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace scripts/postprocess-unix.sh \
-       --replace /bin/sh ${runtimeShell}
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157379
+base-commit: da9cb9757e6871fd706cef77df6b2279f917c237
