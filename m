@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skodaconnect: 1.1.12 -> 1.1.14
-Date: Sat, 29 Jan 2022 23:59:15 +0000
-Message-ID: <157324.merged.1643500755@nixpkgs.nixlore.dev>
-In-Reply-To: <157324@nixpkgs.nixlore.dev>
-References: <157324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] perlPackages.ImageExifTool: 12.29 -> 12.39
+Date: Sun, 30 Jan 2022 00:03:05 +0000
+Message-ID: <157323.c1025010864@nixpkgs.nixlore.dev>
+In-Reply-To: <157323@nixpkgs.nixlore.dev>
+References: <157323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157324
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157323#issuecomment-1025010864
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 959eebd3e13357928e68c4b1f8a3066ff64148c0.
+@GrahamcOfBorg build perlPackages.ImageExifTool
