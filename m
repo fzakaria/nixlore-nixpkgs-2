@@ -1,133 +1,42 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql: 8.0.27 -> 8.0.28
-Date: Sun, 30 Jan 2022 11:22:51 +0000
-Message-ID: <157386.patch.b054a140f4e7@nixpkgs.nixlore.dev>
-In-Reply-To: <157386@nixpkgs.nixlore.dev>
-References: <157386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixUnstable: pre20220124 -> pre20220127
+Date: Sun, 30 Jan 2022 11:32:54 +0000
+Message-ID: <157387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157386/commits/b054a140f4e79dda3a556a8bf13492968c3a4f26
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157387
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-28.html
----
- pkgs/servers/sql/mysql/8.0.x.nix               | 15 ++++++---------
- pkgs/servers/sql/mysql/abi-check.patch         | 18 ------------------
- pkgs/tools/backup/percona-xtrabackup/8_0.nix   |  2 +-
- .../backup/percona-xtrabackup/abi-check.patch  | 18 ++++++++++++++++++
- 4 files changed, 25 insertions(+), 28 deletions(-)
- delete mode 100644 pkgs/servers/sql/mysql/abi-check.patch
- create mode 100644 pkgs/tools/backup/percona-xtrabackup/abi-check.patch
+fixes https://github.com/NixOS/nix/issues/5998
+and https://github.com/NixOS/nix/issues/5980
 
-diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
-index 58b264c9b1e2..ae2e170379df 100644
---- a/pkgs/servers/sql/mysql/8.0.x.nix
-+++ b/pkgs/servers/sql/mysql/8.0.x.nix
-@@ -1,22 +1,18 @@
- { lib, stdenv, fetchurl, bison, cmake, pkg-config
--, boost, icu, libedit, libevent, lz4, ncurses, openssl, protobuf, re2, readline, zlib, zstd
--, numactl, perl, cctools, CoreServices, developer_cmds, libtirpc, rpcsvc-proto, curl, DarwinTools
-+, boost, icu, libedit, libevent, lz4, ncurses, openssl, protobuf, re2, readline, zlib, zstd, libfido2
-+, numactl, perl, cctools, CoreServices, developer_cmds, libtirpc, rpcsvc-proto, curl, DarwinTools, nixosTests
- }:
- 
- let
- self = stdenv.mkDerivation rec {
-   pname = "mysql";
--  version = "8.0.27";
-+  version = "8.0.28";
- 
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/MySQL-${self.mysqlVersion}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-Sn5y+Jnm8kvNR503jt0vMvWD5of5OiYpF3SBXVpUm5c=";
-+    sha256 = "sha256-2Gk2nrbeTyuy2407Mbe3OWjjVuX/xDVPS5ZlirHkiyI=";
-   };
- 
--  patches = [
--    ./abi-check.patch
--  ];
--
-   nativeBuildInputs = [ bison cmake pkg-config ]
-     ++ lib.optionals (!stdenv.isDarwin) [ rpcsvc-proto ];
- 
-@@ -28,7 +24,7 @@ self = stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     boost curl icu libedit libevent lz4 ncurses openssl protobuf re2 readline zlib
--    zstd
-+    zstd libfido2
-   ] ++ lib.optionals stdenv.isLinux [
-     numactl libtirpc
-   ] ++ lib.optionals stdenv.isDarwin [
-@@ -68,6 +64,7 @@ self = stdenv.mkDerivation rec {
-     connector-c = self;
-     server = self;
-     mysqlVersion = "8.0";
-+    tests = nixosTests.mysql.mysql80;
-   };
- 
-   meta = with lib; {
-diff --git a/pkgs/servers/sql/mysql/abi-check.patch b/pkgs/servers/sql/mysql/abi-check.patch
-deleted file mode 100644
-index de45d9c3ea21..000000000000
---- a/pkgs/servers/sql/mysql/abi-check.patch
-+++ /dev/null
-@@ -1,18 +0,0 @@
--MySQL ABI check assumes that with -nostdinc any standard #include terminates
--preprocessing, but we do not provide that:
--https://github.com/NixOS/nixpkgs/issues/44530
--
--"#error" does not terminate preprocessing, so we #include a non-existent file instead.
--
----- a/cmake/do_abi_check.cmake
--+++ b/cmake/do_abi_check.cmake
--@@ -68,1 +68,1 @@ FOREACH(file ${ABI_HEADERS})
---      -E -nostdinc -dI -DMYSQL_ABI_CHECK -I${SOURCE_DIR}/include
--+      -E -nostdinc -dI -DMYSQL_ABI_CHECK -I${SOURCE_DIR}/include/nostdinc -I${SOURCE_DIR}/include
--@@ -74,1 +74,1 @@ FOREACH(file ${ABI_HEADERS})
---    COMMAND sed -e "/^# /d"
--+    COMMAND sed -e "/^# /d" -e "/^#include <-nostdinc>$/d"
----- /dev/null
--+++ b/include/nostdinc/stdint.h
--@@ -0,0 +1,1 @@
--+#include <-nostdinc>
-diff --git a/pkgs/tools/backup/percona-xtrabackup/8_0.nix b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
-index 2878e93fe70c..648074eb5b96 100644
---- a/pkgs/tools/backup/percona-xtrabackup/8_0.nix
-+++ b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
-@@ -5,7 +5,7 @@ callPackage ./generic.nix (args // {
-   sha256 = "0cj0fnjimv22ykfl0yk6w29wcjvqp8y8j2g1c6gcml65qazrswyr";
- 
-   extraPatches = [
--    ./../../../servers/sql/mysql/abi-check.patch
-+    ./abi-check.patch
-   ];
- 
-   extraPostInstall = ''
-diff --git a/pkgs/tools/backup/percona-xtrabackup/abi-check.patch b/pkgs/tools/backup/percona-xtrabackup/abi-check.patch
-new file mode 100644
-index 000000000000..de45d9c3ea21
---- /dev/null
-+++ b/pkgs/tools/backup/percona-xtrabackup/abi-check.patch
-@@ -0,0 +1,18 @@
-+MySQL ABI check assumes that with -nostdinc any standard #include terminates
-+preprocessing, but we do not provide that:
-+https://github.com/NixOS/nixpkgs/issues/44530
-+
-+"#error" does not terminate preprocessing, so we #include a non-existent file instead.
-+
-+--- a/cmake/do_abi_check.cmake
-++++ b/cmake/do_abi_check.cmake
-+@@ -68,1 +68,1 @@ FOREACH(file ${ABI_HEADERS})
-+-      -E -nostdinc -dI -DMYSQL_ABI_CHECK -I${SOURCE_DIR}/include
-++      -E -nostdinc -dI -DMYSQL_ABI_CHECK -I${SOURCE_DIR}/include/nostdinc -I${SOURCE_DIR}/include
-+@@ -74,1 +74,1 @@ FOREACH(file ${ABI_HEADERS})
-+-    COMMAND sed -e "/^# /d"
-++    COMMAND sed -e "/^# /d" -e "/^#include <-nostdinc>$/d"
-+--- /dev/null
-++++ b/include/nostdinc/stdint.h
-+@@ -0,0 +1,1 @@
-++#include <-nostdinc>
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157387
+base-commit: c66f3f6c5136f4e6a4288a542a3eabe9deb3cf4b
