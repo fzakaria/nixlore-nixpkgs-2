@@ -1,15 +1,27 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "lambdadog" <lambdadog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add node package highlight.js
-Date: Sat, 29 Jan 2022 23:16:16 +0000
-Message-ID: <152201.c1025004939@nixpkgs.nixlore.dev>
-In-Reply-To: <152201@nixpkgs.nixlore.dev>
-References: <152201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
+Date: Sun, 30 Jan 2022 00:05:18 +0000
+Message-ID: <152113.rc795106466@nixpkgs.nixlore.dev>
+In-Reply-To: <152113.rc790588465@nixpkgs.nixlore.dev>
+References: <152113@nixpkgs.nixlore.dev> <152113.rc790588465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152201#issuecomment-1025004939
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#discussion_r795106466
+X-GitHub-Login: lambdadog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know whether it is still recommended to open a PR for it, but I would need to know in time so I do not need to rebuild everything as soon as another node package gets merged :)
+> diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
+> @@ -0,0 +1,177 @@
+> [...]
+> +
+> +        export HOME=$PWD/home
+> +        mkdir -p $HOME
+> +
+> +        mkdir -p $out
+> +        appimage-run ./DaVinci_Resolve_${version}_Linux.run -i -y -n -C $out
+> +
+> +        mkdir -p $out/{configs,DolbyVision,easyDCP,Fairlight,GPUCache,logs,Media,"Resolve Disk Database",.crashreport,.license,.LUT}
+
+Investigation says that the DaVinci Resolve binary changes directory to `..` of its own directory, which it would normally expect to be something like `/opt/davinci-resolve/`, but intuitively I feel like since we're already using buildFHSUserEnv *something* ought to be possible?
