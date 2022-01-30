@@ -1,115 +1,108 @@
 From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/ups: run as non-root user
-Date: Sun, 30 Jan 2022 18:13:32 +0000
-Message-ID: <157428.patch.0d6a094c7d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/ups: add missing configuration files
+Date: Sun, 30 Jan 2022 18:13:33 +0000
+Message-ID: <157428.patch.7cbcf829b127@nixpkgs.nixlore.dev>
 In-Reply-To: <157428@nixpkgs.nixlore.dev>
 References: <157428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157428/commits/0d6a094c7d13ac502994aa1bd26d872a3eca34c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157428/commits/7cbcf829b127f493c28c22acf3eb3f2b2057b58f
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/ups.nix | 50 +++++++++++++++--------
- 1 file changed, 34 insertions(+), 16 deletions(-)
+ nixos/modules/services/monitoring/ups.nix | 57 +++++++++++++++++++----
+ 1 file changed, 47 insertions(+), 10 deletions(-)
 
 diff --git a/nixos/modules/services/monitoring/ups.nix b/nixos/modules/services/monitoring/ups.nix
-index ae5097c54424..a4fc387befe8 100644
+index a4fc387befe8..6b567dbe7f7b 100644
 --- a/nixos/modules/services/monitoring/ups.nix
 +++ b/nixos/modules/services/monitoring/ups.nix
-@@ -112,6 +112,18 @@ in
+@@ -1,7 +1,5 @@
+ { config, lib, pkgs, ... }:
+ 
+-# TODO: This is not secure, have a look at the file docs/security.txt inside
+-# the project sources.
+ with lib;
+ 
+ let
+@@ -173,6 +171,38 @@ in
          '';
        };
  
-+      user = mkOption {
++      upsdConf = mkOption {
 +        type = types.str;
-+        default = "nut";
-+        description = "User to run the services as";
++        default = "${pkgs.nut}/etc/upsd.conf.sample";
++        example = "/run/secrets/upsd.conf";
++        description = ''
++          Path to the <filename>upsd.conf</filename> configuration file.
++          For majority of usecases the sample file can be used.
++
++          This file may contain secrets, and should not be in the nix store.
++        '';
 +      };
 +
-+      group = mkOption {
++      upsdUsers = mkOption {
 +        type = types.str;
-+        default = "nut";
-+        description = "Group to run the services as";
++        example = "/run/secrets/upsd.users";
++        description = ''
++          Path to the <filename>upsd.users</filename> configuration file.
++
++          This file often contains secrets, and should not be in the nix store.
++        '';
 +      };
 +
-       # This option is not used yet.
-       mode = mkOption {
-         default = "standalone";
-@@ -183,7 +195,11 @@ in
-       description = "Uninterruptible Power Supplies (Monitor)";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
--      serviceConfig.Type = "forking";
-+      serviceConfig = {
-+        Type = "forking";
-+        User = cfg.user;
-+        Group = cfg.group;
++      upsmonConf = mkOption {
++        type = types.str;
++        example = "/run/secrets/upsmon.conf";
++        description = ''
++          Path to the <filename>upsmon.conf</filename> configuration file.
++
++          This file often contains secrets, and should not be in the nix store.
++        '';
 +      };
-       script = "${pkgs.nut}/sbin/upsmon";
-       environment.NUT_CONFPATH = "/etc/nut/";
-       environment.NUT_STATEPATH = "/var/lib/nut/";
-@@ -193,9 +209,12 @@ in
-       description = "Uninterruptible Power Supplies (Daemon)";
-       after = [ "network.target" "upsmon.service" ];
-       wantedBy = [ "multi-user.target" ];
--      serviceConfig.Type = "forking";
--      # TODO: replace 'root' by another username.
--      script = "${pkgs.nut}/sbin/upsd -u root";
-+      serviceConfig = {
-+        Type = "forking";
-+        User = cfg.user;
-+        Group = cfg.group;
-+      };
-+      script = "${pkgs.nut}/sbin/upsd -u ${cfg.user}";
-       environment.NUT_CONFPATH = "/etc/nut/";
-       environment.NUT_STATEPATH = "/var/lib/nut/";
-     };
-@@ -204,11 +223,12 @@ in
-       description = "Uninterruptible Power Supplies (Register all UPS)";
-       after = [ "upsd.service" ];
-       wantedBy = [ "multi-user.target" ];
--      # TODO: replace 'root' by another username.
--      script = "${pkgs.nut}/bin/upsdrvctl -u root start";
-+      script = "${pkgs.nut}/bin/upsdrvctl -u ${cfg.user} start";
-       serviceConfig = {
-         Type = "oneshot";
-         RemainAfterExit = true;
-+        User = cfg.user;
-+        Group = cfg.group;
-       };
-       environment.NUT_CONFPATH = "/etc/nut/";
-       environment.NUT_STATEPATH = "/var/lib/nut/";
-@@ -243,21 +263,19 @@ in
-       ''
-         # Used to store pid files of drivers.
-         mkdir -p /var/state/ups
-+        chown ${cfg.user}:${cfg.group} -R /var/state/ups
-       '';
++
+       ups = mkOption {
+         default = {};
+         # see nut/etc/ups.conf.sample
+@@ -191,9 +221,23 @@ in
  
--
--/*
--    users.users.nut =
--      { uid = 84;
--        home = "/var/lib/nut";
-+    users = {
-+      users."${cfg.user}" = {
-+        isSystemUser = true;
-+        home = "/var/lib/nut/";
-         createHome = true;
-         group = "nut";
--        description = "UPnP A/V Media Server user";
-+        description = "Network UPS Tools";
-       };
--
--    users.groups."nut" =
--      { gid = 84; };
--*/
-+      groups."${cfg.group}" = { };
+     environment.systemPackages = [ pkgs.nut ];
+ 
++    systemd.services.ups-init = {
++      description = "Uninterruptible Power Supplies configuration updater";
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++      };
++      script = ''
++        ln -sf ${cfg.upsmonConf} /etc/nut/upsmon.conf
++        ln -sf ${cfg.upsdUsers} /etc/nut/upsd.users
++        ln -sf ${cfg.upsdConf} /etc/nut/upsd.conf
++      '';
 +    };
++
+     systemd.services.upsmon = {
+       description = "Uninterruptible Power Supplies (Monitor)";
+-      after = [ "network.target" ];
++      after = [ "network.target" "ups-init.service" ];
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+         Type = "forking";
+@@ -248,13 +292,6 @@ in
+           "}
+         '';
+       "nut/upssched.conf".source = cfg.schedulerRules;
+-      # These file are containing private informations and thus should not
+-      # be stored inside the Nix store.
+-      /*
+-      "nut/upsd.conf".source = "";
+-      "nut/upsd.users".source = "";
+-      "nut/upsmon.conf".source = "";
+-      */
+     };
  
-   };
- }
+     power.ups.schedulerRules = mkDefault "${pkgs.nut}/etc/upssched.conf.sample";
