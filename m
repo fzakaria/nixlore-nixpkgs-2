@@ -1,17 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntrack: use python3
-Date: Sun, 30 Jan 2022 14:05:48 +0000
-Message-ID: <157363.r867112090@nixpkgs.nixlore.dev>
-In-Reply-To: <157363@nixpkgs.nixlore.dev>
-References: <157363@nixpkgs.nixlore.dev>
+Subject: Re: `python3.pkgs.sentry-sdk` failed to built because of testing failure
+Date: Sun, 30 Jan 2022 14:16:37 +0000
+Message-ID: <157359.c1025152812@nixpkgs.nixlore.dev>
+In-Reply-To: <157359@nixpkgs.nixlore.dev>
+References: <157359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157363#pullrequestreview-867112090
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157359#issuecomment-1025152812
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+Should have been fixed by #157175.
