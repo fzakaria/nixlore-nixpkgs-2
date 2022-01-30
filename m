@@ -1,19 +1,23 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/thelounge: add ensureUsers option
-Date: Sun, 30 Jan 2022 16:04:27 +0000
-Message-ID: <156796.c1025174623@nixpkgs.nixlore.dev>
-In-Reply-To: <156796@nixpkgs.nixlore.dev>
-References: <156796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace: init at 0.8.5
+Date: Sun, 30 Jan 2022 16:50:11 +0000
+Message-ID: <156917.c1025183218@nixpkgs.nixlore.dev>
+In-Reply-To: <156917@nixpkgs.nixlore.dev>
+References: <156917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156796#issuecomment-1025174623
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156917#issuecomment-1025183218
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You brought up the users module - maybe something like the `mutableUsers` option could work?
+> @mredaelli removed the git dependency mentioned by @tomberek.
 
-I was thinking of something like this, yeah.
+Thanks. I changed the version.
 
-@aanderse @talyz In your opinions, do I follow the users module's lead and introduce options such as `initialHashedPassword` alongside `hashedPassword`, or do I keep it simple and conditionally use that option based on `mutableUsers`?
+> Also, not sure how nix builds this but only the binary under cmd/carapace is relevant. The rest are just some crude utility tools.
+
+Ha!
+
+I thought all those binaries were actually called by the main `carapace`. Thanks!
