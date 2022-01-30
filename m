@@ -1,77 +1,50 @@
-From: "broccoli-is-healthy" <broccoli-is-healthy@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: i18n.extraLocaleSettings does not behave as expected
-Date: Sun, 30 Jan 2022 15:46:17 +0000
-Message-ID: <157411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quassel: 0.13.1 -> 0.14.0
+Date: Sun, 30 Jan 2022 15:48:14 +0000
+Message-ID: <157412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157411
-X-GitHub-Login: broccoli-is-healthy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157412
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Bug description
-`i18n.extraLocaleSettings` does not set right values for the locale settings. I have pretty weird setup because I want my system to be in en_US, but I want a sane date format so I set `LC_TIME` to en_GB, and because I'm from Czechia I set for ex. `LC_MONETARY` to cs_CZ. But when I run `locale` the locale settings are either en_US or en_GB
+###### Motivation for this change
 
-### Steps To Reproduce
-1. Add these settings to `/etc/nixos/configuration.nix`
-```nix
-{
-  # ...
-  i18n = {
-    defaultLocale = "en_US.UTF-8";
-    extraLocaleSettings = {
-      LC_TIME = "en_GB.UTF-8";
-      LC_MONETARY = "cs_CZ.UTF-8";
-      # Some other settings set to cs_CZ.UTF-8
-    };
-  };
-  # ...
-}
-``` 
-2. `sudo nixos-rebuild switch`
-3. reboot
-4. see output of `locale`
+Fixes CVE-2021-34825
+https://github.com/quassel/quassel/blob/0.14.0/ChangeLog
 
-### Expected behavior
-`i18n.extraLocaleSettings` should set the right values for the locale settings   
+###### Things done
 
-### Additional context
-Here is my output of `locale`:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```console
-[user@system:~]$ locale
-LANG=en_US.UTF-8
-LC_CTYPE="en_US.UTF-8"
-LC_NUMERIC=en_GB.UTF-8
-LC_TIME=en_GB.UTF-8
-LC_COLLATE="en_US.UTF-8"
-LC_MONETARY=en_GB.UTF-8
-LC_MESSAGES="en_US.UTF-8"
-LC_PAPER=en_GB.UTF-8
-LC_NAME="en_US.UTF-8"
-LC_ADDRESS="en_US.UTF-8"
-LC_TELEPHONE="en_US.UTF-8"
-LC_MEASUREMENT=en_GB.UTF-8
-LC_IDENTIFICATION="en_US.UTF-8"
-LC_ALL=
-```
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Notify maintainers
-@edolstra (sorry if I should have tagged somebody else) 
+  3 packages built:
 
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.93, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(broccoli): `"home-manager"`
- - channels(root): `"nixos-21.11.335526.6c4b9f1a2fd"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- quassel
+- quasselClient
+- quasselDaemon
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/157411
+GitHub: https://github.com/NixOS/nixpkgs/pull/157412
+base-commit: 453a3baba2a5b4daf0638ad9eafd91e7d8d74068
