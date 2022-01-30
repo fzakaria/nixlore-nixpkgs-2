@@ -1,31 +1,15 @@
-From: "Alex Jackson" <ajaxbits@pm.me>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] remove alias from vim-plugin-names
-Date: Sun, 30 Jan 2022 18:58:31 +0000
-Message-ID: <157433.patch.fd179dc1bd6a@nixpkgs.nixlore.dev>
-In-Reply-To: <157433@nixpkgs.nixlore.dev>
-References: <157433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloak: 0.2.0 -> 0.3.0
+Date: Sun, 30 Jan 2022 19:01:14 +0000
+Message-ID: <157432.c1025207488@nixpkgs.nixlore.dev>
+In-Reply-To: <157432@nixpkgs.nixlore.dev>
+References: <157432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157433/commits/fd179dc1bd6a989a809e411966e9d432d2c67cf1
-X-GitHub-Login: ajaxbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157432#issuecomment-1025207488
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 1d8056a7f6b0..5a88140eba3a 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -74,7 +74,7 @@ https://github.com/fruit-in/brainfuck-vim/,,
- https://github.com/famiu/bufdelete.nvim/,,
- https://github.com/jlanzarotta/bufexplorer/,,
- https://github.com/akinsho/bufferline.nvim/,,
--https://github.com/dkarter/bullets.vim/,,bullets-vim
-+https://github.com/dkarter/bullets.vim/,,
- https://github.com/mattn/calendar-vim/,,mattn-calendar-vim
- https://github.com/itchyny/calendar.vim/,,
- https://github.com/bkad/camelcasemotion/,,
+@smancill Can you confirm that it still builds on Darwin?
