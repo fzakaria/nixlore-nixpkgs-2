@@ -1,96 +1,83 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] python3.pkgs.statmake: init at 0.4.1
-Date: Sun, 30 Jan 2022 03:41:33 +0000
-Message-ID: <157350.patch.db139f1cc90d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] python3.pkgs.compreffor: init at 0.5.1.post1
+Date: Sun, 30 Jan 2022 03:41:34 +0000
+Message-ID: <157350.patch.cca027df7ec5@nixpkgs.nixlore.dev>
 In-Reply-To: <157350@nixpkgs.nixlore.dev>
 References: <157350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157350/commits/db139f1cc90df166d1239e4abab6eece266a386d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157350/commits/cca027df7ec56308175abef1e179baa7e6580788
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/statmake/default.nix       | 57 +++++++++++++++++++
+ .../python-modules/compreffor/default.nix     | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/statmake/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/compreffor/default.nix
 
-diff --git a/pkgs/development/python-modules/statmake/default.nix b/pkgs/development/python-modules/statmake/default.nix
+diff --git a/pkgs/development/python-modules/compreffor/default.nix b/pkgs/development/python-modules/compreffor/default.nix
 new file mode 100644
-index 000000000000..3cbedf8bf8c5
+index 000000000000..0d9bfe4fc59b
 --- /dev/null
-+++ b/pkgs/development/python-modules/statmake/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/compreffor/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, attrs
-+, cattrs
++, fetchPypi
++, setuptools-scm
 +, fonttools
-+, fs
 +, pytestCheckHook
-+, ufo2ft
-+, ufoLib2
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "statmake";
-+  version = "0.4.1";
++  pname = "compreffor";
++  version = "0.5.1.post1";
 +
 +  format = "pyproject";
 +
-+  src = fetchFromGitHub {
-+    owner = "daltonmaag";
-+    repo = "statmake";
-+    rev = "v${version}";
-+    sha256 = "OXhoQAD4LEh80iRUZE2z8sCtWJDv/bSo0bwHbOOPVE0=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "Zqia+yP4Dp5VNGeMwv+j04aNm9oVmZ2juehbfEzDfOQ=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    setuptools-scm
 +  ];
 +
 +  propagatedBuildInputs = [
-+    attrs
-+    cattrs
 +    fonttools
-+    # required by fonttools[ufo]
-+    fs
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
-+    ufo2ft
-+    ufoLib2
 +  ];
 +
-+  postPatch = ''
-+    # https://github.com/daltonmaag/statmake/pull/41
-+    substituteInPlace pyproject.toml \
-+      --replace 'requires = ["poetry>=1.0.0"]' 'requires = ["poetry-core"]' \
-+      --replace 'build-backend = "poetry.masonry.api"' 'build-backend = "poetry.core.masonry.api"'
-+  '';
++  # Tests cannot seem to open the cpython module.
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "compreffor"
++  ];
 +
 +  meta = with lib; {
-+    description = "Applies STAT information from a Stylespace to a variable font";
-+    homepage = "https://github.com/daltonmaag/statmake";
-+    license = licenses.mit;
++    description = "CFF table subroutinizer for FontTools";
++    homepage = "https://github.com/googlefonts/compreffor";
++    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4a800e41219a..d074f4cb40a9 100644
+index d074f4cb40a9..ff1c96b16f40 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9408,6 +9408,8 @@ in {
+@@ -1773,6 +1773,8 @@ in {
  
-   statistics = callPackage ../development/python-modules/statistics { };
+   compiledb = callPackage ../development/python-modules/compiledb { };
  
-+  statmake = callPackage ../development/python-modules/statmake { };
++  compreffor = callPackage ../development/python-modules/compreffor { };
 +
-   statsd = callPackage ../development/python-modules/statsd { };
+   concurrent-log-handler = callPackage ../development/python-modules/concurrent-log-handler { };
  
-   statsmodels = callPackage ../development/python-modules/statsmodels { };
+   conda = callPackage ../development/python-modules/conda { };
