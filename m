@@ -1,27 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] transmission-rpc: add patch for typing_extensions 4.0.2.0
-Date: Sun, 30 Jan 2022 11:45:40 +0000
-Message-ID: <157127.rc795169008@nixpkgs.nixlore.dev>
-In-Reply-To: <157127.rc794433042@nixpkgs.nixlore.dev>
-References: <157127@nixpkgs.nixlore.dev> <157127.rc794433042@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jan 2022 11:46:22 +0000
+Message-ID: <157127.c1025125697@nixpkgs.nixlore.dev>
+In-Reply-To: <157127@nixpkgs.nixlore.dev>
+References: <157127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157127#discussion_r795169008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157127#issuecomment-1025125697
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/transmission-rpc/default.nix b/pkgs/development/python-modules/transmission-rpc/default.nix
-> @@ -6,18 +6,35 @@
-> [...]
-> +      rev = "v${version}";
-> +      sha256 = "sha256-Ys9trQMCHqxBSaTobWt8WZwi1F8HKTUKaIxvyo6ZPP0=";
->    };
->  
-> +  # remove once upstream has tagged version with dumped typing-extensions
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace 'version = "3.10.0.2"' 'version = "4.0.1"' \
-
-My bad, sorry!
+The commit message does not reflect what we do anymore. It should talk about relaxing typing_extensions version constraint.
