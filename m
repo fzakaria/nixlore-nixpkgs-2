@@ -1,41 +1,71 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/18]_GNOME:_41.2_=E2=86=92_41.3?=
-Date: Sun, 30 Jan 2022 03:41:31 +0000
-Message-ID: <157350@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] python3.pkgs.cffsubr: init at 0.2.9.post1
+Date: Sun, 30 Jan 2022 03:41:32 +0000
+Message-ID: <157350.patch.542e72a5bcc7@nixpkgs.nixlore.dev>
+In-Reply-To: <157350@nixpkgs.nixlore.dev>
+References: <157350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157350/commits/542e72a5bcc774a8ead9ba4f9d18a1437e57113a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes: https://github.com/NixOS/nixpkgs/pull/156025
-Fixes: https://github.com/NixOS/nixpkgs/pull/156026
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157350
-base-commit: 202d4d0fe9815923c698475f7e93a12f36ed36a0
+ .../python-modules/cffsubr/default.nix        | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cffsubr/default.nix
+
+diff --git a/pkgs/development/python-modules/cffsubr/default.nix b/pkgs/development/python-modules/cffsubr/default.nix
+new file mode 100644
+index 000000000000..9f87ed0dce04
+--- /dev/null
++++ b/pkgs/development/python-modules/cffsubr/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, fonttools
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "cffsubr";
++  version = "0.2.9.post1";
++
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "azFBLc9JyPqEZkvahn4u3cVbb+b6aW/yU8TxOp/y/Fw=";
++  };
++
++  propagatedBuildInputs = [
++    fonttools
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Standalone CFF subroutinizer based on AFDKO tx";
++    homepage = "https://github.com/adobe-type-tools/cffsubr";
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ca29dee206fb..4a800e41219a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1517,6 +1517,8 @@ in {
+ 
+   cffi = callPackage ../development/python-modules/cffi { };
+ 
++  cffsubr = callPackage ../development/python-modules/cffsubr { };
++
+   cfgv = callPackage ../development/python-modules/cfgv { };
+ 
+   cfn-flip = callPackage ../development/python-modules/cfn-flip { };
