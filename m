@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] k9s: update vendorSha256
-Date: Sun, 30 Jan 2022 03:31:35 +0000
-Message-ID: <157346.patch.4d12f90f9a13@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nerdctl: update vendorSha256
+Date: Sun, 30 Jan 2022 03:31:36 +0000
+Message-ID: <157346.patch.da1e1d950869@nixpkgs.nixlore.dev>
 In-Reply-To: <157346@nixpkgs.nixlore.dev>
 References: <157346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157346/commits/4d12f90f9a1305357d9775901ac135268afb4b13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157346/commits/da1e1d950869604f0b8cc058adf2a8db4c748b90
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/k9s/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                      | 4 +++-
+ pkgs/applications/networking/cluster/nerdctl/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                          | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-index 27514303a15f..a844f2216754 100644
---- a/pkgs/applications/networking/cluster/k9s/default.nix
-+++ b/pkgs/applications/networking/cluster/k9s/default.nix
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     "-X github.com/derailed/k9s/cmd.commit=${src.rev}"
-   ];
+diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
+index 14a3675797ed..df7d2bea6343 100644
+--- a/pkgs/applications/networking/cluster/nerdctl/default.nix
++++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
+@@ -19,7 +19,7 @@ buildGoModule rec {
+     sha256 = "sha256-ZnSDL1a4I3e7z2w5MdG6tFZH0PT4jCYX34f+mOmO0oA=";
+   };
  
--  vendorSha256 = "sha256-jWZ1N1A8VECBQvkXyuzMUkI4u2NLr5/gSvJUfK5VgzM=";
-+  vendorSha256 = "sha256-mMob7M9RQlqaVK0DgHpaAK9d1btzfQetnliUqFTvjJQ=";
+-  vendorSha256 = "sha256-S0WRLln80pdGWCe6ub3bMZ6G2PbXwvCEGDDzez+nF9E=";
++  vendorSha256 = "sha256-Gk3KBHLux7d7olS16liPYO7yYL2wryWLX5bKgCLEhB8=";
  
-   preCheck = "export HOME=$(mktemp -d)";
+   nativeBuildInputs = [ makeWrapper installShellFiles ];
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 79ad71739470..b33c15846189 100644
+index b33c15846189..51d0c24135a1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26801,7 +26801,9 @@ with pkgs;
+@@ -7232,7 +7232,9 @@ with pkgs;
  
-   kubelogin-oidc = callPackage ../applications/networking/cluster/kubelogin-oidc { };
+   ncrack = callPackage ../tools/security/ncrack { };
  
--  k9s = callPackage ../applications/networking/cluster/k9s { };
-+  k9s = callPackage ../applications/networking/cluster/k9s {
+-  nerdctl = callPackage ../applications/networking/cluster/nerdctl { };
++  nerdctl = callPackage ../applications/networking/cluster/nerdctl {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   pgo-client = callPackage ../applications/networking/cluster/pgo-client { };
- 
+   netdata = callPackage ../tools/system/netdata {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
