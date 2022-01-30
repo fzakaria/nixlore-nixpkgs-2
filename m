@@ -1,58 +1,62 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/18]_folks:_0.15.3_=E2=86=92_0.15.4?=
-Date: Sun, 30 Jan 2022 03:41:39 +0000
-Message-ID: <157350.patch.816ff22e1b2b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/18]_gitg:_3.32.1_=E2=86=92_41?=
+Date: Sun, 30 Jan 2022 03:41:40 +0000
+Message-ID: <157350.patch.c1556aac5188@nixpkgs.nixlore.dev>
 In-Reply-To: <157350@nixpkgs.nixlore.dev>
 References: <157350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157350/commits/816ff22e1b2bb7be63d93123df86d8ec545758e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157350/commits/c1556aac5188f77f8e19db1ad48b98c892ede938
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnome.org/pub/GNOME/sources/folks/0.15/folks-0.15.4.news
+https://ftp.gnome.org/pub/GNOME/sources/gitg/41/gitg-41.news
 ---
- pkgs/development/libraries/folks/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/desktops/gnome/misc/gitg/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
-index 45d3f128c01c..965016e1c740 100644
---- a/pkgs/development/libraries/folks/default.nix
-+++ b/pkgs/development/libraries/folks/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, fetchpatch
- , pkg-config
- , meson
- , ninja
-@@ -36,24 +35,15 @@
+diff --git a/pkgs/desktops/gnome/misc/gitg/default.nix b/pkgs/desktops/gnome/misc/gitg/default.nix
+index 8f73bdaeb7da..e29464556ec0 100644
+--- a/pkgs/desktops/gnome/misc/gitg/default.nix
++++ b/pkgs/desktops/gnome/misc/gitg/default.nix
+@@ -12,11 +12,11 @@
+ , bash
+ , gobject-introspection
+ , libsoup
+-, gtksourceview
++, gtksourceview4
+ , gsettings-desktop-schemas
+ , adwaita-icon-theme
+ , gnome
+-, gtkspell3
++, gspell
+ , shared-mime-info
+ , libgee
+ , libgit2-glib
+@@ -29,11 +29,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "folks";
--  version = "0.15.3";
-+  version = "0.15.4";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "gitg";
+-  version = "3.32.1";
++  version = "41";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "Idc3+vCT9L4GVHPucMogiFuaLDaFlB26JMIjn9PFRKU=";
-+    sha256 = "5xCZr8noj61OdXrhNLw/1j4SuQGtYrDtVTavt5Ekr18=";
+-    sha256 = "0npg4kqpwl992fgjd2cn3fh84aiwpdp9kd8z7rw2xaj2iazsm914";
++    sha256 = "f7Ybn7EPuqVI0j1wZbq9cq1j5iHeVYQMBlzm45hsRik=";
    };
  
--  patches = [
--    # Fix build with evolution-data-server ≥ 3.41
--    # https://gitlab.gnome.org/GNOME/folks/-/merge_requests/52
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/folks/-/commit/62d588b0c609de17df5b4d1ebfbc67c456267efc.patch";
--      sha256 = "TDL/5kvVwHnvDMuKDdPLQmpmE1FTZhY+7HG8NxKqt5w=";
--    })
--  ];
--
    nativeBuildInputs = [
-     gettext
-     gobject-introspection
+@@ -52,8 +52,8 @@ stdenv.mkDerivation rec {
+     glib
+     gsettings-desktop-schemas
+     gtk3
+-    gtksourceview
+-    gtkspell3
++    gtksourceview4
++    gspell
+     json-glib
+     libdazzle
+     libgee
