@@ -1,15 +1,17 @@
-From: "cocreature" <cocreature@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Switch GHC 9.0.2 and GHC 9.2.1 to bignum-native
-Date: Sun, 30 Jan 2022 16:59:47 +0000
-Message-ID: <156835.c1025184889@nixpkgs.nixlore.dev>
-In-Reply-To: <156835@nixpkgs.nixlore.dev>
-References: <156835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: fix local privilege escalation in pkexec
+Date: Sun, 30 Jan 2022 18:46:12 +0000
+Message-ID: <156750.c1025204775@nixpkgs.nixlore.dev>
+In-Reply-To: <156750@nixpkgs.nixlore.dev>
+References: <156750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156835#issuecomment-1025184889
-X-GitHub-Login: cocreature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156750#issuecomment-1025204775
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey just wanted to make sure this isn’t blocked on me. If there are any more tests you’d like me to run before merging this let me know.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cve-2022-0185-and-hardened-kernel/17346/4
