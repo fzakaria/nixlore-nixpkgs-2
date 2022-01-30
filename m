@@ -1,13 +1,13 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] noto-fonts-cjk: use sparse checkouts for smaller downloads
-Date: Sun, 30 Jan 2022 15:56:22 +0000
-Message-ID: <156342.rc795206647@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jan 2022 16:04:13 +0000
+Message-ID: <156342.rc795207699@nixpkgs.nixlore.dev>
 In-Reply-To: <156342.rc795105569@nixpkgs.nixlore.dev>
 References: <156342@nixpkgs.nixlore.dev> <156342.rc795105569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156342#discussion_r795206647
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156342#discussion_r795207699
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    maintainers = with lib.maintainers; [ nickcao ];
 
-I should've mentioned this in a top level comment, but this is actually correct. The tests originate from @NickCao's code in https://github.com/NixOS/nixpkgs/pull/156080#issuecomment-1019016416. The relevant discussion is in https://github.com/NixOS/nixpkgs/pull/156342#discussion_r790330641.
+I would be happy to co-maintain this, feel free to add yourself.
