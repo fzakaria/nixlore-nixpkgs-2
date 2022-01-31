@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tortoisehg: added smoke test for thg
-Date: Mon, 31 Jan 2022 18:49:08 +0000
-Message-ID: <156146.c1026096844@nixpkgs.nixlore.dev>
-In-Reply-To: <156146@nixpkgs.nixlore.dev>
-References: <156146@nixpkgs.nixlore.dev>
+Subject: Re: NixOS modules: Secrets provided in arguments are exposed to unprivileged users
+Date: Mon, 31 Jan 2022 19:57:05 +0000
+Message-ID: <156400.c1026152546@nixpkgs.nixlore.dev>
+In-Reply-To: <156400@nixpkgs.nixlore.dev>
+References: <156400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156146#issuecomment-1026096844
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156400#issuecomment-1026152546
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Is this an issue when using `envusbst` too? Like would the following be insecure:
+```
+export SECRET=pass
+envsubst -i /nix/store/... -o /var/lib/app/config.yaml
+```
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/438
+Does the act of just setting the secret variable reveal what it is? Or is only revealed when used in command line?
