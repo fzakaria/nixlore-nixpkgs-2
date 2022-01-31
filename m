@@ -1,27 +1,17 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "lobre" <lobre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/test-driver: add Machine.record_audio
-Date: Mon, 31 Jan 2022 13:38:10 +0000
-Message-ID: <153916.rc795676604@nixpkgs.nixlore.dev>
-In-Reply-To: <153916.rc795555250@nixpkgs.nixlore.dev>
-References: <153916@nixpkgs.nixlore.dev> <153916.rc795555250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: Add official tailwindcss plugins
+Date: Mon, 31 Jan 2022 16:32:24 +0000
+Message-ID: <153677.c1025970538@nixpkgs.nixlore.dev>
+In-Reply-To: <153677@nixpkgs.nixlore.dev>
+References: <153677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153916#discussion_r795676604
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153677#issuecomment-1025970538
+X-GitHub-Login: lobre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-> @@ -720,6 +727,77 @@ def screenshot(self, filename: str) -> None:
-> [...]
-> +
-> +        info_capture_regex = re.compile(
-> +            r"^\[(\d+)\]: Capturing audio\(\d+,\d+,\d+\) to (.*): (\d+) bytes$",
-> +        )
-> +
-> +        def capture_info() -> Optional[Tuple[int, int]]:
-> +            output = self.send_monitor_command("info capture")
-> +            lines = output.split("\r\n")
+@austinbutler, that is a good question. I also would like to have them included for practical purposes. But in terms of maintenance, I am not familiar and sure with the "how" they should be persisted to nixpkgs.
 
-Should be `splitlines`, but yes.
+I guess this might need some exploration to see if there are occurrences of other use-cases like this one (for another npm cli package).
