@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] conftest: update vendorSha256
-Date: Mon, 31 Jan 2022 04:30:02 +0000
-Message-ID: <157478.patch.53c4fcd7b643@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] corerad: update vendorSha256
+Date: Mon, 31 Jan 2022 04:30:03 +0000
+Message-ID: <157478.patch.4a055eb2ed52@nixpkgs.nixlore.dev>
 In-Reply-To: <157478@nixpkgs.nixlore.dev>
 References: <157478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157478/commits/53c4fcd7b6436b130d32d9fcf6034a4fd05bcd94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157478/commits/4a055eb2ed5271f1aeda44182cd3cc729d28ebf3
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/conftest/default.nix | 2 +-
- pkgs/top-level/all-packages.nix             | 4 +++-
+ pkgs/tools/networking/corerad/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix           | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-index a1d1453cb104..f200cd742d90 100644
---- a/pkgs/development/tools/conftest/default.nix
-+++ b/pkgs/development/tools/conftest/default.nix
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     rev = "v${version}";
-     sha256 = "sha256-8/eZz5ejw5bahCYwz825HI+oZ6D1odeTpMIJh0TcGMY=";
+diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
+index 81fe5cacda25..92ac3c8dc09f 100644
+--- a/pkgs/tools/networking/corerad/default.nix
++++ b/pkgs/tools/networking/corerad/default.nix
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     sha256 = "0sf2r4q57hwdakv0b4skn76b0xy7bwj2j9rpj6frs5fkk6gsi6sm";
    };
--  vendorSha256 = "sha256-rYWo0t6iUI6DVsjHJg2fUv2tv3jovndi12prKzLaMlI=";
-+  vendorSha256 = "sha256-wvOtBK3lRK7XwgeClywowgrZLohltSTGdoB+j3NRmkE=";
  
-   ldflags = [
-     "-s"
+-  vendorSha256 = "123f9y1pfayfd5amkw5b8jzi8dbn7a16kbf7lzbmw69c1gj4gx9z";
++  vendorSha256 = "0mbzbgd53mdmq2jpg845mmphb894l6di0ds53n6r3sv777k00sgh";
+ 
+   doCheck = false;
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed241aa93b12..118743cb6bc4 100644
+index 118743cb6bc4..3d7418ac0a88 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -281,7 +281,9 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+@@ -22276,7 +22276,9 @@ with pkgs;
  
--  conftest = callPackage ../development/tools/conftest { };
-+  conftest = callPackage ../development/tools/conftest {
+   coredns = callPackage ../servers/dns/coredns { };
+ 
+-  corerad = callPackage ../tools/networking/corerad { };
++  corerad = callPackage ../tools/networking/corerad {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   corgi = callPackage ../development/tools/corgi { };
+   cpufrequtils = callPackage ../os-specific/linux/cpufrequtils { };
  
