@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
-Date: Mon, 31 Jan 2022 15:17:44 +0000
-Message-ID: <157497.c1025875594@nixpkgs.nixlore.dev>
-In-Reply-To: <157497@nixpkgs.nixlore.dev>
-References: <157497@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.opencv should also export the wrapper packages
+Date: Mon, 31 Jan 2022 15:20:32 +0000
+Message-ID: <157397.c1025880425@nixpkgs.nixlore.dev>
+In-Reply-To: <157397@nixpkgs.nixlore.dev>
+References: <157397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157497#issuecomment-1025875594
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157397#issuecomment-1025880425
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+related: https://github.com/NixOS/nixpkgs/pull/153373#issuecomment-1015010265
