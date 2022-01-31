@@ -1,26 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] indilib: 1.9.3 -> 1.9.4
-Date: Mon, 31 Jan 2022 18:27:02 +0000
-Message-ID: <156519.r868257004@nixpkgs.nixlore.dev>
-In-Reply-To: <156519@nixpkgs.nixlore.dev>
-References: <156519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmfakecloud: init package and module
+Date: Mon, 31 Jan 2022 18:49:08 +0000
+Message-ID: <156113.c1026096851@nixpkgs.nixlore.dev>
+In-Reply-To: <156113@nixpkgs.nixlore.dev>
+References: <156113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156519#pullrequestreview-868257004
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156113#issuecomment-1026096851
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Result of nixpkgs-review pr 156519 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- indi-full
-- indilib
-- kstars
-- phd2
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/438
