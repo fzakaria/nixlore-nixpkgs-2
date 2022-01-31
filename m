@@ -1,81 +1,15 @@
-From: "Ricardo G" <fuzztkd@gmail.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] confluent-cli: init at 2.4.0
-Date: Mon, 31 Jan 2022 22:39:25 +0000
-Message-ID: <157600.patch.0ef4c010377e@nixpkgs.nixlore.dev>
-In-Reply-To: <157600@nixpkgs.nixlore.dev>
-References: <157600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix >= 2.6.0: fix build on darwin machines
+Date: Mon, 31 Jan 2022 22:41:13 +0000
+Message-ID: <157596.c1026284411@nixpkgs.nixlore.dev>
+In-Reply-To: <157596@nixpkgs.nixlore.dev>
+References: <157596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157600/commits/0ef4c010377e68e61e0b0040f5690a8b5ad13b3c
-X-GitHub-Login: rguevara84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157596#issuecomment-1026284411
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/confluent-cli/default.nix           | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/tools/confluent-cli/default.nix
-
-diff --git a/pkgs/development/tools/confluent-cli/default.nix b/pkgs/development/tools/confluent-cli/default.nix
-new file mode 100644
-index 000000000000..9664a75703a2
---- /dev/null
-+++ b/pkgs/development/tools/confluent-cli/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, autoPatchelfHook, fetchurl, lib }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "confluent-cli";
-+  version = "2.4.0";
-+
-+  # To get the latest version:
-+  # curl -L https://cnfl.io/cli | sh -s -- -l | grep -v latest | sort -V | tail -n1
-+  src = fetchurl (if stdenv.hostPlatform.isDarwin then {
-+      url = "https://s3-us-west-2.amazonaws.com/confluent.cloud/confluent-cli/archives/${version}/confluent_v${version}_darwin_amd64.tar.gz";
-+      sha256 = "1xkf7p9cn37k8j57cgbzxhqgnmchf86jyiza91bf6ddvm6jsm2gd";
-+    } else {
-+      url = "https://s3-us-west-2.amazonaws.com/confluent.cloud/confluent-cli/archives/${version}/confluent_v${version}_linux_amd64.tar.gz";
-+      sha256 = "1wvy7x56cc7imycf0d83mxcqzdvv56cc0zbp913xgghjn9dl2z7a";
-+    });
-+
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+
-+  dontStrip = stdenv.isDarwin;
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,share/doc/confluent-cli}
-+    cp confluent $out/bin/
-+    cp LICENSE $out/share/doc/confluent-cli/
-+    cp -r legal $out/share/doc/confluent-cli/
-+  '';
-+
-+  meta = with lib; {
-+    description = "Confluent CLI";
-+    homepage = "https://docs.confluent.io/confluent-cli/current/overview.html";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ rguevara84 ];
-+
-+    # TODO: There's support for i686 systems but I do not have any such system
-+    # to build it locally on, it's also unfree so I cannot rely on ofborg to
-+    # build it. Get the list of supported system by looking at the list of
-+    # files in the S3 bucket:
-+    #
-+    #   https://s3-us-west-2.amazonaws.com/confluent.cloud?prefix=confluent-cli/archives/1.25.0/&delimiter=/%27
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b4d73f9c8b93..3c33ecc4aa92 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15018,6 +15018,8 @@ with pkgs;
- 
-   ccloud-cli = callPackage ../development/tools/ccloud-cli { };
- 
-+  confluent-cli = callPackage ../development/tools/confluent-cli { };
-+
-   htmlunit-driver = callPackage ../development/tools/selenium/htmlunit-driver { };
- 
-   hyenae = callPackage ../tools/networking/hyenae { };
+x86_64-linux was cached, both x86_64-darwin / aarch64-darwin successful on my machine (nix_2_6)
