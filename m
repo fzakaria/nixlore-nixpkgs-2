@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nuclei: update vendorSha256
-Date: Mon, 31 Jan 2022 20:15:13 +0000
-Message-ID: <157580.patch.0c3446601361@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nwg-menu: update vendorSha256
+Date: Mon, 31 Jan 2022 20:15:14 +0000
+Message-ID: <157580.patch.928624554028@nixpkgs.nixlore.dev>
 In-Reply-To: <157580@nixpkgs.nixlore.dev>
 References: <157580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157580/commits/0c3446601361ac4682de74dcf2a8ea54d64d20b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157580/commits/928624554028a29aad74609d6637a95f046e66ca
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/nuclei/default.nix | 2 +-
- pkgs/top-level/all-packages.nix        | 4 +++-
+ pkgs/applications/misc/nwg-menu/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix             | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
-index 396b8e03792c..27805bdd762f 100644
---- a/pkgs/tools/security/nuclei/default.nix
-+++ b/pkgs/tools/security/nuclei/default.nix
+diff --git a/pkgs/applications/misc/nwg-menu/default.nix b/pkgs/applications/misc/nwg-menu/default.nix
+index 61e7f5ad54f0..98609665c4fe 100644
+--- a/pkgs/applications/misc/nwg-menu/default.nix
++++ b/pkgs/applications/misc/nwg-menu/default.nix
 @@ -14,7 +14,7 @@ buildGoModule rec {
-     sha256 = "sha256-r6nOVTg/vZr2somTCoEJQHtbMMZ1RCkdDzGQeTISreU=";
+     sha256 = "sha256-M948RGU9/PwUtFRmf1Po7KlrGxqRPiOZKfS1Vv3vqW8=";
    };
  
--  vendorSha256 = "sha256-/TFg+ztubfZfyUbRabVr943oF9R0Xg8mIDxUl/MFbJE=";
-+  vendorSha256 = "sha256-zLZ7+eJPKJ8nX47SdbzCLwg3nmv2lFcd2te8oh0UU4s=";
+-  vendorSha256 = "sha256-HyrjquJ91ddkyS8JijHd9HjtfwSQykXCufa2wzl8RNk";
++  vendorSha256 = "sha256-HyrjquJ91ddkyS8JijHd9HjtfwSQykXCufa2wzl8RNk=";
  
-   modRoot = "./v2";
-   subPackages = [
+   doCheck = false;
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4342aa65d0b0..b3d6d6cc58e2 100644
+index b3d6d6cc58e2..97c2d44b7d50 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23963,7 +23963,9 @@ with pkgs;
+@@ -27670,7 +27670,9 @@ with pkgs;
  
-   nuclear = callPackage ../applications/audio/nuclear { };
+   nwg-launchers = callPackage ../applications/misc/nwg-launchers { };
  
--  nuclei = callPackage ../tools/security/nuclei { };
-+  nuclei = callPackage ../tools/security/nuclei {
+-  nwg-menu = callPackage ../applications/misc/nwg-menu { };
++  nwg-menu = callPackage ../applications/misc/nwg-menu {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   nullmailer = callPackage ../servers/mail/nullmailer {
-     stdenv = gccStdenv;
+   nwg-panel = callPackage ../applications/misc/nwg-panel { };
+ 
