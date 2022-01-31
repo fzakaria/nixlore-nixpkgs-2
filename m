@@ -1,12 +1,12 @@
 From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Update pkgs/development/python-modules/asf-search/default.nix
-Date: Mon, 31 Jan 2022 10:48:28 +0000
-Message-ID: <157504.patch.2de3fa3253fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Update pkgs/development/python-modules/asf-search/default.nix
+Date: Mon, 31 Jan 2022 10:48:29 +0000
+Message-ID: <157504.patch.d44e826f05a6@nixpkgs.nixlore.dev>
 In-Reply-To: <157504@nixpkgs.nixlore.dev>
 References: <157504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157504/commits/2de3fa3253fe54d0fc564825dbecee504aacc54f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157504/commits/d44e826f05a68333c20a8db91bccab3ed21df7ef
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/python-modules/asf-search/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/asf-search/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/asf-search/default.nix b/pkgs/development/python-modules/asf-search/default.nix
-index 1102a8474f40..24173bd790da 100644
+index 24173bd790da..b868b5f13628 100644
 --- a/pkgs/development/python-modules/asf-search/default.nix
 +++ b/pkgs/development/python-modules/asf-search/default.nix
-@@ -15,8 +15,6 @@ buildPythonPackage rec {
+@@ -11,6 +11,8 @@ buildPythonPackage rec {
+     sha256 = "1jzah2l1db1p2mv59w9qf0x3a9hk6s5rzy0jnp2smsddvyxfwcyn";
+   };
+ 
++  propagatedBuildInputs = [ pytz shapely importlib-metadata requests python-dateutil ];
++
+   doCheck = false;
  
    pythonImportsCheck = [ "asf_search" ];
- 
--  propagatedBuildInputs = [ pytz shapely importlib-metadata requests python-dateutil ];
--
-   meta = with lib; {
-     description = "Python wrapper for the ASF SearchAPI";
-     homepage = "https://github.com/asfadmin/Discovery-asf_search";
