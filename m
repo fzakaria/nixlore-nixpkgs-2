@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome: Remove old aliases
-Date: Sun, 30 Jan 2022 14:24:00 +0000
-Message-ID: <154834.c1025154165@nixpkgs.nixlore.dev>
-In-Reply-To: <154834@nixpkgs.nixlore.dev>
-References: <154834@nixpkgs.nixlore.dev>
+Subject: Re: virsh/qemu: The -accel and "-machine accel=" options are incompatible
+Date: Mon, 31 Jan 2022 10:53:36 +0000
+Message-ID: <154710.c1025610021@nixpkgs.nixlore.dev>
+In-Reply-To: <154710@nixpkgs.nixlore.dev>
+References: <154710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154834#issuecomment-1025154165
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154710#issuecomment-1025610021
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, that is pretty rough. Though in a pinch, you can add `with pkgs;` to the outside.
+libvirtd is effectively broken on unstable as a consequence of this. I'll take a look as soon as I can.
