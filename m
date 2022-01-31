@@ -1,21 +1,23 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/{jitsi-meet,prosody}: Support JWT authentication in Jitsi
-Date: Mon, 31 Jan 2022 18:16:25 +0000
-Message-ID: <152890.r868233036@nixpkgs.nixlore.dev>
-In-Reply-To: <152890@nixpkgs.nixlore.dev>
-References: <152890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2p: 1.5.0 -> 1.6.1
+Date: Mon, 31 Jan 2022 18:18:24 +0000
+Message-ID: <152842.r868248096@nixpkgs.nixlore.dev>
+In-Reply-To: <152842@nixpkgs.nixlore.dev>
+References: <152842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152890#pullrequestreview-868233036
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152842#pullrequestreview-868248096
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Reviewing the prosody side only:
+LGTM
 
-We should remove any jitsi mention from the default prosody derivation.
+Result of nixpkgs-review pr 152842 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-As it is, this PR will enable the jitsi-meet extensions to the stock prosody NixOS module.
+- i2p
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
