@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jc: 1.18.1 -> 1.18.2
-Date: Mon, 31 Jan 2022 16:49:09 +0000
-Message-ID: <157257.r868132625@nixpkgs.nixlore.dev>
-In-Reply-To: <157257@nixpkgs.nixlore.dev>
-References: <157257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] scala-cli: 0.0.9 -> 0.1.0
+Date: Mon, 31 Jan 2022 16:51:36 +0000
+Message-ID: <157526.r868135981@nixpkgs.nixlore.dev>
+In-Reply-To: <157526@nixpkgs.nixlore.dev>
+References: <157526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157257#pullrequestreview-868132625
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157526#pullrequestreview-868135981
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Result of nixpkgs-review pr 157257 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- jc (python39Packages.jc)
-- python310Packages.jc
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>
