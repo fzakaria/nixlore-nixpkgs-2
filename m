@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chisel: 1.7.6 -> 1.7.7
-Date: Mon, 31 Jan 2022 09:04:49 +0000
-Message-ID: <157492.c1025515310@nixpkgs.nixlore.dev>
-In-Reply-To: <157492@nixpkgs.nixlore.dev>
-References: <157492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mepo: 0.2 -> 0.3
+Date: Mon, 31 Jan 2022 09:09:37 +0000
+Message-ID: <157489.c1025519973@nixpkgs.nixlore.dev>
+In-Reply-To: <157489@nixpkgs.nixlore.dev>
+References: <157489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157492#issuecomment-1025515310
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157489#issuecomment-1025519973
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- chisel
+[Changelog](https://lists.sr.ht/~mil/mepo-devel/%3C13e7634e-d151-4152-a675-210effbd5e90%40www.fastmail.com%3E)
