@@ -1,15 +1,19 @@
-From: "kkharji" <kkharji@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.lspsaga-nvim: Switch to actively developed fork
-Date: Mon, 31 Jan 2022 22:54:42 +0000
-Message-ID: <157581.c1026292210@nixpkgs.nixlore.dev>
-In-Reply-To: <157581@nixpkgs.nixlore.dev>
-References: <157581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] atheme: 7.2.11 -> 7.2.12
+Date: Mon, 31 Jan 2022 23:07:01 +0000
+Message-ID: <157576.r868517676@nixpkgs.nixlore.dev>
+In-Reply-To: <157576@nixpkgs.nixlore.dev>
+References: <157576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157581#issuecomment-1026292210
-X-GitHub-Login: kkharji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157576#pullrequestreview-868517676
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @malob
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. Binary runs.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
