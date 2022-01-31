@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
-Date: Mon, 31 Jan 2022 14:51:10 +0000
-Message-ID: <141883.rc795743996@nixpkgs.nixlore.dev>
-In-Reply-To: <141883.patch.a083ad8d3e7d@nixpkgs.nixlore.dev>
-References: <141883@nixpkgs.nixlore.dev> <141883.patch.a083ad8d3e7d@nixpkgs.nixlore.dev>
+Date: Mon, 31 Jan 2022 17:09:00 +0000
+Message-ID: <141883.rc795883660@nixpkgs.nixlore.dev>
+In-Reply-To: <141883.rc795743996@nixpkgs.nixlore.dev>
+References: <141883@nixpkgs.nixlore.dev> <141883.rc795743996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#discussion_r795743996
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#discussion_r795883660
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # experiment
 > +      qtbaseDistbuild = callPackage ../modules/qtbase.distbuild.nix {
 
-This is probably meant for reviewing purposes, but:
-
-```
-pkgs/development/libraries/qt-6/modules/qtbase.distbuild.nix': No such file or directory
-```
+thanks. that was an experiment with distributed compiling
