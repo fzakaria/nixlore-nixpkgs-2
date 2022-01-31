@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] checkmate: update vendorSha256
-Date: Mon, 31 Jan 2022 04:29:59 +0000
-Message-ID: <157478.patch.ce2a2777e1eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] circleci-cli: update vendorSha256
+Date: Mon, 31 Jan 2022 04:30:00 +0000
+Message-ID: <157478.patch.1c2f8f4cf5df@nixpkgs.nixlore.dev>
 In-Reply-To: <157478@nixpkgs.nixlore.dev>
 References: <157478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157478/commits/ce2a2777e1eb45c6ac49b10e2ed330e447c6e56b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157478/commits/1c2f8f4cf5dfe3302a0e637915fedf4c743cea6c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/checkmate/default.nix | 2 +-
- pkgs/top-level/all-packages.nix              | 4 +++-
+ pkgs/development/tools/misc/circleci-cli/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                      | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/checkmate/default.nix b/pkgs/development/tools/checkmate/default.nix
-index d5aded2d8e10..98d9eb7936d9 100644
---- a/pkgs/development/tools/checkmate/default.nix
-+++ b/pkgs/development/tools/checkmate/default.nix
-@@ -14,7 +14,7 @@ buildGoModule rec {
-     sha256 = "sha256-oBX1MSniVwXvq4Cy9uR3YqxaeSxeWg38oBlCiBy6z/8=";
+diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
+index 77fe16c442d3..5e7d4e348fda 100644
+--- a/pkgs/development/tools/misc/circleci-cli/default.nix
++++ b/pkgs/development/tools/misc/circleci-cli/default.nix
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     sha256 = "sha256-IsFvUWNuQsECh47M6wDpuyDYXrKKaZp2SSmEGFryzM0=";
    };
  
--  vendorSha256 = "sha256-rlwph9oQXgesLHjrtD+H4zvT2ekTeqZFgRBjXoyFltM=";
-+  vendorSha256 = "sha256-+O0EQRbqLCMBlaI2mejAId2/KFdPWkJ/i7B81tQykzk=";
+-  vendorSha256 = "sha256-efrjHwHobML/t2lDSFx+UyAOca9dHjZHcAxkFzJqWEo=";
++  vendorSha256 = "sha256-7u2y1yBVpXf+D19tslD4s3B1KmABl4OWNzzLaBNL/2U=";
  
-   subPackages = [ "." ];
+   doCheck = false;
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2df3fd7b58b7..e1652561e804 100644
+index e1652561e804..929534e55332 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4370,7 +4370,9 @@ with pkgs;
+@@ -4123,7 +4123,9 @@ with pkgs;
  
-   checkbashisms = callPackage ../development/tools/misc/checkbashisms { };
+   ciopfs = callPackage ../tools/filesystems/ciopfs { };
  
--  checkmate = callPackage ../development/tools/checkmate { };
-+  checkmate = callPackage ../development/tools/checkmate {
+-  circleci-cli = callPackage ../development/tools/misc/circleci-cli { };
++  circleci-cli = callPackage ../development/tools/misc/circleci-cli {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   civetweb = callPackage ../development/libraries/civetweb { };
+   circus = callPackage ../tools/networking/circus { };
  
