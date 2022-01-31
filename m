@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] kube-capacity: update vendorSha256
-Date: Mon, 31 Jan 2022 18:51:17 +0000
-Message-ID: <157566.patch.9dd585b99694@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] kubescape: update vendorSha256
+Date: Mon, 31 Jan 2022 18:51:18 +0000
+Message-ID: <157566.patch.bdf4df7f8218@nixpkgs.nixlore.dev>
 In-Reply-To: <157566@nixpkgs.nixlore.dev>
 References: <157566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157566/commits/9dd585b99694eb9df0b687dfe51c9e7a37891933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157566/commits/bdf4df7f8218a74a91c17a573a52c61663e6cf10
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/networking/cluster/kube-capacity/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                               | 4 +++-
+ pkgs/tools/security/kubescape/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix           | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kube-capacity/default.nix b/pkgs/applications/networking/cluster/kube-capacity/default.nix
-index 596a71251b2d..0a2386d37cee 100644
---- a/pkgs/applications/networking/cluster/kube-capacity/default.nix
-+++ b/pkgs/applications/networking/cluster/kube-capacity/default.nix
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     sha256 = "sha256-jop1dn+D0A6BkR1UCMrU9qcbZ1AHVth430cTd+kUYJw=";
-   };
+diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
+index ef18a0f2d735..a75c669f89f1 100644
+--- a/pkgs/tools/security/kubescape/default.nix
++++ b/pkgs/tools/security/kubescape/default.nix
+@@ -19,7 +19,7 @@ buildGoModule rec {
+     installShellFiles
+   ];
  
--  vendorSha256 = "sha256-1D+nQ6WrHwJwcszCvoZ08SHX0anksdI69Jra5b9jPCY=";
-+  vendorSha256 = "sha256-PkCUwe3S1bq37ME2WyTUnwEcbnFcNI0eaI9yW/HZ1uw=";
+-  vendorSha256 = "sha256-1TupDdiG8hnbAM+JJRTJWCYQBGN/o+C3H2e0w9muYog=";
++  vendorSha256 = "sha256-gB1/WkGC3sgMqmA4F9/dGU0R0hIDwwTVBNNsY6Yj8KU=";
  
-   meta = with lib; {
-     description =
+   ldflags = [
+     "-s"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6ffc228a5fd3..66f220bb45e9 100644
+index 66f220bb45e9..9480424dde0b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26927,7 +26927,9 @@ with pkgs;
+@@ -15126,7 +15126,9 @@ with pkgs;
  
-   popeye = callPackage ../applications/networking/cluster/popeye { };
+   kubeprompt = callPackage ../development/tools/kubeprompt { };
  
--  kube-capacity = callPackage ../applications/networking/cluster/kube-capacity { };
-+  kube-capacity = callPackage ../applications/networking/cluster/kube-capacity {
+-  kubescape = callPackage ../tools/security/kubescape { };
++  kubescape = callPackage ../tools/security/kubescape {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   fluxctl = callPackage ../applications/networking/cluster/fluxctl { };
+   kubesec = callPackage ../tools/security/kubesec { };
  
