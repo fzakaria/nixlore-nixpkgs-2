@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.jellyfish: 0.8.9 -> 0.9.0
-Date: Mon, 31 Jan 2022 00:07:52 +0000
-Message-ID: <153930.merged.1643587672@nixpkgs.nixlore.dev>
-In-Reply-To: <153930@nixpkgs.nixlore.dev>
-References: <153930@nixpkgs.nixlore.dev>
+Subject: Re: strawberry complains about missing gstreamer plugins
+Date: Mon, 31 Jan 2022 02:08:06 +0000
+Message-ID: <153595.closed.1643594886@nixpkgs.nixlore.dev>
+In-Reply-To: <153595@nixpkgs.nixlore.dev>
+References: <153595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153930
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153595
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e65d4f70bc178b9f41b7b762ddfcb1d41f7d2d4.
+Closed.
