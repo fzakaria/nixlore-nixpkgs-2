@@ -1,60 +1,62 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] azpainter: 2.1.6 -> 3.0.4
-Date: Mon, 31 Jan 2022 17:25:05 +0000
-Message-ID: <157548.patch.55beb587c0bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] azpainter: add libiconv input on Darwin
+Date: Mon, 31 Jan 2022 17:25:06 +0000
+Message-ID: <157548.patch.29c80294db3d@nixpkgs.nixlore.dev>
 In-Reply-To: <157548@nixpkgs.nixlore.dev>
 References: <157548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157548/commits/55beb587c0bf7b0d639d8e29f04f4f16d78960de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157548/commits/29c80294db3d2703655e682231ad07a0dba54951
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* github -> gitlab
-* 3.0 "remade as a whole" (translated)
-* new deps
+and add build-time commands
+and enable parallel building
+and update meta.homepage
 ---
- .../graphics/azpainter/default.nix             | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/applications/graphics/azpainter/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/graphics/azpainter/default.nix b/pkgs/applications/graphics/azpainter/default.nix
-index 74dc55fc5e13..21d855295d15 100644
+index 21d855295d15..0e61da0041b6 100644
 --- a/pkgs/applications/graphics/azpainter/default.nix
 +++ b/pkgs/applications/graphics/azpainter/default.nix
-@@ -1,25 +1,25 @@
--{ lib, stdenv, fetchFromGitHub
--, libX11, libXext, libXi
-+{ lib, stdenv, fetchFromGitLab
-+, libX11, libXcursor, libXext, libXi
+@@ -1,4 +1,6 @@
+ { lib, stdenv, fetchFromGitLab
++, desktop-file-utils, shared-mime-info
++, libiconv
+ , libX11, libXcursor, libXext, libXi
  , freetype, fontconfig
--, libpng, libjpeg
-+, libjpeg, libpng, libtiff, libwebp
- , zlib
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "azpainter";
--  version = "2.1.6";
-+  version = "3.0.4";
- 
--  src = fetchFromGitHub {
--    owner = "Symbian9";
-+  src = fetchFromGitLab {
-+    owner = "azelpg";
+ , libjpeg, libpng, libtiff, libwebp
+@@ -13,19 +15,26 @@ stdenv.mkDerivation rec {
+     owner = "azelpg";
      repo = pname;
      rev = "v${version}";
--    sha256 = "0i5g67s4ysnvbaxmi7dhan0hfcfk8an14xykkafl47pqfx33npva";
-+    sha256 = "sha256-2gTTF1ti9bO24d75mhwyvJISSgMKdmp+oJVmgzEQHdY=";
+-    sha256 = "sha256-2gTTF1ti9bO24d75mhwyvJISSgMKdmp+oJVmgzEQHdY=";
++    hash = "sha256-2gTTF1ti9bO24d75mhwyvJISSgMKdmp+oJVmgzEQHdY=";
    };
  
++  nativeBuildInputs = [
++    desktop-file-utils # for update-desktop-database
++    shared-mime-info   # for update-mime-info
++  ];
++
    buildInputs = [
--    libX11 libXext libXi
-+    libX11 libXcursor libXext libXi
+     libX11 libXcursor libXext libXi
      freetype fontconfig
--    libpng libjpeg
-+    libjpeg libpng libtiff libwebp
+     libjpeg libpng libtiff libwebp
      zlib
-   ];
+-  ];
++  ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
++
++  enableParallelBuilding = true;
  
+   meta = with lib; {
+     description = "Full color painting software for illustration drawing";
+-    homepage = "https://osdn.net/projects/azpainter";
++    homepage = "http://azsky2.html.xdomain.jp/soft/azpainter.html";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ dtzWill ];
+     platforms = with platforms; linux ++ darwin;
