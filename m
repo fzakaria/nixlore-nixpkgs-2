@@ -1,50 +1,39 @@
-From: "Danielle Lancashire" <dani@builds.terrible.systems>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] containerd: 1.5.8 -> 1.5.9
-Date: Mon, 31 Jan 2022 16:46:16 +0000
-Message-ID: <157541.patch.fce56604ccb9@nixpkgs.nixlore.dev>
-In-Reply-To: <157541@nixpkgs.nixlore.dev>
-References: <157541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bashplotlib: 2019-01-02 -> 2021-03-31
+Date: Mon, 31 Jan 2022 16:48:27 +0000
+Message-ID: <157542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157541/commits/fce56604ccb9f0dcaeb0fb19843518892677021a
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157542
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8553a5d3dc2aa6bb10f4b0c67a51fe34ad03c49e)
----
- pkgs/applications/virtualization/containerd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
-index 8f8da3d18015..a41dde4c9519 100644
---- a/pkgs/applications/virtualization/containerd/default.nix
-+++ b/pkgs/applications/virtualization/containerd/default.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule rec {
-   pname = "containerd";
--  version = "1.5.8";
-+  version = "1.5.9";
- 
-   outputs = [ "out" "man" ];
- 
-@@ -18,7 +18,7 @@ buildGoModule rec {
-     owner = "containerd";
-     repo = "containerd";
-     rev = "v${version}";
--    sha256 = "sha256-XIAByE2/eVG8DAZXstKs51LQYdVPcPQuIlST3xCclrU=";
-+    sha256 = "sha256-v5seKJMfZUVMbydxKiTSy0OSwen6I/3DrGJnL2DyqHg=";
-   };
- 
-   vendorSha256 = null;
-@@ -51,7 +51,7 @@ buildGoModule rec {
-     homepage = "https://containerd.io/";
-     description = "A daemon to control runC";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ offline vdemeester ];
-+    maintainers = with maintainers; [ offline vdemeester endocrimes ];
-     platforms = platforms.linux;
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157542
+base-commit: 5860e2db4871c1583d603c21fc9bd2ec8e9b08cc
