@@ -1,20 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findimagedupes: init at 2.19.1
-Date: Sun, 30 Jan 2022 21:16:59 +0000
-Message-ID: <144306.c1025233174@nixpkgs.nixlore.dev>
-In-Reply-To: <144306@nixpkgs.nixlore.dev>
-References: <144306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde-rounded-corners: init at unstable-2021-11-06
+Date: Mon, 31 Jan 2022 09:53:58 +0000
+Message-ID: <144196.c1025556319@nixpkgs.nixlore.dev>
+In-Reply-To: <144196@nixpkgs.nixlore.dev>
+References: <144196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144306#issuecomment-1025233174
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144196#issuecomment-1025556319
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144306` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- perl532Packages.findimagedupes
-- perl534Packages.findimagedupes
+@SuperSandro2000  please re-review
