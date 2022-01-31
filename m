@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.papermill: 2.3.3 -> 2.3.4
-Date: Mon, 31 Jan 2022 16:53:09 +0000
-Message-ID: <156412.r868138033@nixpkgs.nixlore.dev>
-In-Reply-To: <156412@nixpkgs.nixlore.dev>
-References: <156412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: 5.1 -> 5.5
+Date: Mon, 31 Jan 2022 17:10:35 +0000
+Message-ID: <156528.r868161040@nixpkgs.nixlore.dev>
+In-Reply-To: <156528@nixpkgs.nixlore.dev>
+References: <156528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156412#pullrequestreview-868138033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156528#pullrequestreview-868161040
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,8 @@ Approved.
 
 LGTM
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/156412
+Result of nixpkgs-review pr 156528 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-1 package failed to build:
-python310Packages.papermill
-
-1 package built:
-python39Packages.papermill
-```
+- jabref
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
