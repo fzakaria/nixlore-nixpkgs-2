@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] followup remove updatewalker
-Date: Mon, 31 Jan 2022 01:05:07 +0000
-Message-ID: <157452.c1025285943@nixpkgs.nixlore.dev>
-In-Reply-To: <157452@nixpkgs.nixlore.dev>
-References: <157452@nixpkgs.nixlore.dev>
+Subject: kitty's diff kitten does not perform syntax-highlighting
+Date: Mon, 31 Jan 2022 01:08:22 +0000
+Message-ID: <157469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157452#issuecomment-1025285943
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157469
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for following up on this.
+`kitty +kitten diff a.py b.py` outputs a split diff, but the contents aren't syntax-highlighted. The kitty documentation says `pygments` is required for syntax-highlighting to work, though simply adding `python3Packages.pygments` to the Nix recipe does not seem to be enough to produce the desired highlighting.
+
+
+### Notify maintainers
+@Luflosi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/157469
