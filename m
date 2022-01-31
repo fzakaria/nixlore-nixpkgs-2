@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/syncoid: enable N:N dataset mappings
-Date: Sun, 30 Jan 2022 23:41:53 +0000
-Message-ID: <147559.c1025261729@nixpkgs.nixlore.dev>
-In-Reply-To: <147559@nixpkgs.nixlore.dev>
-References: <147559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: enable ozone via $NIXOS_OZONE_WL
+Date: Mon, 31 Jan 2022 07:03:06 +0000
+Message-ID: <147557.c1025435931@nixpkgs.nixlore.dev>
+In-Reply-To: <147557@nixpkgs.nixlore.dev>
+References: <147557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559#issuecomment-1025261729
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147557#issuecomment-1025435931
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ju1m Gotcha. I may have an API idea for how to allow users to run certain sends in series, I'll toy around with it. Going from all in series to all in parallel was some whiplash for my particular setup and I'm not sure if it was documented anywhere.
+@eddyb are you seeing it not work somewhere? It's working correctly for me with vscode and google-chrome-stable.
