@@ -1,27 +1,15 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add headscale module
-Date: Mon, 31 Jan 2022 21:44:05 +0000
-Message-ID: <157046.rc796088467@nixpkgs.nixlore.dev>
-In-Reply-To: <157046.rc796071127@nixpkgs.nixlore.dev>
-References: <157046@nixpkgs.nixlore.dev> <157046.rc796071127@nixpkgs.nixlore.dev>
+Date: Mon, 31 Jan 2022 21:46:11 +0000
+Message-ID: <157046.c1026243628@nixpkgs.nixlore.dev>
+In-Reply-To: <157046@nixpkgs.nixlore.dev>
+References: <157046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157046#discussion_r796088467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157046#issuecomment-1026243628
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-> @@ -0,0 +1,473 @@
-> [...]
-> +      package = mkPackageOption pkgs "headscale";
-> +
-> +      user = mkOption {
-> +        default = "headscale";
-> +        type = types.str;
-> +        description = ''
-> +          User the headscale server should execute under.
-> +        '';
-
-for sure! just as a reminder in case anyone wants to pick that up :D
+in the spirit of "perfect is the enemy of good", if that PR sits for too long just go with the old style of package option. no use holding this up for long if it's that small a thing.
