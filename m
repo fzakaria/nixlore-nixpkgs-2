@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] viddy: update vendorSha256
-Date: Mon, 31 Jan 2022 00:45:12 +0000
-Message-ID: <157466.patch.bc43e8cff42c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] yubikey-agent: update vendorSha256
+Date: Mon, 31 Jan 2022 00:45:13 +0000
+Message-ID: <157466.patch.cee353bfd622@nixpkgs.nixlore.dev>
 In-Reply-To: <157466@nixpkgs.nixlore.dev>
 References: <157466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157466/commits/bc43e8cff42c497f0e1c728bba4d7a54cdc99627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157466/commits/cee353bfd622aa49fe1e23b003125c74c0e18c87
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/viddy/default.nix | 2 +-
- pkgs/top-level/all-packages.nix   | 4 +++-
+ pkgs/tools/security/yubikey-agent/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix               | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
-index 4b65a63431bd..f882ce4b5be3 100644
---- a/pkgs/tools/misc/viddy/default.nix
-+++ b/pkgs/tools/misc/viddy/default.nix
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     sha256 = "sha256-V/x969wi5u5ND9QgJfc4vtI2t1G1ETlATzeqnpHMncc=";
-   };
+diff --git a/pkgs/tools/security/yubikey-agent/default.nix b/pkgs/tools/security/yubikey-agent/default.nix
+index fa243e4b048f..d2496df94c72 100644
+--- a/pkgs/tools/security/yubikey-agent/default.nix
++++ b/pkgs/tools/security/yubikey-agent/default.nix
+@@ -21,7 +21,7 @@ buildGoModule rec {
+     substituteInPlace main.go --replace 'notify-send' ${libnotify}/bin/notify-send
+   '';
  
--  vendorSha256 = "sha256-iSgFDTNeRPpCMxNqj2LhYV+6/eskGa58e+rT0Nhg+pE=";
-+  vendorSha256 = "sha256-LtRHnZF0ynnIp77K9anljqq42BumXohDMwlU7hzSxZk=";
+-  vendorSha256 = "0cpj4nj2g0ick6p79h4pnjg7ybnyz9p26jivv0awi6bmn378nbxn";
++  vendorSha256 = "1v4ccn7ysh8ax1nkf1v9fcgsdnz6zjyh6j6ivyljyfvma1lmcrmk";
  
-   ldflags = [
-     "-s"
+   doCheck = false;
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 61278464b3be..4071f510082f 100644
+index 4071f510082f..d38521e027d1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -33916,7 +33916,9 @@ with pkgs;
+@@ -20596,7 +20596,9 @@ with pkgs;
  
-   vice = callPackage ../misc/emulators/vice { };
+   yubikey-personalization-gui = libsForQt5.callPackage ../tools/misc/yubikey-personalization-gui { };
  
--  viddy = callPackage ../tools/misc/viddy { };
-+  viddy = callPackage ../tools/misc/viddy {
+-  yubikey-agent = callPackage ../tools/security/yubikey-agent { };
++  yubikey-agent = callPackage ../tools/security/yubikey-agent {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   ViennaRNA = callPackage ../applications/science/molecular-dynamics/viennarna { };
+   yubikey-touch-detector = callPackage ../tools/security/yubikey-touch-detector { };
  
