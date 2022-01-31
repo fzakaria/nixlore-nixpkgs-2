@@ -1,40 +1,143 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nautilus-open-any-terminal: init at 0.2.15
-Date: Mon, 31 Jan 2022 18:24:47 +0000
-Message-ID: <157555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nautilus-open-any-terminal: init at 0.2.15
+Date: Mon, 31 Jan 2022 18:24:48 +0000
+Message-ID: <157555.patch.4b259a5334b4@nixpkgs.nixlore.dev>
+In-Reply-To: <157555@nixpkgs.nixlore.dev>
+References: <157555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157555/commits/4b259a5334b4bfe35c87ca86c12edea048da04d0
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I would like to have this package available.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157555
-base-commit: 422b598480bdf1a9ad49d3f7436660e4e5778b62
+ .../nautilus-open-any-terminal/default.nix    | 64 +++++++++++++++++++
+ .../hardcode-gsettings.patch                  | 32 ++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 98 insertions(+)
+ create mode 100644 pkgs/tools/misc/nautilus-open-any-terminal/default.nix
+ create mode 100644 pkgs/tools/misc/nautilus-open-any-terminal/hardcode-gsettings.patch
+
+diff --git a/pkgs/tools/misc/nautilus-open-any-terminal/default.nix b/pkgs/tools/misc/nautilus-open-any-terminal/default.nix
+new file mode 100644
+index 000000000000..321b139ca157
+--- /dev/null
++++ b/pkgs/tools/misc/nautilus-open-any-terminal/default.nix
+@@ -0,0 +1,64 @@
++{ lib
++, pkg-config
++, dbus
++, dconf
++, fetchFromGitHub
++, glib
++, gnome
++, gobject-introspection
++, gsettings-desktop-schemas
++, gtk3
++, python3
++, substituteAll
++, wrapGAppsHook
++}:
++
++python3.pkgs.buildPythonPackage rec {
++  pname = "nautilus-open-any-terminal";
++  version = "0.2.15";
++
++  src = fetchFromGitHub {
++    owner = "Stunkymonkey";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-cc6Lh5XeAuU5Os4eJ0QcL6XJYB6DqxeUGaOf6m1OnpY=";
++  };
++
++  patches = [ ./hardcode-gsettings.patch ];
++
++  nativeBuildInputs = [
++    glib
++    pkg-config
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    dbus
++    dconf
++    gnome.nautilus
++    gnome.nautilus-python
++    gobject-introspection
++    gsettings-desktop-schemas
++    gtk3
++    python3.pkgs.pygobject3
++  ];
++
++  postPatch = ''
++    substituteInPlace nautilus_open_any_terminal/open_any_terminal_extension.py \
++      --subst-var-by gsettings_path ${glib.makeSchemaPath "$out" "$name"}
++  '';
++
++  postInstall = ''
++    glib-compile-schemas "$out/share/glib-2.0/schemas"
++  '';
++
++  PKG_CONFIG_LIBNAUTILUS_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/lib/nautilus/extensions-3.0";
++
++  meta = with lib; {
++    description = "Extension for nautilus, which adds an context-entry for opening other terminal-emulators then `gnome-terminal`";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ stunkymonkey ];
++    homepage = "https://github.com/Stunkymonkey/nautilus-open-any-terminal";
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/misc/nautilus-open-any-terminal/hardcode-gsettings.patch b/pkgs/tools/misc/nautilus-open-any-terminal/hardcode-gsettings.patch
+new file mode 100644
+index 000000000000..402f78ed04b1
+--- /dev/null
++++ b/pkgs/tools/misc/nautilus-open-any-terminal/hardcode-gsettings.patch
+@@ -0,0 +1,32 @@
++diff --git a/nautilus_open_any_terminal/open_any_terminal_extension.py b/nautilus_open_any_terminal/open_any_terminal_extension.py
++index b02a995..a616399 100644
++--- a/nautilus_open_any_terminal/open_any_terminal_extension.py
+++++ b/nautilus_open_any_terminal/open_any_terminal_extension.py
++@@ -125,9 +125,10 @@ def set_terminal_args(*args):
++ 
++ class OpenAnyTerminalShortcutProvider(GObject.GObject, Nautilus.LocationWidgetProvider):
++     def __init__(self):
++-        source = Gio.SettingsSchemaSource.get_default()
++-        if source.lookup(GSETTINGS_PATH, True):
++-            self._gsettings = Gio.Settings.new(GSETTINGS_PATH)
+++        source = Gio.SettingsSchemaSource.new_from_directory("@gsettings_path@", Gio.SettingsSchemaSource.get_default(), True)
+++        if True:
+++            _schema = source.lookup(GSETTINGS_PATH, False)
+++            self._gsettings = Gio.Settings.new_full(_schema, None, None);
++             self._gsettings.connect("changed", self._bind_shortcut)
++             self._create_accel_group()
++         self._window = None
++@@ -232,9 +233,10 @@ class OpenAnyTerminalExtension(GObject.GObject, Nautilus.MenuProvider):
++         return items
++ 
++ 
++-source = Gio.SettingsSchemaSource.get_default()
++-if source is not None and source.lookup(GSETTINGS_PATH, True):
++-    _gsettings = Gio.Settings.new(GSETTINGS_PATH)
+++source = Gio.SettingsSchemaSource.new_from_directory("@gsettings_path@", Gio.SettingsSchemaSource.get_default(), True)
+++if True:
+++    _schema = source.lookup(GSETTINGS_PATH, False)
+++    _gsettings = Gio.Settings.new_full(_schema, None, None);
++     _gsettings.connect("changed", set_terminal_args)
++     value = _gsettings.get_string(GSETTINGS_TERMINAL)
++     if value in TERM_PARAMS:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 391ecbbfa45e..770ad9aacd0c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3467,6 +3467,8 @@ with pkgs;
+ 
+   mrkd = with python3Packages; toPythonApplication mrkd;
+ 
++  nautilus-open-any-terminal = callPackage ../tools/misc/nautilus-open-any-terminal { };
++
+   n2n = callPackage ../tools/networking/n2n { };
+ 
+   nextdns = callPackage ../applications/networking/nextdns { };
