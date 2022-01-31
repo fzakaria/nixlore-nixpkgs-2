@@ -1,40 +1,55 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/gitlab: Implement better script error handling
-Date: Mon, 31 Jan 2022 12:40:56 +0000
-Message-ID: <157519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] genJqSecretsReplacementSnippet: Propagate secret file read errors
+Date: Mon, 31 Jan 2022 12:40:57 +0000
+Message-ID: <157519.patch.95069d76d34b@nixpkgs.nixlore.dev>
+In-Reply-To: <157519@nixpkgs.nixlore.dev>
+References: <157519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157519/commits/95069d76d34b0c40d3585c579004e4221a90c22f
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fail gitlab service scripts on pipeline errors and propagate subshell errors, both in the gitlab service scripts and `genJqSecretsReplacementSnippet`. Without this, we could fail to read files, continue to start services and end up with broken state and hard-to-debug issues.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+If an error occurs while trying to read a secret file, we want that
+error to propagate to the main shell context. That means we have to
+set the `inherit_errexit` option, which allows errors from subshells
+to propagate to the outer shell. Also, the subshell cannot run as part
+of another command, such as `export`, since that will simply ignore
+the subshell exit status and only respect `export`s exit status; first
+assigning the value to a variable and then exporting it solves issue.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157519
-base-commit: ea171bc81fcb3c6f21deeb46dbc10000087777ef
+ nixos/lib/utils.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+index bbebf8ba35a0..190c4db4d49d 100644
+--- a/nixos/lib/utils.nix
++++ b/nixos/lib/utils.nix
+@@ -149,10 +149,16 @@ rec {
+       if [[ -h '${output}' ]]; then
+         rm '${output}'
+       fi
++
++      inherit_errexit_restore=$(shopt -p inherit_errexit)
++      shopt -s inherit_errexit
+     ''
+     + concatStringsSep
+         "\n"
+-        (imap1 (index: name: "export secret${toString index}=$(<'${secrets.${name}}')")
++        (imap1 (index: name: ''
++                  secret${toString index}=$(<'${secrets.${name}}')
++                  export secret${toString index}
++                '')
+                (attrNames secrets))
+     + "\n"
+     + "${pkgs.jq}/bin/jq >'${output}' '"
+@@ -164,6 +170,7 @@ rec {
+       ' <<'EOF'
+       ${builtins.toJSON set}
+       EOF
++      $inherit_errexit_restore
+     '';
+ 
+   systemdUtils = {
