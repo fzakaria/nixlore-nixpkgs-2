@@ -1,106 +1,55 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwl: 0.2.1 -> 0.2.2
-Date: Mon, 31 Jan 2022 21:52:44 +0000
-Message-ID: <157593.patch.611555aeea9e@nixpkgs.nixlore.dev>
-In-Reply-To: <157593@nixpkgs.nixlore.dev>
-References: <157593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corerad: 0.3.4 -> 1.0.0
+Date: Mon, 31 Jan 2022 22:09:13 +0000
+Message-ID: <157594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157593/commits/611555aeea9e262d61a1269ab0cc767932fe7ce8
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157594
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now with new wlroots!
----
- .../window-managers/dwl/default.nix           | 24 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  4 +---
- 2 files changed, 15 insertions(+), 13 deletions(-)
+Signed-off-by: Matt Layher <mdlayher@gmail.com>
 
-diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
-index 04944a1e9092..bfc360e81bbd 100644
---- a/pkgs/applications/window-managers/dwl/default.nix
-+++ b/pkgs/applications/window-managers/dwl/default.nix
-@@ -1,19 +1,18 @@
--{ stdenv
--, lib
-+{ lib
-+, stdenv
- , fetchFromGitHub
--, pkg-config
- , libinput
- , libxcb
- , libxkbcommon
- , pixman
-+, pkg-config
- , wayland
- , wayland-protocols
- , wlroots
-+, writeText
- , enable-xwayland ? true, xwayland, libX11
--, patches ? [ ]
- , conf ? null
--, writeText
--, fetchpatch
-+, patches ? [ ]
- }:
- 
- let
-@@ -22,16 +21,17 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "dwl";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "djpohly";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-lfUAymLA4+E9kULZIueA+9gyVZYgaVS0oTX0LJjsSEs=";
-+    hash = "sha256-T2GqDehBNO8eublqZUmA5WADjnwElzT+bp9Dp1bqSgg=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [
-     libinput
-     libxcb
-@@ -60,6 +60,11 @@ stdenv.mkDerivation rec {
-                  else writeText "config.def.h" conf;
-   in lib.optionalString (conf != null) "cp ${configFile} config.def.h";
- 
-+  NIX_CFLAGS_COMPILE = [
-+    # https://github.com/djpohly/dwl/issues/186
-+    "-Wno-error=unused-result"
-+  ];
-+
-   dontConfigure = true;
- 
-   installPhase = ''
-@@ -85,8 +90,7 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ AndersonTorres ];
--    platforms = with platforms; linux;
-+    inherit (wayland.meta) platforms;
-   };
- }
- # TODO: custom patches from upstream website
--# TODO: investigate the modifications in the upstream unstable version
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b4d73f9c8b93..59b0923a52d6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25229,9 +25229,7 @@ with pkgs;
-     buildGoModule = buildGo117Module;
-   };
- 
--  dwl = callPackage ../applications/window-managers/dwl {
--    wlroots = wlroots_0_14;
--  };
-+  dwl = callPackage ../applications/window-managers/dwl { };
- 
-   dwm = callPackage ../applications/window-managers/dwm {
-     # dwm is configured entirely through source modification. Allow users to
+###### Motivation for this change
+
+New (stable!) release.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Builds and runs, tests pass:
+```
+$ ./result/bin/corerad -h
+CoreRAD v1.0.0 (2022-01-31)
+flags:
+  -c string
+        path to configuration file (default "corerad.toml")
+  -init
+        write out a minimal configuration file to "corerad.toml" and exit
+```
+/cc @hugolgst @prusnak @SuperSandro2000 (thanks for reviews on my previous PRs!)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157594
+base-commit: 67cc0b103ab45ca2babb97d96e26d50dd0061644
