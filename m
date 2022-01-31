@@ -1,28 +1,25 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nautilus-python not loading python-extension
-Date: Sun, 30 Jan 2022 21:37:22 +0000
-Message-ID: <126074.c1025236912@nixpkgs.nixlore.dev>
+Date: Mon, 31 Jan 2022 10:17:53 +0000
+Message-ID: <126074.c1025579974@nixpkgs.nixlore.dev>
 In-Reply-To: <126074@nixpkgs.nixlore.dev>
 References: <126074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126074#issuecomment-1025236912
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126074#issuecomment-1025579974
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my first goal will be to get the same error for `mat2` as you do. Because i never managed to get `nautilus-python` source any files.
+`NAUTILUS_EXTENSION_DIR` can only contain a single directory. And that should be `/run/current-system/sw/lib/nautilus/extensions-3.0`, where all the Nautilus extensions are symlinked thanks to `environment.systemPackages`:
 
-i have `nautilus-python` and `mat2` both installed.
+https://github.com/NixOS/nixpkgs/blob/bc97152537801d20561749f5cfa033de4632d80e/nixos/modules/services/x11/desktop-managers/gnome.nix#L556
 
-Do I have to set `NAUTILUS_EXTENSION_DIR` like this?
-```
-NAUTILUS_EXTENSION_DIR=$(nix-store --query --requisites /run/current-system | grep "nautilus-python-1.2.3$")/lib/nautilus/extensions-3.0 nautilus
-```
-or is like this?
-```
-XDG_DATA_DIRS=$(nix-store --query --requisites /run/current-system | grep "mat2")/share/nautilus-python/extensions:$XDG_DATA_DIRS nautilus
-```
+`XDG_DATA_DIRS` should contain `/run/current-system/sw/share` on NixOS by default (note that it only contains the `share/` directory. If you do not use GNOME, you might also need [`environment.pathsToLink`](https://github.com/NixOS/nixpkgs/blob/bc97152537801d20561749f5cfa033de4632d80e/nixos/modules/services/x11/desktop-managers/gnome.nix#L561-L563) so that `environment.systemPackages` creates a symlink.
 
-sorry I am a bit lost here :see_no_evil:
+But yeah, something like the following should work:
+
+```bash
+env "NAUTILUS_EXTENSION_DIR=$(nix-build -A gnome.nautilus-python --no-out-link)/lib/nautilus/extensions-3.0" "XDG_DATA_DIRS=$(nix-build -A mat2 --no-out-link)/share:$XDG_DATA_DIRS" nautilus
+```
