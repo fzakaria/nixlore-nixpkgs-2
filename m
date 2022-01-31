@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable FORTIFY_SOURCE
-Date: Mon, 31 Jan 2022 04:27:43 +0000
-Message-ID: <154370.c1025369418@nixpkgs.nixlore.dev>
-In-Reply-To: <154370@nixpkgs.nixlore.dev>
-References: <154370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: 9.2.0 -> 9.2.1
+Date: Mon, 31 Jan 2022 11:44:03 +0000
+Message-ID: <154378.closed.1643629443@nixpkgs.nixlore.dev>
+In-Reply-To: <154378@nixpkgs.nixlore.dev>
+References: <154378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154370#issuecomment-1025369418
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154378
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe some testing period on unstable would be nice?
+Closed without merging.
