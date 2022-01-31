@@ -1,39 +1,66 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_megacmd:_1.4.0_=E2=86=92_1.5.0?=
-Date: Mon, 31 Jan 2022 19:47:49 +0000
-Message-ID: <157575@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_megacmd:_1.4.0_=E2=86=92_1.5.0?=
+Date: Mon, 31 Jan 2022 19:47:50 +0000
+Message-ID: <157575.patch.48e25458e018@nixpkgs.nixlore.dev>
+In-Reply-To: <157575@nixpkgs.nixlore.dev>
+References: <157575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157575/commits/48e25458e0181a9ad81544d89f1a573bb6570538
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157575
-base-commit: 0268ce76ede0d61ceeb6938a13321faf655ba801
+ pkgs/applications/misc/megacmd/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/megacmd/default.nix b/pkgs/applications/misc/megacmd/default.nix
+index 3e206730c4e2..8ca4ec418957 100644
+--- a/pkgs/applications/misc/megacmd/default.nix
++++ b/pkgs/applications/misc/megacmd/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , autoconf
+-, automake115x
++, automake
+ , c-ares
+ , cryptopp
+ , curl
+@@ -25,22 +25,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "megacmd";
+-  version = "1.4.0";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "meganz";
+     repo = "MEGAcmd";
+     rev = "${version}_Linux";
+-    sha256 = "sha256-Q1SZSDTPGgBA/W/ZVYfTQsiP41RE1LJ+esQ3PK9EjIc=";
++    sha256 = "Y/FkbN9mTuBpcKCSQg0M+3/IPzJ58X4iZhX2kMVDv7A=";
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [
+-    autoconf
+-    automake115x
+-    libtool
+-    pkg-config
+-  ];
++  nativeBuildInputs = [ autoconf automake libtool pkg-config ];
+ 
+   buildInputs = [
+     c-ares
+@@ -82,7 +77,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "MEGA Command Line Interactive and Scriptable Application";
+-    homepage = "https://mega.nz/cmd";
++    homepage = "https://mega.io/cmd";
+     license = with licenses; [ bsd2 gpl3Only ];
+     platforms = [ "i686-linux" "x86_64-linux" ];
+     maintainers = with maintainers; [ lunik1 ];
