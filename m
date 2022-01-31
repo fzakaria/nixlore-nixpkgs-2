@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: 0.10.0 -> 0.10.2
-Date: Mon, 31 Jan 2022 02:00:11 +0000
-Message-ID: <157440.c1025309522@nixpkgs.nixlore.dev>
-In-Reply-To: <157440@nixpkgs.nixlore.dev>
-References: <157440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-20 -> 7.1.0-22
+Date: Mon, 31 Jan 2022 02:22:06 +0000
+Message-ID: <157470.c1025319878@nixpkgs.nixlore.dev>
+In-Reply-To: <157470@nixpkgs.nixlore.dev>
+References: <157470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157440#issuecomment-1025309522
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157470#issuecomment-1025319878
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> limit colorname length to avoid possible DoS
