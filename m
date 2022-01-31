@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zef: 0.13.4 -> 0.13.6
-Date: Mon, 31 Jan 2022 18:04:37 +0000
-Message-ID: <155551.r868231899@nixpkgs.nixlore.dev>
-In-Reply-To: <155551@nixpkgs.nixlore.dev>
-References: <155551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixinsight: init at 1.8.8-12
+Date: Mon, 31 Jan 2022 19:47:43 +0000
+Message-ID: <155159.rc796010245@nixpkgs.nixlore.dev>
+In-Reply-To: <155159.rc791113548@nixpkgs.nixlore.dev>
+References: <155159@nixpkgs.nixlore.dev> <155159.rc791113548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155551#pullrequestreview-868231899
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155159#discussion_r796010245
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/pixinsight/default.nix b/pkgs/applications/graphics/pixinsight/default.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +    "--set QT_ENABLE_HIGHDPI_SCALING 0"
+> +    "--set QT_SCALE_FACTOR 1"
+> +    "--set QT_LOGGING_RULES '*=false'"
+> +    "--set QTWEBENGINEPROCESS_PATH $out/opt/PixInsight/bin/libexec/QtWebEngineProcess"
+> +  ];
+> +  dontWrapQtApps = true;
+> +  postFixup = ''
+> +    wrapProgram $out/opt/PixInsight/bin/PixInsight ${builtins.toString qtWrapperArgs}
 
-LGTM
-
-Result of nixpkgs-review pr 155551 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- zef
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Sounds good :+1:
