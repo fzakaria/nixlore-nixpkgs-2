@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] checkip: update vendorSha256
-Date: Mon, 31 Jan 2022 01:47:53 +0000
-Message-ID: <157471.patch.8f42aca34bc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] cariddi: update vendorSha256
+Date: Mon, 31 Jan 2022 01:47:54 +0000
+Message-ID: <157471.patch.e58cd772c8db@nixpkgs.nixlore.dev>
 In-Reply-To: <157471@nixpkgs.nixlore.dev>
 References: <157471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157471/commits/8f42aca34bc45d2b0e7d508f0d235c064ec42ebd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157471/commits/e58cd772c8dbbaec8c3f2ea514941ebcfa6a94b6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/checkip/default.nix | 2 +-
- pkgs/top-level/all-packages.nix           | 4 +++-
+ pkgs/tools/security/cariddi/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix         | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/checkip/default.nix b/pkgs/tools/networking/checkip/default.nix
-index 73a39c8e544e..82a418d5de91 100644
---- a/pkgs/tools/networking/checkip/default.nix
-+++ b/pkgs/tools/networking/checkip/default.nix
+diff --git a/pkgs/tools/security/cariddi/default.nix b/pkgs/tools/security/cariddi/default.nix
+index 670a03c88810..9f29826808db 100644
+--- a/pkgs/tools/security/cariddi/default.nix
++++ b/pkgs/tools/security/cariddi/default.nix
 @@ -14,7 +14,7 @@ buildGoModule rec {
-     sha256 = "sha256-sSXl2I5vZ8PVLaZWlMl5phcqQ1k1OBy5v+X0O8nHtvw=";
+     sha256 = "sha256-PXQljC9rwlxXQ96fII3EjD4NXu61EMkYvMWqkcJZ4vU=";
    };
  
--  vendorSha256 = "sha256-4XA7B0gmFE52VoKiPLsa0urPS7IdzrTBXuU4wZv/Lag=";
-+  vendorSha256 = "sha256-aiqnJ1PjrwSC6YtixNvyTxgbs8z2radcETNhKHGlPk0=";
+-  vendorSha256 = "sha256-yVfRjUlw90oUsbF2P6pW6FhMXok9ZwcKmAWyTFLI/cY=";
++  vendorSha256 = "sha256-zNUdglsfy6lEV54afCAoigxa3rR0qf/e3+B4PvVRIa4=";
  
-   # Requires network
-   doCheck = false;
+   meta = with lib; {
+     description = "Crawler for URLs and endpoints";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e7da96b95c71..eb64729350b5 100644
+index eb64729350b5..26a143212476 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1479,7 +1479,9 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+@@ -22229,7 +22229,9 @@ with pkgs;
  
--  checkip = callPackage ../tools/networking/checkip { };
-+  checkip = callPackage ../tools/networking/checkip {
+   cachefilesd = callPackage ../os-specific/linux/cachefilesd { };
+ 
+-  cariddi = callPackage ../tools/security/cariddi { };
++  cariddi = callPackage ../tools/security/cariddi {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   ec2-api-tools = callPackage ../tools/virtualization/ec2-api-tools { };
+   checkpolicy = callPackage ../os-specific/linux/checkpolicy { };
  
