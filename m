@@ -1,30 +1,15 @@
-From: "toastal" <toastal@posteo.net>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add matrix for toastal
-Date: Mon, 31 Jan 2022 15:44:27 +0000
-Message-ID: <157531.patch.c22d9ac9226c@nixpkgs.nixlore.dev>
-In-Reply-To: <157531@nixpkgs.nixlore.dev>
-References: <157531@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.10.1_=E2=86=92_1.10.3?=
+Date: Mon, 31 Jan 2022 15:46:54 +0000
+Message-ID: <157421.merged.1643644014@nixpkgs.nixlore.dev>
+In-Reply-To: <157421@nixpkgs.nixlore.dev>
+References: <157421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157531/commits/c22d9ac9226c16a05858ae2985c1e00af1854837
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157421
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 61786ae676ef..ce55ccc92410 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12163,6 +12163,7 @@
-   };
-   toastal = {
-     email = "toastal+nix@posteo.net";
-+    matrix = "@toastal:matrix.org";
-     github = "toastal";
-     githubId = 561087;
-     name = "toastal";
+Merged into master as 268d9105e164eca0f132c170bbb2e97cbe75520e.
