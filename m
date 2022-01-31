@@ -1,33 +1,33 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] php.extensions.sqlsrv: 5.9.0 -> 5.10.0
-Date: Mon, 31 Jan 2022 19:56:35 +0000
-Message-ID: <157578.patch.b8ed9b8f5c7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] php.extensions.pdo_sqlsrv: 5.9.0 -> 5.10.0
+Date: Mon, 31 Jan 2022 19:56:36 +0000
+Message-ID: <157578.patch.bf0de7623b75@nixpkgs.nixlore.dev>
 In-Reply-To: <157578@nixpkgs.nixlore.dev>
 References: <157578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157578/commits/b8ed9b8f5c7f76fedf68231785b51c18e7c371a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157578/commits/bf0de7623b75fd6c1bb05d97b67ac67f6a6cd9c3
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/sqlsrv/default.nix | 4 ++--
+ pkgs/development/php-packages/pdo_sqlsrv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/sqlsrv/default.nix b/pkgs/development/php-packages/sqlsrv/default.nix
-index 37ff1cb187ee..b70b6c3f3d9e 100644
---- a/pkgs/development/php-packages/sqlsrv/default.nix
-+++ b/pkgs/development/php-packages/sqlsrv/default.nix
+diff --git a/pkgs/development/php-packages/pdo_sqlsrv/default.nix b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
+index ab7e6e71fea5..8f47a211e78d 100644
+--- a/pkgs/development/php-packages/pdo_sqlsrv/default.nix
++++ b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
 @@ -3,8 +3,8 @@
  buildPecl {
-   pname = "sqlsrv";
+   pname = "pdo_sqlsrv";
  
 -  version = "5.9.0";
--  sha256 = "1css440b4qrbblmcswd5wdr2v1rjxlj2iicbmvjq9fg81028w40a";
+-  sha256 = "0n4cnkldvyp1lrpj18ky2ii2dcaa51dsmh8cspixm7w76dxl3khg";
 +  version = "5.10.0";
-+  sha256 = "sha256-drPwg6Go8QNYHCG6OkbWyiV76uZyjNFYpkpGq1miJrQ=";
++  sha256 = "sha256-BEa7i/8egvz9mT69dl0dxWcVo+dURT9Dzo6f6EdlESo=";
  
-   buildInputs = [
-     unixODBC
+   internalDeps = [ php.extensions.pdo ];
+ 
