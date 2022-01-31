@@ -1,15 +1,28 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kde-rounded-corners: init at unstable-2021-11-06
-Date: Mon, 31 Jan 2022 09:53:58 +0000
-Message-ID: <144196.c1025556319@nixpkgs.nixlore.dev>
-In-Reply-To: <144196@nixpkgs.nixlore.dev>
-References: <144196@nixpkgs.nixlore.dev>
+Date: Mon, 31 Jan 2022 12:20:44 +0000
+Message-ID: <144196.rc795616805@nixpkgs.nixlore.dev>
+In-Reply-To: <144196.patch.ba40ccec6c9a@nixpkgs.nixlore.dev>
+References: <144196@nixpkgs.nixlore.dev> <144196.patch.ba40ccec6c9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144196#issuecomment-1025556319
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144196#discussion_r795616805
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000  please re-review
+> diff --git a/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix b/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +, extra-cmake-modules
+> +, wrapQtAppsHook
+> +, kwin
+> +, kdelibs4support
+> +, epoxy
+
+```suggestion
+, libepoxy
+```
