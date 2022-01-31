@@ -1,43 +1,61 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proot: 5.2.0 -> 5.3.0
-Date: Mon, 31 Jan 2022 20:23:21 +0000
-Message-ID: <157582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proot: 5.2.0 -> 5.3.0
+Date: Mon, 31 Jan 2022 20:23:22 +0000
+Message-ID: <157582.patch.04b4ecc143e8@nixpkgs.nixlore.dev>
+In-Reply-To: <157582@nixpkgs.nixlore.dev>
+References: <157582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157582/commits/04b4ecc143e8d54112fe41e3ae9ef04e001498af
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/proot-me/proot/releases/tag/v5.3.0
 
 Drop python patch, PR was merged.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157582
-base-commit: 1f3c6c657decbbbf2008d5b201af1719b92d8ba6
+ pkgs/tools/system/proot/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
+index cf5a845827f4..d11cd8382c9e 100644
+--- a/pkgs/tools/system/proot/default.nix
++++ b/pkgs/tools/system/proot/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch
++{ lib, stdenv, fetchFromGitHub
+ , talloc
+ , pkg-config
+ , libarchive
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "proot";
+-  version = "5.2.0";
++  version = "5.3.0";
+ 
+   src = fetchFromGitHub {
+     repo = "proot";
+     owner = "proot-me";
+     rev = "v${version}";
+-    sha256 = "1ir3a7rp9rvpv9i8gjrkr383sqadgl7f9nflcrfg7q05bxapwiws";
++    sha256 = "sha256-89d1a5QBusra0vd3Ph0lQalXrblBwogi6bNgvvpQL+Q=";
+   };
+ 
+   postPatch = ''
+@@ -26,13 +26,6 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ ncurses libarchive talloc ] ++ lib.optional enablePython python3;
+   nativeBuildInputs = [ pkg-config docutils ] ++ lib.optional enablePython swig;
+-  patches = [
+-    # without this patch the package does not build with python>3.7
+-    (fetchpatch {
+-      url = "https://github.com/proot-me/proot/pull/285.patch";
+-      sha256= "1vncq36pr4v0h63fijga6zrwlsb0vb4pj25zxf1ni15ndxv63pxj";
+-    })
+-  ];
+ 
+   enableParallelBuilding = true;
+ 
