@@ -1,23 +1,21 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.11] pythonPackages.brotli: don't use deepClone
-Date: Mon, 31 Jan 2022 20:25:52 +0000
-Message-ID: <157569.r868380035@nixpkgs.nixlore.dev>
-In-Reply-To: <157569@nixpkgs.nixlore.dev>
-References: <157569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.lspsaga-nvim: Switch to actively developed fork
+Date: Mon, 31 Jan 2022 20:37:10 +0000
+Message-ID: <157581.c1026186511@nixpkgs.nixlore.dev>
+In-Reply-To: <157581@nixpkgs.nixlore.dev>
+References: <157581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157569#pullrequestreview-868380035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157581#issuecomment-1026186511
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 157569 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- python3Packages.brotli
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+getting
+```
+error: hash mismatch in fixed-output derivation '/nix/store/vslfkb65n2g4qmk11gphp2vl3mkb80lr-source.drv':
+         specified: sha256-5Y29LUC1cddrX/mwLQoMTWxRcvXHYrgRo+s5IKRx+k4=
+            got:    sha256-JhBnyvuKqP0ddKTUi+oVrfBd4Af/pxW4Goe+DfjB6LE=
+error: 1 dependencies of derivation '/nix/store/a9jd15md5ycy1mwjrncsbvidlc4z9li4-vimplugin-vim-colorschemes-2020-05-15.drv' failed to build
+```
