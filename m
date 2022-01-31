@@ -1,30 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Staging next gnome python
-Date: Mon, 31 Jan 2022 15:39:28 +0000
-Message-ID: <157516.r868036092@nixpkgs.nixlore.dev>
-In-Reply-To: <157516@nixpkgs.nixlore.dev>
-References: <157516@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.opencv should also export the wrapper packages
+Date: Mon, 31 Jan 2022 15:39:50 +0000
+Message-ID: <157397.c1025913135@nixpkgs.nixlore.dev>
+In-Reply-To: <157397@nixpkgs.nixlore.dev>
+References: <157397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157516#pullrequestreview-868036092
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157397#issuecomment-1025913135
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It would probably be easiest to have just a stub setup.py, and just have a meta package which exports the 4 packages built by https://github.com/opencv/opencv-python
 
-LGTM
+`opencv-contrib-python` should be produced only if opencv is built with the contrib extensions. 
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/157516
-
-2 packages failed to build:
-python310Packages.statmake python310Packages.ufo2ft
-
-6 packages built:
-python310Packages.cffsubr python310Packages.ufoLib2 python39Packages.cffsubr python39Packages.statmake python39Packages.ufo2ft python39Packages.ufoLib2
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I guess this would be easier if it is all evaluated from inside opencv package
