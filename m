@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] kubesec: update vendorSha256
-Date: Mon, 31 Jan 2022 18:51:19 +0000
-Message-ID: <157566.patch.8ae22739ea56@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] limesctl: update vendorSha256
+Date: Mon, 31 Jan 2022 18:51:20 +0000
+Message-ID: <157566.patch.a5466037a712@nixpkgs.nixlore.dev>
 In-Reply-To: <157566@nixpkgs.nixlore.dev>
 References: <157566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157566/commits/8ae22739ea5632b6e45c1558be0f5dcb6b24da91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157566/commits/a5466037a7127c224a420d20d858b3d358812473
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/kubesec/default.nix | 2 +-
- pkgs/top-level/all-packages.nix         | 4 +++-
+ pkgs/applications/misc/limesctl/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix             | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/kubesec/default.nix b/pkgs/tools/security/kubesec/default.nix
-index d15fab720f96..001e851912a7 100644
---- a/pkgs/tools/security/kubesec/default.nix
-+++ b/pkgs/tools/security/kubesec/default.nix
-@@ -14,7 +14,7 @@ buildGoModule rec {
-     sha256 = "sha256-z1v+xm0ZWs8F5KtltBSDx9W+xNqRsfvAgQUKgrZa+28=";
+diff --git a/pkgs/applications/misc/limesctl/default.nix b/pkgs/applications/misc/limesctl/default.nix
+index d7f0624ad3f3..eadd6c8db55a 100644
+--- a/pkgs/applications/misc/limesctl/default.nix
++++ b/pkgs/applications/misc/limesctl/default.nix
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     sha256 = "sha256-E6LwNiCykBqjkifUSi6oBWqCEhkRO+03HSKn4p45kh0=";
    };
  
--  vendorSha256 = "sha256-/2u92KvfzbJxJjh1cy9+4AuM5Qw1tK9Hu0xjRs0nhBE=";
-+  vendorSha256 = "sha256-t2GZaLa/Pc/TCjqTNGuLnOFSepExmE2xA8pc9HkUtcs=";
+-  vendorSha256 = "sha256-9MlymY5gM9/K2+7/yTa3WaSIfDJ4gRf33vSCwdIpNqw=";
++  vendorSha256 = "sha256-SzgiWqPuDZuSH8I9im8r+06E085PWyHwLjwxcaoJgQo=";
  
-   # Tests wants to download the kubernetes schema for use with kubeval
-   doCheck = false;
+   subPackages = [ "." ];
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9480424dde0b..6ca51fa849e8 100644
+index 6ca51fa849e8..a1c12595e454 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15130,7 +15130,9 @@ with pkgs;
-     buildGoModule = buildGo117Module;
+@@ -26070,7 +26070,9 @@ with pkgs;
+     withPortAudio = stdenv.isDarwin;
    };
  
--  kubesec = callPackage ../tools/security/kubesec { };
-+  kubesec = callPackage ../tools/security/kubesec {
+-  limesctl = callPackage ../applications/misc/limesctl { };
++  limesctl = callPackage ../applications/misc/limesctl {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   kubespy = callPackage ../applications/networking/cluster/kubespy { };
+   linssid = libsForQt5.callPackage ../applications/networking/linssid { };
  
