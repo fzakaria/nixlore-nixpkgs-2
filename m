@@ -1,44 +1,55 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/slurm: fix startup of slurmd
-Date: Mon, 31 Jan 2022 22:18:33 +0000
-Message-ID: <157598@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] biblatex-check: 1.0.0 -> 1.0.1 (official, patches incl)
+Date: Mon, 31 Jan 2022 22:18:34 +0000
+Message-ID: <157597.patch.b4346e1e2379@nixpkgs.nixlore.dev>
+In-Reply-To: <157597@nixpkgs.nixlore.dev>
+References: <157597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157598
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157597/commits/b4346e1e23793cdb3bbe6e94ce19752160acfb5c
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The Slurmd has started failing to startup on boot due to no networking available and missing spool directory. Both problems should be fixed now.
-Needs back port to 21.11
-
-###### Things done
-* make slurmd depend on network target to ensure basic networking
-  is available on startup. This fixes behaviour  where slurmd fails with "error: get_addr_info: getaddrinfo() failed".
-* Use tmpfiles.d to ensure spool directory exists on start up.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157598
-base-commit: 67cc0b103ab45ca2babb97d96e26d50dd0061644
+ .../typesetting/biblatex-check/default.nix      | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/biblatex-check/default.nix b/pkgs/tools/typesetting/biblatex-check/default.nix
+index 7725e75c27a2..005087087175 100644
+--- a/pkgs/tools/typesetting/biblatex-check/default.nix
++++ b/pkgs/tools/typesetting/biblatex-check/default.nix
+@@ -2,30 +2,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "biblatex-check";
+-  version = "1.0.0";
++  version = "1.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Pezmc";
+     repo = "BibLatex-Check";
+     rev = "v${version}";
+-    sha256 = "sha256-SNftPSwkG8mOddwHJCguyPPOjQ3/tBYFsEUbr0Z7cuk=";
++    sha256 = "sha256-Pe6Ume7vH8WJG2EqOw31g3VYilfFsDBmNHtHcUXxqf0=";
+   };
+ 
+   buildInputs = [ python3 ];
+ 
+-  patches = [
+-    # Merged, but not in tagged release yet
+-    (fetchpatch {
+-      url = "https://github.com/Pezmc/BibLatex-Check/pull/55.patch";
+-      sha256 = "sha256-W2CpYAGrWVYALe55H7Q2GtGiN+6EGU2Y3wLldFo+BAY=";
+-    })
+-    # Submitted
+-    (fetchpatch {
+-      url = "https://github.com/Pezmc/BibLatex-Check/pull/56.patch";
+-      sha256 = "sha256-Xp/8HZHZMjgyl66GlLBNFslo8fVXgUE+VNvy2XHwQC8=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   installPhase = ''
