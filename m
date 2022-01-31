@@ -1,44 +1,48 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samurai: apply upstream CVE fixes (security)
-Date: Mon, 31 Jan 2022 21:51:16 +0000
-Message-ID: <157592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samurai: apply upstream CVE fixes (security) CVE-2021-30218 CVE-2021-30219
+Date: Mon, 31 Jan 2022 21:51:17 +0000
+Message-ID: <157592.patch.a08b85f477ed@nixpkgs.nixlore.dev>
+In-Reply-To: <157592@nixpkgs.nixlore.dev>
+References: <157592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157592/commits/a08b85f477ed3351025b1b57213297271b9eda47
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-CVE-2021-30218: https://nvd.nist.gov/vuln/detail/CVE-2021-30218
-CVE-2021-30219: https://nvd.nist.gov/vuln/detail/CVE-2021-30219
-
-Not used in-tree currently.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157592
-base-commit: 67cc0b103ab45ca2babb97d96e26d50dd0061644
+ .../tools/build-managers/samurai/default.nix      | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/build-managers/samurai/default.nix b/pkgs/development/tools/build-managers/samurai/default.nix
+index 1fb4206d5cec..cd058bfc2632 100644
+--- a/pkgs/development/tools/build-managers/samurai/default.nix
++++ b/pkgs/development/tools/build-managers/samurai/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "samurai";
+@@ -13,6 +13,19 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "DESTDIR=" "PREFIX=${placeholder "out"}" ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-30218.patch";
++      url = "https://github.com/michaelforney/samurai/commit/e84b6d99c85043fa1ba54851ee500540ec206918.patch";
++      sha256 = "sha256-hyndwj6st4rwOJ35Iu0qL12dR5E6CBvsulvR27PYKMw=";
++    })
++    (fetchpatch {
++      name = "CVE-2021-30219.patch";
++      url = "https://github.com/michaelforney/samurai/commit/d2af3bc375e2a77139c3a28d6128c60cd8d08655.patch";
++      sha256 = "sha256-rcdwKjHeq5Oaga9wezdHSg/7ljkynfbnkBc2ciMW5so=";
++    })
++  ];
++
+   meta = with lib; {
+     description = "ninja-compatible build tool written in C";
+     homepage = "https://github.com/michaelforney/samurai";
