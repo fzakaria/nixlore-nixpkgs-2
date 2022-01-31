@@ -1,26 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tablib: 3.1.0 -> 3.2.0
-Date: Mon, 31 Jan 2022 16:57:03 +0000
-Message-ID: <157098.r868142976@nixpkgs.nixlore.dev>
-In-Reply-To: <157098@nixpkgs.nixlore.dev>
-References: <157098@nixpkgs.nixlore.dev>
+Subject: Re: Waybar "wlr/workspaces" module unknown
+Date: Mon, 31 Jan 2022 17:30:35 +0000
+Message-ID: <157101.c1026029409@nixpkgs.nixlore.dev>
+In-Reply-To: <157101@nixpkgs.nixlore.dev>
+References: <157101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157098#pullrequestreview-868142976
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157101#issuecomment-1026029409
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+waybar has to be compiled with the experimental option 
+https://github.com/Alexays/Waybar/blob/9b399ea2bba38cd12fd0e6881dee075870f0fcb4/meson_options.txt#L15
 
-LGTM
-
-Result of nixpkgs-review pr 157098 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- python310Packages.django-tables2
-- python310Packages.tablib
-- python39Packages.django-tables2
-- python39Packages.tablib
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://github.com/Alexays/Waybar/blob/9b399ea2bba38cd12fd0e6881dee075870f0fcb4/src/factory.cpp#L33
