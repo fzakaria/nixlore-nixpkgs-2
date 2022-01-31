@@ -1,24 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pymelcloud: 2.5.6 -> 2.11.0
-Date: Mon, 31 Jan 2022 18:26:00 +0000
-Message-ID: <153446.r868255961@nixpkgs.nixlore.dev>
-In-Reply-To: <153446@nixpkgs.nixlore.dev>
-References: <153446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] [staging] fetchFromGitHub: name source with content intristic to the value
+Date: Mon, 31 Jan 2022 18:47:26 +0000
+Message-ID: <153386.rc795964941@nixpkgs.nixlore.dev>
+In-Reply-To: <153386.patch.2a931126f123@nixpkgs.nixlore.dev>
+References: <153386@nixpkgs.nixlore.dev> <153386.patch.2a931126f123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153446#pullrequestreview-868255961
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386#discussion_r795964941
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+> @@ -287,7 +287,7 @@ in {
+>            # Components that require access to serial devices (/dev/tty*)
+>            # List generated from home-assistant documentation:
+>            #   git clone https://github.com/home-assistant/home-assistant.io/
+> -          #   cd source/_integrations
+> +          #   cd ${src.name}/_integrations
 
-LGTM
-
-Result of nixpkgs-review pr 153446 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.pymelcloud
-- python39Packages.pymelcloud
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Please drop this change.
