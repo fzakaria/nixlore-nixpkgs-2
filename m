@@ -1,41 +1,47 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] buildGoModule packages: update vendorSha256
-Date: Mon, 31 Jan 2022 23:14:29 +0000
-Message-ID: <157605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] symfony-cli: update vendorSha256
+Date: Mon, 31 Jan 2022 23:14:30 +0000
+Message-ID: <157605.patch.c51e6ab6c721@nixpkgs.nixlore.dev>
+In-Reply-To: <157605@nixpkgs.nixlore.dev>
+References: <157605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157605/commits/c51e6ab6c721e90209b6e9b4516a6944204a52aa
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minimizing diff and rebuilds for changing the default `go` in #154059
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157605
-base-commit: 9607743161df247edd8b85f3734955c06795b00b
+ pkgs/development/tools/symfony-cli/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
+index b2da64427cb5..35de1de6ae32 100644
+--- a/pkgs/development/tools/symfony-cli/default.nix
++++ b/pkgs/development/tools/symfony-cli/default.nix
+@@ -3,7 +3,7 @@
+ buildGoModule rec {
+   pname = "symfony-cli";
+   version = "5.2.2";
+-  vendorSha256 = "sha256-/ct1DNSCB1KzajyHWe6guF5iYm5AAEbPunn7xYLw25I=";
++  vendorSha256 = "sha256-i4p9kEe0eT2L4U/DjkWlLVqgGT5ZJaoGyFAoYyxmoyI=";
+ 
+   src = fetchFromGitHub {
+     owner = "symfony-cli";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b4d73f9c8b93..eb6ac7f112ea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15632,7 +15632,9 @@ with pkgs;
+ 
+   swiftformat = callPackage ../development/tools/swiftformat { };
+ 
+-  symfony-cli = callPackage ../development/tools/symfony-cli { };
++  symfony-cli = callPackage ../development/tools/symfony-cli {
++    buildGoModule = buildGo117Module;
++  };
+ 
+   swiftshader = callPackage ../development/libraries/swiftshader { };
+ 
