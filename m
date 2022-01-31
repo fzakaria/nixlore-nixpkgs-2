@@ -1,45 +1,31 @@
-From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/27] haskellPackages.contiguous: unmark as broken
-Date: Mon, 31 Jan 2022 20:45:25 +0000
-Message-ID: <157583.patch.a2c7c9d2ad03@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/27] haskellPackages.git-annex: adjust src hash for 10.20220127
+Date: Mon, 31 Jan 2022 20:45:26 +0000
+Message-ID: <157583.patch.42f558024c56@nixpkgs.nixlore.dev>
 In-Reply-To: <157583@nixpkgs.nixlore.dev>
 References: <157583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157583/commits/a2c7c9d2ad03b650e66266031771ea18e8ec3866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157583/commits/42f558024c56de798e55b231bee4cd71a351fc7e
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It currently builds fine without any modifications.
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index e7dcdcc92220..2abad1832847 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -830,7 +830,6 @@ broken-packages:
-   - ContextAlgebra
-   - context-free-grammar
-   - context-stack
--  - contiguous
-   - contiguous-checked
-   - continue
-   - Contract
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 59b13e0f168c..a09aa177f047 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -65271,8 +65271,6 @@ self: {
-        ];
-        description = "Unified interface for primitive arrays";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "contiguous-checked" = callPackage
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 59d8cb9e77a4..2d599b24e738 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -77,7 +77,7 @@ self: super: {
+       name = "git-annex-${super.git-annex.version}-src";
+       url = "git://git-annex.branchable.com/";
+       rev = "refs/tags/" + super.git-annex.version;
+-      sha256 = "14zzs4j9dpc6rdnna80m0vi7s1awlz0mrmwfh8l4zvglx75avpw5";
++      sha256 = "11idvicisp4wnw15lk7f9fs0kqpssngs1j8f98050f3jrqsccj0j";
+       # delete android and Android directories which cause issues on
+       # darwin (case insensitive directory). Since we don't need them
+       # during the build process, we can delete it to prevent a hash
