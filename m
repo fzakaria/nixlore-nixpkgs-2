@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] llama: update vendorSha256
-Date: Mon, 31 Jan 2022 20:15:10 +0000
-Message-ID: <157580.patch.5a4266fc5d1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] lmp: update vendorSha256
+Date: Mon, 31 Jan 2022 20:15:11 +0000
+Message-ID: <157580.patch.3989afb271fc@nixpkgs.nixlore.dev>
 In-Reply-To: <157580@nixpkgs.nixlore.dev>
 References: <157580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157580/commits/5a4266fc5d1edbd8c24329f186a28e3c27380d2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157580/commits/3989afb271fc3e8f60dedcca414bfe32bb532a99
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/llama/default.nix | 2 +-
- pkgs/top-level/all-packages.nix          | 4 +++-
+ pkgs/tools/security/lmp/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix     | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/llama/default.nix b/pkgs/applications/misc/llama/default.nix
-index 60598afcc4e1..f1822c674116 100644
---- a/pkgs/applications/misc/llama/default.nix
-+++ b/pkgs/applications/misc/llama/default.nix
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     sha256 = "sha256-6Xuwl4IpzbVfJ2MhHeImPFWxL/Y6rhnBExlh64PeGdk=";
+diff --git a/pkgs/tools/security/lmp/default.nix b/pkgs/tools/security/lmp/default.nix
+index 6fd544df20a4..2f7f0283f904 100644
+--- a/pkgs/tools/security/lmp/default.nix
++++ b/pkgs/tools/security/lmp/default.nix
+@@ -14,7 +14,7 @@ buildGoModule rec {
+     sha256 = "sha256-VL/Hp7YaXNcV9JPb3kgRHcdhJJ5p3KHUf3hHbT3gKVk=";
    };
  
--  vendorSha256 = "sha256-J/2R3XhGNmejc3jstJ0NWmJm/a1Re6UK6AuQb5gzh4E=";
-+  vendorSha256 = "sha256-zbfQtTDbVWFVGQyjqlkv3mTvEPkKImzXAIXcmkh4wqk=";
+-  vendorSha256 = "sha256-K3jD+r/JFQH5QeLHatCzTdgiABbmKOd/jR3Di10w6mo=";
++  vendorSha256 = "sha256-3NTaJ/Y3Tc6UGLfYTKjZxAAI43GJyZQ5wQVYbnXHSYc=";
  
    meta = with lib; {
-     description = "Terminal file manager";
+     description = "Scanning and validation toolkit for the Log4J vulnerability";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 06fe59459e87..7314270914f9 100644
+index 7314270914f9..9533165a9057 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18340,7 +18340,9 @@ with pkgs;
+@@ -7583,7 +7583,9 @@ with pkgs;
  
-   libmad = callPackage ../development/libraries/libmad { };
+   liquidctl = with python3Packages; toPythonApplication liquidctl;
  
--  llama = callPackage ../applications/misc/llama { };
-+  llama = callPackage ../applications/misc/llama {
+-  lmp = callPackage ../tools/security/lmp { };
++  lmp = callPackage ../tools/security/lmp {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   malcontent = callPackage ../development/libraries/malcontent { };
+   localtime = callPackage ../tools/system/localtime { };
  
