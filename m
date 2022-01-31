@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicetify-cli: 2.8.4 -> 2.8.5
-Date: Mon, 31 Jan 2022 07:52:40 +0000
-Message-ID: <157491.patch.887369d49d76@nixpkgs.nixlore.dev>
-In-Reply-To: <157491@nixpkgs.nixlore.dev>
-References: <157491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.tali: 40.4 -> 40.5
+Date: Mon, 31 Jan 2022 07:54:25 +0000
+Message-ID: <157483.c1025464014@nixpkgs.nixlore.dev>
+In-Reply-To: <157483@nixpkgs.nixlore.dev>
+References: <157483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157491/commits/887369d49d76e2dd8069e2d00cd4b5547d5e99bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157483#issuecomment-1025464014
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/spicetify-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://gitlab.gnome.org/GNOME/tali/-/compare/40.4...40.5
 
-diff --git a/pkgs/applications/misc/spicetify-cli/default.nix b/pkgs/applications/misc/spicetify-cli/default.nix
-index 3035f74cacd7..539cebedcb63 100644
---- a/pkgs/applications/misc/spicetify-cli/default.nix
-+++ b/pkgs/applications/misc/spicetify-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "spicetify-cli";
--  version = "2.8.4";
-+  version = "2.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "khanhas";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-WsNiMlqr9ya06Urvw/m3yPsGLCTOvYFaO0oNHuVKNTs=";
-+    sha256 = "sha256-cCIlKTHo+LyhIZkN6ncggBvZMwDBgXqDJVAfGWbUtj8=";
-   };
- 
-   vendorSha256 = "sha256-g0RYIVIq4oMXdRZDBDnVYg7ombN5WEo/6O9hChQvOYs=";
+Fixes build with meson-0.61 (remove positional arguments from `i18n.merge_file`).
+Not part of pull request `#157350`, probably related to `#154833`. Launches.
