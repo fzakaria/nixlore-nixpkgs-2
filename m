@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] wtf: update vendorSha256
-Date: Mon, 31 Jan 2022 00:45:07 +0000
-Message-ID: <157466.patch.b271c97a6171@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] yq-go: update vendorSha256
+Date: Mon, 31 Jan 2022 00:45:08 +0000
+Message-ID: <157466.patch.036931da251e@nixpkgs.nixlore.dev>
 In-Reply-To: <157466@nixpkgs.nixlore.dev>
 References: <157466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157466/commits/b271c97a6171938d1becb66736ae68f8620fc735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157466/commits/036931da251eb4f47bdb210dd29435f463986428
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/wtf/default.nix | 2 +-
- pkgs/top-level/all-packages.nix        | 4 +++-
+ pkgs/development/tools/yq-go/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix          | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-index 6fdfe92da253..a012e9ba6981 100644
---- a/pkgs/applications/misc/wtf/default.nix
-+++ b/pkgs/applications/misc/wtf/default.nix
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     sha256 = "0hd5gnydxfncsmm7c58lvhkpnyxknvicc8f58xfh74azf363wcvm";
+diff --git a/pkgs/development/tools/yq-go/default.nix b/pkgs/development/tools/yq-go/default.nix
+index 5d0108083655..b8508860112a 100644
+--- a/pkgs/development/tools/yq-go/default.nix
++++ b/pkgs/development/tools/yq-go/default.nix
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     sha256 = "sha256-1jPYrZgA1Sg8Cvhfd7BULcpePHH/Buczvgu92KrkSg8=";
    };
  
--  vendorSha256 = "1pkdfg042kg3b6m5rf044gz5yg6vp3bbsay1mrrbaysnb3gs51dq";
-+  vendorSha256 = "166dpxli2qyls4b9s0nv9vbwiwkp7jh32lkm35qz6s5w9zp6yjfb";
+-  vendorSha256 = "sha256-5GPSyBWiQZ7Yb//JjPyamqvoeMdhvtuKpzOJZVjSREw=";
++  vendorSha256 = "sha256-samz70Dybu/Xf9+ftgIKgd2pyQcXw6Ybs/0oJN47IFE=";
  
    doCheck = false;
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b39327eb69c8..def4008e510d 100644
+index def4008e510d..dd93bdffcc1d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34244,7 +34244,9 @@ with pkgs;
+@@ -15789,7 +15789,9 @@ with pkgs;
  
-   zimg = callPackage ../development/libraries/zimg { };
+   yq = python3.pkgs.toPythonApplication python3.pkgs.yq;
  
--  wtf = callPackage ../applications/misc/wtf { };
-+  wtf = callPackage ../applications/misc/wtf {
+-  yq-go = callPackage ../development/tools/yq-go { };
++  yq-go = callPackage ../development/tools/yq-go {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   zk-shell = callPackage ../applications/misc/zk-shell { };
+   ytt = callPackage ../development/tools/ytt {};
  
