@@ -1,41 +1,47 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] buildGoModule packages: update vendorSha256
-Date: Mon, 31 Jan 2022 06:55:14 +0000
-Message-ID: <157484@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] erigon: update vendorSha256
+Date: Mon, 31 Jan 2022 06:55:15 +0000
+Message-ID: <157484.patch.c859e844fc97@nixpkgs.nixlore.dev>
+In-Reply-To: <157484@nixpkgs.nixlore.dev>
+References: <157484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157484/commits/c859e844fc9793a56987253be28548a65c61778c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minimizing diff and rebuilds for changing the default `go` in #154059
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157484
-base-commit: 3fc57567860e9d06441ab3b4bb72849b9a4c7aea
+ pkgs/applications/blockchains/erigon.nix | 2 +-
+ pkgs/top-level/all-packages.nix          | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/erigon.nix b/pkgs/applications/blockchains/erigon.nix
+index 41eb1b9ca5e7..56114ed72a83 100644
+--- a/pkgs/applications/blockchains/erigon.nix
++++ b/pkgs/applications/blockchains/erigon.nix
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     sha256 = "0l0w1badhvlh1rgqzvlmy5k7xhb1nf4f5dmhkl935a5ila08aak3";
+   };
+ 
+-  vendorSha256 = "sha256-kA7pOSP4wkzKuFmUqhZmjXJ0ao64cIgZMrQtQ0bQ++U=";
++  vendorSha256 = "sha256-i8BaT9C39tmHU3GGgd0hUB1PHXnoAdNYRIqZA1ggbjQ=";
+   proxyVendor = true;
+ 
+   # Build errors in mdbx when format hardening is enabled:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9c98af3cf4b..75b7583e89fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30337,7 +30337,9 @@ with pkgs;
+ 
+   ergo = callPackage ../applications/blockchains/ergo { };
+ 
+-  erigon = callPackage ../applications/blockchains/erigon.nix { };
++  erigon = callPackage ../applications/blockchains/erigon.nix {
++    buildGoModule = buildGo117Module;
++  };
+ 
+   exodus = callPackage ../applications/blockchains/exodus { };
+ 
