@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] haskellPackages: update stackage and hackage
-Date: Mon, 31 Jan 2022 20:43:56 +0000
-Message-ID: <157026.merged.1643661836@nixpkgs.nixlore.dev>
-In-Reply-To: <157026@nixpkgs.nixlore.dev>
-References: <157026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add headscale module
+Date: Mon, 31 Jan 2022 21:09:45 +0000
+Message-ID: <157046.c1026212250@nixpkgs.nixlore.dev>
+In-Reply-To: <157046@nixpkgs.nixlore.dev>
+References: <157046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157026
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157046#issuecomment-1026212250
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e901f967eac96f2f757f15f70a73b144babd94ef.
+@ofborg eval
