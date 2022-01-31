@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soci: pull in fix for backend search path
-Date: Mon, 31 Jan 2022 18:11:10 +0000
-Message-ID: <157160.c1026064587@nixpkgs.nixlore.dev>
-In-Reply-To: <157160@nixpkgs.nixlore.dev>
-References: <157160@nixpkgs.nixlore.dev>
+Subject: Re: `nix` >= 2.6.0 will not build on darwin systems
+Date: Mon, 31 Jan 2022 22:14:55 +0000
+Message-ID: <157201.c1026265848@nixpkgs.nixlore.dev>
+In-Reply-To: <157201@nixpkgs.nixlore.dev>
+References: <157201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157160#issuecomment-1026064587
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157201#issuecomment-1026265848
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #157551 for `release-21.11`.
+I've managed to get a fix which is up for review in  #157596.
