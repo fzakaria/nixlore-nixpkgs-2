@@ -1,39 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bashplotlib: 2019-01-02 -> 2021-03-31
-Date: Mon, 31 Jan 2022 16:48:27 +0000
-Message-ID: <157542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bashplotlib: 2019-01-02 -> 2021-03-31
+Date: Mon, 31 Jan 2022 16:48:28 +0000
+Message-ID: <157542.patch.11da0e4a52da@nixpkgs.nixlore.dev>
+In-Reply-To: <157542@nixpkgs.nixlore.dev>
+References: <157542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157542/commits/11da0e4a52daa32ae815fd6e39a40a80adb97bab
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157542
-base-commit: 5860e2db4871c1583d603c21fc9bd2ec8e9b08cc
+ pkgs/tools/misc/bashplotlib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/bashplotlib/default.nix b/pkgs/tools/misc/bashplotlib/default.nix
+index 44d7e93355bb..d35d9ebcbcc0 100644
+--- a/pkgs/tools/misc/bashplotlib/default.nix
++++ b/pkgs/tools/misc/bashplotlib/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication {
+   pname = "bashplotlib";
+-  version = "2019-01-02";
++  version = "2021-03-31";
+ 
+   src = fetchFromGitHub {
+     owner = "glamp";
+     repo = "bashplotlib";
+-    rev = "f7533172c4dc912b5accae42edd5c0f655d7468f";
+-    sha256 = "1sifqslvvz2c05spwrl81kcdg792l6jwvfd3ih9q5wjkvkm0plz8";
++    rev = "db4065cfe65c0bf7c530e0e8b9328daf9593ad74";
++    sha256 = "sha256-0S6mgy6k7CcqsDR1kE5xcXGidF1t061e+M+ZuP2Gk3c=";
+   };
+ 
+   # No tests
