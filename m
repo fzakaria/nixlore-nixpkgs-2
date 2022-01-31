@@ -1,15 +1,23 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nautilus-open-any-terminal: init at 0.2.15
-Date: Mon, 31 Jan 2022 19:07:33 +0000
-Message-ID: <157555.c1026111596@nixpkgs.nixlore.dev>
-In-Reply-To: <157555@nixpkgs.nixlore.dev>
-References: <157555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.brotli: don't use deepClone
+Date: Mon, 31 Jan 2022 19:15:32 +0000
+Message-ID: <157225.r868307935@nixpkgs.nixlore.dev>
+In-Reply-To: <157225@nixpkgs.nixlore.dev>
+References: <157225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157555#issuecomment-1026111596
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157225#pullrequestreview-868307935
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `pkgs/desktops/gnome/extensions` folder is for Gnome shell extensions specifically. As far as I can tell, this is not a Gnome extension. Therefore, it is misplaced here. This also explains your issues with UUIDs.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 157225 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- python3Packages.brotli
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
