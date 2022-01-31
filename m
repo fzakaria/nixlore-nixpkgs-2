@@ -1,23 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-panel: 0.5.4 -> 0.5.7
-Date: Mon, 31 Jan 2022 18:04:39 +0000
-Message-ID: <155556.r868231946@nixpkgs.nixlore.dev>
-In-Reply-To: <155556@nixpkgs.nixlore.dev>
-References: <155556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.qdarkstyle: 2.8.1 -> 3.0.3
+Date: Mon, 31 Jan 2022 18:07:32 +0000
+Message-ID: <155859.r868234926@nixpkgs.nixlore.dev>
+In-Reply-To: <155859@nixpkgs.nixlore.dev>
+References: <155859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155556#pullrequestreview-868231946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155859#pullrequestreview-868234926
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
+regressions in electrum related packages
 
-Result of nixpkgs-review pr 155556 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+```
+https://github.com/NixOS/nixpkgs/pull/155859
 
-- nwg-panel
+1 package marked as broken and skipped:
+cq-editor
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+3 packages failed to build:
+electron-cash electrum electrum-ltc
+
+4 packages built:
+python310Packages.qdarkstyle python39Packages.qdarkstyle python39Packages.stytra vorta
+```
