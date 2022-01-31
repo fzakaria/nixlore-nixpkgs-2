@@ -1,12 +1,12 @@
 From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/seafile: add optional seafdav service
-Date: Mon, 31 Jan 2022 05:46:02 +0000
-Message-ID: <152069.rc795356820@nixpkgs.nixlore.dev>
+Date: Mon, 31 Jan 2022 05:46:42 +0000
+Message-ID: <152069.rc795357347@nixpkgs.nixlore.dev>
 In-Reply-To: <152069.rc795344828@nixpkgs.nixlore.dev>
 References: <152069@nixpkgs.nixlore.dev> <152069.rc795344828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152069#discussion_r795356820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152069#discussion_r795357347
 X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++
 > ++__version__ = '7.0.0'
 
-I guess I packaged the pre-release of the next version, but then I'd have to predict what the next version number for seafobj would be.
+Filed an issue upstream for adding setuptools support: https://github.com/haiwen/seafobj/issues/57
