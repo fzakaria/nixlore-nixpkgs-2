@@ -1,41 +1,65 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mat2: fix nautilus-extension
-Date: Mon, 31 Jan 2022 16:53:33 +0000
-Message-ID: <157544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mat2: fix nautilus-extension
+Date: Mon, 31 Jan 2022 16:53:34 +0000
+Message-ID: <157544.patch.aca79695b924@nixpkgs.nixlore.dev>
+In-Reply-To: <157544@nixpkgs.nixlore.dev>
+References: <157544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157544/commits/aca79695b924a4d9c273c019342d1dbe1470f08c
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes #157514
-in my setup the entry is shown two times. Might be related to my setup.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157544
-base-commit: 640c541e4f7dd08021474c2f6e616e2af52537f0
+ pkgs/development/python-modules/mat2/default.nix   |  7 ++++++-
+ .../python-modules/mat2/fix_poppler.patch          | 14 ++++++++++++++
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/mat2/fix_poppler.patch
+
+diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
+index 31bf90f7f0ae..80719e1076b5 100644
+--- a/pkgs/development/python-modules/mat2/default.nix
++++ b/pkgs/development/python-modules/mat2/default.nix
+@@ -47,6 +47,11 @@ buildPythonPackage rec {
+     ./executable-name.patch
+     # hardcode path to mat2 executable
+     ./tests.patch
++    # fix gobject-introspection typelib path for Nautilus extension
++    (substituteAll {
++      src = ./fix_poppler.patch;
++      poppler_path = "${poppler_gi}/lib/girepository-1.0";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -76,7 +81,7 @@ buildPythonPackage rec {
+     install -Dm 444 data/mat2.svg -t "$out/share/icons/hicolor/scalable/apps"
+     install -Dm 444 doc/mat2.1 -t "$out/share/man/man1"
+     install -Dm 444 nautilus/mat2.py -t "$out/share/nautilus-python/extensions"
+-    buildPythonPath "$out $pythonPath"
++    buildPythonPath "$out $pythonPath $propagatedBuildInputs"
+     patchPythonScript "$out/share/nautilus-python/extensions/mat2.py"
+   '' + lib.optionalString dolphinIntegration ''
+     install -Dm 444 dolphin/mat2.desktop -t "$out/share/kservices5/ServiceMenus"
+diff --git a/pkgs/development/python-modules/mat2/fix_poppler.patch b/pkgs/development/python-modules/mat2/fix_poppler.patch
+new file mode 100644
+index 000000000000..02bdbb6345dc
+--- /dev/null
++++ b/pkgs/development/python-modules/mat2/fix_poppler.patch
+@@ -0,0 +1,14 @@
++diff --git a/nautilus/mat2.py b/nautilus/mat2.py
++index 11e6986..5a0e68f 100644
++--- a/nautilus/mat2.py
+++++ b/nautilus/mat2.py
++@@ -22,6 +22,9 @@ import gi
++ gi.require_version('Nautilus', '3.0')
++ gi.require_version('Gtk', '3.0')
++ gi.require_version('GdkPixbuf', '2.0')
+++gi.require_version('GIRepository', '2.0')
+++from gi.repository import GIRepository
+++GIRepository.Repository.prepend_search_path('@poppler_path@')
++ from gi.repository import Nautilus, GObject, Gtk, Gio, GLib, GdkPixbuf
++ 
++ from libmat2 import parser_factory
