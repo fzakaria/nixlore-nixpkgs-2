@@ -1,15 +1,25 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocamlPackages.cpdf hash mismatch
-Date: Mon, 31 Jan 2022 15:07:07 +0000
-Message-ID: <157502.c1025856526@nixpkgs.nixlore.dev>
-In-Reply-To: <157502@nixpkgs.nixlore.dev>
-References: <157502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywlroots: 0.15.3 -> 0.15.4
+Date: Mon, 31 Jan 2022 15:08:21 +0000
+Message-ID: <157494.r867977766@nixpkgs.nixlore.dev>
+In-Reply-To: <157494@nixpkgs.nixlore.dev>
+References: <157494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157502#issuecomment-1025856526
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157494#pullrequestreview-867977766
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that the given hash (the one in `nixpkgs`) corresponds to `cpdf` at commit 4d87a90bdf53aa2268b91aea282100a3485bdd92. Did the author move the tag from this commit to a more recent one?
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 157494 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- python310Packages.pywlroots
+- python39Packages.pywlroots
+- qtile
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
