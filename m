@@ -1,30 +1,24 @@
-From: "Rahul Rameshbabu" <robotrahul123@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-x11: mark legacy_340 as broken if kernel version is greater than 5.4
-Date: Mon, 31 Jan 2022 03:43:33 +0000
-Message-ID: <157475.patch.78125dddd7ed@nixpkgs.nixlore.dev>
-In-Reply-To: <157475@nixpkgs.nixlore.dev>
-References: <157475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-20 -> 7.1.0-22
+Date: Mon, 31 Jan 2022 03:44:13 +0000
+Message-ID: <157474.c1025349715@nixpkgs.nixlore.dev>
+In-Reply-To: <157474@nixpkgs.nixlore.dev>
+References: <157474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157475/commits/78125dddd7ed0d6cfcffac28e0cfe0a623f6ae26
-X-GitHub-Login: Binary-Eater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157474#issuecomment-1025349715
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 157474` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 250ebbb59fdb..ee81876ecafa 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -77,6 +77,7 @@ rec {
-     persistencedSha256 = "1ax4xn3nmxg1y6immq933cqzw6cj04x93saiasdc0kjlv0pvvnkn";
-     useGLVND = false;
- 
-+    broken = with kernel; kernelAtLeast "5.5";
-     patches = [ ./vm_operations_struct-fault.patch ];
-   };
- }
+  6 packages built:
+
+- imagemagick
+- imagemagickBig
+- imagemagick_light
+- perlPackages.ImageMagick
+- python38.pkgs.Wand
+- python39.pkgs.Wand
