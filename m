@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] corerad: update vendorSha256
-Date: Mon, 31 Jan 2022 04:30:03 +0000
-Message-ID: <157478.patch.4a055eb2ed52@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] dalfox: update vendorSha256
+Date: Mon, 31 Jan 2022 04:30:04 +0000
+Message-ID: <157478.patch.43146a711ad0@nixpkgs.nixlore.dev>
 In-Reply-To: <157478@nixpkgs.nixlore.dev>
 References: <157478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157478/commits/4a055eb2ed5271f1aeda44182cd3cc729d28ebf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157478/commits/43146a711ad04275c673d7d752594aabbe42ec12
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/corerad/default.nix | 2 +-
- pkgs/top-level/all-packages.nix           | 4 +++-
+ pkgs/tools/security/dalfox/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix        | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
-index 81fe5cacda25..92ac3c8dc09f 100644
---- a/pkgs/tools/networking/corerad/default.nix
-+++ b/pkgs/tools/networking/corerad/default.nix
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     sha256 = "0sf2r4q57hwdakv0b4skn76b0xy7bwj2j9rpj6frs5fkk6gsi6sm";
+diff --git a/pkgs/tools/security/dalfox/default.nix b/pkgs/tools/security/dalfox/default.nix
+index 2919354db4ec..ebbdd9882b70 100644
+--- a/pkgs/tools/security/dalfox/default.nix
++++ b/pkgs/tools/security/dalfox/default.nix
+@@ -14,7 +14,7 @@ buildGoModule rec {
+     sha256 = "sha256-QSIaqHUNsVpb1qbQLIxxjoDH1DMM1XpXxWZtImMV1yM=";
    };
  
--  vendorSha256 = "123f9y1pfayfd5amkw5b8jzi8dbn7a16kbf7lzbmw69c1gj4gx9z";
-+  vendorSha256 = "0mbzbgd53mdmq2jpg845mmphb894l6di0ds53n6r3sv777k00sgh";
+-  vendorSha256 = "sha256-QtSWlGsbCxLpb4+TZgV0/wfSb5flGG3qHquO2maIOKU=";
++  vendorSha256 = "sha256-F0uIV4T/dCqPY/gsSOrzJTxFGlDh9NfxKhJxrftj0Lo=";
  
-   doCheck = false;
- 
+   meta = with lib; {
+     description = "Tool for analysing parameter and XSS scanning";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 118743cb6bc4..3d7418ac0a88 100644
+index 3d7418ac0a88..7167a0e13a68 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22276,7 +22276,9 @@ with pkgs;
+@@ -31857,7 +31857,9 @@ with pkgs;
  
-   coredns = callPackage ../servers/dns/coredns { };
+   conglomerate = callPackage ../applications/science/biology/conglomerate { };
  
--  corerad = callPackage ../tools/networking/corerad { };
-+  corerad = callPackage ../tools/networking/corerad {
+-  dalfox = callPackage ../tools/security/dalfox { };
++  dalfox = callPackage ../tools/security/dalfox {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   cpufrequtils = callPackage ../os-specific/linux/cpufrequtils { };
+   dcm2niix = callPackage ../applications/science/biology/dcm2niix { };
  
