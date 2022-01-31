@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] erigon: update vendorSha256
-Date: Mon, 31 Jan 2022 06:55:15 +0000
-Message-ID: <157484.patch.c859e844fc97@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] evans: update vendorSha256
+Date: Mon, 31 Jan 2022 06:55:16 +0000
+Message-ID: <157484.patch.1ec1fcaaf95f@nixpkgs.nixlore.dev>
 In-Reply-To: <157484@nixpkgs.nixlore.dev>
 References: <157484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157484/commits/c859e844fc9793a56987253be28548a65c61778c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157484/commits/1ec1fcaaf95fed054af2119d6c86f77f02c6e6f9
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/erigon.nix | 2 +-
+ pkgs/development/tools/evans/default.nix | 2 +-
  pkgs/top-level/all-packages.nix          | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/erigon.nix b/pkgs/applications/blockchains/erigon.nix
-index 41eb1b9ca5e7..56114ed72a83 100644
---- a/pkgs/applications/blockchains/erigon.nix
-+++ b/pkgs/applications/blockchains/erigon.nix
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     sha256 = "0l0w1badhvlh1rgqzvlmy5k7xhb1nf4f5dmhkl935a5ila08aak3";
-   };
+diff --git a/pkgs/development/tools/evans/default.nix b/pkgs/development/tools/evans/default.nix
+index 4648942d709b..29dadf243043 100644
+--- a/pkgs/development/tools/evans/default.nix
++++ b/pkgs/development/tools/evans/default.nix
+@@ -13,7 +13,7 @@ buildGoModule rec {
  
--  vendorSha256 = "sha256-kA7pOSP4wkzKuFmUqhZmjXJ0ao64cIgZMrQtQ0bQ++U=";
-+  vendorSha256 = "sha256-i8BaT9C39tmHU3GGgd0hUB1PHXnoAdNYRIqZA1ggbjQ=";
-   proxyVendor = true;
+   subPackages = [ "." ];
  
-   # Build errors in mdbx when format hardening is enabled:
+-  vendorSha256 = "sha256-bFTmr/xQ12cboH1MGvHDUpLM0dMkxMeLgwG0VbhMEnc=";
++  vendorSha256 = "sha256-ICGnjI9sFwt81rZCnap/rggfSs4+pZNmLouoTY7CYKw=";
+ 
+   meta = with lib; {
+     description = "More expressive universal gRPC client";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a9c98af3cf4b..75b7583e89fd 100644
+index 75b7583e89fd..c8a7a7652f8f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30337,7 +30337,9 @@ with pkgs;
+@@ -325,7 +325,9 @@ with pkgs;
  
-   ergo = callPackage ../applications/blockchains/ergo { };
+   eclipse-mat = callPackage ../development/tools/eclipse-mat { };
  
--  erigon = callPackage ../applications/blockchains/erigon.nix { };
-+  erigon = callPackage ../applications/blockchains/erigon.nix {
+-  evans = callPackage ../development/tools/evans { };
++  evans = callPackage ../development/tools/evans {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   exodus = callPackage ../applications/blockchains/exodus { };
+   firefly-desktop = callPackage ../applications/misc/firefly-desktop { };
  
