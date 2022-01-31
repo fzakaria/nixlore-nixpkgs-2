@@ -1,19 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.4.3 -> 2.4.4
-Date: Mon, 31 Jan 2022 22:49:29 +0000
-Message-ID: <157586.r868505723@nixpkgs.nixlore.dev>
-In-Reply-To: <157586@nixpkgs.nixlore.dev>
-References: <157586@nixpkgs.nixlore.dev>
+Subject: Disk Quotas
+Date: Mon, 31 Jan 2022 23:06:45 +0000
+Message-ID: <157603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157586#pullrequestreview-868505723
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157603
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Build tested on x86_64.
+We would like to define disk quotas:
+https://www.linux.com/news/implementing-quotas-restrict-disk-space-usage/
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+I can implement it, but I just want to get some feedback on the idea before I make a PR, to make sure it's a good idea.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/157603
