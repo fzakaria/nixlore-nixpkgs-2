@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pdfstudio: added function for creating src url
-Date: Mon, 31 Jan 2022 20:13:37 +0000
-Message-ID: <156635.merged.1643660017@nixpkgs.nixlore.dev>
-In-Reply-To: <156635@nixpkgs.nixlore.dev>
-References: <156635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hello: 2.10 -> 2.12
+Date: Mon, 31 Jan 2022 20:58:43 +0000
+Message-ID: <156591.c1026202874@nixpkgs.nixlore.dev>
+In-Reply-To: <156591@nixpkgs.nixlore.dev>
+References: <156591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156635
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156591#issuecomment-1026202874
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f3c6c657decbbbf2008d5b201af1719b92d8ba6.
+2.12 release fully fixed musl tests.
