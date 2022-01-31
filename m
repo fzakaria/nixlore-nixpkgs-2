@@ -1,15 +1,21 @@
-From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclear: 0.6.6 -> 0.6.17
-Date: Mon, 31 Jan 2022 21:14:57 +0000
-Message-ID: <157251.c1026216649@nixpkgs.nixlore.dev>
-In-Reply-To: <157251@nixpkgs.nixlore.dev>
-References: <157251@nixpkgs.nixlore.dev>
+Subject: Re: Alsamixer broken in nixos-unstable
+Date: Mon, 31 Jan 2022 21:24:22 +0000
+Message-ID: <157442.c1026225546@nixpkgs.nixlore.dev>
+In-Reply-To: <157442@nixpkgs.nixlore.dev>
+References: <157442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157251#issuecomment-1026216649
-X-GitHub-Login: jakobneufeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157442#issuecomment-1026225546
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe, we should talk with upstream nuclear js. Maybe  some dependencies are missing. The error is cryptic. I have to go, but when I come back, I am happy to continue working on this issue.
+Welp after diving through alsa sources ("how did this ever work??" etc.), finally figured out it's related to a patch we removed (and more to the story).
+
+See: #157352 for a proposed fix.
+
+#154276 is where the patch was removed, but didn't remove the bits that relied upon setting "libs." in asoundrc (search our tree for `libs.` to see what I mean-- the PR above removes them for pulseaudio and other places (pulse, jack, pipewire, I think)).
+
+Hmm.
