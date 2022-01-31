@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.bufferize-vim: init
-Date: Sun, 30 Jan 2022 00:13:40 +0000
-Message-ID: <148130.c1025012903@nixpkgs.nixlore.dev>
-In-Reply-To: <148130@nixpkgs.nixlore.dev>
-References: <148130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11_vulkan_beta: 455.46.04 -> 470.62.13
+Date: Mon, 31 Jan 2022 02:29:02 +0000
+Message-ID: <148274.c1025322976@nixpkgs.nixlore.dev>
+In-Reply-To: <148274@nixpkgs.nixlore.dev>
+References: <148274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148130#issuecomment-1025012903
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148274#issuecomment-1025322976
+X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try again with `--proc 1` (it's the number of parallel jobs, the lower, the less likely you will hit issues )
+Any reason not to go to `470.62.22` with Vulkan 1.3 support, to update this review?
+
+https://developer.nvidia.com/vulkan-driver
