@@ -1,17 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/maintainer-list.nix: remove algorith
-Date: Mon, 31 Jan 2022 20:25:48 +0000
-Message-ID: <157400.r868379963@nixpkgs.nixlore.dev>
-In-Reply-To: <157400@nixpkgs.nixlore.dev>
-References: <157400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: 0.6.6 -> 0.6.17
+Date: Mon, 31 Jan 2022 20:41:42 +0000
+Message-ID: <157251.c1026190193@nixpkgs.nixlore.dev>
+In-Reply-To: <157251@nixpkgs.nixlore.dev>
+References: <157251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157400#pullrequestreview-868379963
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157251#issuecomment-1026190193
+X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+I will add that
