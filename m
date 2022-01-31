@@ -1,52 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bash_5: 5.1p12 -> 5.1p16
-Date: Mon, 31 Jan 2022 17:30:19 +0000
-Message-ID: <157549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bash_5: 5.1p12 -> 5.1p16
+Date: Mon, 31 Jan 2022 17:30:20 +0000
+Message-ID: <157549.patch.8086fe56e04f@nixpkgs.nixlore.dev>
+In-Reply-To: <157549@nixpkgs.nixlore.dev>
+References: <157549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157549/commits/8086fe56e04fe8051abb8005a5d2671e0f4a8b39
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://ftp.gnu.org/gnu/bash/bash-5.1-patches/bash51-013
 https://ftp.gnu.org/gnu/bash/bash-5.1-patches/bash51-014
 https://ftp.gnu.org/gnu/bash/bash-5.1-patches/bash51-015
 https://ftp.gnu.org/gnu/bash/bash-5.1-patches/bash51-016
-
-p14 is maybe a security issue?
-(out-of-bounds-read, but no mention of security implications AFAICT)
-
-Mass-rebuild of all the things, so merge thoughtfully please :).
-
-(as a result, testing 'bash_5' builds means this gets us at least
-through stdenv bootstrap)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157549
-base-commit: 69382d41d5dbda63b7ed045c47ff368ec2d0063c
+ pkgs/shells/bash/bash-5.1-patches.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/shells/bash/bash-5.1-patches.nix b/pkgs/shells/bash/bash-5.1-patches.nix
+index e6e9461bcbef..41eb92710588 100644
+--- a/pkgs/shells/bash/bash-5.1-patches.nix
++++ b/pkgs/shells/bash/bash-5.1-patches.nix
+@@ -13,4 +13,8 @@ patch: [
+ (patch "010" "0amfmvbzsand7bdypylkjdpcp88fa3cplfshn7vyzv2ff2rdgj52")
+ (patch "011" "0yq24abb4fzfxqnwl20b330sxl9lr9ds0nc4yi30f81l94b1y6aq")
+ (patch "012" "165bff97ffih49vfs4mkr5w3z5gn1w6zfyrf773iajkw6v48kw8h")
++(patch "013" "1bfmgv3lagbk3aq9a831d29xv7jz4sjq7jhn9hq89limyinvdb67")
++(patch "014" "1l43dw4kpddn7l41i8wmj406z9abxky1wb3rk8krcys33g4f0kka")
++(patch "015" "1w40vzadzx019v0zhs4q6yqycrk04x1k8xs6qb73vk7ny4p6jdqv")
++(patch "016" "0krqqljz4bkp9wrdnwfx51bxkb8rkwf8ivc93as1znx5fr7i96c8")
+ ]
