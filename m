@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddccontrol-db: 20210812 -> 20220119
-Date: Mon, 31 Jan 2022 17:21:04 +0000
-Message-ID: <156440.r868176585@nixpkgs.nixlore.dev>
-In-Reply-To: <156440@nixpkgs.nixlore.dev>
-References: <156440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: 0.6.2 -> 0.6.4
+Date: Mon, 31 Jan 2022 17:21:19 +0000
+Message-ID: <156455.r868177069@nixpkgs.nixlore.dev>
+In-Reply-To: <156455@nixpkgs.nixlore.dev>
+References: <156455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156440#pullrequestreview-868176585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156455#pullrequestreview-868177069
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 156440 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 156455 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- ddccontrol
-- ddccontrol-db
+- earthly
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
