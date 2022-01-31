@@ -1,60 +1,41 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] txr: 231 -> 273
-Date: Mon, 31 Jan 2022 19:43:01 +0000
-Message-ID: <157572.patch.95410d059f9d@nixpkgs.nixlore.dev>
-In-Reply-To: <157572@nixpkgs.nixlore.dev>
-References: <157572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyisy: 3.0.1 -> 3.0.2
+Date: Mon, 31 Jan 2022 19:46:28 +0000
+Message-ID: <157573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157572/commits/95410d059f9d0dc8bf0540cf811043f66551ba04
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157573
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixup tests:
-  * keep 017 tests (after fixing),
-  * drop chmod test due to sticky bit failure
----
- pkgs/tools/misc/txr/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/txr/default.nix b/pkgs/tools/misc/txr/default.nix
-index d5a37e2e67f0..d8ba08611207 100644
---- a/pkgs/tools/misc/txr/default.nix
-+++ b/pkgs/tools/misc/txr/default.nix
-@@ -1,12 +1,12 @@
--{ lib, stdenv, fetchurl, bison, flex, libffi }:
-+{ lib, stdenv, fetchurl, bison, flex, libffi, coreutils }:
- 
- stdenv.mkDerivation rec {
-   pname = "txr";
--  version = "231";
-+  version = "273";
- 
-   src = fetchurl {
-     url = "http://www.kylheku.com/cgit/txr/snapshot/${pname}-${version}.tar.bz2";
--    sha256 = "0mcglb84zfmrai2bcdg9j0ck8jp8h7ii2rf4m38yjggy0dvii2lc";
-+    sha256 = "sha256-l0o60NktIsKn720kO8xzySQBMAVrfYhhWZ8L5K8QrUg=";
-   };
- 
-   nativeBuildInputs = [ bison flex ];
-@@ -17,8 +17,16 @@ stdenv.mkDerivation rec {
-   doCheck = true;
-   checkTarget = "tests";
- 
--  # Remove failing test-- mentions 'usr/bin' so probably related :)
--  preCheck = "rm -rf tests/017";
-+  postPatch = ''
-+    # Fixup references to /usr/bin in tests
-+    substituteInPlace tests/017/realpath.tl --replace /usr/bin /bin
-+    substituteInPlace tests/017/realpath.expected --replace /usr/bin /bin
-+
-+    substituteInPlace tests/018/process.tl --replace /usr/bin/env ${lib.getBin coreutils}/bin/env
-+  '';
-+
-+  # Remove failing tests -- 018/chmod tries setting sticky bit
-+  preCheck = "rm -rf tests/018/chmod*";
- 
-   postInstall = ''
-     d=$out/share/vim-plugins/txr
+###### Motivation for this change
+https://github.com/automicus/PyISY/releases/tag/v3.0.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157573
+base-commit: 5075fd13e601b8d60fe5769bab9b1269865fe026
