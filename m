@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] bazel-remote: update vendorSha256
-Date: Mon, 31 Jan 2022 01:47:46 +0000
-Message-ID: <157471.patch.ed614ae527c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] buildpack: update vendorSha256
+Date: Mon, 31 Jan 2022 01:47:47 +0000
+Message-ID: <157471.patch.a379d854a60d@nixpkgs.nixlore.dev>
 In-Reply-To: <157471@nixpkgs.nixlore.dev>
 References: <157471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157471/commits/ed614ae527c349a049393c1069146b8f49982937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157471/commits/a379d854a60d1f3776213efab15da282325cea21
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/bazel/bazel-remote/default.nix       | 2 +-
- pkgs/top-level/all-packages.nix                               | 4 +++-
+ pkgs/development/tools/buildpack/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix              | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
-index 9c64b4a078c9..dd3b2ae2bf26 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
-@@ -14,7 +14,7 @@ buildGoModule rec {
-     sha256 = "sha256-3ZN/SCTQ5k0X4cqnrpp8Yt1QDnYkT2RbMLKpDfdWaxk=";
+diff --git a/pkgs/development/tools/buildpack/default.nix b/pkgs/development/tools/buildpack/default.nix
+index c10e5e7f459b..ea3968c38415 100644
+--- a/pkgs/development/tools/buildpack/default.nix
++++ b/pkgs/development/tools/buildpack/default.nix
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     sha256 = "sha256-dtDciyQyTYhgYwqRCcxV0kAbPMl3KXhDM0BelPTWymA=";
    };
  
--  vendorSha256 = "sha256-XBsYSA0i0q/mp8sQh9h//pjs+TbEDc7UIdNU24/Qemo=";
-+  vendorSha256 = "sha256-UhES+jJil6+JmGH27p/LC/b5rZfHC4RIjA9nCFeB7Ao=";
+-  vendorSha256 = "sha256-mIXt3rWXQ6lVbV4hT7KRK7VZ4iFuDX6kZjgoE1WvJxI=";
++  vendorSha256 = "sha256-0BvZ7xLOr7htp3HVgRt3CzCxx2P62RXKhbzbWtGMLc0=";
  
-   doCheck = false;
+   nativeBuildInputs = [ installShellFiles ];
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b39327eb69c8..8acc06171d55 100644
+index 8acc06171d55..41e63a5e3b62 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14277,7 +14277,9 @@ with pkgs;
-   buildozer = bazel-buildtools;
-   unused_deps = bazel-buildtools;
+@@ -2352,7 +2352,9 @@ with pkgs;
+     asciidoc = asciidoc-full;
+   };
  
--  bazel-remote = callPackage ../development/tools/build-managers/bazel/bazel-remote { };
-+  bazel-remote = callPackage ../development/tools/build-managers/bazel/bazel-remote {
+-  buildpack = callPackage ../development/tools/buildpack { };
++  buildpack = callPackage ../development/tools/buildpack {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   bazel-watcher = callPackage ../development/tools/bazel-watcher { };
+   bottom-rs = callPackage ../tools/misc/bottom-rs { };
  
