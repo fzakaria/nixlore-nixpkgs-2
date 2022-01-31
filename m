@@ -1,22 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mat2: fix nautilus-extension
-Date: Mon, 31 Jan 2022 17:17:26 +0000
-Message-ID: <157544.rc795891132@nixpkgs.nixlore.dev>
-In-Reply-To: <157544.patch.aca79695b924@nixpkgs.nixlore.dev>
-References: <157544@nixpkgs.nixlore.dev> <157544.patch.aca79695b924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] virtiofsd: init at 1.0.0
+Date: Mon, 31 Jan 2022 17:20:44 +0000
+Message-ID: <157545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157544#discussion_r795891132
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157545
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-> @@ -47,6 +47,11 @@ buildPythonPackage rec {
->      ./executable-name.patch
->      # hardcode path to mat2 executable
->      ./tests.patch
-> +    # fix gmenu path
+Bot-based backport to `release-21.11`, triggered by a label in #155770.
 
-Comment should be updated to something “Fix gobject-introspection typelib path for Nautilus extension”
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157545
+base-commit: 17f073ee6b61d2afcd2a3ce5c4e360436f68bef4
