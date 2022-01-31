@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nameparser: 1.1.0 -> 1.1.1
-Date: Mon, 31 Jan 2022 15:36:18 +0000
-Message-ID: <157343.r868031505@nixpkgs.nixlore.dev>
-In-Reply-To: <157343@nixpkgs.nixlore.dev>
-References: <157343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Staging next gnome python
+Date: Mon, 31 Jan 2022 15:39:28 +0000
+Message-ID: <157516.r868036092@nixpkgs.nixlore.dev>
+In-Reply-To: <157516@nixpkgs.nixlore.dev>
+References: <157516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157343#pullrequestreview-868031505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157516#pullrequestreview-868036092
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,15 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 157343 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/157516
 
-- python310Packages.nameparser
-- python39Packages.nameparser
+2 packages failed to build:
+python310Packages.statmake python310Packages.ufo2ft
+
+6 packages built:
+python310Packages.cffsubr python310Packages.ufoLib2 python39Packages.cffsubr python39Packages.statmake python39Packages.ufo2ft python39Packages.ufoLib2
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
