@@ -1,15 +1,15 @@
-From: "liketechnik" <liketechnik@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: influxdb service (collectd) broken due to unsupported xen versions
-Date: Mon, 31 Jan 2022 16:53:54 +0000
-Message-ID: <157543.c1025991679@nixpkgs.nixlore.dev>
-In-Reply-To: <157543@nixpkgs.nixlore.dev>
-References: <157543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio: 3.10.0.0 -> 3.10.1.0
+Date: Mon, 31 Jan 2022 17:01:49 +0000
+Message-ID: <157307.merged.1643648509@nixpkgs.nixlore.dev>
+In-Reply-To: <157307@nixpkgs.nixlore.dev>
+References: <157307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157543#issuecomment-1025991679
-X-GitHub-Login: liketechnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157307
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to mention: I was impacted by this due to my use of influxdb, *the breakage itself lies in the collectd package*, which depends on xen for some plugin.
+Merged into master as 3e222babfa5180a4209ae987c02ba22674ab3f26.
