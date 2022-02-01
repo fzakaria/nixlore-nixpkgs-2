@@ -1,33 +1,24 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux_latest-libre: 18517 -> 18583
-Date: Tue, 01 Feb 2022 18:53:56 +0000
-Message-ID: <157736.patch.d20dc29827f4@nixpkgs.nixlore.dev>
-In-Reply-To: <157736@nixpkgs.nixlore.dev>
-References: <157736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.22.1 -> 3.22.2
+Date: Tue, 01 Feb 2022 18:54:37 +0000
+Message-ID: <157671.r869660061@nixpkgs.nixlore.dev>
+In-Reply-To: <157671@nixpkgs.nixlore.dev>
+References: <157671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157736/commits/d20dc29827f425a3fb5302f6ff07873db31fa99b
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157671#pullrequestreview-869660061
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 4d078e45fe23..592933a6b9db 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "18517";
--    sha256 = "1i4gppn3lyi3aqzscrdhm2dsvfa84xqhymcc468sakn9in3g85gg";
-+    rev = "18583";
-+    sha256 = "01h3mvj36b3wnkjm932ya5prsyfw7fszifdb9bvqwrd2ggawxng9";
-   }
- , ...
- }:
+LGTM
+
+Result of nixpkgs-review pr 157671 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- blender
+- llvm
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
