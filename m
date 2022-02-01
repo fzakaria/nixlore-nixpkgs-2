@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.11] containerd: 1.5.7 -> 1.5.9 (security)
-Date: Tue, 01 Feb 2022 08:11:01 +0000
-Message-ID: <157541.merged.1643703061@nixpkgs.nixlore.dev>
-In-Reply-To: <157541@nixpkgs.nixlore.dev>
-References: <157541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otpauth: 0.4.0 -> 0.4.2
+Date: Tue, 01 Feb 2022 08:12:44 +0000
+Message-ID: <157390.merged.1643703164@nixpkgs.nixlore.dev>
+In-Reply-To: <157390@nixpkgs.nixlore.dev>
+References: <157390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157541
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157390
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as fb8e0a822877acce55446297de8fb8c4d0d8435f.
+Merged into master as 91e5176566cfe33ffe4f4f0535da7fd1acd17c62.
