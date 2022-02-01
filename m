@@ -1,41 +1,47 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hugo: Update to go 1.17 and regenerate the module hash.
-Date: Tue, 01 Feb 2022 06:01:16 +0000
-Message-ID: <157647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hugo: Update to go 1.17 and regenerate the module hash.
+Date: Tue, 01 Feb 2022 06:01:17 +0000
+Message-ID: <157647.patch.ad1ac8fc23ca@nixpkgs.nixlore.dev>
+In-Reply-To: <157647@nixpkgs.nixlore.dev>
+References: <157647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157647/commits/ad1ac8fc23ca6c25709725fc9b7eefed5631cfc1
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This helps unblock the go1.16 to go1.17 migration (and helps us get in better shape before we have to do it again with go1.18).
-#144667
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157647
-base-commit: 33132bd705255d74e6a0a5b8b4bd3f25e52cb2c7
+ pkgs/applications/misc/hugo/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix         | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
+index 264b4ba53dd8..5bb7dcae614a 100644
+--- a/pkgs/applications/misc/hugo/default.nix
++++ b/pkgs/applications/misc/hugo/default.nix
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     sha256 = "sha256-rzAt6jGj1MJ5AvkEKjAH91mKnUcLOPgHgiDkzkdibks=";
+   };
+ 
+-  vendorSha256 = "sha256-ftA7ktZ6dEownEwJC4tK5/V3fl8toACiFiq9xTa7NE4=";
++  vendorSha256 = "sha256-ar5ctfKjqUuEM0mSygoQQFMgj0RURlvQu10dsCtGu3o=";
+ 
+   doCheck = false;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f873f0293d6f..a317b0f2d342 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26366,7 +26366,9 @@ with pkgs;
+ 
+   haunt = callPackage ../applications/misc/haunt { };
+ 
+-  hugo = callPackage ../applications/misc/hugo { };
++  hugo = callPackage ../applications/misc/hugo {
++    buildGoModule = buildGo117Module;
++  };
+ 
+   go-org = callPackage ../applications/misc/go-org { };
+ 
