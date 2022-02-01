@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mfsch" <mfsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [21.11] Pantheon 6.1 backports 2022-01-25
-Date: Tue, 01 Feb 2022 08:19:22 +0000
-Message-ID: <156723.merged.1643703562@nixpkgs.nixlore.dev>
-In-Reply-To: <156723@nixpkgs.nixlore.dev>
-References: <156723@nixpkgs.nixlore.dev>
+Subject: Re: NixOS update fails with empty `/etc/dbus-1/system.conf`
+Date: Tue, 01 Feb 2022 10:00:58 +0000
+Message-ID: <156894.c1026663356@nixpkgs.nixlore.dev>
+In-Reply-To: <156894@nixpkgs.nixlore.dev>
+References: <156894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156723
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156894#issuecomment-1026663356
+X-GitHub-Login: mfsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as fb584c7cb212e4849a44f73bfd6b5a234557dce9.
+Looks like everything is working again with `0f316e4d72d`.
