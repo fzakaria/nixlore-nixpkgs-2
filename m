@@ -1,29 +1,34 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vengi-tools: 0.0.14 -> 0.0.17 and related changes
-Date: Tue, 01 Feb 2022 16:40:53 +0000
-Message-ID: <156334.rc796787512@nixpkgs.nixlore.dev>
-In-Reply-To: <156334.rc796761711@nixpkgs.nixlore.dev>
-References: <156334@nixpkgs.nixlore.dev> <156334.rc796761711@nixpkgs.nixlore.dev>
+Date: Tue, 01 Feb 2022 16:50:44 +0000
+Message-ID: <156334.c1027055377@nixpkgs.nixlore.dev>
+In-Reply-To: <156334@nixpkgs.nixlore.dev>
+References: <156334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156334#discussion_r796787512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156334#issuecomment-1027055377
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/vengi-tools/test-voxconvert-roundtrip.nix b/pkgs/applications/graphics/vengi-tools/test-voxconvert-roundtrip.nix
-> @@ -1,15 +0,0 @@
-> [...]
-> -stdenv.mkDerivation {
-> -  name = "vengi-tools-test-voxconvert-roundtrip";
-> -  meta.timeout = 10;
-> -  buildCommand = ''
-> -    ${vengi-tools}/bin/vengi-voxconvert ${vengi-tools}/share/vengi-voxedit/chr_knight.qb chr_knight.vox
-> -    ${vengi-tools}/bin/vengi-voxconvert chr_knight.vox chr_knight.qb
-> -    ${vengi-tools}/bin/vengi-voxconvert chr_knight.qb chr_knight1.vox
-> -    diff chr_knight.vox chr_knight1.vox
+> > configure: error: CoreServices.h header file not found
+> 
+> weird... I did put it in buildInputs. I can't debug this further though. I don't have a mac.
 
-Ok, sounds like it could be fixed if the test data is already ordered maybe?
+Wild guess.
+Maybe you need
 
-That's fine for me :smile: if the communication about the roundtrip test failure is public, feel free to link an issue or so in a comment in the derivation test attribute, if not no worries.
+```
+  cmakeFlags = lib.optionals stdenv.isDarwin [
+    "-DCORESERVICES_LIB=${CoreServices}"
+  ];
+```
+or
+```
+  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin [
+    "-framework CoreServices"
+  ];
+```
+
+But tbh I don't understand it either.
