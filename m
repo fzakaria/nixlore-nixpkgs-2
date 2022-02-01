@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/15]_=F0=9F=8F=A1_home-assistant:_spring_cleaning?=
-Date: Tue, 01 Feb 2022 20:40:54 +0000
-Message-ID: <157213.rc796996855@nixpkgs.nixlore.dev>
-In-Reply-To: <157213.rc796222096@nixpkgs.nixlore.dev>
-References: <157213@nixpkgs.nixlore.dev> <157213.rc796222096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-panel: fix wrongly shown version number and remove manual packaging (closes #157005)
+Date: Tue, 01 Feb 2022 21:03:03 +0000
+Message-ID: <157147.c1027283889@nixpkgs.nixlore.dev>
+In-Reply-To: <157147@nixpkgs.nixlore.dev>
+References: <157147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213#discussion_r796996855
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157147#issuecomment-1027283889
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-> @@ -42,33 +35,72 @@ let
-> [...]
-> +    ++ map (component: component.dependencies or []) cfg.customComponents;
-> +
-> +  package = if (extraComponents != [] || extraPackages != [])
-> +    then (cfg.package.override {
-> +      inherit extraComponents;
-> +      extraPackages = ps: with ps; cfg.extraPackages;
-> +    })
->      else cfg.package;
+> how do I test this without setting my branch as package source? Usually, I just create an overlay where I pull my branch and build the packaged with super.callPackage.
 
-No it probably would not. Let's drop this when we're done here.
+I don't understand what exactly you are trying to achieve and how. I usually test packages either in a VM with the PR checked out or with using an overlay that overrides that package.
+
+Alternatively, you can *patch* you `nixpkgs` with the pull request diff (it kind of requires an ugly double import of nixpkgs though lol).
