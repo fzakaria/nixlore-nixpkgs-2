@@ -1,19 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libcef: update + update script
-Date: Tue, 01 Feb 2022 10:43:08 +0000
-Message-ID: <157425.rc796467243@nixpkgs.nixlore.dev>
-In-Reply-To: <157425.rc795943504@nixpkgs.nixlore.dev>
-References: <157425@nixpkgs.nixlore.dev> <157425.rc795943504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sudo: 1.9.8p2 -> 1.9.9
+Date: Tue, 01 Feb 2022 11:56:36 +0000
+Message-ID: <157247.c1026764082@nixpkgs.nixlore.dev>
+In-Reply-To: <157247@nixpkgs.nixlore.dev>
+References: <157247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157425#discussion_r796467243
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157247#issuecomment-1026764082
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/Add-full-support-for-CEF-4638.patch b/pkgs/applications/video/obs-studio/Add-full-support-for-CEF-4638.patch
-> @@ -0,0 +1,528 @@
-> +From b1a7f61a5f9418cee28e90e0fc07b47df017f58f Mon Sep 17 00:00:00 2001
-
-:+1:
+@ofborg test sudo
