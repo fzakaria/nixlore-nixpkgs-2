@@ -1,32 +1,28 @@
-From: "Robert Hensing" <roberth@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stdenv.md: Call out that genericBuild has correct order
-Date: Tue, 01 Feb 2022 15:59:45 +0000
-Message-ID: <157715.patch.c9b3d27be060@nixpkgs.nixlore.dev>
-In-Reply-To: <157715@nixpkgs.nixlore.dev>
-References: <157715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btcpayserver: 1.3.7 -> 1.4.3
+Date: Tue, 01 Feb 2022 16:02:31 +0000
+Message-ID: <157707.c1027005345@nixpkgs.nixlore.dev>
+In-Reply-To: <157707@nixpkgs.nixlore.dev>
+References: <157707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157715/commits/c9b3d27be060e6ae86aab03a6ac0c390a1676e13
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157707#issuecomment-1027005345
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Cole Helbling <cole.e.helbling@outlook.com>
----
- doc/stdenv/stdenv.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The VM test fails for the initial version and for the latest fixup, because the `btcpayserver` service exits (with status 0) right after starting.
 
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 5e2248918753..974f8747936a 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -325,7 +325,7 @@ This generic command invokes a number of *phases*. Package builds are split into
- 
- Each phase can be overridden in its entirety either by setting the environment variable `namePhase` to a string containing some shell commands to be executed, or by redefining the shell function `namePhase`. The former is convenient to override a phase from the derivation, while the latter is convenient from a build script. However, typically one only wants to *add* some commands to a phase, e.g. by defining `postInstall` or `preFixup`, as skipping some of the default actions may have unexpected consequences. The default script for each phase is defined in the file `pkgs/stdenv/generic/setup.sh`.
- 
--If you want to run all phases in `nix-shell`, you can invoke `genericBuild` yourself in the interactive shell.
-+While inside an interactive `nix-shell`, if you wanted to run all phases in the order they would be run in an actual build, you can invoke `genericBuild` yourself.
- 
- ### Controlling phases {#ssec-controlling-phases}
- 
+Manual repro inside a nix-bitcoin system:
+```
+runuser -u btcpayserver -- /nix/store/dngc8vx42wq1qi7y002ifxz026cvx7n7-btcpayserver-1.4.2/bin/btcpayserver --conf='/var/lib/btcpayserver/settings.config' --datadir='/var/lib/btcpayserver'
+## Output
+info: Configuration:  Data Directory: /var/lib/btcpayserver
+info: Configuration:  Configuration File: /var/lib/btcpayserver/settings.config
+info: Configuration:  Network: Mainnet
+info: BTCPayServer.Plugins.PluginManager: Loading plugins from /var/lib/btcpayserver/.btcpayserver/Plugins
+info: BTCPayServer.Plugins.PluginManager: Adding and executing plugin BTCPayServer - 1.4.2.0
+info: BTCPayServer.Plugins.PluginManager: Adding and executing plugin BTCPayServer.Plugins.Shopify - 1.4.2.0
+# Exit with status 0 here
+```
