@@ -1,41 +1,411 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Tom Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chrootenv: filter default.nix from src
-Date: Tue, 01 Feb 2022 22:27:34 +0000
-Message-ID: <157760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chrootenv: remove default.nix from src
+Date: Tue, 01 Feb 2022 22:27:35 +0000
+Message-ID: <157760.patch.82cea07759c3@nixpkgs.nixlore.dev>
+In-Reply-To: <157760@nixpkgs.nixlore.dev>
+References: <157760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157760/commits/82cea07759c3073858f52fe76749718fd9fac287
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Minimize diff caused by linting Nixpkgs with a formatter
-
-###### Things done
-used filterSource (perhaps should be path? no difference in this case?) to remove default.nix from src.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157760
-base-commit: ebd52e4984e44283adbc2746274b3936983cb5d7
+ .../build-fhs-userenv/chrootenv/chrootenv.c   | 169 ------------------
+ .../build-fhs-userenv/chrootenv/default.nix   |   2 +-
+ .../build-fhs-userenv/chrootenv/meson.build   |   5 -
+ .../chrootenv/src/chrootenv.c                 | 169 ++++++++++++++++++
+ .../chrootenv/src/meson.build                 |   5 +
+ 5 files changed, 175 insertions(+), 175 deletions(-)
+ delete mode 100644 pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
+ delete mode 100644 pkgs/build-support/build-fhs-userenv/chrootenv/meson.build
+ create mode 100644 pkgs/build-support/build-fhs-userenv/chrootenv/src/chrootenv.c
+ create mode 100644 pkgs/build-support/build-fhs-userenv/chrootenv/src/meson.build
+
+diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
+deleted file mode 100644
+index c109d7297e17..000000000000
+--- a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
++++ /dev/null
+@@ -1,169 +0,0 @@
+-#define _GNU_SOURCE
+-
+-#include <glib.h>
+-#include <glib/gstdio.h>
+-
+-#include <errno.h>
+-#include <sched.h>
+-#include <unistd.h>
+-
+-#include <sys/mount.h>
+-#include <sys/stat.h>
+-#include <sys/types.h>
+-#include <sys/wait.h>
+-#include <sys/syscall.h>
+-
+-#define fail(s, err) g_error("%s: %s: %s", __func__, s, g_strerror(err))
+-#define fail_if(expr)                                                          \
+-  if (expr)                                                                    \
+-    fail(#expr, errno);
+-
+-const gchar *bind_blacklist[] = {"bin", "etc", "host", "real-host", "usr", "lib", "lib64", "lib32", "sbin", "opt", NULL};
+-
+-int pivot_root(const char *new_root, const char *put_old) {
+-  return syscall(SYS_pivot_root, new_root, put_old);
+-}
+-
+-void mount_tmpfs(const gchar *target) {
+-  fail_if(mount("none", target, "tmpfs", 0, NULL));
+-}
+-
+-void bind_mount(const gchar *source, const gchar *target) {
+-  fail_if(g_mkdir(target, 0755));
+-  fail_if(mount(source, target, NULL, MS_BIND | MS_REC, NULL));
+-}
+-
+-const gchar *create_tmpdir() {
+-  gchar *prefix =
+-      g_build_filename(g_get_tmp_dir(), "chrootenvXXXXXX", NULL);
+-  fail_if(!g_mkdtemp_full(prefix, 0755));
+-  return prefix;
+-}
+-
+-void pivot_host(const gchar *guest) {
+-  g_autofree gchar *point = g_build_filename(guest, "host", NULL);
+-  fail_if(g_mkdir(point, 0755));
+-  fail_if(pivot_root(guest, point));
+-}
+-
+-void bind_mount_item(const gchar *host, const gchar *guest, const gchar *name) {
+-  g_autofree gchar *source = g_build_filename(host, name, NULL);
+-  g_autofree gchar *target = g_build_filename(guest, name, NULL);
+-
+-  if (G_LIKELY(g_file_test(source, G_FILE_TEST_IS_DIR)))
+-    bind_mount(source, target);
+-}
+-
+-void bind(const gchar *host, const gchar *guest) {
+-  mount_tmpfs(guest);
+-
+-  pivot_host(guest);
+-
+-  g_autofree gchar *host_dir = g_build_filename("/host", host, NULL);
+-
+-  g_autoptr(GError) err = NULL;
+-  g_autoptr(GDir) dir = g_dir_open(host_dir, 0, &err);
+-
+-  if (err != NULL)
+-    fail("g_dir_open", errno);
+-
+-  const gchar *item;
+-
+-  while ((item = g_dir_read_name(dir)))
+-    if (!g_strv_contains(bind_blacklist, item))
+-      bind_mount_item(host_dir, "/", item);
+-}
+-
+-void spit(const char *path, char *fmt, ...) {
+-  va_list args;
+-  va_start(args, fmt);
+-
+-  FILE *f = g_fopen(path, "w");
+-
+-  if (f == NULL)
+-    fail("g_fopen", errno);
+-
+-  g_vfprintf(f, fmt, args);
+-  fclose(f);
+-}
+-
+-int main(gint argc, gchar **argv) {
+-  const gchar *self = *argv++;
+-
+-  if (argc < 2) {
+-    g_message("%s command [arguments...]", self);
+-    return 1;
+-  }
+-
+-  g_autofree const gchar *prefix = create_tmpdir();
+-
+-  pid_t cpid = fork();
+-
+-  if (cpid < 0)
+-    fail("fork", errno);
+-
+-  else if (cpid == 0) {
+-    uid_t uid = getuid();
+-    gid_t gid = getgid();
+-
+-    int namespaces = CLONE_NEWNS;
+-    if (uid != 0) {
+-      namespaces |= CLONE_NEWUSER;
+-    }
+-    if (unshare(namespaces) < 0) {
+-      int unshare_errno = errno;
+-
+-      g_message("Requires Linux version >= 3.19 built with CONFIG_USER_NS");
+-      if (g_file_test("/proc/sys/kernel/unprivileged_userns_clone",
+-                      G_FILE_TEST_EXISTS))
+-        g_message("Run: sudo sysctl -w kernel.unprivileged_userns_clone=1");
+-
+-      fail("unshare", unshare_errno);
+-    }
+-
+-    // hide all mounts we do from the parent
+-    fail_if(mount(0, "/", 0, MS_SLAVE | MS_REC, 0));
+-
+-    if (uid != 0) {
+-      spit("/proc/self/setgroups", "deny");
+-      spit("/proc/self/uid_map", "%d %d 1", uid, uid);
+-      spit("/proc/self/gid_map", "%d %d 1", gid, gid);
+-    }
+-
+-    // If there is a /host directory, assume this is nested chrootenv and use it as host instead.
+-    gboolean nested_host = g_file_test("/host", G_FILE_TEST_EXISTS | G_FILE_TEST_IS_DIR);
+-    g_autofree const gchar *host = nested_host ? "/host" : "/";
+-
+-    bind(host, prefix);
+-
+-    // Replace /host by an actual (inner) /host.
+-    if (nested_host) {
+-      fail_if(g_mkdir("/real-host", 0755));
+-      fail_if(mount("/host/host", "/real-host", NULL, MS_BIND | MS_REC, NULL));
+-      // For some reason umount("/host") returns EBUSY even immediately after
+-      // pivot_root. We detach it at least to keep `/proc/mounts` from blowing
+-      // up in nested cases.
+-      fail_if(umount2("/host", MNT_DETACH));
+-      fail_if(mount("/real-host", "/host", NULL, MS_MOVE, NULL));
+-      fail_if(rmdir("/real-host"));
+-    }
+-
+-    fail_if(chdir("/"));
+-    fail_if(execvp(*argv, argv));
+-  }
+-
+-  else {
+-    int status;
+-
+-    fail_if(waitpid(cpid, &status, 0) != cpid);
+-    fail_if(rmdir(prefix));
+-
+-    if (WIFEXITED(status))
+-      return WEXITSTATUS(status);
+-
+-    else if (WIFSIGNALED(status))
+-      kill(getpid(), WTERMSIG(status));
+-
+-    return 1;
+-  }
+-}
+diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/default.nix b/pkgs/build-support/build-fhs-userenv/chrootenv/default.nix
+index b9d2de7277eb..32ac43d41556 100644
+--- a/pkgs/build-support/build-fhs-userenv/chrootenv/default.nix
++++ b/pkgs/build-support/build-fhs-userenv/chrootenv/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation {
+   name = "chrootenv";
+-  src = ./.;
++  src = ./src;
+ 
+   nativeBuildInputs = [ meson ninja pkg-config ];
+   buildInputs = [ glib ];
+diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/meson.build b/pkgs/build-support/build-fhs-userenv/chrootenv/meson.build
+deleted file mode 100644
+index 6d0770a0dc4a..000000000000
+--- a/pkgs/build-support/build-fhs-userenv/chrootenv/meson.build
++++ /dev/null
+@@ -1,5 +0,0 @@
+-project('chrootenv', 'c')
+-
+-glib = dependency('glib-2.0')
+-
+-executable('chrootenv', 'chrootenv.c', dependencies: [glib], install: true)
+diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/src/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv/src/chrootenv.c
+new file mode 100644
+index 000000000000..c109d7297e17
+--- /dev/null
++++ b/pkgs/build-support/build-fhs-userenv/chrootenv/src/chrootenv.c
+@@ -0,0 +1,169 @@
++#define _GNU_SOURCE
++
++#include <glib.h>
++#include <glib/gstdio.h>
++
++#include <errno.h>
++#include <sched.h>
++#include <unistd.h>
++
++#include <sys/mount.h>
++#include <sys/stat.h>
++#include <sys/types.h>
++#include <sys/wait.h>
++#include <sys/syscall.h>
++
++#define fail(s, err) g_error("%s: %s: %s", __func__, s, g_strerror(err))
++#define fail_if(expr)                                                          \
++  if (expr)                                                                    \
++    fail(#expr, errno);
++
++const gchar *bind_blacklist[] = {"bin", "etc", "host", "real-host", "usr", "lib", "lib64", "lib32", "sbin", "opt", NULL};
++
++int pivot_root(const char *new_root, const char *put_old) {
++  return syscall(SYS_pivot_root, new_root, put_old);
++}
++
++void mount_tmpfs(const gchar *target) {
++  fail_if(mount("none", target, "tmpfs", 0, NULL));
++}
++
++void bind_mount(const gchar *source, const gchar *target) {
++  fail_if(g_mkdir(target, 0755));
++  fail_if(mount(source, target, NULL, MS_BIND | MS_REC, NULL));
++}
++
++const gchar *create_tmpdir() {
++  gchar *prefix =
++      g_build_filename(g_get_tmp_dir(), "chrootenvXXXXXX", NULL);
++  fail_if(!g_mkdtemp_full(prefix, 0755));
++  return prefix;
++}
++
++void pivot_host(const gchar *guest) {
++  g_autofree gchar *point = g_build_filename(guest, "host", NULL);
++  fail_if(g_mkdir(point, 0755));
++  fail_if(pivot_root(guest, point));
++}
++
++void bind_mount_item(const gchar *host, const gchar *guest, const gchar *name) {
++  g_autofree gchar *source = g_build_filename(host, name, NULL);
++  g_autofree gchar *target = g_build_filename(guest, name, NULL);
++
++  if (G_LIKELY(g_file_test(source, G_FILE_TEST_IS_DIR)))
++    bind_mount(source, target);
++}
++
++void bind(const gchar *host, const gchar *guest) {
++  mount_tmpfs(guest);
++
++  pivot_host(guest);
++
++  g_autofree gchar *host_dir = g_build_filename("/host", host, NULL);
++
++  g_autoptr(GError) err = NULL;
++  g_autoptr(GDir) dir = g_dir_open(host_dir, 0, &err);
++
++  if (err != NULL)
++    fail("g_dir_open", errno);
++
++  const gchar *item;
++
++  while ((item = g_dir_read_name(dir)))
++    if (!g_strv_contains(bind_blacklist, item))
++      bind_mount_item(host_dir, "/", item);
++}
++
++void spit(const char *path, char *fmt, ...) {
++  va_list args;
++  va_start(args, fmt);
++
++  FILE *f = g_fopen(path, "w");
++
++  if (f == NULL)
++    fail("g_fopen", errno);
++
++  g_vfprintf(f, fmt, args);
++  fclose(f);
++}
++
++int main(gint argc, gchar **argv) {
++  const gchar *self = *argv++;
++
++  if (argc < 2) {
++    g_message("%s command [arguments...]", self);
++    return 1;
++  }
++
++  g_autofree const gchar *prefix = create_tmpdir();
++
++  pid_t cpid = fork();
++
++  if (cpid < 0)
++    fail("fork", errno);
++
++  else if (cpid == 0) {
++    uid_t uid = getuid();
++    gid_t gid = getgid();
++
++    int namespaces = CLONE_NEWNS;
++    if (uid != 0) {
++      namespaces |= CLONE_NEWUSER;
++    }
++    if (unshare(namespaces) < 0) {
++      int unshare_errno = errno;
++
++      g_message("Requires Linux version >= 3.19 built with CONFIG_USER_NS");
++      if (g_file_test("/proc/sys/kernel/unprivileged_userns_clone",
++                      G_FILE_TEST_EXISTS))
++        g_message("Run: sudo sysctl -w kernel.unprivileged_userns_clone=1");
++
++      fail("unshare", unshare_errno);
++    }
++
++    // hide all mounts we do from the parent
++    fail_if(mount(0, "/", 0, MS_SLAVE | MS_REC, 0));
++
++    if (uid != 0) {
++      spit("/proc/self/setgroups", "deny");
++      spit("/proc/self/uid_map", "%d %d 1", uid, uid);
++      spit("/proc/self/gid_map", "%d %d 1", gid, gid);
++    }
++
++    // If there is a /host directory, assume this is nested chrootenv and use it as host instead.
++    gboolean nested_host = g_file_test("/host", G_FILE_TEST_EXISTS | G_FILE_TEST_IS_DIR);
++    g_autofree const gchar *host = nested_host ? "/host" : "/";
++
++    bind(host, prefix);
++
++    // Replace /host by an actual (inner) /host.
++    if (nested_host) {
++      fail_if(g_mkdir("/real-host", 0755));
++      fail_if(mount("/host/host", "/real-host", NULL, MS_BIND | MS_REC, NULL));
++      // For some reason umount("/host") returns EBUSY even immediately after
++      // pivot_root. We detach it at least to keep `/proc/mounts` from blowing
++      // up in nested cases.
++      fail_if(umount2("/host", MNT_DETACH));
++      fail_if(mount("/real-host", "/host", NULL, MS_MOVE, NULL));
++      fail_if(rmdir("/real-host"));
++    }
++
++    fail_if(chdir("/"));
++    fail_if(execvp(*argv, argv));
++  }
++
++  else {
++    int status;
++
++    fail_if(waitpid(cpid, &status, 0) != cpid);
++    fail_if(rmdir(prefix));
++
++    if (WIFEXITED(status))
++      return WEXITSTATUS(status);
++
++    else if (WIFSIGNALED(status))
++      kill(getpid(), WTERMSIG(status));
++
++    return 1;
++  }
++}
+diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/src/meson.build b/pkgs/build-support/build-fhs-userenv/chrootenv/src/meson.build
+new file mode 100644
+index 000000000000..6d0770a0dc4a
+--- /dev/null
++++ b/pkgs/build-support/build-fhs-userenv/chrootenv/src/meson.build
+@@ -0,0 +1,5 @@
++project('chrootenv', 'c')
++
++glib = dependency('glib-2.0')
++
++executable('chrootenv', 'chrootenv.c', dependencies: [glib], install: true)
