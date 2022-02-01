@@ -1,53 +1,34 @@
 From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] tweaks
-Date: Tue, 01 Feb 2022 12:36:41 +0000
-Message-ID: <157693.patch.b5ec72fc13d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] hopefully IFD was the problem
+Date: Tue, 01 Feb 2022 12:36:42 +0000
+Message-ID: <157693.patch.6157673df02f@nixpkgs.nixlore.dev>
 In-Reply-To: <157693@nixpkgs.nixlore.dev>
 References: <157693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157693/commits/b5ec72fc13d94ad709bd013eeeaba54b258de18f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157693/commits/6157673df02f0a0d5809e40241fe71be9effbea7
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/development/zammad.nix        | 1 -
- pkgs/applications/networking/misc/zammad/default.nix | 6 +++---
- 2 files changed, 3 insertions(+), 4 deletions(-)
+ .../networking/misc/zammad/default.nix             |  4 ++--
+ .../networking/misc/zammad/package.json            | 14 ++++++++++++++
+ pkgs/applications/networking/misc/zammad/update.sh |  3 +++
+ 3 files changed, 19 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/networking/misc/zammad/package.json
 
-diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
-index dc3a6d104696..8a6c512b017e 100644
---- a/nixos/modules/services/development/zammad.nix
-+++ b/nixos/modules/services/development/zammad.nix
-@@ -307,7 +307,6 @@ in
-       serviceConfig = serviceConfig // { Type = "forking"; };
-       after = [ "zammad-web.service" ];
-       requires = [ "zammad-web.service" ];
--      wants = [ "zammad-web.service" ];
-       description = "Zammad scheduler";
-       wantedBy = [ "multi-user.target" ];
-       script = "./script/scheduler.rb start";
 diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
-index 718839184f59..0b5d691c18e6 100644
+index 0b5d691c18e6..21c9b98a01fb 100644
 --- a/pkgs/applications/networking/misc/zammad/default.nix
 +++ b/pkgs/applications/networking/misc/zammad/default.nix
-@@ -23,7 +23,7 @@ let
- 
-   src = applyPatches {
- 
--    src = fetchFromGitHub (builtins.fromJSON (builtins.readFile ./source.json));
-+    src = fetchFromGitHub (lib.importJSON ./source.json);
- 
-     patches = [ ./0001-nulldb.patch ];
- 
 @@ -52,7 +52,7 @@ let
      #   https://docs.zammad.org/en/latest/prerequisites/software.html#ruby-programming-language
      inherit ruby_2_7;
  
--    gemdir = src;
-+    gemdir = "${src}";
+-    gemdir = "${src}";
++    gemdir = src;
      gemset = ./gemset.nix;
      groups = [
        "assets"
@@ -55,8 +36,42 @@ index 718839184f59..0b5d691c18e6 100644
      inherit version src;
      yarnLock = ./yarn.lock;
      yarnNix = ./yarn.nix;
--    packageJSON = src + "/package.json";
-+    packageJSON = "${src}/package.json";
+-    packageJSON = "${src}/package.json";
++    packageJSON = ./package.json;
    };
  
  in
+diff --git a/pkgs/applications/networking/misc/zammad/package.json b/pkgs/applications/networking/misc/zammad/package.json
+new file mode 100644
+index 000000000000..ed5407ada93e
+--- /dev/null
++++ b/pkgs/applications/networking/misc/zammad/package.json
+@@ -0,0 +1,14 @@
++{
++  "name": "Zammad",
++  "version": "1.0.0",
++  "devDependencies": {
++    "gulp": "^3.8.11",
++    "gulp-cheerio": "^0.6.2",
++    "gulp-rename": "^1.2.2",
++    "gulp-svgmin": "^1.1.2",
++    "gulp-svgstore": "^5.0.1",
++    "gulp-util": "^3.0.4",
++    "gulp-watch": "^4.2.4",
++    "through2": "^0.6.5"
++  }
++}
+diff --git a/pkgs/applications/networking/misc/zammad/update.sh b/pkgs/applications/networking/misc/zammad/update.sh
+index 01cdb4f8e921..f1ddf27ac618 100755
+--- a/pkgs/applications/networking/misc/zammad/update.sh
++++ b/pkgs/applications/networking/misc/zammad/update.sh
+@@ -60,6 +60,9 @@ yarn install
+ cp yarn.lock $TARGET_DIR
+ yarn2nix > $TARGET_DIR/yarn.nix
+ 
++# needed to avoid import from derivation
++cp package.json $TARGET_DIR
++
+ popd
+ popd
+ popd
