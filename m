@@ -1,15 +1,23 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrbk: remove asciidoc dependency
-Date: Tue, 01 Feb 2022 23:19:25 +0000
-Message-ID: <157651.merged.1643757565@nixpkgs.nixlore.dev>
-In-Reply-To: <157651@nixpkgs.nixlore.dev>
-References: <157651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
+Date: Tue, 01 Feb 2022 23:19:31 +0000
+Message-ID: <157756.rc797136847@nixpkgs.nixlore.dev>
+In-Reply-To: <157756.rc797135686@nixpkgs.nixlore.dev>
+References: <157756@nixpkgs.nixlore.dev> <157756.rc797135686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157651
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157756#discussion_r797136847
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27249995942ba1718f7f05075d44c93bb8e0267c.
+> diff --git a/pkgs/development/python-modules/skein/skeinjar.nix b/pkgs/development/python-modules/skein/skeinjar.nix
+> @@ -4,9 +4,9 @@ let
+>    skeinRepo = callPackage ./skeinrepo.nix { inherit src version; };
+>  in
+>  stdenv.mkDerivation rec {
+> -  name = "skein-${version}.jar";
+> +  pname = "skein.jar";
+
+Nevermind, the `default.nix` package is called `skein`.
