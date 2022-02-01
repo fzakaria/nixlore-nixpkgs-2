@@ -1,88 +1,67 @@
 From: "D Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] minetest: use irrlichtmt from Nixpkgs, add optional touch support
-Date: Tue, 01 Feb 2022 01:10:28 +0000
-Message-ID: <157623.patch.6aa5e708db5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] minetest: add aliases and release notes for v4 deprecation
+Date: Tue, 01 Feb 2022 01:10:29 +0000
+Message-ID: <157623.patch.a2c87419df4c@nixpkgs.nixlore.dev>
 In-Reply-To: <157623@nixpkgs.nixlore.dev>
 References: <157623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157623/commits/6aa5e708db5fc327968941362dc1ca8eae0286e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157623/commits/a2c87419df4cdbf8757869fed68b7d7f4de5bf44
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Touch support requires rebuilding irrlichtmt with touch support, which
-upstream does not enable by default. Building Minetest with touch
-support also disables the regular interface, so touch support defaults
-to off.
 ---
- pkgs/games/minetest/default.nix | 27 +++++++--------------------
- 1 file changed, 7 insertions(+), 20 deletions(-)
+ .../manual/from_md/release-notes/rl-2205.section.xml   | 10 ++++++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md      |  2 ++
+ pkgs/top-level/aliases.nix                             |  2 ++
+ 3 files changed, 14 insertions(+)
 
-diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
-index e607fbc71134..2a1039901f38 100644
---- a/pkgs/games/minetest/default.nix
-+++ b/pkgs/games/minetest/default.nix
-@@ -1,9 +1,8 @@
--{ lib, stdenv, fetchFromGitHub, cmake, irrlicht, libpng, bzip2, curl, libogg, jsoncpp
-+{ lib, stdenv, fetchFromGitHub, cmake, irrlichtmt, libpng, bzip2, curl, libogg, jsoncpp
- , libjpeg, libXxf86vm, libGLU, libGL, openal, libvorbis, sqlite, luajit
- , freetype, gettext, doxygen, ncurses, graphviz, xorg, gmp, libspatialindex
- , leveldb, postgresql, hiredis, libiconv, zlib, libXrandr, libX11, ninja, prometheus-cpp
--, OpenGL, OpenAL ? openal, Carbon, Cocoa
--, Kernel
-+, OpenGL, OpenAL ? openal, Carbon, Cocoa, withTouchSupport ? false
- }:
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 38dd7b3894dd..2c57dd056550 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -1029,6 +1029,16 @@
+           has been removed.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>pkgs.minetestclient_4</literal> and
++          <literal>pkgs.minetestserver_4</literal> have been removed, as
++          the last 4.x release was in 2018.
++          <literal>pkgs.minetestclient</literal> (equivalent to
++          <literal>pkgs.minetest</literal> ) and
++          <literal>pkgs.minetestserver</literal> can be used instead.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>pkgs.noto-fonts-cjk</literal> is now deprecated in
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 82f1b97d5cbd..322a7e34cc90 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -379,6 +379,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
- with lib;
-@@ -11,21 +10,7 @@ with lib;
- let
-   boolToCMake = b: if b then "ON" else "OFF";
+ - `pkgs.pgadmin` now refers to `pkgs.pgadmin4`. `pgadmin3` has been removed.
  
--  irrlichtMt = stdenv.mkDerivation rec {
--    pname = "irrlichtMt";
--    version = "1.9.0mt4";
--    src = fetchFromGitHub {
--      owner = "minetest";
--      repo = "irrlicht";
--      rev = version;
--      sha256 = "sha256-YlXn9LrfGkjdb8+zQGDgrInolUYj9nVSF2AXWFpEEkw=";
--    };
--    nativeBuildInputs = [ cmake ];
--    buildInputs = [ zlib libjpeg libpng libGLU libGL libXrandr libX11 libXxf86vm ]
--    ++ lib.optionals stdenv.isDarwin [ Cocoa Kernel ];
--    outputs = [ "out" "dev" ];
--    meta = irrlicht.meta;
--  };
-+  irrlichtmtInput = irrlichtmt.override { inherit withTouchSupport; };
- 
-   generic = { version, rev ? version, sha256, dataRev ? version, dataSha256, buildClient ? true, buildServer ? false }: let
-     sources = {
-@@ -54,7 +39,7 @@ let
-       "-DENABLE_GETTEXT=1"
-       "-DENABLE_SPATIAL=1"
-       "-DENABLE_SYSTEM_JSONCPP=1"
--      "-DIRRLICHT_INCLUDE_DIR=${irrlichtMt.dev}/include/irrlicht"
-+      "-DIRRLICHT_INCLUDE_DIR=${irrlichtmtInput.dev}/include/irrlichtmt"
- 
-       # Remove when https://github.com/NixOS/nixpkgs/issues/144170 is fixed
-       "-DCMAKE_INSTALL_BINDIR=bin"
-@@ -68,6 +53,8 @@ let
-       "-DOpenGL_GL_PREFERENCE=GLVND"
-     ] ++ optionals buildServer [
-       "-DENABLE_PROMETHEUS=1"
-+    ] ++ optionals withTouchSupport [
-+      "-DENABLE_TOUCH=TRUE"
-     ];
- 
-     NIX_CFLAGS_COMPILE = "-DluaL_reg=luaL_Reg"; # needed since luajit-2.1.0-beta3
-@@ -75,7 +62,7 @@ let
-     nativeBuildInputs = [ cmake doxygen graphviz ninja ];
- 
-     buildInputs = [
--      irrlichtMt luajit jsoncpp gettext freetype sqlite curl bzip2 ncurses
-+      irrlichtmtInput luajit jsoncpp gettext freetype sqlite curl bzip2 ncurses
-       gmp libspatialindex
-     ] ++ optionals stdenv.isDarwin [
-       libiconv OpenGL OpenAL Carbon Cocoa
++- `pkgs.minetestclient_4` and `pkgs.minetestserver_4` have been removed, as the last 4.x release was in 2018. `pkgs.minetestclient` (equivalent to `pkgs.minetest` ) and `pkgs.minetestserver` can be used instead.
++
+ - `pkgs.noto-fonts-cjk` is now deprecated in favor of `pkgs.noto-fonts-cjk-sans`
+   and `pkgs.noto-fonts-cjk-serif` because they each have different release
+   schedules. To maintain compatibility with prior releases of Nixpkgs,
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index dc86887cba15..ad7347e6604b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -724,6 +724,8 @@ mapAliases ({
+   mimms = throw "mimms has been removed from nixpkgs as the upstream project is stuck on python2"; # Added 2022-01-01
+   minergate-cli = throw "minergatecli has been removed from nixpkgs, because the package is unmaintained and the site has a bad reputation"; # Added 2021-08-13
+   minergate = throw "minergate has been removed from nixpkgs, because the package is unmaintained and the site has a bad reputation"; # Added 2021-08-13
++  minetestclient_4 = throw "minetestclient_4 has been removed from Nixpkgs; current version is available at minetest or minetestclient"; # added 2022-02-01
++  minetestserver_4 = throw "minetestserver_4 has been removed from Nixpkgs; current version is available at minetestserver"; # added 2022-02-01
+   minetime = throw "minetime has been removed from nixpkgs, because it was discontinued 2021-06-22"; # Added 2021-10-14
+   mist = throw "mist has been removed as the upstream project has been abandoned, see https://github.com/ethereum/mist#mist-browser-deprecated"; # Added 2020-08-15
+   mlt-qt5 = throw "'mlt-qt5' has been renamed to/replaced by 'libsForQt5.mlt'"; # Converted to throw 2022-02-22
