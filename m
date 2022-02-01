@@ -1,27 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Lillecarl" <Lillecarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/15]_=F0=9F=8F=A1_home-assistant:_spring_cleaning?=
-Date: Tue, 01 Feb 2022 02:33:52 +0000
-Message-ID: <157213.rc796225667@nixpkgs.nixlore.dev>
-In-Reply-To: <157213.patch.c1d2042219f2@nixpkgs.nixlore.dev>
-References: <157213@nixpkgs.nixlore.dev> <157213.patch.c1d2042219f2@nixpkgs.nixlore.dev>
+Subject: Re: screen unlocking broken by recent pam changes (in most lockers)
+Date: Tue, 01 Feb 2022 11:50:46 +0000
+Message-ID: <157112.c1026760054@nixpkgs.nixlore.dev>
+In-Reply-To: <157112@nixpkgs.nixlore.dev>
+References: <157112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213#discussion_r796225667
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157112#issuecomment-1026760054
+X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-> @@ -42,33 +35,72 @@ let
-> [...]
-> +    name = "home-assistant-custom-lovelace-modules";
-> +    paths = cfg.customLovelaceModules;
-> +  };
-> +
-> +  # Create parts of the lovelace config that references lovelave modules as resources
-> +  customLovelaceModulesResources = {
-> +    lovelace.resources = map (card: {
-> +      url = "/local/nixos-lovelace-modules/${card.pname}.js?${card.version}";
-
-Wondering if the lovelace module packages should set something like `passthru.entrypoint` that we reference here instead of the `pname`.
+```➜  nixos git:(master) ✗ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.12-xanmod1-tt, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.1`
+ - channels(root): `"unstable-22.05pre343944.ff377a78794, nixos-hardware, nixos-21.11.335037.e67c94a1adb, master"`
+ - channels(lillecarl): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+ 
+ Confirmed, KDE X11
