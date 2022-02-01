@@ -1,21 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] TensorFlow ecosystem: `tensorflow` should never be in `propagatedBuildInputs`
-Date: Tue, 01 Feb 2022 01:21:43 +0000
-Message-ID: <157611.c1026386429@nixpkgs.nixlore.dev>
-In-Reply-To: <157611@nixpkgs.nixlore.dev>
-References: <157611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-colorschemes: add overlay to address hash issue
+Date: Tue, 01 Feb 2022 01:22:08 +0000
+Message-ID: <157622.c1026386626@nixpkgs.nixlore.dev>
+In-Reply-To: <157622@nixpkgs.nixlore.dev>
+References: <157622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157611#issuecomment-1026386429
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157622#issuecomment-1026386626
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmmm. I'm assuming that it would be better to do this at the package set level.
+Result of `nixpkgs-review pr 157622` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-something like:
-```
-import <nixpkgs> { config.withCuda = true; };
-```
-And then just determine behavior that way cc @fridh
+  1 package built:
+
+- spacevim
