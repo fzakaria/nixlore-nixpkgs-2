@@ -1,27 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] supercollider: add plugin support; supercolliderPlugins.sc3-plugins: init at 3.11.1
-Date: Sun, 30 Jan 2022 19:38:29 +0000
-Message-ID: <147011.rc795238696@nixpkgs.nixlore.dev>
-In-Reply-To: <147011.rc794989938@nixpkgs.nixlore.dev>
-References: <147011@nixpkgs.nixlore.dev> <147011.rc794989938@nixpkgs.nixlore.dev>
+Date: Tue, 01 Feb 2022 15:38:09 +0000
+Message-ID: <147011.c1026980518@nixpkgs.nixlore.dev>
+In-Reply-To: <147011@nixpkgs.nixlore.dev>
+References: <147011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147011#discussion_r795238696
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147011#issuecomment-1026980518
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-> @@ -16,19 +16,47 @@ mkDerivation rec {
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [ cmake pkg-config qttools ];
-> +
-> +  buildInputs = [
-> +    gcc libjack2 libsndfile fftw curl libXt qtbase qtwebengine qtwebsockets readline ]
-> +      ++ lib.optional (!stdenv.isDarwin) alsa-lib
-> +      ++ lib.optional useSCEL emacs;
-
-I've force-pushed an update with this change. Thank you @SuperSandro2000!
+@lilyinstarlight, sure, you can even replace me as a maintainer altogether, looks like you'll do much better :smile:
