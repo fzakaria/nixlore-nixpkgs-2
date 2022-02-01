@@ -1,25 +1,17 @@
-From: "brocaar" <brocaar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Balena Etcher is broken
-Date: Tue, 01 Feb 2022 08:39:43 +0000
-Message-ID: <153537.c1026596332@nixpkgs.nixlore.dev>
-In-Reply-To: <153537@nixpkgs.nixlore.dev>
-References: <153537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] [staging] fetchFromGitHub: name source with content intristic to the value
+Date: Tue, 01 Feb 2022 09:55:08 +0000
+Message-ID: <153386.c1026658532@nixpkgs.nixlore.dev>
+In-Reply-To: <153386@nixpkgs.nixlore.dev>
+References: <153386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153537#issuecomment-1026596332
-X-GitHub-Login: brocaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386#issuecomment-1026658532
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the same issue using NixOS 21.11:
+> We could do something like this temporarily
 
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.93, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.335526.6c4b9f1a2fd, home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+No, we shouldn't do it even temporarily (since temporary things have a tendency to become permanent). Like I said before, I don't want to go back to every fetcher in the Nix ecosystem producing inconsistent names. And it shouldn't be the case that changing the name of a repo or switching from a tag to a revision triggers a rebuild.
