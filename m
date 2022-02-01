@@ -1,26 +1,37 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "Paul Grandperrin" <paul.grandperrin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] (vscode|vscodium)-fhs: fix missing desktop icon
-Date: Tue, 01 Feb 2022 13:19:40 +0000
-Message-ID: <157695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] (vscode|vscodium)-fhs: fix missing desktop icon
+Date: Tue, 01 Feb 2022 13:19:41 +0000
+Message-ID: <157695.patch.5150255146bd@nixpkgs.nixlore.dev>
+In-Reply-To: <157695@nixpkgs.nixlore.dev>
+References: <157695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157695/commits/5150255146bd1abbad901a3b2881ab90a2130d1a
 X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #129955
-
-The issue was that only `share/application/*.desktop` were symlinked, but not the icon which was in `share/pixmap`.
-
-I choose to symlink the whole `share` directory instead of explicitly listing `share/applications/*` and `share/pixmaps/*` for future proofing. New versions might add man pages, autocompletions, vector icons etc, so this way, it'll work fine.
-
-If this PR is good, I'd like to backport it to `release-21.11`.
-
-Maintainers and relevant contributors:
-@eadwu @synthetica @maxeaubrey @bobby285271  @turion @jonringer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157695
-base-commit: 00621cad4f5a1ed2a824f5b9e004cf765fcbc322
+ pkgs/applications/editors/vscode/generic.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 72c753745168..45a86a73d029 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -161,12 +161,9 @@ let
+       krb5
+     ]) ++ additionalPkgs pkgs;
+ 
+-    # restore desktop item icons
++    # symlink shared assets, including icons and desktop entries
+     extraInstallCommands = ''
+-      mkdir -p "$out/share/applications"
+-      for item in ${unwrapped}/share/applications/*.desktop; do
+-        ln -s "$item" "$out/share/applications/"
+-      done
++      ln -s "${unwrapped}/share" "$out/"
+     '';
+ 
+     runScript = "${unwrapped}/bin/${executableName}";
