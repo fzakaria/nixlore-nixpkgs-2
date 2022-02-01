@@ -1,34 +1,39 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mastodon: 3.4.4 -> 3.4.5
-Date: Tue, 01 Feb 2022 13:40:19 +0000
-Message-ID: <157700.patch.07b7433062c7@nixpkgs.nixlore.dev>
-In-Reply-To: <157700@nixpkgs.nixlore.dev>
-References: <157700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zettlr: 2.1.2 -> 2.1.3
+Date: Tue, 01 Feb 2022 13:41:31 +0000
+Message-ID: <157701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157700/commits/07b7433062c7c63bdd4872b197afa27b76902133
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157701
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f2422ab8b4c93422e53e10d5a4ba266536cd101a)
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/mastodon/gemset.nix    |    6 +-
- pkgs/servers/mastodon/package.json  |    2 +-
- pkgs/servers/mastodon/source.nix    |    4 +-
- pkgs/servers/mastodon/version.nix   |    2 +-
- pkgs/servers/mastodon/version.patch |    2 +-
- pkgs/servers/mastodon/yarn.nix      | 3158 +++++++++++++--------------
- 6 files changed, 1587 insertions(+), 1587 deletions(-)
-
-[nixlore: this patch is 596713 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/mastodon/gemset.nix b/pkgs/servers/mastodon/gemset.nix
-diff --git a/pkgs/servers/mastodon/package.json b/pkgs/servers/mastodon/package.json
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-diff --git a/pkgs/servers/mastodon/version.nix b/pkgs/servers/mastodon/version.nix
-diff --git a/pkgs/servers/mastodon/version.patch b/pkgs/servers/mastodon/version.patch
-diff --git a/pkgs/servers/mastodon/yarn.nix b/pkgs/servers/mastodon/yarn.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/07b7433062c7c63bdd4872b197afa27b76902133.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/157701
+base-commit: 00621cad4f5a1ed2a824f5b9e004cf765fcbc322
