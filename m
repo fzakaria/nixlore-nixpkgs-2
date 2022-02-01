@@ -1,111 +1,88 @@
 From: "D Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] irrlichtmt: init at 1.9.0mt4
-Date: Tue, 01 Feb 2022 01:10:27 +0000
-Message-ID: <157623.patch.c8b56668244a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] minetest: use irrlichtmt from Nixpkgs, add optional touch support
+Date: Tue, 01 Feb 2022 01:10:28 +0000
+Message-ID: <157623.patch.6aa5e708db5f@nixpkgs.nixlore.dev>
 In-Reply-To: <157623@nixpkgs.nixlore.dev>
 References: <157623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157623/commits/c8b56668244a8e0d0711259f73027c209f330d3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157623/commits/6aa5e708db5fc327968941362dc1ca8eae0286e3
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Touch support requires rebuilding irrlichtmt with touch support, which
+upstream does not enable by default. Building Minetest with touch
+support also disables the regular interface, so touch support defaults
+to off.
 ---
- .../libraries/irrlichtmt/default.nix          | 61 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 +-
- 2 files changed, 66 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/irrlichtmt/default.nix
+ pkgs/games/minetest/default.nix | 27 +++++++--------------------
+ 1 file changed, 7 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/libraries/irrlichtmt/default.nix b/pkgs/development/libraries/irrlichtmt/default.nix
-new file mode 100644
-index 000000000000..e40f2c84b2af
---- /dev/null
-+++ b/pkgs/development/libraries/irrlichtmt/default.nix
-@@ -0,0 +1,61 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, zlib
-+, libpng
-+, libjpeg
-+, libGL
-+, libX11
-+, libXxf86vm
-+, withTouchSupport ? false
-+, libXi
-+, libXext
-+, Cocoa
-+, Kernel
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "irrlichtmt";
-+  version = "1.9.0mt4";
-+
-+  src = fetchFromGitHub {
-+    owner = "minetest";
-+    repo = "irrlicht";
-+    rev = version;
-+    sha256 = "sha256-YlXn9LrfGkjdb8+zQGDgrInolUYj9nVSF2AXWFpEEkw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  # https://github.com/minetest/minetest/pull/10729
-+  postPatch = lib.optionalString withTouchSupport ''
-+    substituteInPlace include/IrrCompileConfig.h \
-+      --replace '//#define _IRR_LINUX_X11_XINPUT2_' '#define _IRR_LINUX_X11_XINPUT2_'
-+  '';
-+
-+  buildInputs = [
-+    zlib
-+    libpng
-+    libjpeg
-+    libGL
-+    libX11
-+    libXxf86vm
-+  ] ++ lib.optionals withTouchSupport [
-+    libXi
-+    libXext
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    Cocoa
-+    Kernel
-+  ];
-+
-+  outputs = [ "out" "dev" ];
-+
-+  meta = {
-+    homepage = "https://github.com/minetest/irrlicht";
-+    license = lib.licenses.zlib;
-+    maintainers = with lib.maintainers; [ DeeUnderscore ];
-+    description = "Minetest project's fork of Irrlicht, a realtime 3D engine written in C++";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f80ef6f80a0..52e0a996e1de 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17704,6 +17704,10 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Cocoa OpenGL IOKit;
-   };
+diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+index e607fbc71134..2a1039901f38 100644
+--- a/pkgs/games/minetest/default.nix
++++ b/pkgs/games/minetest/default.nix
+@@ -1,9 +1,8 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, irrlicht, libpng, bzip2, curl, libogg, jsoncpp
++{ lib, stdenv, fetchFromGitHub, cmake, irrlichtmt, libpng, bzip2, curl, libogg, jsoncpp
+ , libjpeg, libXxf86vm, libGLU, libGL, openal, libvorbis, sqlite, luajit
+ , freetype, gettext, doxygen, ncurses, graphviz, xorg, gmp, libspatialindex
+ , leveldb, postgresql, hiredis, libiconv, zlib, libXrandr, libX11, ninja, prometheus-cpp
+-, OpenGL, OpenAL ? openal, Carbon, Cocoa
+-, Kernel
++, OpenGL, OpenAL ? openal, Carbon, Cocoa, withTouchSupport ? false
+ }:
  
-+  irrlichtmt = callPackage ../development/libraries/irrlichtmt {
-+    inherit  (darwin.apple_sdk.frameworks) Cocoa Kernel;
-+  };
-+
-   isocodes = callPackage ../development/libraries/iso-codes { };
+ with lib;
+@@ -11,21 +10,7 @@ with lib;
+ let
+   boolToCMake = b: if b then "ON" else "OFF";
  
-   iso-flags = callPackage ../data/icons/iso-flags { };
-@@ -31521,7 +31525,7 @@ with pkgs;
+-  irrlichtMt = stdenv.mkDerivation rec {
+-    pname = "irrlichtMt";
+-    version = "1.9.0mt4";
+-    src = fetchFromGitHub {
+-      owner = "minetest";
+-      repo = "irrlicht";
+-      rev = version;
+-      sha256 = "sha256-YlXn9LrfGkjdb8+zQGDgrInolUYj9nVSF2AXWFpEEkw=";
+-    };
+-    nativeBuildInputs = [ cmake ];
+-    buildInputs = [ zlib libjpeg libpng libGLU libGL libXrandr libX11 libXxf86vm ]
+-    ++ lib.optionals stdenv.isDarwin [ Cocoa Kernel ];
+-    outputs = [ "out" "dev" ];
+-    meta = irrlicht.meta;
+-  };
++  irrlichtmtInput = irrlichtmt.override { inherit withTouchSupport; };
  
-   inherit (callPackages ../games/minetest {
-     inherit (darwin) libiconv;
--    inherit (darwin.apple_sdk.frameworks) OpenGL OpenAL Carbon Cocoa Kernel;
-+    inherit (darwin.apple_sdk.frameworks) OpenGL OpenAL Carbon Cocoa;
-   })
-     minetestclient_5 minetestserver_5;
+   generic = { version, rev ? version, sha256, dataRev ? version, dataSha256, buildClient ? true, buildServer ? false }: let
+     sources = {
+@@ -54,7 +39,7 @@ let
+       "-DENABLE_GETTEXT=1"
+       "-DENABLE_SPATIAL=1"
+       "-DENABLE_SYSTEM_JSONCPP=1"
+-      "-DIRRLICHT_INCLUDE_DIR=${irrlichtMt.dev}/include/irrlicht"
++      "-DIRRLICHT_INCLUDE_DIR=${irrlichtmtInput.dev}/include/irrlichtmt"
  
+       # Remove when https://github.com/NixOS/nixpkgs/issues/144170 is fixed
+       "-DCMAKE_INSTALL_BINDIR=bin"
+@@ -68,6 +53,8 @@ let
+       "-DOpenGL_GL_PREFERENCE=GLVND"
+     ] ++ optionals buildServer [
+       "-DENABLE_PROMETHEUS=1"
++    ] ++ optionals withTouchSupport [
++      "-DENABLE_TOUCH=TRUE"
+     ];
+ 
+     NIX_CFLAGS_COMPILE = "-DluaL_reg=luaL_Reg"; # needed since luajit-2.1.0-beta3
+@@ -75,7 +62,7 @@ let
+     nativeBuildInputs = [ cmake doxygen graphviz ninja ];
+ 
+     buildInputs = [
+-      irrlichtMt luajit jsoncpp gettext freetype sqlite curl bzip2 ncurses
++      irrlichtmtInput luajit jsoncpp gettext freetype sqlite curl bzip2 ncurses
+       gmp libspatialindex
+     ] ++ optionals stdenv.isDarwin [
+       libiconv OpenGL OpenAL Carbon Cocoa
