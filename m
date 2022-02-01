@@ -1,44 +1,64 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: remove broken wrapper script
-Date: Tue, 01 Feb 2022 13:24:52 +0000
-Message-ID: <157696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: remove broker wrapper script
+Date: Tue, 01 Feb 2022 13:24:53 +0000
+Message-ID: <157696.patch.7659b4a63a42@nixpkgs.nixlore.dev>
+In-Reply-To: <157696@nixpkgs.nixlore.dev>
+References: <157696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157696/commits/7659b4a63a424113a608a184020adf52b6376352
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `qemu-kvm` wrapper script was passing arguments that no longer worked with
-recent QEMU versions.
-
-Fixes #154710
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157696
-base-commit: 00621cad4f5a1ed2a824f5b9e004cf765fcbc322
+ .../virtualization/qemu/default.nix           | 28 +------------------
+ 1 file changed, 1 insertion(+), 27 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 059057bc497b..c45c519f370c 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -243,13 +243,7 @@ stdenv.mkDerivation rec {
+ 
+   # Add a ‘qemu-kvm’ wrapper for compatibility/convenience.
+   postInstall = ''
+-    install -m755 -D $emitKvmWarningsPath $out/libexec/emit-kvm-warnings
+-    if [ -x $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} ]; then
+-      makeWrapper $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} \
+-                  $out/bin/qemu-kvm \
+-                  --run $out/libexec/emit-kvm-warnings \
+-                  --add-flags "\$([ -r /dev/kvm -a -w /dev/kvm ] && echo -enable-kvm)"
+-    fi
++    ln -s $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} $out/bin/qemu-kvm
+   '';
+ 
+   passthru = {
+@@ -259,26 +253,6 @@ stdenv.mkDerivation rec {
+   # Builds in ~3h with 2 cores, and ~20m with a big-parallel builder.
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+-  emitKvmWarnings = ''
+-    #!${runtimeShell}
+-    WARNCOL='\033[1;35m'
+-    NEUTRALCOL='\033[0m'
+-    WARNING="''${WARNCOL}warning:''${NEUTRALCOL}"
+-    if [ ! -e /dev/kvm ]; then
+-      echo -e "''${WARNING} KVM is not available - execution will be slow" >&2
+-      echo "Consider installing KVM for hardware-accelerated execution." >&2
+-      echo "If KVM is already installed make sure the kernel module is loaded." >&2
+-    elif [ ! -r /dev/kvm -o ! -w /dev/kvm ]; then
+-      echo -e "''${WARNING} /dev/kvm is not read-/writable - execution will be slow" >&2
+-      echo "/dev/kvm needs to be read-/writable by the user executing QEMU." >&2
+-      echo "" >&2
+-      echo "For hardware-acceleration inside the nix build sandbox /dev/kvm" >&2
+-      echo "must be world-read-/writable (rw-rw-rw-)." >&2
+-    fi
+-  '';
+-
+-  passAsFile = [ "emitKvmWarnings" ];
+-
+   meta = with lib; {
+     homepage = "http://www.qemu.org/";
+     description = "A generic and open source machine emulator and virtualizer";
