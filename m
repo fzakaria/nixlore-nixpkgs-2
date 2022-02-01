@@ -1,23 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
-Date: Tue, 01 Feb 2022 23:19:31 +0000
-Message-ID: <157756.rc797136847@nixpkgs.nixlore.dev>
-In-Reply-To: <157756.rc797135686@nixpkgs.nixlore.dev>
-References: <157756@nixpkgs.nixlore.dev> <157756.rc797135686@nixpkgs.nixlore.dev>
+Date: Tue, 01 Feb 2022 23:20:28 +0000
+Message-ID: <157756.r869935552@nixpkgs.nixlore.dev>
+In-Reply-To: <157756@nixpkgs.nixlore.dev>
+References: <157756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157756#discussion_r797136847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157756#pullrequestreview-869935552
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/skein/skeinjar.nix b/pkgs/development/python-modules/skein/skeinjar.nix
-> @@ -4,9 +4,9 @@ let
->    skeinRepo = callPackage ./skeinrepo.nix { inherit src version; };
->  in
->  stdenv.mkDerivation rec {
-> -  name = "skein-${version}.jar";
-> +  pname = "skein.jar";
+Approved.
 
-Nevermind, the `default.nix` package is called `skein`.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
