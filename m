@@ -1,23 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] [staging] fetchFromGitHub: name source with content intristic to the value
-Date: Tue, 01 Feb 2022 15:18:34 +0000
-Message-ID: <153386.c1026957667@nixpkgs.nixlore.dev>
-In-Reply-To: <153386@nixpkgs.nixlore.dev>
-References: <153386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fake-background-webcam: init at unstable-2023-05-15
+Date: Tue, 01 Feb 2022 17:43:12 +0000
+Message-ID: <153255.c1027115305@nixpkgs.nixlore.dev>
+In-Reply-To: <153255@nixpkgs.nixlore.dev>
+References: <153255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386#issuecomment-1026957667
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153255#issuecomment-1027115305
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, we shouldn't do it even temporarily (since temporary things have a tendency to become permanent). Like I said before, I don't want to go back to every fetcher in the Nix ecosystem producing inconsistent names. And it shouldn't be the case that changing the name of a repo or switching from a tag to a revision triggers a rebuild.
-
-I agree that this isn't ideal. However, there's not a single instance (that I could find) of `fetchFromGithub` being used as a mirror with other sources. So the desire to have `fetchFromGitHub` act like the other fetchers by default doesn't seem to provide value in the normal use case.
-
-I guess I'm optimizing for the human experience, and trying to avoid stale FODs. While retaining "source" as the derivation name is optimising for the nix experience.
-
-I think it makes sense for the exception be: "To use alongside builtins.fetch*, please pass `name = "source";`". Rather than the default be: "When updating a `fetchFromGitHub` FOD, be sure to invalidate the existing hash, then run the build to determine the new hash, then replace hash. If you forget to update the hash, it's likely that you will be unaware of it; and a reviewer may have the existing FOD in their nix store and unaware that it's stale as well. This can result in stale packages existing with mismatching metadata."
-
-With the changes in this PR, the default is: "`fetchFromGitHub` will faill with the hash difference if stale". Which I think is a much better user experience.
+ok I've tried to add a `opencv-pyton` dummy package but
+```
+; nix build .#python310Packages.opencv-contrib-python
+def-matcher: command not found
+warning: unknown experimental feature 'ca-references'
+warning: Git tree '/home/me/src/nixpkgs' is dirty
+error: builder for '/nix/store/rpp4xlvhh2xhbiz0ax3vhsa7ajb50zzd-python3.10-opencv-contrib-python-4.5.4.drv' failed with exit code 1;
+       last 10 log lines:
+       > source root is opencv-python
+       > setting SOURCE_DATE_EPOCH to timestamp 315619200 of file opencv-python/setup.cfg
+       > patching sources
+       > default.nix  opencv-python.py  pyproject.toml  setup.cfg
+       > configuring
+       > no configure script, doing nothing
+       > installing
+       > Executing pipInstallPhase
+       > /build/opencv-python/dist /build/opencv-python
+       > ERROR: You must give at least one requirement to install (see "pip help install")
+       For full logs, run 'nix log /nix/store/rpp4xlvhh2xhbiz0ax3vhsa7ajb50zzd-python3.10-opencv-contrib-python-4.5.4.drv'.
+```
