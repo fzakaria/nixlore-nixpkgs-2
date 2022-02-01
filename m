@@ -1,17 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Steam] Dota fails to launch after Jan 31 update
-Date: Tue, 01 Feb 2022 01:45:04 +0000
-Message-ID: <157614.c1026398767@nixpkgs.nixlore.dev>
-In-Reply-To: <157614@nixpkgs.nixlore.dev>
-References: <157614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.upb-lib: 0.5 -> 0.5.1
+Date: Tue, 01 Feb 2022 01:46:05 +0000
+Message-ID: <157602.r868608335@nixpkgs.nixlore.dev>
+In-Reply-To: <157602@nixpkgs.nixlore.dev>
+References: <157602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157614#issuecomment-1026398767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157602#pullrequestreview-868608335
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is even worth the time to bother with steam in nixpkgs? Steam appears to be an endless time-sink, especially when the flatpak works. Is there any advantage to nixpkgs steam over the flatpak?
+Approved.
 
-We would need data. But my guess is that the difference would be minimal. I would almost be in favor of just wrapping `steam` into a script which launches flatpak
+LGTM
+
+Result of nixpkgs-review pr 157602 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- home-assistant-component-tests.upb
+- python310Packages.upb-lib
+- python39Packages.upb-lib
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
