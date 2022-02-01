@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.47.0 -> 0.47.5
-Date: Tue, 01 Feb 2022 19:28:54 +0000
-Message-ID: <157253.c1027208161@nixpkgs.nixlore.dev>
-In-Reply-To: <157253@nixpkgs.nixlore.dev>
-References: <157253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pulseaudio: remove broken support for 32bit on 64bit systems
+Date: Tue, 01 Feb 2022 19:30:50 +0000
+Message-ID: <157352.c1027209871@nixpkgs.nixlore.dev>
+In-Reply-To: <157352@nixpkgs.nixlore.dev>
+References: <157352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157253#issuecomment-1027208161
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157352#issuecomment-1027209871
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test navidrome
+Closing this in favor of #157631
