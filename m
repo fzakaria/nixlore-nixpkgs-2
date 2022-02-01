@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/15]_=F0=9F=8F=A1_home-assistant:_spring_cleaning?=
-Date: Tue, 01 Feb 2022 15:40:06 +0000
-Message-ID: <157213.c1026982496@nixpkgs.nixlore.dev>
-In-Reply-To: <157213@nixpkgs.nixlore.dev>
-References: <157213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ugrep: 3.6.0 -> 3.7.1
+Date: Tue, 01 Feb 2022 17:26:20 +0000
+Message-ID: <157094.c1027099704@nixpkgs.nixlore.dev>
+In-Reply-To: <157094@nixpkgs.nixlore.dev>
+References: <157094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213#issuecomment-1026982496
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157094#issuecomment-1027099704
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going back to draft status, since I want to revisit the approach to packaging custom components and lovelace modules. Especially considering what we can take from https://github.com/NixOS/nixpkgs/pull/152331#issuecomment-1004355349, like a custom `buildHomeAssistantCustomComponent` function that understands manifest files, etc.
+@ofborg eval
