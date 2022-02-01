@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symfony-cli: 5.2.2 -> 5.3.0
-Date: Tue, 01 Feb 2022 23:54:34 +0000
-Message-ID: <157766.patch.0827edbb50ee@nixpkgs.nixlore.dev>
-In-Reply-To: <157766@nixpkgs.nixlore.dev>
-References: <157766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.xorgserver: remove abi 1.17
+Date: Tue, 01 Feb 2022 23:57:30 +0000
+Message-ID: <157767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157766/commits/0827edbb50eec47f7d0a03cfd45d4dfe28bd70f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157767
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/symfony-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-index 35de1de6ae32..d40eddf12f0e 100644
---- a/pkgs/development/tools/symfony-cli/default.nix
-+++ b/pkgs/development/tools/symfony-cli/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "symfony-cli";
--  version = "5.2.2";
-+  version = "5.3.0";
-   vendorSha256 = "sha256-i4p9kEe0eT2L4U/DjkWlLVqgGT5ZJaoGyFAoYyxmoyI=";
- 
-   src = fetchFromGitHub {
-     owner = "symfony-cli";
-     repo = "symfony-cli";
-     rev = "v${version}";
--    sha256 = "sha256-qTt9FxphGi8o5hc3IaQGuIN+6t3KE/9xH9dv7i+C4ec=";
-+    sha256 = "sha256-bZPoHVYso2BEEZO4FXubxOtGCIJyX77Ll0qut5sJjUA=";
-   };
- 
-   # Tests requires network access
+We are not backporting CVE patches to older versions, so we should remove them: https://github.com/NixOS/nixpkgs/pull/150742#issuecomment-994130246
+`1.18` is still used on darwin so leaving it there for now, but removing `1.17`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157767
+base-commit: 27249995942ba1718f7f05075d44c93bb8e0267c
