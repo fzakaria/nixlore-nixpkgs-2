@@ -1,15 +1,21 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: init at 2.4.3
-Date: Mon, 31 Jan 2022 19:50:57 +0000
-Message-ID: <148154.merged.1643658657@nixpkgs.nixlore.dev>
-In-Reply-To: <148154@nixpkgs.nixlore.dev>
-References: <148154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.@uppy/companion: init at 3.1.1
+Date: Tue, 01 Feb 2022 16:10:20 +0000
+Message-ID: <148330.c1027014119@nixpkgs.nixlore.dev>
+In-Reply-To: <148330@nixpkgs.nixlore.dev>
+References: <148330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148154
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148330#issuecomment-1027014119
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55ec2d9e58c9975a427633494fc471111a9b41c6.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
