@@ -1,17 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: set PHP_INI_SCAN_DIR only when not provided
-Date: Tue, 01 Feb 2022 18:39:27 +0000
-Message-ID: <157287.c1027165235@nixpkgs.nixlore.dev>
-In-Reply-To: <157287@nixpkgs.nixlore.dev>
-References: <157287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcm2ps: 8.14.12 -> 8.14.13
+Date: Tue, 01 Feb 2022 18:40:08 +0000
+Message-ID: <157360.r869640612@nixpkgs.nixlore.dev>
+In-Reply-To: <157360@nixpkgs.nixlore.dev>
+References: <157360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157287#issuecomment-1027165235
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157360#pullrequestreview-869640612
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @guillemcanal :wave:
+Approved.
 
-Can you please review https://github.com/NixOS/nixpkgs/pull/127677? With this change do you think we could run into any issues like we did back then?
+Result of `nixpkgs-review pr 157360` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- abcm2ps
+
+Builds and runs
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
