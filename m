@@ -1,39 +1,54 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tilt: 0.23.5 -> 0.23.9
-Date: Tue, 01 Feb 2022 11:24:15 +0000
-Message-ID: <157675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tilt: 0.23.5 -> 0.23.9
+Date: Tue, 01 Feb 2022 11:24:16 +0000
+Message-ID: <157675.patch.4b631d655751@nixpkgs.nixlore.dev>
+In-Reply-To: <157675@nixpkgs.nixlore.dev>
+References: <157675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157675/commits/4b631d6557519aa2aeb56fb4268194465e32f932
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157675
-base-commit: c395fe1e8f408ac765cca6f255cfd9084bae99e0
+ pkgs/applications/networking/cluster/tilt/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                       | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
+index d58a319f724d..8d22cabaab26 100644
+--- a/pkgs/applications/networking/cluster/tilt/default.nix
++++ b/pkgs/applications/networking/cluster/tilt/default.nix
+@@ -5,13 +5,13 @@ buildGoModule rec {
+   /* Do not use "dev" as a version. If you do, Tilt will consider itself
+     running in development environment and try to serve assets from the
+     source tree, which is not there once build completes.  */
+-  version = "0.23.5";
++  version = "0.23.9";
+ 
+   src = fetchFromGitHub {
+     owner  = "tilt-dev";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "sha256-qVybS+gRuTezX89NMWYQVWtUH6wnjB11HImejrzVHAc=";
++    sha256 = "sha256-sxOUO5dLWBgNvbi42/aoN4YQStuNuXxWuM3WJxh1ucg=";
+   };
+   vendorSha256 = null;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 07b4550f32e8..9957e7a1ba5c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33995,7 +33995,9 @@ with pkgs;
+ 
+   tgswitch = callPackage ../applications/networking/cluster/tgswitch {};
+ 
+-  tilt = callPackage ../applications/networking/cluster/tilt {};
++  tilt = callPackage ../applications/networking/cluster/tilt {
++    buildGoModule = buildGo117Module;
++  };
+ 
+   timeular = callPackage ../applications/office/timeular {};
+ 
