@@ -1,70 +1,39 @@
-From: "selene57" <selene57.dev@gmail.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] levuaska-gtk-theme: init at 1.0
-Date: Tue, 01 Feb 2022 07:23:56 +0000
-Message-ID: <157654.patch.f2c677b026ab@nixpkgs.nixlore.dev>
-In-Reply-To: <157654@nixpkgs.nixlore.dev>
-References: <157654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goreleaser: 1.3.1 -> 1.4.1
+Date: Tue, 01 Feb 2022 07:27:23 +0000
+Message-ID: <157655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157654/commits/f2c677b026ab00cd42298813599d105cdde7a4c6
-X-GitHub-Login: selene57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157655
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../themes/levuaska-gtk-theme/default.nix     | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/data/themes/levuaska-gtk-theme/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/data/themes/levuaska-gtk-theme/default.nix b/pkgs/data/themes/levuaska-gtk-theme/default.nix
-new file mode 100644
-index 000000000000..741571c2e166
---- /dev/null
-+++ b/pkgs/data/themes/levuaska-gtk-theme/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, stdenvNoCC, fetchFromGitHub, autoreconfHook, gtk_engines }:
-+
-+stdenvNoCC.mkDerivation rec {
-+  version = "unstable-2021-01-31";
-+  pname = "levuaska-gtk-theme";
-+
-+  src = fetchFromGitHub {
-+    owner = "selene57";
-+    repo = pname;
-+    rev = "eaf668545d2450a7cc1b9f8a1fbfcd50df8fa5d8";
-+    sha256 = "M43YyquFwwzxdhS9D+4nkaebHs1SDAz8cA+LcuU72LI=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  buildInputs = [ gtk_engines ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile.am --replace '$(DESTDIR)'/usr $out
-+  '';
-+
-+  preferLocalBuild = true;
-+
-+  meta = with lib; {
-+    description = "A flat material dark gtk theme by saimoomedits inspired by owl4ce's fleon theme";
-+    homepage = "https://github.com/saimoomedits/levuaska";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.selene57 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ff251c87307..ec1bb5ccb97c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23830,6 +23830,8 @@ with pkgs;
- 
-   ledger-udev-rules = callPackage ../os-specific/linux/ledger-udev-rules {};
- 
-+  levuaska-gtk-theme = callPackage ../data/themes/levuaska-gtk-theme {  };
-+
-   inherit (callPackages ../data/fonts/liberation-fonts { })
-     liberation_ttf_v1
-     liberation_ttf_v2
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157655
+base-commit: 2df69394db1f5058732c1e875feaf4d0ba92be04
