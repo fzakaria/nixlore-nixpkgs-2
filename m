@@ -1,26 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] 7zz: compile optimized assembly code for x86_64
-Date: Tue, 01 Feb 2022 12:50:50 +0000
-Message-ID: <157305.rc796563236@nixpkgs.nixlore.dev>
-In-Reply-To: <157305.patch.7319edcda5bb@nixpkgs.nixlore.dev>
-References: <157305@nixpkgs.nixlore.dev> <157305.patch.7319edcda5bb@nixpkgs.nixlore.dev>
+Date: Tue, 01 Feb 2022 12:54:11 +0000
+Message-ID: <157305.c1026811193@nixpkgs.nixlore.dev>
+In-Reply-To: <157305@nixpkgs.nixlore.dev>
+References: <157305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157305#discussion_r796563236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157305#issuecomment-1026811193
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
-> @@ -1,5 +1,14 @@
-> -{ stdenv, lib, fetchurl, p7zip }:
-> -
-> +{ stdenv, lib, fetchurl, p7zip, uasm, useUasm ? stdenv.isx86_64 }:
-> +
-> +let
-> +  inherit (stdenv.hostPlatform) system;
-> +  platformSuffix =
-> +    if useUasm then
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-We could also use lib.optionalString here but doesn't matter to much.
+Result of `nixpkgs-review pr 157305` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- _7zz
+- uasm
