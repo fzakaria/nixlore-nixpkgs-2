@@ -1,19 +1,33 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.vim-colorschemes: add overlay to address hash issue
-Date: Tue, 01 Feb 2022 01:17:21 +0000
-Message-ID: <157622.c1026384235@nixpkgs.nixlore.dev>
+Date: Tue, 01 Feb 2022 01:18:52 +0000
+Message-ID: <157622.rc796196909@nixpkgs.nixlore.dev>
 In-Reply-To: <157622@nixpkgs.nixlore.dev>
 References: <157622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157622#issuecomment-1026384235
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157622#discussion_r796196909
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157622` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -810,6 +810,16 @@ self: super: {
+> [...]
+>  
+> +  # Due to case-sensitivety issues, the hash differs on Darwin systems, see:
+> +  # https://github.com/NixOS/nixpkgs/issues/157609
+> +  vim-colorschemes = super.vim-colorschemes.overrideAttrs (old: {
+> +    src = old.src.overrideAttrs (_: {
+> +      sha256 = if stdenv.isDarwin
+> +        then "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5"
+> +        else "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
 
-  1 package built:
+can we just remove the file in question?
 
-- spacevim
+```suggestion
+      postUnpack = ''
+        rm colors/darkBlue.vim
+      '';
+```
