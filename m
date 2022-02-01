@@ -1,15 +1,19 @@
-From: "martsa1" <martsa1@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-devedition-bin: 96.0b3 -> 98.0b6
-Date: Tue, 01 Feb 2022 10:23:27 +0000
-Message-ID: <157508.c1026687077@nixpkgs.nixlore.dev>
-In-Reply-To: <157508@nixpkgs.nixlore.dev>
-References: <157508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libcef: update + update script
+Date: Tue, 01 Feb 2022 10:43:08 +0000
+Message-ID: <157425.rc796467243@nixpkgs.nixlore.dev>
+In-Reply-To: <157425.rc795943504@nixpkgs.nixlore.dev>
+References: <157425@nixpkgs.nixlore.dev> <157425.rc795943504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157508#issuecomment-1026687077
-X-GitHub-Login: martsa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157425#discussion_r796467243
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mweinelt
+> diff --git a/pkgs/applications/video/obs-studio/Add-full-support-for-CEF-4638.patch b/pkgs/applications/video/obs-studio/Add-full-support-for-CEF-4638.patch
+> @@ -0,0 +1,528 @@
+> +From b1a7f61a5f9418cee28e90e0fc07b47df017f58f Mon Sep 17 00:00:00 2001
+
+:+1:
