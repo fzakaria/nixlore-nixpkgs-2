@@ -1,57 +1,40 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrbk: remove asciidoc dependency
-Date: Tue, 01 Feb 2022 06:58:31 +0000
-Message-ID: <157651.patch.af268a8f2c9f@nixpkgs.nixlore.dev>
-In-Reply-To: <157651@nixpkgs.nixlore.dev>
-References: <157651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix a few things after #152372
+Date: Tue, 01 Feb 2022 07:09:54 +0000
+Message-ID: <157652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157651/commits/af268a8f2c9f5fb70e5910a3ee198beb69d9497a
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157652
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-asciidoc is not needed and pulls in inkscape which is currently not
-available in the binary cache, so it triggers a noticeable build process.
----
- pkgs/tools/backup/btrbk/default.nix | 3 +--
- pkgs/top-level/all-packages.nix     | 4 +---
- 2 files changed, 2 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Just the stuff I ran into that tripped up the validation.
 
-diff --git a/pkgs/tools/backup/btrbk/default.nix b/pkgs/tools/backup/btrbk/default.nix
-index 69f745ecc1bd..969ea26e362b 100644
---- a/pkgs/tools/backup/btrbk/default.nix
-+++ b/pkgs/tools/backup/btrbk/default.nix
-@@ -7,7 +7,6 @@
- , perl
- , perlPackages
- , util-linux
--, asciidoc
- , asciidoctor
- , mbuffer
- , makeWrapper
-@@ -26,7 +25,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1lx7vnf386nsik8mxrrfyx1h7mkqk5zs26sy0s0lynfxcm4lkxb2";
-   };
- 
--  nativeBuildInputs = [ asciidoc asciidoctor makeWrapper ];
-+  nativeBuildInputs = [ asciidoctor makeWrapper ];
- 
-   buildInputs = with perlPackages; [ perl DateCalc ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ff251c87307..d65851e2d1ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2374,9 +2374,7 @@ with pkgs;
- 
-   btlejack = python3Packages.callPackage ../applications/radio/btlejack { };
- 
--  btrbk = callPackage ../tools/backup/btrbk {
--    asciidoc = asciidoc-full;
--  };
-+  btrbk = callPackage ../tools/backup/btrbk { };
- 
-   buildpack = callPackage ../development/tools/buildpack {
-     buildGoModule = buildGo117Module;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157652
+base-commit: c83cf3473b815fd8869e9433e568bc5bea6e3a00
