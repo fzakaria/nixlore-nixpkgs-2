@@ -1,44 +1,99 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] munt: full refactor
-Date: Tue, 01 Feb 2022 16:32:43 +0000
-Message-ID: <157718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] munt: remove
+Date: Tue, 01 Feb 2022 16:32:44 +0000
+Message-ID: <157718.patch.58e2348eaf04@nixpkgs.nixlore.dev>
+In-Reply-To: <157718@nixpkgs.nixlore.dev>
+References: <157718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157718/commits/58e2348eaf0403b88bbb2654a62de4c1894d4b1d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Munt is a monorepo, and it uses multiple "branches" for their various pograms.
-While there is an attempt to unified release tags for future releases, for now
-we will rely on this current state of things and release each useful program
-"independently".
+Munt is a monorepo, and it uses multiple directories for their various
+subprojects. While there is an attempt to unified release tags for future
+releases, for now we will rely on this current state of things and release each
+useful program "independently".
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This specific patch is just for cleanup purposes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157718
-base-commit: a18ed27d65944d607c77cb5aaab434301c64c881
+ pkgs/applications/audio/munt/default.nix | 52 ------------------------
+ pkgs/top-level/all-packages.nix          |  4 --
+ 2 files changed, 56 deletions(-)
+ delete mode 100644 pkgs/applications/audio/munt/default.nix
+
+diff --git a/pkgs/applications/audio/munt/default.nix b/pkgs/applications/audio/munt/default.nix
+deleted file mode 100644
+index 6a308ba74c43..000000000000
+--- a/pkgs/applications/audio/munt/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ lib
+-, stdenv
+-, mkDerivation
+-, fetchFromGitHub
+-, alsa-lib
+-, cmake
+-, glib
+-, pkg-config
+-, qtbase
+-, withJack ? stdenv.hostPlatform.isUnix, jack
+-}:
+-
+-mkDerivation rec {
+-  pname = "munt";
+-  version = "2.5.3";
+-
+-  src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
+-    rev = "libmt32emu_${lib.replaceChars [ "." ] [ "_" ] version}";
+-    hash = "sha256-n5VV5Swh1tOVQGT3urEKl64A/w7cY95/0y5wC5ZuLm4=";
+-  };
+-
+-  dontFixCmake = true;
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    qtbase
+-  ]
+-  ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib
+-  ++ lib.optional withJack jack;
+-
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir $out/Applications
+-    mv $out/bin/${meta.mainProgram}.app $out/Applications/
+-    ln -s $out/{Applications/${meta.mainProgram}.app/Contents/MacOS,bin}/${meta.mainProgram}
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "http://munt.sourceforge.net/";
+-    description = "An emulator of Roland MT-32, CM-32L, CM-64 and LAPC-I devices";
+-    license = with licenses; [ lgpl21 gpl3 ];
+-    maintainers = with maintainers; [ OPNA2608 ];
+-    platforms = platforms.all;
+-    mainProgram = "mt32emu-qt";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 96fee403acbb..ad21e3bbd4ec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7997,10 +7997,6 @@ with pkgs;
+ 
+   munge = callPackage ../tools/security/munge { };
+ 
+-  munt = libsForQt5.callPackage ../applications/audio/munt {
+-    jack = libjack2;
+-  };
+-
+   mutagen = callPackage ../tools/misc/mutagen { };
+ 
+   mycli = callPackage ../tools/admin/mycli { };
