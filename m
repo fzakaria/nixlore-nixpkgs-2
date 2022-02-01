@@ -1,24 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: allow grouping derivations into explicit layers
-Date: Tue, 01 Feb 2022 11:10:25 +0000
-Message-ID: <157670.c1026728326@nixpkgs.nixlore.dev>
-In-Reply-To: <157670@nixpkgs.nixlore.dev>
-References: <157670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: 3.22.1 -> 3.22.2
+Date: Tue, 01 Feb 2022 11:10:53 +0000
+Message-ID: <157671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157670#issuecomment-1026728326
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157671
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The general idea is ok, but would be subsumed by the more general pr https://github.com/NixOS/nixpkgs/pull/122608
+###### Motivation for this change
 
-To summarize other solutions:
+###### Things done
 
-1. current solution: prioritize most-referenced store paths; does a bad job because it ignores size
-2. #122608: allows all solutions to exist behind one interface
-3. idea: optimize for minimal layer difference (in bytes) given _any_ one-byte change in output. Seems like the right function to optimize for when the goal is to optimize redeployment instead. Effect on cross-image sharing is unknown, but seems to be of lesser importance.
-4. idea: just put the largest store paths in their own layers. This was the reason why reversing solution 1 has led to an improvement for some
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I don't think we should merge changes to the layering interface until we have a general solution. An implementation of such a general interface has been implemented in #122608 but needs to be cleaned up.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157671
+base-commit: d01fda023b2e04eace9a7c7dbdc88abb5583e5ab
