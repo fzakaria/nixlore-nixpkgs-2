@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] munt: full refactor
-Date: Tue, 01 Feb 2022 19:14:52 +0000
-Message-ID: <157718.c1027196326@nixpkgs.nixlore.dev>
-In-Reply-To: <157718@nixpkgs.nixlore.dev>
-References: <157718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyatmo: 6.2.2 -> 6.2.4
+Date: Tue, 01 Feb 2022 19:15:08 +0000
+Message-ID: <157714.r869698012@nixpkgs.nixlore.dev>
+In-Reply-To: <157714@nixpkgs.nixlore.dev>
+References: <157714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157718#issuecomment-1027196326
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157714#pullrequestreview-869698012
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd split them up [like this](https://github.com/NixOS/nixpkgs/compare/master...OPNA2608:init/munt-split) and just deprecate the whole `munt` attribute. What do you think?
+Approved.
+
+Reviewed-by: delroth <delroth@users.noreply.github.com>
