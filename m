@@ -1,19 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.protobuf: disable broken pythonImportsCheck
-Date: Tue, 01 Feb 2022 22:19:58 +0000
-Message-ID: <157753.c1027344113@nixpkgs.nixlore.dev>
-In-Reply-To: <157753@nixpkgs.nixlore.dev>
-References: <157753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
+Date: Tue, 01 Feb 2022 22:23:11 +0000
+Message-ID: <157756.rc797090145@nixpkgs.nixlore.dev>
+In-Reply-To: <157756.rc797078349@nixpkgs.nixlore.dev>
+References: <157756@nixpkgs.nixlore.dev> <157756.rc797078349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157753#issuecomment-1027344113
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157756#discussion_r797090145
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry @jonringer I couldn't seem to get that to work :disappointed: but I did see something which is similar to your idea in nixpkgs:
+> diff --git a/pkgs/development/python-modules/skein/skeinrepo.nix b/pkgs/development/python-modules/skein/skeinrepo.nix
+> @@ -1,9 +1,9 @@
+>  { autoPatchelfHook, lib, maven, stdenv, src, version }:
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "skein-${version}-maven-repo";
+> +  pname = "skein-maven-repo";
+>  
+> -  inherit src;
 
-https://github.com/NixOS/nixpkgs/blob/efbc723c5eca9f686c75b9239f28b8ef1dadef82/pkgs/development/python-modules/sip/4.x.nix#L31-L32
-
-It doesn't look nearly as nice as what you have, though... Any ideas or suggestions?
+could the sha256 in this file be recomputed? or what do you mean by FDO? foreign object damage?
