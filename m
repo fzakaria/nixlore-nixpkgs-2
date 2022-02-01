@@ -1,15 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php.extensions.sqlsrv: 5.9.0 -> 5.10.0
-Date: Tue, 01 Feb 2022 08:40:50 +0000
-Message-ID: <157578.merged.1643704850@nixpkgs.nixlore.dev>
-In-Reply-To: <157578@nixpkgs.nixlore.dev>
-References: <157578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 1.5.0 -> 1.5.1
+Date: Tue, 01 Feb 2022 10:03:11 +0000
+Message-ID: <157570.c1026665882@nixpkgs.nixlore.dev>
+In-Reply-To: <157570@nixpkgs.nixlore.dev>
+References: <157570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157578
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157570#issuecomment-1026665882
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8516d36e0382056b03a6240a0278e96f9257374.
+Result of `nixpkgs-review pr 157570` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cosign
