@@ -1,39 +1,19 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "tgharib" <tgharib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-colorschemes: add overlay to address hash issue
-Date: Tue, 01 Feb 2022 01:08:31 +0000
-Message-ID: <157622.patch.c33278809927@nixpkgs.nixlore.dev>
-In-Reply-To: <157622@nixpkgs.nixlore.dev>
-References: <157622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam/steam-fhs: add gnome2.pango
+Date: Tue, 01 Feb 2022 01:09:26 +0000
+Message-ID: <157620.c1026380069@nixpkgs.nixlore.dev>
+In-Reply-To: <157620@nixpkgs.nixlore.dev>
+References: <157620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157622/commits/c332788099277e40edb19da231dd5db150fd0ce7
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157620#issuecomment-1026380069
+X-GitHub-Login: tgharib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+@jonringer Now I get a different error:
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 9219e685c33c..add20a5744d5 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -846,6 +846,16 @@ self: super: {
-     dependencies = with self; [ vim-maktaba ];
-   });
- 
-+  # Due to case-sensitivety issues, the hash differs on Darwin systems, see:
-+  # https://github.com/NixOS/nixpkgs/issues/157609
-+  vim-colorschemes = super.vim-colorschemes.overrideAttrs (old: {
-+    src = old.src.overrideAttrs (srcOld: {
-+      postFetch = (srcOld.postFetch or "") + lib.optionalString (!stdenv.isDarwin) ''
-+        rm $out/colors/darkBlue.vim
-+      '';
-+    });
-+  });
-+
-   vim-dasht = super.vim-dasht.overrideAttrs (old: {
-     preFixup = ''
-       substituteInPlace $out/autoload/dasht.vim \
+![image](https://user-images.githubusercontent.com/6457015/151898376-d8ca4888-ed0d-4531-b882-6b27b68192c8.png)
+
+I should add that adding `-safe_mode` in the launch options did not change anything (still same error).
