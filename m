@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vnote: 3.12.0 -> 3.12.888
-Date: Tue, 01 Feb 2022 14:01:40 +0000
-Message-ID: <157694.merged.1643724100@nixpkgs.nixlore.dev>
-In-Reply-To: <157694@nixpkgs.nixlore.dev>
-References: <157694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sharness: use resholvePackage
+Date: Tue, 01 Feb 2022 14:14:48 +0000
+Message-ID: <157645.c1026888761@nixpkgs.nixlore.dev>
+In-Reply-To: <157645@nixpkgs.nixlore.dev>
+References: <157645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157694
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157645#issuecomment-1026888761
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 506db49cfc8ed5f6ea2d082e4b3ad9fa15826bca.
+I wondered about those. I searched GH for public uses (of the nix package) to get a better sense of what they would contain but didn't find one. Do you have or know of any?
