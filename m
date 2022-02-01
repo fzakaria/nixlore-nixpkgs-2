@@ -1,42 +1,21 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.76.0 -> 0.82.0
-Date: Tue, 01 Feb 2022 07:39:20 +0000
-Message-ID: <157657.patch.18fe43b2d93d@nixpkgs.nixlore.dev>
-In-Reply-To: <157657@nixpkgs.nixlore.dev>
-References: <157657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] TensorFlow ecosystem: `tensorflow` should never be in `propagatedBuildInputs`
+Date: Tue, 01 Feb 2022 07:40:26 +0000
+Message-ID: <157611.r868753812@nixpkgs.nixlore.dev>
+In-Reply-To: <157611@nixpkgs.nixlore.dev>
+References: <157611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157657/commits/18fe43b2d93d5228a69df64ab93a16f873c47e1c
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157611#pullrequestreview-868753812
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/eksctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index ffb7b76cd48a..5e038b70d543 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.76.0";
-+  version = "0.82.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-KhAS8JUM6dobcSJ/QaRhxv2jNpn6AFqiDRCdxeKHwZE=";
-+    sha256 = "sha256-nem090YUHi80P2akWRVuswJxhQ5mIP9fHWVAY4k2LFE=";
-   };
- 
--  vendorSha256 = "sha256-bUbStgIJeqzBkoSffJ8ZvqVtOMJ/mqxIIB/Fq9GhoXc=";
-+  vendorSha256 = "sha256-+G3utnWjAilHx9u9P0DtaDf09UT/VqTe7yO/k5o/zMc=";
- 
-   doCheck = false;
- 
+We need to be careful now. I understand why you're doing this, but in the end this goes for every package out there. We can't put all of them in `buildInputs` instead because that will break all runtime dependencies.
+
+My understanding from your jaxlib library was that it was different there, but if it's the same here, then those changes should be reverted.
+
+Essentially, what you're asking for is that packages don't retain runtime dependencies in the store paths, but that when you compose them with say `withPackages` you can still get them, but the versions you want. That would be ideal but we're not there.
