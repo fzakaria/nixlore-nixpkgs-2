@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] yajsv: pin to go_1_16
-Date: Tue, 01 Feb 2022 07:22:09 +0000
-Message-ID: <157653.patch.965aee39981b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] goofys: pin to go_1_16
+Date: Tue, 01 Feb 2022 07:22:10 +0000
+Message-ID: <157653.patch.24430ea18163@nixpkgs.nixlore.dev>
 In-Reply-To: <157653@nixpkgs.nixlore.dev>
 References: <157653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157653/commits/965aee39981b6399785f09a9ef070a54efa56de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157653/commits/24430ea18163bfe94fdc12f51116b341e39e6460
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1d1ff2086c89..e60253f27a57 100644
+index e60253f27a57..deb15375a0fa 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11355,7 +11355,9 @@ with pkgs;
+@@ -6064,7 +6064,9 @@ with pkgs;
  
-   yafaray-core = callPackage ../tools/graphics/yafaray-core { };
+   go-mtpfs = callPackage ../tools/filesystems/go-mtpfs { };
  
--  yajsv = callPackage ../tools/misc/yajsv { };
-+  yajsv = callPackage ../tools/misc/yajsv {
+-  goofys = callPackage ../tools/filesystems/goofys { };
++  goofys = callPackage ../tools/filesystems/goofys {
 +    buildGoModule = buildGo116Module;
 +  };
  
-   yallback = callPackage ../development/tools/analysis/yallback { };
+   go-sct = callPackage ../tools/X11/go-sct { };
  
