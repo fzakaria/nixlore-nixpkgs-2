@@ -1,69 +1,76 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python2Packages.iso8601: init at 0.1.16
-Date: Tue, 01 Feb 2022 18:36:05 +0000
-Message-ID: <157733.patch.0823b524257f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python2Packages.pytest-forked: init at 1.3.0
+Date: Tue, 01 Feb 2022 18:36:06 +0000
+Message-ID: <157733.patch.587c5c84213b@nixpkgs.nixlore.dev>
 In-Reply-To: <157733@nixpkgs.nixlore.dev>
 References: <157733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157733/commits/0823b524257f2623a38da76274d5658bf2a431ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157733/commits/587c5c84213ba557c1be5a05d4d63f85a0d0b5c5
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/iso8601/default.nix       | 30 +++++++++++++++++++
- pkgs/top-level/python2-packages.nix           |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python2-modules/iso8601/default.nix
+ .../python2-modules/pytest-forked/default.nix | 37 +++++++++++++++++++
+ pkgs/top-level/python2-packages.nix           |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python2-modules/pytest-forked/default.nix
 
-diff --git a/pkgs/development/python2-modules/iso8601/default.nix b/pkgs/development/python2-modules/iso8601/default.nix
+diff --git a/pkgs/development/python2-modules/pytest-forked/default.nix b/pkgs/development/python2-modules/pytest-forked/default.nix
 new file mode 100644
-index 000000000000..3a255ac047e5
+index 000000000000..cbba86641c13
 --- /dev/null
-+++ b/pkgs/development/python2-modules/iso8601/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python2-modules/pytest-forked/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, setuptools-scm
++, py
++, pytest
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "iso8601";
-+  version = "0.1.16";
++  pname = "pytest-forked";
++  version = "1.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-NlMvd8yABZTo8WZB7a5/G695MvBdjlCFRblfxTxtyFs=";
++    sha256 = "6aa9ac7e00ad1a539c41bec6d21011332de671e938c7637378ec9710204e37ca";
 +  };
 +
-+  checkInputs = [
-+    pytestCheckHook
++  nativeBuildInputs = [ setuptools-scm ];
++
++  buildInputs = [
++    pytest
 +  ];
 +
-+  pytestFlagsArray = [ "iso8601" ];
++  propagatedBuildInputs = [
++    py
++  ];
 +
-+  pythonImportsCheck = [ "iso8601" ];
++  checkInputs = [ pytestCheckHook ];
 +
-+  meta = with lib; {
-+    description = "Simple module to parse ISO 8601 dates";
-+    homepage = "https://pyiso8601.readthedocs.io/";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
++  meta = {
++    description = "Run tests in isolated forked subprocesses";
++    homepage = "https://github.com/pytest-dev/pytest-forked";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 4a15b64da09f..1fac4ac2a9a0 100644
+index 1fac4ac2a9a0..662337995156 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -54,6 +54,8 @@ with self; with super; {
+@@ -130,6 +130,8 @@ with self; with super; {
+       };
+     };
  
-   ipaddr = callPackage ../development/python2-modules/ipaddr { };
- 
-+  iso8601 = callPackage ../development/python2-modules/iso8601 { };
++  pytest-forked = callPackage ../development/python2-modules/pytest-forked { };
 +
-   itsdangerous = callPackage ../development/python2-modules/itsdangerous { };
+   pytest-runner = callPackage ../development/python2-modules/pytest-runner { };
  
-   jinja2 = callPackage ../development/python2-modules/jinja2 { };
+   pytest-xdist = callPackage ../development/python2-modules/pytest-xdist { };
