@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: 0.10.2 -> 0.10.3
-Date: Tue, 01 Feb 2022 14:46:10 +0000
-Message-ID: <157527.c1026920433@nixpkgs.nixlore.dev>
-In-Reply-To: <157527@nixpkgs.nixlore.dev>
-References: <157527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-launch: 1.11 -> 1.12
+Date: Tue, 01 Feb 2022 16:15:03 +0000
+Message-ID: <157473.merged.1643732103@nixpkgs.nixlore.dev>
+In-Reply-To: <157473@nixpkgs.nixlore.dev>
+References: <157473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157527#issuecomment-1026920433
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157473
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+Merged into master as 0628dd529fdc01596525b6ddbfbba5162ff73689.
