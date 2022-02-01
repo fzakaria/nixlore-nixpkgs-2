@@ -1,16 +1,16 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux/kernel/common-config.nix: mark FORTIFY_SOURCE as optional
-Date: Tue, 01 Feb 2022 17:19:59 +0000
-Message-ID: <157722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux/kernel/common-config.nix: mark FORTIFY_SOURCE as optional
+Date: Tue, 01 Feb 2022 17:20:00 +0000
+Message-ID: <157722.patch.4c13b318017e@nixpkgs.nixlore.dev>
+In-Reply-To: <157722@nixpkgs.nixlore.dev>
+References: <157722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157722/commits/4c13b318017e0e3c244d1e0e1f552d8239b1fda7
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 You cannot use it on clang-built kernels due to some LLVM bugs, namely:
 
@@ -19,29 +19,20 @@ You cannot use it on clang-built kernels due to some LLVM bugs, namely:
 
 so Kconfig forces it off, causing generate-config.pl to explode since it
 is not marked optional.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157722
-base-commit: 8bb7bec755775fd086d8dfe3ddbc128913e8dffa
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 830ddf49810a..34e1b10b32a8 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -452,7 +452,7 @@ let
+     };
+ 
+     security = {
+-      FORTIFY_SOURCE                   = whenAtLeast "4.13" yes;
++      FORTIFY_SOURCE                   = whenAtLeast "4.13" (option yes);
+ 
+       # https://googleprojectzero.blogspot.com/2019/11/bad-binder-android-in-wild-exploit.html
+       DEBUG_LIST                       = yes;
