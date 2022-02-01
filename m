@@ -1,15 +1,26 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sickgear: 0.25.24 -> 0.25.26
-Date: Tue, 01 Feb 2022 23:16:38 +0000
-Message-ID: <157710.merged.1643757398@nixpkgs.nixlore.dev>
-In-Reply-To: <157710@nixpkgs.nixlore.dev>
-References: <157710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
+Date: Tue, 01 Feb 2022 23:17:55 +0000
+Message-ID: <157756.rc797135686@nixpkgs.nixlore.dev>
+In-Reply-To: <157756.patch.e67ee13da761@nixpkgs.nixlore.dev>
+References: <157756@nixpkgs.nixlore.dev> <157756.patch.e67ee13da761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157710
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157756#discussion_r797135686
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72009850bf148b270a8a7bcfaaf885369ef57144.
+> diff --git a/pkgs/development/python-modules/skein/skeinjar.nix b/pkgs/development/python-modules/skein/skeinjar.nix
+> @@ -4,9 +4,9 @@ let
+>    skeinRepo = callPackage ./skeinrepo.nix { inherit src version; };
+>  in
+>  stdenv.mkDerivation rec {
+> -  name = "skein-${version}.jar";
+> +  pname = "skein.jar";
+
+Shouldn't it be:
+```suggestion
+  pname = "skein";
+```
