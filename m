@@ -1,47 +1,70 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "regnat" <rg@regnat.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go_1_18: init at go1.18beta1
-Date: Tue, 01 Feb 2022 06:37:37 +0000
-Message-ID: <157650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go: Fix the build in non-root sandboxes
+Date: Tue, 01 Feb 2022 06:37:38 +0000
+Message-ID: <157650.patch.cab126c68628@nixpkgs.nixlore.dev>
+In-Reply-To: <157650@nixpkgs.nixlore.dev>
+References: <157650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157650/commits/cab126c68628c394c70edcb403a93f1c8acf8fe5
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The go 1.18 beta1 is out. It appears to be building fully (and
-suprisingly quickly too - :) ).
+Workaround for <https://github.com/golang/go/issues/42525>
 
-I trimmed a couple patches which referenced golang issues which had been
-closed.
-
-###### Motivation for this change
-
-One of the important things to do for go betas, is to actually use them to find bugs. By landing this early, this allows nixos users (like myself), to easily update their packages to use go1.18beta1. It also means that when go1.18 is released, we can just do a version bump.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(Also related to <https://github.com/NixOS/nix/issues/3245>)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157650
-base-commit: 5f136de48c925a19478268fe82f8de16ea98a710
+ .../compilers/go/skip-chown-tests-1.16.patch  | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/development/compilers/go/skip-chown-tests-1.16.patch
+
+diff --git a/pkgs/development/compilers/go/skip-chown-tests-1.16.patch b/pkgs/development/compilers/go/skip-chown-tests-1.16.patch
+new file mode 100644
+index 000000000000..783446cdf317
+--- /dev/null
++++ b/pkgs/development/compilers/go/skip-chown-tests-1.16.patch
+@@ -0,0 +1,42 @@
++From 9a6718a6355d89b73011fbd1eb1bba8dcfa021e6 Mon Sep 17 00:00:00 2001
++From: regnat <rg@regnat.ovh>
++Date: Wed, 3 Nov 2021 10:17:28 +0100
++Subject: [PATCH] Disable the chown tests
++
++See https://github.com/golang/go/issues/42525 and
++https://github.com/NixOS/nix/issues/3245
++---
++ os/os_unix_test.go | 3 +++
++ 1 file changed, 3 insertions(+)
++
++diff --git a/os/os_unix_test.go b/os/os_unix_test.go
++index 51693fd..0936542 100644
++--- a/src/os/os_unix_test.go
+++++ b/src/os/os_unix_test.go
++@@ -40,6 +40,7 @@ func checkUidGid(t *testing.T, path string, uid, gid int) {
++ }
++ 
++ func TestChown(t *testing.T) {
+++        t.Skipf("https://github.com/golang/go/issues/42525")
++ 	// Use TempDir() to make sure we're on a local file system,
++ 	// so that the group ids returned by Getgroups will be allowed
++ 	// on the file. On NFS, the Getgroups groups are
++@@ -83,6 +84,7 @@ func TestChown(t *testing.T) {
++ }
++ 
++ func TestFileChown(t *testing.T) {
+++        t.Skipf("https://github.com/golang/go/issues/42525")
++ 	// Use TempDir() to make sure we're on a local file system,
++ 	// so that the group ids returned by Getgroups will be allowed
++ 	// on the file. On NFS, the Getgroups groups are
++@@ -126,6 +128,7 @@ func TestFileChown(t *testing.T) {
++ }
++ 
++ func TestLchown(t *testing.T) {
+++        t.Skipf("https://github.com/golang/go/issues/42525")
++ 	// Use TempDir() to make sure we're on a local file system,
++ 	// so that the group ids returned by Getgroups will be allowed
++ 	// on the file. On NFS, the Getgroups groups are
++-- 
++2.31.1
++
