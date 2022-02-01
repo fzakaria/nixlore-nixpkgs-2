@@ -1,17 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "danilevy1212" <danilevy1212@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] Staging next 2022-01-29
-Date: Tue, 01 Feb 2022 17:12:35 +0000
-Message-ID: <157215.c1027085380@nixpkgs.nixlore.dev>
-In-Reply-To: <157215@nixpkgs.nixlore.dev>
-References: <157215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: 0.6.6 -> 0.6.17
+Date: Tue, 01 Feb 2022 17:48:43 +0000
+Message-ID: <157251.c1027119961@nixpkgs.nixlore.dev>
+In-Reply-To: <157251@nixpkgs.nixlore.dev>
+References: <157251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215#issuecomment-1027085380
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157251#issuecomment-1027119961
+X-GitHub-Login: danilevy1212
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Should we also pick https://github.com/NixOS/nixpkgs/pull/157709  ? It contains 3 important CVE fixes. One of them has a base score of 9.9 and allows remote code execution as root.~
-
-Already on master via https://github.com/NixOS/nixpkgs/pull/157729
+Thanks so much @jakobneufeld, should we open another issue upstream for the AppImage too?
