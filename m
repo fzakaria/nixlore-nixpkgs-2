@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: commons-fileupload-1.3.1: 2 advisories [9.8]
-Date: Sun, 30 Jan 2022 08:14:27 +0000
-Message-ID: <90732.closed.1643530467@nixpkgs.nixlore.dev>
-In-Reply-To: <90732@nixpkgs.nixlore.dev>
-References: <90732@nixpkgs.nixlore.dev>
+Subject: Re: nginxModules: some modules fail to build
+Date: Tue, 01 Feb 2022 17:18:45 +0000
+Message-ID: <90702.c1027092269@nixpkgs.nixlore.dev>
+In-Reply-To: <90702@nixpkgs.nixlore.dev>
+References: <90702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90732
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90702#issuecomment-1027092269
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any updates?
