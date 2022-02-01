@@ -1,23 +1,20 @@
-From: "iclanzan" <iclanzan@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irrlichtmt: init at 1.9.0mt4; minetest: use irrlichtmt, add deprecation warning aliases for _4
-Date: Tue, 01 Feb 2022 19:15:51 +0000
-Message-ID: <157623.rc796917949@nixpkgs.nixlore.dev>
-In-Reply-To: <157623.patch.6aa5e708db5f@nixpkgs.nixlore.dev>
-References: <157623@nixpkgs.nixlore.dev> <157623.patch.6aa5e708db5f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] haskellPackages: update stackage and hackage
+Date: Tue, 01 Feb 2022 19:20:46 +0000
+Message-ID: <157583.c1027201262@nixpkgs.nixlore.dev>
+In-Reply-To: <157583@nixpkgs.nixlore.dev>
+References: <157583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157623#discussion_r796917949
-X-GitHub-Login: iclanzan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157583#issuecomment-1027201262
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
-> @@ -35,7 +38,7 @@ let
->        "-DENABLE_FREETYPE=1"
->        "-DENABLE_GETTEXT=1"
->        "-DENABLE_SYSTEM_JSONCPP=1"
-> -      "-DIRRLICHT_INCLUDE_DIR=${irrlicht}/include/irrlicht"
-> +      "-DIRRLICHT_INCLUDE_DIR=${irrlichtmt}/include/irrlichtmt"
+- [ ] Get this to work or install the file(s) manually
 
-Since Minetest 5.5.0 can be compiled with touch support, can we add an option for that? `ENABLE_TOUCH` is the flag according to the README at https://github.com/minetest/minetest.
+```
+./Build/InstallDesktopFile /nix/store/zd9x9clipjhjpabymgdbff7g3g7n2i9p-git-annex-10.20220127/bin/git-annex || true
+InstallDesktopFile: /usr: createDirectory: permission denied (Permission denied)
+```
