@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyisy: 3.0.1 -> 3.0.2
-Date: Tue, 01 Feb 2022 07:12:17 +0000
-Message-ID: <157649.closed.1643699537@nixpkgs.nixlore.dev>
-In-Reply-To: <157649@nixpkgs.nixlore.dev>
-References: <157649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] buildGoModule packages: update vendorSha256
+Date: Tue, 01 Feb 2022 07:20:04 +0000
+Message-ID: <157599.merged.1643700004@nixpkgs.nixlore.dev>
+In-Reply-To: <157599@nixpkgs.nixlore.dev>
+References: <157599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157649
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157599
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 2df69394db1f5058732c1e875feaf4d0ba92be04.
