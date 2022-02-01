@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule packages: update vendorSha256
-Date: Tue, 01 Feb 2022 10:07:26 +0000
-Message-ID: <157664.merged.1643710046@nixpkgs.nixlore.dev>
-In-Reply-To: <157664@nixpkgs.nixlore.dev>
-References: <157664@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.http2 not building on aarch64-darwin
+Date: Tue, 01 Feb 2022 10:24:52 +0000
+Message-ID: <157619.c1026688454@nixpkgs.nixlore.dev>
+In-Reply-To: <157619@nixpkgs.nixlore.dev>
+References: <157619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157664
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157619#issuecomment-1026688454
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e3bf124161fd9c9d5825b7c359a9c61614cd792.
+Upstream is green though 😅
