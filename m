@@ -1,38 +1,18 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] odoo: fix package: use werkzeug v1
-Date: Tue, 01 Feb 2022 12:25:54 +0000
-Message-ID: <157689.patch.e062e44e6567@nixpkgs.nixlore.dev>
-In-Reply-To: <157689@nixpkgs.nixlore.dev>
-References: <157689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dosbox: use desktopItems machinery; munt: 2.5.0 -> 2.5.3
+Date: Tue, 01 Feb 2022 12:28:30 +0000
+Message-ID: <157633.c1026791393@nixpkgs.nixlore.dev>
+In-Reply-To: <157633@nixpkgs.nixlore.dev>
+References: <157633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157689/commits/e062e44e6567ae4418501ac3a80387561e666a4f
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157633#issuecomment-1026791393
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/finance/odoo/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> @AndersonTorres Please use a better title in the future, at least like `munt: update, dosbox: cleanup` so it's easier to see in the notifications what this is about.
 
-diff --git a/pkgs/applications/finance/odoo/default.nix b/pkgs/applications/finance/odoo/default.nix
-index d77c3cc2a77e..66b1bb0f97fe 100644
---- a/pkgs/applications/finance/odoo/default.nix
-+++ b/pkgs/applications/finance/odoo/default.nix
-@@ -5,10 +5,15 @@
- , python3Packages
- , nodePackages
- , wkhtmltopdf
-+, callPackage
- }:
- 
- with python3Packages;
- 
-+let
-+  werkzeug = python3Packages.callPackage ../../../development/python-modules/werkzeug/1.nix {};
-+in
-+
- buildPythonApplication rec {
-   pname = "odoo";
- 
+Sorry, I forgot that.
+However the commit message is complete.
