@@ -1,75 +1,39 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fulcrum: init at 1.6.0
-Date: Tue, 01 Feb 2022 12:15:53 +0000
-Message-ID: <157687.patch.d77eae8f75ca@nixpkgs.nixlore.dev>
-In-Reply-To: <157687@nixpkgs.nixlore.dev>
-References: <157687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] readline: 8.1p0 -> 8.1p2, bash: 5.1p12 -> 5.1p16
+Date: Tue, 01 Feb 2022 12:17:40 +0000
+Message-ID: <157688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157687/commits/d77eae8f75ca8fa48c90401ab2a60c3a0a4bad45
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157688
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/fulcrum/default.nix           | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/blockchains/fulcrum/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/fulcrum/default.nix b/pkgs/applications/blockchains/fulcrum/default.nix
-new file mode 100644
-index 000000000000..35b5f05b3836
---- /dev/null
-+++ b/pkgs/applications/blockchains/fulcrum/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, qmake
-+, python3
-+, qtbase
-+, rocksdb
-+, zeromq
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "fulcrum";
-+  version = "1.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "cculianu";
-+    repo = "Fulcrum";
-+    rev = "v${version}";
-+    sha256 = "sha256-oywxGg+Ss7qBITI2PBXQs5ph7PZbJ3c1smtT/TcVoLI=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config qmake ];
-+
-+  dontWrapQtApps = true; # no GUI
-+
-+  buildInputs = [ python3 qtbase rocksdb zeromq ];
-+
-+  meta = with lib; {
-+    description = "Fast & nimble SPV server for Bitcoin Cash & Bitcoin BTC";
-+    homepage = "https://github.com/cculianu/Fulcrum";
-+    maintainers = with maintainers; [ prusnak ];
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e49780afcdb6..30064149d2c9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30254,6 +30254,8 @@ with pkgs;
- 
-   faraday = callPackage ../applications/blockchains/faraday { };
- 
-+  fulcrum = libsForQt5.callPackage ../applications/blockchains/fulcrum { };
-+
-   go-ethereum = callPackage ../applications/blockchains/go-ethereum {
-     inherit (darwin) libobjc;
-     inherit (darwin.apple_sdk.frameworks) IOKit;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157688
+base-commit: f636a27dac072c30ef37ce5eb662125bfcf596f7
