@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vengi-tools: 0.0.14 -> 0.0.17 and related changes
-Date: Tue, 01 Feb 2022 16:33:33 +0000
-Message-ID: <156334.rc796780251@nixpkgs.nixlore.dev>
+Date: Tue, 01 Feb 2022 16:40:53 +0000
+Message-ID: <156334.rc796787512@nixpkgs.nixlore.dev>
 In-Reply-To: <156334.rc796761711@nixpkgs.nixlore.dev>
 References: <156334@nixpkgs.nixlore.dev> <156334.rc796761711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156334#discussion_r796780251
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156334#discussion_r796787512
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    ${vengi-tools}/bin/vengi-voxconvert chr_knight.qb chr_knight1.vox
 > -    diff chr_knight.vox chr_knight1.vox
 
-I already contacted the author about the roundtrip failure. It looks like stuff is getting reordered on each iteration (with no adverse effects). If it gets fixed, I'll add the test back
+Ok, sounds like it could be fixed if the test data is already ordered maybe?
+
+That's fine for me :smile: if the communication about the roundtrip test failure is public, feel free to link an issue or so in a comment in the derivation test attribute, if not no worries.
