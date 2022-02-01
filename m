@@ -1,31 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/pantheon: stop setting GTK_CSD=1
-Date: Tue, 01 Feb 2022 16:25:32 +0000
-Message-ID: <157716.patch.ede5fff9295a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pantheon.elementary-photos: 2.7.3 -> 2.7.4
+Date: Tue, 01 Feb 2022 16:25:33 +0000
+Message-ID: <157716.patch.be1e44b7d231@nixpkgs.nixlore.dev>
 In-Reply-To: <157716@nixpkgs.nixlore.dev>
 References: <157716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157716/commits/ede5fff9295a9cfb1af5c54e6e983f6bd0c09722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157716/commits/be1e44b7d2319b96973f0d7cad6db29ce4831478
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/elementary/gala/issues/244
 ---
- nixos/modules/services/x11/desktop-managers/pantheon.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/desktops/pantheon/apps/elementary-photos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index 980a6b939d5a..70911e02f7e0 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -224,7 +224,6 @@ in
-       programs.file-roller.package = pkgs.pantheon.file-roller;
+diff --git a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
+index 55a42f806447..1ff9157b301b 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
+@@ -32,13 +32,13 @@
  
-       # Settings from elementary-default-settings
--      environment.sessionVariables.GTK_CSD = "1";
-       environment.etc."gtk-3.0/settings.ini".source = "${pkgs.pantheon.elementary-default-settings}/etc/gtk-3.0/settings.ini";
+ stdenv.mkDerivation rec {
+   pname = "elementary-photos";
+-  version = "2.7.3";
++  version = "2.7.4";
  
-       xdg.portal.extraPortals = with pkgs.pantheon; [
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "photos";
+     rev = version;
+-    sha256 = "sha256-ja4ElW0FNm9oNyn+00SdI2Cxep6LyWTYM8Blc6bnuiY=";
++    sha256 = "sha256-NhF/WgS6IOwgALSCNyFNxz8ROVTb+mUX+lBtnWEyhEI=";
+   };
+ 
+   nativeBuildInputs = [
