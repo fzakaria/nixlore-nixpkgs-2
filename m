@@ -1,111 +1,43 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] dosbox-staging: munt is now libmt32emu
-Date: Tue, 01 Feb 2022 16:32:48 +0000
-Message-ID: <157718.patch.31b7fe92c030@nixpkgs.nixlore.dev>
-In-Reply-To: <157718@nixpkgs.nixlore.dev>
-References: <157718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/bookstack: Make secret replacement strings more unique
+Date: Tue, 01 Feb 2022 16:38:22 +0000
+Message-ID: <157719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157718/commits/31b7fe92c030b3843d51d13225f1d384d23bb818
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157719
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/emulators/dosbox-staging/default.nix | 60 +++++++++++++++----
- 1 file changed, 47 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/misc/emulators/dosbox-staging/default.nix b/pkgs/misc/emulators/dosbox-staging/default.nix
-index 3322c43a0c54..05c970507b2a 100644
---- a/pkgs/misc/emulators/dosbox-staging/default.nix
-+++ b/pkgs/misc/emulators/dosbox-staging/default.nix
-@@ -1,6 +1,21 @@
--{ lib, fetchFromGitHub, stdenv
--, gtest, makeWrapper, meson, ninja, pkg-config
--, alsa-lib, fluidsynth, libGL, libGLU, libogg, libpng, munt, opusfile, SDL2, SDL2_net
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, SDL2
-+, SDL2_net
-+, alsa-lib
-+, fluidsynth
-+, gtest
-+, libGL
-+, libGLU
-+, libogg
-+, libpng
-+, makeWrapper
-+, meson
-+, libmt32emu
-+, ninja
-+, opusfile
-+, pkg-config
- }:
- 
- stdenv.mkDerivation rec {
-@@ -14,34 +29,53 @@ stdenv.mkDerivation rec {
-     sha256 = "07jwmmm1bhfxavlhl854cj8l5iy5hqx5hpwkkjbcwqg7yh9jfs2x";
-   };
- 
--  nativeBuildInputs = [ gtest makeWrapper meson ninja pkg-config ];
--  buildInputs = [ alsa-lib fluidsynth libGL libGLU libogg libpng munt opusfile SDL2 SDL2_net ];
-+  nativeBuildInputs = [
-+    gtest
-+    makeWrapper
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    SDL2
-+    SDL2_net
-+    alsa-lib
-+    fluidsynth
-+    libGL
-+    libGLU
-+    libmt32emu
-+    libogg
-+    libpng
-+    opusfile
-+  ];
- 
-   hardeningDisable = [ "format" ];
- 
-   mesonFlags = [
-     "--buildtype=release"
--    "-Ddefault_library=static"
-     "-Db_asneeded=true"
--    "-Dtry_static_libs=png"
-+    "-Ddefault_library=static"
-     "-Dfluidsynth:enable-floats=true"
-     "-Dfluidsynth:try-static-deps=true"
-+    "-Dtry_static_libs=png"
-   ];
- 
-   postFixup = ''
--    # Rename binary, add a wrapper, and copy manual to avoid conflict with vanilla dosbox.
--    # Doing it this way allows us to work with frontends and launchers that expect the
--    # binary to be named dosbox, but get out of the way of vanilla dosbox if the user
--    # desires to install that as well.
-+    # Rename binary, add a wrapper, and copy manual to avoid conflict with
-+    # vanilla dosbox. Doing it this way allows us to work with frontends and
-+    # launchers that expect the binary to be named dosbox, but get out of the
-+    # way of vanilla dosbox if the user desires to install that as well.
-+
-     mv $out/bin/dosbox $out/bin/${pname}
-     makeWrapper $out/bin/dosbox-staging $out/bin/dosbox
-     cp $out/share/man/man1/dosbox.1.gz $out/share/man/man1/${pname}.1.gz
-   '';
- 
-   meta = with lib; {
--    description = "A modernized DOS emulator";
-     homepage = "https://dosbox-staging.github.io/";
--    license = licenses.gpl2;
-+    description = "A modernized DOS emulator";
-+    license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ joshuafern ];
-     platforms = platforms.unix;
-     priority = 101;
+###### Motivation for this change
+If a secret path is a subset of a second secret path, there's a risk that its secret is substituted for the matching part of the second path. To prevent this, add some extra delimiters around the path. This doesn't make it impossible for the incorrect path to be replaced, but very unlikely.
+
+Fixes #155605 (hopefully).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157719
+base-commit: 66f83c86fba15b13b2c38fd033b55bf8dabd3c67
