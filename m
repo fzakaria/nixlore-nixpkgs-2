@@ -1,24 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] (vscode|vscodium)-fhs: fix missing desktop icon
-Date: Tue, 01 Feb 2022 15:56:59 +0000
-Message-ID: <157711.r869339664@nixpkgs.nixlore.dev>
-In-Reply-To: <157711@nixpkgs.nixlore.dev>
-References: <157711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mqttui: 0.13.0 -> 0.14.0
+Date: Tue, 01 Feb 2022 15:57:20 +0000
+Message-ID: <157684.r869340308@nixpkgs.nixlore.dev>
+In-Reply-To: <157684@nixpkgs.nixlore.dev>
+References: <157684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157711#pullrequestreview-869339664
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157684#pullrequestreview-869340308
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+works great.
 
-Result of nixpkgs-review pr 157711 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- vscode-fhs
-- vscodium-fhs
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
