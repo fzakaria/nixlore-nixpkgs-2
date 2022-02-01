@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `.../vim-plugins/update.py` sometimes changes hash and nothing else
-Date: Tue, 01 Feb 2022 00:34:10 +0000
-Message-ID: <157609.c1026352029@nixpkgs.nixlore.dev>
-In-Reply-To: <157609@nixpkgs.nixlore.dev>
-References: <157609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix >= 2.6.0: fix build on darwin machines
+Date: Tue, 01 Feb 2022 00:35:17 +0000
+Message-ID: <157596.merged.1643675717@nixpkgs.nixlore.dev>
+In-Reply-To: <157596@nixpkgs.nixlore.dev>
+References: <157596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157609#issuecomment-1026352029
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157596
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq, that seems to be it! 
-
-There's an issue on the upstream repo (https://github.com/flazz/vim-colorschemes/issues/186) as well as a PR to fix the issue (https://github.com/flazz/vim-colorschemes/pull/181).
-
-Unfortunately the owner of the repo hasn't been active for over a year, so waiting for the PR to land probably isn't a viable solution :(
+Merged into master as 862c468fab39004fc4cc3d02399a9bceb0d3c0dd.
