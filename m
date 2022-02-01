@@ -1,33 +1,17 @@
-From: "ivanbrennan" <ivan.brennan@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alsa-lib: document alsa-plugin-conf-multilib.patch
-Date: Tue, 01 Feb 2022 01:50:03 +0000
-Message-ID: <157631.patch.dd3501634999@nixpkgs.nixlore.dev>
-In-Reply-To: <157631@nixpkgs.nixlore.dev>
-References: <157631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] TensorFlow ecosystem: `tensorflow` should never be in `propagatedBuildInputs`
+Date: Tue, 01 Feb 2022 02:03:23 +0000
+Message-ID: <157611.c1026407582@nixpkgs.nixlore.dev>
+In-Reply-To: <157611@nixpkgs.nixlore.dev>
+References: <157611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157631/commits/dd35016349992f73947b2c7f4c0e7597d6337425
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157611#issuecomment-1026407582
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@jonringer IIUC the problem with that approach is that it requires users to (re-)build the ecosystem on their own machine since cache.nixos.org does not cache packages marked unfree (everything that CUDA touches in this case). Building `tensorflowWithCuda` takes 80 vCPU-hours on the m6a family of EC2 instances. So overlays and `config.withCuda = true` are hardly usable for many users like myself.
 
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
-index f2cc2b48a7eb..58e5990ae0a6 100644
---- a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
-@@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
-+    # Add a "libs" field to the syntax recognized in the /etc/asound.conf file.
-+    # The nixos modules for pulseaudio, jack, and pipewire are leveraging this
-+    # "libs" field to declare locations for both native and 32bit plugins, in
-+    # order to support apps with 32bit sound running on x86_64 architecture.
-     ./alsa-plugin-conf-multilib.patch
-   ];
- 
+I'm open to any different set of ways of accomplishing this as long as it is easy enough for users. But OTOH if `{ config.withCuda = true; }` is the blessed way to accomplish this, why does `tensorflowWithCuda` exist?
