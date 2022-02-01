@@ -1,39 +1,15 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] linux/hardened/patches/5.4: 5.4.173-hardened1 -> 5.4.176-hardened1
-Date: Tue, 01 Feb 2022 21:43:34 +0000
-Message-ID: <157754.patch.058f0f0a39c0@nixpkgs.nixlore.dev>
-In-Reply-To: <157754@nixpkgs.nixlore.dev>
-References: <157754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convco: 0.3.3 -> 0.3.8
+Date: Tue, 01 Feb 2022 21:43:36 +0000
+Message-ID: <157658.merged.1643751816@nixpkgs.nixlore.dev>
+In-Reply-To: <157658@nixpkgs.nixlore.dev>
+References: <157658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157754/commits/058f0f0a39c02fed052ffa250d8ed59553304d42
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157658
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index cbc0bc461298..881757efd380 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -42,11 +42,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.173-hardened1.patch",
--            "sha256": "1zpczgxyh76lazsjgf7n1872aayaxg660x6phyr6db667wa8x3r4",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.173-hardened1/linux-hardened-5.4.173-hardened1.patch"
-+            "name": "linux-hardened-5.4.176-hardened1.patch",
-+            "sha256": "0w8zh2kcaclancivr65ij6mgbgyvf5vmlmf3mls4n1yj0ld15ghd",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.176-hardened1/linux-hardened-5.4.176-hardened1.patch"
-         },
--        "sha256": "0ff2jvwxj55547wvwp94a8bsd610s72906d4nsyhiirrn9sy5s4r",
--        "version": "5.4.173"
-+        "sha256": "0h67d34n8cwq60rv8nw0a7n9mkihs0cg0b5zl6ihfyjflqj0jq6r",
-+        "version": "5.4.176"
-     }
- }
+Merged into master as 6d805f9c297052459a3b16b4d471ccfa441ae492.
