@@ -1,53 +1,108 @@
 From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] fix zammad service
-Date: Tue, 01 Feb 2022 12:36:33 +0000
-Message-ID: <157693.patch.34e0a1a1f13a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] minor tweaks
+Date: Tue, 01 Feb 2022 12:36:34 +0000
+Message-ID: <157693.patch.e1009112b609@nixpkgs.nixlore.dev>
 In-Reply-To: <157693@nixpkgs.nixlore.dev>
 References: <157693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157693/commits/34e0a1a1f13a2d81ffb9a9030dd25f67c3d60006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157693/commits/e1009112b609e0a59fa6e66c87e35e640a10fde5
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/development/zammad.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ nixos/modules/services/development/zammad.nix | 38 +++++++++++--------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
 diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
-index 3b4780ad3232..1ceb2f2dd20d 100644
+index 1ceb2f2dd20d..c45f9b90f95c 100644
 --- a/nixos/modules/services/development/zammad.nix
 +++ b/nixos/modules/services/development/zammad.nix
-@@ -149,6 +149,7 @@ in {
-         cp -r --no-preserve=owner ${cfg.package}/* ${cfg.dataDir}
-         chmod -R +w ${cfg.dataDir}
-         export DATABASE_URL="postgresql://${cfg.dbUsername}:$PGPASSWORD@localhost:${toString(config.services.postgresql.port)}/${cfg.dbName}";
-+        pushd ${cfg.dataDir}
-         if [ `${config.services.postgresql.package}/bin/psql \
-                   --host localhost \
-                   --port ${toString(config.services.postgresql.port)} \
-@@ -159,16 +160,19 @@ in {
-                             WHERE s.nspname NOT IN ('pg_catalog', 'pg_toast', 'information_schema') \
-                               AND s.nspname NOT LIKE 'pg_temp%';" | sed -n 3p` -eq 0 ]; then
-           echo "Initialize database"
--          ${cfg.dataDir}/bin/rake db:migrate
--          ${cfg.dataDir}/bin/rake db:seed
-+          ./bin/rake --no-system db:migrate
-+          ./bin/rake --no-system db:seed
-         else
-           echo "Migrate database"
--          ${cfg.dataDir}/bin/rake db:migrate
-+          ./bin/rake --no-system db:migrate
-         fi
-+        popd
-         echo "Done"
-       '';
+@@ -1,5 +1,7 @@
+ { config, lib, pkgs, ... }:
  
-       serviceConfig = serviceConfig // {
-+        # loading all the gems takes a long time
-+        TimeoutStartSec=600;
-         ExecStart = pkgs.writeShellScript "zammad-web-start" ''
-           set -eu
-           export DATABASE_URL="postgresql://${cfg.dbUsername}:$PGPASSWORD@localhost:${toString(config.services.postgresql.port)}/${cfg.dbName}"
++with lib;
++
+ let
+   cfg = config.services.zammad;
+   serviceConfig = {
+@@ -9,7 +11,7 @@ let
+     User = "zammad";
+     Group = "zammad";
+     PrivateTmp = true;
+-    StateDirectory = builtins.baseNameOf cfg.dataDir;
++    StateDirectory = "zammad";
+     WorkingDirectory = cfg.dataDir;
+ 
+     EnvironmentFile = cfg.secretsFile;
+@@ -24,38 +26,44 @@ in {
+ 
+   options = {
+     services.zammad = {
+-      enable = lib.mkEnableOption "Zammad, a web-based, open source user support/ticketing solution.";
++      enable = mkEnableOption "Zammad, a web-based, open source user support/ticketing solution.";
+ 
+-      package = lib.mkOption {
+-        type = lib.types.package;
++      package = mkOption {
++        type = types.package;
+         default = pkgs.zammad;
+-        defaultText = "pkgs.zammad";
++        defaultText = literalExpression "pkgs.zammad";
+         description = "Zammad package to use.";
+       };
+ 
+-      dataDir = lib.mkOption {
+-        type = lib.types.path;
++      dataDir = mkOption {
++        type = types.path;
+         default = "/var/lib/zammad";
+         description = ''
+           Path to a folder that will contain Zammad working directory.
+         '';
+       };
+ 
+-      host = lib.mkOption {
+-        type = lib.types.str;
++      host = mkOption {
++        type = types.str;
+         default = "127.0.0.1";
+         example = "192.168.23.42";
+         description = "Host address.";
+       };
+ 
+-      port = lib.mkOption {
+-        type = lib.types.int;
++      openPorts = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether to open firewall ports for Zammad";
++      };
++
++      port = mkOption {
++        type = types.port;
+         default = 3000;
+         description = "Web service port.";
+       };
+ 
+-      websocketPort = lib.mkOption {
+-        type = lib.types.int;
++      websocketPort = mkOption {
++        type = types.port;
+         default = 6042;
+         description = "Websocket service port.";
+       };
+@@ -88,9 +96,9 @@ in {
+ 
+   };
+ 
+-  config = lib.mkIf cfg.enable {
++  config = mkIf cfg.enable {
+ 
+-    networking.firewall.allowedTCPPorts = [
++    networking.firewall.allowedTCPPorts = mkIf cfg.openPorts [
+       config.services.zammad.port
+       config.services.zammad.websocketPort
+     ];
