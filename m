@@ -1,94 +1,36 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] munt: 2.5.0 -> 2.5.3
-Date: Tue, 01 Feb 2022 02:13:15 +0000
-Message-ID: <157633.patch.b0c97c01211f@nixpkgs.nixlore.dev>
-In-Reply-To: <157633@nixpkgs.nixlore.dev>
-References: <157633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-colorschemes: add overlay to address hash issue
+Date: Tue, 01 Feb 2022 02:14:32 +0000
+Message-ID: <157622.rc796219954@nixpkgs.nixlore.dev>
+In-Reply-To: <157622.rc796196909@nixpkgs.nixlore.dev>
+References: <157622@nixpkgs.nixlore.dev> <157622.rc796196909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157633/commits/b0c97c01211f63dd632ccae87ac0171b7e7d9cd4
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157622#discussion_r796219954
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/munt/default.nix | 40 +++++++++++++-----------
- 1 file changed, 21 insertions(+), 19 deletions(-)
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -810,6 +810,16 @@ self: super: {
+> [...]
+>  
+> +  # Due to case-sensitivety issues, the hash differs on Darwin systems, see:
+> +  # https://github.com/NixOS/nixpkgs/issues/157609
+> +  vim-colorschemes = super.vim-colorschemes.overrideAttrs (old: {
+> +    src = old.src.overrideAttrs (_: {
+> +      sha256 = if stdenv.isDarwin
+> +        then "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5"
+> +        else "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
 
-diff --git a/pkgs/applications/audio/munt/default.nix b/pkgs/applications/audio/munt/default.nix
-index 93a9ce258544..6a308ba74c43 100644
---- a/pkgs/applications/audio/munt/default.nix
-+++ b/pkgs/applications/audio/munt/default.nix
-@@ -1,50 +1,52 @@
- { lib
--, mkDerivation
- , stdenv
-+, mkDerivation
- , fetchFromGitHub
--, makeDesktopItem
-+, alsa-lib
- , cmake
-+, glib
- , pkg-config
- , qtbase
--, glib
--, alsa-lib
- , withJack ? stdenv.hostPlatform.isUnix, jack
- }:
- 
--let
--  mainProgram = "mt32emu-qt";
--in
- mkDerivation rec {
-   pname = "munt";
--  version = "2.5.0";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "munt_${lib.replaceChars [ "." ] [ "_" ] version}";
--    sha256 = "1lknq2a72gv1ddhzr7f967wpa12lh805jj4gjacdnamgrc1h22yn";
-+    rev = "libmt32emu_${lib.replaceChars [ "." ] [ "_" ] version}";
-+    hash = "sha256-n5VV5Swh1tOVQGT3urEKl64A/w7cY95/0y5wC5ZuLm4=";
-   };
- 
-   dontFixCmake = true;
- 
--  nativeBuildInputs = [ cmake pkg-config ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
- 
--  buildInputs = [ qtbase glib ]
--    ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib
--    ++ lib.optional withJack jack;
-+  buildInputs = [
-+    glib
-+    qtbase
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib
-+  ++ lib.optional withJack jack;
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     mkdir $out/Applications
--    mv $out/bin/${mainProgram}.app $out/Applications/
--    ln -s $out/{Applications/${mainProgram}.app/Contents/MacOS,bin}/${mainProgram}
-+    mv $out/bin/${meta.mainProgram}.app $out/Applications/
-+    ln -s $out/{Applications/${meta.mainProgram}.app/Contents/MacOS,bin}/${meta.mainProgram}
-   '';
- 
-   meta = with lib; {
--    inherit mainProgram;
--    description = "Multi-platform software synthesiser emulating Roland MT-32, CM-32L, CM-64 and LAPC-I devices";
-     homepage = "http://munt.sourceforge.net/";
-+    description = "An emulator of Roland MT-32, CM-32L, CM-64 and LAPC-I devices";
-     license = with licenses; [ lgpl21 gpl3 ];
--    platforms = platforms.all;
-     maintainers = with maintainers; [ OPNA2608 ];
-+    platforms = platforms.all;
-+    mainProgram = "mt32emu-qt";
-   };
- }
+Regarding removing the file, I'm not sure. I tried making the change, and setting the hash to `""` in `generated.nix` so that `nix` would tell me which hash it was expecting, and it continued to expect the two different hashes on my Darwin and Linux systems respectively. Maybe I'm confused ¯\_(ツ)_/¯.
+
+Regardless between doing that and switching to the PR ref, I think I'd prefer using the PR ref.
+
+However, I think it might be the case the current solution in the PR is the best way to go. Here's my thinking (which might be missing some important consideration):
+* If using `postUnpack` works, but then the PR is later merged on the upstream repo, the overlay will hang around like a barnacle until someone notices it and realizes it can be removed. I have some esthetic that doesn't like this cruft accumulating silently.
+* If we switch to using the PR ref, but then the owner of the repo becomes active again and merges the PR and makes other updates, someone will have to notice this and update the `vim-plugin-names` file to point to the `master` branch again. The same esthetic from the last bullet doesn't like that the plugin could become silently out of date if this happens.
+* If we use the current proposed solution, but then the owner of the plugin becomes active again and adds any new commits, `nix` will complain of a hash mismatch, and the only solution will be to delete or update the overlay (depending on whether the original issue was fixed, likely by the upstream PR being merged).
+
+Thoughts?
