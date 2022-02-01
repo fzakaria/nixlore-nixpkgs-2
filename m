@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] JAX ecosystem: `jaxlib` should never be in `propagatedBuildInputs`
-Date: Tue, 01 Feb 2022 06:50:35 +0000
-Message-ID: <156808.c1026526506@nixpkgs.nixlore.dev>
-In-Reply-To: <156808@nixpkgs.nixlore.dev>
-References: <156808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thc-hydra: fix build on darwin
+Date: Tue, 01 Feb 2022 08:07:10 +0000
+Message-ID: <156906.merged.1643702830@nixpkgs.nixlore.dev>
+In-Reply-To: <156906@nixpkgs.nixlore.dev>
+References: <156906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156808#issuecomment-1026526506
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156906
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/petition-to-build-and-cache-unfree-packages-on-cache-nixos-org/17440/1
+Merged into master as 282b130514c0be67f2141d13aad2d779f97ee5ba.
