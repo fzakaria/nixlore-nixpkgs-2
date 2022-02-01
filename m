@@ -1,67 +1,44 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/pantheon/files: remove
-Date: Tue, 01 Feb 2022 16:25:36 +0000
-Message-ID: <157716.patch.4fcca9b41fd4@nixpkgs.nixlore.dev>
-In-Reply-To: <157716@nixpkgs.nixlore.dev>
-References: <157716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.cpdf: fix hash
+Date: Tue, 01 Feb 2022 16:31:58 +0000
+Message-ID: <157717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157716/commits/4fcca9b41fd46f2c67b282c3d79abffe2a72f730
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157717
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This shouldn't appear in search.nixos.org.
----
- nixos/modules/module-list.nix                      |  1 -
- nixos/modules/rename.nix                           |  3 +++
- nixos/modules/services/desktops/pantheon/files.nix | 13 -------------
- 3 files changed, 3 insertions(+), 14 deletions(-)
- delete mode 100644 nixos/modules/services/desktops/pantheon/files.nix
+###### Motivation for this change
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 1e3b8f3099b6..c8b45724b3c1 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -356,7 +356,6 @@
-   ./services/desktops/cpupower-gui.nix
-   ./services/desktops/dleyna-renderer.nix
-   ./services/desktops/dleyna-server.nix
--  ./services/desktops/pantheon/files.nix
-   ./services/desktops/espanso.nix
-   ./services/desktops/flatpak.nix
-   ./services/desktops/geoclue2.nix
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 31538c422192..17ec13b770a8 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -60,6 +60,9 @@ with lib;
-     (mkRemovedOptionModule [ "services" "moinmoin" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "mwlib" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "osquery" ] "The osquery module has been removed")
-+    (mkRemovedOptionModule [ "services" "pantheon" "files" ] ''
-+      This module was removed, please add pkgs.pantheon.elementary-files to environment.systemPackages directly.
-+    '')
-     (mkRemovedOptionModule [ "services" "prey" ] ''
-       prey-bash-client is deprecated upstream
-     '')
-diff --git a/nixos/modules/services/desktops/pantheon/files.nix b/nixos/modules/services/desktops/pantheon/files.nix
-deleted file mode 100644
-index 8cee9f42b62f..000000000000
---- a/nixos/modules/services/desktops/pantheon/files.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--# pantheon files daemon.
--
--{ config, pkgs, lib, ... }:
--
--with lib;
--
--{
--
--  imports = [
--    (mkRemovedOptionModule [ "services" "pantheon" "files" "enable" ] "Use `environment.systemPackages [ pkgs.pantheon.elementary-files ];`")
--  ];
--
--}
+Tag has probably been updated upstream
+
+Fixes #157502
+cc @TiagoDillenburg
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157717
+base-commit: 8bb7bec755775fd086d8dfe3ddbc128913e8dffa
