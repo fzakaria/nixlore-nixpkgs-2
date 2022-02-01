@@ -1,41 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "brettlyons" <brettlyons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django_3: 3.2.11 -> 3.2.12
-Date: Tue, 01 Feb 2022 14:46:56 +0000
-Message-ID: <157704.patch.1194b292d931@nixpkgs.nixlore.dev>
-In-Reply-To: <157704@nixpkgs.nixlore.dev>
-References: <157704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cozette: 1.8.3 -> 1.13.0
+Date: Tue, 01 Feb 2022 14:52:35 +0000
+Message-ID: <157590.r869243133@nixpkgs.nixlore.dev>
+In-Reply-To: <157590@nixpkgs.nixlore.dev>
+References: <157590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157704/commits/1194b292d931848114f805351f2ce0da0002751d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157590#pullrequestreview-869243133
+X-GitHub-Login: brettlyons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.djangoproject.com/weblog/2022/feb/01/security-releases/
+Approved.
 
-Fixes: CVE-2022-23833, CVE-2022-22818
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index a7bafcfb2707..3ed7024c3499 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "3.2.11";
-+  version = "3.2.12";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-aclKvl1rGwiL9HXgm3t0QD+UPjTaEH55hGXSBF2ifnU=";
-+    sha256 = "sha256-l3Lmk1cD5Z6ZOWCDLWamFM8CM6HFEjvGIk7MataeQeI=";
-   };
- 
-   patches = lib.optional withGdal
+Reviewed-by: brettlyons <brettlyons@users.noreply.github.com>
