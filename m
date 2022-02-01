@@ -1,39 +1,19 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] linux: 5.4.175 -> 5.4.176
-Date: Tue, 01 Feb 2022 21:43:28 +0000
-Message-ID: <157754.patch.4f95be4298e3@nixpkgs.nixlore.dev>
-In-Reply-To: <157754@nixpkgs.nixlore.dev>
-References: <157754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convco: 0.3.3 -> 0.3.8
+Date: Tue, 01 Feb 2022 21:43:29 +0000
+Message-ID: <157658.c1027316182@nixpkgs.nixlore.dev>
+In-Reply-To: <157658@nixpkgs.nixlore.dev>
+References: <157658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157754/commits/4f95be4298e32f5772f4a68b73cb2be989e12f12
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157658#issuecomment-1027316182
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 157658` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index 80ea507c8a79..d4b1c2f6c173 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.4.175";
-+  version = "5.4.176";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0h2838jrw69xv1mg1qj0n8qx6g8n48iv8yna633xd20lzggip45c";
-+    sha256 = "0h67d34n8cwq60rv8nw0a7n9mkihs0cg0b5zl6ihfyjflqj0jq6r";
-   };
- } // (args.argsOverride or {}))
+  1 package built:
+
+- convco
