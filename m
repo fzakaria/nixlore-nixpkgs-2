@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "luna-spirito" <luna-spirito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 1.12.0 -> 1.20.31
-Date: Tue, 01 Feb 2022 18:47:02 +0000
-Message-ID: <157706.merged.1643741222@nixpkgs.nixlore.dev>
-In-Reply-To: <157706@nixpkgs.nixlore.dev>
-References: <157706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam/steam-fhs: add gnome2.pango
+Date: Tue, 01 Feb 2022 18:51:04 +0000
+Message-ID: <157620.c1027175167@nixpkgs.nixlore.dev>
+In-Reply-To: <157620@nixpkgs.nixlore.dev>
+References: <157620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157706
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157620#issuecomment-1027175167
+X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89eb8b95e82cb104693a90c8d8e47acd1460dfb2.
+> Might be related to #130984
+
+Applying #130984 patch alone does not resolve the issue. `libudev` is still missing.
