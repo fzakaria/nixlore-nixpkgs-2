@@ -1,21 +1,44 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] treewide: remove some libglade dependents
-Date: Sat, 29 Jan 2022 18:13:34 +0000
-Message-ID: <155061.r866995228@nixpkgs.nixlore.dev>
+Date: Tue, 01 Feb 2022 19:52:31 +0000
+Message-ID: <155061.c1027226906@nixpkgs.nixlore.dev>
 In-Reply-To: <155061@nixpkgs.nixlore.dev>
 References: <155061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061#pullrequestreview-866995228
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155061#issuecomment-1027226906
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 155061` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Now it builds. I guess the error with the monodevelop file was from the way I was applying the patch.
+  1 package marked as broken and skipped:
 
-But nevermind, everything works now
+- supertux-editor
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  2 packages failed to build:
+
+- picoscope
+- snapdragon-profiler
+
+  12 packages built:
+
+- appindicator-sharp
+- bless
+- dotnetPackages.MonoAddins
+- gio-sharp
+- gtk-sharp-2_0
+- gtk-sharp-3_0
+- gtk-sharp-beans
+- hyena
+- mono-addins
+- notify-sharp
+- sparkleshare
+- webkit2-sharp
