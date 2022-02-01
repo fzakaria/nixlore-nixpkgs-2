@@ -1,90 +1,51 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pkgs/pantheon: minor formatting
-Date: Tue, 01 Feb 2022 16:25:34 +0000
-Message-ID: <157716.patch.246f4949ede1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pkgs/pantheon: remove old aliases
+Date: Tue, 01 Feb 2022 16:25:35 +0000
+Message-ID: <157716.patch.9137abbea8be@nixpkgs.nixlore.dev>
 In-Reply-To: <157716@nixpkgs.nixlore.dev>
 References: <157716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157716/commits/246f4949ede10370f98742e815172858509e4364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157716/commits/9137abbea8bef42c6412eaf72682f6e00340ce64
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simply because all other Pantheon packages have addressed these formatting.
+This is mostly Pantheon version of e703bc0ade3b6a3669f77d0acede1c2047e51fc2,
+we move the aliases outside of the scope.
 ---
- .../pantheon/apps/elementary-videos/default.nix       | 11 ++++++-----
- pkgs/desktops/pantheon/default.nix                    |  4 +++-
- .../desktop/wingpanel-indicators/power/default.nix    |  4 ++--
- 3 files changed, 11 insertions(+), 8 deletions(-)
+ pkgs/desktops/pantheon/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-videos/default.nix b/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-index 494b50605e97..cb1ea291225b 100644
---- a/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-@@ -40,21 +40,22 @@ stdenv.mkDerivation rec {
-     wrapGAppsHook
-   ];
- 
--  buildInputs = with gst_all_1; [
-+  buildInputs = [
-     clutter-gst
-     clutter-gtk
-     elementary-icon-theme
-     granite
-+    gtk3
-+    libgee
-+    libhandy
-+  ] ++ (with gst_all_1; [
-     gst-libav
-     gst-plugins-bad
-     gst-plugins-base
-     gst-plugins-good
-     gst-plugins-ugly
-     gstreamer
--    gtk3
--    libgee
--    libhandy
--  ];
-+  ]);
- 
-   postPatch = ''
-     chmod +x meson/post_install.py
 diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
-index 617c6ed086da..e005f08ba30a 100644
+index e005f08ba30a..29192a4dd80a 100644
 --- a/pkgs/desktops/pantheon/default.nix
 +++ b/pkgs/desktops/pantheon/default.nix
-@@ -161,7 +161,9 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -234,18 +234,20 @@ lib.makeScope pkgs.newScope (self: with self; {
+   # Please call these packages in pkgs/top-level/all-packages.nix instead of this file.
+   # https://github.com/NixOS/nixpkgs/issues/115222#issuecomment-906868654
  
-   wingpanel-indicator-notifications = callPackage ./desktop/wingpanel-indicators/notifications { };
+-} // lib.optionalAttrs (config.allowAliases or true) {
++}) // lib.optionalAttrs (config.allowAliases or true) {
  
--  wingpanel-indicator-power = callPackage ./desktop/wingpanel-indicators/power { };
-+  wingpanel-indicator-power = callPackage ./desktop/wingpanel-indicators/power {
-+    inherit (gnome) gnome-power-manager;
-+  };
+   ### ALIASES
  
-   wingpanel-indicator-session = callPackage ./desktop/wingpanel-indicators/session { };
+-  inherit (pkgs) vala; # added 2019-10-10
++  # They need to be outside the scope or they will shadow the attributes from parent scope.
  
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-index 6c300536b2f8..ac9803495574 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-@@ -3,7 +3,7 @@
- , fetchFromGitHub
- , substituteAll
- , nix-update-script
--, gnome
-+, gnome-power-manager
- , pkg-config
- , meson
- , python3
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     (substituteAll {
-       src = ./fix-paths.patch;
--      gnome_power_manager = gnome.gnome-power-manager;
-+      gnome_power_manager = gnome-power-manager;
-     })
-   ];
+-  cerbere = throw "Cerbere is now obsolete https://github.com/elementary/cerbere/releases/tag/2.5.1.";
++  vala = throw "The ‘pantheon.vala’ alias was removed on 2022-02-02, please use ‘pkgs.vala’ directly."; # added 2019-10-10
  
+-  elementary-screenshot-tool = elementary-screenshot; # added 2021-07-21
++  cerbere = throw "Cerbere is now obsolete https://github.com/elementary/cerbere/releases/tag/2.5.1."; # added 2020-04-06
++
++  elementary-screenshot-tool = throw "The ‘pantheon.elementary-screenshot-tool’ alias was removed on 2022-02-02, please use ‘pantheon.elementary-screenshot’ directly."; # added 2021-07-21
+ 
+   extra-elementary-contracts = throw "extra-elementary-contracts has been removed as all contracts have been upstreamed."; # added 2021-12-01
+ 
+-  inherit (pkgs) notes-up; # added 2021-12-18
++  notes-up = throw "The ‘pantheon.notes-up’ alias was removed on 2022-02-02, please use ‘pkgs.notes-up’ directly."; # added 2021-12-18
+ 
+-})
++}
