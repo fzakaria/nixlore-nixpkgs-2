@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dosbox: use desktopItems machinery; munt: 2.5.0 -> 2.5.3
-Date: Tue, 01 Feb 2022 12:31:26 +0000
-Message-ID: <157633.c1026793724@nixpkgs.nixlore.dev>
-In-Reply-To: <157633@nixpkgs.nixlore.dev>
-References: <157633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.4.0 -> 2.5.0
+Date: Tue, 01 Feb 2022 12:31:29 +0000
+Message-ID: <157681.merged.1643718689@nixpkgs.nixlore.dev>
+In-Reply-To: <157681@nixpkgs.nixlore.dev>
+References: <157681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157633#issuecomment-1026793724
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157681
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think libmt32emu corresponds to the entirety of "Munt", that's why I made it use the `munt_*` tags instead. We could look into splitting up every subproject into its own subpackage since all of them use a different version number & have their own releases, but I think this bump is not correct as-is?
+Merged into master as aa9ccee767ab8bfbd6850ae5fb3b51a19e1c0594.
