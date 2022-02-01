@@ -1,19 +1,23 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sharness: use resholvePackage
-Date: Tue, 01 Feb 2022 19:42:48 +0000
-Message-ID: <157645.c1027218974@nixpkgs.nixlore.dev>
-In-Reply-To: <157645@nixpkgs.nixlore.dev>
-References: <157645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] librecad: apply patch for CVE-2021-45342
+Date: Tue, 01 Feb 2022 19:51:15 +0000
+Message-ID: <157737.r869755753@nixpkgs.nixlore.dev>
+In-Reply-To: <157737@nixpkgs.nixlore.dev>
+References: <157737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157645#issuecomment-1027218974
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157737#pullrequestreview-869755753
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I might've worded it wrong (or misread the ipfs extension), but I think we're agreeing.
+Approved.
 
-It looks like the extensions are likely to depend on functions that are already in the execution environment when they're sourced. resholve would block the build of such an extension over the missing identifiers if we tried to build it in isolation without the core (unless we give it manual override directives for each missing identifier). 
+Result of `nixpkgs-review pr 157737` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It'll either need to resolve them all at the same time, or have the core already resolved.
+  1 package built:
+
+- librecad
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
