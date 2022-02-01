@@ -1,30 +1,24 @@
-From: "Kristoffer Dalby" <kradalby@kradalby.no>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] headscale: Add kradalby as maintainer
-Date: Tue, 01 Feb 2022 08:32:13 +0000
-Message-ID: <157659.patch.3543d229c573@nixpkgs.nixlore.dev>
-In-Reply-To: <157659@nixpkgs.nixlore.dev>
-References: <157659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] buildGoModule packages: update vendorSha256
+Date: Tue, 01 Feb 2022 08:43:30 +0000
+Message-ID: <157599.rc796370545@nixpkgs.nixlore.dev>
+In-Reply-To: <157599.patch.3c360b33cb68@nixpkgs.nixlore.dev>
+References: <157599@nixpkgs.nixlore.dev> <157599.patch.3c360b33cb68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157659/commits/3543d229c573bdc18def59eb1b0751481b2c3e33
-X-GitHub-Login: kradalby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157599#discussion_r796370545
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/headscale/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9613,7 +9617,9 @@ with pkgs;
+>  
+>    skim = callPackage ../tools/misc/skim { };
+>  
+> -  seaweedfs = callPackage ../applications/networking/seaweedfs { };
+> +  seaweedfs = callPackage ../applications/networking/seaweedfs {
+> +    buildGoModule = buildGo117Module;
 
-diff --git a/pkgs/servers/headscale/default.nix b/pkgs/servers/headscale/default.nix
-index 8057b56e9f39..68fba06affcc 100644
---- a/pkgs/servers/headscale/default.nix
-+++ b/pkgs/servers/headscale/default.nix
-@@ -44,6 +44,6 @@ buildGoModule rec {
-       Headscale implements this coordination server.
-     '';
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ nkje jk ];
-+    maintainers = with maintainers; [ nkje jk kradalby ];
-   };
- }
+Ok, so this is preparation for moving to Go 1.17 as the default. :+1:
