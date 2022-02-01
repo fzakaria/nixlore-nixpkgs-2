@@ -1,21 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] h2: 1.4.199 -> 2.1.210
-Date: Tue, 01 Feb 2022 16:10:21 +0000
-Message-ID: <155436.c1027014142@nixpkgs.nixlore.dev>
-In-Reply-To: <155436@nixpkgs.nixlore.dev>
-References: <155436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bottles: 2022.1.14-trento-4 -> 2022.2.14-trento
+Date: Tue, 01 Feb 2022 22:30:00 +0000
+Message-ID: <155130.r869900699@nixpkgs.nixlore.dev>
+In-Reply-To: <155130@nixpkgs.nixlore.dev>
+References: <155130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155436#issuecomment-1027014142
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155130#pullrequestreview-869900699
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Approved.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+Now Epic Game Store is working again. Lgtm!
 
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Reviewed-by: asbachb <asbachb@users.noreply.github.com>
