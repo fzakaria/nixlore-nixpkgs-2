@@ -1,27 +1,24 @@
 From: "GoogleBot42" <GoogleBot42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nvidia: Fix AMD APU for Prime Sync
-Date: Tue, 01 Feb 2022 22:03:35 +0000
-Message-ID: <153091.rc797072288@nixpkgs.nixlore.dev>
-In-Reply-To: <153091.rc777128351@nixpkgs.nixlore.dev>
-References: <153091@nixpkgs.nixlore.dev> <153091.rc777128351@nixpkgs.nixlore.dev>
+Date: Tue, 01 Feb 2022 22:03:43 +0000
+Message-ID: <153091.c1027330899@nixpkgs.nixlore.dev>
+In-Reply-To: <153091@nixpkgs.nixlore.dev>
+References: <153091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153091#discussion_r797072288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153091#issuecomment-1027330899
 X-GitHub-Login: GoogleBot42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -288,10 +294,8 @@ in
-> [...]
->        "/run/opengl-driver/share/egl/egl_external_platform.d/";
->  
-> -    hardware.opengl.package = mkIf (!offloadCfg.enable) nvidia_x11.out;
-> -    hardware.opengl.package32 = mkIf (!offloadCfg.enable) nvidia_x11.lib32;
-> -    hardware.opengl.extraPackages = optional offloadCfg.enable nvidia_x11.out;
-> -    hardware.opengl.extraPackages32 = optional offloadCfg.enable nvidia_x11.lib32;
-> +    hardware.opengl.extraPackages = [ nvidia_x11.out ];
-> +    hardware.opengl.extraPackages32 = [ nvidia_x11.lib32 ];
+> Do you have a working GBM backend in `eglinfo` with this fix?
+> 
+> I have a very similar patch applied locally for what seems to be the same issue (adding mesa.drivers to extraPackages), and things mostly seem to work but I get:
+> 
+> ```
+> GBM platform:
+> eglinfo: eglInitialize failed
+> ```
 
-I'll see if libglvnd is needed.
+I'll check out `eglinfo` and see if I can get that working.
