@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cozette: 1.8.3 -> 1.13.0
-Date: Tue, 01 Feb 2022 15:04:38 +0000
-Message-ID: <157590.merged.1643727878@nixpkgs.nixlore.dev>
-In-Reply-To: <157590@nixpkgs.nixlore.dev>
-References: <157590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (vscode|vscodium)-fhs: fix missing desktop icon
+Date: Tue, 01 Feb 2022 15:08:42 +0000
+Message-ID: <157695.merged.1643728122@nixpkgs.nixlore.dev>
+In-Reply-To: <157695@nixpkgs.nixlore.dev>
+References: <157695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157590
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157695
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92e3901b4c0b12543d863ca4bffd7754aed8a5b5.
+Merged into master as 0553ffc9dcef87ddd24378ba95c77341594eba4f.
