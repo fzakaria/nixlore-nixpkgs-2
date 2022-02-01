@@ -1,24 +1,21 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.jdk: Fix darwin build
-Date: Tue, 01 Feb 2022 00:30:09 +0000
-Message-ID: <157511.c1026349790@nixpkgs.nixlore.dev>
-In-Reply-To: <157511@nixpkgs.nixlore.dev>
-References: <157511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: 2.3.14 -> 2.5.1
+Date: Tue, 01 Feb 2022 00:43:05 +0000
+Message-ID: <157393.r868575336@nixpkgs.nixlore.dev>
+In-Reply-To: <157393@nixpkgs.nixlore.dev>
+References: <157393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157511#issuecomment-1026349790
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157393#pullrequestreview-868575336
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157511` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64.
 
-- bluej
-- greenfoot
+`nixosTests.haproxy` successful.
 
-  1 package built:
-
-- jetbrains.jdk
+Reviewed-by: risicle <risicle@users.noreply.github.com>
