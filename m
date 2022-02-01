@@ -1,45 +1,61 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fnotifystat: fix src/homepage, moved to github
-Date: Tue, 01 Feb 2022 01:36:32 +0000
-Message-ID: <157627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fnotifystat: fix src/homepage, moved to github
+Date: Tue, 01 Feb 2022 01:36:33 +0000
+Message-ID: <157627.patch.58eeb07420a3@nixpkgs.nixlore.dev>
+In-Reply-To: <157627@nixpkgs.nixlore.dev>
+References: <157627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157627/commits/58eeb07420a33f33c1a587b11e27011812cf412b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Mentioned source (and homepage) no longer work, presumably because it's
-now on GitHub.
-
-Update accordingly, and while visiting the file also touchup the build
-to match pattern used for other ColinIanKing utilities
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also touchup the build to match pattern used for other ColinIanKing utilities
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157627
-base-commit: 92f2b3e8114e962c7bcdf0071eba877340bbd57c
+ .../os-specific/linux/fnotifystat/default.nix | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/fnotifystat/default.nix b/pkgs/os-specific/linux/fnotifystat/default.nix
+index baa92decd9fc..ac0dda802115 100644
+--- a/pkgs/os-specific/linux/fnotifystat/default.nix
++++ b/pkgs/os-specific/linux/fnotifystat/default.nix
+@@ -1,22 +1,26 @@
+-{ stdenv, lib, fetchurl }:
++{ stdenv, lib, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fnotifystat";
+   version = "0.02.07";
+-  src = fetchurl {
+-    url = "https://kernel.ubuntu.com/~cking/tarballs/fnotifystat/fnotifystat-${version}.tar.gz";
+-    sha256 = "0ipfg2gymbgx7bqlx1sq5p2y89k5j18iqnb0wa27n5s3kh9sh8w0";
++  src = fetchFromGitHub {
++    owner = "ColinIanKing";
++    repo = pname;
++    rev = "V${version}";
++    sha256 = "sha256-5oYM1t+vmWywYRbgXI2RGQlOuNJluj2gwCMf3pTpDC0=";
+   };
+-  installFlags = [ "DESTDIR=$(out)" ];
+-  postInstall = ''
+-    mv $out/usr/* $out
+-    rm -r $out/usr
+-  '';
++
++  installFlags = [
++    "BINDIR=${placeholder "out"}/bin"
++    "MANDIR=${placeholder "out"}/share/man/man8"
++    "BASHDIR=${placeholder "out"}/share/bash-completion/completions"
++  ];
++
+   meta = with lib; {
+     description = "File activity monitoring tool";
+-    homepage = "https://kernel.ubuntu.com/~cking/fnotifystat/";
++    homepage = "https://github.com/ColinIanKing/fnotifystat";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ womfoo ];
++    maintainers = with maintainers; [ womfoo dtzWill ];
+   };
+ }
