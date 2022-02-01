@@ -1,25 +1,39 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 does not boot with latest kernel from 21.05
-Date: Mon, 31 Jan 2022 19:55:41 +0000
-Message-ID: <142848.c1026151444@nixpkgs.nixlore.dev>
-In-Reply-To: <142848@nixpkgs.nixlore.dev>
-References: <142848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Linux bump default LLVM to 11
+Date: Tue, 01 Feb 2022 18:33:35 +0000
+Message-ID: <142593.r869633944@nixpkgs.nixlore.dev>
+In-Reply-To: <142593@nixpkgs.nixlore.dev>
+References: <142593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142848#issuecomment-1026151444
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142593#pullrequestreview-869633944
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @K900 does 21.05 (which is EOL now) have the patch?
+Approved.
 
-Note that I have updated to 21.11 in the meantime.
+According to the hydra eval, most failures are related to the recent python310 bump
 
-> It's possible, @avdv, that you need to update the U-Boot install currently on your Raspberry Pi.
+```
+# nix-review-tool output
+x86_64-linux python3.10-unittest2-1.1.0 | 91
+x86_64-linux python3.10-debugpy-1.5.1 | 58
+x86_64-linux python3.10-imagecodecs-lite-2019.12.3 | 29
+x86_64-linux python3.10-eventlet-0.33.0 | 27
+x86_64-linux sybil-2.0.1 | 19
+x86_64-linux python3.10-pytest-4.6.11 | 18
+x86_64-linux python3.10-semver-2.13.0 | 17
+x86_64-linux python3.9-pygame-2.1.0 | 14
+x86_64-linux python3.10-tensorflow-tensorboard-2.6.0 | 12
+x86_64-linux webkitgtk-2.34.3 | 11
+x86_64-linux python3.10-mpi4py-3.0.3 | 9
+x86_64-linux python3.10-commoncode-30.0.0 | 9
+x86_64-linux python3.10-sanic-21.9.3 | 9
+x86_64-linux python3.10-cssutils-2.3.0 | 8
+x86_64-linux python3.10-unicodedata2-13.0.0-2 | 7
+x86_64-linux python3.10-mocket-3.10.3 | 7
+```
 
-Sure, how should I go about this?!
-
-edit:
-
-Thank you @samueldr - I downloaded the u-boot.bin file from this Hydra job: https://hydra.nixos.org/build/165287839 and put it onto the `FIRMWARE` partition of the SD card replacing the `u-boot-rpi3.bin` file. Now I can boot kernel 5.10.90 successfully, although it shows some other errors I still need to investigate but it gets to the login eventually.
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
