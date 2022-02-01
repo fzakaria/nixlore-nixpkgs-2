@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] atheme: 7.2.11 -> 7.2.12
-Date: Mon, 31 Jan 2022 23:07:01 +0000
-Message-ID: <157576.r868517676@nixpkgs.nixlore.dev>
-In-Reply-To: <157576@nixpkgs.nixlore.dev>
-References: <157576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildGoModule packages: update vendorSha256
+Date: Tue, 01 Feb 2022 02:34:39 +0000
+Message-ID: <157580.merged.1643682879@nixpkgs.nixlore.dev>
+In-Reply-To: <157580@nixpkgs.nixlore.dev>
+References: <157580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157576#pullrequestreview-868517676
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157580
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64. Binary runs.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as d8dc7f88cc005a52537042487eef99789403069f.
