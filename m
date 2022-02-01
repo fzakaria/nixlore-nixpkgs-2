@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: fix linux_url in update.sh
-Date: Tue, 01 Feb 2022 12:26:54 +0000
-Message-ID: <157535.merged.1643718414@nixpkgs.nixlore.dev>
-In-Reply-To: <157535@nixpkgs.nixlore.dev>
-References: <157535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sudo: 1.9.8p2 -> 1.9.9
+Date: Tue, 01 Feb 2022 12:43:50 +0000
+Message-ID: <157247.r869073780@nixpkgs.nixlore.dev>
+In-Reply-To: <157247@nixpkgs.nixlore.dev>
+References: <157247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157535
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157247#pullrequestreview-869073780
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b40c587627e33a72e096604a3d439a524587bf14.
+Approved.
+
+Thank you!
+
+Reviewed-by: delroth <delroth@users.noreply.github.com>
