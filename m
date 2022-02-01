@@ -1,38 +1,52 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.15.10 -> 1.16.0
-Date: Tue, 01 Feb 2022 00:20:18 +0000
-Message-ID: <157615.patch.830a0d9a9d62@nixpkgs.nixlore.dev>
-In-Reply-To: <157615@nixpkgs.nixlore.dev>
-References: <157615@nixpkgs.nixlore.dev>
+Subject: Re: `.../vim-plugins/update.py` sometimes changes hash and nothing else
+Date: Tue, 01 Feb 2022 00:21:21 +0000
+Message-ID: <157609.c1026345189@nixpkgs.nixlore.dev>
+In-Reply-To: <157609@nixpkgs.nixlore.dev>
+References: <157609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157615/commits/830a0d9a9d629dae5e0dd571c920274793ab1425
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157609#issuecomment-1026345189
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.16.0
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Probably this as the script is running on darwin:
+```
+❯ git clone https://github.com/flazz/vim-colorschemes.git
+Cloning into 'vim-colorschemes'...
+remote: Enumerating objects: 1828, done.
+remote: Total 1828 (delta 0), reused 0 (delta 0), pack-reused 1828
+Receiving objects: 100% (1828/1828), 1.93 MiB | 5.79 MiB/s, done.
+Resolving deltas: 100% (615/615), done.
+warning: the following paths have collided (e.g. case-sensitive paths
+on a case-insensitive filesystem) and only one from the same
+colliding group is in the working tree:
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 1337c18692a0..e8ec855ff1a7 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -16,12 +16,12 @@ with lib;
- 
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.15.10";
-+  version = "1.16.0";
- 
-   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
-   src = fetchurl {
-     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
--    sha256 = "1rrxkpahgzxgs4mckdsrss19mdjdicjgskw689hvhc063slb9vlx";
-+    sha256 = "sha256-gvhfdA5JBFY81f0UmVodJMWBYeFSDaDdoV723MSYeB4=";
-   };
- 
-   unpackPhase = ''
+  'colors/darkBlue.vim'
+  'colors/darkblue.vim'
+```
+
+Nix does hack around so it can be cached it but that doesn't help here as the script is regenerated the hash from the upstream repo.
+
+Current hash on linux:
+```
+❯ fd darkblue $(nix-build -A vimPlugins.vim-colorschemes.src)
+/nix/store/2r0hrjgnhb8nyf5zh0gn8xwyqxazrg9f-source/colors/darkBlue.vim
+/nix/store/2r0hrjgnhb8nyf5zh0gn8xwyqxazrg9f-source/colors/darkblue.vim
+/nix/store/2r0hrjgnhb8nyf5zh0gn8xwyqxazrg9f-source/colors/darkblue2.vim
+```
+Current hash on darwin:
+```
+❯ fd darkblue $(nix-build -A vimPlugins.vim-colorschemes.src)
+/nix/store/2r0hrjgnhb8nyf5zh0gn8xwyqxazrg9f-source/colors/darkBlue.vim
+/nix/store/2r0hrjgnhb8nyf5zh0gn8xwyqxazrg9f-source/colors/darkblue.vim~nix~case~hack~1
+/nix/store/2r0hrjgnhb8nyf5zh0gn8xwyqxazrg9f-source/colors/darkblue2.vim
+```
+Updated hash on darwin:
+```
+❯ fd darkblue $(nix-build -A vimPlugins.vim-colorschemes.src)
+/nix/store/5h2x6n1y8h11y4gsa51lx1ri5sns2xpr-source/colors/darkblue.vim
+/nix/store/5h2x6n1y8h11y4gsa51lx1ri5sns2xpr-source/colors/darkblue2.vim
+```
