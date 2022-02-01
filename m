@@ -1,40 +1,108 @@
-From: "sledgehammervampire" <sledgehammervampire@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isabelle: make closer to upstream
-Date: Tue, 01 Feb 2022 01:40:03 +0000
-Message-ID: <157629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isabelle: Make closer to upstream
+Date: Tue, 01 Feb 2022 01:40:04 +0000
+Message-ID: <157629.patch.9aa4c5dbfc80@nixpkgs.nixlore.dev>
+In-Reply-To: <157629@nixpkgs.nixlore.dev>
+References: <157629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157629/commits/9aa4c5dbfc806b2f71ad351fc79d5d0312e0caa4
 X-GitHub-Login: sledgehammervampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Incorporates some changes from #115339.
+This makes isabelle use the versions of polyml and z3 that are also used
+upstream. Additionally it packages the sha1 library that isabelle uses.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: 1000teslas <47207223+1000teslas@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157629
-base-commit: 2e42bc36efeee725e5db4ee9f1712791e30c1568
+ .../science/logic/isabelle/default.nix        | 33 +++++++++++++++++--
+ pkgs/top-level/all-packages.nix               | 20 +++++++++--
+ 2 files changed, 49 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
+index 6696527cece2..9e5d40be2c6d 100644
+--- a/pkgs/applications/science/logic/isabelle/default.nix
++++ b/pkgs/applications/science/logic/isabelle/default.nix
+@@ -1,7 +1,33 @@
+-{ lib, stdenv, fetchurl, coreutils, nettools, java, scala, polyml, z3, veriT, vampire, eprover-ho, naproche, rlwrap, perl, makeDesktopItem, isabelle-components, isabelle, symlinkJoin }:
++{ lib, stdenv, fetchurl, coreutils, nettools, java, scala, polyml, z3, veriT, vampire, eprover-ho, naproche, rlwrap, perl, makeDesktopItem, isabelle-components, isabelle, symlinkJoin, fetchhg }:
+ # nettools needed for hostname
+ 
+-stdenv.mkDerivation rec {
++let
++  sha1 = stdenv.mkDerivation {
++    pname = "isabelle-sha1";
++    version = "2021-1";
++
++    src = fetchhg {
++      url = "https://isabelle.sketis.net/repos/sha1";
++      rev = "e0239faa6f42";
++      sha256 = "sha256-4sxHzU/ixMAkSo67FiE6/ZqWJq9Nb9OMNhMoXH2bEy4=";
++    };
++
++    buildPhase = (if stdenv.isDarwin then ''
++      LDFLAGS="-dynamic -undefined dynamic_lookup -lSystem"
++    '' else ''
++      LDFLAGS="-fPIC -shared"
++    '') + ''
++      CFLAGS="-fPIC -I."
++      $CC $CFLAGS -c sha1.c -o sha1.o
++      $LD $LDFLAGS sha1.o -o libsha1.so
++    '';
++
++    installPhase = ''
++      mkdir -p $out/lib
++      cp libsha1.so $out/lib/
++    '';
++  };
++in stdenv.mkDerivation rec {
+   pname = "isabelle";
+   version = "2021-1";
+ 
+@@ -82,6 +108,9 @@ stdenv.mkDerivation rec {
+       --replace 'cmd.add("/usr/bin/env");' "" \
+       --replace 'cmd.add("bash");' "cmd.add(\"$SHELL\");"
+ 
++    substituteInPlace src/Pure/General/sha1.ML \
++      --replace '"$ML_HOME/" ^ (if ML_System.platform_is_windows then "sha1.dll" else "libsha1.so")' '"${sha1}/lib/libsha1.so"'
++
+     rm -r heaps
+   '' + (if ! stdenv.isLinux then "" else ''
+     arch=${if stdenv.hostPlatform.system == "x86_64-linux" then "x86_64-linux" else "x86-linux"}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 789360728dfd..44367c50337f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32975,12 +32975,28 @@ with pkgs;
+   ifstat-legacy = callPackage ../tools/networking/ifstat-legacy { };
+ 
+   isabelle = callPackage ../applications/science/logic/isabelle {
+-    polyml = lib.overrideDerivation polyml (_: {
++    polyml = polyml.overrideAttrs (_: {
++      pname = "polyml-for-isabelle";
++      version = "2021-1";
+       configureFlags = [ "--enable-intinf-as-int" "--with-gmp" "--disable-shared" ];
++      buildFlags = [ "compiler" ];
++      src = fetchFromGitHub {
++        owner = "polyml";
++        repo = "polyml";
++        rev = "39d96a2def903ed019c6855e3b688df5070d633a";
++        sha256 = "sha256-S7d2Vr/nB+rCX9d4qQj4f7edVZKocKIjc5rrx9A/B4Q=";
++      };
+     });
+ 
+     java = openjdk17;
+-    z3 = z3_4_4_0;
++    z3 = z3_4_4_0.overrideAttrs (_: {
++      src = fetchFromGitHub {
++        owner = "Z3Prover";
++        repo = "z3";
++        rev = "0482e7fe727c75e259ac55a932b28cf1842c530e";
++        sha256 = "1m53avlljxqd2p8w266ksmjywjycsd23h224yn786qsnf36dr63x";
++      };
++    });
+   };
+   isabelle-components = recurseIntoAttrs (callPackage ../applications/science/logic/isabelle/components { });
+ 
