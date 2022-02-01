@@ -1,30 +1,21 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] Staging next 2022-01-29
-Date: Tue, 01 Feb 2022 16:25:24 +0000
-Message-ID: <157215.c1027030036@nixpkgs.nixlore.dev>
-In-Reply-To: <157215@nixpkgs.nixlore.dev>
-References: <157215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash_5: 5.1p12 -> 5.1p16
+Date: Tue, 01 Feb 2022 16:39:36 +0000
+Message-ID: <157549.r869421235@nixpkgs.nixlore.dev>
+In-Reply-To: <157549@nixpkgs.nixlore.dev>
+References: <157549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157215#issuecomment-1027030036
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157549#pullrequestreview-869421235
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-due to gdm.nvidiaWayland removal on this PR a usage removal is required:
+Approved.
 
-```
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index ff4225dc29a..7387f810f01 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -179,7 +179,7 @@ in
-   in mkIf enabled {
-     assertions = [
-       {
--        assertion = with config.services.xserver.displayManager; (gdm.enable && gdm.nvidiaWayland) -> cfg.modesetting.enable;
-+        assertion = with config.services.xserver.displayManager; gdm.enable -> cfg.modesetting.enable;
-         message = "You cannot use wayland with GDM without modesetting enabled for NVIDIA drivers, set `hardware.nvidia.modesetting.enable = true`";
-       }
-```
+Changes look good.
+
+Did not get to test it as it requires mass recompile
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
