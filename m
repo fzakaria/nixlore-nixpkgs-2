@@ -1,41 +1,33 @@
-From: "maxhille" <maxhille@users.noreply.github.com>
+From: "Max Hille" <mh@lambdasoup.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-studio-stable: 2020.3.1.26 -> 2021.1.1.20
-Date: Tue, 01 Feb 2022 09:35:39 +0000
-Message-ID: <157663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-studio-stable: 2020.3.1.26 -> 2021.1.1.20
+Date: Tue, 01 Feb 2022 09:35:40 +0000
+Message-ID: <157663.patch.45b5eaf28802@nixpkgs.nixlore.dev>
+In-Reply-To: <157663@nixpkgs.nixlore.dev>
+References: <157663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157663/commits/45b5eaf288027b34128ca895f7f48c6bca752054
 X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Android Studio (Stable) to latest stable version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157663
-base-commit: 466028532dbba4dcc615cd181b34982e9f677c8e
+ pkgs/applications/editors/android-studio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index ec4f9b59e919..268f3174b44d 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -9,8 +9,8 @@ let
+     inherit buildFHSUserEnv;
+   };
+   stableVersion = {
+-    version = "2020.3.1.26"; # "Android Studio Arctic Fox (2020.3.1)"
+-    sha256Hash = "NE2FgjXtXTCVrCWRakqPhzAGn3blpf0OugJSKviPVBs=";
++    version = "2021.1.1.20"; # "Android Studio Bumblebee (2021.1.1)"
++    sha256Hash = "LwG5IDJBFpdlspDoTNpbi1togri2fvEOEDbkkiYvrJE=";
+   };
+   betaVersion = {
+     version = "2021.1.1.18"; # "Android Studio Bumblebee (2021.1.1) Beta 5"
