@@ -1,29 +1,36 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marlin-calc: mark as broken on darwin
-Date: Wed, 02 Feb 2022 18:03:36 +0000
-Message-ID: <157875.patch.e6e371ea7231@nixpkgs.nixlore.dev>
-In-Reply-To: <157875@nixpkgs.nixlore.dev>
-References: <157875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jax: 0.2.27 -> 0.2.28
+Date: Wed, 02 Feb 2022 18:05:02 +0000
+Message-ID: <157842.r870926143@nixpkgs.nixlore.dev>
+In-Reply-To: <157842@nixpkgs.nixlore.dev>
+References: <157842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157875/commits/e6e371ea723163c3aaabf240005b41d1fd76b688
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157842#pullrequestreview-870926143
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/marlin-calc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/tools/misc/marlin-calc/default.nix b/pkgs/tools/misc/marlin-calc/default.nix
-index 0e75af62231c..cdcdad99477a 100644
---- a/pkgs/tools/misc/marlin-calc/default.nix
-+++ b/pkgs/tools/misc/marlin-calc/default.nix
-@@ -27,5 +27,6 @@ stdenv.mkDerivation {
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ gebner ];
-     platforms = platforms.unix;
-+    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/marlin-calc.x86_64-darwin
-   };
- }
+LGTM
+
+Result of nixpkgs-review pr 157842 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  14 packages built:
+
+- python310Packages.chex
+- python310Packages.jax
+- python310Packages.jmp
+- python310Packages.treeo
+- python39Packages.chex
+- python39Packages.dm-haiku
+- python39Packages.elegy
+- python39Packages.flax
+- python39Packages.jax
+- python39Packages.jmp
+- python39Packages.objax
+- python39Packages.optax
+- python39Packages.treeo
+- python39Packages.treex
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
