@@ -1,39 +1,43 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] p2pool: 1.4 -> 1.6
-Date: Wed, 02 Feb 2022 11:01:20 +0000
-Message-ID: <157834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] p2pool: add update script
+Date: Wed, 02 Feb 2022 11:01:21 +0000
+Message-ID: <157834.patch.02ad5efebf47@nixpkgs.nixlore.dev>
+In-Reply-To: <157834@nixpkgs.nixlore.dev>
+References: <157834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157834/commits/02ad5efebf476dbcec9b5e820bb1d6f17068577e
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157834
-base-commit: 0e86fd9ae57f2a0bec91e4b54e0ad15a39dda0c2
+ pkgs/applications/misc/p2pool/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/misc/p2pool/default.nix b/pkgs/applications/misc/p2pool/default.nix
+index 0776cc6572cb..a6b472d61191 100644
+--- a/pkgs/applications/misc/p2pool/default.nix
++++ b/pkgs/applications/misc/p2pool/default.nix
+@@ -6,6 +6,7 @@
+ , lib
+ , libsodium
+ , libuv
++, nix-update-script
+ , openssl
+ , pkg-config
+ , zeromq
+@@ -34,6 +35,12 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = pname;
++    };
++  };
++
+   meta = with lib; {
+     description = "Decentralized pool for Monero mining";
+     homepage = "https://github.com/SChernykh/p2pool";
