@@ -1,15 +1,24 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "scottbot95" <scottbot95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] mbedtls: 2.26.0 -> 2.28.0
-Date: Wed, 02 Feb 2022 00:08:06 +0000
-Message-ID: <157764.merged.1643760486@nixpkgs.nixlore.dev>
-In-Reply-To: <157764@nixpkgs.nixlore.dev>
-References: <157764@nixpkgs.nixlore.dev>
+Subject: Packaging Request: open-fprintd
+Date: Wed, 02 Feb 2022 00:26:15 +0000
+Message-ID: <157769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157764
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157769
+X-GitHub-Login: scottbot95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 8f7bb8841aa25e34cbbee891acd8a7a3e9e384db.
+**Project description**
+Fprintd replacement which allows you to have your own backend as a standalone service.
+
+**Metadata**
+
+* homepage URL: https://github.com/uunicorn/open-fprintd
+* source URL: https://github.com/uunicorn/open-fprintd
+* license: GPL2
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/157769
