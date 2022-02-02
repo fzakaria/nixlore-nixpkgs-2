@@ -1,47 +1,47 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bottom: 0.6.6 -> 0.6.8
-Date: Wed, 02 Feb 2022 20:48:36 +0000
-Message-ID: <157899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bottom: 0.6.6 -> 0.6.8
+Date: Wed, 02 Feb 2022 20:48:37 +0000
+Message-ID: <157899.patch.49dee26812e0@nixpkgs.nixlore.dev>
+In-Reply-To: <157899@nixpkgs.nixlore.dev>
+References: <157899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157899/commits/49dee26812e018e622c0721b47280ec05510931c
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changelog:
-- https://github.com/ClementTsang/bottom/releases/tag/0.6.7
-- https://github.com/ClementTsang/bottom/releases/tag/0.6.8
-
-These releases contain minor bug fixes.
-
-Created with [nix-update](https://github.com/Mic92/nix-update).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157899
-base-commit: dc40d812828a6bc85d468b2141624ec1ac225305
+ pkgs/tools/system/bottom/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
+index 6a6ae20dfa98..766b5afd4e6e 100644
+--- a/pkgs/tools/system/bottom/default.nix
++++ b/pkgs/tools/system/bottom/default.nix
+@@ -11,13 +11,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bottom";
+-  version = "0.6.6";
++  version = "0.6.8";
+ 
+   src = fetchFromGitHub {
+     owner = "ClementTsang";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-nE718NA3oLkBTTjewypYyUVRgTm4xiDTui5kEPYYCBc=";
++    sha256 = "sha256-zmiYVLaXKHH+MObO75wOiGkDetKy4bVLe7IAqiO2ER8=";
+   };
+ 
+   prePatch = ''
+@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage rec {
+     libiconv
+   ];
+ 
+-  cargoSha256 = "sha256-M6LgriXjhxlnoky+TNU7Eb15M+uTgbVKk3g/Sk90xsg=";
++  cargoSha256 = "sha256-GMG6YBm/jA5D7wxC2gczMn/6Lkqiq/toSPNf86kgOys=";
+ 
+   doCheck = false;
+ 
