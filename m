@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add NixOS option for ModemManager FCC unlock
-Date: Fri, 28 Jan 2022 17:03:32 +0000
-Message-ID: <146486.closed.1643389412@nixpkgs.nixlore.dev>
-In-Reply-To: <146486@nixpkgs.nixlore.dev>
-References: <146486@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Teams is missing darwin platform
+Date: Wed, 02 Feb 2022 16:58:34 +0000
+Message-ID: <146242.closed.1643821114@nixpkgs.nixlore.dev>
+In-Reply-To: <146242@nixpkgs.nixlore.dev>
+References: <146242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146486
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146242
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
