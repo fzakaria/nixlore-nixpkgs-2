@@ -1,33 +1,19 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/udev: set firmware path in a separate modprobe.d file
-Date: Wed, 02 Feb 2022 12:28:49 +0000
-Message-ID: <157839.patch.2b3f77b716f8@nixpkgs.nixlore.dev>
-In-Reply-To: <157839@nixpkgs.nixlore.dev>
-References: <157839@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_495.46_=E2=86=92_510.47.03?=
+Date: Wed, 02 Feb 2022 12:34:19 +0000
+Message-ID: <157747.rc797559615@nixpkgs.nixlore.dev>
+In-Reply-To: <157747.patch.729da07a8c73@nixpkgs.nixlore.dev>
+References: <157747@nixpkgs.nixlore.dev> <157747.patch.729da07a8c73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157839/commits/2b3f77b716f8cec333ff72e8a70cf1851a023f4e
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157747#discussion_r797559615
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This way we don't bloat ramdisk with the whole Linux firmware packages.
----
- nixos/modules/services/hardware/udev.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -19,10 +19,10 @@ rec {
+>    # Policy: use the highest stable version as the default (on our master).
 
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index d48b5444677c..61448af2d33b 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -317,7 +317,8 @@ in
-       (isYes "NET")
-     ];
- 
--    boot.extraModprobeConfig = "options firmware_class path=${config.hardware.firmware}/lib/firmware";
-+    # We don't place this into `extraModprobeConfig` so that stage-1 ramdisk doesn't bloat.
-+    environment.etc."modprobe.d/firmware.conf".text = "options firmware_class path=${config.hardware.firmware}/lib/firmware";
- 
-     system.activationScripts.udevd =
-       ''
+This package has no maintainers, please consider adding yourself to the maintainer list if you can help out.
