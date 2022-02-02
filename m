@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-facebook: 2022-01-10 -> 0.3.3
-Date: Wed, 02 Feb 2022 13:25:15 +0000
-Message-ID: <157405.c1027938444@nixpkgs.nixlore.dev>
-In-Reply-To: <157405@nixpkgs.nixlore.dev>
-References: <157405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-tray: fix building with Automake 1.16.5
+Date: Wed, 02 Feb 2022 13:43:10 +0000
+Message-ID: <157371.merged.1643809390@nixpkgs.nixlore.dev>
+In-Reply-To: <157371@nixpkgs.nixlore.dev>
+References: <157371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157405#issuecomment-1027938444
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157371
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- /status needs_reviewer
+Merged into master as ac902152fe7b6bd0c5bd9a9df6d6b285a291462b.
