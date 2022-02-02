@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fulcrum: init at 1.6.0
-Date: Wed, 02 Feb 2022 11:42:53 +0000
-Message-ID: <157687.c1027856022@nixpkgs.nixlore.dev>
-In-Reply-To: <157687@nixpkgs.nixlore.dev>
-References: <157687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Add jack support
+Date: Wed, 02 Feb 2022 11:45:02 +0000
+Message-ID: <157782.c1027857445@nixpkgs.nixlore.dev>
+In-Reply-To: <157782@nixpkgs.nixlore.dev>
+References: <157782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157687#issuecomment-1027856022
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157782#issuecomment-1027857445
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmilata addressed both things (missing python3, wrong license) in d77eae8f75ca8fa48c90401ab2a60c3a0a4bad45
+> Looks like a dupe of #153188?
+
+And it's parent #151233 I guess
