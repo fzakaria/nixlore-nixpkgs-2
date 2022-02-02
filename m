@@ -1,43 +1,39 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "Joel" <joel@joel.tokyo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minecraft-servers: fix update.py
-Date: Wed, 02 Feb 2022 01:38:23 +0000
-Message-ID: <157776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minecraft-servers: fix update.py
+Date: Wed, 02 Feb 2022 01:38:24 +0000
+Message-ID: <157776.patch.56076698c2d0@nixpkgs.nixlore.dev>
+In-Reply-To: <157776@nixpkgs.nixlore.dev>
+References: <157776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157776/commits/56076698c2d08be341a9e517aa0c92242f64d7d6
 X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Previously, running `nix-shell maintainers/scripts/update.nix --argstr package minecraft-server` caused `versions.json` to be placed in the repository root instead of `pkgs/games/minecraft-servers`.
-###### Things done
-
-I have tested this works now using the command above.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157776
-base-commit: f557203a0468aad924fcfd6ef3216d6497125df5
+ pkgs/games/minecraft-servers/update.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/minecraft-servers/update.py b/pkgs/games/minecraft-servers/update.py
+index 4fe84ee21a59..0e7f10a8c932 100755
+--- a/pkgs/games/minecraft-servers/update.py
++++ b/pkgs/games/minecraft-servers/update.py
+@@ -4,6 +4,7 @@
+ import json
+ from dataclasses import dataclass, field
+ from datetime import datetime
++from pathlib import Path
+ from typing import Any, Dict, List, Optional
+ 
+ import requests
+@@ -150,6 +151,6 @@ def generate() -> Dict[str, Dict[str, str]]:
+ 
+ 
+ if __name__ == "__main__":
+-    with open("versions.json", "w") as file:
++    with open(Path(__file__).parent / "versions.json", "w") as file:
+         json.dump(generate(), file, indent=2)
+         file.write("\n")
