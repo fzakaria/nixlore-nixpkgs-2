@@ -1,15 +1,15 @@
-From: "petrosagg" <petrosagg@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materialize: 0.15.0 -> 0.17.0
-Date: Wed, 02 Feb 2022 17:24:37 +0000
-Message-ID: <157858.c1028174023@nixpkgs.nixlore.dev>
-In-Reply-To: <157858@nixpkgs.nixlore.dev>
-References: <157858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.inflect: 5.3.0 -> 5.4.0
+Date: Wed, 02 Feb 2022 17:24:47 +0000
+Message-ID: <157864.merged.1643822687@nixpkgs.nixlore.dev>
+In-Reply-To: <157864@nixpkgs.nixlore.dev>
+References: <157864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157858#issuecomment-1028174023
-X-GitHub-Login: petrosagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157864
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest version is 0.19.0 but both `0.18.0` and `0.19.0`  require rust 1.58 that's not on master yet
+Merged into master as 3aff2d66f60559a149769d7219e78f75e41810e3.
