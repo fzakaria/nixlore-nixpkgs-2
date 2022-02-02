@@ -1,15 +1,35 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: 5.2.2 -> 5.3.0
-Date: Wed, 02 Feb 2022 10:47:24 +0000
-Message-ID: <157766.merged.1643798844@nixpkgs.nixlore.dev>
-In-Reply-To: <157766@nixpkgs.nixlore.dev>
-References: <157766@nixpkgs.nixlore.dev>
+Subject: Re: systemd confinement for services using systemd.packages (e.g. mpd)
+Date: Wed, 02 Feb 2022 10:57:16 +0000
+Message-ID: <157787.c1027815560@nixpkgs.nixlore.dev>
+In-Reply-To: <157787@nixpkgs.nixlore.dev>
+References: <157787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157766
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157787#issuecomment-1027815560
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e86fd9ae57f2a0bec91e4b54e0ad15a39dda0c2.
+I thought more about doing this:
+
+```diff
+diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
+index 0e3ec5af323..f3a2de3bf87 100644
+--- a/nixos/modules/security/systemd-confinement.nix
++++ b/nixos/modules/security/systemd-confinement.nix
+@@ -175,8 +175,8 @@ in {
+       serviceName = "${name}.service";
+       excludedPath = rootPaths;
+     } ''
+-      mkdir -p "$out/lib/systemd/system"
+-      serviceFile="$out/lib/systemd/system/$serviceName"
++      mkdir -p "$out/lib/systemd/system/$serviceName.d"
++      serviceFile="$out/lib/systemd/system/$serviceName.d/confinement.conf"
+ 
+       echo '[Service]' > "$serviceFile"
+ 
+```
+
+The tests still succeed with that change. Can you please check whether it works for your `mpd` case?
