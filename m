@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcs3: 0.0.19-12975-37383f421 -> 0.0.20-13222-8c2fd5095
-Date: Wed, 02 Feb 2022 13:23:30 +0000
-Message-ID: <156544.rc797601845@nixpkgs.nixlore.dev>
-In-Reply-To: <156544.rc797450093@nixpkgs.nixlore.dev>
-References: <156544@nixpkgs.nixlore.dev> <156544.rc797450093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vgmstream: r1050-3448-g77cc431b -> r1702-5534-ab6139c11
+Date: Wed, 02 Feb 2022 13:46:29 +0000
+Message-ID: <156522.rc797621768@nixpkgs.nixlore.dev>
+In-Reply-To: <156522.rc797528249@nixpkgs.nixlore.dev>
+References: <156522@nixpkgs.nixlore.dev> <156522.rc797528249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156544#discussion_r797601845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156522#discussion_r797621768
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
-> @@ -8,30 +8,54 @@
+> diff --git a/pkgs/applications/audio/vgmstream/default.nix b/pkgs/applications/audio/vgmstream/default.nix
+> @@ -1,23 +1,29 @@
 > [...]
-> -    #define RPCS3_GIT_VERSION "${gitVersion}"
-> +    #define RPCS3_GIT_VERSION "${rpcs3GitVersion}"
->      #define RPCS3_GIT_FULL_BRANCH "RPCS3/rpcs3/master"
->      #define RPCS3_GIT_BRANCH "HEAD"
->      #define RPCS3_GIT_VERSION_NO_UPDATE 1
->      EOF
-> +
-> +    # Hack around LLVMs ittapi dodgyness
+> -, mpg123, ffmpeg, libvorbis, libao, jansson
+> +, mpg123, ffmpeg, libvorbis, libao, jansson, speex
+>  }:
+>  stdenv.mkDerivation rec {
+> -  pname   = "vgmstream";
+> -  version = "r1050-3448-g77cc431b";
+> +  pname = "vgmstream";
+> +  version = "r1702-5534-ab6139c11";
 
-Can we just drop execute_process?
+I don't like that. This means r-ryantm creates an update every run which would be every few days. Can we just rely on the tags in the repo or manual bumps?
