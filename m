@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.25.3.5409-f11334058 -> 1.25.4.5487-648a8f9f9
-Date: Wed, 02 Feb 2022 23:07:32 +0000
-Message-ID: <157829.merged.1643843252@nixpkgs.nixlore.dev>
-In-Reply-To: <157829@nixpkgs.nixlore.dev>
-References: <157829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.6.6 -> 0.6.8
+Date: Wed, 02 Feb 2022 23:09:12 +0000
+Message-ID: <157899.merged.1643843352@nixpkgs.nixlore.dev>
+In-Reply-To: <157899@nixpkgs.nixlore.dev>
+References: <157899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157829
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157899
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 422b598480bdf1a9ad49d3f7436660e4e5778b62.
+Merged into master as a0b661508a524548fa3e7cabfff32ed666d10b97.
