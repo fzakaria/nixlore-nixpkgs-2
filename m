@@ -1,53 +1,27 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/slurm: fix startup of slurmd
-Date: Wed, 02 Feb 2022 03:53:53 +0000
-Message-ID: <157795.patch.737f9c82ed45@nixpkgs.nixlore.dev>
-In-Reply-To: <157795@nixpkgs.nixlore.dev>
-References: <157795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Zammad
+Date: Wed, 02 Feb 2022 03:54:17 +0000
+Message-ID: <157693.rc797247731@nixpkgs.nixlore.dev>
+In-Reply-To: <157693.rc796988178@nixpkgs.nixlore.dev>
+References: <157693@nixpkgs.nixlore.dev> <157693.rc796988178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157795/commits/737f9c82ed45f25f46bbfebb0b86ed0f4c10f586
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157693#discussion_r797247731
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* make slurmd depend on network target to ensure basic networking
-  is available on startup. This fixes behaviour
-  where slurmd fails with "error: get_addr_info: getaddrinfo() failed".
-* Use tmpfiles.d to ensure spool directory exists on start up.
+> diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
+> @@ -0,0 +1,217 @@
+> [...]
+> +      after = [ "postgresql.service" ];
+> +      requires = [ "postgresql.service" ];
+> +      serviceConfig.EnvironmentFile = cfg.secretsFile;
+> +      script = ''
+> +        echo "Setting password for database '${cfg.dbName}' and user '${cfg.dbUsername}'"
+> +        ${pkgs.utillinux}/bin/runuser -u ${config.services.postgresql.superUser} -- \
+> +          ${config.services.postgresql.package}/bin/psql \
+> +            -c "ALTER ROLE ${cfg.dbUsername} WITH PASSWORD '$PGPASSWORD'"
 
-(cherry picked from commit 270da0a11582ba036dadc974a8ce51475c529c40)
----
- nixos/modules/services/computing/slurm/slurm.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-index 0c96f3231329..89054aea535f 100644
---- a/nixos/modules/services/computing/slurm/slurm.nix
-+++ b/nixos/modules/services/computing/slurm/slurm.nix
-@@ -354,6 +354,7 @@ in
- 
-       wantedBy = [ "multi-user.target" ];
-       after = [ "systemd-tmpfiles-clean.service" ];
-+      requires = [ "network.target" ];
- 
-       serviceConfig = {
-         Type = "forking";
-@@ -363,12 +364,12 @@ in
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         LimitMEMLOCK = "infinity";
-       };
--
--      preStart = ''
--        mkdir -p /var/spool
--      '';
-     };
- 
-+    systemd.tmpfiles.rules = mkIf cfg.client.enable [
-+      "d /var/spool/slurmd 755 root root -"
-+    ];
-+
-     services.openssh.forwardX11 = mkIf cfg.client.enable (mkDefault true);
- 
-     systemd.services.slurmctld = mkIf (cfg.server.enable) {
+You can use socket activation instead of a password.
