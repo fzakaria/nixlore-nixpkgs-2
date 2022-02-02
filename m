@@ -1,43 +1,56 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] improve: command-not-found print `--run` with `nix-shell -p`
-Date: Wed, 02 Feb 2022 11:15:27 +0000
-Message-ID: <157836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] improve: command-not-found print `--run` with `nix-shell -p`
+Date: Wed, 02 Feb 2022 11:15:28 +0000
+Message-ID: <157836.patch.059a6b48ff35@nixpkgs.nixlore.dev>
+In-Reply-To: <157836@nixpkgs.nixlore.dev>
+References: <157836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157836/commits/059a6b48ff35cdc3378c6d8b39abbfd4d41c0fa6
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make the behavior of `command-not-found` more consistent between `NIX_AUTO_RUN` on and off.
-
-Which means, when `NIX_AUTO_RUN` set on, execute the command directly,  and when `NIX_AUTO_RUN` set off, print the command to execute, not just print the command to enter a shell which contains the expected command in PATH.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157836
-base-commit: 66f83c86fba15b13b2c38fd033b55bf8dabd3c67
+ .../programs/command-not-found/command-not-found.pl  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
+index 220d057b7f4f..a834847606ad 100644
+--- a/nixos/modules/programs/command-not-found/command-not-found.pl
++++ b/nixos/modules/programs/command-not-found/command-not-found.pl
+@@ -7,6 +7,7 @@ use String::ShellQuote;
+ use Config;
+ 
+ my $program = $ARGV[0];
++my $cmd = shell_quote("exec", @ARGV);
+ 
+ my $dbPath = "@dbPath@";
+ 
+@@ -26,20 +27,19 @@ if (!defined $res || scalar @$res == 0) {
+ } elsif (scalar @$res == 1) {
+     my $package = @$res[0]->{package};
+     if ($ENV{"NIX_AUTO_RUN"} // "") {
+-        exec("nix-shell", "-p", $package, "--run", shell_quote("exec", @ARGV));
++        exec("nix-shell", "-p", $package, "--run", $cmd);
+     } else {
+         print STDERR <<EOF;
+-The program '$program' is not in your PATH. You can make it available in an
+-ephemeral shell by typing:
+-  nix-shell -p $package
++The program '$program' is not in your PATH. You can run it by typing:
++  nix-shell -p $package --run \"$cmd\"
+ EOF
+     }
+ } else {
+     print STDERR <<EOF;
+ The program '$program' is not in your PATH. It is provided by several packages.
+-You can make it available in an ephemeral shell by typing one of the following:
++You can run it by typing one of the following:
+ EOF
+-    print STDERR "  nix-shell -p $_->{package}\n" foreach @$res;
++    print STDERR "  nix-shell -p $_->{package} --run \"$cmd\"\n" foreach @$res;
+ }
+ 
+ exit 127;
