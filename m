@@ -1,64 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/37] python3Packages.influxdb: 5.3.0 -> 5.3.1
-Date: Wed, 02 Feb 2022 20:56:09 +0000
-Message-ID: <157900.patch.b2a603297b75@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/37] python3Packages.mill-local: 0.1.0 -> 0.1.1
+Date: Wed, 02 Feb 2022 20:56:10 +0000
+Message-ID: <157900.patch.d4767e4220cf@nixpkgs.nixlore.dev>
 In-Reply-To: <157900@nixpkgs.nixlore.dev>
 References: <157900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157900/commits/b2a603297b75ac13a43e82e30c8b89e50dbb6285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157900/commits/d4767e4220cf2f423b38bb0c1e2aa1402bad1d42
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/influxdb/default.nix       | 20 +++++--------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/mill-local/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/influxdb/default.nix b/pkgs/development/python-modules/influxdb/default.nix
-index 8ecd46e3b96b..ec81f631ac30 100644
---- a/pkgs/development/python-modules/influxdb/default.nix
-+++ b/pkgs/development/python-modules/influxdb/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildPythonPackage
- , python-dateutil
--, fetchFromGitHub
-+, fetchPypi
- , fetchpatch
- , mock
- , msgpack
-@@ -16,13 +16,11 @@
+diff --git a/pkgs/development/python-modules/mill-local/default.nix b/pkgs/development/python-modules/mill-local/default.nix
+index 9d00bb71c8bc..003fbc974f1d 100644
+--- a/pkgs/development/python-modules/mill-local/default.nix
++++ b/pkgs/development/python-modules/mill-local/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "influxdb";
--  version = "5.3.0";
-+  version = "5.3.1";
+   pname = "mill-local";
+-  version = "0.1.0";
++  version = "0.1.1";
+   format = "setuptools";
  
--  src = fetchFromGitHub {
--    owner = "influxdata";
--    repo = "influxdb-python";
--    rev = "v${version}";
--    sha256 = "1jfkf53jcf8lcq98qc0bw5d1d0yp3558mh8l2dqc9jlsm0smigjs";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ymjv322mv6y424fmpd70f87152w55mbwwj6i7p3sjzf0ixmxy26";
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pyMillLocal";
+     rev = version;
+-    sha256 = "0q0frwj9yxdmqi5axl7gxirfflgn8xh1932c6lhp9my2v1d0gdrk";
++    sha256 = "sha256-OKaR0hpNVBlaZrEmEmHxqRG1i03XP2Z4c7c35YIqe+I=";
    };
  
    propagatedBuildInputs = [
-@@ -41,14 +39,6 @@ buildPythonPackage rec {
-     pandas
-   ];
- 
--  patches = [
--    (fetchpatch {
--      # Relaxes msgpack pinning
--      url = "https://github.com/influxdata/influxdb-python/commit/cc41e290f690c4eb67f75c98fa9f027bdb6eb16b.patch";
--      sha256 = "1fb9qrq1kp24pixjwvzhdy67z3h0wnj92aj0jw0a25fd0rdxdvg4";
--    })
--  ];
--
-   disabledTests = [
-     # Tests cause FutureWarning due to use of 'record' instead of 'records' in pandas.
-     #   https://github.com/influxdata/influxdb-python/pull/845
