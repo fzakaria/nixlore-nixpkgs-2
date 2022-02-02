@@ -1,26 +1,17 @@
-From: "RicArch97" <RicArch97@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging Request: wlclock
-Date: Wed, 02 Feb 2022 04:46:00 +0000
-Message-ID: <157801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.2.2 -> 5.3.0
+Date: Wed, 02 Feb 2022 05:04:51 +0000
+Message-ID: <157766.r870085775@nixpkgs.nixlore.dev>
+In-Reply-To: <157766@nixpkgs.nixlore.dev>
+References: <157766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157801
-X-GitHub-Login: RicArch97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157766#pullrequestreview-870085775
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A clock widget for Wayland compositors such as Sway that can be placed on the desktop. 
-![2022-02-02T05:41:57,818708315+01:00](https://user-images.githubusercontent.com/61013287/152094249-5da92883-65c9-40f9-9e5c-805f959e99b6.png)
+Approved.
 
-
-**Metadata**
-
-* homepage URL: https://sr.ht/~leon_plickat/wlclock/
-* source URL: https://git.sr.ht/~leon_plickat/wlclock
-* license: GPLv3
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/157801
+Reviewed-by: drupol <drupol@users.noreply.github.com>
