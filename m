@@ -1,15 +1,19 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3: revert some old darwin hacks
-Date: Wed, 02 Feb 2022 21:31:24 +0000
-Message-ID: <157775.c1028376713@nixpkgs.nixlore.dev>
-In-Reply-To: <157775@nixpkgs.nixlore.dev>
-References: <157775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traceroute: fix cross compilation
+Date: Wed, 02 Feb 2022 21:34:20 +0000
+Message-ID: <157793.r871132326@nixpkgs.nixlore.dev>
+In-Reply-To: <157793@nixpkgs.nixlore.dev>
+References: <157793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157775#issuecomment-1028376713
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157793#pullrequestreview-871132326
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested on `aarch64-darwin`. Looks good.
+Approved.
+
+`nixpkgs-review` happy, nixos x86_64. `pkgsCross.aarch64-multiplatform.traceroute` builds & runs.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
