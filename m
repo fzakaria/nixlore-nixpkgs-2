@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traceroute: fix cross compilation
-Date: Wed, 02 Feb 2022 21:34:32 +0000
-Message-ID: <157793.merged.1643837672@nixpkgs.nixlore.dev>
-In-Reply-To: <157793@nixpkgs.nixlore.dev>
-References: <157793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] home-assistant: 2021.12.10 -> 2022.2.0
+Date: Wed, 02 Feb 2022 21:35:04 +0000
+Message-ID: <157900.c1028379411@nixpkgs.nixlore.dev>
+In-Reply-To: <157900@nixpkgs.nixlore.dev>
+References: <157900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157793
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157900#issuecomment-1028379411
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 842f318fc378a63d7b0aa557736382ebca766a97.
+```
+Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
+    121 x86_64-darwin
+    725 x86_64-linux
+```
+
+Fine to go to master.
