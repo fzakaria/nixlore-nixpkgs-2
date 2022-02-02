@@ -1,80 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/37] python3Packages.pyatv: 0.9.8 -> 0.10.0
-Date: Wed, 02 Feb 2022 20:56:11 +0000
-Message-ID: <157900.patch.b940be13b179@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/37] python3Packages.pydaikin: 2.6.0 -> 2.7.0
+Date: Wed, 02 Feb 2022 20:56:12 +0000
+Message-ID: <157900.patch.f6ae0ef02e03@nixpkgs.nixlore.dev>
 In-Reply-To: <157900@nixpkgs.nixlore.dev>
 References: <157900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157900/commits/b940be13b179f2c124a6d41cb1c6230b79b3fc51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157900/commits/f6ae0ef02e036bc18a56b2b9cca149eb90d6607b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyatv/default.nix          | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/pydaikin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
-index 9f1bd0081084..85c526334caa 100644
---- a/pkgs/development/python-modules/pyatv/default.nix
-+++ b/pkgs/development/python-modules/pyatv/default.nix
-@@ -14,13 +14,14 @@
- , pytest-timeout
- , pytestCheckHook
- , pythonOlder
-+, requests
- , srptools
- , zeroconf
- }:
+diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
+index 67f8da66be78..adbb0d21a8c3 100644
+--- a/pkgs/development/python-modules/pydaikin/default.nix
++++ b/pkgs/development/python-modules/pydaikin/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "pyatv";
--  version = "0.9.8";
-+  version = "0.10.0";
-   format = "setuptools";
- 
+   pname = "pydaikin";
+-  version = "2.6.0";
++  version = "2.7.0";
    disabled = pythonOlder "3.6";
-@@ -29,9 +30,18 @@ buildPythonPackage rec {
-     owner = "postlund";
+ 
+   src = fetchFromBitbucket {
+     owner = "mustang51";
      repo = pname;
      rev = "v${version}";
--    sha256 = "1ns1ys3mwi1s1b8zxcr7xgr1rfnlxwdn2fp680yi09x4d9nmnvqp";
-+    sha256 = "sha256-aYNBFtsnSg3PORq72U0PXPFCTVj2+8D2TS3nMau55t4=";
+-    sha256 = "sha256-Fk6zMWgvhKp+7BMDGw89Akb4fgK6+xi+AyvEY3pdTQQ=";
++    sha256 = "sha256-k6NAQvt79Qo7sAXQwOjq4Coz2iTZAUImasc/oMSpmmg=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "pytest-runner" ""
-+    # Remove all version pinning
-+
-+    substituteInPlace base_versions.txt \
-+      --replace "protobuf==3.19.1,<4" "protobuf>=3.19.0,<4"
-+  '';
-+
    propagatedBuildInputs = [
-     aiohttp
-     bitarray
-@@ -40,6 +50,7 @@ buildPythonPackage rec {
-     miniaudio
-     netifaces
-     protobuf
-+    requests
-     srptools
-     zeroconf
-   ];
-@@ -52,13 +63,6 @@ buildPythonPackage rec {
-     pytestCheckHook
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     urllib3
    ];
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "pytest-runner" ""
--    # Remove all version pinning
--    sed -i -e "s/==[0-9.]*//" requirements/requirements.txt
--  '';
--
-   disabledTestPaths = [
-     # Test doesn't work in the sandbox
-     "tests/protocols/companion/test_companion_auth.py"
+-  # while they have tests, they do not run them in their CI and they fail as of 2.6.0
++  # while they have tests, they do not run them in their CI and they fail as of 2.7.0
+   # AttributeError: 'DaikinBRP069' object has no attribute 'last_hour_cool_energy_consumption'
+   doCheck = false;
+ 
