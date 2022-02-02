@@ -1,41 +1,91 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ammonite: 2.5.1 -> 2.5.2
-Date: Wed, 02 Feb 2022 05:41:55 +0000
-Message-ID: <157805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pure-maps: 2.6.5 -> 2.9.2
+Date: Wed, 02 Feb 2022 05:41:56 +0000
+Message-ID: <157805.patch.cacb460d9d44@nixpkgs.nixlore.dev>
+In-Reply-To: <157805@nixpkgs.nixlore.dev>
+References: <157805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157805/commits/cacb460d9d44bb680b54c5283d31a719852aad5e
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade ammonite
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157805
-base-commit: cb78e66947b44f28299d39e38ea447e2a5f3c408
+ pkgs/applications/misc/pure-maps/default.nix | 15 +++++----------
+ pkgs/development/tools/ammonite/default.nix  |  6 +++---
+ 2 files changed, 8 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/misc/pure-maps/default.nix b/pkgs/applications/misc/pure-maps/default.nix
+index 3f964824e6dd..0914d2599c22 100644
+--- a/pkgs/applications/misc/pure-maps/default.nix
++++ b/pkgs/applications/misc/pure-maps/default.nix
+@@ -1,23 +1,23 @@
+ { lib, mkDerivation, fetchFromGitHub
+-, qmake, qttools, kirigami2, qtquickcontrols2, qtlocation, qtsensors
++, cmake, qttools, kirigami2, qtquickcontrols2, qtlocation, qtsensors
+ , nemo-qml-plugin-dbus, mapbox-gl-qml, s2geometry
+ , python3, pyotherside
+ }:
+ 
+ mkDerivation rec {
+   pname = "pure-maps";
+-  version = "2.6.5";
++  version = "2.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "rinigus";
+     repo = "pure-maps";
+     rev = version;
+-    sha256 = "17gfb7rdaadmcdba4mhish0jrz9lmiban6fpzwhyvn8z1rc43zx9";
++    hash = "sha256-pMPjY6OXR6THiSQZ4mw9Kz+tAXJaOwzJEcpPOyZ+YKI=";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [
+-    qmake python3 qttools python3.pkgs.wrapPython
++    cmake python3 qttools python3.pkgs.wrapPython
+   ];
+ 
+   buildInputs = [
+@@ -25,12 +25,7 @@ mkDerivation rec {
+     nemo-qml-plugin-dbus pyotherside mapbox-gl-qml s2geometry
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pure-maps.pro \
+-      --replace '$$[QT_HOST_BINS]/lconvert' 'lconvert'
+-  '';
+-
+-  qmakeFlags = [ "FLAVOR=kirigami" ];
++  cmakeFlags = [ "-DFLAVOR=kirigami" ];
+ 
+   pythonPath = with python3.pkgs; [ gpxpy ];
+ 
+diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
+index 784a87233362..080a8362ba70 100644
+--- a/pkgs/development/tools/ammonite/default.nix
++++ b/pkgs/development/tools/ammonite/default.nix
+@@ -9,7 +9,7 @@ let
+   common = { scalaVersion, sha256 }:
+     stdenv.mkDerivation rec {
+       pname = "ammonite";
+-      version = "2.5.1";
++      version = "2.5.2";
+ 
+       src = fetchurl {
+         url =
+@@ -83,10 +83,10 @@ let
+ in {
+   ammonite_2_12 = common {
+     scalaVersion = "2.12";
+-    sha256 = "sha256-XV+SPZD7IirLJDqwn/eV8/Wf8m3dSSW0DF3IcBPcixA=";
++    sha256 = "sha256-vj0Ze+Tn8jgq1mIVZWq2q768vW6fNXHB28gMcB9bWHU=";
+   };
+   ammonite_2_13 = common {
+     scalaVersion = "2.13";
+-    sha256 = "sha256-rq8SLtj0rb35vcvPsCzhDGR93EjHoU6KAhEjs2WIA6o=";
++    sha256 = "sha256-ZuPyZFD3/VRP/GegcKqXZm3bveQB/Xr5E39eQktDCJI=";
+   };
+ }
