@@ -1,27 +1,29 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
-Date: Mon, 31 Jan 2022 17:09:00 +0000
-Message-ID: <141883.rc795883660@nixpkgs.nixlore.dev>
-In-Reply-To: <141883.rc795743996@nixpkgs.nixlore.dev>
-References: <141883@nixpkgs.nixlore.dev> <141883.rc795743996@nixpkgs.nixlore.dev>
+Date: Wed, 02 Feb 2022 13:30:43 +0000
+Message-ID: <141883.rc797608081@nixpkgs.nixlore.dev>
+In-Reply-To: <141883@nixpkgs.nixlore.dev>
+References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#discussion_r795883660
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#discussion_r797608081
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/6.2/default.nix b/pkgs/development/libraries/qt-6/6.2/default.nix
-> @@ -0,0 +1,213 @@
+> diff --git a/pkgs/tools/misc/qt6ct/default.nix b/pkgs/tools/misc/qt6ct/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +      qtimageformats = callPackage ../modules/qtimageformats.nix { };
-> +      #qtlocation = callPackage ../modules/qtlocation.nix {};
-> +      qtmultimedia = callPackage ../modules/qtmultimedia.nix {
-> +        inherit gstreamer gst-plugins-base;
-> +      };
+> +, qttools
+> +, cmake
+> +, wrapQtAppsHook
+> +}:
 > +
-> +      # experiment
-> +      qtbaseDistbuild = callPackage ../modules/qtbase.distbuild.nix {
+> +stdenv.mkDerivation rec {
+> +  pname = "qt6ct";
+> +  version = "2021-12-22";
 
-thanks. that was an experiment with distributed compiling
+```suggestion
+  version = "unstable-2021-12-22";
+```
