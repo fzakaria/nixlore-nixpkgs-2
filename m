@@ -1,31 +1,27 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-run: inherit /etc/profile fixes
-Date: Wed, 02 Feb 2022 20:27:19 +0000
-Message-ID: <157895.patch.13a258d32794@nixpkgs.nixlore.dev>
-In-Reply-To: <157895@nixpkgs.nixlore.dev>
-References: <157895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckstation: 0.pre+date=2021-12-16 -> 0.pre+date=2022-01-18
+Date: Wed, 02 Feb 2022 20:29:16 +0000
+Message-ID: <157838.rc797987216@nixpkgs.nixlore.dev>
+In-Reply-To: <157838.patch.c559795c0fd8@nixpkgs.nixlore.dev>
+References: <157838@nixpkgs.nixlore.dev> <157838.patch.c559795c0fd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157895/commits/13a258d327942b0dc244691368f2173a9d2592d0
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157838#discussion_r797987216
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/fhsenv.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/misc/emulators/duckstation/default.nix b/pkgs/misc/emulators/duckstation/default.nix
+> @@ -53,6 +53,7 @@ mkDerivation rec {
+>    ];
+>  
+>    cmakeFlags = [
+> +    "-DCMAKE_BUILD_TYPE=Release"
 
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 8c379959ad8b..35e8b9838f5a 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -327,7 +327,7 @@ in buildFHSUserEnv rec {
-     name = "steam-run";
- 
-     targetPkgs = commonTargetPkgs;
--    inherit multiPkgs extraBuildCommands;
-+    inherit multiPkgs extraBuildCommands profile;
- 
-     inherit unshareIpc unsharePid;
- 
+You should set `cmakeBuildType` instead if you want to set this, the CMake setup hook will use it accordingly & it's easier to override. As you can see though, it already defaults to `Release` so this isn't needed.
+
+https://github.com/NixOS/nixpkgs/blob/c7c159af4d542580fd62c98a61eb0efd885dce74/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L107
+
+```suggestion
+```
