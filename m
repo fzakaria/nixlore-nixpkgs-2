@@ -1,12 +1,12 @@
 From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] levuaska-gtk-theme: init at 1.0
-Date: Wed, 02 Feb 2022 12:56:28 +0000
-Message-ID: <157654.rc797577946@nixpkgs.nixlore.dev>
+Date: Wed, 02 Feb 2022 12:58:47 +0000
+Message-ID: <157654.rc797581103@nixpkgs.nixlore.dev>
 In-Reply-To: <157654.patch.f2c677b026ab@nixpkgs.nixlore.dev>
 References: <157654@nixpkgs.nixlore.dev> <157654.patch.f2c677b026ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157654#discussion_r797577946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157654#discussion_r797581103
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,5 +17,13 @@ Content-Transfer-Encoding: 8bit
 > +{ lib, stdenv, fetchFromGitHub, autoreconfHook, gtk_engines }:
 > +
 > +stdenv.mkDerivation {
+> +  version = "2021-1-31";
+> +  pname = "levuaska-gtk-theme";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "selene57";
 
-Themes don't *usually* need the full `stdenv`, as sometimes compiling with `cc` isn't needed. Is this the case as well? Please check building with `stdenvNoCC` instead.
+I think you put the wrong owner.
+```suggestion
+    owner = "saimoomedits";
+```
