@@ -1,15 +1,15 @@
-From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
+From: "guillemcanal" <guillemcanal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclear: 0.6.6 -> 0.6.17
-Date: Wed, 02 Feb 2022 09:28:41 +0000
-Message-ID: <157251.c1027741709@nixpkgs.nixlore.dev>
-In-Reply-To: <157251@nixpkgs.nixlore.dev>
-References: <157251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: set PHP_INI_SCAN_DIR only when not provided
+Date: Wed, 02 Feb 2022 09:32:06 +0000
+Message-ID: <157287.c1027744297@nixpkgs.nixlore.dev>
+In-Reply-To: <157287@nixpkgs.nixlore.dev>
+References: <157287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157251#issuecomment-1027741709
-X-GitHub-Login: jakobneufeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157287#issuecomment-1027744297
+X-GitHub-Login: guillemcanal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can dowload a flatpak ref file. Also keep in mind the I think that nuclear is in alpha. We need to link this issue with upstream if we want to continue. I appreciate that so many people came to this issue. I thought, this would be a simple package update :)
+@etu Are you aware of a use case where `--set-default` would cause an issue ? It seems that the issue detailed in  #127677 won't happen with the suggested fix.
