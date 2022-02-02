@@ -1,52 +1,44 @@
-From: "yipengsun" <yipengsun@users.noreply.github.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: git-annex auto completion problem in zsh: compgen not found
-Date: Wed, 02 Feb 2022 18:43:33 +0000
-Message-ID: <157882@nixpkgs.nixlore.dev>
+Subject: Re: sssd + AD/LDAP stopped working after update to 21.11 or unstable due to misconfigured SASL
+Date: Wed, 02 Feb 2022 18:44:15 +0000
+Message-ID: <157803.c1028244903@nixpkgs.nixlore.dev>
+In-Reply-To: <157803@nixpkgs.nixlore.dev>
+References: <157803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157882
-X-GitHub-Login: yipengsun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157803#issuecomment-1028244903
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-When I try to auto-complete filenames for `git-annex`, I got the following error: `compgen: command not found`
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use `zsh`
-2. Go to a git repo, type `git annex get `
-3. Now press tab to trigger auto-completion
-
-### Expected behavior
-
-It should list of annexed files, instead of throwing out an error
-
-### Additional context
-
-`bash` works fine here. I think the main problem is `zsh` is trying to load the `bash` completion for `git annex`
-
-My `zsh` config is defined at [here](https://github.com/yipengsun/nix-config/blob/master/local/profiles/zsh/default.nix)
-
-### Notify maintainers
-
-@peti 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.16, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.6.0pre20211217_6e6e998`
- - channels(root): `""`
- - nixpkgs: `/nix/store/j5dard0z8nvg3ihsiyv4hkg4105pn1d2-source`
 ```
+services.sssd = {
+    enable = true;
+    config = ''
+[sssd]
+domains = ${domain}
+config_file_version = 2
+services = nss, pam
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/157882
+[nss]
+
+[domain/files]
+id_provider = files
+
+[domain/${domain}]
+default_shell = /run/current-system/sw/bin/fish
+krb5_store_password_if_offline = True
+cache_credentials = True
+krb5_realm = ${DOMAIN}
+id_provider = ad
+fallback_home = /home/%d/%u
+ad_domain = ${domain}
+use_fully_qualified_names = True
+ldap_id_mapping = True
+access_provider = simple
+simple_allow_users = ${domain_users}
+ignore_group_members = True
+'';
+};
+```
