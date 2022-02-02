@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima: 0.8.1 -> 0.8.2
-Date: Wed, 02 Feb 2022 19:45:28 +0000
-Message-ID: <157640.merged.1643831128@nixpkgs.nixlore.dev>
-In-Reply-To: <157640@nixpkgs.nixlore.dev>
-References: <157640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] rubyPackages.addressable: 2.4.0 -> 2.8.0
+Date: Wed, 02 Feb 2022 19:48:28 +0000
+Message-ID: <157891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157640
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157891
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1f67e1bcc831a50a3474bdf8469873d296db6ae.
+Bot-based backport to `release-21.11`, triggered by a label in #157406.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157891
+base-commit: da911ccd4c4a904dd3c4911caa3e8413e8c7ac4d
