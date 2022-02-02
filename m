@@ -1,15 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.4.12 -> 0.4.15
-Date: Wed, 02 Feb 2022 14:20:57 +0000
-Message-ID: <157847.closed.1643811657@nixpkgs.nixlore.dev>
-In-Reply-To: <157847@nixpkgs.nixlore.dev>
-References: <157847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitui: 0.19.0 -> 0.20.1
+Date: Wed, 02 Feb 2022 14:21:34 +0000
+Message-ID: <157791.merged.1643811694@nixpkgs.nixlore.dev>
+In-Reply-To: <157791@nixpkgs.nixlore.dev>
+References: <157791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157847
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157791
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ec8d683d6507e331665175567cc971af547710f5.
