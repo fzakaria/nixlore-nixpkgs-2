@@ -1,24 +1,15 @@
-From: "scottbot95" <scottbot95@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging Request: python-validity
-Date: Wed, 02 Feb 2022 00:30:03 +0000
-Message-ID: <157770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.23.5 -> 0.23.9
+Date: Wed, 02 Feb 2022 00:35:36 +0000
+Message-ID: <157675.merged.1643762136@nixpkgs.nixlore.dev>
+In-Reply-To: <157675@nixpkgs.nixlore.dev>
+References: <157675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157770
-X-GitHub-Login: scottbot95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157675
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Validity fingerprint sensor driver.
-
-**Metadata**
-
-* homepage URL: https://github.com/uunicorn/python-validity
-* source URL: https://github.com/uunicorn/python-validity
-* license: MIT
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/157770
+Merged into master as fd8529c6a2e3bde16999618eede09ee0afe18d0f.
