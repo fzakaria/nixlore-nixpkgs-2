@@ -1,19 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procdump: enable parallel building
-Date: Wed, 02 Feb 2022 18:59:14 +0000
-Message-ID: <157816.c1028264786@nixpkgs.nixlore.dev>
-In-Reply-To: <157816@nixpkgs.nixlore.dev>
-References: <157816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis, qgis-ltr: fix dependencies on darwin
+Date: Wed, 02 Feb 2022 19:02:35 +0000
+Message-ID: <157862.rc797931318@nixpkgs.nixlore.dev>
+In-Reply-To: <157862.patch.d5a42c077096@nixpkgs.nixlore.dev>
+References: <157862@nixpkgs.nixlore.dev> <157862.patch.d5a42c077096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157816#issuecomment-1028264786
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157862#discussion_r797931318
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please keep (and use) the template when you submit a pull request. It helps reviewers to know what was (or wasn't) tested already and the motivation behind the PR.
+> diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+> @@ -130,24 +137,31 @@ in mkDerivation rec {
+> [...]
+> +  #'';
+>  
+>    meta = {
+>      description = "A Free and Open Source Geographic Information System";
+>      homepage = "https://www.qgis.org";
+>      license = lib.licenses.gpl2Plus;
+> -    platforms = with lib.platforms; linux;
+> +    platforms = with lib.platforms; linux ++ darwin;
 
-This currently takes between 2 and 6 seconds to build on Hydra, so there would be very little gain to build ProcDump in parallel.
-
-The patch you submitted upstream (thanks for that) should be reviewed and approved before we merge this.
+I'd make this a lteral: `[ liunx darwin ]`.
