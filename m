@@ -1,15 +1,29 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hello: 2.10 -> 2.12
-Date: Wed, 02 Feb 2022 05:27:00 +0000
-Message-ID: <156591.merged.1643779620@nixpkgs.nixlore.dev>
-In-Reply-To: <156591@nixpkgs.nixlore.dev>
-References: <156591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Electrum-grs: init at 4.1.5
+Date: Wed, 02 Feb 2022 11:38:24 +0000
+Message-ID: <156565.rc797518848@nixpkgs.nixlore.dev>
+In-Reply-To: <156565.patch.b10399bf398a@nixpkgs.nixlore.dev>
+References: <156565@nixpkgs.nixlore.dev> <156565.patch.b10399bf398a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156591
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156565#discussion_r797518848
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e4412db9c3503b94aab80c9c4d7dbf50e096857.
+> diff --git a/pkgs/applications/misc/electrum-grs/default.nix b/pkgs/applications/misc/electrum-grs/default.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +  '';
+> +
+> +  postCheck = ''
+> +    $out/bin/electrum-grs help >/dev/null
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A lightweight Groestlcoin wallet";
+
+```suggestion
+    description = "Lightweight Groestlcoin wallet";
+```
