@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "danilevy1212" <danilevy1212@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] isabelle: Enable and use naproche from nixpkgs
-Date: Wed, 02 Feb 2022 14:41:47 +0000
-Message-ID: <157515.c1028007854@nixpkgs.nixlore.dev>
-In-Reply-To: <157515@nixpkgs.nixlore.dev>
-References: <157515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: 0.6.6 -> 0.6.17
+Date: Wed, 02 Feb 2022 16:12:23 +0000
+Message-ID: <157251.c1028104323@nixpkgs.nixlore.dev>
+In-Reply-To: <157251@nixpkgs.nixlore.dev>
+References: <157251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157515#issuecomment-1028007854
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157251#issuecomment-1028104323
+X-GitHub-Login: danilevy1212
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is the last step to fully supersede https://github.com/NixOS/nixpkgs/pull/115339
+@jakobneufeld There is a nightly release for the AppImage https://github.com/nukeop/nuclear/releases, from 3 days ago, maybe we could see if that one works?
