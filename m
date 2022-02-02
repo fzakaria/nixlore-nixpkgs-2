@@ -1,19 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wpcarro" <wpcarro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabridge: Add upstream fix for recent wine 7.1 update
-Date: Wed, 02 Feb 2022 18:45:48 +0000
-Message-ID: <157881.c1028246198@nixpkgs.nixlore.dev>
-In-Reply-To: <157881@nixpkgs.nixlore.dev>
-References: <157881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Consume self-deploy's startAt attribute
+Date: Wed, 02 Feb 2022 18:56:18 +0000
+Message-ID: <157883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157881#issuecomment-1028246198
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157883
+X-GitHub-Login: wpcarro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+As #157879 points-out, this attribute appears unused.
 
-  1 package built:
+Fixes #157879
 
-- yabridge
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157883
+base-commit: 7d682af240bcc8f2e85cf8f5f50c18fca69e94c9
