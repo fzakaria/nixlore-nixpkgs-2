@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] hydrus: 470b -> 471
-Date: Wed, 02 Feb 2022 08:53:44 +0000
-Message-ID: <157113.merged.1643792024@nixpkgs.nixlore.dev>
-In-Reply-To: <157113@nixpkgs.nixlore.dev>
-References: <157113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcad: 3.27.1.3 -> 3.27.1.6
+Date: Wed, 02 Feb 2022 09:57:55 +0000
+Message-ID: <157110.c1027765952@nixpkgs.nixlore.dev>
+In-Reply-To: <157110@nixpkgs.nixlore.dev>
+References: <157110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157113
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157110#issuecomment-1027765952
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as fe6f909f7d63fc916490e4a487f5bc60f36dabaf.
+Upstream changed the tag in the meantime, apparently.   [The stamp](https://github.com/qcad/qcad/releases/tag/v3.27.1.6) is Feb 1 now.
