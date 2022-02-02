@@ -1,15 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] coqPackages.mathcomp: 1.13.0 -> 1.14.0
-Date: Wed, 02 Feb 2022 09:24:49 +0000
-Message-ID: <157033.c1027738502@nixpkgs.nixlore.dev>
-In-Reply-To: <157033@nixpkgs.nixlore.dev>
-References: <157033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update jitterentropy lib and rng-tools
+Date: Wed, 02 Feb 2022 19:04:15 +0000
+Message-ID: <157035.merged.1643828655@nixpkgs.nixlore.dev>
+In-Reply-To: <157035@nixpkgs.nixlore.dev>
+References: <157035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157033#issuecomment-1027738502
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157035
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to both of you!
+Merged into master as 177d2970932e00cf3caff75c6d01a2c20c63fabc.
