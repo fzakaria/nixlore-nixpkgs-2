@@ -1,19 +1,22 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.22.2 -> 1.23.0
-Date: Wed, 02 Feb 2022 22:45:40 +0000
-Message-ID: <157772.r871193200@nixpkgs.nixlore.dev>
-In-Reply-To: <157772@nixpkgs.nixlore.dev>
-References: <157772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-small: prune more obsolete software
+Date: Wed, 02 Feb 2022 22:47:35 +0000
+Message-ID: <157886.rc798077216@nixpkgs.nixlore.dev>
+In-Reply-To: <157886.rc797988097@nixpkgs.nixlore.dev>
+References: <157886@nixpkgs.nixlore.dev> <157886.rc797988097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157772#pullrequestreview-871193200
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157886#discussion_r798077216
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
+> @@ -33,20 +33,17 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+>    classpath = linux;
+>    cmake = all;
+>    coreutils = all;
+> -  cpio = all;
 
-Works as expected on aarch64
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+ok trust you with this :)
