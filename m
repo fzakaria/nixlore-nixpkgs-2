@@ -1,53 +1,120 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-small: prune more obsolete software
-Date: Wed, 02 Feb 2022 19:10:21 +0000
-Message-ID: <157886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-small: prune more obsolete software
+Date: Wed, 02 Feb 2022 19:10:22 +0000
+Message-ID: <157886.patch.37cfd9fef862@nixpkgs.nixlore.dev>
+In-Reply-To: <157886@nixpkgs.nixlore.dev>
+References: <157886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157886/commits/37cfd9fef8622bfe130ae033d227e6e324f837d8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This list feels like it was composed in 2007, but besides that.
-
-Went through and pruned packages which filled 2 or more of the following conditions:
-
-- Never heard of it
-- Obsolete by a better tool (e.g. `enscript`)
-- No longer relevant for nixos (e.g. sysvinit)
-- Consistently broken in nixpkgs (e.g. mono)
-- Large build closure (e.g. wireshark + qt)
-
-related: #157869
-
-cc @grahamc @edolstra
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157886
-base-commit: 09ca0f5a50ed9d91e2612a1ad467bf6f10d3cd63
+ pkgs/top-level/release-small.nix | 22 +---------------------
+ 1 file changed, 1 insertion(+), 21 deletions(-)
+
+diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
+index 66c6bb373484..a79c4bd52368 100644
+--- a/pkgs/top-level/release-small.nix
++++ b/pkgs/top-level/release-small.nix
+@@ -41,12 +41,10 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+   diffutils = all;
+   e2fsprogs = linux;
+   emacs = linux;
+-  enscript = all;
+   file = all;
+   findutils = all;
+   flex = all;
+   gcc = all;
+-  gcj = linux;
+   glibc = linux;
+   glibcLocales = linux;
+   gnugrep = all;
+@@ -61,7 +59,6 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+   gogoclient = linux;
+   grub = linux;
+   grub2 = linux;
+-  gsl = linux;
+   guile = linux;  # tests fail on Cygwin
+   gzip = all;
+   hddtemp = linux;
+@@ -73,10 +70,6 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+   idutils = all;
+   inetutils = linux;
+   iputils = linux;
+-  jnettop = linux;
+-  jwhois = linux;
+-  kbd = linux;
+-  keen4 = ["i686-linux"];
+   kvm = linux;
+   qemu = linux;
+   qemu_kvm = linux;
+@@ -97,17 +90,12 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+   man = linux;
+   man-pages = linux;
+   mc = all;
+-  mcabber = linux;
+-  mcron = linux;
+   mdadm = linux;
+   mesa = mesaPlatforms;
+-  midori = linux;
+   mingetty = linux;
+   mk = linux;
+   mktemp = all;
+-  mono = linux;
+   monotone = linux;
+-  mpg321 = linux;
+   mutt = linux;
+   mysql = linux;
+   # netcat broken on darwin
+@@ -122,24 +110,20 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+   openssh = linux;
+   openssl = all;
+   pan = linux;
+-  par2cmdline = all;
+   pciutils = linux;
+   pdf2xml = all;
+   perl = all;
+   pkg-config = all;
+   pmccabe = linux;
+   procps = linux;
+-  python = unix; # Cygwin builds fail
++  python3 = unix; # Cygwin builds fail
+   readline = all;
+   rlwrap = all;
+-  rpm = linux;
+   rpcbind = linux;
+   rsync = linux;
+   screen = linux ++ darwin;
+   scrot = linux;
+   sdparm = linux;
+-  sharutils = all;
+-  sloccount = unix; # Cygwin builds fail
+   smartmontools = all;
+   sqlite = unix; # Cygwin builds fail
+   squid = linux;
+@@ -150,8 +134,6 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+   sudo = linux;
+   sysklogd = linux;
+   syslinux = ["i686-linux"];
+-  sysvinit = linux;
+-  sysvtools = linux;
+   tcl = linux;
+   tcpdump = linux;
+   texinfo = all;
+@@ -166,12 +148,10 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+   webkitgtk = linux;
+   wget = all;
+   which = all;
+-  wireshark = linux;
+   wirelesstools = linux;
+   wpa_supplicant = linux;
+   xfsprogs = linux;
+   xkeyboard_config = linux;
+-  zile = linux;
+   zip = all;
+ 
+ } ))
