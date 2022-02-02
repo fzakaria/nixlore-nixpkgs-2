@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf: 1.2.56 -> 1.2.60
-Date: Wed, 02 Feb 2022 11:52:21 +0000
-Message-ID: <157830.merged.1643802741@nixpkgs.nixlore.dev>
-In-Reply-To: <157830@nixpkgs.nixlore.dev>
-References: <157830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fulcrum: init at 1.6.0
+Date: Wed, 02 Feb 2022 11:52:48 +0000
+Message-ID: <157687.r870432703@nixpkgs.nixlore.dev>
+In-Reply-To: <157687@nixpkgs.nixlore.dev>
+References: <157687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157830
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157687#pullrequestreview-870432703
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c309ef9ae51fd4ebdcb3b19ab6acea5ba66983e.
+Approved.
+
+LGTM!
+
+Reviewed-by: mmilata <mmilata@users.noreply.github.com>
