@@ -1,40 +1,40 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_zen: 5.16.3-zen1 -> 5.16.8-zen1
-Date: Wed, 02 Feb 2022 21:01:34 +0000
-Message-ID: <157902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_zen: 5.16.3-zen1 -> 5.16.8-zen1
+Date: Wed, 02 Feb 2022 21:01:35 +0000
+Message-ID: <157902.patch.3e75fb9ab001@nixpkgs.nixlore.dev>
+In-Reply-To: <157902@nixpkgs.nixlore.dev>
+References: <157902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157902/commits/3e75fb9ab001c8cc103bc101fc5cc69d06aca4c3
 X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Includes fix for btrfs `autodefrag` issues in 5.16
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157902
-base-commit: bdfe187ba675c680deb89d8d7f1a0f583626f08d
+ pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+index c1f2429d1239..1432eb5598ee 100644
+--- a/pkgs/os-specific/linux/kernel/linux-zen.nix
++++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   # having the full version string here makes it easier to update
+-  modDirVersion = "5.16.3-zen1";
++  modDirVersion = "5.16.8-zen1";
+   parts = lib.splitString "-" modDirVersion;
+   version = lib.elemAt parts 0;
+   suffix = lib.elemAt parts 1;
+@@ -19,7 +19,7 @@ buildLinux (args // {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+     rev = "v${modDirVersion}";
+-    sha256 = "sha256-7OoNbDYTFpgE47oNhVA54nAj0keRyYMJvuccFW3ah4c=";
++    sha256 = "sha256-/CYPuj+P5KlYFur0X2FYrrJFUDhKVL7xm53uOSym+Rc=";
+   };
+ 
+   structuredExtraConfig = with lib.kernel; {
