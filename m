@@ -1,40 +1,40 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libnatpmp: fix cross compilation
-Date: Wed, 02 Feb 2022 03:51:16 +0000
-Message-ID: <157794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libnatpmp: fix cross compilation
+Date: Wed, 02 Feb 2022 03:51:17 +0000
+Message-ID: <157794.patch.bbcdceed4d78@nixpkgs.nixlore.dev>
+In-Reply-To: <157794@nixpkgs.nixlore.dev>
+References: <157794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157794/commits/bbcdceed4d78cc5367ad354c667200f7c5079ef0
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157794
-base-commit: 7da6bb8266d1d7ad3ab4a319d1d7d05d0ac00464
+ pkgs/development/libraries/libnatpmp/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/libnatpmp/default.nix b/pkgs/development/libraries/libnatpmp/default.nix
+index 36c1c0dc098c..9672d1cceca7 100644
+--- a/pkgs/development/libraries/libnatpmp/default.nix
++++ b/pkgs/development/libraries/libnatpmp/default.nix
+@@ -10,13 +10,10 @@ stdenv.mkDerivation rec {
+     sha256 = "1c1n8n7mp0amsd6vkz32n8zj3vnsckv308bb7na0dg0r8969rap1";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace Makefile \
+-      --replace "gcc" "${stdenv.cc.targetPrefix}cc" \
+-      --replace "ar" "${stdenv.cc.targetPrefix}ar"
+-  '';
+-
+-  makeFlags = [ "INSTALLPREFIX=$(out)" ];
++  makeFlags = [
++    "INSTALLPREFIX=$(out)"
++    "CC:=$(CC)"
++  ];
+ 
+   postFixup = ''
+     chmod +x $out/lib/*
