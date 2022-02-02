@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcs3: 0.0.19-12975-37383f421 -> 0.0.20-13222-8c2fd5095
-Date: Wed, 02 Feb 2022 15:14:47 +0000
-Message-ID: <156544.merged.1643814887@nixpkgs.nixlore.dev>
-In-Reply-To: <156544@nixpkgs.nixlore.dev>
-References: <156544@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot not installing on unstable
+Date: Wed, 02 Feb 2022 18:08:33 +0000
+Message-ID: <156121.c1028214424@nixpkgs.nixlore.dev>
+In-Reply-To: <156121@nixpkgs.nixlore.dev>
+References: <156121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156544
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156121#issuecomment-1028214424
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dccd7023f368948bfef680263e4d2385772c1a6.
+first thought is to do `bootctl install` instead of `bootctl update` when "needs_install" is true;
+
+https://github.com/NixOS/nixpkgs/blob/ee4d3df08b1c79e7608064741a6e07ebc1b6f197/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py#L256-L260
