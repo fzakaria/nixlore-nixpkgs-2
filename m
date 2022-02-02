@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: radicale 3.1.0 fails to build on ZFS
-Date: Tue, 01 Feb 2022 19:57:01 +0000
-Message-ID: <153473.c1027230193@nixpkgs.nixlore.dev>
-In-Reply-To: <153473@nixpkgs.nixlore.dev>
-References: <153473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spidermonkey_68: drop
+Date: Wed, 02 Feb 2022 20:20:23 +0000
+Message-ID: <153451.merged.1643833223@nixpkgs.nixlore.dev>
+In-Reply-To: <153451@nixpkgs.nixlore.dev>
+References: <153451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153473#issuecomment-1027230193
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153451
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kraem Thanks for filing the upstream issue!
+Merged into master as c7c159af4d542580fd62c98a61eb0efd885dce74.
