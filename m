@@ -1,38 +1,15 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] p2pool: 1.4 -> 1.6
-Date: Wed, 02 Feb 2022 11:01:22 +0000
-Message-ID: <157834.patch.381cd2534bd8@nixpkgs.nixlore.dev>
-In-Reply-To: <157834@nixpkgs.nixlore.dev>
-References: <157834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/slurm: fix startup of slurmd
+Date: Wed, 02 Feb 2022 11:02:05 +0000
+Message-ID: <157795.merged.1643799725@nixpkgs.nixlore.dev>
+In-Reply-To: <157795@nixpkgs.nixlore.dev>
+References: <157795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157834/commits/381cd2534bd89b4a6ac3bc5f746d83e5190f36cf
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157795
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/p2pool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/p2pool/default.nix b/pkgs/applications/misc/p2pool/default.nix
-index a6b472d61191..184e09a275ff 100644
---- a/pkgs/applications/misc/p2pool/default.nix
-+++ b/pkgs/applications/misc/p2pool/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "p2pool";
--  version = "1.4";
-+  version = "1.6";
- 
-   src = fetchFromGitHub {
-     owner = "SChernykh";
-     repo = "p2pool";
-     rev = "v${version}";
--    sha256 = "sha256-syeVRweQJTNzKVl9FuIQl36WwzoI/oV2ULZbSGiDkv0=";
-+    sha256 = "sha256-SumAHliY2cX2Q1umyw0ljCFmgnGKKHqoEFGglNJ/Bfg=";
-     fetchSubmodules = true;
-   };
- 
+Merged into release-21.11 as ff5ff36e0ebbcf167f60f5c2cd52f20395e72035.
