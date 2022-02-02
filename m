@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.11] mastodon: 3.4.1 -> 3.4.5
-Date: Wed, 02 Feb 2022 16:52:23 +0000
-Message-ID: <157700.merged.1643820743@nixpkgs.nixlore.dev>
-In-Reply-To: <157700@nixpkgs.nixlore.dev>
-References: <157700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.meshtastic: 1.2.78 -> 1.2.80
+Date: Wed, 02 Feb 2022 16:53:20 +0000
+Message-ID: <157813.merged.1643820800@nixpkgs.nixlore.dev>
+In-Reply-To: <157813@nixpkgs.nixlore.dev>
+References: <157813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157700
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157813
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as ff77f2922f792fe4ce69568df51483ab9c067385.
+Merged into master as 2e2a63a0a1858797e633ff53248724c933aef357.
