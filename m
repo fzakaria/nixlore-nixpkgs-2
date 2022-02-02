@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dpath: 2.0.5 -> 2.0.6
-Date: Wed, 02 Feb 2022 16:51:24 +0000
-Message-ID: <157824.r870835941@nixpkgs.nixlore.dev>
-In-Reply-To: <157824@nixpkgs.nixlore.dev>
-References: <157824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] mastodon: 3.4.1 -> 3.4.5
+Date: Wed, 02 Feb 2022 16:52:23 +0000
+Message-ID: <157700.merged.1643820743@nixpkgs.nixlore.dev>
+In-Reply-To: <157700@nixpkgs.nixlore.dev>
+References: <157700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157824#pullrequestreview-870835941
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157700
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into release-21.11 as ff77f2922f792fe4ce69568df51483ab9c067385.
