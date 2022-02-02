@@ -1,67 +1,40 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitui: 0.19.0 -> 0.20.1
-Date: Wed, 02 Feb 2022 03:17:06 +0000
-Message-ID: <157791.patch.2b13696cedf9@nixpkgs.nixlore.dev>
-In-Reply-To: <157791@nixpkgs.nixlore.dev>
-References: <157791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zabbix.agent: fix cross compilation
+Date: Wed, 02 Feb 2022 03:40:56 +0000
+Message-ID: <157792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157791/commits/2b13696cedf9668d80046ba6c8c79e7b57e43c02
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157792
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/gitui/default.nix           | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gitui/default.nix b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-index 24ba62a6908c..e5058ad48e6c 100644
---- a/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-@@ -1,18 +1,30 @@
--{ lib, stdenv, rustPlatform, fetchFromGitHub, libiconv, perl, python3, Security, AppKit, openssl, xclip, pkg-config }:
-+{ lib
-+, stdenv
-+, rustPlatform
-+, fetchFromGitHub
-+, libiconv
-+, openssl
-+, pkg-config
-+, xclip
-+, AppKit
-+, Security
-+}:
-+
- rustPlatform.buildRustPackage rec {
-   pname = "gitui";
--  version = "0.19.0";
-+  version = "0.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "extrawurst";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-PNyXmXHS8StJhx6Qko7zbXrX1CX3owC1HmyX9VV7tEg=";
-+    sha256 = "sha256-zYM0JVhgFnp8JDBx9iEOt029sr8azIPX5jrtvUE/Pn0=";
-   };
- 
--  cargoSha256 = "sha256-Q6QUxIe5bkoEcxZZwhJbihaHhSsX8SLqWzmjp8hFsS4=";
-+  cargoSha256 = "sha256-kbLI95GzCwm2OKzzpk7jvgtm8vArf29u5BiPRTh2OmE=";
-+
-+  nativeBuildInputs = [ pkg-config ];
- 
--  nativeBuildInputs = [ python3 perl pkg-config ];
-   buildInputs = [ openssl ]
-     ++ lib.optional stdenv.isLinux xclip
-     ++ lib.optionals stdenv.isDarwin [ libiconv Security AppKit ];
-@@ -21,7 +33,7 @@ rustPlatform.buildRustPackage rec {
-   OPENSSL_NO_VENDOR = 1;
- 
-   meta = with lib; {
--    description = "Blazing fast terminal-ui for git written in rust";
-+    description = "Blazing fast terminal-ui for Git written in Rust";
-     homepage = "https://github.com/extrawurst/gitui";
-     license = licenses.mit;
-     maintainers = with maintainers; [ Br1ght0ne yanganto ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] riscv64-linux (cross)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157792
+base-commit: b17c1821d1c21632606fdea8165b6114a5404a42
