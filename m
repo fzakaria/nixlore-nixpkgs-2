@@ -1,15 +1,25 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis, qgis-ltr: fix dependencies on darwin
-Date: Wed, 02 Feb 2022 19:11:41 +0000
-Message-ID: <157862.r870992564@nixpkgs.nixlore.dev>
-In-Reply-To: <157862@nixpkgs.nixlore.dev>
-References: <157862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pubnub: 6.0.0 -> 6.0.1
+Date: Wed, 02 Feb 2022 19:24:17 +0000
+Message-ID: <157871.c1028280393@nixpkgs.nixlore.dev>
+In-Reply-To: <157871@nixpkgs.nixlore.dev>
+References: <157871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157862#pullrequestreview-870992564
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157871#issuecomment-1028280393
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some minor code cleanup.  Unfortunetly, I'm running an M1 and we don't have Qt support yet so I can't build on this end.
+Result of `nixpkgs-review pr 157871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- home-assistant-component-tests.august
+- python310Packages.pubnub
+- python310Packages.pubnubsub-handler
+- python310Packages.yalexs
+- python39Packages.pubnub
+- python39Packages.pubnubsub-handler
+- python39Packages.yalexs
