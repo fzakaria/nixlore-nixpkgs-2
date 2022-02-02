@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicale: 3.1.3 -> 3.1.4
-Date: Wed, 02 Feb 2022 22:06:16 +0000
-Message-ID: <157739.merged.1643839576@nixpkgs.nixlore.dev>
-In-Reply-To: <157739@nixpkgs.nixlore.dev>
-References: <157739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix.agent: fix cross compilation
+Date: Wed, 02 Feb 2022 22:10:46 +0000
+Message-ID: <157792.r871165288@nixpkgs.nixlore.dev>
+In-Reply-To: <157792@nixpkgs.nixlore.dev>
+References: <157792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157739
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157792#pullrequestreview-871165288
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e831803c13fc0d6311377fedc2cf3a335565ad7.
+Approved.
+
+`nixpkgs-review` happy, nixos x86_64. `pkgsCross.aarch64-multiplatform.zabbix.agent` builds & runs.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
