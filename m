@@ -1,19 +1,19 @@
-From: "nixinator" <nixinator@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: conftest inside of a 'nix builld' is coredumping.
-Date: Tue, 01 Feb 2022 22:07:18 +0000
-Message-ID: <154938.c1027334484@nixpkgs.nixlore.dev>
-In-Reply-To: <154938@nixpkgs.nixlore.dev>
-References: <154938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mysides: new package for darwin
+Date: Wed, 02 Feb 2022 05:33:29 +0000
+Message-ID: <155053.r870103688@nixpkgs.nixlore.dev>
+In-Reply-To: <155053@nixpkgs.nixlore.dev>
+References: <155053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154938#issuecomment-1027334484
-X-GitHub-Login: nixinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155053#pullrequestreview-870103688
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please open a new one, yes.
+Approved.
 
-I'm trying to pin point what builds are doing this. 
+LGTM
 
-https://github.com/NixOS/nixpkgs/issues/157757
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
