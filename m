@@ -1,21 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] home-assistant: 2021.12.10 -> 2022.2.0
-Date: Wed, 02 Feb 2022 21:35:04 +0000
-Message-ID: <157900.c1028379411@nixpkgs.nixlore.dev>
-In-Reply-To: <157900@nixpkgs.nixlore.dev>
-References: <157900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] quassel: apply patches to fix CVE-2021-34825
+Date: Wed, 02 Feb 2022 21:36:47 +0000
+Message-ID: <157897.r871134593@nixpkgs.nixlore.dev>
+In-Reply-To: <157897@nixpkgs.nixlore.dev>
+References: <157897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157900#issuecomment-1028379411
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157897#pullrequestreview-871134593
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
-    121 x86_64-darwin
-    725 x86_64-linux
-```
+Approved.
 
-Fine to go to master.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `quasselcore` runs on both.
+
+Patches LGTM.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
