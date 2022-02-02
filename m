@@ -1,17 +1,19 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Consume self-deploy's startAt attribute
-Date: Wed, 02 Feb 2022 18:57:21 +0000
-Message-ID: <157883.r870986874@nixpkgs.nixlore.dev>
-In-Reply-To: <157883@nixpkgs.nixlore.dev>
-References: <157883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procdump: enable parallel building
+Date: Wed, 02 Feb 2022 18:59:14 +0000
+Message-ID: <157816.c1028264786@nixpkgs.nixlore.dev>
+In-Reply-To: <157816@nixpkgs.nixlore.dev>
+References: <157816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157883#pullrequestreview-870986874
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157816#issuecomment-1028264786
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please keep (and use) the template when you submit a pull request. It helps reviewers to know what was (or wasn't) tested already and the motivation behind the PR.
 
-Reviewed-by: tazjin <tazjin@users.noreply.github.com>
+This currently takes between 2 and 6 seconds to build on Hydra, so there would be very little gain to build ProcDump in parallel.
+
+The patch you submitted upstream (thanks for that) should be reviewed and approved before we merge this.
