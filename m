@@ -1,42 +1,64 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "Joel" <joel@joel.tokyo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtile: restore restart patch
-Date: Wed, 02 Feb 2022 02:14:40 +0000
-Message-ID: <157784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtile: restore restart patch
+Date: Wed, 02 Feb 2022 02:14:41 +0000
+Message-ID: <157784.patch.0ecbaa6f8a3d@nixpkgs.nixlore.dev>
+In-Reply-To: <157784@nixpkgs.nixlore.dev>
+References: <157784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157784/commits/0ecbaa6f8a3d3f45f54fb8a0da487dcf741a99af
 X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Fixes #139568
-
-I have been using this patch for a while now and have encountered no issues.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157784
-base-commit: 16ed47c966a24441c5355ce5b13511f2e7922947
+ .../window-managers/qtile/default.nix         |  4 ++++
+ .../window-managers/qtile/fix-restart.patch   | 22 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/qtile/fix-restart.patch
+
+diff --git a/pkgs/applications/window-managers/qtile/default.nix b/pkgs/applications/window-managers/qtile/default.nix
+index a505c852a95c..c4a33628e131 100644
+--- a/pkgs/applications/window-managers/qtile/default.nix
++++ b/pkgs/applications/window-managers/qtile/default.nix
+@@ -12,6 +12,10 @@ let
+       sha256 = "TRmul3t//izJRdViTvxFz29JZeGYsWc7WsJjagQ35nw=";
+     };
+ 
++    patches = [
++      ./fix-restart.patch # https://github.com/NixOS/nixpkgs/issues/139568
++    ];
++
+     postPatch = ''
+       substituteInPlace libqtile/pangocffi.py \
+         --replace libgobject-2.0.so.0 ${glib.out}/lib/libgobject-2.0.so.0 \
+diff --git a/pkgs/applications/window-managers/qtile/fix-restart.patch b/pkgs/applications/window-managers/qtile/fix-restart.patch
+new file mode 100644
+index 000000000000..eca4f0866342
+--- /dev/null
++++ b/pkgs/applications/window-managers/qtile/fix-restart.patch
+@@ -0,0 +1,22 @@
++diff --git a/libqtile/core/lifecycle.py b/libqtile/core/lifecycle.py
++index 0d4d119d..c37d1799 100644
++--- a/libqtile/core/lifecycle.py
+++++ b/libqtile/core/lifecycle.py
++@@ -25,7 +25,7 @@ class LifeCycle:
++ 
++     def _atexit(self) -> None:
++         if self.behavior is Behavior.RESTART:
++-            argv = [sys.executable] + sys.argv
+++            argv = sys.argv
++             if "--no-spawn" not in argv:
++                 argv.append("--no-spawn")
++             argv = [s for s in argv if not s.startswith("--with-state")]
++@@ -33,7 +33,7 @@ class LifeCycle:
++                 argv.append("--with-state=" + self.state_file)
++             logger.warning("Restarting Qtile with os.execv(...)")
++             # No other code will execute after the following line does
++-            os.execv(sys.executable, argv)
+++            os.execv(sys.argv[0], argv)
++         elif self.behavior is Behavior.TERMINATE:
++             logger.warning("Qtile will now terminate")
++         elif self.behavior is Behavior.NONE:
