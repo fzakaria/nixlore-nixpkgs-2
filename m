@@ -1,45 +1,52 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "yipengsun" <yipengsun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yabridge: Add upstream fix for recent wine 7.1 update
-Date: Wed, 02 Feb 2022 18:43:26 +0000
-Message-ID: <157881.patch.e21174bcf5db@nixpkgs.nixlore.dev>
-In-Reply-To: <157881@nixpkgs.nixlore.dev>
-References: <157881@nixpkgs.nixlore.dev>
+Subject: git-annex auto completion problem in zsh: compgen not found
+Date: Wed, 02 Feb 2022 18:43:33 +0000
+Message-ID: <157882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157881/commits/e21174bcf5db2ad7d17a4ad89564b36978e9f1ca
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157882
+X-GitHub-Login: yipengsun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/yabridge/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### Describe the bug
 
-diff --git a/pkgs/tools/audio/yabridge/default.nix b/pkgs/tools/audio/yabridge/default.nix
-index f08832b02ac8..40c3b594dc98 100644
---- a/pkgs/tools/audio/yabridge/default.nix
-+++ b/pkgs/tools/audio/yabridge/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , multiStdenv
- , fetchFromGitHub
-+, fetchpatch
- , substituteAll
- , pkgsi686Linux
- , libnotify
-@@ -77,6 +78,14 @@ in multiStdenv.mkDerivation rec {
-       libxcb32 = pkgsi686Linux.xorg.libxcb;
-       inherit libnotify wine;
-     })
-+    # Remove with next yabridge update
-+   (fetchpatch {
-+      name = "fix-for-wine-7.1.patch";
-+      url = "https://github.com/robbert-vdh/yabridge/commit/de470d345ab206b08f6d4a147b6af1d285a4211f.patch";
-+      sha256 = "sha256-xJx1zvxD+DIjbkm7Ovoy4RaAvjx936/j/7AYUPh/kOo=";
-+      includes = [ "src/wine-host/xdnd-proxy.cpp" ];
-+    })
-+
-   ];
- 
-   postPatch = ''
+When I try to auto-complete filenames for `git-annex`, I got the following error: `compgen: command not found`
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use `zsh`
+2. Go to a git repo, type `git annex get `
+3. Now press tab to trigger auto-completion
+
+### Expected behavior
+
+It should list of annexed files, instead of throwing out an error
+
+### Additional context
+
+`bash` works fine here. I think the main problem is `zsh` is trying to load the `bash` completion for `git annex`
+
+My `zsh` config is defined at [here](https://github.com/yipengsun/nix-config/blob/master/local/profiles/zsh/default.nix)
+
+### Notify maintainers
+
+@peti 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.16, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.6.0pre20211217_6e6e998`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/j5dard0z8nvg3ihsiyv4hkg4105pn1d2-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/157882
