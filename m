@@ -1,29 +1,23 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vgmstream: r1050-3448-g77cc431b -> r1702-5534-ab6139c11
-Date: Wed, 02 Feb 2022 13:55:49 +0000
-Message-ID: <156522.rc797630180@nixpkgs.nixlore.dev>
-In-Reply-To: <156522.rc797528249@nixpkgs.nixlore.dev>
-References: <156522@nixpkgs.nixlore.dev> <156522.rc797528249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vengi-tools: 0.0.14 -> 0.0.17 and related changes
+Date: Wed, 02 Feb 2022 14:49:32 +0000
+Message-ID: <156334.c1028016025@nixpkgs.nixlore.dev>
+In-Reply-To: <156334@nixpkgs.nixlore.dev>
+References: <156334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156522#discussion_r797630180
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156334#issuecomment-1028016025
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vgmstream/default.nix b/pkgs/applications/audio/vgmstream/default.nix
-> @@ -1,23 +1,29 @@
-> [...]
-> -, mpg123, ffmpeg, libvorbis, libao, jansson
-> +, mpg123, ffmpeg, libvorbis, libao, jansson, speex
->  }:
->  stdenv.mkDerivation rec {
-> -  pname   = "vgmstream";
-> -  version = "r1050-3448-g77cc431b";
-> +  pname = "vgmstream";
-> +  version = "r1702-5534-ab6139c11";
+> They didn't add that flag though?
 
-We could, but that goes against the mission "to make nixpkgs the most up-to-date repository of software in the world by the most ridiculous margin possible" ;)
+Huh, right. I was looking at this comment: https://github.com/NixOS/nixpkgs/pull/99133#issuecomment-708088918
 
-On a more serious note, how do we handle other fast-moving packages that don't tag releases? Is there some sort of official policy on it?
+But it was removed again here: https://github.com/NixOS/nixpkgs/pull/99133/commits/db14c1a7860966b40cdb11cd4d851ec87f8e607c
+
+I don't understand why though.
+
+But fine, the darwin failure is probably because the SDK is too old, and will eventually updated. So how about marking the package as broken on `x86_64-darwin` and add a comment that one should try and build it again when a newer SDK is merged?
