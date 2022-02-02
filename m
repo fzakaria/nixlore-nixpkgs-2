@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "JosephLucas" <JosephLucas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] temurin-bin: init, semeru-bin: init, adoptopenjdk-bin: remove 13, 14, 17
-Date: Sat, 29 Jan 2022 04:31:36 +0000
-Message-ID: <140364.c1024831396@nixpkgs.nixlore.dev>
-In-Reply-To: <140364@nixpkgs.nixlore.dev>
-References: <140364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] taler-exchange: 0.8.1 -> 0.8.5 and taler-merchant: 0.8.0 -> 0.8.3
+Date: Wed, 02 Feb 2022 18:38:24 +0000
+Message-ID: <140477.c1028240435@nixpkgs.nixlore.dev>
+In-Reply-To: <140477@nixpkgs.nixlore.dev>
+References: <140477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140364#issuecomment-1024831396
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140477#issuecomment-1028240435
+X-GitHub-Login: JosephLucas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andreoss We need a review and approval.
+done
