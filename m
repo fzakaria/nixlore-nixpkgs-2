@@ -1,35 +1,15 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unifi v7.0.20
-Date: Wed, 02 Feb 2022 18:07:31 +0000
-Message-ID: <157877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumBeta: 98.0.4758.74 -> 98.0.4758.80
+Date: Wed, 02 Feb 2022 18:32:17 +0000
+Message-ID: <157748.c1028235711@nixpkgs.nixlore.dev>
+In-Reply-To: <157748@nixpkgs.nixlore.dev>
+References: <157748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157877
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157748#issuecomment-1028235711
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: unifi, unifi7
-
-current version: 6.5.55
-desired version: 7.0.20
-
-###### Notify maintainers
-
-maintainers:
-@erictapen @globin @patryk27 @pennae
-
-###### Note for maintainers
-
-https://community.ui.com/releases/UniFi-Network-Application-7-0-20/3e4a4099-c063-42f6-8e21-5fb2c99fcea9
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/157877
+It wasn't released at that time. Chromium's release process is far from ideal but I guess it could be worse... :o
