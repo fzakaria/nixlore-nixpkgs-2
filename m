@@ -1,41 +1,41 @@
-From: "Aidan-Chelig" <Aidan-Chelig@users.noreply.github.com>
+From: "Aidan-Chelig" <34298162+Aidan-Chelig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add jack support
-Date: Wed, 02 Feb 2022 01:52:26 +0000
-Message-ID: <157778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add jack support
+Date: Wed, 02 Feb 2022 01:52:27 +0000
+Message-ID: <157778.patch.a8a890baf0e5@nixpkgs.nixlore.dev>
+In-Reply-To: <157778@nixpkgs.nixlore.dev>
+References: <157778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157778/commits/a8a890baf0e5e38f790387a03707cdf753a5db4f
 X-GitHub-Login: Aidan-Chelig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 qemu has had jack support since 5.1
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157778
-base-commit: 0f316e4d72daed659233817ffe52bf08e081b5de
+ pkgs/applications/virtualization/qemu/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 352c0c442d98..5b670fbc84bb 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -7,6 +7,7 @@
+ , numaSupport ? stdenv.isLinux && !stdenv.isAarch32, numactl
+ , seccompSupport ? stdenv.isLinux, libseccomp
+ , alsaSupport ? lib.hasSuffix "linux" stdenv.hostPlatform.system && !nixosTestRunner
++, jackSupport ? !stdenv.isDarwin && !nixosTestRunner, libjack2
+ , pulseSupport ? !stdenv.isDarwin && !nixosTestRunner, libpulseaudio
+ , sdlSupport ? !stdenv.isDarwin && !nixosTestRunner, SDL2, SDL2_image
+ , gtkSupport ? !stdenv.isDarwin && !xenSupport && !nixosTestRunner, gtk3, gettext, vte, wrapGAppsHook
+@@ -35,7 +36,8 @@
+ let
+   audio = lib.optionalString alsaSupport "alsa,"
+     + lib.optionalString pulseSupport "pa,"
+-    + lib.optionalString sdlSupport "sdl,";
++    + lib.optionalString sdlSupport "sdl,"
++    + lib.optionalString jackSupport "jack,";
+ 
+ in
+ 
