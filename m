@@ -1,31 +1,30 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] steam: use normal curl
-Date: Wed, 02 Feb 2022 22:26:26 +0000
-Message-ID: <157907.patch.cc26ec0ba63f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] buildFHSUserEnvBubblewrap: export driver share through XDG_DATA_DIRS
+Date: Wed, 02 Feb 2022 22:26:27 +0000
+Message-ID: <157907.patch.d536e0a0eb54@nixpkgs.nixlore.dev>
 In-Reply-To: <157907@nixpkgs.nixlore.dev>
 References: <157907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907/commits/cc26ec0ba63f942806406b33e74be540374940ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907/commits/d536e0a0eb54ea51c676869991fe5a1681cc6302
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/steam/fhsenv.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 183240a381f1..289667d9a180 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -156,7 +156,7 @@ in buildFHSUserEnv rec {
-     xorg.libSM
-     xorg.libICE
-     gnome2.GConf
--    (curl.override { gnutlsSupport = true; opensslSupport = false; })
-+    curl
-     nspr
-     nss
-     cups
+diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
+index 4f041417a223..a2c7a66f19fe 100644
+--- a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
++++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
+@@ -68,6 +68,7 @@ let
+     export LD_LIBRARY_PATH="/run/opengl-driver/lib:/run/opengl-driver-32/lib:/usr/lib:/usr/lib32''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
+     export PATH="/run/wrappers/bin:/usr/bin:/usr/sbin:$PATH"
+     export TZDIR='/etc/zoneinfo'
++    export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}/run/opengl-driver/share:/run/opengl-driver-32/share
+ 
+     # XDG_DATA_DIRS is used by pressure-vessel (steam proton) and vulkan loaders to find the corresponding icd
+     export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}/run/opengl-driver/share:/run/opengl-driver-32/share
