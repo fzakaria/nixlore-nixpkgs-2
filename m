@@ -1,22 +1,34 @@
-From: "tgharib" <tgharib@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Steam] Dota fails to launch after Jan 31 update
-Date: Wed, 02 Feb 2022 14:57:47 +0000
-Message-ID: <157614.c1028024793@nixpkgs.nixlore.dev>
-In-Reply-To: <157614@nixpkgs.nixlore.dev>
-References: <157614@nixpkgs.nixlore.dev>
+Subject: nix search does not show Node packages
+Date: Wed, 02 Feb 2022 14:58:02 +0000
+Message-ID: <157851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157614#issuecomment-1028024793
-X-GitHub-Login: tgharib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157851
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[For context, please read this first.](https://github.com/ValveSoftware/Dota-2/issues/2018#issuecomment-1027926586) I did some testing (I double checked once) and I arrived at the following results:
+**Description**
 
-|                        | With Steam Linux Runtime | Without Steam Linux Runtime |
-|------------------------|--------------------------|-----------------------------|
-| NixOS Floating Point   | Works                    | Works                       |
-| NixOS Dota 2           | libpangoft error         | Works                       |
-| Flatpak Floating Point | Works                    | Works                       |
-| Flatpak Dota 2         | Works                    | Works                       |
+Running `nix search nixpkgs QUERY` does not show Node packages. However, they show up on the [package search web tool](https://search.nixos.org/packages).
+
+**Steps To Reproduce**
+
+1. Go to [package search web tool](https://search.nixos.org/packages).
+2. Search for `vue-language-server`. (Any Node package will do the job, but let's use this as an example)
+3. You will find the packages `nodePackages.vue-language-server` and `nodePackages_latest.vue-language-server`.
+4. Run `nix search nixpkgs vue-language-server` in your terminal.
+5. You will **NOT** find the packages `nodePackages.vue-language-server` and `nodePackages_latest.vue-language-server`.
+
+**Expected behavior**
+
+When running `nix search nixpkgs vue-language-server`, I should find `nodePackages.vue-language-server` and `nodePackages_latest.vue-language-server`. This would change for different queries, but the idea is that I should see the Node packages in my search results in the command line.
+
+**`nix-env --version` output**
+
+`nix-env (Nix) 2.7.0pre20220124_0a70b37`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/157851
