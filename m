@@ -1,39 +1,73 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Beautify aliases
-Date: Wed, 02 Feb 2022 23:26:57 +0000
-Message-ID: <157913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aliases.nix: organize in ASCIIbetical ordering - Part I
+Date: Wed, 02 Feb 2022 23:26:58 +0000
+Message-ID: <157913.patch.d445fb7d60c8@nixpkgs.nixlore.dev>
+In-Reply-To: <157913@nixpkgs.nixlore.dev>
+References: <157913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157913/commits/d445fb7d60c8899406789c7e758910e7bcd37159
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+For now, just some comments documenting the novelty.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157913
-base-commit: dad3290124d0692308b4d7065afc63c98e219217
+ pkgs/top-level/aliases.nix | 31 +++++++++++++++++--------------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d66d375b2c6a..a3d7007955b5 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -3,11 +3,11 @@ lib: self: super:
+ with self;
+ 
+ let
+-  # Removing recurseForDerivation prevents derivations of aliased attribute
+-  # set to appear while listing all the packages available.
++  # Removing recurseForDerivation prevents derivations of aliased attribute set
++  # to appear while listing all the packages available.
+   removeRecurseForDerivations = alias: with lib;
+-    if alias.recurseForDerivations or false then
+-      removeAttrs alias ["recurseForDerivations"]
++    if alias.recurseForDerivations or false
++    then removeAttrs alias ["recurseForDerivations"]
+     else alias;
+ 
+   # Disabling distribution prevents top-level aliases for non-recursed package
+@@ -17,20 +17,23 @@ let
+       dontDistribute alias
+     else alias;
+ 
+-  # Make sure that we are not shadowing something from
+-  # all-packages.nix.
+-  checkInPkgs = n: alias: if builtins.hasAttr n super
+-                          then throw "Alias ${n} is still in all-packages.nix"
+-                          else alias;
++  # Make sure that we are not shadowing something from all-packages.nix.
++  checkInPkgs = n: alias:
++    if builtins.hasAttr n super
++    then throw "Alias ${n} is still in all-packages.nix"
++    else alias;
+ 
+   mapAliases = aliases:
+-    lib.mapAttrs (n: alias: removeDistribute
+-                             (removeRecurseForDerivations
+-                              (checkInPkgs n alias)))
+-                     aliases;
++    lib.mapAttrs (n: alias:
++      removeDistribute
++        (removeRecurseForDerivations
++          (checkInPkgs n alias)))
++      aliases;
+ in
+ 
+-  ### Deprecated aliases - for backward compatibility
++### Deprecated aliases - for backward compatibility
++### Please maintain this list in ASCIIbetical ordering.
++### Hint: the "sections" are delimited by ### <letter> ###
+ 
+ mapAliases ({
+   _0x0 = throw "0x0 upstream is abandoned and no longer exists: https://gitlab.com/somasis/scripts/";
