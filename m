@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.tup: init at 0.7.11
-Date: Wed, 02 Feb 2022 13:44:41 +0000
-Message-ID: <157205.merged.1643809481@nixpkgs.nixlore.dev>
-In-Reply-To: <157205@nixpkgs.nixlore.dev>
-References: <157205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timescaledb-tune: 0.11.2 -> 0.12.0
+Date: Wed, 02 Feb 2022 13:45:04 +0000
+Message-ID: <157200.merged.1643809504@nixpkgs.nixlore.dev>
+In-Reply-To: <157200@nixpkgs.nixlore.dev>
+References: <157200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157205
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157200
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fcb7ef1af1cc5651124e6d034229746bccaa398.
+Merged into master as c4e91dae6e87efda326fed344a221df30edcd83d.
