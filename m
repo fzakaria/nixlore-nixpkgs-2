@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vgmstream: r1050-3448-g77cc431b -> r1702-5534-ab6139c11
-Date: Wed, 02 Feb 2022 11:51:40 +0000
-Message-ID: <156522.rc797528249@nixpkgs.nixlore.dev>
-In-Reply-To: <156522.patch.6432e8c08a7b@nixpkgs.nixlore.dev>
-References: <156522@nixpkgs.nixlore.dev> <156522.patch.6432e8c08a7b@nixpkgs.nixlore.dev>
+Date: Wed, 02 Feb 2022 12:11:13 +0000
+Message-ID: <156522.rc797542547@nixpkgs.nixlore.dev>
+In-Reply-To: <156522.rc797528249@nixpkgs.nixlore.dev>
+References: <156522@nixpkgs.nixlore.dev> <156522.rc797528249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156522#discussion_r797528249
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156522#discussion_r797542547
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "vgmstream";
 > +  version = "r1702-5534-ab6139c11";
 
-Can we just drop the commit count and just use the release tag? That would make everything much easier.
+vgmstream doesn't really have release tags. Their page says:
+> Please note that our versions are simply generated every now and then from the latest commits. Automated builds should be as stable as possible.
+
+My plan was to simply use whatever version is current whenever `nixpkgs-update` runs.
