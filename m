@@ -1,41 +1,59 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clusterctl: 1.0.3 -> 1.1.0
-Date: Wed, 02 Feb 2022 20:16:00 +0000
-Message-ID: <157894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clusterctl: 1.0.3 -> 1.1.0
+Date: Wed, 02 Feb 2022 20:16:01 +0000
+Message-ID: <157894.patch.c61e1c2013e5@nixpkgs.nixlore.dev>
+In-Reply-To: <157894@nixpkgs.nixlore.dev>
+References: <157894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157894/commits/c61e1c2013e5bb6e9982af546f9d2d30775084da
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/kubernetes-sigs/cluster-api/releases/tag/v1.1.0
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157894
-base-commit: 9505b2900f3645635fcf8ecfbd56f248966195ba
+ pkgs/applications/networking/cluster/clusterctl/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                             | 4 +++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/clusterctl/default.nix b/pkgs/applications/networking/cluster/clusterctl/default.nix
+index 95e3bffd720c..41d125f6cca1 100644
+--- a/pkgs/applications/networking/cluster/clusterctl/default.nix
++++ b/pkgs/applications/networking/cluster/clusterctl/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "clusterctl";
+-  version = "1.0.3";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes-sigs";
+     repo = "cluster-api";
+     rev = "v${version}";
+-    sha256 = "sha256-npVtNSb7vCQ3dh0qN0GwJOdBIBvWzmQaWO+zFOI1F7g=";
++    sha256 = "sha256-mebxbS0PVP2EdYt31G0HQ0Z+wxpXOe9/xaKdH0wwB60=";
+   };
+ 
+-  vendorSha256 = "sha256-VO1Z4NUWrd4JuFYFg0a01psqoIM8ps3vKd0djR5OELU=";
++  vendorSha256 = "sha256-T2a5FBjISXprgMA6ye2xwAFLE62Qb3AUQVjpGtnduU0=";
+ 
+   subPackages = [ "cmd/clusterctl" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 266a2c92a542..280bd5ef2806 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2583,7 +2583,9 @@ with pkgs;
+ 
+   clprover = callPackage ../applications/science/logic/clprover/clprover.nix { };
+ 
+-  clusterctl = callPackage ../applications/networking/cluster/clusterctl { };
++  clusterctl = callPackage ../applications/networking/cluster/clusterctl {
++    buildGoModule = buildGo117Module;
++  };
+ 
+   coloredlogs = with python3Packages; toPythonApplication coloredlogs;
+ 
