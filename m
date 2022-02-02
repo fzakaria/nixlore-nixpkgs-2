@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pahole: fix musl build
-Date: Wed, 02 Feb 2022 05:38:24 +0000
-Message-ID: <154601.merged.1643780304@nixpkgs.nixlore.dev>
-In-Reply-To: <154601@nixpkgs.nixlore.dev>
-References: <154601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.grapheme: init at 0.6.0
+Date: Wed, 02 Feb 2022 17:01:12 +0000
+Message-ID: <154570.rc797825214@nixpkgs.nixlore.dev>
+In-Reply-To: <154570.rc782356450@nixpkgs.nixlore.dev>
+References: <154570@nixpkgs.nixlore.dev> <154570.rc782356450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154601
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154570#discussion_r797825214
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb78e66947b44f28299d39e38ea447e2a5f3c408.
+> diff --git a/pkgs/development/python-modules/grapheme/default.nix b/pkgs/development/python-modules/grapheme/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  version = "0.6.0";
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1jiwc3w05c8kh22s3zk7a8km8na3plqc5zimb2qcyxxy3grbkhj4";
+> +  };
+
+No response from upstream.
