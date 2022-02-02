@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rick68" <rick68@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] softether: 4.29 -> 4.38
-Date: Wed, 02 Feb 2022 13:45:24 +0000
-Message-ID: <157102.rc797620799@nixpkgs.nixlore.dev>
+Date: Wed, 02 Feb 2022 17:07:20 +0000
+Message-ID: <157102.rc797830846@nixpkgs.nixlore.dev>
 In-Reply-To: <157102.rc795106184@nixpkgs.nixlore.dev>
 References: <157102@nixpkgs.nixlore.dev> <157102.rc795106184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157102#discussion_r797620799
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157102#discussion_r797830846
+X-GitHub-Login: rick68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          -e "/echo/s|echo $out/|echo |g" \
 > +          Makefile
 
-Yes, technically but it is still intended with 2 spaces. 4 spaces is for .sh files.
+Ok, I get it. Thanks for your help.
