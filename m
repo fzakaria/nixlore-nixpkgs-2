@@ -1,25 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pubnub: 6.0.0 -> 6.0.1
-Date: Wed, 02 Feb 2022 19:24:17 +0000
-Message-ID: <157871.c1028280393@nixpkgs.nixlore.dev>
-In-Reply-To: <157871@nixpkgs.nixlore.dev>
-References: <157871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc902: Switch to LLVM 12
+Date: Wed, 02 Feb 2022 19:25:52 +0000
+Message-ID: <157823.r871007511@nixpkgs.nixlore.dev>
+In-Reply-To: <157823@nixpkgs.nixlore.dev>
+References: <157823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157871#issuecomment-1028280393
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157823#pullrequestreview-871007511
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  7 packages built:
+Indeed, forgot to update LLVM when updating from 9.0.1 which only supported 9.
 
-- home-assistant-component-tests.august
-- python310Packages.pubnub
-- python310Packages.pubnubsub-handler
-- python310Packages.yalexs
-- python39Packages.pubnub
-- python39Packages.pubnubsub-handler
-- python39Packages.yalexs
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
