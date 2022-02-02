@@ -1,15 +1,21 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Assorted python updates related to python310
-Date: Tue, 01 Feb 2022 15:18:20 +0000
-Message-ID: <154197.c1026957428@nixpkgs.nixlore.dev>
-In-Reply-To: <154197@nixpkgs.nixlore.dev>
-References: <154197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jamesdsp: init at 2.3
+Date: Wed, 02 Feb 2022 00:13:21 +0000
+Message-ID: <154158.c1027414759@nixpkgs.nixlore.dev>
+In-Reply-To: <154158@nixpkgs.nixlore.dev>
+References: <154158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154197#issuecomment-1026957428
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154158#issuecomment-1027414759
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wd15: Can you share any build failure logs? All of the updated packages build here on this PR for me (` nix build -f . python310Packages.catalogue python310Packages.h5py python310Packages.imagecodecs-lite python310Packages.mpi4py python310Packages.sfepy  python39Packages.catalogue python39Packages.h5py python39Packages.imagecodecs-lite python39Packages.mpi4py python39Packages.sfepy --keep-going`), but it looks like they didn't for you.
+```Project ERROR: glibmm-2.4 development package not found```
+
+The version of glibmm is your version of nixpkgs is 2.66.2 , could be causing a problem?
+
+You could try changing the build and try building it against 2.66.2 or later... 2.4 is very very very very old.
+
+If not maybe upstream could bump it up?
