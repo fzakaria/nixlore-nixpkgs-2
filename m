@@ -1,39 +1,26 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2022.1.2 -> 2022.1.3
-Date: Wed, 02 Feb 2022 22:02:15 +0000
-Message-ID: <157906.patch.9c087317e1b7@nixpkgs.nixlore.dev>
-In-Reply-To: <157906@nixpkgs.nixlore.dev>
-References: <157906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi7: add package
+Date: Wed, 02 Feb 2022 22:02:51 +0000
+Message-ID: <157890.rc798049995@nixpkgs.nixlore.dev>
+In-Reply-To: <157890.patch.62ce6f2c9d79@nixpkgs.nixlore.dev>
+References: <157890@nixpkgs.nixlore.dev> <157890.patch.62ce6f2c9d79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157906/commits/9c087317e1b70142113912d989ce878c9b5abb40
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157890#discussion_r798049995
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22113,7 +22113,9 @@ with pkgs;
+>    inherit (callPackages ../servers/unifi { })
+>      unifiLTS
+>      unifi5
+> -    unifi6;
+> +    unifi6
+> +    unifi7;
+> +
+>    unifi = unifi6;
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 537b964f6f0b..e87b88e63b54 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -17,14 +17,14 @@ let
- in
- with python.pkgs; buildPythonApplication rec {
-   pname = "esphome";
--  version = "2022.1.2";
-+  version = "2022.1.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-hq+gYhDkEzIqgP4CcHRuA5A9694L3LeW9bditejfjm8=";
-+    sha256 = "sha256-4ME6XiS0tNgxtbHbOXw0z/kOqjzv3pog48qTRGJSsww=";
-   };
- 
-   patches = [
+is unifi7 stable enougth to be default?
