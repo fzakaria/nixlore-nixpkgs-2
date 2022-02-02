@@ -1,15 +1,15 @@
-From: "rgarza" <rgarza@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix >= 2.6.0: fix build on darwin machines
-Date: Wed, 02 Feb 2022 21:43:00 +0000
-Message-ID: <157596.c1028385605@nixpkgs.nixlore.dev>
-In-Reply-To: <157596@nixpkgs.nixlore.dev>
-References: <157596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] django: security updates 2022/02/01
+Date: Wed, 02 Feb 2022 21:44:34 +0000
+Message-ID: <157704.merged.1643838274@nixpkgs.nixlore.dev>
+In-Reply-To: <157704@nixpkgs.nixlore.dev>
+References: <157704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157596#issuecomment-1028385605
-X-GitHub-Login: rgarza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157704
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks both
+Merged into staging as dad3290124d0692308b4d7065afc63c98e219217.
