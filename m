@@ -1,40 +1,43 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_xanmod: 5.15.12 -> 5.15.19
-Date: Wed, 02 Feb 2022 17:03:47 +0000
-Message-ID: <157865.patch.7f7db2f6ddfd@nixpkgs.nixlore.dev>
-In-Reply-To: <157865@nixpkgs.nixlore.dev>
-References: <157865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pywlroots: 0.15.4 -> 0.15.6
+Date: Wed, 02 Feb 2022 17:04:11 +0000
+Message-ID: <157866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157865/commits/7f7db2f6ddfd0b8a6a36aeb880ab52c95e0fc9ba
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157866
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-xanmod.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
-index 00e9fd0a09e5..64934724c25c 100644
---- a/pkgs/os-specific/linux/kernel/linux-xanmod.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, buildLinux, fetchFromGitHub, ... } @ args:
- 
- let
--  version = "5.15.12";
-+  version = "5.15.19";
-   release = "1";
-   suffix = "xanmod${release}-tt";
- in
-@@ -13,7 +13,7 @@ buildLinux (args // rec {
-     owner = "xanmod";
-     repo = "linux";
-     rev = modDirVersion;
--    sha256 = "sha256-XGIq0OjC9nGQ8oUIoLIBT+Nj3pjleDeKvkz2QrZWJcI=";
-+    sha256 = "sha256-4DChsTFWm/9X0iV9yhWZqOz7dxfNbok7cFLKAYKs+Dw=";
-   };
- 
-   structuredExtraConfig = with lib.kernel; {
+Package bump.
+
+###### Things done
+
+`qtile`'s wayland backend still runs as expected.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157866
+base-commit: c7c159af4d542580fd62c98a61eb0efd885dce74
