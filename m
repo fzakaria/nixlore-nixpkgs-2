@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kitty: Fix compilation on aarch64-darwin
-Date: Sun, 16 Jan 2022 21:39:36 +0000
-Message-ID: <137512.closed.1642369176@nixpkgs.nixlore.dev>
+Date: Wed, 02 Feb 2022 21:15:54 +0000
+Message-ID: <137512.c1028364906@nixpkgs.nixlore.dev>
 In-Reply-To: <137512@nixpkgs.nixlore.dev>
 References: <137512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137512
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137512#issuecomment-1028364906
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could this have broken Kitty on x86_64-darwin?
