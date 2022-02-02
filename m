@@ -1,15 +1,22 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: 0.pre+date=2021-12-16 -> 0.pre+date=2022-01-18
-Date: Wed, 02 Feb 2022 20:30:17 +0000
-Message-ID: <157838.r871071348@nixpkgs.nixlore.dev>
-In-Reply-To: <157838@nixpkgs.nixlore.dev>
-References: <157838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-small: prune more obsolete software
+Date: Wed, 02 Feb 2022 20:30:38 +0000
+Message-ID: <157886.rc797988097@nixpkgs.nixlore.dev>
+In-Reply-To: <157886.patch.37cfd9fef862@nixpkgs.nixlore.dev>
+References: <157886@nixpkgs.nixlore.dev> <157886.patch.37cfd9fef862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157838#pullrequestreview-871071348
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157886#discussion_r797988097
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
+> @@ -33,20 +33,17 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+>    classpath = linux;
+>    cmake = all;
+>    coreutils = all;
+> -  cpio = all;
+
+isn't that useful to deal/debug initramfs ? could be useful
