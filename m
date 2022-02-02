@@ -1,79 +1,62 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-chewing: init at 5.0.9
-Date: Wed, 02 Feb 2022 16:38:28 +0000
-Message-ID: <157861.patch.4364c2c3add3@nixpkgs.nixlore.dev>
-In-Reply-To: <157861@nixpkgs.nixlore.dev>
-References: <157861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgis, qgis-ltr: fix dependencies on darwin
+Date: Wed, 02 Feb 2022 16:42:46 +0000
+Message-ID: <157862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157861/commits/4364c2c3add33f26eeca570286f4659d9b87d542
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157862
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../inputmethods/fcitx5/fcitx5-chewing.nix    | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/fcitx5/fcitx5-chewing.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-chewing.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-chewing.nix
-new file mode 100644
-index 000000000000..7d3ef954b272
---- /dev/null
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-chewing.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, extra-cmake-modules
-+, gettext
-+, fcitx5
-+, libchewing
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "fcitx5-chewing";
-+  version = "5.0.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "fcitx";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-wPfod0BNvNy1gwSJyu7N0sS61StnmXLrMNFgmHk9A0M=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    gettext
-+  ];
-+
-+  buildInputs = [
-+    fcitx5
-+    libchewing
-+  ];
-+
-+  meta = with lib; {
-+    description = "Chewing wrapper for Fcitx5";
-+    homepage = "https://github.com/fcitx/fcitx5-chewing";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ xrelkd ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 266a2c92a542..ea55e2cd9909 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5322,6 +5322,8 @@ with pkgs;
- 
-   fcitx5-configtool = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-configtool.nix { };
- 
-+  fcitx5-chewing = callPackage ../tools/inputmethods/fcitx5/fcitx5-chewing.nix { };
-+
-   fcitx5-lua = callPackage ../tools/inputmethods/fcitx5/fcitx5-lua.nix { };
- 
-   fcitx5-m17n = callPackage ../tools/inputmethods/fcitx5/fcitx5-m17n.nix { };
+Progress toward #71398. Builds on #150286, #150595, #156747, #156809, #156828.
+
+###### Things done
+
+@NixOS/darwin-maintainers I'm struggling with getting the final build of this to link and load correctly, though all the dependencies should finally be fixed. Even after fully disabling all of the `makeWrapper` work on darwin, I'm still getting mired down by being unable to get the dylibs to load. Pasting the end result here since building this derivation takes a while.
+
+Any suggestions would be MUCH appreciated.
+```
+$ /nix/store/fcr2r0dihgkqid9jv2c226k8jcpfvw1q-qgis-unwrapped-3.22.3/QGIS.app/Contents/MacOS/QGIS  
+dyld[39783]: Library not loaded: @executable_path/lib/libqgis_app.3.22.3.dylib
+  Referenced from: /nix/store/fcr2r0dihgkqid9jv2c226k8jcpfvw1q-qgis-unwrapped-3.22.3/QGIS.app/Contents/MacOS/.QGIS-wrapped
+  Reason: tried: '/nix/store/fcr2r0dihgkqid9jv2c226k8jcpfvw1q-qgis-unwrapped-3.22.3/QGIS.app/Contents/MacOS/lib/libqgis_app.3.22.3.dylib' (not a mach-o file), '/usr/local/lib/libqgis_app.3.22.3.dylib' (no such file), '/usr/lib/libqgis_app.3.22.3.dylib' (no such file)
+[1]    39783 abort      
+➜  lib ls -al /nix/store/fcr2r0dihgkqid9jv2c226k8jcpfvw1q-qgis-unwrapped-3.22.3/QGIS.app/Contents/MacOS/lib 
+total 26624
+dr-xr-xr-x  9 root  wheel       288 Dec 31  1969 .
+dr-xr-xr-x  8 root  wheel       256 Dec 31  1969 ..
+-r-xr-xr-x  1 root  wheel  13502764 Dec 31  1969 .libqgis_app.3.22.3.dylib-wrapped
+-r-xr-xr-x  1 root  wheel    115896 Dec 31  1969 .libqgispython.3.22.3.dylib-wrapped
+-r-xr-xr-x  1 root  wheel      2485 Dec 31  1969 libqgis_app.3.22.3.dylib
+lrwxr-xr-x  1 root  wheel        24 Dec 31  1969 libqgis_app.dylib -> libqgis_app.3.22.3.dylib
+-r-xr-xr-x  1 root  wheel      2487 Dec 31  1969 libqgispython.3.22.3.dylib
+lrwxr-xr-x  1 root  wheel        26 Dec 31  1969 libqgispython.dylib -> libqgispython.3.22.3.dylib
+dr-xr-xr-x  5 root  wheel       160 Dec 31  1969 qgis
+```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157862
+base-commit: ea4c1ff1fe96edb822fd4039d7ba8d805d6fd517
