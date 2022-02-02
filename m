@@ -1,17 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jax: 0.2.27 -> 0.2.28
-Date: Wed, 02 Feb 2022 17:01:22 +0000
-Message-ID: <157837.c1028151449@nixpkgs.nixlore.dev>
-In-Reply-To: <157837@nixpkgs.nixlore.dev>
-References: <157837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-re2: 0.2.20211101 -> 0.2.20220201
+Date: Wed, 02 Feb 2022 17:03:17 +0000
+Message-ID: <157666.r870852066@nixpkgs.nixlore.dev>
+In-Reply-To: <157666@nixpkgs.nixlore.dev>
+References: <157666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157837#issuecomment-1028151449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157666#pullrequestreview-870852066
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #157842
+Approved.
 
-going to give it to the human
+LGTM
+
+Result of nixpkgs-review pr 157666 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.google-re2
+- python39Packages.google-re2
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
