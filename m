@@ -1,77 +1,112 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/37] python3Packages.glean-sdk: 42.2.0 -> 43.0.2
-Date: Wed, 02 Feb 2022 20:56:33 +0000
-Message-ID: <157900.patch.225fd5c892a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/37] python3Packages.eebrightbox: drop
+Date: Wed, 02 Feb 2022 20:56:34 +0000
+Message-ID: <157900.patch.5b8e263c9034@nixpkgs.nixlore.dev>
 In-Reply-To: <157900@nixpkgs.nixlore.dev>
 References: <157900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157900/commits/225fd5c892a21ef1d75979aee4c41cd10abb3c8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157900/commits/5b8e263c9034522effe49a0eb4efbedd96e8815d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The package is unmaintained upstream and was introduced because it was a
+dependency in home-assistant. That is no longer the case.
 ---
- .../python-modules/glean-sdk/default.nix      | 12 +++--------
- .../fix-spawned-process-environment.patch     | 20 -------------------
- 2 files changed, 3 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/development/python-modules/glean-sdk/fix-spawned-process-environment.patch
+ .../python-modules/eebrightbox/default.nix    | 58 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 60 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/eebrightbox/default.nix
 
-diff --git a/pkgs/development/python-modules/glean-sdk/default.nix b/pkgs/development/python-modules/glean-sdk/default.nix
-index e729d927cdae..e52f2def3954 100644
---- a/pkgs/development/python-modules/glean-sdk/default.nix
-+++ b/pkgs/development/python-modules/glean-sdk/default.nix
-@@ -12,23 +12,17 @@
- 
- buildPythonPackage rec {
-   pname = "glean-sdk";
--  version = "42.2.0";
-+  version = "43.0.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-X2p6KQnEB6ZHdCHGFVEoEMiI+0R2vfGqel+jFKTcx74=";
-+    sha256 = "sha256-9LLE7cUJhJ+0/rFtVkSdiXUohrXW0JFy3XcYMAAivfw=";
-   };
- 
--  patches = [
--    # Fix the environment for spawned process
--    # https://github.com/mozilla/glean/pull/1542
--    ./fix-spawned-process-environment.patch
+diff --git a/pkgs/development/python-modules/eebrightbox/default.nix b/pkgs/development/python-modules/eebrightbox/default.nix
+deleted file mode 100644
+index d8050b9bf5e3..000000000000
+--- a/pkgs/development/python-modules/eebrightbox/default.nix
++++ /dev/null
+@@ -1,58 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pbr
+-, calmjs-parse
+-, certifi
+-, chardet
+-, idna
+-, ply
+-, requests
+-, urllib3
+-, httpretty
+-, pytestCheckHook
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "eebrightbox";
+-  version = "0.0.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "krygal";
+-    repo = "eebrightbox";
+-    rev = version;
+-    sha256 = "1kms240g01871qbvyc5rzf86yxsrlnfvp323jh4k35fpf45z44rr";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace requirements.txt --replace "==" ">="
+-  '';
+-
+-  nativeBuildInputs = [
+-    pbr
 -  ];
 -
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    sha256 = "sha256-/+rKGPYTLovgjTGL2F/pWzlUy1tY207yuJz3Xdhm1hg=";
-+    sha256 = "sha256:1qi7zn2278jpry466w3xj1wpyy5f82bffi55i6nva591i3r1z4am";
-   };
+-  PBR_VERSION = version;
+-
+-  propagatedBuildInputs = [
+-    calmjs-parse
+-    certifi
+-    chardet
+-    idna
+-    ply
+-    requests
+-    urllib3
+-  ];
+-
+-  checkInputs = [
+-    httpretty
+-    pytestCheckHook
+-  ];
+-
+-  meta = with lib; {
+-    description = "Connector for EE BrightBox routers";
+-    homepage = "https://github.com/krygal/eebrightbox";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ dotlambda ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index a221e083fa31..c8519b58d587 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -52,6 +52,7 @@ mapAliases ({
+   dns = dnspython; # added 2017-12-10
+   dogpile_cache = dogpile-cache; # added 2021-10-28
+   dogpile-core = throw "dogpile-core is no longer maintained, use dogpile-cache instead"; # added 2021-11-20
++  eebrightbox = throw "eebrightbox is unmaintained upstream and has therefore been removed"; # added 2022-02-03
+   faulthandler = throw "faulthandler is built into ${python.executable}"; # added 2021-07-12
+   gitdb2 = throw "gitdb2 has been deprecated, use gitdb instead."; # added 2020-03-14
+   glances = throw "glances has moved to pkgs.glances"; # added 2020-20-28
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 920214488d76..b0d445c6f37a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2512,8 +2512,6 @@ in {
  
-   nativeBuildInputs = [
-diff --git a/pkgs/development/python-modules/glean-sdk/fix-spawned-process-environment.patch b/pkgs/development/python-modules/glean-sdk/fix-spawned-process-environment.patch
-deleted file mode 100644
-index f9a7b2723eba..000000000000
---- a/pkgs/development/python-modules/glean-sdk/fix-spawned-process-environment.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/glean-core/python/glean/_process_dispatcher.py b/glean-core/python/glean/_process_dispatcher.py
--index 33a8b12796..a39b54a917 100644
----- a/glean-core/python/glean/_process_dispatcher.py
--+++ b/glean-core/python/glean/_process_dispatcher.py
--@@ -120,8 +120,14 @@ def dispatch(cls, func, args) -> Union[_SyncWorkWrapper, subprocess.Popen]:
--                     Path(".coveragerc").absolute()
--                 )
-- 
--+            # Explicitly pass the contents of `sys.path` as `PYTHONPATH` to the
--+            # subprocess so that there aren't any module search path
--+            # differences.
--+            python_path = ":".join(sys.path)[1:]
--+
--             p = subprocess.Popen(
---                [sys.executable, _process_dispatcher_helper.__file__, payload]
--+                [sys.executable, _process_dispatcher_helper.__file__, payload],
--+                env={"PYTHONPATH": python_path},
--             )
-- 
--             cls._last_process = p
+   edward = callPackage ../development/python-modules/edward { };
+ 
+-  eebrightbox = callPackage ../development/python-modules/eebrightbox { };
+-
+   effect = callPackage ../development/python-modules/effect { };
+ 
+   eggdeps = callPackage ../development/python-modules/eggdeps { };
