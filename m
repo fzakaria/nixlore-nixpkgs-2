@@ -1,15 +1,28 @@
-From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclear: 0.6.6 -> 0.6.17
-Date: Wed, 02 Feb 2022 13:10:11 +0000
-Message-ID: <157251.c1027925474@nixpkgs.nixlore.dev>
-In-Reply-To: <157251@nixpkgs.nixlore.dev>
-References: <157251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus-open-any-terminal: init at 0.2.15
+Date: Wed, 02 Feb 2022 13:24:15 +0000
+Message-ID: <157555.rc797602494@nixpkgs.nixlore.dev>
+In-Reply-To: <157555.patch.4b259a5334b4@nixpkgs.nixlore.dev>
+References: <157555@nixpkgs.nixlore.dev> <157555.patch.4b259a5334b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157251#issuecomment-1027925474
-X-GitHub-Login: jakobneufeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157555#discussion_r797602494
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I think the only way to continue, is that we build the package from master and then package that. The release  0.6.17 is to old for good NixOS use. Either we wait for a new release 0.6.18 which has all necessary bug fixes to get it working, or we build for master. How should we all continue?
+> diff --git a/pkgs/tools/misc/nautilus-open-any-terminal/default.nix b/pkgs/tools/misc/nautilus-open-any-terminal/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +, fetchFromGitHub
+> +, glib
+> +, gnome
+> +, gobject-introspection
+> +, gsettings-desktop-schemas
+> +, gtk3
+> +, python3
+> +, python3Packages
+
+```suggestion
+```
