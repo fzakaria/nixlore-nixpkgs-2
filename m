@@ -1,26 +1,39 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/self-deploy: startAt option seems to be unused
-Date: Wed, 02 Feb 2022 18:39:08 +0000
-Message-ID: <157879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumDev: 99.0.4844.11 -> 99.0.4844.16
+Date: Wed, 02 Feb 2022 18:39:23 +0000
+Message-ID: <157880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157879
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157880
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-The [self-deploy](https://github.com/NixOS/nixpkgs/blob/16658b7fe912554fe8880d00ed9fbdb15fd2cfe2/nixos/modules/services/system/self-deploy.nix) module has a `startAt` option which is presumably intended to be passed through as `systemd.services.self-deploy.startAt`.
+###### Things done
 
-However, this option's value seems to be unused. I searched through other modules to see if something references it, but it doesn't look like it. If there's actually some way in which this is being consumed, that would also be interesting to know.
-
-### Expected behavior
-
-`systemd.services.self-deploy.startAt`  should be set to the value of `services.self-deploy.startAt`. I'd fix it now, but I have to go to a shop before it closes.
-
-cc @lambdadog
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/157879
+GitHub: https://github.com/NixOS/nixpkgs/pull/157880
+base-commit: 16658b7fe912554fe8880d00ed9fbdb15fd2cfe2
