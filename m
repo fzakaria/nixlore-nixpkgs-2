@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Merge pull request #155048 from mweinelt/python2-must-die"
-Date: Thu, 03 Feb 2022 10:14:50 +0000
-Message-ID: <157959.c1028829795@nixpkgs.nixlore.dev>
-In-Reply-To: <157959@nixpkgs.nixlore.dev>
-References: <157959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.discovery30303: init at 0.2.1
+Date: Thu, 03 Feb 2022 10:26:11 +0000
+Message-ID: <157966.c1028839318@nixpkgs.nixlore.dev>
+In-Reply-To: <157966@nixpkgs.nixlore.dev>
+References: <157966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#issuecomment-1028829795
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157966#issuecomment-1028839318
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I believe @samueldr was working on GTK 3-based lilyterm.
+Result of `nixpkgs-review pr 157966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.discovery30303
+- python39Packages.discovery30303
