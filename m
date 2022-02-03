@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linode-cli: 5.15.0 -> 5.16.0
-Date: Thu, 03 Feb 2022 05:02:41 +0000
-Message-ID: <157942.patch.01ed75f039c4@nixpkgs.nixlore.dev>
-In-Reply-To: <157942@nixpkgs.nixlore.dev>
-References: <157942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/k3s: remove stale test reference
+Date: Thu, 03 Feb 2022 05:03:37 +0000
+Message-ID: <157943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157942/commits/01ed75f039c4433c9c1c2c20b0463edd98b25b48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157943
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/linode-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
-index ade2b437c5c3..014459888bcc 100644
---- a/pkgs/tools/virtualization/linode-cli/default.nix
-+++ b/pkgs/tools/virtualization/linode-cli/default.nix
-@@ -13,8 +13,8 @@
- let
-   sha256 = "0vyvmfrq3jnwqqjf2rsd5qnnwvvq71165ws7smnxk5jn8lqkq6z1";
-   # specVersion taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
--  specVersion = "4.113.0";
--  specSha256 = "0r02h6a75ad2yahff62ilmlcnp3w4j4djkx187zyh9kdvf1lzqb9";
-+  specVersion = "4.114.0";
-+  specSha256 = "1q0w2d3wb41f36rc04cdipfld9h3llcy1fndqmpymc1c55fc949r";
-   spec = fetchurl {
-     url = "https://raw.githubusercontent.com/linode/linode-api-docs/v${specVersion}/openapi.yaml";
-     sha256 = specSha256;
-@@ -24,7 +24,7 @@ in
- 
- buildPythonApplication rec {
-   pname = "linode-cli";
--  version = "5.15.0";
-+  version = "5.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "linode";
+https://github.com/NixOS/nixpkgs/pull/142706 renamed this test, but the old 'k3s' one wasn't removed from all-tests.
+
+Fix that.
+
+
+###### Things done
+
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+
+Tested via:
+
+```
+$ nix-build -A nixosTests.k3s-single-node
+$ nix-build -A nixosTests.k3s-single-node-docker
+```
+
+and verified both passed on my machine.
+
+ty for the pointer on the other issue @zowoq, much appreciated!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157943
+base-commit: 09ca0f5a50ed9d91e2612a1ad467bf6f10d3cd63
