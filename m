@@ -1,68 +1,23 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: 3.4.5 -> 3.4.6
-Date: Thu, 03 Feb 2022 13:15:43 +0000
-Message-ID: <157986.patch.a4944d382745@nixpkgs.nixlore.dev>
-In-Reply-To: <157986@nixpkgs.nixlore.dev>
-References: <157986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Merge pull request #155048 from mweinelt/python2-must-die"
+Date: Thu, 03 Feb 2022 13:16:35 +0000
+Message-ID: <157959.c1028981132@nixpkgs.nixlore.dev>
+In-Reply-To: <157959@nixpkgs.nixlore.dev>
+References: <157959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157986/commits/a4944d382745fbbfab97882fbe441f8d7b5a298e
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#issuecomment-1028981132
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2022-24307
----
- pkgs/servers/mastodon/package.json  | 2 +-
- pkgs/servers/mastodon/source.nix    | 4 ++--
- pkgs/servers/mastodon/version.nix   | 2 +-
- pkgs/servers/mastodon/version.patch | 2 +-
- 4 files changed, 5 insertions(+), 5 deletions(-)
+> I don’t trust them anymore to support software I use for more than a few years.
 
-diff --git a/pkgs/servers/mastodon/package.json b/pkgs/servers/mastodon/package.json
-index fd7321fae529..4c3e64141fd3 100644
---- a/pkgs/servers/mastodon/package.json
-+++ b/pkgs/servers/mastodon/package.json
-@@ -1,5 +1,5 @@
- {
--  "version": "3.4.5",
-+  "version": "3.4.6",
-   "name": "@mastodon/mastodon",
-   "license": "AGPL-3.0-or-later",
-   "engines": {
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index 66be9c5d34a9..921066e5df60 100644
---- a/pkgs/servers/mastodon/source.nix
-+++ b/pkgs/servers/mastodon/source.nix
-@@ -2,8 +2,8 @@
- { fetchgit, applyPatches }: let
-   src = fetchgit {
-     url = "https://github.com/tootsuite/mastodon.git";
--    rev = "v3.4.5";
--    sha256 = "04zqvamlsrbmizjagkd1jqk474lqk13hh7cswc31f2mdw7zn8n6k";
-+    rev = "v3.4.6";
-+    sha256 = "1lg25m6wsnb7iabbn1vpvn85csv6ywyvcm0ji6d8iq7wwgyq77xs";
-   };
- in applyPatches {
-   inherit src;
-diff --git a/pkgs/servers/mastodon/version.nix b/pkgs/servers/mastodon/version.nix
-index 2e14fc68d209..77b242e89770 100644
---- a/pkgs/servers/mastodon/version.nix
-+++ b/pkgs/servers/mastodon/version.nix
-@@ -1 +1 @@
--"3.4.5"
-+"3.4.6"
-diff --git a/pkgs/servers/mastodon/version.patch b/pkgs/servers/mastodon/version.patch
-index 4b04dc8280bf..2182de89b827 100644
---- a/pkgs/servers/mastodon/version.patch
-+++ b/pkgs/servers/mastodon/version.patch
-@@ -3,7 +3,7 @@ diff -Naur --label a/package.json --label b/package.json a/package.json b/packag
- +++ b/package.json
- @@ -1,4 +1,5 @@
-  {
--+  "version": "3.4.5",
-++  "version": "3.4.6",
-    "name": "@mastodon/mastodon",
-    "license": "AGPL-3.0-or-later",
-    "engines": {
+Gtk 2 has been in LTS mode for *over a decade*. Python 2 has prolonged their support frame for several years compared to the planned EOL. For reference, the commercial Java ecosystem wants to get paid after a few years for support.
+
+Just because some software is not supported anymore does not make it instantly go away. The old nixpkgs versions are still there, and they won't change. But please understand that people do not want to invest their free time in keeping some obscure software with a handful of users from a past era alive.
+
+> For the record, lilyterm does not depend on Python, it depends on vte, which had an optional dependency on Python, so this should have been unnecessary.
+
+Maybe, yes. Again, if you can bring back the package without those dependencies that would be awesome.
