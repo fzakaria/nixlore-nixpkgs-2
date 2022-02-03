@@ -1,38 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python3Packages.python-json-logger: 2.0.2 -> 2.0.4
-Date: Thu, 03 Feb 2022 00:42:45 +0000
-Message-ID: <157922.patch.ff803486b19b@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python3Packages.python-lsp-server: 1.4.1 -> 1.5.0
+Date: Thu, 03 Feb 2022 00:42:46 +0000
+Message-ID: <157922.patch.d0c0a93f2427@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/ff803486b19b8ed4744ee7368c27c1c20d0efb7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/d0c0a93f2427f9122a739640bbac504b6c950d5c
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/python-json-logger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-lsp-server/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-json-logger/default.nix b/pkgs/development/python-modules/python-json-logger/default.nix
-index 02768431197d..33b414018182 100644
---- a/pkgs/development/python-modules/python-json-logger/default.nix
-+++ b/pkgs/development/python-modules/python-json-logger/default.nix
-@@ -6,13 +6,13 @@
- }:
+diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
+index aeb2d7567790..41af2ad8e3ef 100644
+--- a/pkgs/development/python-modules/python-lsp-server/default.nix
++++ b/pkgs/development/python-modules/python-lsp-server/default.nix
+@@ -37,7 +37,7 @@
  
  buildPythonPackage rec {
--  version = "2.0.2";
-+  version = "2.0.4";
-   pname = "python-json-logger";
-   disabled = isPy27;
+   pname = "python-lsp-server";
+-  version = "1.4.1";
++  version = "1.5.0";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "202a4f29901a4b8002a6d1b958407eeb2dd1d83c18b18b816f5b64476dde9096";
-+    sha256 = "sha256-dk12IXX5n8xGML1IU7CWMqy2CmIkrLJ84IzXDwsbgb0=";
+   disabled = pythonOlder "3.7";
+@@ -45,8 +45,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "python-lsp";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-rEfjxHw2NIVIa8RepxLPiXkRFhcGWLzm6w43n60zkFE=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-tW2w94HI6iy8vcDb5pIL79bAO6BJp9q6SMAXgiVobm0=";
    };
  
-   checkInputs = [ nose ];
+   postPatch = ''
