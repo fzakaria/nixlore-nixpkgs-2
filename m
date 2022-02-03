@@ -1,65 +1,49 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pulseaudio fails to install if override disables systemd
-Date: Thu, 03 Feb 2022 21:45:06 +0000
-Message-ID: <158046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper: pass always -B and -L together to avoid mixing parts of libc
+Date: Thu, 03 Feb 2022 21:45:46 +0000
+Message-ID: <158047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158046
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158047
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+###### Motivation for this change
 
-Trying to override `useSystemd` in `pulseaudio` fails.
+Before this change cc-wrapper was mixing crt1.o and libc.so.6
+from different libc during bootstrap:
 
-```
-  pulseaudio = pkgs.pulseaudio.override {
-      useSystemd = false;
-    };
-```
+    expand-response-params>   -B/...-bootstrap-tools/lib
+    expand-response-params>   -B/...-glibc-2.35/lib/
+    ...
+    expand-response-params>   -L/...-glibc-2.35/lib
+    expand-response-params>   -L/...-bootstrap-tools/lib
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add [the below block to a system configuration](https://github.com/johnrichardrinehart/JohnOS/blob/3a611007de2035bd96231c6c918cb39003e5c7b3/users/common.nix#L326-L328) (confirmed in `21.11` and `nixos-unstable`
-```
-  pulseaudio = pkgs.pulseaudio.override {
-      useSystemd = false;
-    };
+Normally it's not a problem as `crt1.o` did not change for
+quite a few releases. But `glibc-2.35` dropped `__libc_csu_fini` symbol:
 
-   environment.systemPackages = [ pulseaudio ];
-```
+    expand-response-params> ld: ...-bootstrap-tools/lib/crt1.o: in function `_start':
+    expand-response-params> ...glibc-2.27/csu/../sysdeps/x86_64/start.S:101: undefined reference to `__libc_csu_fini'
+    expand-response-params> ld: /build/glibc-2.27/csu/../sysdeps/x86_64/start.S:102: undefined reference to `__libc_csu_init'
+    expand-response-params> collect2: error: ld returned 1 exit status
 
-### Expected behavior
+The change always passes -B/-L together to have a higher chance
+to override both parts of libc. It allows bootstrapping toolchain
+on glibc-2.35.
 
-I should get a build of `pulseaudio` with all of the binary tools that I need (like `pactl`) without having the `pulseaudio` systemd service/socket that conflicts with `pipewire`.
+###### Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-
-You can see a failed build of such a system [here](https://github.com/johnrichardrinehart/JohnOS/actions/runs/1791628365).
-
-### Notify maintainers
-
-@lovek323 @civodul @Mic92 @dtzWill (common people on the `git blame pkgs/servers/pulseaudio/default.nix` besides Eelco).
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.16.5, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0pre20220202_fcb3344`
- - channels(root): `"nixos-22.05.20220202.554d2d8"`
- - nixpkgs: `/nix/store/pi099gbqmvjaqk6d77c9r9g08mm70w8b-source`
- ```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/158046
+GitHub: https://github.com/NixOS/nixpkgs/pull/158047
+base-commit: fd240cb362e7e8e3252345866b759b91e2ba38c4
