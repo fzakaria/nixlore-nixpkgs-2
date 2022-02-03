@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saml2aws: 2.33.0 -> 2.34.0
-Date: Thu, 03 Feb 2022 10:11:19 +0000
-Message-ID: <157973.patch.d9147917ef08@nixpkgs.nixlore.dev>
-In-Reply-To: <157973@nixpkgs.nixlore.dev>
-References: <157973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Merge pull request #155048 from mweinelt/python2-must-die"
+Date: Thu, 03 Feb 2022 10:12:58 +0000
+Message-ID: <157959.rc798408437@nixpkgs.nixlore.dev>
+In-Reply-To: <157959.patch.dd316081ffe1@nixpkgs.nixlore.dev>
+References: <157959@nixpkgs.nixlore.dev> <157959.patch.dd316081ffe1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157973/commits/d9147917ef085f47da42f1768a8cffe1f1f9d58e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#discussion_r798408437
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/saml2aws/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
+> @@ -62,6 +62,12 @@ lib.makeScope pkgs.newScope (self: with self; {
+>      autoreconfHook = pkgs.autoreconfHook269;
+>    };
+>  
+> +  vte = callPackage ./desktop/vte { };
+> +
+> +#### BINDINGS
+> +
+> +  libglademm = callPackage ./bindings/libglademm { };
 
-diff --git a/pkgs/tools/security/saml2aws/default.nix b/pkgs/tools/security/saml2aws/default.nix
-index 6d96025f0ce3..131956bed5c0 100644
---- a/pkgs/tools/security/saml2aws/default.nix
-+++ b/pkgs/tools/security/saml2aws/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "saml2aws";
--  version = "2.33.0";
-+  version = "2.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "Versent";
-     repo = "saml2aws";
-     rev = "v${version}";
--    sha256 = "sha256-99URhGJJKO4l+ztMGljiuNKVTYIG2iyWUMBXG1WTPdI=";
-+    sha256 = "sha256-JRJjuVF0MkV7KVmbAZhiWPWVwDORByCsZqPwdTuVRoA=";
-   };
- 
--  vendorSha256 = "sha256-oUEgJ1DDzhKUpYevylIr+1X28xFGaWMh5+q1HTqOHaU=";
-+  vendorSha256 = "sha256-nsuI8z0xJYZwhlYHasxHpAAYycpqN0qmS8c0APvxxwc=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ AppKit ];
- 
+This file appears to be missing.
