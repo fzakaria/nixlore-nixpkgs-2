@@ -1,17 +1,19 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: 1.2.3 -> 1.2.6
-Date: Thu, 03 Feb 2022 18:21:33 +0000
-Message-ID: <157932.r872245150@nixpkgs.nixlore.dev>
-In-Reply-To: <157932@nixpkgs.nixlore.dev>
-References: <157932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "cups: 2.4.0 -> 2.4.1"
+Date: Thu, 03 Feb 2022 18:23:29 +0000
+Message-ID: <158016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157932#pullrequestreview-872245150
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158016
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#157394
 
-Reviewed-by: rushmorem <rushmorem@users.noreply.github.com>
+Large rebuild, should have gone into staging
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158016
+base-commit: 9edef3a262f0ca6cff2aa80a210fcfc73fa269dc
