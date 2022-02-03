@@ -1,15 +1,26 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] trezor-suite: 21.12.2 -> 22.1.1
-Date: Thu, 03 Feb 2022 11:31:06 +0000
-Message-ID: <157979.merged.1643887866@nixpkgs.nixlore.dev>
-In-Reply-To: <157979@nixpkgs.nixlore.dev>
-References: <157979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Merge pull request #155048 from mweinelt/python2-must-die"
+Date: Thu, 03 Feb 2022 11:38:22 +0000
+Message-ID: <157959.rc798476712@nixpkgs.nixlore.dev>
+In-Reply-To: <157959.rc798408437@nixpkgs.nixlore.dev>
+References: <157959@nixpkgs.nixlore.dev> <157959.rc798408437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157979
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#discussion_r798476712
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 4da27abaebe6f33f2fa5441615defd6dbcdc6467.
+> diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
+> @@ -62,6 +62,12 @@ lib.makeScope pkgs.newScope (self: with self; {
+>      autoreconfHook = pkgs.autoreconfHook269;
+>    };
+>  
+> +  vte = callPackage ./desktop/vte { };
+> +
+> +#### BINDINGS
+> +
+> +  libglademm = callPackage ./bindings/libglademm { };
+
+I have bad news for you: #155061
