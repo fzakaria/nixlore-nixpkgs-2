@@ -1,42 +1,46 @@
-From: "kouyk" <kouyk@users.noreply.github.com>
+From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vivaldi: add libpulseaudio as optional dependency
-Date: Thu, 03 Feb 2022 04:30:53 +0000
-Message-ID: <157940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vivaldi: add libpulseaudio as optional dependency
+Date: Thu, 03 Feb 2022 04:30:54 +0000
+Message-ID: <157940.patch.87821aed1c6e@nixpkgs.nixlore.dev>
+In-Reply-To: <157940@nixpkgs.nixlore.dev>
+References: <157940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157940/commits/87821aed1c6e1368cc9f3bab72ed5adfb0d4ab4a
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I'm on nixos-unstable using pipewire for audio, vivaldi's audio recently stopped working as I updated my system and it seems to be an issue for vivaldi to output audio through alsa. My pipewire setup has alsa and pulseaudio support enabled, and other applications like chromium and vlc all have no issues playing through it. Thus I'm taking a page from the chromium derivation to add optional pulseaudio support that can be enabled for those who face similar issues.
-
-I have also tested the recent minor releases of vivaldi, all of them seem to have the same issue. I did further testing and the proposed fix is working great up to `5.0.2497.51` which is the current release (will update separately).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157940
-base-commit: a0820a9d0d8be04268e66ffb46142d3e7458d558
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index df9bdfb77fac..276c23e9c4a3 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, zlib, libX11, libXext, libSM, libICE, libxkbcommon, libxshmfence
++{ lib, stdenv, config, fetchurl, zlib, libX11, libXext, libSM, libICE, libxkbcommon, libxshmfence
+ , libXfixes, libXt, libXi, libXcursor, libXScrnSaver, libXcomposite, libXdamage, libXtst, libXrandr
+ , alsa-lib, dbus, cups, libexif, ffmpeg, systemd, libva
+ , freetype, fontconfig, libXft, libXrender, libxcb, expat
+@@ -12,6 +12,7 @@
+ , proprietaryCodecs ? false, vivaldi-ffmpeg-codecs ? null
+ , enableWidevine ? false, vivaldi-widevine ? null
+ , commandLineArgs ? ""
++, pulseSupport ? stdenv.isLinux, libpulseaudio
+ }:
+ 
+ let
+@@ -40,7 +41,8 @@ in stdenv.mkDerivation rec {
+     freetype fontconfig libXrender libuuid expat glib nss nspr
+     libxml2 pango cairo
+     libdrm mesa
+-  ] ++ lib.optional proprietaryCodecs vivaldi-ffmpeg-codecs;
++  ] ++ lib.optional proprietaryCodecs vivaldi-ffmpeg-codecs
++    ++ lib.optional pulseSupport libpulseaudio;
+ 
+   libPath = lib.makeLibraryPath buildInputs
+     + lib.optionalString (stdenv.is64bit)
