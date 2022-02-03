@@ -1,33 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyshp: 2.1.3 -> 2.2.0
-Date: Thu, 03 Feb 2022 18:04:48 +0000
-Message-ID: <157992.r872227254@nixpkgs.nixlore.dev>
-In-Reply-To: <157992@nixpkgs.nixlore.dev>
-References: <157992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ttls: init at 1.4.2
+Date: Thu, 03 Feb 2022 18:05:20 +0000
+Message-ID: <158013.c1029258695@nixpkgs.nixlore.dev>
+In-Reply-To: <158013@nixpkgs.nixlore.dev>
+References: <158013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157992#pullrequestreview-872227254
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158013#issuecomment-1029258695
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 158013` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  2 packages built:
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/157992
-
-2 packages marked as broken and skipped:
-python310Packages.basemap python39Packages.basemap
-
-1 package failed to build:
-python310Packages.cartopy
-
-4 packages built:
-python310Packages.pyshp python39Packages.cartopy python39Packages.pyshp visidata
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- python310Packages.ttls
+- python39Packages.ttls
