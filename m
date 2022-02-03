@@ -1,27 +1,26 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geometric: init at 0.9.7.2
-Date: Thu, 03 Feb 2022 11:47:14 +0000
-Message-ID: <157841.rc798483526@nixpkgs.nixlore.dev>
-In-Reply-To: <157841.rc797699337@nixpkgs.nixlore.dev>
-References: <157841@nixpkgs.nixlore.dev> <157841.rc797699337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Merge pull request #155048 from mweinelt/python2-must-die"
+Date: Thu, 03 Feb 2022 11:49:28 +0000
+Message-ID: <157959.rc798485079@nixpkgs.nixlore.dev>
+In-Reply-To: <157959.rc798408437@nixpkgs.nixlore.dev>
+References: <157959@nixpkgs.nixlore.dev> <157959.rc798408437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157841#discussion_r798483526
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#discussion_r798485079
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/geometric/default.nix b/pkgs/development/python-modules/geometric/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    networkx
-> +    numpy
-> +    scipy
-> +    six
-> +    pytest-cov
-> +  ];
+> diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
+> @@ -62,6 +62,12 @@ lib.makeScope pkgs.newScope (self: with self; {
+>      autoreconfHook = pkgs.autoreconfHook269;
+>    };
+>  
+> +  vte = callPackage ./desktop/vte { };
 > +
-> +  checkInputs = [
+> +#### BINDINGS
+> +
+> +  libglademm = callPackage ./bindings/libglademm { };
 
-Thanks for diving into it. I changed it to GitHub sources and pytestCheckHook.
+What happened to deprecation periods?
