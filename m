@@ -1,40 +1,107 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gamehub: init at 0.16.3-2
-Date: Thu, 03 Feb 2022 21:32:23 +0000
-Message-ID: <158044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] GameHub: init at 0.16.3-2
+Date: Thu, 03 Feb 2022 21:32:24 +0000
+Message-ID: <158044.patch.207a128a69c4@nixpkgs.nixlore.dev>
+In-Reply-To: <158044@nixpkgs.nixlore.dev>
+References: <158044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158044/commits/207a128a69c4d5e6d5e7f60cb4f8b530eacb111b
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/58189
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+a
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158044
-base-commit: cb058dc7ea65b3f853672386433ca628a1fced1f
+ pkgs/games/gamehub/default.nix  | 67 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 +
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/games/gamehub/default.nix
+
+diff --git a/pkgs/games/gamehub/default.nix b/pkgs/games/gamehub/default.nix
+new file mode 100644
+index 000000000000..b22446b80abc
+--- /dev/null
++++ b/pkgs/games/gamehub/default.nix
+@@ -0,0 +1,67 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, ninja
++, vala
++, pkg-config
++, desktop-file-utils
++, glib
++, gtk3
++, glib-networking
++, libgee
++, libsoup
++, json-glib
++, sqlite
++, webkitgtk
++, libmanette
++, libXtst
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "GameHub";
++  version = "0.16.3-2";
++
++  src = fetchFromGitHub {
++    owner = "tkashkin";
++    repo = pname;
++    rev = "${version}-master";
++    hash = "sha256-dBGzXwDO9BvnEIcdfqlGnMzUdBqaVA96Ds0fY6eukes=";
++  };
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    meson
++    ninja
++    pkg-config
++    vala
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    glib
++    glib-networking
++    gtk3
++    json-glib
++    libgee
++    libmanette
++    libsoup
++    libXtst
++    sqlite
++    webkitgtk
++  ];
++
++  meta = with lib; {
++    homepage = "https://tkashkin.github.io/projects/gamehub";
++    description = "All your games in one place";
++    longDescription = ''
++      GameHub is a unified library for all your games. It allows you to store
++      your games from different platforms into one program to make it easier
++      for you to manage your games.
++    '';
++    maintainers = with maintainers; [ pasqui23 ];
++    license = with licenses; [ gpl3Only ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dfe84795999e..69d5e28a0dae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21748,6 +21748,8 @@ with pkgs;
+ 
+   fusionInventory = callPackage ../servers/monitoring/fusion-inventory { };
+ 
++  gamehub = callPackage ../games/gamehub { };
++
+   gatling = callPackage ../servers/http/gatling { };
+ 
+   gitlab-pages = callPackage ../servers/http/gitlab-pages { };
