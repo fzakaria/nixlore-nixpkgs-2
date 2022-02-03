@@ -1,41 +1,42 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocsigen_server: fix install
-Date: Thu, 03 Feb 2022 07:03:45 +0000
-Message-ID: <157948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocsigen_server: fix install
+Date: Thu, 03 Feb 2022 07:03:46 +0000
+Message-ID: <157948.patch.b0a3ceae856f@nixpkgs.nixlore.dev>
+In-Reply-To: <157948@nixpkgs.nixlore.dev>
+References: <157948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157948/commits/b0a3ceae856f031aaef075e322d72263eb1939ae
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some files are missing (not installed at all).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157948
-base-commit: 7acca6575875b60e7bd0ab4a1fd6bbc099522f56
+ pkgs/development/ocaml-modules/ocsigen-server/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+index 96a66874c759..67ec458a122d 100644
+--- a/pkgs/development/ocaml-modules/ocsigen-server/default.nix
++++ b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+@@ -37,7 +37,7 @@ buildDunePackage rec {
+     ocaml_pcre xml-light
+   ];
+ 
+-  configureFlags = [ "--root $(out)" "--prefix /" ];
++  configureFlags = [ "--root $(out)" "--prefix /" "--temproot ''" ];
+ 
+   dontAddPrefix = true;
+   dontAddStaticConfigureFlags = true;
+@@ -47,6 +47,10 @@ buildDunePackage rec {
+     make -C src confs
+   '';
+ 
++  postInstall = ''
++    make install.files
++  '';
++
+   postFixup =
+   ''
+   rm -rf $out/var/run
