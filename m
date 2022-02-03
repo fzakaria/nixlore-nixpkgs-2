@@ -1,31 +1,21 @@
-From: "Scott Worley" <scottworley@scottworley.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] screen: Fix patch fetch URL
-Date: Thu, 03 Feb 2022 18:35:10 +0000
-Message-ID: <158019.patch.6a5850edaa52@nixpkgs.nixlore.dev>
-In-Reply-To: <158019@nixpkgs.nixlore.dev>
-References: <158019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rtsp-to-webrtc: init at 0.5.0
+Date: Thu, 03 Feb 2022 18:35:11 +0000
+Message-ID: <158012.c1029283946@nixpkgs.nixlore.dev>
+In-Reply-To: <158012@nixpkgs.nixlore.dev>
+References: <158012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158019/commits/6a5850edaa525513ba1e6f1ba65aba32b3312922
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158012#issuecomment-1029283946
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/screen/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 158012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
-index dd61b82d4080..578d36820660 100644
---- a/pkgs/tools/misc/screen/default.nix
-+++ b/pkgs/tools/misc/screen/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     (fetchpatch {
-       # Fixes denial of services in encoding.c, remove > 4.8.0
-       name = "CVE-2021-26937.patch";
--      url = "https://salsa.debian.org/debian/screen/-/raw/master/debian/patches/99_CVE-2021-26937.patch";
-+      url = "https://salsa.debian.org/debian/screen/-/raw/4f7494f943e8941528e651bd967fa3f837435140/debian/patches/99_CVE-2021-26937.patch";
-       sha256 = "05f3p1c7s83nccwkhmavjzgaysxnvq41c7jffs31ra65kcpabqy0";
-     })
-   ] ++ lib.optional stdenv.hostPlatform.isMusl
+  3 packages built:
+
+- home-assistant-component-tests.rtsp_to_webrtc
+- python310Packages.rtsp-to-webrtc
+- python39Packages.rtsp-to-webrtc
