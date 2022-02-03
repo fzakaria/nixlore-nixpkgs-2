@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pvo: 0.2.0 -> 0.2.1
-Date: Thu, 03 Feb 2022 23:05:53 +0000
-Message-ID: <158059.merged.1643929553@nixpkgs.nixlore.dev>
-In-Reply-To: <158059@nixpkgs.nixlore.dev>
-References: <158059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direvent: rename name to pname&version
+Date: Thu, 03 Feb 2022 23:12:58 +0000
+Message-ID: <158062.closed.1643929978@nixpkgs.nixlore.dev>
+In-Reply-To: <158062@nixpkgs.nixlore.dev>
+References: <158062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158059
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158062
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f136de48c925a19478268fe82f8de16ea98a710.
+Closed without merging.
