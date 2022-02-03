@@ -1,36 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.pysoma: 0.0.10 -> 0.0.11
-Date: Thu, 03 Feb 2022 00:42:30 +0000
-Message-ID: <157922.patch.68ec630ff510@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.pyspnego: 0.5.0 -> 0.5.3
+Date: Thu, 03 Feb 2022 00:42:31 +0000
+Message-ID: <157922.patch.3bf717604d34@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/68ec630ff510df1486d135d87367f1fa61ea8781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/3bf717604d34166852320c4d2bd20ee0352de447
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysoma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyspnego/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysoma/default.nix b/pkgs/development/python-modules/pysoma/default.nix
-index 893736ff1603..beba51305780 100644
---- a/pkgs/development/python-modules/pysoma/default.nix
-+++ b/pkgs/development/python-modules/pysoma/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/pyspnego/default.nix b/pkgs/development/python-modules/pyspnego/default.nix
+index 563042091bf7..966fb6679237 100644
+--- a/pkgs/development/python-modules/pyspnego/default.nix
++++ b/pkgs/development/python-modules/pyspnego/default.nix
+@@ -13,15 +13,15 @@
  
  buildPythonPackage rec {
-   pname = "pysoma";
--  version = "0.0.10";
-+  version = "0.0.11";
+   pname = "pyspnego";
+-  version = "0.5.0";
++  version = "0.5.3";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1q8afi6m3mfh0rfpghyvx6z76kgrpkbnlqzbs4p8ax13n0fnlkdi";
-+    sha256 = "sha256-U/kLaO/GBpOa9mHHlYQiWSw7sVNPaMneDURoJBqqojo=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "jborean93";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-CvPvyP7Vi2Ib+ikgUQt8JkVt5fxzapG590TgAehXqHE=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-awlS1VHXj6n9Ee4qUI1x5tEdkMF/ZEr9NPKh4ICkv3g=";
    };
  
-   # Project has no test
+   propagatedBuildInputs = [
