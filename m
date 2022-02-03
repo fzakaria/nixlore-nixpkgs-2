@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-interactive: drop in favor of enabling readline support by default
-Date: Thu, 03 Feb 2022 15:07:13 +0000
-Message-ID: <157506.c1029084501@nixpkgs.nixlore.dev>
-In-Reply-To: <157506@nixpkgs.nixlore.dev>
-References: <157506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gocyclo: 2015-02-08 -> 0.4.0
+Date: Thu, 03 Feb 2022 15:08:38 +0000
+Message-ID: <157227.merged.1643900918@nixpkgs.nixlore.dev>
+In-Reply-To: <157227@nixpkgs.nixlore.dev>
+References: <157227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157506#issuecomment-1029084501
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157227
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This means making everything that depends on sqlite also depend on readline (and ncurses). Since sqlite is such a central dependency, I'm not really in favor of that. It may be okay if only the `bin` output depends on readline.
+Merged into master as b8f6ce151a2882309a11b48f29158fea12e44da5.
