@@ -1,36 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.qtconsole: 5.3.0 -> 5.3.1
-Date: Thu, 03 Feb 2022 00:43:04 +0000
-Message-ID: <157922.patch.5bcdbbdd3645@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.QtPy: 2.0.1 -> 2.1.0
+Date: Thu, 03 Feb 2022 00:43:05 +0000
+Message-ID: <157922.patch.799b05cd5dd4@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/5bcdbbdd36457c8fa66d849ccd7009b662648066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/799b05cd5dd4775ad89c8b29e92315923733bab8
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qtconsole/default.nix | 4 ++--
+ pkgs/development/python-modules/qtpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtconsole/default.nix b/pkgs/development/python-modules/qtconsole/default.nix
-index f9eecbe23a8e..a1483518f92b 100644
---- a/pkgs/development/python-modules/qtconsole/default.nix
-+++ b/pkgs/development/python-modules/qtconsole/default.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/development/python-modules/qtpy/default.nix b/pkgs/development/python-modules/qtpy/default.nix
+index 6c574c47e755..31c05ce48f4e 100644
+--- a/pkgs/development/python-modules/qtpy/default.nix
++++ b/pkgs/development/python-modules/qtpy/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "qtconsole";
--  version = "5.3.0";
-+  version = "5.3.1";
+   pname = "QtPy";
+-  version = "2.0.1";
++  version = "2.1.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-jjUg/cdeRqvEzGz/7KFvomUnVBCbiug5+ijifR66ViU=";
-+    sha256 = "sha256-tzcj+sQ5OLaE3LI3qIUQ3HchxDpybOqK3heaKSfAovM=";
+-    sha256 = "13zbhnl2rm30xafwrzfwdb4mjp7gk4s9h2xagbf83pnjzczhgzdd";
++    sha256 = "sha256-yozUIXF1GGNEKZ7kwPfnrc82LHCFK6NbJVpTQHcCXAY=";
    };
  
-   checkInputs = [ nose ] ++ lib.optionals isPy27 [mock];
+   propagatedBuildInputs = [
