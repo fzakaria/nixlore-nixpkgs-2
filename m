@@ -1,15 +1,21 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Invidious: startup fails with local database due to auth failures
-Date: Thu, 03 Feb 2022 00:29:54 +0000
-Message-ID: <157361.c1028487031@nixpkgs.nixlore.dev>
-In-Reply-To: <157361@nixpkgs.nixlore.dev>
-References: <157361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: 0.6.6 -> 0.6.17
+Date: Thu, 03 Feb 2022 03:18:08 +0000
+Message-ID: <157251.c1028564257@nixpkgs.nixlore.dev>
+In-Reply-To: <157251@nixpkgs.nixlore.dev>
+References: <157251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157361#issuecomment-1028487031
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157251#issuecomment-1028564257
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've encountered this issue elsewhere, and it turned out nscd.service wasn't running (possibly addressed by #154928). If that also fixes your issue, then DynamicUser should probably be kept.
+> @jakobneufeld There is a nightly release for the AppImage https://github.com/nukeop/nuclear/releases, from 3 days ago, maybe we could see if that one works?
+
+This is the one I tried. It didn't work because of the error I stated before.
+
+> The AUR recipe is just the .deb file + some dependencies, maybe we could try that too:
+
+Already tried it. Complains about missing sqlite.
