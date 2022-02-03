@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Jolg42" <Jolg42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geometric: init at 0.9.7.2
-Date: Thu, 03 Feb 2022 13:31:49 +0000
-Message-ID: <157841.r871842699@nixpkgs.nixlore.dev>
-In-Reply-To: <157841@nixpkgs.nixlore.dev>
-References: <157841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Prisma 3.9.0
+Date: Thu, 03 Feb 2022 13:33:06 +0000
+Message-ID: <157726.c1028995665@nixpkgs.nixlore.dev>
+In-Reply-To: <157726@nixpkgs.nixlore.dev>
+References: <157726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157841#pullrequestreview-871842699
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157726#issuecomment-1028995665
+X-GitHub-Login: Jolg42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+@pimeys I think it would be best to use `3.9.1`
