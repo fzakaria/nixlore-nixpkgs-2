@@ -1,37 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.pymupdf: 1.19.6 -> 1.20.1
-Date: Thu, 03 Feb 2022 00:42:17 +0000
-Message-ID: <157922.patch.5ae67d2ebec1@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.pyopencl: 2022.1 -> 2022.1.6
+Date: Thu, 03 Feb 2022 00:42:18 +0000
+Message-ID: <157922.patch.a7cd2a94ff5e@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/5ae67d2ebec117893db08541ae9944f2a627f2a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/a7cd2a94ff5ee2535c1b3ba782561f2c83efb30c
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymupdf/default.nix | 4 ++--
+ pkgs/development/python-modules/pyopencl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index 24c214fcba34..a516525e3bba 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
+index 934d5fb81143..7016478cabd4 100644
+--- a/pkgs/development/python-modules/pyopencl/default.nix
++++ b/pkgs/development/python-modules/pyopencl/default.nix
+@@ -22,7 +22,7 @@ let
+     if stdenv.isDarwin then [ mesa_drivers.dev ] else [ ocl-icd ];
+ in buildPythonPackage rec {
+   pname = "pyopencl";
+-  version = "2022.1";
++  version = "2022.1.6";
  
- buildPythonPackage rec {
-   pname = "pymupdf";
--  version = "1.19.6";
-+  version = "1.20.1";
+   checkInputs = [ pytest ];
+   buildInputs = [ opencl-headers pybind11 ] ++ os-specific-buildInputs;
+@@ -40,7 +40,7 @@ in buildPythonPackage rec {
  
    src = fetchPypi {
-     pname = "PyMuPDF";
-     inherit version;
--    sha256 = "sha256-7z0T4n8Vhdd29qJZfxE6q9KNNrZIuYOnKFCyHFOZqwg=";
-+    sha256 = "sha256-MFwaZLj7L9Rl4nzIvcvw9kIk8Oxtd2Pj9fLKZ4MTZkk=";
+     inherit pname version;
+-    sha256 = "sha256-JMbZoKH/dgnz1zZevYd4YWpUM8QmVmwsjjX/qwDvIsQ=";
++    sha256 = "sha256-+Ih9VOZUWY84VEclQLLrIorFa1aiSRuVvfrI8VvhyUM=";
    };
  
-   postPatch = ''
+   # py.test is not needed during runtime, so remove it from `install_requires`
