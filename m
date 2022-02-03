@@ -1,53 +1,45 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] chromiumDev: Backport important fixes for Wayland
-Date: Thu, 03 Feb 2022 20:28:41 +0000
-Message-ID: <158036.patch.2ec280866b1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] chromiumBeta: 97.0.4692.71 -> 98.0.4758.48
+Date: Thu, 03 Feb 2022 20:28:42 +0000
+Message-ID: <158036.patch.e812cb81e0ea@nixpkgs.nixlore.dev>
 In-Reply-To: <158036@nixpkgs.nixlore.dev>
 References: <158036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158036/commits/2ec280866b1cfc63aac00b04c47215ab3d92a898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158036/commits/e812cb81e0ea41fddb5aed0076343b84972df987
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be required to prevent crashes on Wayland compositors that
-support version 4 of the wl_output protocol (available since Wayland
-1.20.0).  This should affect any compositor that is based on wlroots
-0.15.0 and soon more. Upstream will hopefully backport those patches
-soon (if not we could also apply them to M97 - only two trivial
-changes are necessary to apply the first patch).
-
-More information:
-- Chromium bug report: https://bugs.chromium.org/p/chromium/issues/detail?id=1279574
-- wlroots bug report: https://gitlab.freedesktop.org/wlroots/wlroots/-/issues/3344
-
-(cherry picked from commit 843508dad46d2205ea8dd81c446349d573187a87)
+(cherry picked from commit 1be7e7673151a6c07ef8b5da9204e10790b1f029)
 ---
- .../networking/browsers/chromium/common.nix          | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 7edec1f5a625..b4fdf61d1668 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -161,6 +161,18 @@ let
-       ./patches/no-build-timestamps.patch
-       # For bundling Widevine (DRM), might be replaceable via bundle_widevine_cdm=true in gnFlags:
-       ./patches/widevine-79.patch
-+    ] ++ lib.optionals (versionRange "98" "99") [
-+      # A critical Ozone/Wayland fix:
-+      (githubPatch {
-+        # [linux/wayland] Fixed terminate caused by binding to wrong version.
-+        commit = "dd4c3ddadbb9869f59cee201a38e9ca3b9154f4d";
-+        sha256 = "sha256-FH7lBQTruMzkBT2XQ+kgADmJA0AxJfaV/gvtoqfQ4a4=";
-+      })
-+      (githubPatch {
-+        # [linux/wayland] Fixed terminate caused by binding to wrong version. (fixup)
-+        commit = "a84b79daa8897b822336b8f348ef4daaae07af37";
-+        sha256 = "sha256-2x6/rGGzTC6lKLMkVyD9RNCTsMVrtRQyr/NjSpaj2is=";
-+      })
-     ];
- 
-     postPatch = ''
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index d1c35161b74a..2f8544e0c27f 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -19,15 +19,15 @@
+     }
+   },
+   "beta": {
+-    "version": "97.0.4692.71",
+-    "sha256": "0z7ximvm4a78kxyp4j0i2jzklxazpw6jcqi9jkaf8bvq9ga8kqca",
+-    "sha256bin64": "18wr4pgzfcvvdpvvxhpd4as2qnyggq9f8z90ikdz8yj8i71l5wnc",
++    "version": "98.0.4758.48",
++    "sha256": "0c6lxmr8xxjhifm28v9ri05v5al9ph6infksx9qgd045svmfynxs",
++    "sha256bin64": "0m7vbd7fy4wrbk28hw3hy6x8yb8vyyyisnicdhkp6j0xq9ni5jhj",
+     "deps": {
+       "gn": {
+-        "version": "2021-11-03",
++        "version": "2021-12-07",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "90294ccdcf9334ed25a76ac9b67689468e506342",
+-        "sha256": "0n0jml8s00ayy186jzrf207hbz70pxiq426znxwxd4gjcp60scsa"
++        "rev": "fc295f3ac7ca4fe7acc6cb5fb052d22909ef3a8f",
++        "sha256": "02bx3bp85kkis704gndb6jvjph7gv3ij746bq4anl30kfrkpcifh"
+       }
+     }
+   },
