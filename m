@@ -1,27 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "D4Delta" <D4Delta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Miniflux: PostgreSQL server is forced to be local
-Date: Mon, 24 Jan 2022 20:53:09 +0000
-Message-ID: <108386.c1020536547@nixpkgs.nixlore.dev>
-In-Reply-To: <108386@nixpkgs.nixlore.dev>
-References: <108386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyfin: fix hardware acceleration
+Date: Thu, 03 Feb 2022 18:30:13 +0000
+Message-ID: <108224.c1029279888@nixpkgs.nixlore.dev>
+In-Reply-To: <108224@nixpkgs.nixlore.dev>
+References: <108224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108386#issuecomment-1020536547
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108224#issuecomment-1029279888
+X-GitHub-Login: D4Delta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my opinion the miniflux service is so simple that if you need something more custom like custom db setup you are better off declaring the systemd service yourself:
-```
-    systemd.services.miniflux = {
-      wantedBy = [ "multi-user.target" ];
-
-      serviceConfig = {
-        ExecStart = "${pkgs.miniflux}/bin/miniflux";
-        User = "something"
-        EnvironmentFile = "/path/to/config";
-       };
-};
-```
-with exactly the dependencies (on network.target, or something else) that fit your situation.
+This doesn't fix NVENC/NVDEC hardware acceleration
+To fix it you need 
+`DeviceAllow =  [ "char-drm rw" "char-nvidia-frontend rw" "char-nvidia-uvm rw" ];`
+and
+`RestrictAddressFamilies = [ "AF_UNIX" "AF_NETLINK" "AF_INET" "AF_INET6" ];`
