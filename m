@@ -1,21 +1,17 @@
 From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nuclear: 0.6.6 -> 0.6.17
-Date: Thu, 03 Feb 2022 03:18:08 +0000
-Message-ID: <157251.c1028564257@nixpkgs.nixlore.dev>
+Date: Thu, 03 Feb 2022 03:19:45 +0000
+Message-ID: <157251.c1028565068@nixpkgs.nixlore.dev>
 In-Reply-To: <157251@nixpkgs.nixlore.dev>
 References: <157251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157251#issuecomment-1028564257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157251#issuecomment-1028565068
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jakobneufeld There is a nightly release for the AppImage https://github.com/nukeop/nuclear/releases, from 3 days ago, maybe we could see if that one works?
+> OK, I think the only way to continue, is that we build the package from master and then package that. The release 0.6.17 is to old for good NixOS use. Either we wait for a new release 0.6.18 which has all necessary bug fixes to get it working, or we build for master. How should we all continue?
 
-This is the one I tried. It didn't work because of the error I stated before.
-
-> The AUR recipe is just the .deb file + some dependencies, maybe we could try that too:
-
-Already tried it. Complains about missing sqlite.
+I would say having a nuclear nightly separate from the stable one.
