@@ -1,43 +1,42 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "Lyndon Sanche" <lsanche@lyndeno.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pueue: 1.0.4 -> 1.0.6
-Date: Thu, 03 Feb 2022 05:26:52 +0000
-Message-ID: <157944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pueue: 1.0.4 -> 1.0.6
+Date: Thu, 03 Feb 2022 05:26:53 +0000
+Message-ID: <157944.patch.246b211ffa01@nixpkgs.nixlore.dev>
+In-Reply-To: <157944@nixpkgs.nixlore.dev>
+References: <157944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157944/commits/246b211ffa01d639d1d1360a02df0ab996165490
 X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update pueue to latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tested by running ```nix-build /path/to/nixpkgs -A pueue``` and testing basic functionality of ./result/bin/pueue
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157944
-base-commit: 5453d9693bf1067d441370b1d12f0c474936b982
+ pkgs/applications/misc/pueue/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/pueue/default.nix b/pkgs/applications/misc/pueue/default.nix
+index 4771666cc20a..8ee84f2ca0d3 100644
+--- a/pkgs/applications/misc/pueue/default.nix
++++ b/pkgs/applications/misc/pueue/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pueue";
+-  version = "1.0.4";
++  version = "1.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Nukesor";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-tNTKX++LrWwuVGdmAjvBStNYp4p1ai12JwJmozo1GV0=";
++    sha256 = "sha256-xEbmCVZ28CHVvI6tGCQWzMFrmVyCQ2Xmzh2Lz3tGU14=";
+   };
+ 
+-  cargoSha256 = "sha256-t1d8K0v7kHPjH78lYCRCa4pyPCvyQT1kaQtVpoROZIE=";
++  cargoSha256 = "sha256-8g/dNCm5I5/qCAPOGQ9a453DND8LoeSpX9Nb8LwUme4=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
