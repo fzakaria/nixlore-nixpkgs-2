@@ -1,15 +1,15 @@
-From: "Jolg42" <Jolg42@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Prisma 3.9.0
-Date: Thu, 03 Feb 2022 13:33:06 +0000
-Message-ID: <157726.c1028995665@nixpkgs.nixlore.dev>
-In-Reply-To: <157726@nixpkgs.nixlore.dev>
-References: <157726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 3.4.5 -> 3.4.6
+Date: Thu, 03 Feb 2022 13:33:11 +0000
+Message-ID: <157986.c1028995750@nixpkgs.nixlore.dev>
+In-Reply-To: <157986@nixpkgs.nixlore.dev>
+References: <157986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157726#issuecomment-1028995665
-X-GitHub-Login: Jolg42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157986#issuecomment-1028995750
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pimeys I think it would be best to use `3.9.1`
+The process '/usr/bin/git' failed with exit code 1
