@@ -1,28 +1,15 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When using `python.withPackages` overrides are lost.
-Date: Thu, 03 Feb 2022 12:58:39 +0000
-Message-ID: <157958.c1028965016@nixpkgs.nixlore.dev>
-In-Reply-To: <157958@nixpkgs.nixlore.dev>
-References: <157958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Merge pull request #155048 from mweinelt/python2-must-die"
+Date: Thu, 03 Feb 2022 13:01:22 +0000
+Message-ID: <157959.c1028966969@nixpkgs.nixlore.dev>
+In-Reply-To: <157959@nixpkgs.nixlore.dev>
+References: <157959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157958#issuecomment-1028965016
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#issuecomment-1028966969
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One can ask the question whether it should.
-
-Not really clear to me, tbh. One could argue that you shouldn't use `pkgs` once you finalized with `withPackages`.
-
-For now I as a workaround I just overwrite `pkgs`
-
-```
-python =
-      let
-        withPackages = python.withPackages (pythonPkgs: with pythonPkgs; [...]);
-      in
-      withPackages
-        // { inherit (python) pkgs; };
-```
+We should stop treating the harmful situation that we tolerate software systems needing constant changes as desirable.
