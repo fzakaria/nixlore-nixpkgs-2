@@ -1,44 +1,83 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aiooncue: init at 0.3.2
-Date: Thu, 03 Feb 2022 08:49:37 +0000
-Message-ID: <157956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aiooncue: init at 0.3.2
+Date: Thu, 03 Feb 2022 08:49:38 +0000
+Message-ID: <157956.patch.e4a506d6997e@nixpkgs.nixlore.dev>
+In-Reply-To: <157956@nixpkgs.nixlore.dev>
+References: <157956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157956/commits/e4a506d6997ea653a4debb165232d8205d5cd1ab
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Module to interact with the Kohler Oncue AP
-
-https://github.com/bdraco/aiooncue
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157956
-base-commit: cd1daa018aa17873e0dc6df16a2b26df3595e950
+ .../python-modules/aiooncue/default.nix       | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiooncue/default.nix
+
+diff --git a/pkgs/development/python-modules/aiooncue/default.nix b/pkgs/development/python-modules/aiooncue/default.nix
+new file mode 100644
+index 000000000000..f1d71e77d4bb
+--- /dev/null
++++ b/pkgs/development/python-modules/aiooncue/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "aiooncue";
++  version = "0.3.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "bdraco";
++    repo = pname;
++    rev = version;
++    hash = "sha256-6GnXuYpggUMisfeOnl52xvWFIZRV+oCwsFKAjPwscTU=";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  # Module doesn't have tests
++  doCheck = false;
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace '"pytest-runner",' ""
++  '';
++
++  pythonImportsCheck = [
++    "aiooncue"
++  ];
++
++  meta = with lib; {
++    description = "Module to interact with the Kohler Oncue API";
++    homepage = "https://github.com/bdraco/aiooncue";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 57b9284e1d49..c6f97ad70ba9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -362,6 +362,8 @@ in {
+ 
+   aionotion = callPackage ../development/python-modules/aionotion { };
+ 
++  aiooncue = callPackage ../development/python-modules/aiooncue { };
++
+   aiopg = callPackage ../development/python-modules/aiopg { };
+ 
+   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
