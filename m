@@ -1,36 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.prettytable: 3.2.0 -> 3.3.0
-Date: Thu, 03 Feb 2022 00:41:49 +0000
-Message-ID: <157922.patch.2f24485af9bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.prompt-toolkit: 3.0.28 -> 3.0.30
+Date: Thu, 03 Feb 2022 00:41:50 +0000
+Message-ID: <157922.patch.9474e4e8ee0c@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/2f24485af9bce62cc994db139538965e86db3cef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/9474e4e8ee0c2416607fb494af2f1f02b7fdb985
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/prettytable/default.nix | 4 ++--
+ pkgs/development/python-modules/prompt-toolkit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/prettytable/default.nix b/pkgs/development/python-modules/prettytable/default.nix
-index 7c4afe4a7284..21e7a455da88 100644
---- a/pkgs/development/python-modules/prettytable/default.nix
-+++ b/pkgs/development/python-modules/prettytable/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/prompt-toolkit/default.nix b/pkgs/development/python-modules/prompt-toolkit/default.nix
+index be90726e189b..02b188d2fdaa 100644
+--- a/pkgs/development/python-modules/prompt-toolkit/default.nix
++++ b/pkgs/development/python-modules/prompt-toolkit/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "prettytable";
--  version = "3.2.0";
-+  version = "3.3.0";
+   pname = "prompt-toolkit";
+-  version = "3.0.28";
++  version = "3.0.30";
+   format = "setuptools";
  
+   disabled = pythonOlder "3.6";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-rn2WxkEAVD3GFmK0CijzsDwPlKUD7RIcb8ongsWBb4E=";
-+    sha256 = "sha256-EY61T9J5QEm4EIk2U7IJUjSd9tO8F2Tn+s2KGAZPqbA=";
+     pname = "prompt_toolkit";
+     inherit version;
+-    sha256 = "sha256-nxzRax6GwpaPJRnX+zHdnWaZFvUVYSwmnRTp7VK1FlA=";
++    sha256 = "sha256-hZsoPFC95F9fl4Kfd6RnTRwfzYhTk2Txsoo3gFz9icA=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   propagatedBuildInputs = [
