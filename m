@@ -1,42 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.python-homewizard-energy: 1.0.3 -> 1.1.0
-Date: Thu, 03 Feb 2022 00:42:44 +0000
-Message-ID: <157922.patch.9535e48823c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.python-json-logger: 2.0.2 -> 2.0.4
+Date: Thu, 03 Feb 2022 00:42:45 +0000
+Message-ID: <157922.patch.ff803486b19b@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/9535e48823c41e51bc84b6946f9fa81b8f2e2c95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/ff803486b19b8ed4744ee7368c27c1c20d0efb7d
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-homewizard-energy/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/python-json-logger/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index 9a13960090af..7169c0560818 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/python-json-logger/default.nix b/pkgs/development/python-modules/python-json-logger/default.nix
+index 02768431197d..33b414018182 100644
+--- a/pkgs/development/python-modules/python-json-logger/default.nix
++++ b/pkgs/development/python-modules/python-json-logger/default.nix
+@@ -6,13 +6,13 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "python-homewizard-energy";
--  version = "1.0.3";
-+  version = "1.1.0";
-   format = "pyproject";
+-  version = "2.0.2";
++  version = "2.0.4";
+   pname = "python-json-logger";
+   disabled = isPy27;
  
-   disabled = pythonOlder "3.9";
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "DCSBL";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-ioISqRFZZCojTJ/KYS8QUtoEpBNOPqY9lC9NFbZyh5A=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-D+WgAsH5CaAIw/lYMUd191f/9EGLvM93qB+b2/XULD8=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "202a4f29901a4b8002a6d1b958407eeb2dd1d83c18b18b816f5b64476dde9096";
++    sha256 = "sha256-dk12IXX5n8xGML1IU7CWMqy2CmIkrLJ84IzXDwsbgb0=";
    };
  
-   nativeBuildInputs = [
+   checkInputs = [ nose ];
