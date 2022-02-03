@@ -1,41 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.perfplot: 0.10.1 -> 0.10.2
-Date: Thu, 03 Feb 2022 00:41:33 +0000
-Message-ID: <157922.patch.8112f0369d92@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.persisting-theory: 0.2.1 -> 1.0
+Date: Thu, 03 Feb 2022 00:41:34 +0000
+Message-ID: <157922.patch.3b837c9ff301@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/8112f0369d924be4e78c6c1562f8d8fcbbcb5774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/3b837c9ff3018cd415475517fd90e6c75a48c4ea
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/perfplot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/persisting-theory/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/perfplot/default.nix b/pkgs/development/python-modules/perfplot/default.nix
-index a2bb6baec969..1c8cdf4421bf 100644
---- a/pkgs/development/python-modules/perfplot/default.nix
-+++ b/pkgs/development/python-modules/perfplot/default.nix
-@@ -14,15 +14,15 @@
+diff --git a/pkgs/development/python-modules/persisting-theory/default.nix b/pkgs/development/python-modules/persisting-theory/default.nix
+index 6859b6264a8f..d62688e493fa 100644
+--- a/pkgs/development/python-modules/persisting-theory/default.nix
++++ b/pkgs/development/python-modules/persisting-theory/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "perfplot";
--  version = "0.10.1";
-+  version = "0.10.2";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+   pname = "persisting-theory";
+-  version = "0.2.1";
++  version = "1.0";
  
-   src = fetchFromGitHub {
-     owner = "nschloe";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-5qZolEJWjhqk1JakcGBWZ1hxeP1cLqcB7IZ3ufjOC/o=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-bu6eYQukhLE8sLkS3PbqTgXOqJFXJYXTcXAhmjaq48g=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "02hcg7js23yjyw6gwxqzvyv2b1wfjrypk98cfxfgf7s8iz67vzq0";
++    sha256 = "sha256-D4QPoiJHvKpRQJTafzsmxgI1lCmrEtLNiL4GtJozYpA=";
    };
  
-   nativeBuildInputs = [
+   checkInputs = [ nose ];
