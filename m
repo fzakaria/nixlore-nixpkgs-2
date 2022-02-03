@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zombiezen" <zombiezen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.faraday-plugins: 1.5.10 -> 1.6.0
-Date: Thu, 03 Feb 2022 22:41:22 +0000
-Message-ID: <158055.c1029468931@nixpkgs.nixlore.dev>
-In-Reply-To: <158055@nixpkgs.nixlore.dev>
-References: <158055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python2Packages.cryptography: include missing patch file
+Date: Thu, 03 Feb 2022 22:42:29 +0000
+Message-ID: <157733.r872496591@nixpkgs.nixlore.dev>
+In-Reply-To: <157733@nixpkgs.nixlore.dev>
+References: <157733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158055#issuecomment-1029468931
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157733#pullrequestreview-872496591
+X-GitHub-Login: zombiezen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Just hit this myself, would love to get this merged in.
 
-- faraday-agent-dispatcher
-- faraday-cli
-- python310Packages.faraday-plugins
-- python39Packages.faraday-plugins
+Reviewed-by: zombiezen <zombiezen@users.noreply.github.com>
