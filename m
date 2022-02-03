@@ -1,15 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.0.0-rc11 -> 1.0.0-rc12
-Date: Thu, 03 Feb 2022 08:12:15 +0000
-Message-ID: <157929.merged.1643875935@nixpkgs.nixlore.dev>
-In-Reply-To: <157929@nixpkgs.nixlore.dev>
-References: <157929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aurorapy: init at 0.2.6
+Date: Thu, 03 Feb 2022 08:12:57 +0000
+Message-ID: <157952.c1028709517@nixpkgs.nixlore.dev>
+In-Reply-To: <157952@nixpkgs.nixlore.dev>
+References: <157952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157929
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157952#issuecomment-1028709517
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d85b1e03a525efe9163f31781beda1696d09003.
+Result of `nixpkgs-review pr 157952` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.aurora_abb_powerone
+- python310Packages.aurorapy
+- python39Packages.aurorapy
