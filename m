@@ -1,15 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yt-dlp: 2022.1.21 -> 2022.2.3
-Date: Thu, 03 Feb 2022 22:38:08 +0000
-Message-ID: <158040.c1029466896@nixpkgs.nixlore.dev>
+Date: Thu, 03 Feb 2022 22:38:12 +0000
+Message-ID: <158040.r872493511@nixpkgs.nixlore.dev>
 In-Reply-To: <158040@nixpkgs.nixlore.dev>
 References: <158040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158040#issuecomment-1029466896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158040#pullrequestreview-872493511
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on x86_64-linux. Works for me.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
