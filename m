@@ -1,41 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/connman: error in definition for option systemd.services.connman-vpn.before
-Date: Thu, 03 Feb 2022 16:49:00 +0000
-Message-ID: <158006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.33-108 -> 2.33-117
+Date: Thu, 03 Feb 2022 16:52:33 +0000
+Message-ID: <157742.c1029192033@nixpkgs.nixlore.dev>
+In-Reply-To: <157742@nixpkgs.nixlore.dev>
+References: <157742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158006
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157742#issuecomment-1029192033
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+looks like ofborg timed out
 
-With `services.connman.enable = true` the nixos system fails to build, with the following message:
-```console
-# nixos-rebuild boot
-building Nix...
-building the system configuration...
-error: A definition for option `systemd.services.connman-vpn.before.[definition 1-entry 1]' is not of type `string matching the pattern [a-zA-Z0-9@%:_.\-]+[.](service|socket|device|mount|automount|swap|target|path|timer|scope|slice)'. Definition values:
-       - In `/alt/nixpkgs-channels/nixos/modules/services/networking/connman.nix': "connman"
-(use '--show-trace' to show detailed location information)
-```
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.16.3, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.1`
- - channels(root): `"nixos-22.05pre350838.554d2d8aa25"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/158006
+@ofborg build stdenv
