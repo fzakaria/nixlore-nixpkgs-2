@@ -1,36 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.pep8-naming: 0.13.0 -> 0.13.1
-Date: Thu, 03 Feb 2022 00:41:32 +0000
-Message-ID: <157922.patch.e6f777d60f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.perfplot: 0.10.1 -> 0.10.2
+Date: Thu, 03 Feb 2022 00:41:33 +0000
+Message-ID: <157922.patch.8112f0369d92@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/e6f777d60f8c3a656458ae21382c657a1c763b96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/8112f0369d924be4e78c6c1562f8d8fcbbcb5774
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pep8-naming/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/perfplot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pep8-naming/default.nix b/pkgs/development/python-modules/pep8-naming/default.nix
-index 8c386dde9a3a..248961d7f040 100644
---- a/pkgs/development/python-modules/pep8-naming/default.nix
-+++ b/pkgs/development/python-modules/pep8-naming/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/perfplot/default.nix b/pkgs/development/python-modules/perfplot/default.nix
+index a2bb6baec969..1c8cdf4421bf 100644
+--- a/pkgs/development/python-modules/perfplot/default.nix
++++ b/pkgs/development/python-modules/perfplot/default.nix
+@@ -14,15 +14,15 @@
  
  buildPythonPackage rec {
-   pname = "pep8-naming";
--  version = "0.13.0";
-+  version = "0.13.1";
+   pname = "perfplot";
+-  version = "0.10.1";
++  version = "0.10.2";
+   format = "pyproject";
+   disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-nzjm3Phnoft61H9f9ywN2uVEps9k6592ALezwLtZgLU=";
-+    sha256 = "sha256-Ovd82qnHll98haVs1Xk1RVPJu9P98weKd28S21TdaUQ=";
+   src = fetchFromGitHub {
+     owner = "nschloe";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-5qZolEJWjhqk1JakcGBWZ1hxeP1cLqcB7IZ3ufjOC/o=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-bu6eYQukhLE8sLkS3PbqTgXOqJFXJYXTcXAhmjaq48g=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
