@@ -1,17 +1,21 @@
-From: "isker" <isker@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Invidious: startup fails with local database due to auth failures
-Date: Thu, 03 Feb 2022 04:07:28 +0000
-Message-ID: <157361.c1028582847@nixpkgs.nixlore.dev>
-In-Reply-To: <157361@nixpkgs.nixlore.dev>
-References: <157361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] collectd: disable xen plugin after xen was marked as insecure.
+Date: Thu, 03 Feb 2022 04:59:16 +0000
+Message-ID: <157292.r871365098@nixpkgs.nixlore.dev>
+In-Reply-To: <157292@nixpkgs.nixlore.dev>
+References: <157292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157361#issuecomment-1028582847
-X-GitHub-Login: isker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157292#pullrequestreview-871365098
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tilpner you're right.  I manually started `nscd.service` and everything works with the stable version of this package.
+Approved.
 
-Welp.
+I'm eager to see this merged since it's currently causing nixos-upgrade to fail on one of my machines. I tried enabling only the plugins I used, but the build failed and I didn't investigate too much further.
+
+Removing the `xencpu` from the list of plugins that are known makes it slightly harder for someone who relies on this plugin to build collectd with xencpu support (nixpkgs won't automatically provide the dependency). I'm personally ok with this, since xen isn't as relevant as it once was, but I'm lightly concerned that we're breaking someone's workflow.
+
+Reviewed-by: thefloweringash <thefloweringash@users.noreply.github.com>
