@@ -1,22 +1,46 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: screen unlocking broken by recent pam changes (in most lockers)
-Date: Thu, 03 Feb 2022 19:08:16 +0000
-Message-ID: <157112.c1029310044@nixpkgs.nixlore.dev>
-In-Reply-To: <157112@nixpkgs.nixlore.dev>
-References: <157112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btdu: init at 0.3.1
+Date: Thu, 03 Feb 2022 20:14:40 +0000
+Message-ID: <157197.rc798932997@nixpkgs.nixlore.dev>
+In-Reply-To: <157197.rc798009940@nixpkgs.nixlore.dev>
+References: <157197@nixpkgs.nixlore.dev> <157197.rc798009940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157112#issuecomment-1029310044
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157197#discussion_r798932997
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (...) The best way now should be simply to update, without any explicit fixes. (typical version in my last post)
+> diff --git a/pkgs/tools/misc/btdu/default.nix b/pkgs/tools/misc/btdu/default.nix
+> @@ -40,7 +40,8 @@ stdenv.mkDerivation rec {
+>      '';
+>  
+>  
+> -    nativeBuildInputs = [ ldc dub gdc dtools dmd ncurses ];
+> +    nativeBuildInputs = [ dub gdc dmd ];
 
-I've done that, to no avail. Currently at commit `554d2d8aa25b6e583575459c297ec23750adb6cb`.
-
->  @x10an14: what do you mean by "this fix"?  (...)
->> I found https://github.com/NixOS/nixpkgs/issues/143365 which helped fix it for me.
-
-Now I no longer can, ref: https://github.com/NixOS/nixpkgs/issues/158025
+this builds for me
+```diff
+diff --git a/pkgs/tools/misc/btdu/default.nix b/pkgs/tools/misc/btdu/default.nix
+index c983fd13216..fb0d5090ad5 100644
+--- a/pkgs/tools/misc/btdu/default.nix
++++ b/pkgs/tools/misc/btdu/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, lib, fetchurl, dub, ncurses, dmd, gdc }:
++{stdenv, lib, fetchurl, dub, ncurses, ldc, zlib }:
+ 
+ let
+     _d_ae_ver              = "0.0.3100";
+@@ -40,8 +40,8 @@ stdenv.mkDerivation rec {
+     '';
+ 
+ 
+-    nativeBuildInputs = [ dub gdc dmd ];
+-    buildInputs = [ ncurses ];
++    nativeBuildInputs = [ dub ldc ];
++    buildInputs = [ ncurses zlib ];
+ 
+     configurePhase = ''
+       mkdir home
+```
