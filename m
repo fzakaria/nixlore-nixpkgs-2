@@ -1,26 +1,16 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Merge pull request #155048 from mweinelt/python2-must-die"
-Date: Thu, 03 Feb 2022 10:45:06 +0000
-Message-ID: <157959.rc798435249@nixpkgs.nixlore.dev>
-In-Reply-To: <157959.rc798408437@nixpkgs.nixlore.dev>
-References: <157959@nixpkgs.nixlore.dev> <157959.rc798408437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obconf: Re-init at unstable-2015-02-13
+Date: Thu, 03 Feb 2022 10:45:22 +0000
+Message-ID: <157868.c1028855080@nixpkgs.nixlore.dev>
+In-Reply-To: <157868@nixpkgs.nixlore.dev>
+References: <157868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#discussion_r798435249
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157868#issuecomment-1028855080
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-> @@ -62,6 +62,12 @@ lib.makeScope pkgs.newScope (self: with self; {
->      autoreconfHook = pkgs.autoreconfHook269;
->    };
->  
-> +  vte = callPackage ./desktop/vte { };
-> +
-> +#### BINDINGS
-> +
-> +  libglademm = callPackage ./bindings/libglademm { };
-
-This is curious, I reverted the merge commit, maybe something went wrong.
+Hm, I just tried on an Ubuntu machine and works fine for me.
+Do you have the Openbox WM installed on the machine where you saw the failure?
