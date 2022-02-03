@@ -1,54 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.pybind11: 2.9.2 -> 2.10.0
-Date: Thu, 03 Feb 2022 00:41:59 +0000
-Message-ID: <157922.patch.d56099351e0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.pycairo: 1.20.1 -> 1.21.0
+Date: Thu, 03 Feb 2022 00:42:00 +0000
+Message-ID: <157922.patch.aa4d4b610ba2@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/d56099351e0dbb7a4b1912415832990b31696f5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/aa4d4b610ba284d2438b66f1a021b6180975403d
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybind11/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pycairo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index 9333055ccdc3..cf6bfd672169 100644
---- a/pkgs/development/python-modules/pybind11/default.nix
-+++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -8,18 +8,20 @@
- , python
- , catch
- , numpy
-+, pytest-timeout
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/pycairo/default.nix b/pkgs/development/python-modules/pycairo/default.nix
+index 85edbdb29b44..d58dd9b333c2 100644
+--- a/pkgs/development/python-modules/pycairo/default.nix
++++ b/pkgs/development/python-modules/pycairo/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pybind11";
--  version = "2.9.2";
-+  version = "2.10.0";
-+  format = "pyproject";
+   pname = "pycairo";
+-  version = "1.20.1";
++  version = "1.21.0";
  
+   disabled = pythonOlder "3.6";
+ 
+@@ -21,8 +21,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "pybind";
-     repo = pname;
+     owner = "pygobject";
+     repo = "pycairo";
 -    rev = "v${version}";
--    hash = "sha256-O3bkexUBa+gfiJEM6KSR8y/iVqHqlCFmz/9EghxdIpw=";
+-    sha256 = "09aisph7ycgb4xi2xglvrn59i3cyqms8jbb876cl9763g7yqbcr6";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-/X8DZPFsNrKGbhjZ1GFOj17/NU6p4R+saCW3pLKVNeA=";
++    sha256 = "sha256-cwkGN5O15DduCLkFWeh8DPO4lY64iIlCQaUsCBKB8Mw=";
    };
  
-   nativeBuildInputs = [ cmake ];
-@@ -49,6 +51,7 @@ buildPythonPackage rec {
-   checkInputs = [
-     catch
-     numpy
-+    pytest-timeout
-     pytestCheckHook
-   ];
- 
+   nativeBuildInputs = [
