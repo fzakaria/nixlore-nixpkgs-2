@@ -1,62 +1,42 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bootstrap linux mixes crt1 from bootstrap libc and libc.so.6 from new libc, sometimes fails linking
-Date: Thu, 03 Feb 2022 21:07:57 +0000
-Message-ID: <158042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.brotli: Fix fetch hash
+Date: Thu, 03 Feb 2022 21:11:04 +0000
+Message-ID: <158043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158042
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158043
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The best way to show the problem is to try to build current nixpkgs against glibc.2.35, patch:
-- ~~[0001-glibc-2.33-2.35.patch.txt](https://github.com/NixOS/nixpkgs/files/7998198/0001-glibc-2.33-2.35.patch.txt)~~ 
-- ~~[v2-0001-glibc-2.33-2.35.patch.txt](https://github.com/NixOS/nixpkgs/files/8052200/v2-0001-glibc-2.33-2.35.patch.txt)~~
-- [v3-0001-glibc-2.33-2.35.patch.txt](https://github.com/NixOS/nixpkgs/files/8052388/v3-0001-glibc-2.33-2.35.patch.txt)
+###### Motivation for this change
+This package cannot build, because its sources cannot be fetched due to hash-mismatch, because #130040 changed git fetches such that the result of the fetch has different contents.
 
+Build-substitution is currently masking much of the impact of this -- the result of the old git fetch from before #130040 is still cached & being used by hash-lookup in normal builders that use the default `cache.nixos.org` build cache.  It's just builders that don't use substitution or that use a build cache established after #130040 that cannot currently build `python3Packages.brotli`.
 
+###### Things done
 
-It fails to build simplest program as:
-
-```
-$ nix build -f. lv -L --max-jobs 1
-expand-response-params> unpacking sources
-expand-response-params> patching sources
-expand-response-params> configuring
-expand-response-params> no configure script, doing nothing
-expand-response-params> building
-expand-response-params> /nix/store/w2x0imn84ckw6y83p72rigj3h5ymmwll-binutils-2.35.2/bin/ld: /nix/store/p4s4jf7aq6v6z9iazll1aiqwb34aqxq9-bootstrap-tools/lib/crt1.o: in function `_start':
-expand-response-params> /build/glibc-2.27/csu/../sysdeps/x86_64/start.S:101: undefined reference to `__libc_csu_fini'
-expand-response-params> /nix/store/w2x0imn84ckw6y83p72rigj3h5ymmwll-binutils-2.35.2/bin/ld: /build/glibc-2.27/csu/../sysdeps/x86_64/start.S:102: undefined reference to `__libc_csu_init'
-expand-response-params> collect2: error: ld returned 1 exit status
-```
-
-If I add a bit of debugging it becomes more clear where mismatch comes from:
-
-```diff
---- a/pkgs/build-support/expand-response-params/default.nix
-+++ b/pkgs/build-support/expand-response-params/default.nix
-@@ -10,7 +10,8 @@ stdenv.mkDerivation {
-     src=$PWD
-   '';
-   buildPhase = ''
--    NIX_CC_USE_RESPONSE_FILE=0 "$CC" -std=c99 -O3 -o "expand-response-params" expand-response-params.c
-+    export NIX_DEBUG=1
-+    NIX_CC_USE_RESPONSE_FILE=0 "$CC" -std=c99 -O3 -o "expand-response-params" expand-response-params.c -Wl,--verbose
-   '';
-   installPhase = ''
-     mkdir -p $prefix/bin
-```
-
-```
-$ nb --max-jobs 1 -L lv |& grep -P '(crt1|libc[.]so).*succeed'
-expand-response-params> attempt to open /nix/store/i3ibpx67yncp4w4mpkf5pwvjjsd0aqln-bootstrap-tools/lib/crt1.o succeeded
-expand-response-params> attempt to open /nix/store/bf7l4af8rrfy1s17af4j2az0khlp5rw0-glibc-2.35/lib/libc.so succeeded
-expand-response-params> attempt to open /nix/store/bf7l4af8rrfy1s17af4j2az0khlp5rw0-glibc-2.35/lib/libc.so.6 succeeded
-```
-
-My theory is that it was not visible before because until `glibc-2.35` `crt1.o` did not change much. But upstream https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=035c012e32c11e84d64905efaf55e74f704d3668 change made it visible.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/158042
+GitHub: https://github.com/NixOS/nixpkgs/pull/158043
+base-commit: b00ecd5e3d4610fb61777ba7c0fe6a1da2b30cb6
