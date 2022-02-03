@@ -1,20 +1,32 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdt-language-server: init at 1.8.0
-Date: Mon, 24 Jan 2022 20:49:24 +0000
-Message-ID: <99330.c1020533890@nixpkgs.nixlore.dev>
-In-Reply-To: <99330@nixpkgs.nixlore.dev>
-References: <99330@nixpkgs.nixlore.dev>
+Date: Thu, 03 Feb 2022 22:28:27 +0000
+Message-ID: <99330.rc799021629@nixpkgs.nixlore.dev>
+In-Reply-To: <99330.patch.0202ad1ef92e@nixpkgs.nixlore.dev>
+References: <99330@nixpkgs.nixlore.dev> <99330.patch.0202ad1ef92e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#issuecomment-1020533890
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r799021629
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to run this PR is causing nothing to actually get built for me. That said:
+> diff --git a/pkgs/development/tools/jdt-language-server/default.nix b/pkgs/development/tools/jdt-language-server/default.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +
+> +  installPhase =
+> +    let
+> +      # The application ships with config directories for linux and mac
+> +      configDir = if stdenv.isDarwin then "config_mac" else "config_linux";
+> +      # The application will store it's data here. Note especially the escaping so
+> +      # that the env vars are interpreted at runtime and not during installPhase.
+> +      runtimePath = "\\\${XDG_CACHE_HOME:-\\$HOME/.cache}/jdt-language-server";
+
+Creating a runtime path is unnecessary.
+The following flag should be enough to prevent jdtls from writing to the nix store:
 
 ```
-$ nix-build $NIXPKGS -A jdt-language-server
-/nix/store/gpam4yj0dg9dzd0jy371q0gjd89w9ny9-jdt-language-server-1.7.0
+-Dosgi.sharedConfiguration.area.readOnly=true
 ```
