@@ -1,41 +1,20 @@
-From: "midchildan" <git@midchildan.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ngtcp2: make jemalloc optional and disable by default
-Date: Thu, 03 Feb 2022 17:03:53 +0000
-Message-ID: <158008.patch.db694ca48b11@nixpkgs.nixlore.dev>
-In-Reply-To: <158008@nixpkgs.nixlore.dev>
-References: <158008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] gocyclo: 2015-02-08 -> 0.4.0
+Date: Thu, 03 Feb 2022 17:05:36 +0000
+Message-ID: <158009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158008/commits/db694ca48b118f1835e333b88bcc51317682e768
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158009
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ngtcp2/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #157227.
 
-diff --git a/pkgs/development/libraries/ngtcp2/default.nix b/pkgs/development/libraries/ngtcp2/default.nix
-index 78d73f51e174..650516d360cf 100644
---- a/pkgs/development/libraries/ngtcp2/default.nix
-+++ b/pkgs/development/libraries/ngtcp2/default.nix
-@@ -1,7 +1,8 @@
- { lib, stdenv, fetchFromGitHub
- , autoreconfHook, pkg-config
- , cunit, file, ncurses
--, jemalloc, libev, nghttp3, quictls
-+, libev, nghttp3, quictls
-+, withJemalloc ? false, jemalloc
- }:
- 
- stdenv.mkDerivation rec {
-@@ -16,7 +17,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config file ];
--  buildInputs = [ jemalloc libev nghttp3 quictls ];
-+  buildInputs = [ libev nghttp3 quictls ] ++ lib.optional withJemalloc jemalloc;
-   checkInputs = [ cunit ncurses ];
- 
-   preConfigure = ''
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158009
+base-commit: 895c42edf4cd44b8bd9627c2402026014281bf51
