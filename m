@@ -1,20 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rtsp-to-webrtc: init at 0.5.0
-Date: Thu, 03 Feb 2022 18:02:55 +0000
-Message-ID: <158012.c1029256488@nixpkgs.nixlore.dev>
-In-Reply-To: <158012@nixpkgs.nixlore.dev>
-References: <158012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyshp: 2.1.3 -> 2.2.0
+Date: Thu, 03 Feb 2022 18:04:48 +0000
+Message-ID: <157992.r872227254@nixpkgs.nixlore.dev>
+In-Reply-To: <157992@nixpkgs.nixlore.dev>
+References: <157992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158012#issuecomment-1029256488
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157992#pullrequestreview-872227254
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM
 
-- python310Packages.rtsp-to-webrtc
-- python39Packages.rtsp-to-webrtc
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/157992
+
+2 packages marked as broken and skipped:
+python310Packages.basemap python39Packages.basemap
+
+1 package failed to build:
+python310Packages.cartopy
+
+4 packages built:
+python310Packages.pyshp python39Packages.cartopy python39Packages.pyshp visidata
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
