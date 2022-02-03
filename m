@@ -1,33 +1,41 @@
 From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] vscode-extensions.baccata.scaladex-search: 0.0.1 -> 0.2.0
-Date: Thu, 03 Feb 2022 03:48:05 +0000
-Message-ID: <157935.patch.3a7d340da661@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] vscode-extensions.silvenon.mdx: init at 0.1.0
+Date: Thu, 03 Feb 2022 03:48:06 +0000
+Message-ID: <157935.patch.a9f676eb6c53@nixpkgs.nixlore.dev>
 In-Reply-To: <157935@nixpkgs.nixlore.dev>
 References: <157935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157935/commits/3a7d340da661efa30c32820d98ed7e0ca5b59ace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157935/commits/a9f676eb6c536c7f7a43ea525cb74efa02e28e26
 X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index c5ea1082ec53..619b1cbf22b4 100644
+index 619b1cbf22b4..3fcbcc286079 100644
 --- a/pkgs/misc/vscode-extensions/default.nix
 +++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -275,8 +275,8 @@ let
-         mktplcRef = {
-           name = "scaladex-search";
-           publisher = "baccata";
--          version = "0.0.1";
--          sha256 = "1y8p4rr8qq5ng52g4pbx8ayq04gi2869wrx68k69rl7ga7bzcyp9";
-+          version = "0.2.0";
-+          sha256 = "0xbikwlrascmn9nzyl4fxb2ql1dczd00ragp30a3yv8bax173bnz";
+@@ -1603,6 +1603,18 @@ let
          };
-         meta = {
-           license = lib.licenses.asl20;
+       };
+ 
++      silvenon.mdx = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "mdx";
++          publisher = "silvenon";
++          version = "0.1.0";
++          sha256 = "1mzsqgv0zdlj886kh1yx1zr966yc8hqwmiqrb1532xbmgyy6adz3";
++        };
++        meta = {
++          license = lib.licenses.mit;
++        };
++      };
++
+       skyapps.fish-vscode = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "fish-vscode";
