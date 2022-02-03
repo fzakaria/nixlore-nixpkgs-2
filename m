@@ -1,29 +1,19 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "wpcarro" <wpcarro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/test-driver: semantic keys
-Date: Thu, 03 Feb 2022 19:52:19 +0000
-Message-ID: <158031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/self-deploy: make systemd dependency conditional
+Date: Thu, 03 Feb 2022 19:56:24 +0000
+Message-ID: <158032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158031
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158032
+X-GitHub-Login: wpcarro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may be a bit silly, but it's also something we could totally do if we want to. Currently, we use strings for `machine.send_key`, which are directly dumped into the QEMU command line. If you mess up here (wrong name for something, etc), you get a weird and hard-to-debug failure. 
+As recommended in the discussion at #157883 
 
-The proposed change here is to add objects in scope for either all keys or only "special" keys, and a way to combine them (either via `-` or `.`). Example
-
-```
-# old:
-machine.send_key("ctrl-alt-t")
-# either:
-machine.send_key(ctrl-alt-t)
-# or:
-machine.send_key(ctrl.alt.t)
-```
-
-This would allow us to fail earlier, resulting in an error when checking the script when you write something like `machine.send_key(control.alt.t)` instead of failing really late, making the debugging experience better.
+@tazjin @sternenseemann @lambdadog
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/158031
+GitHub: https://github.com/NixOS/nixpkgs/pull/158032
+base-commit: 5c4a3c49e9e3f6d904f05f68224c9ed701fb8f9a
