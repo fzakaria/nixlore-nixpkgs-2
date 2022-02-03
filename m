@@ -1,38 +1,34 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/k3s: remove stale test reference
-Date: Thu, 03 Feb 2022 05:03:37 +0000
-Message-ID: <157943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/k3s: remove stale test reference
+Date: Thu, 03 Feb 2022 05:03:38 +0000
+Message-ID: <157943.patch.b66e89c4933e@nixpkgs.nixlore.dev>
+In-Reply-To: <157943@nixpkgs.nixlore.dev>
+References: <157943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157943/commits/b66e89c4933e54ea4daf1337a339b7c2717fdb51
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/142706 renamed this test, but the old 'k3s' one wasn't removed from all-tests.
+https://github.com/NixOS/nixpkgs/pull/142706 renamed this test, but the
+old 'k3s' one wasn't removed from all-tests.
 
 Fix that.
-
-
-###### Things done
-
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-
-Tested via:
-
-```
-$ nix-build -A nixosTests.k3s-single-node
-$ nix-build -A nixosTests.k3s-single-node-docker
-```
-
-and verified both passed on my machine.
-
-ty for the pointer on the other issue @zowoq, much appreciated!
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157943
-base-commit: 09ca0f5a50ed9d91e2612a1ad467bf6f10d3cd63
+ nixos/tests/all-tests.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index b75cbf4d10b9..e49d7e9ab379 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -237,7 +237,6 @@ in
+   jibri = handleTest ./jibri.nix {};
+   jirafeau = handleTest ./jirafeau.nix {};
+   jitsi-meet = handleTest ./jitsi-meet.nix {};
+-  k3s = handleTest ./k3s.nix {};
+   k3s-single-node = handleTest ./k3s-single-node.nix {};
+   k3s-single-node-docker = handleTest ./k3s-single-node-docker.nix {};
+   kafka = handleTest ./kafka.nix {};
