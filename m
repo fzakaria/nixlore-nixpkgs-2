@@ -1,15 +1,19 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbgpd: 6.8p0 -> 7.2
-Date: Thu, 03 Feb 2022 15:26:46 +0000
-Message-ID: <154986.r872006325@nixpkgs.nixlore.dev>
-In-Reply-To: <154986@nixpkgs.nixlore.dev>
-References: <154986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypoint: 0.4.1 -> 0.7.1
+Date: Thu, 03 Feb 2022 16:12:32 +0000
+Message-ID: <155027.c1029151159@nixpkgs.nixlore.dev>
+In-Reply-To: <155027@nixpkgs.nixlore.dev>
+References: <155027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154986#pullrequestreview-872006325
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155027#issuecomment-1029151159
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of using two Github sources as inputs, one can just use the upstream provided tarball, thereby avoiding the dependency on autotools. The diff in #156734 was using it just fine.
+Result of `nixpkgs-review pr 155027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- waypoint
