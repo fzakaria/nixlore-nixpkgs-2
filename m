@@ -1,24 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "adryd325" <adryd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-small: prune more obsolete software
-Date: Thu, 03 Feb 2022 00:12:59 +0000
-Message-ID: <157886.rc798117707@nixpkgs.nixlore.dev>
-In-Reply-To: <157886.rc797988097@nixpkgs.nixlore.dev>
-References: <157886@nixpkgs.nixlore.dev> <157886.rc797988097@nixpkgs.nixlore.dev>
+Subject: Re: "sys-kernel-debug.mount" fails when running `nixos-rebuild switch` in a Proxmox LXC
+Date: Thu, 03 Feb 2022 00:14:14 +0000
+Message-ID: <157918.c1028479229@nixpkgs.nixlore.dev>
+In-Reply-To: <157918@nixpkgs.nixlore.dev>
+References: <157918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157886#discussion_r798117707
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157918#issuecomment-1028479229
+X-GitHub-Login: adryd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
-> @@ -33,20 +33,17 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
->    classpath = linux;
->    cmake = all;
->    coreutils = all;
-> -  cpio = all;
+Some extra info
+nesting is enabled for the lxc in proxmox settings
 
-These assumptions are based upon https://www.gnu.org/software/cpio/
+![image](https://user-images.githubusercontent.com/48024900/152259249-d307cb02-d68d-4b84-ae93-34ae5a087d42.png)
 
-I haven't actually heard of the tool before today.
+and I'm using pve 7.0-13 as the host
