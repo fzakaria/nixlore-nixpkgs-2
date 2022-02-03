@@ -1,40 +1,51 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kclock: integrate with dbus
-Date: Thu, 03 Feb 2022 18:11:42 +0000
-Message-ID: <158015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kclock: integrate with dbus
+Date: Thu, 03 Feb 2022 18:11:43 +0000
+Message-ID: <158015.patch.e21874098dd0@nixpkgs.nixlore.dev>
+In-Reply-To: <158015@nixpkgs.nixlore.dev>
+References: <158015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158015/commits/e21874098dd09cdce7929a52f29acc24be8e2c9d
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Expose the option to enable KClock. KClockd is added to dbus.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158015
-base-commit: 6a7c7ec68b26027888c4b598c006a71e4685807d
+ nixos/modules/module-list.nix     |  1 +
+ nixos/modules/programs/kclock.nix | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 nixos/modules/programs/kclock.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 7bce1119d738..d4a9c943fc70 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -169,6 +169,7 @@
+   ./programs/iotop.nix
+   ./programs/java.nix
+   ./programs/k40-whisperer.nix
++  ./programs/kclock.nix
+   ./programs/kdeconnect.nix
+   ./programs/kbdlight.nix
+   ./programs/less.nix
+diff --git a/nixos/modules/programs/kclock.nix b/nixos/modules/programs/kclock.nix
+new file mode 100644
+index 000000000000..42d81d2798ba
+--- /dev/null
++++ b/nixos/modules/programs/kclock.nix
+@@ -0,0 +1,13 @@
++{ lib, pkgs, config, ... }:
++with lib;
++let
++  cfg = config.programs.kclock;
++  kclockPkg = pkgs.libsForQt5.kclock;
++in {
++  options.programs.kclock = { enable = mkEnableOption "Enable KClock"; };
++
++  config = mkIf cfg.enable {
++    services.dbus.packages = [ kclockPkg ];
++    environment.systemPackages = [ kclockPkg ];
++  };
++}
