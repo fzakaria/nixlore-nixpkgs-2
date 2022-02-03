@@ -1,20 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.circuit-webhook: init at 1.0.1
-Date: Thu, 03 Feb 2022 18:18:28 +0000
-Message-ID: <158014.c1029269666@nixpkgs.nixlore.dev>
-In-Reply-To: <158014@nixpkgs.nixlore.dev>
-References: <158014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.httpcore: 0.14.3 -> 0.14.6
+Date: Thu, 03 Feb 2022 18:19:11 +0000
+Message-ID: <157996.r872242634@nixpkgs.nixlore.dev>
+In-Reply-To: <157996@nixpkgs.nixlore.dev>
+References: <157996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158014#issuecomment-1029269666
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157996#pullrequestreview-872242634
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158014` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+since this change causes over 500 rebuilds, do you mind targeting the staging branch
 
-  2 packages built:
+```
+# finding the common merge base will avoid pinging all CODEOWNERs
+common=$(git merge-base origin/master origin/staging)
+git rebase --onto=$common HEAD~1 # or however many commits you want to pull
+git push .. ... --force
+```
+then change the base branch in the github PR from `master` -> `staging`
 
-- python310Packages.circuit-webhook
-- python39Packages.circuit-webhook
+See https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch for more details on staging branch
