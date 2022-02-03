@@ -1,80 +1,39 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wpa_supplicant.conf wrongly generated
-Date: Thu, 03 Feb 2022 23:31:49 +0000
-Message-ID: <158063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nss: 3.74 -> 3.75
+Date: Thu, 03 Feb 2022 23:56:22 +0000
+Message-ID: <158064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158063
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158064
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using `wpa_supplicant` and setting `networking.wireless.networks.<name>.authProtocols = [ "SAE" ]` it creates a duplicate entry of the network and one of them has an empty value for `key_mgmt`.
-```conf
-network={
-  ssid="SSID"
-  key_mgmt=SAE
-  psk="12345678"
-  priority=1
-}
+###### Motivation for this change
+upstream release
 
-network={
-  ssid="SSID"
-  key_mgmt=
-  psk="12345678"
-}
-
-pmf=1
-bgscan="simple:30:-70:3600"
-```
-### Steps To Reproduce
-Set this and rebuild.
-```nix
-networking.wireless.networks."SSID" = {
-  psk = "12345678";
-  authProtocols = [ "SAE" ];
-};
-```
-### Expected behavior
-Expected `wpa_supplicant.conf`
-```conf
-network={
-  ssid="SSID"
-  key_mgmt=SAE
-  psk="12345678"
-  priority=1
-}
-
-pmf=1
-bgscan="simple:30:-70:3600"
-```
-### Additional context
-`nixos-unstable` https://github.com/NixOS/nixpkgs/commit/7f65e4abd5ecaad12d2d26e4380d1a7d8edafea7
-
-### Notify maintainers
-@rnhmjoj
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.16.4, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0pre20220127_558c4ee`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
----
-
-Edited:
-
-I suspect https://github.com/NixOS/nixpkgs/commit/2eed89bbe1fd431079b6c824bbcb66a92d3bff7c is the issue. When setting `networking.wireless.fallbackToWPA2 = false` it fixes the issue.
-
-The expected file should have a duplicated of the network but the priority should be `priority=2` and the protocol should be `key_mgmt=WPA-PSK WPA-EAP FT-PSK FT-EAP`.
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/158063
+GitHub: https://github.com/NixOS/nixpkgs/pull/158064
+base-commit: 426b7027fd06bdd4568fdebe66faf6da5cc471e4
