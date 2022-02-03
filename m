@@ -1,22 +1,15 @@
-From: "nrdsp" <nrdsp@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alsamixer broken in nixos-unstable
-Date: Wed, 02 Feb 2022 20:48:23 +0000
-Message-ID: <157442.c1028344590@nixpkgs.nixlore.dev>
-In-Reply-To: <157442@nixpkgs.nixlore.dev>
-References: <157442@nixpkgs.nixlore.dev>
+Subject: Re: Invidious: startup fails with local database due to auth failures
+Date: Thu, 03 Feb 2022 00:29:54 +0000
+Message-ID: <157361.c1028487031@nixpkgs.nixlore.dev>
+In-Reply-To: <157361@nixpkgs.nixlore.dev>
+References: <157361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157442#issuecomment-1028344590
-X-GitHub-Login: nrdsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157361#issuecomment-1028487031
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although this doesn't go for the root issue, which @dtzWill addresses above, if you're using PipeWire there's a simple solution which is to disable Alsa altogether. If all you want is to hear your laptop's soundspeakers and control your audio again, which in my case is done with amixer, the following configuration should work fine:
-
-    services.pipewire = {
-        enable = true;
-        alsa = {
-            enable = false;
-        };
-    };
+I've encountered this issue elsewhere, and it turned out nscd.service wasn't running (possibly addressed by #154928). If that also fixes your issue, then DynamicUser should probably be kept.
