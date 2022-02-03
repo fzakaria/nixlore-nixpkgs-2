@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.potentials: 0.3.3 -> 0.3.4
-Date: Thu, 03 Feb 2022 00:41:47 +0000
-Message-ID: <157922.patch.04feaa22df59@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.powerline: 2.8.2 -> 2.8.3
+Date: Thu, 03 Feb 2022 00:41:48 +0000
+Message-ID: <157922.patch.c82db518a17f@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/04feaa22df593bb5893b82ff09162e8bc68c371a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/c82db518a17f9ab96baba6feaa4d77a04d928450
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/potentials/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/powerline/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/potentials/default.nix b/pkgs/development/python-modules/potentials/default.nix
-index 2d602746815e..9396a170ba1d 100644
---- a/pkgs/development/python-modules/potentials/default.nix
-+++ b/pkgs/development/python-modules/potentials/default.nix
-@@ -20,7 +20,7 @@
- }:
+diff --git a/pkgs/development/python-modules/powerline/default.nix b/pkgs/development/python-modules/powerline/default.nix
+index 292c44cf58fa..de97627f6df4 100644
+--- a/pkgs/development/python-modules/powerline/default.nix
++++ b/pkgs/development/python-modules/powerline/default.nix
+@@ -13,14 +13,14 @@
+ # TODO: bzr support is missing because nixpkgs switched to `breezy`
  
  buildPythonPackage rec {
--  version = "0.3.3";
-+  version = "0.3.4";
-   pname = "potentials";
-   format = "setuptools";
+-  version  = "2.8.2";
++  version  = "2.8.3";
+   pname = "powerline";
  
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-kj2RDls5ziCH+AF982h8TplZccwdcna3BQMoBXAbOHE=";
-+    hash = "sha256-yBqU1FN2KlWE2Stg9OMdBLUfIQdbUGWCH4GU6r6HkDI=";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-6V8ozl5KJQvytfflBmKJlIZQ5m3hkpCzMBtWZ2SzcQ0=";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-UIx9/IZg6Wv596wHzQb0CO6zwmQXUaFEPKBojo2LXmA=";
    };
  
    propagatedBuildInputs = [
