@@ -1,15 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm: fix build for darwin aarch64
-Date: Thu, 03 Feb 2022 18:40:00 +0000
-Message-ID: <157995.merged.1643913600@nixpkgs.nixlore.dev>
-In-Reply-To: <157995@nixpkgs.nixlore.dev>
-References: <157995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiowebostv: init at 0.1.2
+Date: Thu, 03 Feb 2022 18:42:07 +0000
+Message-ID: <157961.c1029289369@nixpkgs.nixlore.dev>
+In-Reply-To: <157961@nixpkgs.nixlore.dev>
+References: <157961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157995
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157961#issuecomment-1029289369
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f1a52c873f66b8fb5f8046cdf98a9e4e36c7910.
+Result of `nixpkgs-review pr 157961` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.webostv
+- python310Packages.aiowebostv
+- python39Packages.aiowebostv
