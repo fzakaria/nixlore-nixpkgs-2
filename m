@@ -1,44 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aioaseko: init at 0.0.1
-Date: Thu, 03 Feb 2022 08:11:57 +0000
-Message-ID: <157953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aioaseko: init at 0.0.1
+Date: Thu, 03 Feb 2022 08:11:58 +0000
+Message-ID: <157953.patch.241fc63f2159@nixpkgs.nixlore.dev>
+In-Reply-To: <157953@nixpkgs.nixlore.dev>
+References: <157953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157953/commits/241fc63f215952427ecfd0c3989f3f965063ce89
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Module to interact with the Aseko Pool Live API
-
-https://github.com/milanmeu/aioaseko
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157953
-base-commit: 42a14b7fbe9bc96eae73f259d124cbef0ccdcc34
+ .../python-modules/aioaseko/default.nix       | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioaseko/default.nix
+
+diff --git a/pkgs/development/python-modules/aioaseko/default.nix b/pkgs/development/python-modules/aioaseko/default.nix
+new file mode 100644
+index 000000000000..ca05910511ed
+--- /dev/null
++++ b/pkgs/development/python-modules/aioaseko/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "aioaseko";
++  version = "0.0.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "milanmeu";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-dfU2J4aDKNR+GoEmdq/NhX4Mrmm9tmCkse1tb+V5EFQ=";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "aioaseko"
++  ];
++
++  meta = with lib; {
++    description = "Module to interact with the Aseko Pool Live API";
++    homepage = "https://github.com/milanmeu/aioaseko";
++    license = with licenses; [ lgpl3Plus ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 57b9284e1d49..a7db766a3936 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -258,6 +258,8 @@ in {
+ 
+   aioamqp = callPackage ../development/python-modules/aioamqp { };
+ 
++  aioaseko = callPackage ../development/python-modules/aioaseko { };
++
+   aioasuswrt = callPackage ../development/python-modules/aioasuswrt { };
+ 
+   aioazuredevops = callPackage ../development/python-modules/aioazuredevops { };
