@@ -1,67 +1,44 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scalapack: allow to build with ILP64 interface
-Date: Thu, 03 Feb 2022 21:58:08 +0000
-Message-ID: <158051.patch.c87e86dfeb9d@nixpkgs.nixlore.dev>
-In-Reply-To: <158051@nixpkgs.nixlore.dev>
-References: <158051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.pyqvrpro: init at 0.52
+Date: Thu, 03 Feb 2022 21:58:23 +0000
+Message-ID: <158052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158051/commits/c87e86dfeb9d0fa6b7462e02f58f8876b9d8e20c
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158052
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/math/scalapack/default.nix        | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Module for interfacing with QVR Pro API
 
-diff --git a/pkgs/development/libraries/science/math/scalapack/default.nix b/pkgs/development/libraries/science/math/scalapack/default.nix
-index 155e29df6c11..9a7374f4f49c 100644
---- a/pkgs/development/libraries/science/math/scalapack/default.nix
-+++ b/pkgs/development/libraries/science/math/scalapack/default.nix
-@@ -2,7 +2,7 @@
- , mpi, blas, lapack
- } :
- 
--assert (!blas.isILP64) && (!lapack.isILP64);
-+assert blas.isILP64 == lapack.isILP64;
- 
- stdenv.mkDerivation rec {
-   pname = "scalapack";
-@@ -15,6 +15,18 @@ stdenv.mkDerivation rec {
-     sha256 = "0hiap5i9ik6xpvl721n2slanlqygagc1pg2bcjb27ans6balhsfh";
-   };
- 
-+  passthru = { inherit (blas) isILP64; };
-+
-+  # Required to activate ILP64.
-+  # See https://github.com/Reference-ScaLAPACK/scalapack/pull/19
-+  postPatch = lib.optionalString passthru.isILP64 ''
-+    sed -i 's/INTSZ = 4/INTSZ = 8/g'   TESTING/EIG/* TESTING/LIN/*
-+    sed -i 's/INTGSZ = 4/INTGSZ = 8/g' TESTING/EIG/* TESTING/LIN/*
-+
-+    # These tests are not adapted to ILP64
-+    sed -i '/xssep/d;/xsgsep/d;/xssyevr/d' TESTING/CMakeLists.txt
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
-   checkInputs = [ openssh ];
-   buildInputs = [ blas lapack ];
-@@ -28,6 +40,10 @@ stdenv.mkDerivation rec {
-       -DLAPACK_LIBRARIES="-llapack"
-       -DBLAS_LIBRARIES="-lblas"
-       -DCMAKE_Fortran_COMPILER=${mpi}/bin/mpif90
-+      ${lib.optionalString passthru.isILP64 ''
-+        -DCMAKE_Fortran_FLAGS="-fdefault-integer-8"
-+        -DCMAKE_C_FLAGS="-DInt=long"
-+      ''}
-       )
-   '';
- 
-@@ -55,5 +71,4 @@ stdenv.mkDerivation rec {
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ costrouc markuskowa ];
-   };
--
- }
+https://github.com/oblogic7/pyqvrpro
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158052
+base-commit: 2065ecc17497254c8b3464396b7a9422ecb78a47
