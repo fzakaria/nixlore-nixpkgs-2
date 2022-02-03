@@ -1,39 +1,68 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.pika: 1.2.0 -> 1.3.0
-Date: Thu, 03 Feb 2022 00:41:38 +0000
-Message-ID: <157922.patch.cd37dd606de1@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.pint: 0.18 -> 0.19.2
+Date: Thu, 03 Feb 2022 00:41:39 +0000
+Message-ID: <157922.patch.df310a863de1@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/cd37dd606de17eed055e61f57974639defe5a933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/df310a863de1538234c5b0c827875fae75026ffd
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pika/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pint/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pika/default.nix b/pkgs/development/python-modules/pika/default.nix
-index 1c8cae9f041c..abc0283d3d64 100644
---- a/pkgs/development/python-modules/pika/default.nix
-+++ b/pkgs/development/python-modules/pika/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/pint/default.nix b/pkgs/development/python-modules/pint/default.nix
+index c5a9148f0e54..b4e68c190946 100644
+--- a/pkgs/development/python-modules/pint/default.nix
++++ b/pkgs/development/python-modules/pint/default.nix
+@@ -15,22 +15,21 @@
  
  buildPythonPackage rec {
-   pname = "pika";
--  version = "1.2.0";
-+  version = "1.3.0";
+   pname = "pint";
+-  version = "0.18";
++  version = "0.19.2";
++
++  disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "pika";
-     repo = "pika";
--    rev = version;
--    sha256 = "sha256-Wog6Wxa8V/zv/bBrFOigZi6KE5qRf82bf1GK2XwvpDI=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-iWGqnDj8qhXUOTw8UNC7VHVBNyvMr4Kdk6NubX92KRI=";
+   src = fetchPypi {
+     inherit version;
+     pname = "Pint";
+-    sha256 = "sha256-jEvOiEwmkFH+t6vGnb/RhAPAx2SryD2hMuinIi+LqAE=";
++    sha256 = "sha256-4dSYn/UQs3ja1k+RcR572r5cp411sGoYVprEVGeMS68=";
    };
  
-   propagatedBuildInputs = [ gevent tornado twisted ];
+-  disabled = pythonOlder "3.6";
+-
+   nativeBuildInputs = [ setuptools-scm ];
+ 
+   propagatedBuildInputs = [ packaging ]
+     ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
+ 
+-  # Test suite explicitly requires pytest
+   checkInputs = [
+     pytestCheckHook
+     pytest-subtests
+@@ -38,13 +37,17 @@ buildPythonPackage rec {
+     matplotlib
+     uncertainties
+   ];
++
+   dontUseSetuptoolsCheck = true;
+ 
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
+   meta = with lib; {
+     description = "Physical quantities module";
+     license = licenses.bsd3;
+     homepage = "https://github.com/hgrecco/pint/";
+     maintainers = with maintainers; [ costrouc doronbehar ];
+   };
+-
+ }
