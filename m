@@ -1,26 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.azure-batch: 11.0.0 -> 12.0.0
-Date: Thu, 03 Feb 2022 18:21:03 +0000
-Message-ID: <157951.r872244611@nixpkgs.nixlore.dev>
-In-Reply-To: <157951@nixpkgs.nixlore.dev>
-References: <157951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] curlHTTP3: enable darwin build
+Date: Thu, 03 Feb 2022 18:21:22 +0000
+Message-ID: <158008.c1029272051@nixpkgs.nixlore.dev>
+In-Reply-To: <158008@nixpkgs.nixlore.dev>
+References: <158008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157951#pullrequestreview-872244611
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158008#issuecomment-1029272051
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I noticed that the ngtcp2 package unconditionally depends on jemalloc, which is currently broken on aarch64-darwin (#152056).  I've now pushed a commit that makes it optional and disabled it by default, since that appears to be the more common setup[1] [2]. It would also align with how Nixpkgs itself deals with jemalloc in the nghttp2 package[3].
 
-LGTM
-
-Result of nixpkgs-review pr 157951 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package failed to build:
-
-- azure-cli    2 packages built:
-
-- python310Packages.azure-batch
-- python39Packages.azure-batch
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+[1]: https://packages.debian.org/sid/source/ngtcp2
+[2]: https://github.com/curl/curl/blob/master/docs/HTTP3.md
+[3]: https://github.com/NixOS/nixpkgs/blob/2536a4a2d887975d9bf16c1b41171b506ec16393/pkgs/development/libraries/nghttp2/default.nix#L10
