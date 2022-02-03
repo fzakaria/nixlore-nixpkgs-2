@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cert-manager-ctl: init 1.7.1
-Date: Thu, 03 Feb 2022 11:01:29 +0000
-Message-ID: <156599.rc798448932@nixpkgs.nixlore.dev>
-In-Reply-To: <156599.rc797215667@nixpkgs.nixlore.dev>
-References: <156599@nixpkgs.nixlore.dev> <156599.rc797215667@nixpkgs.nixlore.dev>
+Date: Thu, 03 Feb 2022 11:01:35 +0000
+Message-ID: <156599.rc798449027@nixpkgs.nixlore.dev>
+In-Reply-To: <156599.rc797215953@nixpkgs.nixlore.dev>
+References: <156599@nixpkgs.nixlore.dev> <156599.rc797215953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156599#discussion_r798448932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156599#discussion_r798449027
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +buildGoModule rec {
 > +  pname = "cert-manager-ctl";
+> +  version = "1.6.1";
 
 Done
