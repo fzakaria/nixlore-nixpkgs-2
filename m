@@ -1,32 +1,15 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-tarball.nix: Restore 'meta' field in packages.json
-Date: Thu, 03 Feb 2022 17:48:25 +0000
-Message-ID: <158011.patch.87d5192d1d19@nixpkgs.nixlore.dev>
-In-Reply-To: <158011@nixpkgs.nixlore.dev>
-References: <158011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 5.16.3-zen1 -> 5.16.8-zen1
+Date: Thu, 03 Feb 2022 17:49:37 +0000
+Message-ID: <157902.c1029244808@nixpkgs.nixlore.dev>
+In-Reply-To: <157902@nixpkgs.nixlore.dev>
+References: <157902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158011/commits/87d5192d1d19fb8c08b4980a33aa9282bec95f8d
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157902#issuecomment-1029244808
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since Nix 2.6, --json does not imply --meta.
----
- pkgs/top-level/make-tarball.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
-index c5a5a4376999..52f426f41eaa 100644
---- a/pkgs/top-level/make-tarball.nix
-+++ b/pkgs/top-level/make-tarball.nix
-@@ -64,7 +64,7 @@ pkgs.releaseTools.sourceTarball {
-     header "generating packages.json"
-     mkdir -p $out/nix-support
-     echo -n '{"version":2,"packages":' > tmp
--    nix-env -f . -I nixpkgs=$src -qa --json --arg config 'import ${./packages-config.nix}' "''${opts[@]}" >> tmp
-+    nix-env -f . -I nixpkgs=$src -qa --json --meta --arg config 'import ${./packages-config.nix}' "''${opts[@]}" >> tmp
-     echo -n '}' >> tmp
-     packages=$out/packages.json.br
-     < tmp sed "s|$(pwd)/||g" | jq -c | brotli -9 > $packages
+@Mic92 since you authored the previous PR, could you please review this one?
