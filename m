@@ -1,21 +1,39 @@
-From: "selene57" <selene57@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] levuaska-gtk-theme: init at 1.0
-Date: Thu, 03 Feb 2022 05:14:15 +0000
-Message-ID: <157654.rc798217419@nixpkgs.nixlore.dev>
-In-Reply-To: <157654.rc797577946@nixpkgs.nixlore.dev>
-References: <157654@nixpkgs.nixlore.dev> <157654.rc797577946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] vscode-extensions: updates and new packages
+Date: Thu, 03 Feb 2022 05:14:55 +0000
+Message-ID: <157935.r871371714@nixpkgs.nixlore.dev>
+In-Reply-To: <157935@nixpkgs.nixlore.dev>
+References: <157935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157654#discussion_r798217419
-X-GitHub-Login: selene57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157935#pullrequestreview-871371714
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/levuaska-gtk-theme/default.nix b/pkgs/data/themes/levuaska-gtk-theme/default.nix
-> @@ -0,0 +1,31 @@
-> +{ lib, stdenv, fetchFromGitHub, autoreconfHook, gtk_engines }:
-> +
-> +stdenv.mkDerivation {
+Approved.
 
-stdenvNoCC does indeed work. I have amended my commit to incorporate this change. Thank you!
+LGTM
+
+Result of nixpkgs-review pr 157935 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  17 packages built:
+
+- vscode-extensions.Arjun.swagger-viewer
+- vscode-extensions.alygin.vscode-tlaplus
+- vscode-extensions.baccata.scaladex-search
+- vscode-extensions.benfradet.vscode-unison
+- vscode-extensions.codezombiech.gitignore
+- vscode-extensions.disneystreaming.smithy
+- vscode-extensions.edonet.vscode-command-runner
+- vscode-extensions.github.copilot
+- vscode-extensions.graphql.vscode-graphql
+- vscode-extensions.humao.rest-client
+- vscode-extensions.jnoortheen.nix-ide
+- vscode-extensions.kubukoz.nickel-syntax
+- vscode-extensions.mishkinf.goto-next-previous-member
+- vscode-extensions.scalameta.metals
+- vscode-extensions.silvenon.mdx
+- vscode-extensions.timonwong.shellcheck
+- vscode-extensions.zhuangtongfa.material-theme
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
