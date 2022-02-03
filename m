@@ -1,41 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.pyspnego: 0.5.0 -> 0.5.3
-Date: Thu, 03 Feb 2022 00:42:31 +0000
-Message-ID: <157922.patch.3bf717604d34@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.pyte: 0.8.0 -> 0.8.1
+Date: Thu, 03 Feb 2022 00:42:32 +0000
+Message-ID: <157922.patch.0863b5782675@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/3bf717604d34166852320c4d2bd20ee0352de447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/0863b578267546d9896b932646953af9b6e2edd8
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyspnego/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyte/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyspnego/default.nix b/pkgs/development/python-modules/pyspnego/default.nix
-index 563042091bf7..966fb6679237 100644
---- a/pkgs/development/python-modules/pyspnego/default.nix
-+++ b/pkgs/development/python-modules/pyspnego/default.nix
-@@ -13,15 +13,15 @@
+diff --git a/pkgs/development/python-modules/pyte/default.nix b/pkgs/development/python-modules/pyte/default.nix
+index b907db22386c..440a529cb4ff 100644
+--- a/pkgs/development/python-modules/pyte/default.nix
++++ b/pkgs/development/python-modules/pyte/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pyspnego";
--  version = "0.5.0";
-+  version = "0.5.3";
+   pname = "pyte";
+-  version = "0.8.0";
++  version = "0.8.1";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "jborean93";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-CvPvyP7Vi2Ib+ikgUQt8JkVt5fxzapG590TgAehXqHE=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-awlS1VHXj6n9Ee4qUI1x5tEdkMF/ZEr9NPKh4ICkv3g=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7e71d03e972d6f262cbe8704ff70039855f05ee6f7ad9d7129df9c977b5a88c5";
++    sha256 = "sha256-ub/Rt4F1nnVypuVTwBDMk+71ihnY0VkERthMGbGwl7A=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ pytest-runner ];
