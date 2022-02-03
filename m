@@ -1,19 +1,15 @@
-From: "zombiezen" <zombiezen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python2Packages.cryptography: include missing patch file
-Date: Thu, 03 Feb 2022 22:42:29 +0000
-Message-ID: <157733.r872496591@nixpkgs.nixlore.dev>
-In-Reply-To: <157733@nixpkgs.nixlore.dev>
-References: <157733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyqvrpro: init at 0.52
+Date: Thu, 03 Feb 2022 22:47:50 +0000
+Message-ID: <158052.merged.1643928470@nixpkgs.nixlore.dev>
+In-Reply-To: <158052@nixpkgs.nixlore.dev>
+References: <158052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157733#pullrequestreview-872496591
-X-GitHub-Login: zombiezen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158052
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Just hit this myself, would love to get this merged in.
-
-Reviewed-by: zombiezen <zombiezen@users.noreply.github.com>
+Merged into master as 15e73b068ece68b9e45f215a55c558178ee76e76.
