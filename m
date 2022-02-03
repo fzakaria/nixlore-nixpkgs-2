@@ -1,39 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.pip-tools: 6.6.2 -> 6.8.0
-Date: Thu, 03 Feb 2022 00:41:40 +0000
-Message-ID: <157922.patch.81c4e1fc7643@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.pipx: 1.0.0 -> 1.1.0
+Date: Thu, 03 Feb 2022 00:41:41 +0000
+Message-ID: <157922.patch.29abf1a63c12@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/81c4e1fc7643dfb0d5324a101be944eef18c5093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/29abf1a63c1245bad1cdeda41dd55f3537342644
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pip-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pipx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
-index 41e4edbb6ba9..93eb848a6452 100644
---- a/pkgs/development/python-modules/pip-tools/default.nix
-+++ b/pkgs/development/python-modules/pip-tools/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
+index 3f461b15a3f2..fb0cef01705c 100644
+--- a/pkgs/development/python-modules/pipx/default.nix
++++ b/pkgs/development/python-modules/pipx/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "pip-tools";
--  version = "6.6.2";
-+  version = "6.8.0";
-   format = "setuptools";
+   pname = "pipx";
+-  version = "1.0.0";
++  version = "1.1.0";
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9jhQOp932Y2afXJYSxUI0/gu0Bm4+rJPTlrQeMG4yV4=";
-+    hash = "sha256-Oeiu5GVEbgInjYDb69QyXR3YYzJI9DITxzol9Y59ilU=";
+@@ -19,8 +19,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "pipxproject";
+     repo = pname;
+-    rev = version;
+-    sha256 = "1sgfrlhci2m83k436dfwfmqjpb8hij6yypm03pm3n8drmr2aaa4s";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-6cKKVOgHIoKNfGqvDWK5cwBGBDkgfyRuBRDV6fruBoA=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
