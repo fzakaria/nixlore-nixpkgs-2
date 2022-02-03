@@ -1,137 +1,44 @@
-From: "Pasquale" <p3dimaria@hotmail.it>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itch: init at 25.5.1
-Date: Thu, 03 Feb 2022 00:28:21 +0000
-Message-ID: <157921.patch.21b809d3d2ee@nixpkgs.nixlore.dev>
-In-Reply-To: <157921@nixpkgs.nixlore.dev>
-References: <157921@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] python3Packages.radicale_infcloud: 2017-07-27 -> 2022-04-18
+Date: Thu, 03 Feb 2022 00:41:28 +0000
+Message-ID: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157921/commits/21b809d3d2ee93b2c578c19e300f7a21f1630456
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/itch-setup/default.nix | 24 ++++++++++++
- pkgs/games/itch/default.nix       | 64 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  4 ++
- 3 files changed, 92 insertions(+)
- create mode 100644 pkgs/games/itch-setup/default.nix
- create mode 100644 pkgs/games/itch/default.nix
 
-diff --git a/pkgs/games/itch-setup/default.nix b/pkgs/games/itch-setup/default.nix
-new file mode 100644
-index 000000000000..55d488bcaac0
---- /dev/null
-+++ b/pkgs/games/itch-setup/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, writeShellScriptBin, steam-run, fetchurl }:
-+let
-+
-+  pname = "itch-setup";
-+  version = "1.26.0";
-+
-+  src = fetchurl {
-+    url = "https://broth.itch.ovh/itch-setup/linux-amd64/${version}/unpacked/default";
-+    hash = "sha256-bcJKqhgZK42Irx12BIvbTDMb/DHEOEXljetlDokF7x8=";
-+    executable = true;
-+  };
-+
-+in
-+(writeShellScriptBin pname ''exec ${steam-run}/bin/steam-run ${src} "$@"'') // {
-+
-+  passthru = { inherit pname version src; };
-+  meta = with lib; {
-+    description = "An installer for the itch.io desktop app";
-+    homepage = "https://github.com/itchio/itch-setup";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ pasqui23 ];
-+  };
-+}
-diff --git a/pkgs/games/itch/default.nix b/pkgs/games/itch/default.nix
-new file mode 100644
-index 000000000000..a8cfe8f24d76
---- /dev/null
-+++ b/pkgs/games/itch/default.nix
-@@ -0,0 +1,64 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, libnotify
-+, nss
-+, gtk3
-+, fetchFromGitHub
-+, makeDesktopItem
-+, itch-setup
-+, runtimeShell
-+}:
-+stdenvNoCC.mkDerivation rec{
-+  pname = "itch";
-+  version = "25.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "itchio";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-Pi3l3uK4kr+N3p7fGQuqckYIzycRqJHDVX00reoSbp4=";
-+  };
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      exec = pname;
-+      icon = pname;
-+      desktopName = pname;
-+      mimeType = "x-scheme-handler/itchio;x-scheme-handler/itch";
-+      comment = "Install and play itch.io games easily";
-+      extraDesktopEntries = {
-+        TryExec = "itch %U";
-+        Categories = "Game;";
-+      };
-+    })
-+  ];
-+
-+  itchBin = ''
-+    #!${runtimeShell}
-+    exec ${itch-setup}/bin/itch-setup --prefer-launch -- "$@"
-+  '';
-+
-+  passAsFile = [ "itchBin" ];
-+
-+  # as taken from https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=itch
-+  installPhase = ''
-+    install -Dm0777 $itchBinPath $out/bin/itch
-+    for icon in release/images/itch-icons/icon*.png
-+    do
-+      iconsize="''${icon#release/images/itch-icons/icon}"
-+      iconsize="''${iconsize%.png}"
-+      icondir="$out/share/icons/hicolor/''${iconsize}x''${iconsize}/apps/"
-+      install -Dm644 "$icon" "$icondir/itch.png"
-+    done
-+  '';
-+
-+  meta = with lib; {
-+    description = "The best way to play itch.io games";
-+    homepage = "https://github.com/itchio/itch";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ pasqui23 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 94d8a381348e..282c4519edf9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1923,6 +1923,10 @@ with pkgs;
- 
-   ipgrep = callPackage ../tools/networking/ipgrep { };
- 
-+  itch = callPackage ../games/itch {};
-+
-+  itch-setup = callPackage ../games/itch-setup {};
-+
-   lastpass-cli = callPackage ../tools/security/lastpass-cli { };
- 
-   lesspass-cli = callPackage ../tools/security/lesspass-cli { };
+###### Motivation for this change
+
+Makes it work with Radicale 3
+
+Closes https://github.com/NixOS/nixpkgs/issues/150983.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157922
+base-commit: 5ec46573f805c8b63ff4d72989fddfd4035deb73
