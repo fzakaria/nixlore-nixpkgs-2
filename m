@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mautrix: 0.14.8 -> 0.14.10
-Date: Thu, 03 Feb 2022 18:20:03 +0000
-Message-ID: <157771.r872243549@nixpkgs.nixlore.dev>
-In-Reply-To: <157771@nixpkgs.nixlore.dev>
-References: <157771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.azure-batch: 11.0.0 -> 12.0.0
+Date: Thu, 03 Feb 2022 18:21:03 +0000
+Message-ID: <157951.r872244611@nixpkgs.nixlore.dev>
+In-Reply-To: <157951@nixpkgs.nixlore.dev>
+References: <157951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157771#pullrequestreview-872243549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157951#pullrequestreview-872244611
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 157771 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+Result of nixpkgs-review pr 157951 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package failed to build:
 
-- heisenbridge
-- mautrix-facebook
-- mautrix-signal
-- mautrix-telegram
-- python310Packages.mautrix
-- python39Packages.mautrix
+- azure-cli    2 packages built:
+
+- python310Packages.azure-batch
+- python39Packages.azure-batch
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
