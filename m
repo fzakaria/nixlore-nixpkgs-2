@@ -1,40 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.protonvpn-nm-lib: 3.10.0 -> 3.11.0
-Date: Thu, 03 Feb 2022 00:41:51 +0000
-Message-ID: <157922.patch.c8ddf659f734@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.proxy-py: 2.4.0 -> 2.4.3
+Date: Thu, 03 Feb 2022 00:41:52 +0000
+Message-ID: <157922.patch.716b0125c452@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/c8ddf659f7346b1760b3cc26c0c6efa35f98b117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/716b0125c452b02c96aef085a1c7866ff9565a82
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/protonvpn-nm-lib/default.nix | 6 +++---
+ pkgs/development/python-modules/proxy-py/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/protonvpn-nm-lib/default.nix b/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
-index 2d6ad894fa63..579a1570da7f 100644
---- a/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
-+++ b/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/proxy-py/default.nix b/pkgs/development/python-modules/proxy-py/default.nix
+index c5daba1958f0..bea708129872 100644
+--- a/pkgs/development/python-modules/proxy-py/default.nix
++++ b/pkgs/development/python-modules/proxy-py/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "protonvpn-nm-lib";
--  version = "3.10.0";
-+  version = "3.11.0";
-   disabled = pythonOlder "3.7";
+   pname = "proxy-py";
+-  version = "2.4.0";
++  version = "2.4.3";
+   format = "setuptools";
  
+   disabled = pythonOlder "3.7";
+@@ -22,8 +22,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-WVIQ43J01BQzYhEPDHcoAmUvlsaDw0Z7yLQGajVdedU=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-kfOLhM0/jzHj+KlDrnCe571Bcmv8TvuAbXMpt3uR2L0=";
+     owner = "abhinavsingh";
+     repo = "proxy.py";
+-    rev = "v${version}";
+-    sha256 = "sha256-VagX7ATVu6AT4POWoG9btizxFeBh9MLXiLpavtfXnyM=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-dA7a9RicBFCSf6IoGX/CdvI8x/xMOFfNtyuvFn9YmHI=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
