@@ -1,15 +1,23 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: 1.2.3 -> 1.2.6
-Date: Thu, 03 Feb 2022 18:13:04 +0000
-Message-ID: <157932.c1029265284@nixpkgs.nixlore.dev>
-In-Reply-To: <157932@nixpkgs.nixlore.dev>
-References: <157932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saml2aws: 2.33.0 -> 2.34.0
+Date: Thu, 03 Feb 2022 18:13:33 +0000
+Message-ID: <157973.r872236541@nixpkgs.nixlore.dev>
+In-Reply-To: <157973@nixpkgs.nixlore.dev>
+References: <157973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157932#issuecomment-1029265284
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157973#pullrequestreview-872236541
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why OfBorg itself didn't request reviewers.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 157973 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- saml2aws
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
