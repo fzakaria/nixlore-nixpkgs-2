@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mastodon: 3.4.5 -> 3.4.6
-Date: Thu, 03 Feb 2022 13:33:18 +0000
-Message-ID: <157986.c1028995861@nixpkgs.nixlore.dev>
+Date: Thu, 03 Feb 2022 13:33:27 +0000
+Message-ID: <157986.c1028995998@nixpkgs.nixlore.dev>
 In-Reply-To: <157986@nixpkgs.nixlore.dev>
 References: <157986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157986#issuecomment-1028995861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157986#issuecomment-1028995998
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
