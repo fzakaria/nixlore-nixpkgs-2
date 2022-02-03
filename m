@@ -1,41 +1,63 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: =?utf-8?q?Moritz_B=C3=B6hme?= <mail@moritzboeh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sptlrx: init at 0.1.0
-Date: Thu, 03 Feb 2022 18:30:31 +0000
-Message-ID: <158017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sptlrx: init at 0.1.0
+Date: Thu, 03 Feb 2022 18:30:32 +0000
+Message-ID: <158017.patch.7d656c99c029@nixpkgs.nixlore.dev>
+In-Reply-To: <158017@nixpkgs.nixlore.dev>
+References: <158017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158017/commits/7d656c99c029fafdcff31eeeacaf34941a5c1afb
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-1. Add program to view Spotify lyrics in the terminal, which integrates nicely with spotify-tui.
-2. Keeping up with the AUR regarding unique packages.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158017
-base-commit: 6159254671a1e5d52afda2bc56bbdd5ef4020ff0
+ pkgs/applications/audio/sptlrx/default.nix | 24 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/audio/sptlrx/default.nix
+
+diff --git a/pkgs/applications/audio/sptlrx/default.nix b/pkgs/applications/audio/sptlrx/default.nix
+new file mode 100644
+index 000000000000..21545ab5d87e
+--- /dev/null
++++ b/pkgs/applications/audio/sptlrx/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "sptlrx";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "raitonoberu";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-Wk4vXm6sB+Rw0VFAhfD0GKxsP+1LwpS6VFHa3UENuJk=";
++  };
++
++  vendorSha256 = "sha256-l5gIbjB2rJyNmZBqrHo4kwClmAgjgDWHTs5KWzrfC08=";
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = with lib; {
++    description = "Spotify lyrics in your terminal.";
++    homepage = "https://github.com/raitonoberu/sptlrx";
++    license = licenses.mit;
++    maintainers = with maintainers; [ MoritzBoehme ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5a21ef32113f..99a869e73ae8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28576,6 +28576,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) AppKit Security;
+   };
+ 
++  sptlrx = callPackage ../applications/audio/sptlrx { };
++
+   squishyball = callPackage ../applications/audio/squishyball {
+     ncurses = ncurses5;
+   };
