@@ -1,36 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.python-heatclient: 2.5.1 -> 3.0.0
-Date: Thu, 03 Feb 2022 00:42:43 +0000
-Message-ID: <157922.patch.d92d89164ad1@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.python-homewizard-energy: 1.0.3 -> 1.1.0
+Date: Thu, 03 Feb 2022 00:42:44 +0000
+Message-ID: <157922.patch.9535e48823c4@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/d92d89164ad1b42e6fa5fd6228533fbaf7eb7343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/9535e48823c41e51bc84b6946f9fa81b8f2e2c95
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-heatclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-homewizard-energy/default.nix     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-heatclient/default.nix b/pkgs/development/python-modules/python-heatclient/default.nix
-index dc1694b83e8e..a8b2d36097e3 100644
---- a/pkgs/development/python-modules/python-heatclient/default.nix
-+++ b/pkgs/development/python-modules/python-heatclient/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+index 9a13960090af..7169c0560818 100644
+--- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
++++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+@@ -12,7 +12,7 @@
  
- buildPythonApplication rec {
-   pname = "python-heatclient";
--  version = "2.5.1";
-+  version = "3.0.0";
+ buildPythonPackage rec {
+   pname = "python-homewizard-energy";
+-  version = "1.0.3";
++  version = "1.1.0";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-3l7XyxKm18BAM1DhNsCmRwcZR224+8m/jQ1YHrwLHCs=";
-+    sha256 = "sha256-5OLysKbM2GbjMT8lshWDLMtqOrHq2DhhWvbw1oNBNZs=";
+   disabled = pythonOlder "3.9";
+@@ -20,8 +20,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "DCSBL";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-ioISqRFZZCojTJ/KYS8QUtoEpBNOPqY9lC9NFbZyh5A=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-D+WgAsH5CaAIw/lYMUd191f/9EGLvM93qB+b2/XULD8=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
