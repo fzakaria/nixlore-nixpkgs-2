@@ -1,39 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Thu, 03 Feb 2022 07:58:13 +0000
-Message-ID: <157952.patch.fcb7b15b10ad@nixpkgs.nixlore.dev>
-In-Reply-To: <157952@nixpkgs.nixlore.dev>
-References: <157952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] black: 21.12b0 -> 22.1.0
+Date: Thu, 03 Feb 2022 08:07:23 +0000
+Message-ID: <157800.r871483579@nixpkgs.nixlore.dev>
+In-Reply-To: <157800@nixpkgs.nixlore.dev>
+References: <157800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157952/commits/fcb7b15b10ad7eb51221df5e2d93a6306f9abe9a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157800#pullrequestreview-871483579
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 80e77aed72b5..0abf0577a658 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -65,7 +65,7 @@
-     "atome" = ps: with ps; [ pyatome ];
-     "august" = ps: with ps; [ yalexs ];
-     "aurora" = ps: with ps; [ auroranoaa ];
--    "aurora_abb_powerone" = ps: with ps; [ ]; # missing inputs: aurorapy
-+    "aurora_abb_powerone" = ps: with ps; [ aurorapy ];
-     "aussie_broadband" = ps: with ps; [ pyaussiebb ];
-     "auth" = ps: with ps; [ aiohttp-cors ];
-     "automation" = ps: with ps; [ aiohttp-cors ];
-@@ -1070,6 +1070,7 @@
-     "atag"
-     "august"
-     "aurora"
-+    "aurora_abb_powerone"
-     "aussie_broadband"
-     "auth"
-     "automation"
+Had a look at the dependencies and I think we don't need `attrs` anymore. https://github.com/psf/black/commit/31f4105731c9e5a6930905d358b62b2b834b940b
+
+Apart from that LGTM, thanks!
