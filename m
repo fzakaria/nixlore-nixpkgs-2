@@ -1,47 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] fcitx5*: update fcitx5 and its plugins
-Date: Thu, 03 Feb 2022 11:17:54 +0000
-Message-ID: <157954.r871697860@nixpkgs.nixlore.dev>
-In-Reply-To: <157954@nixpkgs.nixlore.dev>
-References: <157954@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gmid:_1.7.5_=E2=86=92_1.8?=
+Date: Thu, 03 Feb 2022 11:19:30 +0000
+Message-ID: <157980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157954#pullrequestreview-871697860
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157980
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+[Changelog](https://github.com/omar-polo/gmid/releases/tag/1.8)
 
-Result of `nixpkgs-review pr 157954` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 packages marked as broken and skipped:
-
-- libsForQt512.fcitx5-qt
-- libsForQt514.fcitx5-qt
-
-  16 packages built:
-
-- fcitx5
-- fcitx5-chewing
-- fcitx5-chinese-addons
-- fcitx5-configtool
-- fcitx5-gtk
-- fcitx5-hangul
-- fcitx5-lua
-- fcitx5-m17n
-- fcitx5-mozc
-- fcitx5-rime
-- fcitx5-table-extra
-- fcitx5-table-other
-- fcitx5-unikey
-- fcitx5-with-addons
-- libime
-- libsForQt5.fcitx5-qt (libsForQt515.fcitx5-qt ,plasma5Packages.fcitx5-qt)
-
-Change log: [5.0.13](https://groups.google.com/g/fcitx/c/PPYLyVsR5SQ), [5.0.14](https://groups.google.com/g/fcitx/c/L_F3fRsCKzY)
-
-Simplified Chinese input with fcitx5-chinese-addons works for me (will merge this a day later if there are no objections).
-
-Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157980
+base-commit: f1ae6942a593843178d552b22302350eb9f2ca08
