@@ -1,40 +1,41 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix search does not show Node packages
-Date: Thu, 03 Feb 2022 12:20:40 +0000
-Message-ID: <157851.c1028934930@nixpkgs.nixlore.dev>
-In-Reply-To: <157851@nixpkgs.nixlore.dev>
-References: <157851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lean: 3.38.0 -> 3.39.0
+Date: Thu, 03 Feb 2022 12:21:54 +0000
+Message-ID: <157983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157851#issuecomment-1028934930
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157983
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the [nix3-search manual](https://nixos.org/manual/nix/unstable/command-ref/new-cli/nix3-search.html), `nix search` only recurses into attribute sets which explicitly set `recurseForDerivations = true`. 
+###### Motivation for this change
 
-However, in `pkgs/top-level/all-packages.nix`, we set
+https://github.com/leanprover-community/lean/releases/tag/v3.39.0
 
-```
-nodePackages_latest = dontRecurseIntoAttrs nodejs_latest.pkgs;
+###### Things done
 
-nodePackages = (dontRecurseIntoAttrs nodejs.pkgs).override {
-  # It does not work on 16.x: https://github.com/NixOS/nixpkgs/issues/132456
-  nodejs = nodejs-14_x;
-};
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-which sets the attribute to false. I believe this is done for performance reasons, more specifically
-
-- hydra does not build all nodePackages. For example when I ran `nix-shell -p nodePackages.vue-language-server`, some build operations were done locally.
-- Some package sets are not recursed to increase search performance
-
-To work around this, if you know that they package might be in nodePackages, you can search using `nix search nixpkgs#nodePackages vue`.
-
-
-More info:
-- https://github.com/NixOS/nixpkgs/commit/0fa8f6b36ba5f816e4ac31d68e370858007a57b4 
-- https://github.com/NixOS/nixpkgs/issues/3594
-- https://github.com/NixOS/nixpkgs/issues/30785
-- https://github.com/NixOS/nixpkgs/issues/146173
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/157983
+base-commit: 4a6f352305e19ba4b683dee56948459b86a20298
