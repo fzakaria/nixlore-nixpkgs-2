@@ -1,24 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "selene57" <selene57@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.repoze_who: 2.4 -> 2.4.1
-Date: Thu, 03 Feb 2022 05:21:11 +0000
-Message-ID: <157916.r871374460@nixpkgs.nixlore.dev>
-In-Reply-To: <157916@nixpkgs.nixlore.dev>
-References: <157916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] levuaska-gtk-theme: init at 1.0
+Date: Thu, 03 Feb 2022 05:25:01 +0000
+Message-ID: <157654.rc798221114@nixpkgs.nixlore.dev>
+In-Reply-To: <157654.rc797571214@nixpkgs.nixlore.dev>
+References: <157654@nixpkgs.nixlore.dev> <157654.rc797571214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157916#pullrequestreview-871374460
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157654#discussion_r798221114
+X-GitHub-Login: selene57
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/themes/levuaska-gtk-theme/default.nix b/pkgs/data/themes/levuaska-gtk-theme/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, stdenv, fetchFromGitHub, autoreconfHook, gtk_engines }:
+> +
+> +stdenv.mkDerivation {
+> +  version = "2021-1-31";
 
-LGTM
-
-Result of nixpkgs-review pr 157916 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python310Packages.repoze_who
-- python39Packages.repoze_who
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I have amended the commit/PR to fix this. Thank you!
