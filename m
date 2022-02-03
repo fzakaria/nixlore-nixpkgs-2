@@ -1,15 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualisation.virtualbox.guest: remove override
-Date: Thu, 03 Feb 2022 18:05:46 +0000
-Message-ID: <156245.merged.1643911546@nixpkgs.nixlore.dev>
-In-Reply-To: <156245@nixpkgs.nixlore.dev>
-References: <156245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bumblebee: fix bumblebee url
+Date: Thu, 03 Feb 2022 21:32:46 +0000
+Message-ID: <156124.c1029421932@nixpkgs.nixlore.dev>
+In-Reply-To: <156124@nixpkgs.nixlore.dev>
+References: <156124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156245
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156124#issuecomment-1029421932
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19763fd18e83f1aa6c01bfbdc6e2f64f0c2a7107.
+I filed an issue upstream:
+https://github.com/Bumblebee-Project/Bumblebee/issues/1084
+
+In the meantime, the domain issue also prevents building the package on the
+stable channel, so this needs a backport.
