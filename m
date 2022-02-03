@@ -1,25 +1,20 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.ConfigIniFiles: Use buildPerlPackage
-Date: Thu, 03 Feb 2022 19:43:18 +0000
-Message-ID: <158021.r872330823@nixpkgs.nixlore.dev>
-In-Reply-To: <158021@nixpkgs.nixlore.dev>
-References: <158021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] brave: 1.34.81 -> 1.35.100
+Date: Thu, 03 Feb 2022 19:45:56 +0000
+Message-ID: <158029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158021#pullrequestreview-872330823
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158029
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #157933.
 
-The build output is a superset of the original derivation, so I see no reason why this wouldn't work.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-```
-+ .../lib/perl5/5.34.0/x86_64-linux-thread-multi/perllocal.pod
-```
-
-Other than that, it's equal.
-
-Reviewed-by: ius <ius@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158029
+base-commit: 895c42edf4cd44b8bd9627c2402026014281bf51
