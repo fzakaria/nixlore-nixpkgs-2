@@ -1,25 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.googlemaps: 4.5.3 -> 4.6.0
-Date: Thu, 03 Feb 2022 17:43:55 +0000
-Message-ID: <157963.r872203644@nixpkgs.nixlore.dev>
-In-Reply-To: <157963@nixpkgs.nixlore.dev>
-References: <157963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] curlHTTP3: enable darwin build
+Date: Thu, 03 Feb 2022 17:46:38 +0000
+Message-ID: <158008.rc798821031@nixpkgs.nixlore.dev>
+In-Reply-To: <158008.rc798785200@nixpkgs.nixlore.dev>
+References: <158008@nixpkgs.nixlore.dev> <158008.rc798785200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157963#pullrequestreview-872203644
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158008#discussion_r798821031
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/nghttp3/default.nix b/pkgs/development/libraries/nghttp3/default.nix
+> @@ -14,7 +14,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-pV1xdQa5RBz17jDINC2uN1Q+jpa2edDwqTqf8D5VU3E=";
+>    };
+>  
+> -  nativeBuildInputs = [ autoreconfHook pkg-config cunit file ];
+> +  nativeBuildInputs = [ autoreconfHook pkg-config file ];
+> +  checkInputs = [ cunit ncurses ];
 
-LGTM
+My bad, I got confused about the origin of this requirement. I mistakenly recalled this as a Nixpkgs thing, but it was actually a requirement of the nghttp3/ngtcp2 build script:
 
-Result of nixpkgs-review pr 157963 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- home-assistant-component-tests.google_travel_time
-- python310Packages.googlemaps
-- python39Packages.googlemaps
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://github.com/ngtcp2/nghttp3/blob/484c40cc3b7414e484628e5e12532199fd2e3cb9/configure.ac#L122-L132
