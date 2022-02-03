@@ -1,40 +1,38 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] fcitx5*: update fcitx5 and its plugins
-Date: Thu, 03 Feb 2022 08:20:03 +0000
-Message-ID: <157954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] fcitx5: 5.0.12 -> 5.0.14
+Date: Thu, 03 Feb 2022 08:20:04 +0000
+Message-ID: <157954.patch.110c2062f566@nixpkgs.nixlore.dev>
+In-Reply-To: <157954@nixpkgs.nixlore.dev>
+References: <157954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157954/commits/110c2062f5667b98903a408de43ebb2b253c93ff
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-new releases of fcitx5 and its plugins.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/157954
-base-commit: 75b305d5b9fa462297e067d6a917f616445bb7fb
+ pkgs/tools/inputmethods/fcitx5/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
+index 728152fce59a..f00da6045a3c 100644
+--- a/pkgs/tools/inputmethods/fcitx5/default.nix
++++ b/pkgs/tools/inputmethods/fcitx5/default.nix
+@@ -41,13 +41,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "fcitx5";
+-  version = "5.0.12";
++  version = "5.0.14";
+ 
+   src = fetchFromGitHub {
+     owner = "fcitx";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-v+K4rlUOBWoRXh7lNeETBbgtu5IJqYKXwSznIRzrrwE=";
++    sha256 = "sha256-Trpye+jTu+l8ieUK6IX+ZqNe4H2DvoJ10juiMkEGRKM=";
+   };
+ 
+   prePatch = ''
