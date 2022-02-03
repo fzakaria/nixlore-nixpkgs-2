@@ -1,44 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.pyqvrpro: init at 0.52
-Date: Thu, 03 Feb 2022 21:58:23 +0000
-Message-ID: <158052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyqvrpro: init at 0.52
+Date: Thu, 03 Feb 2022 21:58:24 +0000
+Message-ID: <158052.patch.50299ef014f2@nixpkgs.nixlore.dev>
+In-Reply-To: <158052@nixpkgs.nixlore.dev>
+References: <158052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158052/commits/50299ef014f201b1993f34f84dc8c51c1a3086b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Module for interfacing with QVR Pro API
-
-https://github.com/oblogic7/pyqvrpro
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158052
-base-commit: 2065ecc17497254c8b3464396b7a9422ecb78a47
+ .../python-modules/pyqvrpro/default.nix       | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyqvrpro/default.nix
+
+diff --git a/pkgs/development/python-modules/pyqvrpro/default.nix b/pkgs/development/python-modules/pyqvrpro/default.nix
+new file mode 100644
+index 000000000000..0e12b339c07c
+--- /dev/null
++++ b/pkgs/development/python-modules/pyqvrpro/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-vcr
++, pytestCheckHook
++, pythonOlder
++, pyyaml
++, requests
++, untangle
++}:
++
++buildPythonPackage rec {
++  pname = "pyqvrpro";
++  version = "0.52";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "oblogic7";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-lOd2AqnrkexNqT/usmJts5NW7vJtV8CRsliYgkhgRaU=";
++  };
++
++  propagatedBuildInputs = [
++    pyyaml
++    requests
++    untangle
++  ];
++
++  checkInputs = [
++    pytest-vcr
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "pyqvrpro"
++  ];
++
++  meta = with lib; {
++    description = "Module for interfacing with QVR Pro API";
++    homepage = "https://github.com/oblogic7/pyqvrpro";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 53b3ef813460..830695faf131 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7355,6 +7355,8 @@ in {
+ 
+   pyquil = callPackage ../development/python-modules/pyquil { };
+ 
++  pyqvrpro = callPackage ../development/python-modules/pyqvrpro { };
++
+   pyrabbit2 = callPackage ../development/python-modules/pyrabbit2 { };
+ 
+   pyrad = callPackage ../development/python-modules/pyrad { };
