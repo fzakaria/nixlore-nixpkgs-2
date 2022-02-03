@@ -1,31 +1,15 @@
-From: "Jelle Besseling" <jelle@pingiun.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minecraft-server: swap around start and max heap
-Date: Thu, 03 Feb 2022 10:59:39 +0000
-Message-ID: <157978.patch.fdb1fdb395a0@nixpkgs.nixlore.dev>
-In-Reply-To: <157978@nixpkgs.nixlore.dev>
-References: <157978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezor-suite: 21.12.2 -> 22.1.1
+Date: Thu, 03 Feb 2022 11:01:03 +0000
+Message-ID: <157968.merged.1643886063@nixpkgs.nixlore.dev>
+In-Reply-To: <157968@nixpkgs.nixlore.dev>
+References: <157968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157978/commits/fdb1fdb395a037d3c1df92de5a7d296bb8a66c4f
-X-GitHub-Login: pingiun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157968
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/games/minecraft-server.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
-index b9cddb611267..8233962c1a2c 100644
---- a/nixos/modules/services/games/minecraft-server.nix
-+++ b/nixos/modules/services/games/minecraft-server.nix
-@@ -153,7 +153,7 @@ in {
-         type = types.separatedString " ";
-         default = "-Xmx2048M -Xms2048M";
-         # Example options from https://minecraft.gamepedia.com/Tutorials/Server_startup_script
--        example = "-Xmx4092M -Xms4092M -XX:+UseG1GC -XX:+CMSIncrementalPacing "
-+        example = "-Xms4092M -Xmx4092M -XX:+UseG1GC -XX:+CMSIncrementalPacing "
-           + "-XX:+CMSClassUnloadingEnabled -XX:ParallelGCThreads=2 "
-           + "-XX:MinHeapFreeRatio=5 -XX:MaxHeapFreeRatio=10";
-         description = "JVM options for the Minecraft server.";
+Merged into master as f1ae6942a593843178d552b22302350eb9f2ca08.
