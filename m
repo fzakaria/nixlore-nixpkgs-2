@@ -1,42 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.python-lsp-server: 1.4.1 -> 1.5.0
-Date: Thu, 03 Feb 2022 00:42:46 +0000
-Message-ID: <157922.patch.d0c0a93f2427@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.python-pam: 1.8.4 -> 2.0.2
+Date: Thu, 03 Feb 2022 00:42:47 +0000
+Message-ID: <157922.patch.59c125e0b423@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/d0c0a93f2427f9122a739640bbac504b6c950d5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/59c125e0b423e64dcc4a8bf955591e6e608564b1
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-lsp-server/default.nix            | 6 +++---
+ pkgs/development/python-modules/python-pam/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
-index aeb2d7567790..41af2ad8e3ef 100644
---- a/pkgs/development/python-modules/python-lsp-server/default.nix
-+++ b/pkgs/development/python-modules/python-lsp-server/default.nix
-@@ -37,7 +37,7 @@
+diff --git a/pkgs/development/python-modules/python-pam/default.nix b/pkgs/development/python-modules/python-pam/default.nix
+index f152c1f264eb..4ce3b92ce5fd 100644
+--- a/pkgs/development/python-modules/python-pam/default.nix
++++ b/pkgs/development/python-modules/python-pam/default.nix
+@@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
-   pname = "python-lsp-server";
--  version = "1.4.1";
-+  version = "1.5.0";
-   format = "pyproject";
+   pname = "python-pam";
+-  version = "1.8.4";
++  version = "2.0.2";
  
-   disabled = pythonOlder "3.7";
-@@ -45,8 +45,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "python-lsp";
+     owner = "FirefighterBlu3";
      repo = pname;
 -    rev = "v${version}";
--    sha256 = "sha256-rEfjxHw2NIVIa8RepxLPiXkRFhcGWLzm6w43n60zkFE=";
+-    sha256 = "0gp7vzd332j7jwndcnz7kc9j283d6lyv32bndd1nqv9ghzv69sxp";
 +    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-tW2w94HI6iy8vcDb5pIL79bAO6BJp9q6SMAXgiVobm0=";
++    sha256 = "sha256-MR9LYXtkbltAmn7yoyyKZn4yMHyh3rj/i/pA8nJy2xU=";
    };
  
-   postPatch = ''
+   buildInputs = [
