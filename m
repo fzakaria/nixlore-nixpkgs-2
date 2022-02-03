@@ -1,44 +1,31 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] screen: 4.8.0 -> 4.9.0
-Date: Thu, 03 Feb 2022 18:35:09 +0000
-Message-ID: <158019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] screen: Fix patch fetch URL
+Date: Thu, 03 Feb 2022 18:35:10 +0000
+Message-ID: <158019.patch.6a5850edaa52@nixpkgs.nixlore.dev>
+In-Reply-To: <158019@nixpkgs.nixlore.dev>
+References: <158019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158019/commits/6a5850edaa525513ba1e6f1ba65aba32b3312922
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Fix build of screen 4.8.0 - the debian patch disappeared from their master branch because they moved on to 4.9.0.
-* Oh, hey, I guess we should move on to version 4.9.0 too.  [Release announcement](https://lists.gnu.org/archive/html/screen-users/2022-02/msg00000.html)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-FYI screen maintainer @vrthra.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158019
-base-commit: dc025b056808885ae5fd6716dfe25ef3469b89fe
+ pkgs/tools/misc/screen/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
+index dd61b82d4080..578d36820660 100644
+--- a/pkgs/tools/misc/screen/default.nix
++++ b/pkgs/tools/misc/screen/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+     (fetchpatch {
+       # Fixes denial of services in encoding.c, remove > 4.8.0
+       name = "CVE-2021-26937.patch";
+-      url = "https://salsa.debian.org/debian/screen/-/raw/master/debian/patches/99_CVE-2021-26937.patch";
++      url = "https://salsa.debian.org/debian/screen/-/raw/4f7494f943e8941528e651bd967fa3f837435140/debian/patches/99_CVE-2021-26937.patch";
+       sha256 = "05f3p1c7s83nccwkhmavjzgaysxnvq41c7jffs31ra65kcpabqy0";
+     })
+   ] ++ lib.optional stdenv.hostPlatform.isMusl
