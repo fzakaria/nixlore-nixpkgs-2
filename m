@@ -1,42 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.pyatmo: 6.2.4 -> 7.0.1
-Date: Thu, 03 Feb 2022 00:41:57 +0000
-Message-ID: <157922.patch.f418af15bd42@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.pybids: 0.15.0 -> 0.15.1
+Date: Thu, 03 Feb 2022 00:41:58 +0000
+Message-ID: <157922.patch.fc247b8834bf@nixpkgs.nixlore.dev>
 In-Reply-To: <157922@nixpkgs.nixlore.dev>
 References: <157922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/f418af15bd426b204a1bca3c5fc2e2a40a1c5212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922/commits/fc247b8834bfdf5cc81c9f5ec56c82f1f6851e69
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyatmo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pybids/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
-index 9d75c2b01d85..334f86b0bc9a 100644
---- a/pkgs/development/python-modules/pyatmo/default.nix
-+++ b/pkgs/development/python-modules/pyatmo/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
+index 4640be0c436d..bddb9fb52200 100644
+--- a/pkgs/development/python-modules/pybids/default.nix
++++ b/pkgs/development/python-modules/pybids/default.nix
+@@ -14,12 +14,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "pyatmo";
--  version = "6.2.4";
-+  version = "7.0.1";
-   format = "setuptools";
+-  version = "0.15.0";
++  version = "0.15.1";
+   pname = "pybids";
  
-   disabled = pythonOlder "3.8";
-@@ -24,8 +24,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "jabesq";
-     repo = "pyatmo";
--    rev = "v${version}";
--    sha256 = "sha256-VXkQByaNA02fwBO2yuf7w1ZF/oJwd/h21de1EQlCu2U=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-WrpRLAfViudC0n7AG5es2CM8XbZ0yJqXCY9yod9czb0=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-Eq+4x7h1uR5QHXfgCEZl+7usc9CBFQClvV36Yyrqbd0=";
++    sha256 = "sha256-AlNQegTb/qQ+sfdaH3GqsEviEHa/6WwASIgAC4AuOPI=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   propagatedBuildInputs = [
