@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyqvrpro: init at 0.52
-Date: Thu, 03 Feb 2022 22:47:50 +0000
-Message-ID: <158052.merged.1643928470@nixpkgs.nixlore.dev>
-In-Reply-To: <158052@nixpkgs.nixlore.dev>
-References: <158052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
+Date: Thu, 03 Feb 2022 22:54:02 +0000
+Message-ID: <157756.merged.1643928842@nixpkgs.nixlore.dev>
+In-Reply-To: <157756@nixpkgs.nixlore.dev>
+References: <157756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158052
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157756
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15e73b068ece68b9e45f215a55c558178ee76e76.
+Merged into master as 386d6b266d11d8c9433186755166ce217dafe278.
