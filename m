@@ -1,15 +1,120 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Source Sans Por font package renamed font breaking all referenes to it
-Date: Fri, 04 Feb 2022 23:17:01 +0000
-Message-ID: <157972.c1030422938@nixpkgs.nixlore.dev>
-In-Reply-To: <157972@nixpkgs.nixlore.dev>
-References: <157972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Merge pull request #155048 from mweinelt/python2-must-die"
+Date: Fri, 04 Feb 2022 23:48:56 +0000
+Message-ID: <157959.c1030441756@nixpkgs.nixlore.dev>
+In-Reply-To: <157959@nixpkgs.nixlore.dev>
+References: <157959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157972#issuecomment-1030422938
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#issuecomment-1030441756
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream name change was intentional (adobe-fonts/source-serif#77).
+@Profpatsch 
+
+I have tried to build lilyterm-git. Here is it:
+
+```
+lilyterm> unpacking sources
+lilyterm> unpacking source archive /nix/store/5mnyj36j878vc5z5fxhdzxjx2k3xbjc5-source
+lilyterm> source root is source
+lilyterm> patching sources
+lilyterm> autoreconfPhase
+lilyterm> autoreconf: export WARNINGS=
+lilyterm> autoreconf: Entering directory '.'
+lilyterm> autoreconf: configure.ac: not using Gettext
+lilyterm> autoreconf: running: aclocal --force
+lilyterm> configure.ac:16: warning: macro 'AM_PATH_GTK_2_0' not found in library
+lilyterm> autoreconf: configure.ac: tracing
+lilyterm> autoreconf: configure.ac: not using Libtool
+lilyterm> autoreconf: running: intltoolize --copy --force
+lilyterm> autoreconf: configure.ac: not using Gtkdoc
+lilyterm> autoreconf: running: /nix/store/zmd15qlyb2w92hldhgwavv1682ib3f6z-autoconf-2.71/bin/autoconf --force
+lilyterm> configure.ac:5: warning: AC_INIT: not a literal: "$_PACKAGE"
+lilyterm> configure.ac:5: warning: AC_INIT: not a literal: "$_VERSION"
+lilyterm> configure.ac:5: warning: AC_INIT: not a literal: "$_BUGREPORT"
+lilyterm> configure.ac:19: warning: The macro `AC_HELP_STRING' is obsolete.
+lilyterm> configure.ac:19: You should run autoupdate.
+lilyterm> ./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+lilyterm> configure.ac:19: the top level
+lilyterm> configure.ac:23: warning: The macro `AC_HELP_STRING' is obsolete.
+lilyterm> configure.ac:23: You should run autoupdate.
+lilyterm> ./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+lilyterm> configure.ac:23: the top level
+lilyterm> configure.ac:52: warning: The macro `AC_PROG_INTLTOOL' is obsolete.
+lilyterm> configure.ac:52: You should run autoupdate.
+lilyterm> aclocal.m4:1187: AC_PROG_INTLTOOL is expanded from...
+lilyterm> configure.ac:52: the top level
+lilyterm> configure.ac:56: warning: The macro `GLIB_GNU_GETTEXT' is obsolete.
+lilyterm> configure.ac:56: You should run autoupdate.
+lilyterm> aclocal.m4:604: GLIB_GNU_GETTEXT is expanded from...
+lilyterm> aclocal.m4:704: AM_GLIB_GNU_GETTEXT is expanded from...
+lilyterm> configure.ac:56: the top level
+lilyterm> configure.ac:56: warning: The macro `AC_TRY_LINK' is obsolete.
+lilyterm> configure.ac:56: You should run autoupdate.
+lilyterm> ./lib/autoconf/general.m4:2920: AC_TRY_LINK is expanded from...
+lilyterm> lib/m4sugar/m4sh.m4:692: _AS_IF_ELSE is expanded from...
+lilyterm> lib/m4sugar/m4sh.m4:699: AS_IF is expanded from...
+lilyterm> ./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+lilyterm> ./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+lilyterm> aclocal.m4:289: GLIB_LC_MESSAGES is expanded from...
+lilyterm> aclocal.m4:604: GLIB_GNU_GETTEXT is expanded from...
+lilyterm> aclocal.m4:704: AM_GLIB_GNU_GETTEXT is expanded from...
+lilyterm> configure.ac:56: the top level
+lilyterm> configure.ac:56: warning: The macro `AC_TRY_LINK' is obsolete.
+lilyterm> configure.ac:56: You should run autoupdate.
+lilyterm> ./lib/autoconf/general.m4:2920: AC_TRY_LINK is expanded from...
+lilyterm> lib/m4sugar/m4sh.m4:692: _AS_IF_ELSE is expanded from...
+lilyterm> lib/m4sugar/m4sh.m4:699: AS_IF is expanded from...
+lilyterm> ./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+lilyterm> ./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+lilyterm> lib/m4sugar/m4sh.m4:699: AS_IF is expanded from...
+lilyterm> ./lib/autoconf/headers.m4:89: _AC_CHECK_HEADER_COMPILE is expanded from...
+lilyterm> ./lib/autoconf/headers.m4:56: AC_CHECK_HEADER is expanded from...
+lilyterm> aclocal.m4:388: GLIB_WITH_NLS is expanded from...
+lilyterm> aclocal.m4:604: GLIB_GNU_GETTEXT is expanded from...
+lilyterm> aclocal.m4:704: AM_GLIB_GNU_GETTEXT is expanded from...
+lilyterm> configure.ac:56: the top level
+lilyterm> configure.ac:56: warning: The macro `AC_TRY_LINK' is obsolete.
+lilyterm> configure.ac:56: You should run autoupdate.
+lilyterm> ./lib/autoconf/general.m4:2920: AC_TRY_LINK is expanded from...
+lilyterm> lib/m4sugar/m4sh.m4:699: AS_IF is expanded from...
+lilyterm> ./lib/autoconf/headers.m4:89: _AC_CHECK_HEADER_COMPILE is expanded from...
+lilyterm> ./lib/autoconf/headers.m4:56: AC_CHECK_HEADER is expanded from...
+lilyterm> aclocal.m4:388: GLIB_WITH_NLS is expanded from...
+lilyterm> aclocal.m4:604: GLIB_GNU_GETTEXT is expanded from...
+lilyterm> aclocal.m4:704: AM_GLIB_GNU_GETTEXT is expanded from...
+lilyterm> configure.ac:56: the top level
+lilyterm> configure.ac:56: warning: The macro `AC_OUTPUT_COMMANDS' is obsolete.
+lilyterm> configure.ac:56: You should run autoupdate.
+lilyterm> ./lib/autoconf/status.m4:1025: AC_OUTPUT_COMMANDS is expanded from...
+lilyterm> aclocal.m4:388: GLIB_WITH_NLS is expanded from...
+lilyterm> aclocal.m4:604: GLIB_GNU_GETTEXT is expanded from...
+lilyterm> aclocal.m4:704: AM_GLIB_GNU_GETTEXT is expanded from...
+lilyterm> configure.ac:56: the top level
+lilyterm> configure.ac:60: warning: The macro `AC_HEADER_STDC' is obsolete.
+lilyterm> configure.ac:60: You should run autoupdate.
+lilyterm> ./lib/autoconf/headers.m4:704: AC_HEADER_STDC is expanded from...
+lilyterm> configure.ac:60: the top level
+lilyterm> configure.ac:16: error: possibly undefined macro: AM_PATH_GTK_2_0
+lilyterm>       If this token and others are legitimate, please use m4_pattern_allow.
+lilyterm>       See the Autoconf documentation.
+lilyterm> autoreconf: error: /nix/store/zmd15qlyb2w92hldhgwavv1682ib3f6z-autoconf-2.71/bin/autoconf failed with exit status: 1
+error: builder for '/nix/store/hprzv3jwq32ddqfp94hka7q14j3lnjmj-lilyterm-0.9.9.4+date=2019-07-25.drv' failed with exit code 1;
+       last 10 log lines:
+       > aclocal.m4:704: AM_GLIB_GNU_GETTEXT is expanded from...
+       > configure.ac:56: the top level
+       > configure.ac:60: warning: The macro `AC_HEADER_STDC' is obsolete.
+       > configure.ac:60: You should run autoupdate.
+       > ./lib/autoconf/headers.m4:704: AC_HEADER_STDC is expanded from...
+       > configure.ac:60: the top level
+       > configure.ac:16: error: possibly undefined macro: AM_PATH_GTK_2_0
+       >       If this token and others are legitimate, please use m4_pattern_allow.
+       >       See the Autoconf documentation.
+       > autoreconf: error: /nix/store/zmd15qlyb2w92hldhgwavv1682ib3f6z-autoconf-2.71/bin/autoconf failed with exit status: 1
+       For full logs, run 'nix log /nix/store/hprzv3jwq32ddqfp94hka7q14j3lnjmj-lilyterm-0.9.9.4+date=2019-07-25.drv'.
+```
+
+It looks like a hard dependency on GTK2.
