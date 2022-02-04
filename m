@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python3Packages.django_3: 3.2.11 -> 3.2.12
-Date: Fri, 04 Feb 2022 05:40:10 +0000
-Message-ID: <158080.patch.1194b292d931@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] samba: 4.15.3 -> 4.15.5
+Date: Fri, 04 Feb 2022 05:40:11 +0000
+Message-ID: <158080.patch.da86fe2cd69c@nixpkgs.nixlore.dev>
 In-Reply-To: <158080@nixpkgs.nixlore.dev>
 References: <158080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/1194b292d931848114f805351f2ce0da0002751d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/da86fe2cd69c3b12b86040f349fe87a63e4f541c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.djangoproject.com/weblog/2022/feb/01/security-releases/
+https://www.openwall.com/lists/oss-security/2022/02/01/1
 
-Fixes: CVE-2022-23833, CVE-2022-22818
+Fixes: CVE-2021-44141, CVE-2021-44142, CEV-2022-0336
 ---
- pkgs/development/python-modules/django/3.nix | 4 ++--
+ pkgs/servers/samba/4.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index a7bafcfb2707..3ed7024c3499 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index f70c33156c3a..d32a545069de 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -45,11 +45,11 @@ with lib;
  
- buildPythonPackage rec {
-   pname = "Django";
--  version = "3.2.11";
-+  version = "3.2.12";
+ stdenv.mkDerivation rec {
+   pname = "samba";
+-  version = "4.15.3";
++  version = "4.15.5";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-aclKvl1rGwiL9HXgm3t0QD+UPjTaEH55hGXSBF2ifnU=";
-+    sha256 = "sha256-l3Lmk1cD5Z6ZOWCDLWamFM8CM6HFEjvGIk7MataeQeI=";
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-UZOZQEORVQNFhGdo6k3Q/n/LBOIMK4kbXusC5VVBN9s=";
++    sha256 = "sha256-aRFeM4MZN7pRUb4CR5QxR3Za7OZYunQ/RHQWcq1o0X8=";
    };
  
-   patches = lib.optional withGdal
+   outputs = [ "out" "dev" "man" ];
