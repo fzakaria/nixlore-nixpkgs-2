@@ -1,129 +1,40 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium: 0.49.5 -> 0.50.1
-Date: Fri, 04 Feb 2022 15:09:06 +0000
-Message-ID: <158133.patch.0d737162783a@nixpkgs.nixlore.dev>
-In-Reply-To: <158133@nixpkgs.nixlore.dev>
-References: <158133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] minetest: 5.4.1 -> 5.5.0, remove version 4
+Date: Fri, 04 Feb 2022 15:12:22 +0000
+Message-ID: <158134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158133/commits/0d737162783a4f5bdc03575a062f674d5bb2e80d
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158134
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...sole-logger-instead-of-rolling-files.patch | 53 ++++---------------
- pkgs/applications/office/trilium/default.nix  |  6 +--
- 2 files changed, 14 insertions(+), 45 deletions(-)
+###### Motivation for this change
+https://github.com/minetest/minetest/releases/tag/5.5.0
 
-diff --git a/pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch b/pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch
-index 0cb26afe8296..7b2635cfe121 100644
---- a/pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch
-+++ b/pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch
-@@ -1,13 +1,14 @@
- diff --git a/src/services/log.js b/src/services/log.js
--index 4f29994..1e89e0a 100644
-+index 0fcd9812..dcbff070 100644
- --- a/src/services/log.js
- +++ b/src/services/log.js
--@@ -1,14 +1,5 @@
-+@@ -1,15 +1,7 @@
-  "use strict";
-  
- -const fs = require('fs');
- -const dataDir = require('./data_dir');
---
-+ const cls = require('./cls');
-+ 
- -if (!fs.existsSync(dataDir.LOG_DIR)) {
- -    fs.mkdirSync(dataDir.LOG_DIR, 0o700);
- -}
-@@ -17,7 +18,7 @@ index 4f29994..1e89e0a 100644
-  const SECOND = 1000;
-  const MINUTE = 60 * SECOND;
-  const HOUR = 60 * MINUTE;
--@@ -16,45 +7,7 @@ const DAY = 24 * HOUR;
-+@@ -17,38 +9,6 @@ const DAY = 24 * HOUR;
-  
-  const NEW_LINE = process.platform === "win32" ? '\r\n' : '\n';
-  
-@@ -54,6 +55,12 @@ index 4f29994..1e89e0a 100644
- -}
- -
-  function log(str) {
-+     const bundleNoteId = cls.get("bundleNoteId");
-+ 
-+@@ -56,12 +16,6 @@ function log(str) {
-+         str = `[Script ${bundleNoteId}] ${str}`;
-+     }
-+ 
- -    let millisSinceMidnight = Date.now() - todaysMidnight.getTime();
- -
- -    millisSinceMidnight = checkDate(millisSinceMidnight);
-@@ -63,41 +70,3 @@ index 4f29994..1e89e0a 100644
-      console.log(str);
-  }
-  
--@@ -83,37 +36,6 @@ function request(req, res, timeMs, responseLength = "?") {
--         `${res.statusCode} ${req.method} ${req.url} with ${responseLength} bytes took ${timeMs}ms`);
-- }
-- 
---function pad(num) {
---    num = Math.floor(num);
---
---    return num < 10 ? ("0" + num) : num.toString();
---}
---
---function padMilli(num) {
---    if (num < 10) {
---        return "00" + num;
---    }
---    else if (num < 100) {
---        return "0" + num;
---    }
---    else {
---        return num.toString();
---    }
---}
---
---function formatTime(millisSinceMidnight) {
---    return pad(millisSinceMidnight / HOUR)
---        + ":" + pad((millisSinceMidnight % HOUR) / MINUTE)
---        + ":" + pad((millisSinceMidnight % MINUTE) / SECOND)
---        + "." + padMilli(millisSinceMidnight % SECOND);
---}
---
---function formatDate() {
---    return pad(todaysMidnight.getFullYear())
---        + "-" + pad(todaysMidnight.getMonth() + 1)
---        + "-" + pad(todaysMidnight.getDate());
---}
---
-- module.exports = {
--     info,
--     error,
-diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-index 39bb5d1bf141..fd317b848109 100644
---- a/pkgs/applications/office/trilium/default.nix
-+++ b/pkgs/applications/office/trilium/default.nix
-@@ -19,16 +19,16 @@ let
-     maintainers = with maintainers; [ fliegendewurst ];
-   };
- 
--  version = "0.49.5";
-+  version = "0.50.1";
- 
-   desktopSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
--    sha256 = "0bis0xkpcr8rvhm9364v0np5cnvkscv2fgl90f455lcwy7kk9m12";
-+    sha256 = "1fb491ld3z6b2cndy8nl7zhpdsbb2v6kkrrc0hv92zm9qnfp7a99";
-   };
- 
-   serverSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
--    sha256 = "1wv9xz1asjadz1jzgpaxf6lzbj5azgsq0qpawp3y257h488r1z9k";
-+    sha256 = "1yfj1i5hsphp1y52rgsapqmmv7cvl4imf6dkv8fp3qx5i7j4y5j9";
-   };
- 
- in {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158134
+base-commit: b2e63eeec76a94b803812d30a7cfae35f68e899e
