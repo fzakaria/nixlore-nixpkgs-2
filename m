@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "colons" <colons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bingrep: 0.8.5 -> 0.9.0
-Date: Fri, 04 Feb 2022 15:14:47 +0000
-Message-ID: <158102.merged.1643987687@nixpkgs.nixlore.dev>
-In-Reply-To: <158102@nixpkgs.nixlore.dev>
-References: <158102@nixpkgs.nixlore.dev>
+Subject: mpd fails to build on Darwin
+Date: Fri, 04 Feb 2022 15:22:25 +0000
+Message-ID: <158135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158102
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158135
+X-GitHub-Login: colons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2e63eeec76a94b803812d30a7cfae35f68e899e.
+## Issue description
+
+mpd is failing to build both for me locally and on hydra: https://hydra.nixos.org/job/nixpkgs/trunk/mpd.x86_64-darwin
+
+### Steps to reproduce
+
+i have an old version of mpd installed, and im running `nix-env --upgrade mpd`. i see similar output about `OSXOutputPlugin.cxx` locally as appears in the hydra build
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/158135
