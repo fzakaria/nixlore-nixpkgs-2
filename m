@@ -1,57 +1,45 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] vengi-tools: remove failing roundtrip test
-Date: Fri, 04 Feb 2022 12:56:59 +0000
-Message-ID: <158116.patch.7c9dbcb6131c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] vengi-tools: update repo and website URLs
+Date: Fri, 04 Feb 2022 12:57:00 +0000
+Message-ID: <158116.patch.277f69fba38d@nixpkgs.nixlore.dev>
 In-Reply-To: <158116@nixpkgs.nixlore.dev>
 References: <158116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158116/commits/7c9dbcb6131ce4bff779a978f4252d1cd1fe455a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158116/commits/277f69fba38d3857adc50ed703e61e42c5c2cde0
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50dae31a148317bdf892cffb4e6b03d038cb2b49)
+engine -> vengi
+
+(cherry picked from commit 97c0ce62adf48106ce9f5eec5225944068f2988c)
 ---
- .../applications/graphics/vengi-tools/default.nix |  4 +++-
- .../vengi-tools/test-voxconvert-roundtrip.nix     | 15 ---------------
- 2 files changed, 3 insertions(+), 16 deletions(-)
- delete mode 100644 pkgs/applications/graphics/vengi-tools/test-voxconvert-roundtrip.nix
+ pkgs/applications/graphics/vengi-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/graphics/vengi-tools/default.nix b/pkgs/applications/graphics/vengi-tools/default.nix
-index 4575bb89a808..93d77bf38417 100644
+index 93d77bf38417..f050549b06d1 100644
 --- a/pkgs/applications/graphics/vengi-tools/default.nix
 +++ b/pkgs/applications/graphics/vengi-tools/default.nix
-@@ -117,7 +117,9 @@ in stdenv.mkDerivation rec {
-   '';
+@@ -45,7 +45,7 @@ in stdenv.mkDerivation rec {
  
-   passthru.tests = {
--    voxconvert-roundtrip = callPackage ./test-voxconvert-roundtrip.nix {};
-+    # There used to be a roundtrip test here, but it started failing on 0.0.17
-+    # Relevant upstream ticket:
-+    # https://github.com/mgerhardy/vengi/issues/113
-     voxconvert-all-formats = callPackage ./test-voxconvert-all-formats.nix {};
-     run-voxedit = nixosTests.vengi-tools;
+   src = fetchFromGitHub {
+     owner = "mgerhardy";
+-    repo = "engine";
++    repo = "vengi";
+     rev = "v${version}";
+     sha256 = "sha256-h+R9L0BBD3NSFWUh43g4V2LBcNyqVInBeJiOLY03nRk=";
    };
-diff --git a/pkgs/applications/graphics/vengi-tools/test-voxconvert-roundtrip.nix b/pkgs/applications/graphics/vengi-tools/test-voxconvert-roundtrip.nix
-deleted file mode 100644
-index 3d324d2c38d4..000000000000
---- a/pkgs/applications/graphics/vengi-tools/test-voxconvert-roundtrip.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{ stdenv
--, vengi-tools
--}:
--
--stdenv.mkDerivation {
--  name = "vengi-tools-test-voxconvert-roundtrip";
--  meta.timeout = 10;
--  buildCommand = ''
--    ${vengi-tools}/bin/vengi-voxconvert --input ${vengi-tools}/share/vengi-voxedit/chr_knight.qb --output chr_knight.vox
--    ${vengi-tools}/bin/vengi-voxconvert --input chr_knight.vox --output chr_knight.qb
--    ${vengi-tools}/bin/vengi-voxconvert --input chr_knight.qb --output chr_knight1.vox
--    diff chr_knight.vox chr_knight1.vox
--    touch $out
--  '';
--}
+@@ -133,8 +133,8 @@ in stdenv.mkDerivation rec {
+       filemanager and a command line tool to convert between several voxel
+       formats.
+     '';
+-    homepage = "https://mgerhardy.github.io/engine/";
+-    downloadPage = "https://github.com/mgerhardy/engine/releases";
++    homepage = "https://mgerhardy.github.io/vengi/";
++    downloadPage = "https://github.com/mgerhardy/vengi/releases";
+     license = [ licenses.mit licenses.cc-by-sa-30 ];
+     maintainers = with maintainers; [ fgaz ];
+     platforms = platforms.all;
