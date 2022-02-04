@@ -1,39 +1,77 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python39Packages.sphinxcontrib-serializinghtml: move to maintainer team, update homepage
-Date: Fri, 04 Feb 2022 05:39:17 +0000
-Message-ID: <158080.patch.cfee10fb8fde@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python39Packages.sphinx: 4.3.2 -> 4.4.0, move to maintainer team
+Date: Fri, 04 Feb 2022 05:39:18 +0000
+Message-ID: <158080.patch.8bd2cbe7dac7@nixpkgs.nixlore.dev>
 In-Reply-To: <158080@nixpkgs.nixlore.dev>
 References: <158080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/cfee10fb8fde8762e2eeafabf4c0b19ab0be92d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/8bd2cbe7dac715020de56d8356cdfb1529a3a9d7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-serializinghtml/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sphinx/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-index a238c0191a7b..85ed3cdc596d 100644
---- a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-@@ -14,14 +14,13 @@ buildPythonPackage rec {
-     sha256 = "aa5f6de5dfdf809ef505c4895e51ef5c9eac17d0f287933eb49ec495280b6952";
-   };
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index 244514dd57af..065f8750bb5f 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -8,11 +8,11 @@
+ , alabaster
+ , docutils
+ , imagesize
++, importlib-metadata
+ , jinja2
+ , packaging
+ , pygments
+ , requests
+-, setuptools
+ , snowballstemmer
+ , sphinxcontrib-applehelp
+ , sphinxcontrib-devhelp
+@@ -29,14 +29,14 @@
  
--
-   # Check is disabled due to circular dependency of sphinx
-   doCheck = false;
+ buildPythonPackage rec {
+   pname = "sphinx";
+-  version = "4.3.2";
++  version = "4.4.0";
+   disabled = pythonOlder "3.5";
  
-   meta = with lib; {
-     description = "sphinxcontrib-serializinghtml is a sphinx extension which outputs \"serialized\" HTML files (json and pickle).";
--    homepage = "http://sphinx-doc.org/";
-+    homepage = "https://github.com/sphinx-doc/sphinxcontrib-serializinghtml";
-     license = licenses.bsd0;
+   src = fetchFromGitHub {
+     owner = "sphinx-doc";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ze6+iGGWSDljb8SPc1Z9UcPfUrleDTeaol5ZDGj1iYg=";
++    sha256 = "sha256-Q4CqPO08AfR+CDB02al65A+FHRFUDUfFTba0u8YQx+8=";
+     extraPostFetch = ''
+       cd $out
+       mv tests/roots/test-images/testimäge.png \
+@@ -54,7 +54,6 @@ buildPythonPackage rec {
+     packaging
+     pygments
+     requests
+-    setuptools
+     snowballstemmer
+     sphinxcontrib-applehelp
+     sphinxcontrib-devhelp
+@@ -64,6 +63,8 @@ buildPythonPackage rec {
+     sphinxcontrib-serializinghtml
+     # extra[docs]
+     sphinxcontrib-websupport
++  ] ++ lib.optionals (pythonOlder "3.10") [
++    importlib-metadata
+   ];
+ 
+   checkInputs = [
+@@ -114,6 +115,6 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://www.sphinx-doc.org";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ ];
 +    maintainers = teams.sphinx.members;
    };
--
  }
