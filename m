@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-kde-theme: init at unstable-2022-01-22
-Date: Fri, 04 Feb 2022 17:25:45 +0000
-Message-ID: <156600.merged.1643995545@nixpkgs.nixlore.dev>
-In-Reply-To: <156600@nixpkgs.nixlore.dev>
-References: <156600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghcWithPackages: throw on old override interface
+Date: Fri, 04 Feb 2022 17:35:08 +0000
+Message-ID: <156971.c1030203466@nixpkgs.nixlore.dev>
+In-Reply-To: <156971@nixpkgs.nixlore.dev>
+References: <156971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156600
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156971#issuecomment-1030203466
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c6601534a6d06249255ca45222f6ecbdf3f9ff6.
+> Main point about `useLLVM` is that we use that in `stdenv` as well, so I was thinking it would make more sense to go into that direction (because it's much harder to change the name in `stdenv`).
+
+For stdenv the long-term (speculative) plan is to remove `useLLVM` and turn it into fine-grained flags. See this comment: https://github.com/NixOS/nixpkgs/blob/63a6539b76aaa8d8260bd34137c13740a1f977f6/pkgs/build-support/cc-wrapper/default.nix#L314-L320
+So I wouldn't use stdenv as a reference point.
