@@ -1,40 +1,57 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: asyncpg: 0.25.0
-Date: Fri, 04 Feb 2022 13:41:39 +0000
-Message-ID: <158119@nixpkgs.nixlore.dev>
+Subject: `zsh-fzf~tab` from Nixpkgs can crash shell
+Date: Fri, 04 Feb 2022 13:51:15 +0000
+Message-ID: <158120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158119
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158120
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+### Describe the bug
+`zsh-fzf~tab` crashes shell when tab completing a command with more than one group if `zstyle ':completion:*:descriptions' format '%d'` and `zstyle ':fzf-tab:*' group-colors ''` are set.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `programs.zsh.plugins = [ { name = "fzf-tab"; src = "${pkgs.zsh-fzf-tab}/share/fzf-tab"; } ]` in Home Manager.
+2. Add
+  ```nix
+  programs.zsh.initExtra = ''
+    zstyle ':completion:*:descriptions' format '%d'
+    zstyle ':fzf-tab:*' group-colors '''
+  ''
+  ```
+  in Home Manager.
+3. Open shell and type `git <tab>`.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+### Expected behavior
+`fzf-tab` starts completion.
 
-###### Project name
-`nix search` name: asyncpg
-
-current version: v0.24.0
-desired version: v0.25.0
-
-###### Notify maintainers
-
-maintainers:
-
-@eadwu
-
-###### Note for maintainers
-Mautrix-Telegram is broken with current error:
+### Additional context
+The crash does **not** occur if the plugin is loaded like
+```nix
+programs.zsh.plugins = [
+  {
+    name = "fzf-tab";
+    src = pkgs.fetchFromGitHub {
+      owner = "Aloxaf";
+      repo = "fzf-tab";
+      rev = "190500bf1de6a89416e2a74470d3b5cceab102ba";
+      sha256 = "1dipsy0s67fr47ig5559bcp1h5yn8rdjshhs8zsq7j8plvvh99qb";
+    };
+  }
+]
 ```
-Feb 04 14:32:29 matrix-fo mautrix-telegram[715]:     hostlist_ports.append(int(hostspec_port))
-Feb 04 14:32:29 matrix-fo mautrix-telegram[715]: ValueError: invalid literal for int() with base 10: '1234:5678:1::2]'
-```
-it is fixed here: https://github.com/MagicStack/asyncpg/pull/845 and released in v0.25.0
+The crash only occurs when `zsh-fzf-tab` from Nixpkgs is used.
+
+### Notify maintainers
+
+@Vonfry
+
+### Metadata
+I just switched to flakes, and I'm not sure of the flake equivalent of `nix-info --run "nix-info -m"`.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/158119
+GitHub: https://github.com/NixOS/nixpkgs/issues/158120
