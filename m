@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.img2pdf: disable tests with Pillow 9
-Date: Fri, 04 Feb 2022 23:43:50 +0000
-Message-ID: <158111.merged.1644018230@nixpkgs.nixlore.dev>
-In-Reply-To: <158111@nixpkgs.nixlore.dev>
-References: <158111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2022.2.1 -> 2022.2.2
+Date: Fri, 04 Feb 2022 23:46:37 +0000
+Message-ID: <158161.merged.1644018397@nixpkgs.nixlore.dev>
+In-Reply-To: <158161@nixpkgs.nixlore.dev>
+References: <158161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158111
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158161
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b5671a83ce18352d760928906bb86433a6549bf.
+Merged into master as 1262127dfeea5c84bdabc1ed9b866b9a78ef4dc2.
