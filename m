@@ -1,71 +1,39 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "TerrorJack" <TerrorJack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] labwc: Fix the build with wlroots 0.15.1
-Date: Fri, 04 Feb 2022 12:22:52 +0000
-Message-ID: <158112.patch.2cff8bed2fe7@nixpkgs.nixlore.dev>
-In-Reply-To: <158112@nixpkgs.nixlore.dev>
-References: <158112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_13: 13.0.0 -> 13.0.1
+Date: Fri, 04 Feb 2022 12:29:45 +0000
+Message-ID: <158113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158112/commits/2cff8bed2fe7f5729f42a792ba3358024d6e7157
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158113
+X-GitHub-Login: TerrorJack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/labwc/default.nix         |  5 ++++
- ...x-the-version-constraint-for-wlroots.patch | 29 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/window-managers/labwc/relax-the-version-constraint-for-wlroots.patch
+###### Motivation for this change
 
-diff --git a/pkgs/applications/window-managers/labwc/default.nix b/pkgs/applications/window-managers/labwc/default.nix
-index d34099be67c7..580fd29faa04 100644
---- a/pkgs/applications/window-managers/labwc/default.nix
-+++ b/pkgs/applications/window-managers/labwc/default.nix
-@@ -30,6 +30,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-O9jVDR7UROt5u8inUsZjbzB3dQTosiLYqXkeOyGrbaM=";
-   };
- 
-+  patches = [
-+    # Required to fix the build with wlroots 0.15.1:
-+    ./relax-the-version-constraint-for-wlroots.patch
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
-diff --git a/pkgs/applications/window-managers/labwc/relax-the-version-constraint-for-wlroots.patch b/pkgs/applications/window-managers/labwc/relax-the-version-constraint-for-wlroots.patch
-new file mode 100644
-index 000000000000..9a790f285164
---- /dev/null
-+++ b/pkgs/applications/window-managers/labwc/relax-the-version-constraint-for-wlroots.patch
-@@ -0,0 +1,29 @@
-+From 21d8bfcf7899f5ec50b29f523ace4c19cbfbe919 Mon Sep 17 00:00:00 2001
-+From: Michael Weiss <dev.primeos@gmail.com>
-+Date: Fri, 4 Feb 2022 21:17:05 +0100
-+Subject: [PATCH] build: Relax the version constraint for wlroots to accept
-+ patch releases
-+
-+Patch releases only contain backwards compatible changes (mainly bug
-+fixes) so we want to allow them. This fixes the build with the recently
-+released wlroots 0.15.1 and uses the same version constraints as other
-+projects that depend on wlroots (e.g., Sway).
-+---
-+ meson.build | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/meson.build b/meson.build
-+index f950b8e..1905dda 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -37,7 +37,7 @@ if git.found()
-+ endif
-+ add_project_arguments('-DLABWC_VERSION=@0@'.format(version), language: 'c')
-+
-+-wlroots_version = ['=0.15.0']
-++wlroots_version = ['>=0.15.0', '<0.16.0']
-+ wlroots_proj = subproject(
-+   'wlroots',
-+   default_options: ['default_library=static', 'examples=false'],
-+--
-+2.34.1
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158113
+base-commit: 7b9fd5d1c9802131ca0a01ff08a3ff64379d2df4
