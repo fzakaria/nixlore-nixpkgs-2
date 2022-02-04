@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Linux kernels 2022-02-03
-Date: Fri, 04 Feb 2022 08:24:45 +0000
-Message-ID: <157982.c1029753707@nixpkgs.nixlore.dev>
-In-Reply-To: <157982@nixpkgs.nixlore.dev>
-References: <157982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-m17n: 5.0.6 -> 5.0.8
+Date: Fri, 04 Feb 2022 08:27:43 +0000
+Message-ID: <157970.c1029755621@nixpkgs.nixlore.dev>
+In-Reply-To: <157970@nixpkgs.nixlore.dev>
+References: <157970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157982#issuecomment-1029753707
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157970#issuecomment-1029755621
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should not be removed now, but with the next batch of updates.
+Hi @bobby285271, I think it is ready to be merged. Thank you!
