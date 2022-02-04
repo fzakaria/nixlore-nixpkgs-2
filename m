@@ -1,15 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] fcitx5*: update fcitx5 and its plugins
-Date: Fri, 04 Feb 2022 02:50:38 +0000
-Message-ID: <157954.c1029589945@nixpkgs.nixlore.dev>
-In-Reply-To: <157954@nixpkgs.nixlore.dev>
-References: <157954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_18: init at go1.18beta1
+Date: Fri, 04 Feb 2022 03:33:57 +0000
+Message-ID: <157650.c1029605982@nixpkgs.nixlore.dev>
+In-Reply-To: <157650@nixpkgs.nixlore.dev>
+References: <157650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157954#issuecomment-1029589945
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157650#issuecomment-1029605982
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-force push: apply suggestions from @xrelkd
+@zowoq  - Sorry don't quite know what you mean by that comment - are you saying we should delete the go1.17 file? Or are you just summarizing the 1.17 to 1.18 delta?
