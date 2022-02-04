@@ -1,27 +1,27 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python39Packages.sphinxcontrib-applehelp: move to maintainer team, update homepage
-Date: Fri, 04 Feb 2022 05:39:12 +0000
-Message-ID: <158080.patch.3296a42cdc2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python39Packages.sphinxcontrib-devhelp: move to maintainer team, update homepage
+Date: Fri, 04 Feb 2022 05:39:13 +0000
+Message-ID: <158080.patch.78d23a7ed37a@nixpkgs.nixlore.dev>
 In-Reply-To: <158080@nixpkgs.nixlore.dev>
 References: <158080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/3296a42cdc2cad0fb4977dcec868296d8b8000a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/78d23a7ed37ab86b8a7f214c40f5dc3a07312ef7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-applehelp/default.nix       | 5 ++---
+ .../python-modules/sphinxcontrib-devhelp/default.nix         | 5 ++---
  1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
-index 9c3c16657f29..ef7a50382c6e 100644
---- a/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
-@@ -14,14 +14,13 @@ buildPythonPackage rec {
-     sha256 = "a072735ec80e7675e3f432fcae8610ecf509c5f1869d17e2eecff44389cdbc58";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
+index 1f33c06b984e..293f4c856ef5 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
+@@ -12,14 +12,13 @@ buildPythonPackage rec {
+     sha256 = "ff7f1afa7b9642e7060379360a67e9c41e8f3121f2ce9164266f61b9f4b338e4";
    };
  
 -
@@ -29,9 +29,9 @@ index 9c3c16657f29..ef7a50382c6e 100644
    doCheck = false;
  
    meta = with lib; {
-     description = "sphinxcontrib-applehelp is a sphinx extension which outputs Apple help books";
+     description = "sphinxcontrib-devhelp is a sphinx extension which outputs Devhelp document.";
 -    homepage = "http://sphinx-doc.org/";
-+    homepage = "https://github.com/sphinx-doc/sphinxcontrib-applehelp";
++    homepage = "https://github.com/sphinx-doc/sphinxcontrib-devhelp";
      license = licenses.bsd0;
 +    maintainers = teams.sphinx.members;
    };
