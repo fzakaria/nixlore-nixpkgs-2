@@ -1,27 +1,27 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python39Packages.sphinxcontrib-jsmath: move to maintainer team, update homepage
-Date: Fri, 04 Feb 2022 05:39:15 +0000
-Message-ID: <158080.patch.1c78972f4b86@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python39Packages.sphinxcontrib-qthelp: move to maintainer team, update homepage
+Date: Fri, 04 Feb 2022 05:39:16 +0000
+Message-ID: <158080.patch.72bdb762a663@nixpkgs.nixlore.dev>
 In-Reply-To: <158080@nixpkgs.nixlore.dev>
 References: <158080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/1c78972f4b869bd2f973c02aa43e6a5cd1a2270b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/72bdb762a66365f9fc19ba2688a67b5419e7642b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-jsmath/default.nix          | 5 ++---
+ .../python-modules/sphinxcontrib-qthelp/default.nix          | 5 ++---
  1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix b/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix
-index cd67732605bb..da630c6ee96d 100644
---- a/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix
+diff --git a/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
+index 9d16ede62a20..4364fcb99dc6 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
 @@ -14,14 +14,13 @@ buildPythonPackage rec {
-     sha256 = "a9925e4a4587247ed2191a22df5f6970656cb8ca2bd6284309578f2153e0c4b8";
+     sha256 = "4c33767ee058b70dba89a6fc5c1892c0d57a54be67ddd3e7875a18d14cba5a72";
    };
  
 -
@@ -29,9 +29,9 @@ index cd67732605bb..da630c6ee96d 100644
    doCheck = false;
  
    meta = with lib; {
-     description = "sphinxcontrib-jsmath is a sphinx extension which renders display math in HTML via JavaScript.";
+     description = "sphinxcontrib-qthelp is a sphinx extension which outputs QtHelp document.";
 -    homepage = "http://sphinx-doc.org/";
-+    homepage = "https://github.com/sphinx-doc/sphinxcontrib-jsmath";
++    homepage = "https://github.com/sphinx-doc/sphinxcontrib-qthelp";
      license = licenses.bsd0;
 +    maintainers = teams.sphinx.members;
    };
