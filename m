@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vintagestory: 1.16.1 -> 1.16.3
-Date: Fri, 04 Feb 2022 11:56:29 +0000
-Message-ID: <158110.patch.f9c2e8f12826@nixpkgs.nixlore.dev>
-In-Reply-To: <158110@nixpkgs.nixlore.dev>
-References: <158110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jameica 2.10.0 -> 2.10.1
+Date: Fri, 04 Feb 2022 12:04:01 +0000
+Message-ID: <158099.rc799407355@nixpkgs.nixlore.dev>
+In-Reply-To: <158099.patch.d1ec33e8a803@nixpkgs.nixlore.dev>
+References: <158099@nixpkgs.nixlore.dev> <158099.patch.d1ec33e8a803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158110/commits/f9c2e8f1282651e0e72891f6c0cbc0ea9d5968ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158099#discussion_r799407355
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/vintagestory/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/jameica/default.nix b/pkgs/applications/office/jameica/default.nix
+> @@ -70,6 +70,6 @@ stdenv.mkDerivation rec {
+>      '';
+>      license = licenses.gpl2Plus;
+>      platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
+> -    maintainers = with maintainers; [ flokli ];
+> +    maintainers = with maintainers; [ flokli r3dl3g ];
 
-diff --git a/pkgs/games/vintagestory/default.nix b/pkgs/games/vintagestory/default.nix
-index 46d847dee690..8c2e8573177e 100644
---- a/pkgs/games/vintagestory/default.nix
-+++ b/pkgs/games/vintagestory/default.nix
-@@ -17,11 +17,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vintagestory";
--  version = "1.16.1";
-+  version = "1.16.3";
- 
-   src = fetchurl {
-     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_archive_${version}.tar.gz";
--    sha256 = "sha256-o3FMuMvWxj9ECj77H/q5QkpcFbcZ0eNQ1OS51pUal3c=";
-+    sha256 = "sha256-PpvTHG/EBKBhtlgIrAz/B+U1aHbZURN2cWTlZ/DkZQs=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper copyDesktopItems ];
+Thanks!
