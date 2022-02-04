@@ -1,15 +1,19 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.10.1 -> 2.11.1
-Date: Fri, 04 Feb 2022 01:00:09 +0000
-Message-ID: <157960.closed.1643936409@nixpkgs.nixlore.dev>
-In-Reply-To: <157960@nixpkgs.nixlore.dev>
-References: <157960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graphicsmagick: fix use of delegates in conversions
+Date: Fri, 04 Feb 2022 01:04:11 +0000
+Message-ID: <158050.r872576257@nixpkgs.nixlore.dev>
+In-Reply-To: <158050@nixpkgs.nixlore.dev>
+References: <158050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157960
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158050#pullrequestreview-872576257
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Works great. Thank you!
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
