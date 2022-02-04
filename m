@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2022.2.1 -> 2022.2.2
-Date: Fri, 04 Feb 2022 23:46:37 +0000
-Message-ID: <158161.merged.1644018397@nixpkgs.nixlore.dev>
-In-Reply-To: <158161@nixpkgs.nixlore.dev>
-References: <158161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: 6.0.1 -> 7.0.0
+Date: Fri, 04 Feb 2022 23:47:01 +0000
+Message-ID: <158157.rc799884800@nixpkgs.nixlore.dev>
+In-Reply-To: <158157.rc799796451@nixpkgs.nixlore.dev>
+References: <158157@nixpkgs.nixlore.dev> <158157.rc799796451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158161
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158157#discussion_r799884800
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1262127dfeea5c84bdabc1ed9b866b9a78ef4dc2.
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -117,6 +125,7 @@ stdenv.mkDerivation rec {
+>      rapidjson
+>      re2
+>      snappy
+> +    sqlite
+
+Fixed, it's only used for testing, so I moved it to `installCheckInputs`.
