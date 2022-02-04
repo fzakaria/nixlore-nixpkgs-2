@@ -1,15 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] Merge pull request #111945 from r-ryantm/auto-update/krb5
-Date: Fri, 04 Feb 2022 05:39:10 +0000
-Message-ID: <158080.patch.2f8ef6f38017@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] maintainers.sphinx: add
+Date: Fri, 04 Feb 2022 05:39:11 +0000
+Message-ID: <158080.patch.eb89e048138a@nixpkgs.nixlore.dev>
 In-Reply-To: <158080@nixpkgs.nixlore.dev>
 References: <158080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/2f8ef6f38017a9f5ff12932edfcaa56065888236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/eb89e048138ad9ceeb6bfea48ca542556166aa2c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2f8ef6f38017a9f5ff12932edfcaa56065888236 is a merge and has no patch of its own.]
+---
+ maintainers/team-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 361be88045f1..5b70a7b1e633 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -278,6 +278,13 @@ with lib.maintainers; {
+     scope = "Maintain SageMath and the dependencies that are likely to break it.";
+   };
+ 
++  sphinx = {
++    members = [
++      SuperSandro2000
++    ];
++    scope = "Maintain Sphinx related packages.";
++  };
++
+   serokell = {
+     # Verify additions by approval of an already existing member of the team.
+     members = [
