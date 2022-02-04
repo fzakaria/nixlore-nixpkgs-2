@@ -1,42 +1,41 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] php.extensions.amqp: 1.11.0beta -> 1.11.0
-Date: Fri, 04 Feb 2022 09:39:44 +0000
-Message-ID: <158098.patch.b649d29c6e5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] php.packages.phpstan: 1.4.6 -> 1.4.7
+Date: Fri, 04 Feb 2022 09:39:45 +0000
+Message-ID: <158098.patch.2964408548ac@nixpkgs.nixlore.dev>
 In-Reply-To: <158098@nixpkgs.nixlore.dev>
 References: <158098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098/commits/b649d29c6e5af67540d6fb148a8cd65c0f6b3254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098/commits/2964408548ac9e9648b59d66ed673b68123c6442
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/amqp/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/php-packages/phpstan/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/php-packages/amqp/default.nix b/pkgs/development/php-packages/amqp/default.nix
-index 0c4f170901d1..1ee8f61af0c0 100644
---- a/pkgs/development/php-packages/amqp/default.nix
-+++ b/pkgs/development/php-packages/amqp/default.nix
-@@ -1,10 +1,15 @@
--{ buildPecl, lib, rabbitmq-c }:
-+{ buildPecl, lib, rabbitmq-c, fetchFromGitHub }:
+diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
+index b00da4972f67..7482125bf0b3 100644
+--- a/pkgs/development/php-packages/phpstan/default.nix
++++ b/pkgs/development/php-packages/phpstan/default.nix
+@@ -1,14 +1,12 @@
+ { mkDerivation, fetchurl, makeWrapper, lib, php }:
+-let
++
++mkDerivation rec {
+   pname = "phpstan";
+-  version = "1.4.6";
+-in
+-mkDerivation {
+-  inherit pname version;
++  version = "1.4.7";
  
--buildPecl {
-+buildPecl rec {
-   pname = "amqp";
-+  version = "1.11.0";
+   src = fetchurl {
+     url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
+-    sha256 = "sha256-h19rFEs7VrdlxGS1qeYJnO5aQaKzpFZTdsN2h3Hmm0w=";
++    sha256 = "sha256-bsSdFfUVQnbDFH8hO1Z9sHA2w7pMHlLEx1hsgDdCUmE=";
+   };
  
--  version = "1.11.0beta";
--  sha256 = "sha256-HbVLN6fg2htYZgAFw+IhYHP+XN8j7cTLG6S0YHHOC14=";
-+  src = fetchFromGitHub {
-+    owner = "php-amqp";
-+    repo = "php-amqp";
-+    rev = "v${version}";
-+    sha256 = "sha256-CDhNDk78D15MtljbtyYj8euPnCruLZnc2NEHqXDX8HY=";
-+  };
- 
-   buildInputs = [ rabbitmq-c ];
- 
+   dontUnpack = true;
