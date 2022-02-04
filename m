@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.grapheme: init at 0.6.0
-Date: Thu, 03 Feb 2022 09:32:05 +0000
-Message-ID: <154570.merged.1643880725@nixpkgs.nixlore.dev>
-In-Reply-To: <154570@nixpkgs.nixlore.dev>
-References: <154570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Displaylink 55beta evdi v1100
+Date: Fri, 04 Feb 2022 13:25:06 +0000
+Message-ID: <154647.r873083940@nixpkgs.nixlore.dev>
+In-Reply-To: <154647@nixpkgs.nixlore.dev>
+References: <154647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154570
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154647#pullrequestreview-873083940
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3229b9af27096c0ea20e64b849348c814e568534.
+Approved.
+
+Tested on `21.11.335677.ceaca998029`, works well.
+
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
