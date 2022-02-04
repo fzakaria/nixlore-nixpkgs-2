@@ -1,15 +1,22 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.29.1 -> 5.30.0
-Date: Fri, 04 Feb 2022 20:38:24 +0000
-Message-ID: <158143.merged.1644007104@nixpkgs.nixlore.dev>
-In-Reply-To: <158143@nixpkgs.nixlore.dev>
-References: <158143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: 6.0.1 -> 7.0.0
+Date: Fri, 04 Feb 2022 20:40:21 +0000
+Message-ID: <158157.rc799796451@nixpkgs.nixlore.dev>
+In-Reply-To: <158157.patch.be83d5bb389d@nixpkgs.nixlore.dev>
+References: <158157@nixpkgs.nixlore.dev> <158157.patch.be83d5bb389d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158143
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158157#discussion_r799796451
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8901fa80165d65fc64f16b9dc1c293fb7376ec5d.
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -117,6 +125,7 @@ stdenv.mkDerivation rec {
+>      rapidjson
+>      re2
+>      snappy
+> +    sqlite
+
+Is that one required unconditionally?
