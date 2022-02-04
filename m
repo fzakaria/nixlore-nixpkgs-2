@@ -1,15 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] bumblebee: fix bumblebee url
-Date: Fri, 04 Feb 2022 02:20:55 +0000
-Message-ID: <158045.c1029579089@nixpkgs.nixlore.dev>
-In-Reply-To: <158045@nixpkgs.nixlore.dev>
-References: <158045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] fcitx5*: update fcitx5 and its plugins
+Date: Fri, 04 Feb 2022 02:50:38 +0000
+Message-ID: <157954.c1029589945@nixpkgs.nixlore.dev>
+In-Reply-To: <157954@nixpkgs.nixlore.dev>
+References: <157954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158045#issuecomment-1029579089
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157954#issuecomment-1029589945
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC author of the original PR: @busti
+force push: apply suggestions from @xrelkd
