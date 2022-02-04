@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "scottbot95" <scottbot95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 1.7.9 -> 1.7.10
-Date: Fri, 04 Feb 2022 17:55:49 +0000
-Message-ID: <157919.merged.1643997349@nixpkgs.nixlore.dev>
-In-Reply-To: <157919@nixpkgs.nixlore.dev>
-References: <157919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-fprintd: init at 0.6
+Date: Fri, 04 Feb 2022 18:44:45 +0000
+Message-ID: <157807.rc799723087@nixpkgs.nixlore.dev>
+In-Reply-To: <157807.rc799060528@nixpkgs.nixlore.dev>
+References: <157807@nixpkgs.nixlore.dev> <157807.rc799060528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157919
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157807#discussion_r799723087
+X-GitHub-Login: scottbot95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8ce7b744954b48178e85e7b2060bf3ad2e4ff5c.
+> diff --git a/pkgs/tools/security/open-fprintd/default.nix b/pkgs/tools/security/open-fprintd/default.nix
+> @@ -0,0 +1,44 @@
+> +{ lib, fetchFromGitHub, python38Packages }:
+
+Not AFAIK, I will test. Should I prefer `pythonPackages` instead then?
