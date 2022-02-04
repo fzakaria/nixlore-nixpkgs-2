@@ -1,44 +1,43 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python39Packages.python-openstackclient: generate and install man page
-Date: Fri, 04 Feb 2022 05:39:28 +0000
-Message-ID: <158080.patch.bbc13405d318@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python39Packages.cliff: generate and install man page
+Date: Fri, 04 Feb 2022 05:39:29 +0000
+Message-ID: <158080.patch.ea57cb59b650@nixpkgs.nixlore.dev>
 In-Reply-To: <158080@nixpkgs.nixlore.dev>
 References: <158080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/bbc13405d318cd5682a186fa26c366324f20d3c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/ea57cb59b650951f6275e0bd67a4b66ebfc66dd4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-openstackclient/default.nix             | 14 ++++++++++++++
+ pkgs/development/python-modules/cliff/default.nix | 14 ++++++++++++++
  1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
-index 8e446d6b9909..05efc97b6448 100644
---- a/pkgs/development/python-modules/python-openstackclient/default.nix
-+++ b/pkgs/development/python-modules/python-openstackclient/default.nix
-@@ -2,12 +2,15 @@
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
+index ce229665c659..0eebbb449e1d 100644
+--- a/pkgs/development/python-modules/cliff/default.nix
++++ b/pkgs/development/python-modules/cliff/default.nix
+@@ -3,11 +3,14 @@
  , fetchPypi
- , ddt
+ , autopage
+ , cmd2
 +, installShellFiles
 +, openstackdocstheme
- , osc-lib
  , pbr
- , python-cinderclient
- , python-keystoneclient
- , python-novaclient
- , requests-mock
+ , prettytable
+ , pyparsing
+ , pyyaml
+ , stevedore
 +, sphinx
- , stestr
+ , callPackage
  }:
  
-@@ -20,6 +23,12 @@ buildPythonPackage rec {
-     sha256 = "c65e3d51018f193cce2daf3d0fd69daa36003bdb2b85df6b07b973e4c39e2f92";
-   };
+@@ -26,6 +29,12 @@ buildPythonPackage rec {
+     rm test-requirements.txt
+   '';
  
 +  nativeBuildInputs = [
 +    installShellFiles
@@ -47,17 +46,17 @@ index 8e446d6b9909..05efc97b6448 100644
 +  ];
 +
    propagatedBuildInputs = [
-     osc-lib
-     pbr
-@@ -28,6 +37,11 @@ buildPythonPackage rec {
-     python-novaclient
+     autopage
+     cmd2
+@@ -36,6 +45,11 @@ buildPythonPackage rec {
+     stevedore
    ];
  
 +  postInstall = ''
 +    sphinx-build -a -E -d doc/build/doctrees -b man doc/source doc/build/man
-+    installManPage doc/build/man/openstack.1
++    installManPage doc/build/man/cliff.1
 +  '';
 +
-   checkInputs = [
-     ddt
-     stestr
+   # check in passthru.tests.pytest to escape infinite recursion with stestr
+   doCheck = false;
+ 
