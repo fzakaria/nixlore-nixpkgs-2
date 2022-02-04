@@ -1,27 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] supercollider: add plugin support; supercolliderPlugins.sc3-plugins: init at 3.11.1
-Date: Wed, 02 Feb 2022 12:56:17 +0000
-Message-ID: <147011.rc797577726@nixpkgs.nixlore.dev>
-In-Reply-To: <147011.rc794990214@nixpkgs.nixlore.dev>
-References: <147011@nixpkgs.nixlore.dev> <147011.rc794990214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nginx: fix http3 configuration
+Date: Fri, 04 Feb 2022 17:21:04 +0000
+Message-ID: <146917.rc799664179@nixpkgs.nixlore.dev>
+In-Reply-To: <146917.patch.2aebe58b02a2@nixpkgs.nixlore.dev>
+References: <146917@nixpkgs.nixlore.dev> <146917.patch.2aebe58b02a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147011#discussion_r797577726
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146917#discussion_r799664179
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/supercollider.nix b/nixos/tests/supercollider.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -254,20 +254,20 @@ let
 > [...]
-> +
-> +  testScript = ''
-> +    machine.execute('jackd -rd dummy &>/dev/null &')
-> +    machine.succeed('jack_wait -w -t 60')
-> +    machine.execute('scsynth -t 9999 &>/dev/null &')
-> +    machine.wait_for_open_port(9999)
-> +  '';
-> +})
+>          listenString = { addr, port, ssl, extraParameters ? [], ... }:
+> -          "listen ${addr}:${toString port} "
+> -          + optionalString ssl "ssl "
+> +          (if ssl && vhost.http3 then "
+> +          # UDP listener for **QUIC+HTTP/3
+> +          listen ${addr}:${toString port} http3 "
+> +          + optionalString vhost.default "default_server "
+> +          + optionalString vhost.http3Reuseport "reuseport"
 
-I've decided to remove this test for now and will re-add it with a more worthwhile test later in a new PR (so I'll try to make sure something gets added soon-ish @Moredread!)
+`reuseport` isn't http3 specific, why don't we enable ability to set `reuseport` for all http protocols?
