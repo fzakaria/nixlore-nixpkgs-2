@@ -1,76 +1,73 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python39Packages.openstackdocstheme: init at 2.3.1
-Date: Fri, 04 Feb 2022 05:39:25 +0000
-Message-ID: <158080.patch.f9d71ecfc1c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python39Packages.sphinxcontrib-apidoc: init at 0.3.0
+Date: Fri, 04 Feb 2022 05:39:26 +0000
+Message-ID: <158080.patch.c274e5e62d6d@nixpkgs.nixlore.dev>
 In-Reply-To: <158080@nixpkgs.nixlore.dev>
 References: <158080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/f9d71ecfc1c897cba354a286db99bee81c26e0e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/c274e5e62d6dc61ab15590c71ecacbe645220464
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openstackdocstheme/default.nix            | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/openstackdocstheme/default.nix
+ .../sphinxcontrib-apidoc/default.nix          | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix
 
-diff --git a/pkgs/development/python-modules/openstackdocstheme/default.nix b/pkgs/development/python-modules/openstackdocstheme/default.nix
+diff --git a/pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix b/pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix
 new file mode 100644
-index 000000000000..797a524e0172
+index 000000000000..c7bdb26b0008
 --- /dev/null
-+++ b/pkgs/development/python-modules/openstackdocstheme/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, dulwich
 +, pbr
-+, sphinx
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "openstackdocstheme";
-+  version = "2.3.1";
++  pname = "sphinxcontrib-apidoc";
++  version = "0.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-zzWgAozJrYMFyGWzoDLYbeoY+IPlgzmVhnX7lgM6BXs=";
++    sha256 = "sha256-cpv1ks97fdV8TAV5T3MtwCYScnXXhcKlSUUh/d53P7k=";
 +  };
 +
 +  postPatch = ''
-+    # only a small portion of the listed packages are actually needed for running the tests
-+    # so instead of removing them one by one remove everything
-+    rm test-requirements.txt
++    # break infite recursion, remove pytest 4 requirement
++    rm test-requirements.txt requirements.txt
 +  '';
 +
-+  propagatedBuildInputs = [ dulwich pbr sphinx ];
++  propagatedBuildInputs = [
++    pbr
++  ];
 +
-+  # no tests
++  # Check is disabled due to circular dependency of sphinx
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "openstackdocstheme" ];
-+
 +  meta = with lib; {
-+    description = "Sphinx theme for RST-sourced documentation published to docs.openstack.org";
-+    homepage = "https://github.com/openstack/openstackdocstheme";
-+    license = licenses.asl20;
++    description = "Sphinx extension for running sphinx-apidoc on each build";
++    homepage = "https://github.com/sphinx-contrib/apidoc";
++    license = licenses.bsd2;
 +    maintainers = teams.openstack.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d6cf8b62623b..376718d806d6 100644
+index 376718d806d6..9ddfe6b1695c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5636,6 +5636,8 @@ in {
+@@ -9234,6 +9234,8 @@ in {
  
-   opensimplex = callPackage ../development/python-modules/opensimplex { };
+   sphinxcontrib-actdiag = callPackage ../development/python-modules/sphinxcontrib-actdiag { };
  
-+  openstackdocstheme = callPackage ../development/python-modules/openstackdocstheme { };
++  sphinxcontrib-apidoc = callPackage ../development/python-modules/sphinxcontrib-apidoc { };
 +
-   openstacksdk = callPackage ../development/python-modules/openstacksdk { };
+   sphinxcontrib-applehelp = callPackage ../development/python-modules/sphinxcontrib-applehelp { };
  
-   opentimestamps = callPackage ../development/python-modules/opentimestamps { };
+   sphinxcontrib-autoapi = callPackage ../development/python-modules/sphinxcontrib-autoapi { };
