@@ -1,84 +1,20 @@
-From: "Scott Techau" <scott.techau@gmail.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python-validity: init at 0.12
-Date: Fri, 04 Feb 2022 20:04:57 +0000
-Message-ID: <158156.patch.05728bbe457a@nixpkgs.nixlore.dev>
-In-Reply-To: <158156@nixpkgs.nixlore.dev>
-References: <158156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-conduit: 0.2.0 -> 0.3.0
+Date: Fri, 04 Feb 2022 20:05:06 +0000
+Message-ID: <158151.rc799776716@nixpkgs.nixlore.dev>
+In-Reply-To: <158151.rc799764541@nixpkgs.nixlore.dev>
+References: <158151@nixpkgs.nixlore.dev> <158151.rc799764541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158156/commits/05728bbe457ab747b871a878e3683ad1dc67cf6f
-X-GitHub-Login: scottbot95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158151#discussion_r799776716
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../security/python-validity/default.nix      | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/tools/security/python-validity/default.nix
+> diff --git a/pkgs/servers/matrix-conduit/default.nix b/pkgs/servers/matrix-conduit/default.nix
+> @@ -1,22 +1,40 @@
+> -{ stdenv, lib, fetchFromGitLab, rustPlatform, }:
+> +{ stdenv, lib, fetchFromGitLab, rustPlatform, pkgs, ... }:
 
-diff --git a/pkgs/tools/security/python-validity/default.nix b/pkgs/tools/security/python-validity/default.nix
-new file mode 100644
-index 000000000000..2d9eb696a751
---- /dev/null
-+++ b/pkgs/tools/security/python-validity/default.nix
-@@ -0,0 +1,45 @@
-+{ lib, fetchFromGitHub, python3 }:
-+
-+python3.pkgs.buildPythonPackage rec {
-+  pname = "python-validity";
-+  version = "0.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "uunicorn";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-s0o99CRW9gwxCv3AMKrtXh8mrblVAA9r9IIPgy6fv4U=";
-+  };
-+
-+  buildInputs = with python3.pkgs; [ cryptography pyyaml pyusb ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    dbus-python
-+    pygobject3
-+    cryptography
-+    pyyaml
-+    pyusb
-+  ];
-+
-+  postInstall = ''
-+    install -D -m 644 debian/python3-validity.service \
-+      $out/lib/systemd/system/python3-validity.service
-+    substituteInPlace $out/lib/python-validity/dbus-service \
-+      --replace /usr/share/python-validity/backoff /tmp/backoff
-+    substituteInPlace $out/${python3.sitePackages}/validitysensor/sensor.py \
-+      --replace /usr/share/python-validity/calib-data.bin /tmp/calib-data.bin
-+    substituteInPlace $out/lib/systemd/system/python3-validity.service \
-+      --replace /usr/lib/python-validity "$out/lib/python-validity"
-+  '';
-+
-+  postFixup = ''
-+    wrapPythonProgramsIn "$out/lib/python-validity" "$out $pythonPath"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Validity fingerprint sensor driver";
-+    homepage = "https://github.com/uunicorn/python-validity";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4c48f499b2aa..1edcf53a0073 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9022,6 +9022,8 @@ with pkgs;
- 
-   py-spy = callPackage ../development/tools/py-spy { };
- 
-+  python-validity = callPackage ../tools/security/python-validity { };
-+
-   pytrainer = callPackage ../applications/misc/pytrainer { };
- 
-   pywal = with python3Packages; toPythonApplication pywal;
+No reason. Fixed.
