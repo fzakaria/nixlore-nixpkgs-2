@@ -1,24 +1,40 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ng: disable broken "slow_write_pdf" tests
-Date: Fri, 04 Feb 2022 21:20:45 +0000
-Message-ID: <158118.rc799818049@nixpkgs.nixlore.dev>
-In-Reply-To: <158118.patch.95f3334e3ebc@nixpkgs.nixlore.dev>
-References: <158118@nixpkgs.nixlore.dev> <158118.patch.95f3334e3ebc@nixpkgs.nixlore.dev>
+Subject: tmuxPlugins.tmux-fzf: Outdated and Broken
+Date: Fri, 04 Feb 2022 21:36:03 +0000
+Message-ID: <158162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158118#discussion_r799818049
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158162
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless-ng/default.nix b/pkgs/applications/office/paperless-ng/default.nix
-> @@ -172,7 +172,8 @@ py.pkgs.pythonPackages.buildPythonApplication rec {
->    # - XDG_DATA_DIRS with test-specific fonts
+### Checklist
 
-```suggestion
-  # - XDG_DATA_DIRS with test-specific fonts
-  #
-  # Skip test `slow_write_pdf` which fails on some systems:
-  # https://github.com/NixOS/nixpkgs/issues/136626
-```
++ [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
++ [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+### Project name
+
+`nix search` name: `tmuxPlugins.tmux-fzf`
+
+current version:
++ name: `unstable-2020-12-07`
++ rev: `5efeb91086040a3becf5372fb38258acd0579954`
+
+desired version:
++ name: `unstable-2021-10-20`
++ rev: `1801dd525b39154745ea668fb6916035023949e3`
+
+### Notify maintainers
+
+maintainers: @KyleOndy 
+
+### Note for maintainers
+
++ The current version is broken, it simply does not work. [This error](https://github.com/sainnhe/tmux-fzf/issues/49) happens. And as mentioned in the link, the new version solves that. I tried it out and it's true.
++ Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/158162
