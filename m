@@ -1,31 +1,19 @@
-From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <s@muel.gr>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ungoogled-chromium: fix build
-Date: Fri, 04 Feb 2022 21:50:03 +0000
-Message-ID: <158165.patch.a2653a1f8362@nixpkgs.nixlore.dev>
-In-Reply-To: <158165@nixpkgs.nixlore.dev>
-References: <158165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electrs: 0.9.4 -> 0.9.5
+Date: Fri, 04 Feb 2022 21:52:14 +0000
+Message-ID: <158166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158165/commits/a2653a1f8362fb5c8b38bd61bc08fd80c23d0c0b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158166
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 157807406c96b0dd5f7d2ef8c42bdda75882d5f8)
----
- pkgs/applications/networking/browsers/chromium/common.nix | 1 -
- 1 file changed, 1 deletion(-)
+* [x] Built and run on `x86_64-linux`.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 9be7d1fe7d2e..0f021b207508 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -292,7 +292,6 @@ let
-       enable_hangout_services_extension = false;
-       enable_js_type_check = false;
-       enable_mdns = false;
--      enable_nacl_nonsfi = false;
-       enable_one_click_signin = false;
-       enable_reading_list = false;
-       enable_remoting = false;
+cc @prusnak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158166
+base-commit: fea66ceb88d36de5cda64ba9920519b3cb44ff5a
