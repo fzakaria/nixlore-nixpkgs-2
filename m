@@ -1,142 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: 14.6.2 -> 14.6.4
-Date: Fri, 04 Feb 2022 00:42:45 +0000
-Message-ID: <158068.patch.c567e3f3fcea@nixpkgs.nixlore.dev>
-In-Reply-To: <158068@nixpkgs.nixlore.dev>
-References: <158068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 14.7.0 -> 14.7.1
+Date: Fri, 04 Feb 2022 00:45:23 +0000
+Message-ID: <158069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158068/commits/c567e3f3fcea94e29b6d7c595165d503ee08c3f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158069
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://about.gitlab.com/releases/2022/02/03/security-release-gitlab-14-7-1-released/
----
- .../applications/version-management/gitlab/data.json | 12 ++++++------
- .../version-management/gitlab/gitaly/default.nix     |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix              |  2 +-
- .../version-management/gitlab/rubyEnv/Gemfile        |  2 +-
- .../version-management/gitlab/rubyEnv/Gemfile.lock   |  6 +++---
- .../version-management/gitlab/rubyEnv/gemset.nix     |  4 ++--
- 6 files changed, 15 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 121e9b144008..d63b98b4b617 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,14 +1,14 @@
- {
--  "version": "14.6.2",
--  "repo_hash": "0n7l1f1w70nqb9ackcmi1yhx69a32zlkxa962v67782nn2vdcbiz",
--  "yarn_hash": "1kcjbf8xn3bwac2s9i2i7dpgbkwcjh09wvgbgysm5yffpdswg6nl",
-+  "version": "14.6.4",
-+  "repo_hash": "0zad7i2zhr3v7qjpfxb4wsj6n1sff1f173k2d38kyr1r7rylszlp",
-+  "yarn_hash": "15apbwi1vardqik9db3lw3fl0facjyg80cymddc4ligx1wcf7s77",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v14.6.2-ee",
-+  "rev": "v14.6.4-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "14.6.2",
-+    "GITALY_SERVER_VERSION": "14.6.4",
-     "GITLAB_PAGES_VERSION": "1.49.0",
-     "GITLAB_SHELL_VERSION": "13.22.1",
--    "GITLAB_WORKHORSE_VERSION": "14.6.2"
-+    "GITLAB_WORKHORSE_VERSION": "14.6.4"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 8c7c14769d6c..7db9b58d0314 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -33,7 +33,7 @@ let
-       };
-   };
- 
--  version = "14.6.2";
-+  version = "14.6.4";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/v${lib.versions.major version}";
- in
- 
-@@ -45,7 +45,7 @@ buildGoModule {
-     owner = "gitlab-org";
-     repo = "gitaly";
-     rev = "v${version}";
--    sha256 = "sha256-a9qFAtQP5QtI+E6V3LBYAMYQbvhgOcn75l+6pSQPZ+0=";
-+    sha256 = "sha256-fdae9+M40w/OV2l3ZVHExHNORLeoAfbEAb9rfQ11MG4=";
-   };
- 
-   vendorSha256 = "sha256-ZLd4E3+e25Hqmd6ZyF3X6BveMEg7OF0FX9IvNBWn3v0=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 6977dd81e2b7..f8f44652997f 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "14.6.2";
-+  version = "14.6.4";
- 
-   src = fetchFromGitLab {
-     owner = data.owner;
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-index a28a05536ffc..34001ad13c01 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-@@ -166,7 +166,7 @@ gem 'asciidoctor', '~> 2.0.10'
- gem 'asciidoctor-include-ext', '~> 0.3.1', require: false
- gem 'asciidoctor-plantuml', '~> 0.0.12'
- gem 'asciidoctor-kroki', '~> 0.5.0', require: false
--gem 'rouge', '~> 3.26.1'
-+gem 'rouge', '~> 3.27.0'
- gem 'truncato', '~> 0.7.11'
- gem 'bootstrap_form', '~> 4.2.0'
- gem 'nokogiri', '~> 1.11.4'
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-index 3bfd392abaf9..613360a459ce 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-@@ -1049,7 +1049,7 @@ GEM
-     rexml (3.2.5)
-     rinku (2.0.0)
-     rotp (6.2.0)
--    rouge (3.26.1)
-+    rouge (3.27.0)
-     rqrcode (0.7.0)
-       chunky_png
-     rqrcode-rails3 (0.1.7)
-@@ -1597,7 +1597,7 @@ DEPENDENCIES
-   responders (~> 3.0)
-   retriable (~> 3.1.2)
-   rexml (~> 3.2.5)
--  rouge (~> 3.26.1)
-+  rouge (~> 3.27.0)
-   rqrcode-rails3 (~> 0.1.7)
-   rspec-parameterized
-   rspec-rails (~> 5.0.1)
-@@ -1663,4 +1663,4 @@ DEPENDENCIES
-   yajl-ruby (~> 1.4.1)
- 
- BUNDLED WITH
--   2.2.24
-+   2.2.33
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-index 3ee8ea0512bd..41e1ccb56331 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-@@ -4479,10 +4479,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "197k0vskf72wxx0gzwld2jzg27bb7982xlvnzy9adlvkzp7nh8vf";
-+      sha256 = "0530ri0p60km0bg0ib6swkhfnas427cva7vcdmnwl8df52a10y1k";
-       type = "gem";
-     };
--    version = "3.26.1";
-+    version = "3.27.0";
-   };
-   rqrcode = {
-     dependencies = ["chunky_png"];
+###### Motivation for this change
+
+https://about.gitlab.com/releases/2022/02/03/security-release-gitlab-14-7-1-released/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158069
+base-commit: f80278219f00b38762847049f6d482898051c2ca
