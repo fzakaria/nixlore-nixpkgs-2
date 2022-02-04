@@ -1,44 +1,67 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gh2md: init at 2.0.0
-Date: Fri, 04 Feb 2022 18:34:03 +0000
-Message-ID: <158152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh2md: init at 2.0.0
+Date: Fri, 04 Feb 2022 18:34:04 +0000
+Message-ID: <158152.patch.8b619ce24d9b@nixpkgs.nixlore.dev>
+In-Reply-To: <158152@nixpkgs.nixlore.dev>
+References: <158152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158152/commits/8b619ce24d9b5c06ca9c2779ae1b2d0e49fb7c32
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 useful to backup github issues and PRs
-
-###### Motivation for this change
-to backup nixpkgs issues and PRs
-```bash
-GITHUB_ACCESS_TOKEN=$GITHUB_TOKEN ./result/bin/gh2md nixos/nixpkgs --multiple-files nixpkgs-backup
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158152
-base-commit: e0fa89109bf82ecfd36193d21503451d5747bce5
+ pkgs/tools/backup/gh2md/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/backup/gh2md/default.nix
+
+diff --git a/pkgs/tools/backup/gh2md/default.nix b/pkgs/tools/backup/gh2md/default.nix
+new file mode 100644
+index 000000000000..5306080aa6be
+--- /dev/null
++++ b/pkgs/tools/backup/gh2md/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, python3Packages
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "gh2md";
++  version = "2.0.0";
++
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    sha256 = "7a277939d4781f4ca741eccb74fc70f0aa85811185da52219878129cba7f1d77";
++  };
++
++  propagatedBuildInputs = with python3Packages; [ six requests python-dateutil ];
++
++  # uses network
++  doCheck = false;
++
++  pythonImportsCheck = [ "gh2md" ];
++
++  meta = with lib; {
++    description = "Export Github repository issues to markdown files";
++    homepage = "https://github.com/mattduck/gh2md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ artturin ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bcb49b39bae5..03708b392654 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3169,6 +3169,8 @@ with pkgs;
+ 
+   ghidra-bin = callPackage ../tools/security/ghidra { };
+ 
++  gh2md = callPackage ../tools/backup/gh2md { };
++
+   gif-for-cli = callPackage ../tools/misc/gif-for-cli { };
+ 
+   giph = callPackage ../applications/video/giph { };
