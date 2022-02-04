@@ -1,149 +1,44 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nvidia-x11: add 'latest' alias
-Date: Fri, 04 Feb 2022 08:56:03 +0000
-Message-ID: <158092.patch.a5c080dc4b02@nixpkgs.nixlore.dev>
-In-Reply-To: <158092@nixpkgs.nixlore.dev>
-References: <158092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcitx5: update `update.py` script
+Date: Fri, 04 Feb 2022 08:59:01 +0000
+Message-ID: <158093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158092/commits/a5c080dc4b02c27db7e5e18d3cf82f9142ae05d4
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158093
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option is for users who want to use the most recent version of the
-NVIDIA driver. Usually this is the 'beta' driver, but sometimes 'stable'
-is more recent than 'beta'.
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 100 ++++++++++--------
- 1 file changed, 54 insertions(+), 46 deletions(-)
+  - add `fcitx5-chewing`
+  - add `fcitx5-hangul`
+  - add `fcitx5-m17n`
+  - add `fcitx5-unikey`
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 145265017855..274dd190770b 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -14,10 +14,10 @@ let
- 
-   kernel = callPackage # a hacky way of extracting parameters from callPackage
-     ({ kernel, libsOnly ? false }: if libsOnly then { } else kernel) { };
--in
--rec {
--  # Policy: use the highest stable version as the default (on our master).
--  stable = if stdenv.hostPlatform.system == "x86_64-linux"
-+
-+  sources = rec {
-+    # Policy: use the highest stable version as the default (on our master).
-+    stable = if stdenv.hostPlatform.system == "x86_64-linux"
-     then generic {
-       version = "510.54";
-       sha256_64bit = "TCDezK4/40et/Q5piaMG+QJP2t+DGtwejmCFVnUzUWE=";
-@@ -26,58 +26,66 @@ rec {
-     }
-     else legacy_390;
- 
--  # see https://www.nvidia.com/en-us/drivers/unix/ "Production branch"
--  production = legacy_470;
-+    # see https://www.nvidia.com/en-us/drivers/unix/ "Production branch"
-+    production = legacy_470;
- 
--  beta = generic {
--    version = "510.39.01";
--    sha256_64bit = "sha256-Lj7cOvulhApeuRycIiyYy5kcPv3ZlM8qqpPUWl0bmRs=";
--    settingsSha256 = "sha256-qlSwNq0wC/twvrbQjY+wSTcDaV5KG4Raq6WkzTizyXw=";
--    persistencedSha256 = "sha256-UNrl/hfiNXKGACQ7aHpsNcfcHPWVnycQ51yaa3eKXhI=";
--  };
-+    beta = generic {
-+      version = "510.39.01";
-+      sha256_64bit = "sha256-Lj7cOvulhApeuRycIiyYy5kcPv3ZlM8qqpPUWl0bmRs=";
-+      settingsSha256 = "sha256-qlSwNq0wC/twvrbQjY+wSTcDaV5KG4Raq6WkzTizyXw=";
-+      persistencedSha256 = "sha256-UNrl/hfiNXKGACQ7aHpsNcfcHPWVnycQ51yaa3eKXhI=";
-+    };
- 
--  # Vulkan developer beta driver
--  # See here for more information: https://developer.nvidia.com/vulkan-driver
--  vulkan_beta = generic rec {
--    version = "455.46.04";
--    persistencedVersion = "455.45.01";
--    settingsVersion = "455.45.01";
--    sha256_64bit = "1iv42w3x1vc00bgn6y4w1hnfsvnh6bvj3vcrq8hw47760sqwa4xa";
--    settingsSha256 = "09v86y2c8xas9ql0bqr7vrjxx3if6javccwjzyly11dzffm02h7g";
--    persistencedSha256 = "13s4b73il0lq2hs81q03176n16mng737bfsp3bxnxgnrv3whrayz";
--    url = "https://developer.nvidia.com/vulkan-beta-${lib.concatStrings (lib.splitString "." version)}-linux";
--  };
-+    # Vulkan developer beta driver
-+    # See here for more information: https://developer.nvidia.com/vulkan-driver
-+    vulkan_beta = generic rec {
-+      version = "455.46.04";
-+      persistencedVersion = "455.45.01";
-+      settingsVersion = "455.45.01";
-+      sha256_64bit = "1iv42w3x1vc00bgn6y4w1hnfsvnh6bvj3vcrq8hw47760sqwa4xa";
-+      settingsSha256 = "09v86y2c8xas9ql0bqr7vrjxx3if6javccwjzyly11dzffm02h7g";
-+      persistencedSha256 = "13s4b73il0lq2hs81q03176n16mng737bfsp3bxnxgnrv3whrayz";
-+      url = "https://developer.nvidia.com/vulkan-beta-${lib.concatStrings (lib.splitString "." version)}-linux";
-+    };
- 
--  # Update note:
--  # If you add a legacy driver here, also update `top-level/linux-kernels.nix`,
--  # adding to the `nvidia_x11_legacy*` entries.
-+    # Update note:
-+    # If you add a legacy driver here, also update `top-level/linux-kernels.nix`,
-+    # adding to the `nvidia_x11_legacy*` entries.
- 
--  # Last one supporting Kepler architecture
--  legacy_470 = generic {
-+    # Last one supporting Kepler architecture
-+    legacy_470 = generic {
-       version = "470.94";
-       sha256_64bit = "lYWqKTMOutm98izjyiusICbIWpoy8D18WfcUp3mFAOs=";
-       settingsSha256 = "blJNKuFu/Th/ceexkKhTH/eYk8miUlTT+ESrcIyJNn0=";
-       persistencedSha256 = "xnccQ/EgafwnReBlk5Y7iClAj4hwXyFq9gUmwqyEuwE=";
--  };
-+    };
- 
--  # Last one supporting x86
--  legacy_390 = generic {
--    version = "390.147";
--    sha256_32bit = "00avsns7l0j1ai8bf8gav2qshvphfdngy388bwzz24p61mfv1i1a";
--    sha256_64bit = "09qcdfn4j5jza3iw59wqwgq4a489qf7kx355yssrcahaw9g87lxz";
--    settingsSha256 = "16qqw0jy31da65cdi17y3j2kcdhw09vra7g17bkcimaqnf70j0ni";
--    persistencedSha256 = "1ad81y4qfpxrx0vqsk81a3h0bi1yg8hw5gi5y5d58p76vc8083i9";
--  };
-+    # Last one supporting x86
-+    legacy_390 = generic {
-+      version = "390.147";
-+      sha256_32bit = "00avsns7l0j1ai8bf8gav2qshvphfdngy388bwzz24p61mfv1i1a";
-+      sha256_64bit = "09qcdfn4j5jza3iw59wqwgq4a489qf7kx355yssrcahaw9g87lxz";
-+      settingsSha256 = "16qqw0jy31da65cdi17y3j2kcdhw09vra7g17bkcimaqnf70j0ni";
-+      persistencedSha256 = "1ad81y4qfpxrx0vqsk81a3h0bi1yg8hw5gi5y5d58p76vc8083i9";
-+    };
- 
--  legacy_340 = generic {
--    version = "340.108";
--    sha256_32bit = "1jkwa1phf0x4sgw8pvr9d6krmmr3wkgwyygrxhdazwyr2bbalci0";
--    sha256_64bit = "06xp6c0sa7v1b82gf0pq0i5p0vdhmm3v964v0ypw36y0nzqx8wf6";
--    settingsSha256 = "0zm29jcf0mp1nykcravnzb5isypm8l8mg2gpsvwxipb7nk1ivy34";
--    persistencedSha256 = "1ax4xn3nmxg1y6immq933cqzw6cj04x93saiasdc0kjlv0pvvnkn";
--    useGLVND = false;
-+    legacy_340 = generic {
-+      version = "340.108";
-+      sha256_32bit = "1jkwa1phf0x4sgw8pvr9d6krmmr3wkgwyygrxhdazwyr2bbalci0";
-+      sha256_64bit = "06xp6c0sa7v1b82gf0pq0i5p0vdhmm3v964v0ypw36y0nzqx8wf6";
-+      settingsSha256 = "0zm29jcf0mp1nykcravnzb5isypm8l8mg2gpsvwxipb7nk1ivy34";
-+      persistencedSha256 = "1ax4xn3nmxg1y6immq933cqzw6cj04x93saiasdc0kjlv0pvvnkn";
-+      useGLVND = false;
- 
--    broken = with kernel; kernelAtLeast "5.5";
--    patches = [ ./vm_operations_struct-fault.patch ];
-+      broken = with kernel; kernelAtLeast "5.5";
-+      patches = [ ./vm_operations_struct-fault.patch ];
-+    };
-   };
-+
-+in
-+
-+sources // {
-+  # select the package with the greatest version number; this is usually the
-+  # beta driver, but sometimes stable is more recent than beta
-+  latest = if (lib.versionOlder sources.beta.version sources.stable.version) then sources.stable else sources.beta;
- }
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158093
+base-commit: eee549ab8b36d78bfc1e120f6b38568541bf2450
