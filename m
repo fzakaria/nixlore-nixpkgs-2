@@ -1,32 +1,30 @@
-From: "Euan Kemp" <euank@euank.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] k3s: add mic92 as a maintainer
-Date: Fri, 04 Feb 2022 08:28:34 +0000
-Message-ID: <158089.patch.02f8cd56dcd9@nixpkgs.nixlore.dev>
-In-Reply-To: <158089@nixpkgs.nixlore.dev>
-References: <158089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s: v1.22.3+k3s1 -> 1.23.3+k3s1
+Date: Fri, 04 Feb 2022 08:29:42 +0000
+Message-ID: <158089.rc799254379@nixpkgs.nixlore.dev>
+In-Reply-To: <158089.patch.02f8cd56dcd9@nixpkgs.nixlore.dev>
+References: <158089@nixpkgs.nixlore.dev> <158089.patch.02f8cd56dcd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158089/commits/02f8cd56dcd98f44e0b3383f62163fdbac0d3f33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158089#discussion_r799254379
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per https://github.com/NixOS/nixpkgs/pull/158089#issuecomment-1033397045
----
- pkgs/applications/networking/cluster/k3s/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+> @@ -43,19 +46,27 @@ with lib;
+> [...]
+>  
+> -  k3sCNIVersion = "0.9.1-k3s1";   # taken from ./scripts/version.sh at VERSION_CNIPLUGINS
+> +  # taken from ./scripts/version.sh VERSION_CNIPLUGINS https://github.com/k3s-io/k3s/blob/v1.23.3%2Bk3s1/scripts/version.sh#L45
+> +  k3sCNIVersion = "0.9.1-k3s1";
+>    k3sCNISha256 = "1327vmfph7b8i14q05c2xdfzk60caflg1zhycx0mrf3d59f4zsz5";
+>  
+> +  # taken from go.mod, the 'github.com/containerd/containerd' line
+> +  containerdVersion = "1.5.9-k3s1";
 
-diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
-index 42c7336635ec..5b5dfece1f1b 100644
---- a/pkgs/applications/networking/cluster/k3s/default.nix
-+++ b/pkgs/applications/networking/cluster/k3s/default.nix
-@@ -75,7 +75,7 @@ let
-     description = "A lightweight Kubernetes distribution";
-     license = licenses.asl20;
-     homepage = "https://k3s.io";
--    maintainers = with maintainers; [ euank ];
-+    maintainers = with maintainers; [ euank mic92 ];
-     platforms = platforms.linux;
-   };
- 
+As of 1.23, containerd is no longer part of the multicall k3s-server binary, and is now its own binary.
+That means we get another version + sha to track :grimacing: 
+
+See https://github.com/k3s-io/k3s/blob/v1.23.3%2Bk3s1/docs/adrs/002-standalone-containerd.md#context
