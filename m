@@ -1,27 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s: v1.22.3+k3s1 -> 1.23.3+k3s1
-Date: Fri, 04 Feb 2022 23:11:37 +0000
-Message-ID: <158089.rc799872740@nixpkgs.nixlore.dev>
-In-Reply-To: <158089.rc799264815@nixpkgs.nixlore.dev>
-References: <158089@nixpkgs.nixlore.dev> <158089.rc799264815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2022.2.1 -> 2022.2.2
+Date: Fri, 04 Feb 2022 23:11:44 +0000
+Message-ID: <158161.r873665336@nixpkgs.nixlore.dev>
+In-Reply-To: <158161@nixpkgs.nixlore.dev>
+References: <158161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158089#discussion_r799872740
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158161#pullrequestreview-873665336
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
-> @@ -260,27 +220,79 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  unpackPhase = "true";
-> +  # Override the module build phase specifically to skip 'runHook preBuild'
-> +  # Why? Because in the 'preBuild' phase for the package, we run 'go generate'.
-> +  # The 'go generate' code runs 'go run ./pkg/...' stuff.
-> +  # That go generate code thus depends on having a module directory to go run
-> +  # stuff... so we can't run the go generate before the module vendoring step.
-> +  # But the go-module part of buildGoModule does just that, it runs our
+Approved.
 
-If you can remove `proxyVendor` running `go generate` during `preBuild` should work and won't need any workarounds.
+LGTM if my failing tests are flaky
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
