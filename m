@@ -1,45 +1,59 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] vengi-tools: update repo and website URLs
-Date: Fri, 04 Feb 2022 12:57:00 +0000
-Message-ID: <158116.patch.277f69fba38d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vengi-tools: 0.0.17 -> 0.0.18
+Date: Fri, 04 Feb 2022 12:57:01 +0000
+Message-ID: <158116.patch.85f9eb83dac1@nixpkgs.nixlore.dev>
 In-Reply-To: <158116@nixpkgs.nixlore.dev>
 References: <158116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158116/commits/277f69fba38d3857adc50ed703e61e42c5c2cde0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158116/commits/85f9eb83dac1408fa10cc0c9ececb1be981fbacd
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-engine -> vengi
-
-(cherry picked from commit 97c0ce62adf48106ce9f5eec5225944068f2988c)
+(cherry picked from commit 7d87dadcea02862b5c934d0f3b4114bf612b0bee)
 ---
- pkgs/applications/graphics/vengi-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../graphics/vengi-tools/default.nix          | 22 ++-----------------
+ 1 file changed, 2 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/applications/graphics/vengi-tools/default.nix b/pkgs/applications/graphics/vengi-tools/default.nix
-index 93d77bf38417..f050549b06d1 100644
+index f050549b06d1..31bcee3247be 100644
 --- a/pkgs/applications/graphics/vengi-tools/default.nix
 +++ b/pkgs/applications/graphics/vengi-tools/default.nix
-@@ -45,7 +45,7 @@ in stdenv.mkDerivation rec {
+@@ -41,33 +41,15 @@ let cmake3_22 = cmake.overrideAttrs (old: {
+ 
+ in stdenv.mkDerivation rec {
+   pname = "vengi-tools";
+-  version = "0.0.17";
++  version = "0.0.18";
  
    src = fetchFromGitHub {
      owner = "mgerhardy";
--    repo = "engine";
-+    repo = "vengi";
+     repo = "vengi";
      rev = "v${version}";
-     sha256 = "sha256-h+R9L0BBD3NSFWUh43g4V2LBcNyqVInBeJiOLY03nRk=";
+-    sha256 = "sha256-h+R9L0BBD3NSFWUh43g4V2LBcNyqVInBeJiOLY03nRk=";
++    sha256 = "sha256-Ur1X5FhOa87jbjWBXievBfCHW+qP/8bqLiyKAC8+KU4=";
    };
-@@ -133,8 +133,8 @@ in stdenv.mkDerivation rec {
-       filemanager and a command line tool to convert between several voxel
-       formats.
-     '';
--    homepage = "https://mgerhardy.github.io/engine/";
--    downloadPage = "https://github.com/mgerhardy/engine/releases";
-+    homepage = "https://mgerhardy.github.io/vengi/";
-+    downloadPage = "https://github.com/mgerhardy/vengi/releases";
-     license = [ licenses.mit licenses.cc-by-sa-30 ];
-     maintainers = with maintainers; [ fgaz ];
-     platforms = platforms.all;
+ 
+-  # Patch from the project's author for fixing an issue with AnimationShaders.h
+-  # not being included when turning off some components
+-  patches = [(writeText "vengi-tools-fix-build.patch" ''
+-    diff --git a/src/modules/voxelworldrender/CMakeLists.txt b/src/modules/voxelworldrender/CMakeLists.txt
+-    index aebe5f97b..903e62b37 100644
+-    --- a/src/modules/voxelworldrender/CMakeLists.txt
+-    +++ b/src/modules/voxelworldrender/CMakeLists.txt
+-    @@ -27,7 +27,7 @@ set(FILES
+-            voxel/models/plants/3.qb
+-            voxel/models/plants/4.qb
+-     )
+-    -engine_add_module(TARGET ''${LIB} SRCS ''${SRCS} ''${SRCS_SHADERS} FILES ''${FILES} DEPENDENCIES frontend voxelrender)
+-    +engine_add_module(TARGET ''${LIB} SRCS ''${SRCS} ''${SRCS_SHADERS} FILES ''${FILES} DEPENDENCIES animation frontend voxelrender)
+-     generate_shaders(''${LIB} world water postprocess)
+-
+-     set(TEST_SRCS
+-  '')];
+-
+   nativeBuildInputs = [
+     cmake3_22
+     pkg-config
