@@ -1,15 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc901.generic-lens*: 2.2.0.0 -> 2.2.1.0
-Date: Fri, 04 Feb 2022 08:43:57 +0000
-Message-ID: <158033.merged.1643964237@nixpkgs.nixlore.dev>
-In-Reply-To: <158033@nixpkgs.nixlore.dev>
-References: <158033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fnotifystat: fix src/homepage, moved to github
+Date: Fri, 04 Feb 2022 09:00:41 +0000
+Message-ID: <157627.r872825423@nixpkgs.nixlore.dev>
+In-Reply-To: <157627@nixpkgs.nixlore.dev>
+References: <157627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158033
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157627#pullrequestreview-872825423
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as cc44c59e4bfbb8511d4cac4eea1b828442b18305.
+Approved.
+
+Result of `nixpkgs-review pr 157627` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fnotifystat
+
+Builds and runs
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
