@@ -1,41 +1,63 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python39Packages.sphinx: propagate sphinxcontrib-apidoc to make it usable in sphinx-build
-Date: Fri, 04 Feb 2022 05:39:27 +0000
-Message-ID: <158080.patch.165de9a16462@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python39Packages.python-openstackclient: generate and install man page
+Date: Fri, 04 Feb 2022 05:39:28 +0000
+Message-ID: <158080.patch.bbc13405d318@nixpkgs.nixlore.dev>
 In-Reply-To: <158080@nixpkgs.nixlore.dev>
 References: <158080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/165de9a1646250947d1df61a043bfa6deb95ab3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/bbc13405d318cd5682a186fa26c366324f20d3c0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is more a hack but I couldn't get it to work otherwise today
 ---
- pkgs/development/python-modules/sphinx/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-openstackclient/default.nix             | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
-index 065f8750bb5f..19961cc2ec18 100644
---- a/pkgs/development/python-modules/sphinx/default.nix
-+++ b/pkgs/development/python-modules/sphinx/default.nix
-@@ -14,6 +14,7 @@
- , pygments
- , requests
- , snowballstemmer
-+, sphinxcontrib-apidoc
- , sphinxcontrib-applehelp
- , sphinxcontrib-devhelp
- , sphinxcontrib-htmlhelp
-@@ -63,6 +64,9 @@ buildPythonPackage rec {
-     sphinxcontrib-serializinghtml
-     # extra[docs]
-     sphinxcontrib-websupport
+diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
+index 8e446d6b9909..05efc97b6448 100644
+--- a/pkgs/development/python-modules/python-openstackclient/default.nix
++++ b/pkgs/development/python-modules/python-openstackclient/default.nix
+@@ -2,12 +2,15 @@
+ , buildPythonPackage
+ , fetchPypi
+ , ddt
++, installShellFiles
++, openstackdocstheme
+ , osc-lib
+ , pbr
+ , python-cinderclient
+ , python-keystoneclient
+ , python-novaclient
+ , requests-mock
++, sphinx
+ , stestr
+ }:
+ 
+@@ -20,6 +23,12 @@ buildPythonPackage rec {
+     sha256 = "c65e3d51018f193cce2daf3d0fd69daa36003bdb2b85df6b07b973e4c39e2f92";
+   };
+ 
++  nativeBuildInputs = [
++    installShellFiles
++    openstackdocstheme
++    sphinx
++  ];
 +
-+    # extra plugins which are otherwise not found by sphinx-build
-+    sphinxcontrib-apidoc
-   ] ++ lib.optionals (pythonOlder "3.10") [
-     importlib-metadata
+   propagatedBuildInputs = [
+     osc-lib
+     pbr
+@@ -28,6 +37,11 @@ buildPythonPackage rec {
+     python-novaclient
    ];
+ 
++  postInstall = ''
++    sphinx-build -a -E -d doc/build/doctrees -b man doc/source doc/build/man
++    installManPage doc/build/man/openstack.1
++  '';
++
+   checkInputs = [
+     ddt
+     stestr
