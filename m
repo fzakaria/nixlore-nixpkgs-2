@@ -1,45 +1,63 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] php: Update extensions and packages
-Date: Fri, 04 Feb 2022 09:39:37 +0000
-Message-ID: <158098@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] php.packages.box: 2.7.5 -> 3.15.0
+Date: Fri, 04 Feb 2022 09:39:38 +0000
+Message-ID: <158098.patch.14062550a704@nixpkgs.nixlore.dev>
+In-Reply-To: <158098@nixpkgs.nixlore.dev>
+References: <158098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098/commits/14062550a7041a7ba3d8c02d21374ad2b921e472
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR:
-- [x] Provide the `src` attribute using `fetchFromGitHub` of some packages and/or extensions, so it can be picked up by the r-ryantm bot and provide PR to update version, right now, it doesn't.
-- [x] Update the version of some packages and extensions so they are up-to-date.
-- [x] Add missing calls to `preInstall` and `postInstall` hooks in `installPhase`
-- [x] Sort and update metadata informations
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158098
-base-commit: b01649ffc037b4d99f0ecb3f7130ccdf76c97b9c
+ pkgs/development/php-packages/box/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/php-packages/box/default.nix b/pkgs/development/php-packages/box/default.nix
+index b19b275019df..42d66dadc576 100644
+--- a/pkgs/development/php-packages/box/default.nix
++++ b/pkgs/development/php-packages/box/default.nix
+@@ -1,14 +1,12 @@
+ { mkDerivation, fetchurl, makeWrapper, lib, php }:
+-let
++
++mkDerivation rec {
+   pname = "box";
+-  version = "2.7.5";
+-in
+-mkDerivation {
+-  inherit pname version;
++  version = "3.15.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/box-project/box2/releases/download/${version}/box-${version}.phar";
+-    sha256 = "1zmxdadrv0i2l8cz7xb38gnfmfyljpsaz2nnkjzqzksdmncbgd18";
++    url = "https://github.com/box-project/box/releases/download/${version}/box.phar";
++    sha256 = "sha256-Etngn/WQMIwrUXJB+tXB/hF0gKkPKSbzQ6HgsZRJWzI=";
+   };
+ 
+   dontUnpack = true;
+@@ -16,16 +14,18 @@ mkDerivation {
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin
+     install -D $src $out/libexec/box/box.phar
+     makeWrapper ${php}/bin/php $out/bin/box \
+       --add-flags "-d phar.readonly=0 $out/libexec/box/box.phar"
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+-    description = "An application for building and managing Phars";
++    description = "Fast, zero config application bundler with PHARs";
++    homepage = "https://github.com/box-project/box";
+     license = licenses.mit;
+-    homepage = "https://box-project.github.io/box2/";
+     maintainers = with maintainers; [ jtojnar ] ++ teams.php.members;
+   };
+ }
