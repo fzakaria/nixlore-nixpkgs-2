@@ -1,17 +1,15 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: Add pyzmq as dependency to gr-zeromq
-Date: Fri, 04 Feb 2022 18:19:59 +0000
-Message-ID: <158070.c1030237278@nixpkgs.nixlore.dev>
-In-Reply-To: <158070@nixpkgs.nixlore.dev>
-References: <158070@nixpkgs.nixlore.dev>
+Subject: Re: tmuxPlugins.vim-tmux-navigator: Broken On NixOS
+Date: Fri, 04 Feb 2022 18:20:36 +0000
+Message-ID: <158146.c1030237749@nixpkgs.nixlore.dev>
+In-Reply-To: <158146@nixpkgs.nixlore.dev>
+References: <158146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158070#issuecomment-1030237278
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158146#issuecomment-1030237749
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've talked to upstream (via https://chat.gnuradio.org/#/room/#gnuradio:gnuradio.org) only about 3.10, where they indicated that it should be a dependency (and is in fact one for the official Ubuntu packages).
-
-That said, you're right that it's only used by a subset of blocks, and thus that one could reasonably choose to make those blocks optional.
+I forked the original plugin and applied the fix [here](https://github.com/AmeerTaweel/vim-tmux-navigator). I tested it and it works (as expected since other users reported that this fix works perfectly). We can replace the original plugin in Nixpkgs with this one, and I can maintain it to make sure it's following the original one. The plugin is not under active development anyway (last commit 4 months ago), so maintaining it will not be a hard task, even for a new NixOS user like me.
