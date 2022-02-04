@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-kde-theme: init at unstable-2022-01-22
+Subject: Re: [PATCH 0/1] mate.mate-panel: 1.26.1 -> 1.26.2
 Date: Fri, 04 Feb 2022 16:57:41 +0000
-Message-ID: <156600.c1030170284@nixpkgs.nixlore.dev>
-In-Reply-To: <156600@nixpkgs.nixlore.dev>
-References: <156600@nixpkgs.nixlore.dev>
+Message-ID: <156994.c1030170294@nixpkgs.nixlore.dev>
+In-Reply-To: <156994@nixpkgs.nixlore.dev>
+References: <156994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156600#issuecomment-1030170284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156994#issuecomment-1030170294
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
