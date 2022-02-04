@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Swaylock not getting through pam check, when installed through home-manager
-Date: Fri, 04 Feb 2022 11:38:37 +0000
-Message-ID: <158025.c1029909690@nixpkgs.nixlore.dev>
-In-Reply-To: <158025@nixpkgs.nixlore.dev>
-References: <158025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obconf: Re-init at unstable-2015-02-13
+Date: Fri, 04 Feb 2022 11:46:47 +0000
+Message-ID: <157868.c1029914933@nixpkgs.nixlore.dev>
+In-Reply-To: <157868@nixpkgs.nixlore.dev>
+References: <157868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158025#issuecomment-1029909690
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157868#issuecomment-1029914933
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect isolated 62e6374d5e1cecfdedd702592f09bdbb87249e5d as the first bad commit, which seems plausible. Currently testing that hypothesis.
+Okay then. If you say that you got it to work on an Ubuntu I'll blame the core dump on my weird setup. It wouldn't be the first package that is broken like this on my machine.
